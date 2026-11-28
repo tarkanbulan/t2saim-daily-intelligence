@@ -1,0 +1,1320 @@
+<!-- Chosen Palette: Warm Ivory & Slate Executive Harmony (#FAF9F6 background, #FFFFFF cards, #1E3A5F deep slate primary, #1E3A5F empirical teal, #B45309 amber & #8B1E3F rose subtle divergence accents) -->
+<!-- Application Structure Plan: Thematic 5-module interactive SPA designed for analytical exploration rather than linear reading: (1) Yönetici Özeti & Etkileşimli Nedensellik Mimarisi (KPI strip + interactive comparison of the Popular Linear Fallacy vs. the 3-Layer Empirical Mechanism), (2) Nedensellik vs. Eş-Zamanlılık Laboratuvarı (interactive level vs. first-difference detrending chart proving spurious correlation + filterable causality classification matrix), (3) Ampirik Zaman Serileri 2010–2026 (interactive labor/NEET/wage-premium explorer, ASİGM 2016=100 crime displacement index & youth age profiles, and searchable official tables), (4) Kuramsal Mekanizma & Türkiye Deneysel Sınamaları (interactive Svolik spatial voter-utility simulator + 4 peer-reviewed Turkish experimental studies + V-Dem/FES/TÜİK institutional erosion chart), and (5) Rakip Açıklamalar & Uluslararası Karşılaştırma (interactive evaluation of hypotheses a, b, c + cross-national NEET vs. Young Money-Mule chart & deep-dive country cards for Türkiye, UK, EU-27, and Brazil). Chosen to enable users to test hypotheses, inspect statistical detrending directly, and synthesize cross-national patterns seamlessly. -->
+<!-- Visualization & Content Choices: (1) Interactive Mechanism Architecture -> Goal: Organize & Synthesize -> HTML/CSS/JS interactive layer switcher (NO SVG/Mermaid) -> Allows side-by-side comparison of false linear narrative vs. 3-layer causal model. (2) Detrending & Spurious Correlation Chart -> Goal: Compare & Separate Causality -> Chart.js Line/Bar multi-mode canvas with Level vs. First-Difference (Δ) toggle -> Visually proves how r=0.796 collapses to r=-0.104 upon detrending. (3) Labor, NEET & Wage Compression Chart -> Goal: Change & Inform -> Chart.js mixed line/bar canvas with gender and indicator filters -> Highlights 2020–2025 NEET decline alongside broad unemployment surge and university wage premium drop (2.32x to 1.60x). (4) ASİGM Crime Index & Age Profile Chart -> Goal: Compare & Crime Displacement -> Chart.js horizontal/grouped bar canvas -> Contrasts TCK 157–159 (536) and TCK 191/188 surges against physical theft (-32%) and forgery (77). (5) Svolik Spatial Utility Simulator & Institutional Erosion Chart -> Goal: Engage & Explain -> Vanilla JS live formula calculator + Chart.js bar chart of V-Dem/TÜİK/FES indicators. (6) Cross-National NEET vs. Money-Mule Chart -> Goal: Relationships & International Context -> Chart.js grouped bar canvas comparing TR, UK, EU-27, and Brazil -> Demonstrates global technological supply shock across varying NEET regimes. -->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Siyasal Kutuplaşma, NEET ve Finansal Suçlar (2010–2026) | İnteraktif Araştırma Raporu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #FAF9F6;
+      color: #1E3A5F;
+      overflow-x: hidden;
+    }
+    .font-serif-title {
+      font-family: 'Merriweather', serif;
+    }
+    .chart-container {
+      position: relative;
+      width: 100%;
+      max-width: 740px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 310px;
+      max-height: 400px;
+    }
+    @media (min-width: 768px) {
+      .chart-container {
+        height: 360px;
+      }
+    }
+    .tab-active {
+      background-color: #1E3A5F;
+      color: #FFFFFF;
+      border-color: #1E3A5F;
+    }
+    .tab-inactive {
+      background-color: #FFFFFF;
+      color: #475569;
+      border-color: #E2DFD7;
+    }
+    .tab-inactive:hover {
+      background-color: #F3F1EB;
+      color: #121417;
+    }
+    .glass-nav {
+      background-color: rgba(250, 249, 246, 0.92);
+      backdrop-filter: blur(10px);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#1E3A5F] selection:text-white">
+
+  <header class="sticky top-0 z-50 glass-nav border-b border-[#E2DFD7]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#1E3A5F] text-white font-bold text-sm">⚖️</span>
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#8B1E3F] block">Ampirik Politika & Kriminoloji Analizi</span>
+            <h1 class="text-sm sm:text-base font-bold text-[#121417] leading-tight">Kutuplaşma, NEET ve Finansal Suçlar (2010–2026)</h1>
+          </div>
+        </div>
+        <nav class="flex flex-wrap items-center gap-1.5 text-xs font-medium">
+          <a href="#ozet" class="px-2.5 py-1.5 rounded-md text-slate-700 hover:bg-slate-200/70 transition">1. Nedensellik Mimarisi</a>
+          <a href="#nedensellik-lab" class="px-2.5 py-1.5 rounded-md text-slate-700 hover:bg-slate-200/70 transition">2. Sahte Korelasyon Testi</a>
+          <a href="#zaman-serileri" class="px-2.5 py-1.5 rounded-md text-slate-700 hover:bg-slate-200/70 transition">3. Zaman Serileri & Veri</a>
+          <a href="#kuram-deney" class="px-2.5 py-1.5 rounded-md text-slate-700 hover:bg-slate-200/70 transition">4. Kuram & Svolik Modeli</a>
+          <a href="#karsilastirma" class="px-2.5 py-1.5 rounded-md text-slate-700 hover:bg-slate-200/70 transition">5. Rakip Tezler & Dünya</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-16">
+
+    <section id="ozet" class="space-y-8">
+      <div class="bg-white rounded-2xl border border-[#E2DFD7] p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#f4f7fb] text-[#1E3A5F] border border-[#d6e2f0]">TÜİK • ASİGM • TCMB • Eurostat • OECD • V-Dem</span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">2010–2026 Karşılaştırmalı Sentez</span>
+        </div>
+        <h2 class="font-serif-title text-2xl sm:text-3xl font-bold text-[#121417] leading-snug mb-4">
+          Siyasal Kutuplaşma, Kurumsal Güven, Genç Atıl İşgücü (NEET) ve Dijital/Finansal Suçlar Arasında Nedensel Bağ Var mıdır?
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed max-w-4xl">
+          Bu etkileşimli araştırma platformu, Türkiye'de 2010–2026 döneminde derinleşen siyasal kutuplaşma, aşınan kurumsal güven, yüksek genç atıl işgücü ve Türk Ceza Kanunu (TCK) m.158 kapsamındaki bilişim/banka dolandırıcılığı (<em>"kiralık IBAN / hesap kullandırımı"</em>) patlaması arasındaki ilişkiyi hakemli siyaset bilimi, kurumsal iktisat ve kriminoloji literatürü ışığında test etmektedir. Popüler söylemdeki tek hatlı nedensellik iddiası ampirik zaman serileriyle çürütülürken, veriler <strong>eş-zamanlılık (spurious correlation)</strong> ile <strong>üç katmanlı etkileşimli nedensellik</strong> arasındaki ayrımı açık biçimde ortaya koymaktadır.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+          <div class="p-4 rounded-xl bg-stone-50 border border-[#E2DFD7]">
+            <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-1">
+              <span>TCK 157–159 MAHKEME DOSYASI</span>
+              <span class="text-rose-700 bg-rose-50 px-1.5 py-0.5 rounded">2016 → 2025</span>
+            </div>
+            <div class="text-2xl font-extrabold text-[#121417]">+%436 Artış</div>
+            <p class="text-xs text-slate-600 mt-1">37.100 dosyadan 199.051 yeni dosyaya; savcılık dosyaları 534.491'e ulaştı.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-stone-50 border border-[#E2DFD7]">
+            <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-1">
+              <span>15–24 YAŞ NEET ORANI</span>
+              <span class="text-[#8B1E3F] bg-[#f4f7fb] px-1.5 py-0.5 rounded">2020 → 2025</span>
+            </div>
+            <div class="text-2xl font-extrabold text-[#121417]">%28,3 → %23,3</div>
+            <p class="text-xs text-slate-600 mt-1">Dolandırıcılık sıçrarken NEET geriledi; mekanik NEET nedenselliği çürüdü.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-stone-50 border border-[#E2DFD7]">
+            <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-1">
+              <span>ÜNİVERSİTE ÜCRET PRİMİ</span>
+              <span class="text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded">2014 → 2023</span>
+            </div>
+            <div class="text-2xl font-extrabold text-[#121417]">2,32x → 1,60x</div>
+            <p class="text-xs text-slate-600 mt-1">Lise mezununa kıyasla ücret primi %131,5'ten %60,0'a eridi; fırsat maliyeti düştü.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-stone-50 border border-[#E2DFD7]">
+            <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-1">
+              <span>KÜRESEL GENÇ KATIR PAYI</span>
+              <span class="text-sky-700 bg-sky-50 px-1.5 py-0.5 rounded">BK • AB • Brezilya</span>
+            </div>
+            <div class="text-2xl font-extrabold text-[#121417]">%61 – %65</div>
+            <p class="text-xs text-slate-600 mt-1">Düşük NEET'li BK (%13) ve AB'de (%11) dahi kiralık hesapların çoğunluğu &lt;30 yaş.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-[#E2DFD7] p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
+          <div>
+            <h3 class="text-lg sm:text-xl font-bold text-[#121417]">Etkileşimli Nedensellik Mimarisi: Popüler Yanılgı vs. Ampirik Gerçeklik</h3>
+            <p class="text-sm text-slate-600 mt-1">
+              Aşağıdaki sekmeleri ve katmanları tıklayarak tek hatlı popüler anlatı ile verilerin doğruladığı üç katmanlı etkileşimli modeli karşılaştırın.
+            </p>
+          </div>
+          <div class="inline-flex rounded-lg border border-stone-300 p-1 bg-stone-100 self-start">
+            <button id="btn-model-empirical" onclick="switchArchitectureMode('empirical')" class="px-3 py-1.5 rounded-md text-xs font-semibold bg-[#1E3A5F] text-white transition">
+              ✓ Ampirik 3 Katmanlı Model
+            </button>
+            <button id="btn-model-popular" onclick="switchArchitectureMode('popular')" class="px-3 py-1.5 rounded-md text-xs font-semibold text-slate-600 hover:text-[#121417] transition">
+              ✕ Popüler Tek Hatlı Yanılgı
+            </button>
+          </div>
+        </div>
+
+        <div id="architecture-container" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <section id="nedensellik-lab" class="space-y-6">
+      <div class="bg-white rounded-2xl border border-[#E2DFD7] p-6 sm:p-8 shadow-sm">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#8B1E3F]">Bölüm 2 • Ekonometrik ve İstatistiksel Ayrıştırma</span>
+        <h2 class="font-serif-title text-xl sm:text-2xl font-bold text-[#121417] mt-1 mb-3">
+          Nedensellik mi, Eş-Zamanlılık (Spurious Correlation) mı? Trend Arındırma Testi
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-6">
+          Makro zaman serilerinde iki değişkenin aynı dönemde yükselmesi nedensellik kanıtı değildir. Aşağıdaki grafikte <strong>"Düzeyler (Level)"</strong> ve <strong>"Yıllık Değişimler / Birinci Farklar (Δ)"</strong> arasında geçiş yaparak, geniş tanımlı işsizlik (atıl işgücü) ile TCK 157–159 adli dosyaları arasındaki yüksek düzey korelasyonunun (<em>r = 0,796</em>) ortak zaman trendi arındırıldığında nasıl tamamen sıfırlandığını (<em>r = -0,104</em>) ve asıl kırılmanın Ocak 2021 FAST sistemiyle gerçekleştiğini inceleyebilirsiniz.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-4 border-b border-[#E2DFD7]">
+          <div class="flex flex-wrap gap-2">
+            <button onclick="updateSpuriousChart('levels')" id="spurious-btn-levels" class="px-3 py-1.5 rounded-lg text-xs font-semibold border tab-active transition">
+              1. Düzeyler (Sahte Korelasyon: r = 0,796)
+            </button>
+            <button onclick="updateSpuriousChart('diffs')" id="spurious-btn-diffs" class="px-3 py-1.5 rounded-lg text-xs font-semibold border tab-inactive transition">
+              2. Yıllık Farklar Δ (Trend Arındırılmış: r = -0,104)
+            </button>
+            <button onclick="updateSpuriousChart('neet_divergence')" id="spurious-btn-neet_divergence" class="px-3 py-1.5 rounded-lg text-xs font-semibold border tab-inactive transition">
+              3. NEET vs. Mahkeme Dosyası Ters Ayrışması
+            </button>
+          </div>
+          <div id="spurious-badge" class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">
+            Düzey Korelasyonu: Savcılık r = 0,779 (p=0,0079) | Mahkeme r = 0,796 (p=0,0059)
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
+          <div class="lg:col-span-2">
+            <div class="chart-container">
+              <canvas id="spuriousChart"></canvas>
+            </div>
+          </div>
+          <div id="spurious-explanation" class="bg-stone-50 rounded-xl border border-[#E2DFD7] p-5 space-y-3">
+            <h4 class="font-bold text-[#121417] text-sm">📊 İstatistiksel Bulgular ve Yorum</h4>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              2016–2025 döneminde atıl işgücü oranı (%17,6'dan %29,7'ye) ve ceza mahkemesi dolandırıcılık dosyaları (37.100'den 199.051'e) düzey bazında birlikte yükselmiştir. Ancak her iki seri de 2020 sonrası makroekonomik ve teknolojik rejim değişimiyle yukarı kaydığı için bu ilişki <strong>ortak trend kaynaklı yanıltıcı korelasyondur</strong>.
+            </p>
+            <div class="p-3 rounded-lg bg-white border border-[#E2DFD7] text-xs text-slate-700 space-y-1">
+              <div><strong>• Savcılık Δ Korelasyonu:</strong> r = -0,535 (p = 0,138 — anlamsız)</div>
+              <div><strong>• Mahkeme Δ Korelasyonu:</strong> r = -0,104 (p = 0,791 — anlamsız)</div>
+              <div><strong>• Panel ARDL (26 Bölge):</strong> İşsiz sayısı dolandırıcılığı artırıcı değil <em>azaltıcı</em> (negatif) etkilidir.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-[#E2DFD7]">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h3 class="text-base sm:text-lg font-bold text-[#121417]">Hipotez Bazlı Nedensellik ve Eş-Zamanlılık Sınıflandırma Matrisi</h3>
+            <div class="flex flex-wrap gap-1.5 text-xs">
+              <button onclick="filterMatrix('all')" class="matrix-filter px-2.5 py-1 rounded bg-[#1E3A5F] text-white font-medium" data-filter="all">Tümü (5)</button>
+              <button onclick="filterMatrix('spurious')" class="matrix-filter px-2.5 py-1 rounded bg-stone-100 text-slate-700 hover:bg-stone-200 font-medium" data-filter="spurious">Eş-Zamanlı / Sahte</button>
+              <button onclick="filterMatrix('direct')" class="matrix-filter px-2.5 py-1 rounded bg-stone-100 text-slate-700 hover:bg-stone-200 font-medium" data-filter="direct">Doğrudan Nedensel</button>
+              <button onclick="filterMatrix('conditional')" class="matrix-filter px-2.5 py-1 rounded bg-stone-100 text-slate-700 hover:bg-stone-200 font-medium" data-filter="conditional">Koşullu / Etkileşimli</button>
+            </div>
+          </div>
+          <div id="causality-matrix-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="zaman-serileri" class="space-y-6">
+      <div class="bg-white rounded-2xl border border-[#E2DFD7] p-6 sm:p-8 shadow-sm">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#8B1E3F]">Bölüm 3 • Resmi Zaman Serileri (TÜİK & ASİGM)</span>
+        <h2 class="font-serif-title text-xl sm:text-2xl font-bold text-[#121417] mt-1 mb-3">
+          Genç İşgücü, Yükseköğretim Ücret Primi Erozyonu ve Adli Suç Dinamikleri (2010–2026)
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-6">
+          Bu bölümde TÜİK'in işgücü ve kazanç yapısı istatistikleri ile Adalet Bakanlığı Adli Sicil ve İstatistik Genel Müdürlüğü'nün (ASİGM) ceza soruşturma/kovuşturma serileri bir arada sunulmaktadır. Veriler iki kritik yapısal dönüşüme işaret eder: (1) Yükseköğretim mezunu işsizliğinin lise mezunlarını aşması ve diploma ücret priminin %131,5'ten %60,0'a erimesi; (2) Malvarlığı suçları içinde fiziksel hırsızlığın (-%32) gerilerken dijital dolandırıcılık ve sentetik uyuşturucu dosyalarının katlanması.
+        </p>
+
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-8">
+          <div class="bg-stone-50 rounded-xl border border-[#E2DFD7] p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <h3 class="font-bold text-[#121417] text-base">A. İşgücü Göstergeleri ve Ücret Primi (2010–2026)</h3>
+                <select id="labor-view-select" onchange="updateLaborChart()" class="text-xs font-semibold bg-white border border-stone-300 rounded-lg px-2.5 py-1.5 text-slate-800">
+                  <option value="overview">Genel Görünüm: NEET vs. Atıl İşgücü (%)</option>
+                  <option value="gender">15–24 NEET Cinsiyet Uçurumu (Kadın vs. Erkek)</option>
+                  <option value="wage">Üniversite / Lise Ücret Primi & Enflasyon</option>
+                </select>
+              </div>
+              <p id="labor-chart-desc" class="text-xs text-slate-600 mb-4">
+                Dar tanımlı manşet işsizlik %8,3–%8,4 bandına gerilerken, zamana bağlı eksik istihdam ve potansiyel işgücünü içeren atıl işgücü oranı Mart 2026'da %31,5 ile tarihi zirveye ulaşmıştır.
+              </p>
+            </div>
+            <div class="chart-container">
+              <canvas id="laborChart"></canvas>
+            </div>
+          </div>
+
+          <div class="bg-stone-50 rounded-xl border border-[#E2DFD7] p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <h3 class="font-bold text-[#121417] text-base">B. ASİGM Suç Endeksi (2016=100) ve Yaş Profili</h3>
+                <select id="crime-view-select" onchange="updateCrimeChart()" class="text-xs font-semibold bg-white border border-stone-300 rounded-lg px-2.5 py-1.5 text-slate-800">
+                  <option value="index2025">2025 Suç İkamesi Endeksi (2016 = 100)</option>
+                  <option value="files_trend">Dolandırıcılık Savcılık vs. Mahkeme Seyri</option>
+                  <option value="age_prison">Cezaevine Giren Hükümlü Yaş Dağılımı</option>
+                </select>
+              </div>
+              <p id="crime-chart-desc" class="text-xs text-slate-600 mb-4">
+                2016 baz yılına göre 2025'te sahtecilik 72–77 endeksine gerilerken ve fiziksel hırsızlık -%32 düşerken, dolandırıcılık mahkeme dosyaları 536'ya, TCK m.191 savcılık dosyaları 373'e sıçramıştır.
+              </p>
+            </div>
+            <div class="chart-container">
+              <canvas id="crimeChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-[#E2DFD7]">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-[#121417]">Resmî Veri Tabloları (TÜİK & ASİGM / CTE)</h3>
+              <p class="text-xs text-slate-500">Not: ASİGM yayınlarında TCK m.157 ve m.158 toplulaştırılmış (TCK 157–159) olarak raporlanmaktadır.</p>
+            </div>
+            <div class="inline-flex rounded-lg border border-stone-300 p-1 bg-stone-100 self-start">
+              <button onclick="switchDataTable('tuik')" id="tbl-btn-tuik" class="px-3 py-1 rounded-md text-xs font-semibold bg-[#1E3A5F] text-white transition">
+                TÜİK İşgücü & Ücret (2010–2026)
+              </button>
+              <button onclick="switchDataTable('asigm')" id="tbl-btn-asigm" class="px-3 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-[#121417] transition">
+                ASİGM & CTE Adli Veriler (2016–2025)
+              </button>
+            </div>
+          </div>
+          <div class="overflow-x-auto rounded-xl border border-[#E2DFD7]">
+            <table id="official-data-table" class="min-w-full divide-y divide-stone-200 text-xs text-left"></table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="kuram-deney" class="space-y-6">
+      <div class="bg-white rounded-2xl border border-[#E2DFD7] p-6 sm:p-8 shadow-sm">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#8B1E3F]">Bölüm 4 • Kuramsal Mekanizma ve Türkiye Saha/Anket Deneyleri</span>
+        <h2 class="font-serif-title text-xl sm:text-2xl font-bold text-[#121417] mt-1 mb-3">
+          Siyasal Kutuplaşma Seçmenin Liyakat ve Denetim Aşınmasına Toleransını Nasıl Artırır?
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-6">
+          Svolik (2019, 2020) ve Graham &amp; Svolik (2020) modelleri, yüksek kutuplaşma altında seçmenlerin kendi partizan bloklarını cezalandırmayı rakip bloka iktidarı devretmekten daha maliyetli görerek <strong>"koşullu demokratlara"</strong> dönüştüğünü gösterir. Egorov &amp; Sonin'in (2011) <em>sadakat–yetkinlik ödünleşimi</em> ve Rothstein'ın (2011) <em>tarafsızlık temelli hükümet kalitesi</em> kuramlarıyla birleşen bu mekanizma, 2018–2026 döneminde doğrudan Türkiye verileri üzerinde dört özgün deneysel/yarı-deneysel çalışmayla test edilmiştir.
+        </p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 bg-[#1E3A5F] text-white rounded-xl p-5 sm:p-6 flex flex-col justify-between">
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-xs font-semibold mb-3">
+                ⚡ İnteraktif Model Simülatörü: Svolik (2023)
+              </div>
+              <h3 class="text-base sm:text-lg font-bold mb-2">Kutuplaşma – Kurumsal İhlal Ödünleşimi</h3>
+              <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                Svolik'in uzamsal fayda denkleminde <span class="font-mono text-amber-300">U_i(j) = -α_i(x_i - x_j)² - δ_i·D_j</span>, iktidar adayı kurumsal norm ihlali yaptığında (<span class="font-mono">D_1=1</span>) kararsız seçmen kayma eşiği <span class="font-mono text-teal-300">δ_i / [2·α_i·(x_1 - x_2)]</span> formülüyle belirlenir. Parametreleri değiştirerek cezalandırma kapasitesini test edin:
+              </p>
+
+              <div class="space-y-4 text-xs">
+                <div>
+                  <div class="flex justify-between mb-1">
+                    <span class="text-slate-300">Siyasal Kutuplaşma Mesafesi |x₁ - x₂|:</span>
+                    <span id="sim-pol-val" class="font-bold text-amber-300">0.80 (Yüksek)</span>
+                  </div>
+                  <input id="sim-pol" type="range" min="0.2" max="1.0" step="0.05" value="0.80" oninput="runSvolikSim()" class="w-full accent-amber-400">
+                </div>
+                <div>
+                  <div class="flex justify-between mb-1">
+                    <span class="text-slate-300">Partizan Çıkar / Kimlik Ağırlığı (α):</span>
+                    <span id="sim-alpha-val" class="font-bold text-amber-300">1.50 (Güçlü)</span>
+                  </div>
+                  <input id="sim-alpha" type="range" min="0.5" max="2.5" step="0.1" value="1.50" oninput="runSvolikSim()" class="w-full accent-amber-400">
+                </div>
+                <div>
+                  <div class="flex justify-between mb-1">
+                    <span class="text-slate-300">Kurumsal Norm / Liyakat Duyarlılığı (δ):</span>
+                    <span id="sim-delta-val" class="font-bold text-teal-300">0.30</span>
+                  </div>
+                  <input id="sim-delta" type="range" min="0.1" max="0.8" step="0.05" value="0.30" oninput="runSvolikSim()" class="w-full accent-teal-400">
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-slate-700 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs text-slate-400">Kararsız Seçmen Kayma Eşiği:</span>
+                <span id="sim-threshold" class="text-lg font-extrabold text-white">%12,5</span>
+              </div>
+              <div class="w-full bg-slate-800 rounded-full h-2.5 overflow-hidden">
+                <div id="sim-bar" class="bg-amber-400 h-2.5 rounded-full transition-all duration-300" style="width: 25%"></div>
+              </div>
+              <p id="sim-verdict" class="text-xs text-slate-300 leading-relaxed pt-1">
+                Yüksek kutuplaşma nedeniyle iktidar seçmeninin sandıkta rakip partiye oy değiştirme oranı çok düşüktür; tepki daha çok sandığa gitmeme (abstention) biçiminde ortaya çıkar.
+              </p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-4">
+            <h3 class="font-bold text-[#121417] text-base">Türkiye Verileriyle Doğrudan Test Edilen 4 Hakemli Çalışma</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5" id="turkish-experiments-grid"></div>
+          </div>
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-[#E2DFD7] grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
+          <div class="lg:col-span-2">
+            <div class="chart-container">
+              <canvas id="institutionalChart"></canvas>
+            </div>
+          </div>
+          <div class="bg-stone-50 rounded-xl border border-[#E2DFD7] p-5 space-y-3">
+            <h4 class="font-bold text-[#121417] text-sm">🏛️ Makro-Kurumsal Aşınma ve Gençlik Algısı</h4>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              V-Dem verilerine göre Türkiye'nin Liberal Demokrasi Endeksi 2010'daki <strong>0,36</strong> düzeyinden 2020'lerde <strong>0,11</strong>'e gerilerken, TÜİK Yaşam Memnuniyeti Araştırması'nda yasaların herkese tarafsız uygulanmadığını düşünenlerin oranı <strong>%46,4</strong> ile 2008 sonrası zirveye çıkmıştır.
+            </p>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Rothstein'ın (2011) öngördüğü biçimde <em>"çıktı tarafsızlığı"</em> zayıfladığında, FES 2024 Gençlik Araştırması'nda gençlerin <strong>%58'i</strong> iş bulmak için torpili şart görmekte ve <strong>%49,4'ü</strong> gelecekten umutsuzluk bildirmektedir.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="karsilastirma" class="space-y-6">
+      <div class="bg-white rounded-2xl border border-[#E2DFD7] p-6 sm:p-8 shadow-sm">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#8B1E3F]">Bölüm 5 • Rakip Açıklamaların Testi ve Uluslararası Karşılaştırma</span>
+        <h2 class="font-serif-title text-xl sm:text-2xl font-bold text-[#121417] mt-1 mb-3">
+          Kiralık Hesap Patlamasında (a) Kurumsal Güven, (b) Enflasyon ve (c) Teknolojik Arzın Payı
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-6">
+          Genç kuşakta hızlı/kayıtdışı kazanç arayışı ve hesap kullandırma (<em>money muling</em>) vakalarındaki artışı açıklayan üç rakip mekanizmanın göreli ağırlığını aşağıdan inceleyebilir ve Türkiye'yi Birleşik Krallık, Avrupa Birliği (AB-27) ve Brezilya verileriyle karşılaştırabilirsiniz.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+          <div class="rounded-xl border border-[#E2DFD7] bg-stone-50 p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2 py-0.5 rounded text-xs font-bold bg-slate-200 text-slate-800">HIPOTEZ (A)</span>
+                <span class="text-xs font-semibold text-[#8B1E3F]">Kolaylaştırıcı Koşul</span>
+              </div>
+              <h3 class="font-bold text-[#121417] text-base mb-2">Kurumsal Güven &amp; Liyakat Algısı</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Messner &amp; Rosenfeld'in <em>Kurumsal Anomi Kuramı</em> uyarınca, torpil algısı (%58–%65) ve yargı güvensizliği (%46,2) gençlerin formel kariyer sözleşmesine bağlılığını ve normatif direncini zayıflatır. Ancak yüksek kurumsal güvene sahip BK ve AB'de de genç katır oranının %61–%65 olması, bunun tek başına ayırt edici tetikleyici olmadığını kanıtlar.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-[#E2DFD7] text-xs font-semibold text-slate-700">
+              Rolü: Normatif Eşiği Düşüren Yapısal Zemin
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-amber-200 bg-amber-50/40 p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2 py-0.5 rounded text-xs font-bold bg-amber-200 text-amber-900">HIPOTEZ (B)</span>
+                <span class="text-xs font-semibold text-amber-800">Fırsat Maliyeti Kanalı</span>
+              </div>
+              <h3 class="font-bold text-[#121417] text-base mb-2">Enflasyon &amp; Reel Ücret Erimesi</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Türkiye 26 İBBS-2 bölgesi Panel ARDL (2011–2020) modeli, <strong>enflasyonun</strong> dolandırıcılığı kısa ve uzun dönemde anlamlı biçimde artırdığını; buna karşılık vasıfsız işsizliğin negatif etkili olduğunu gösterir. Üniversite ücret priminin %60'a düşmesi diplomalı ve finansal okuryazar gençlerin yasal fırsat maliyetini eritmiştir.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-amber-200 text-xs font-semibold text-amber-900">
+              Rolü: Genç Hesap Arz Esnekliğini Büyüten Şok
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-rose-200 bg-rose-50/40 p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2 py-0.5 rounded text-xs font-bold bg-rose-200 text-rose-900">HIPOTEZ (C)</span>
+                <span class="text-xs font-semibold text-rose-800">Birincil Tetikleyici</span>
+              </div>
+              <h3 class="font-bold text-[#121417] text-base mb-2">Dijital Bankacılık &amp; Fintek Arz Etkisi</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Ocak 2021 TCMB <strong>FAST</strong> (5,4 milyar işlem, 43,23 trilyon TL) ve Mayıs 2021 BDDK <strong>uzaktan hesap açılışı</strong> düzenlemesi fon katmanlaştırma maliyetini sıfıra yaklaştırmıştır. TCK m.158'in uzlaştırma dışı kalmasıyla birleşen bu küresel altyapı şoku (BK FPS, AB SEPA Instant, Brezilya Pix), 2021'deki +%37,2 savcılık sıçramasının ana nedenidir.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-rose-200 text-xs font-semibold text-rose-900">
+              Rolü: Zamanlamayı Belirleyen Ana Dışsal Şok
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center mb-8">
+          <div class="lg:col-span-7">
+            <div class="chart-container">
+              <canvas id="internationalChart"></canvas>
+            </div>
+          </div>
+          <div class="lg:col-span-5 bg-stone-50 rounded-xl border border-[#E2DFD7] p-5 space-y-3">
+            <h4 class="font-bold text-[#121417] text-sm">🌐 Uluslararası Karşılaştırma Bulgusu</h4>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Grafik, Türkiye (%31,0 OECD 18–24 NEET) ile Birleşik Krallık (%16,0) ve AB-27 (%11,0) arasında genç NEET oranlarında büyük uçurum bulunmasına karşın, tespit edilen <strong>para katırlarının (&lt;30/34 yaş) genç kuşağa yığılma oranının tüm ülkelerde %61–%65 bandında</strong> kesiştiğini göstermektedir.
+            </p>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              <strong>Brezilya–Türkiye Paralelliği:</strong> Brezilya'da Pix sistemi (Kasım 2020) sonrası 2025'te 995.744 kiralık hesap (<em>conta laranja</em>) açılmış; bunların %63,75'inin 18–34 yaş gençlere ve %62,95'inin ≤2 asgari ücretli düşük gelirli kesime ait olduğu saptanmıştır.
+            </p>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-[#E2DFD7]">
+          <table class="min-w-full divide-y divide-stone-200 text-xs text-left">
+            <thead class="bg-[#1E3A5F] text-white">
+              <tr>
+                <th class="px-4 py-3 font-semibold">Ülke / Bölge</th>
+                <th class="px-4 py-3 font-semibold">Genç NEET Oranı</th>
+                <th class="px-4 py-3 font-semibold">Anlık Ödeme Altyapısı</th>
+                <th class="px-4 py-3 font-semibold">Para Katırı / Kiralık Hesap Hacmi</th>
+                <th class="px-4 py-3 font-semibold">Genç &amp; Gelir Profili</th>
+                <th class="px-4 py-3 font-semibold">Düzenleyici &amp; Yargısal Müdahale</th>
+              </tr>
+            </thead>
+            <tbody id="international-table-body" class="divide-y divide-stone-200 bg-white"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-[#1E3A5F] text-slate-400 py-8 mt-12 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs">
+      <div>
+        <p class="text-slate-200 font-semibold">Kaynak ve Metodoloji Notu</p>
+        <p class="mt-1 max-w-2xl">
+          Veriler TÜİK (HİA, Kazanç Yapısı, YMA, İstatistiklerle Gençlik), Adalet Bakanlığı ASİGM &amp; CTE (2016–2025), TCMB FAST Bültenleri, OECD (Education at a Glance 2025–2026), Eurostat, V-Dem, WVS, UK FCA/Cifas, Europol EMMA ve Brezilya BCB/Quod raporlarından derlenmiştir.
+        </p>
+      </div>
+      <div class="text-slate-400 shrink-0">
+        Veri Kesiti: Kasım 2026
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const architectureData = {
+      empirical: [
+        {
+          step: 'KATMAN 1 • BİRİNCİL TETİKLEYİCİ (DIŞSAL ARZ ŞOKU)',
+          title: 'Teknolojik Ödeme Devrimi + Yargısal Dosya Çarpanı',
+          badge: 'Doğrudan Yapısal Nedensellik',
+          badgeColor: 'bg-rose-100 text-rose-800',
+          desc: 'Ocak 2021 TCMB FAST (7/24 anlık transfer; 2025 itibarıyla 5,4 milyar işlem, 43,23 trilyon TL) ve Mayıs 2021 BDDK uzaktan hesap açılışı düzenlemesi fon katmanlaştırma maliyetini sıfıra yaklaştırmıştır. TCK m.158’in uzlaştırma dışı olması her mağdur işlemini ayrı davaya çevirmiştir.',
+          evidence: 'Kanıt: Savcılık dolandırıcılık dosyaları CAGR 2016–2020’de %6,6 iken 2020–2025’te %16,1’e (mahkemelerde %32,7’ye) sıçradı; aynı dalga BK (FPS) ve Brezilya’da (Pix) yaşandı.'
+        },
+        {
+          step: 'KATMAN 2 • NORMATİF VE KURUMSAL ZEMİN (KOLAYLAŞTIRICI KOŞUL)',
+          title: 'Siyasal Kutuplaşma → Liyakat Aşınması → Kurumsal Anomi',
+          badge: 'Deneysel Olarak Doğrulanmış',
+          badgeColor: 'bg-teal-100 text-[#1E3A5F]',
+          desc: 'Yüksek duygusal kutuplaşma seçmeni "koşullu demokrata" dönüştürerek grup içi kayırmacılığa (β=0,24) tolerans üretir (Svolik 2023; Irmak vd. 2026). Rothstein’ın çıktı tarafsızlığı aşındığında gençlerde formel eğitim-istihdam sözleşmesine güven kırılır.',
+          evidence: 'Kanıt: V-Dem Liberal Demokrasi 0,36 → 0,11; yasaların tarafsız uygulanmadığı algısı %46,4; FES 2024 Gençlik Araştırması’nda torpil şart diyenler %58.'
+        },
+        {
+          step: 'KATMAN 3 • İKTİSADİ FIRSAT MALİYETİ KANALI (ETKİLEŞİMLİ HIZLANDIRICI)',
+          title: 'Yüksek Enflasyon + Yükseköğretim Ücret Primi Erozyonu',
+          badge: 'Koşullu / Etkileşimli Nedensellik',
+          badgeColor: 'bg-amber-100 text-amber-800',
+          desc: 'Becker (1968) suç ekonomisi modelinde yasal emeğin getirisi eridiğinde yüksek riskli ek gelir araçlarının cazibesi artar. Vasıfsız işsizlikten ziyade finansal okuryazar gençlerin ücret sıkışması kiralık hesap arzını büyütür.',
+          evidence: 'Kanıt: İBBS-2 Panel ARDL modelinde enflasyon dolandırıcılığı anlamlı artırırken işsiz sayısı negatiftir; üniversite/lise ücret çarpanı 2,32x’ten 1,60x’e inmiştir.'
+        }
+      ],
+      popular: [
+        {
+          step: 'POPÜLER VARSAYIM • ADIM 1',
+          title: 'Siyasal Kutuplaşma ve Güvensizlik Doğrudan Suç Üretir',
+          badge: 'Eksik Belirleme (Omitted Variable)',
+          badgeColor: 'bg-stone-200 text-slate-800',
+          desc: 'Popüler söylem, kurumsal güvensizliğin gençleri otomatik olarak yasa dışı finansal işlemlere ittiğini varsayar. Ancak kurumsal güvenin çok daha yüksek olduğu Birleşik Krallık’ta dahi yetişkinlerin %20’si para katırlığını makul bulmakta ve yılda 194 binden fazla katır hesabı kapatılmaktadır.',
+          evidence: 'Ampirik Hata: Teknolojik transfer kanalı (FAST/FPS/Pix) olmadan güvensizlik tek başına 2021 sıçramasını üretemez.'
+        },
+        {
+          step: 'POPÜLER VARSAYIM • ADIM 2',
+          title: 'Artan Genç NEET Oranı Dolandırıcılık Patlamasının Ana Nedenidir',
+          badge: 'Ampirik Olarak Yanlışlandı',
+          badgeColor: 'bg-rose-100 text-rose-800',
+          desc: 'Kamuoyunda işsiz ve okulsuz gençlerin (NEET) kiralık IBAN vakalarını patlattığı iddia edilir. Oysa Türkiye’de 15–24 NEET oranı 2020’deki %28,3 zirvesinden 2025’te %23,3’e gerilerken dolandırıcılık mahkeme davaları +%312 artmıştır.',
+          evidence: 'Ampirik Hata: Bilişim dolandırıcılığı banka hesabı, dijital okuryazarlık ve finansal erişim gerektirir; NEET artışı daha ziyade fiziksel suçlarla ilişkilidir.'
+        },
+        {
+          step: 'POPÜLER VARSAYIM • ADIM 3',
+          title: 'Atıl İşgücü ile Mahkeme Dosyaları Arasındaki Korelasyon Nedenseldir',
+          badge: 'Sahte Korelasyon (Spurious)',
+          badgeColor: 'bg-amber-100 text-amber-800',
+          desc: '2016–2025 grafiklerinin yan yana konmasıyla elde edilen r=0,796 düzey korelasyonu nedensellik sanılmaktadır. Yıllık değişimler (birinci farklar) alındığında korelasyon r=-0,104 (p=0,791) ile tamamen kaybolur.',
+          evidence: 'Ampirik Hata: Ortak zaman trendi arındırılmadan yapılan zaman serisi çıkarımları istatistiksel yanılsama üretir.'
+        }
+      ]
+    };
+
+    const causalityMatrixItems = [
+      {
+        type: 'spurious',
+        tag: 'Eş-Zamanlılık / Ters Zamanlama',
+        tagStyle: 'bg-rose-50 text-rose-700 border-rose-200',
+        title: 'NEET Oranı Değişimi → Dijital Dolandırıcılık (TCK m.158) Artışı',
+        stat: '2020–2025: NEET %28,3 → %23,3 | Mahkeme Dosyası +312%',
+        desc: 'Dolandırıcılık davaları katlanırken 15–24 ve 15–29 NEET oranları düşmüştür. İBBS-2 Panel ARDL modelinde işsiz sayısının dolandırıcılık üzerindeki etkisi negatiftir; bilişim dolandırıcılığı finansal içerilme ve dijital yetkinlik gerektirir.'
+      },
+      {
+        type: 'spurious',
+        tag: 'Ortak Trend Kaynaklı Sahte Korelasyon',
+        tagStyle: 'bg-amber-50 text-amber-800 border-amber-200',
+        title: 'Atıl İşgücü Düzeyi → TCK m.158 Dosya Sayısı (Trend Arındırılmamış)',
+        stat: 'Düzey r = 0,796 (p=0,0059) → Fark Δ r = -0,104 (p=0,791)',
+        desc: 'Her iki seri 2020 sonrası makroekonomik ve teknolojik şoklarla yukarı kaydığı için düzey bazında yüksek korelasyon verir; ancak yıllık değişimler birbirini izlememektedir.'
+      },
+      {
+        type: 'direct',
+        tag: 'Doğrudan Yapısal Nedensellik',
+        tagStyle: 'bg-[#f4f7fb] text-[#1E3A5F] border-[#d6e2f0]',
+        title: 'FAST + Uzaktan Hesap Açılışı + Uzlaştırma İstisnası → Dosya Sıçraması',
+        stat: 'Savcılık CAGR: %6,6 → %16,1 | Mahkeme CAGR: %6,8 → %32,7',
+        desc: 'Ocak/Mayıs 2021 dijital bankacılık reformları fon aktarım maliyetini düşürmüş; TCK m.158’in uzlaştırma dışı kalması her transferi ayrı kamu davasına çevirmiştir. Aynı olgu BK (FPS) ve Brezilya’da (Pix) doğrulanmıştır.'
+      },
+      {
+        type: 'direct',
+        tag: 'Doğrudan Nedensellik (Deneysel)',
+        tagStyle: 'bg-sky-50 text-sky-800 border-sky-200',
+        title: 'Siyasal Kutuplaşma → Liyakat Aşınmasına Tolerans → Güvensizlik',
+        stat: 'Grup içi kayırmacılık β=0,24 | Tarafsızlık kaybı %46,4',
+        desc: 'Svolik (2023), Şaşmaz vd. (2022), Irmak vd. (2026) ve Acemoglu vd. (2024) deneyleri kutuplaşma ve bilgi asimetrisinin kurumsal aşınmayı cezalandırmayı kısıtladığını; gençlerde torpil algısını (%58) yerleştirdiğini gösterir.'
+      },
+      {
+        type: 'conditional',
+        tag: 'Koşullu / Etkileşimli Nedensellik',
+        tagStyle: 'bg-indigo-50 text-indigo-800 border-indigo-200',
+        title: 'Enflasyon + Ücret Primi Erozyonu × Kurumsal Ümitsizlik → Hesap Arzı',
+        stat: 'Üniv/Lise Ücret Çarpanı: 2,32x → 1,60x | Panel ARDL Enflasyon (+)',
+        desc: 'Teknolojik şok küresel altyapıyı yaratmış; ancak Türkiye ve Brezilya’da on binlerce gencin cüzi komisyonlarla hesap kullandırmasını reel ücret erimesi ve liyakat ümitsizliği hızlandırmıştır.'
+      }
+    ];
+
+    const tuikData = [
+      { yil: '2010', neet24: '—', gender: '19,6 / 44,4', neet29: '—', dar: '—', atil: '—', unineet: '—', tufe: '6,40', prim: '2,08x (%108,0)' },
+      { yil: '2014', neet24: '24,9', gender: '—', neet29: '—', dar: '—', atil: '17,4', unineet: '—', tufe: '8,17', prim: '2,32x (%131,5)' },
+      { yil: '2015', neet24: '24,0', gender: '14,3 / 33,8', neet29: '—', dar: '—', atil: '17,1', unineet: '—', tufe: '8,81', prim: '—' },
+      { yil: '2016', neet24: '24,0', gender: '14,6 / 33,5', neet29: '—', dar: '—', atil: '17,6', unineet: '—', tufe: '8,53', prim: '—' },
+      { yil: '2017', neet24: '24,2', gender: '14,6 / 34,0', neet29: '—', dar: '—', atil: '16,8', unineet: '—', tufe: '11,92', prim: '—' },
+      { yil: '2018', neet24: '24,5', gender: '15,6 / 33,6', neet29: '—', dar: '—', atil: '16,5', unineet: '—', tufe: '20,30', prim: '1,92x (%91,9)' },
+      { yil: '2019', neet24: '26,0', gender: '18,3 / 34,0', neet29: '—', dar: '13,7', atil: '19,1', unineet: '—', tufe: '11,84', prim: '—' },
+      { yil: '2020', neet24: '28,3 (28,4)', gender: '21,2 / 35,8', neet29: '32,1', dar: '—', atil: '25,4', unineet: '41,8', tufe: '14,60', prim: '—' },
+      { yil: '2021', neet24: '24,7', gender: '17,5 / 32,4', neet29: '28,4', dar: '—', atil: '24,4', unineet: '36,7', tufe: '36,08', prim: '—' },
+      { yil: '2022', neet24: '24,2', gender: '16,4 / 32,3', neet29: '27,2', dar: '10,4', atil: '21,3', unineet: '33,0', tufe: '64,27', prim: '— (Üniv/İlk: 1,92x)' },
+      { yil: '2023', neet24: '22,5', gender: '15,6 / 29,8', neet29: '25,8', dar: '9,4', atil: '22,8', unineet: '29,2', tufe: '64,77', prim: '1,60x (%60,0)' },
+      { yil: '2024', neet24: '22,9', gender: '16,2 / 30,1', neet29: '25,9', dar: '8,7', atil: '26,7', unineet: '—', tufe: '44,38', prim: '—' },
+      { yil: '2025', neet24: '23,3', gender: '16,3 / 30,9', neet29: '26,3', dar: '8,3', atil: '29,7', unineet: '~33,3', tufe: '30,89', prim: '—' },
+      { yil: '2026', neet24: '—', gender: '—', neet29: '26,3 (Ç1)', dar: '8,4 (Eyl)', atil: '31,5 (Mar)', unineet: '—', tufe: '29,77 (Eki)', prim: '—' }
+    ];
+
+    const asigmData = [
+      { yil: '2016', savci: '196.500 (246,2)', mahkeme: '37.100 (46,5)', oran: '%18,9', supheli: '—', h1824: '20.600 (%12,8)', h2534: '53.331 (%33,0)', cocuk: '—' },
+      { yil: '2017', savci: '218.100 (269,9)', mahkeme: '37.900 (46,9)', oran: '%17,4', supheli: '—', h1824: '27.805 (%14,8)', h2534: '64.324 (%34,3)', cocuk: '—' },
+      { yil: '2018', savci: '243.700 (297,1)', mahkeme: '51.200 (62,5)', oran: '%21,0', supheli: '—', h1824: '29.005 (%13,5)', h2534: '73.564 (%34,2)', cocuk: '—' },
+      { yil: '2019', savci: '249.600 (300,1)', mahkeme: '54.600 (65,6)', oran: '%21,9', supheli: '—', h1824: '26.450 (%12,0)', h2534: '74.431 (%33,8)', cocuk: '—' },
+      { yil: '2020', savci: '253.500 (303,2)', mahkeme: '48.300 (57,7)', oran: '%19,0', supheli: '—', h1824: '22.804 (%11,3)', h2534: '68.157 (%33,7)', cocuk: '—' },
+      { yil: '2021', savci: '347.800 (410,7)', mahkeme: '68.700 (81,1)', oran: '%19,8', supheli: '—', h1824: '28.642 (%10,6)', h2534: '91.378 (%33,8)', cocuk: '134.464' },
+      { yil: '2022', savci: '410.700 (481,6)', mahkeme: '96.200 (112,8)', oran: '%23,4', supheli: '—', h1824: '33.431 (%11,1)', h2534: '103.659 (%34,4)', cocuk: '176.128' },
+      { yil: '2023', savci: '485.380 (568,5)', mahkeme: '119.922 (140,5)', oran: '%24,7', supheli: 'Sanık: 86.939', h1824: '32.529 (%11,0)', h2534: '100.238 (%34,0)', cocuk: '177.174' },
+      { yil: '2024', savci: '534.362 (623,8)', mahkeme: '169.190 (197,5)', oran: '%31,7', supheli: 'Şüpheli: 609.144 / Sanık: 113.480', h1824: '—', h2534: '—', cocuk: '188.926' },
+      { yil: '2025', savci: '534.491 (620,8)', mahkeme: '199.051 (231,2)', oran: '%37,2', supheli: 'Şüpheli: 694.546 / Sanık: 126.746', h1824: '—', h2534: '—', cocuk: '186.256' }
+    ];
+
+    const turkishExperiments = [
+      {
+        author: 'Svolik (2023)',
+        method: '2019 İstanbul Seçim İptali Doğal Deneyi + Aday Seçimi Anket Deneyi',
+        finding: 'İptal kararına rağmen iktidar seçmeninin %45’i oyunu korudu; toplam seçmenin yalnızca %1–%2’si doğrudan aday değiştirdi. Kutuplaşma nedeniyle iktidar seçmeninin tepkisi rakibe oy vermek yerine sandığa gitmeme (disengagement) kanalından işledi.'
+      },
+      {
+        author: 'Şaşmaz, Yağcı & Ziblatt (2022)',
+        method: 'Cumhurbaşkanlığı Sistemi Yürütme Denetimi Anket Deneyi',
+        finding: 'Hem iktidar hem muhalefet seçmenleri fren-denge mekanizmalarını ilkesel değil araçsal değerlendirdi; adayların kazanma olasılığı manipüle edildiğinde seçmenlerin en az %10’u denetimsiz yürütme yetkisine desteğini fırsatçı biçimde değiştirdi.'
+      },
+      {
+        author: 'Irmak, Söylemez-Karakoç & Aytaç (2026)',
+        method: 'Ulusal Temsili Yüz Yüze Tarama (N=2.096) & GAM Modeli',
+        finding: 'Duygusal kutuplaşma ile kurumsal norm ihlallerine tolerans tüm ölçek boyunca doğrusal ve pozitiftir. Kendi grubuna ayrıcalık sağlama (in-party favoritism, β=0,24) toleransı, karşı grubu kısıtlamanın (β=0,12) iki katıdır.'
+      },
+      {
+        author: 'Acemoglu, Aksoy, Baysan, Molina & Zeki (2024)',
+        method: 'İzmir 880.000 Seçmenli Kapı-Kapı Saha Deneyi + Çevrimiçi Deney',
+        finding: 'Kurumsal kalite ve medya özgürlüğü gerilemesine dair V-Dem verileri partizan olmayan sivil görevlilerce aktarıldığında seçmen inançları güncellendi ve muhalefet oyu çevrimiçi deneyde +3,7 puan, sandıkta +2,4 puan arttı.'
+      }
+    ];
+
+    const internationalRows = [
+      {
+        country: 'Türkiye',
+        neet: '%23,3 (15–24)<br>%31,0 (18–24 OECD)',
+        infra: 'TCMB FAST (Ocak 2021; 5,4 milyar işlem, 43,23T TL) + Uzaktan Hesap + E-Para/Kripto',
+        volume: '534.491 yeni savcılık dosyası (694.546 şüpheli); 199.051 mahkeme dosyası (+%436)',
+        profile: 'Yoğun öğrenci/genç ağırlığı; tüm cezaevi girişlerinin %45,4’ü 35 yaş altı',
+        policy: '7571 SK (Asliye Ceza devri, Ara 2025); 7589 SK TCK m.158/4 (1/2 indirim, Tem 2026); MASAK rehberleri'
+      },
+      {
+        country: 'Birleşik Krallık',
+        neet: '%13,3 (16–24, 2025)<br>%16,0 (18–24)',
+        infra: 'Faster Payments (FPS) + Fintek / Mobil Bankacılık',
+        volume: 'FCA: 25 kurumda 21 ayda 194.084 kapatılan katır hesabı; Cifas: 34.000+ vaka (+%70 2026 İY); £576,4M APP zararı',
+        profile: '%61–%65’i 30 yaş altı (%19–%23’ü 21 yaş altı; %43’ü 21–30 yaş)',
+        policy: 'Ekim 2024 zorunlu APP geri ödeme rejimi (PSR); Cifas NFD finansal dışlama kaydı; okul müfredatı eğitimi'
+      },
+      {
+        country: 'Avrupa Birliği (AB-27)',
+        neet: '%11,0 (15–29, 2025)<br>(Aralık: %5,3 – %19,2)',
+        infra: 'SEPA Instant + E-Para Kuruluşları + Kripto (EEA ödeme dolandırıcılığı: €4,2 milyar)',
+        volume: 'Europol EMMA 7–9 operasyonları: 18.351 (2021), 8.755 (2022), 10.759 (2023) tespit edilen katır',
+        profile: 'Öğrenciler, 35 yaş altı gençler, genç işsizler ve yeni göçmenler (İrlanda çekirdek yaş 18–24)',
+        policy: 'AMLR (AB) 2024/1624 uyumu; EBA ödeme dolandırıcılığı denetimi; sınır aşan EMMA operasyonları'
+      },
+      {
+        country: 'Brezilya (Latin Amerika)',
+        neet: '%22,0–%24,0 (18–24)<br>(Kadın %29, Erkek %19)',
+        infra: 'BCB Pix anlık ödeme sistemi (Kasım 2020) + Uygulama tabanlı dijital bankalar',
+        volume: 'Quod: 2025’te günde 2.700, yılda 995.744 kiralık hesap (+%11,3); BCB Pix zararı: R$ 4,9 milyar (+%70)',
+        profile: '%63,75’i 18–34 yaş grubunda; %62,95’i ≤2 asgari ücretli düşük gelirli ve kayıtdışı çalışan',
+        policy: 'MED 2.0 çoklu hesap zinciri takibi (Şubat 2026 zorunlu); BCB 518 hesap kapatma kararı; PL 1.633/2026'
+      }
+    ];
+
+    function wrapLabel(label) {
+      if (typeof label !== 'string' || label.length <= 16) return label;
+      const words = label.split(' ');
+      const lines = [];
+      let current = '';
+      words.forEach(w => {
+        if ((current + ' ' + w).trim().length <= 16) {
+          current = (current + ' ' + w).trim();
+        } else {
+          if (current) lines.push(current);
+          current = w;
+        }
+      });
+      if (current) lines.push(current);
+      return lines;
+    }
+
+    function switchArchitectureMode(mode) {
+      const btnEmp = document.getElementById('btn-model-empirical');
+      const btnPop = document.getElementById('btn-model-popular');
+      if (mode === 'empirical') {
+        btnEmp.className = 'px-3 py-1.5 rounded-md text-xs font-semibold bg-[#1E3A5F] text-white transition';
+        btnPop.className = 'px-3 py-1.5 rounded-md text-xs font-semibold text-slate-600 hover:text-[#121417] transition';
+      } else {
+        btnPop.className = 'px-3 py-1.5 rounded-md text-xs font-semibold bg-rose-700 text-white transition';
+        btnEmp.className = 'px-3 py-1.5 rounded-md text-xs font-semibold text-slate-600 hover:text-[#121417] transition';
+      }
+
+      const container = document.getElementById('architecture-container');
+      const layers = architectureData[mode];
+      container.innerHTML = layers.map((item, idx) => `
+        <div class="rounded-xl border ${mode === 'empirical' ? 'border-[#E2DFD7] bg-stone-50/70' : 'border-rose-200 bg-rose-50/30'} p-5 transition">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-extrabold tracking-wide text-slate-500">${item.step}</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${item.badgeColor}">${item.badge}</span>
+          </div>
+          <h4 class="text-base font-bold text-[#121417] mb-1.5">${item.title}</h4>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-2.5">${item.desc}</p>
+          <div class="text-xs font-medium text-slate-800 bg-white border border-[#E2DFD7] rounded-lg px-3 py-2">
+            ${item.evidence}
+          </div>
+        </div>
+        ${idx < layers.length - 1 ? '<div class="text-center text-slate-400 font-bold text-sm leading-none">⬇</div>' : ''}
+      `).join('');
+    }
+
+    function renderCausalityMatrix(filter = 'all') {
+      const grid = document.getElementById('causality-matrix-grid');
+      const filtered = filter === 'all' ? causalityMatrixItems : causalityMatrixItems.filter(i => i.type === filter);
+      grid.innerHTML = filtered.map(item => `
+        <div class="rounded-xl border border-[#E2DFD7] bg-stone-50 p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold border ${item.tagStyle}">${item.tag}</span>
+            </div>
+            <h4 class="font-bold text-[#121417] text-sm mb-1.5">${item.title}</h4>
+            <p class="text-xs text-slate-600 leading-relaxed mb-3">${item.desc}</p>
+          </div>
+          <div class="text-xs font-mono font-semibold text-slate-800 bg-white px-2.5 py-1.5 rounded border border-[#E2DFD7]">
+            ${item.stat}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterMatrix(filter) {
+      document.querySelectorAll('.matrix-filter').forEach(btn => {
+        if (btn.dataset.filter === filter) {
+          btn.className = 'matrix-filter px-2.5 py-1 rounded bg-[#1E3A5F] text-white font-medium';
+        } else {
+          btn.className = 'matrix-filter px-2.5 py-1 rounded bg-stone-100 text-slate-700 hover:bg-stone-200 font-medium';
+        }
+      });
+      renderCausalityMatrix(filter);
+    }
+
+    let spuriousChartInstance = null;
+    const years16_25 = ['2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025'];
+    const atil16_25 = [17.6, 16.8, 16.5, 19.1, 25.4, 24.4, 21.3, 22.8, 26.7, 29.7];
+    const mahkeme16_25 = [37.1, 37.9, 51.2, 54.6, 48.3, 68.7, 96.2, 119.9, 169.2, 199.1];
+    const neet16_25 = [24.0, 24.2, 24.5, 26.0, 28.3, 24.7, 24.2, 22.5, 22.9, 23.3];
+
+    const years17_25 = ['2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025'];
+    const deltaAtil = [-0.8, -0.3, 2.6, 6.3, -1.0, -3.1, 1.5, 3.9, 3.0];
+    const deltaMahkemePct = [2.2, 35.1, 6.6, -11.5, 42.2, 40.0, 24.7, 41.1, 17.6];
+
+    function updateSpuriousChart(mode) {
+      ['levels', 'diffs', 'neet_divergence'].forEach(m => {
+        const b = document.getElementById('spurious-btn-' + m);
+        b.className = m === mode
+          ? 'px-3 py-1.5 rounded-lg text-xs font-semibold border tab-active transition'
+          : 'px-3 py-1.5 rounded-lg text-xs font-semibold border tab-inactive transition';
+      });
+
+      const badge = document.getElementById('spurious-badge');
+      const exp = document.getElementById('spurious-explanation');
+      const ctx = document.getElementById('spuriousChart').getContext('2d');
+      if (spuriousChartInstance) spuriousChartInstance.destroy();
+
+      if (mode === 'levels') {
+        badge.textContent = 'Düzey Korelasyonu: Savcılık r = 0,779 (p=0,0079) | Mahkeme r = 0,796 (p=0,0059)';
+        badge.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200';
+        exp.innerHTML = `
+          <h4 class="font-bold text-[#121417] text-sm">📊 Düzey (Level) Görünümü: Yanıltıcı Paralellik</h4>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Trend arındırılmamış ham serilerde atıl işgücü (%) ve dolandırıcılık mahkeme dosyaları (bin) birlikte yükseliyor görünür. Popüler yorumcular bu grafiğe bakarak doğrudan nedensellik iddia etmektedir.
+          </p>
+          <div class="p-3 rounded-lg bg-white border border-[#E2DFD7] text-xs text-slate-700 space-y-1">
+            <div><strong>• Düzey Korelasyonu (Mahkeme):</strong> r = 0,796 (p = 0,0059)</div>
+            <div><strong>• Sorun:</strong> İki seri de ortak zaman trendine ve 2020 sonrası yapısal kırılmaya tabidir.</div>
+          </div>`;
+
+        spuriousChartInstance = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels: years16_25,
+            datasets: [
+              {
+                label: 'Mahkeme Dosyası (Bin)',
+                data: mahkeme16_25,
+                borderColor: '#8B1E3F',
+                backgroundColor: 'rgba(190, 18, 60, 0.1)',
+                yAxisID: 'y',
+                tension: 0.3,
+                borderWidth: 2.5,
+                fill: true
+              },
+              {
+                label: '15+ Atıl İşgücü (%)',
+                data: atil16_25,
+                borderColor: '#1E3A5F',
+                backgroundColor: '#1E3A5F',
+                yAxisID: 'y1',
+                tension: 0.3,
+                borderWidth: 2.5,
+                borderDash: [5, 4]
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            scales: {
+              y: { type: 'linear', position: 'left', title: { display: true, text: 'Mahkeme Dosyası (Bin)' } },
+              y1: { type: 'linear', position: 'right', grid: { drawOnChartArea: false }, title: { display: true, text: 'Atıl İşgücü (%)' }, min: 10, max: 35 }
+            }
+          }
+        });
+      } else if (mode === 'diffs') {
+        badge.textContent = 'Birinci Fark Δ Korelasyonu: Savcılık r = -0,535 (p=0,138) | Mahkeme r = -0,104 (p=0,791)';
+        badge.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-[#f4f7fb] text-[#1E3A5F] border border-[#d6e2f0]';
+        exp.innerHTML = `
+          <h4 class="font-bold text-[#121417] text-sm">🔬 Trend Arındırılmış (Δ) Test: Korelasyon Sıfırlanıyor</h4>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Yıllık değişimlere (Δ) bakıldığında, 2021 ve 2022 yıllarında atıl işgücü <strong>gerilerken</strong> (-1,0 ve -3,1 puan) mahkeme dolandırıcılık dosyaları <strong>+%42,2 ve +%40,0 sıçramıştır</strong>.
+          </p>
+          <div class="p-3 rounded-lg bg-white border border-[#E2DFD7] text-xs text-slate-700 space-y-1">
+            <div><strong>• Mahkeme Δ Korelasyonu:</strong> r = -0,104 (p = 0,791 — tamamen anlamsız)</div>
+            <div><strong>• Gerçek Tetikleyici:</strong> Ocak 2021 FAST ve Mayıs 2021 uzaktan hesap açılışı.</div>
+          </div>`;
+
+        spuriousChartInstance = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: years17_25,
+            datasets: [
+              {
+                label: 'Mahkeme Dosyası Yıllık Artış (%)',
+                data: deltaMahkemePct,
+                backgroundColor: '#8B1E3F',
+                yAxisID: 'y',
+                borderRadius: 4
+              },
+              {
+                label: 'Atıl İşgücü Yıllık Değişim (Puan Δ)',
+                data: deltaAtil,
+                type: 'line',
+                borderColor: '#1E3A5F',
+                backgroundColor: '#1E3A5F',
+                yAxisID: 'y1',
+                borderWidth: 2.5,
+                tension: 0.2
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            scales: {
+              y: { type: 'linear', position: 'left', title: { display: true, text: 'Dosya Artış Hızı (%)' } },
+              y1: { type: 'linear', position: 'right', grid: { drawOnChartArea: false }, title: { display: true, text: 'Atıl İşgücü Değişim (Puan)' } }
+            }
+          }
+        });
+      } else {
+        badge.textContent = '2020–2025 Ayrışması: NEET -5,0 Puan Gerilerken Mahkeme Dosyaları +%312 Arttı';
+        badge.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-800 border border-rose-200';
+        exp.innerHTML = `
+          <h4 class="font-bold text-[#121417] text-sm">📉 NEET vs. Dolandırıcılık Ters Yönlü Seyri</h4>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            15–24 yaş NEET oranı pandemi yılı 2020'de %28,3 ile zirve yaptıktan sonra 2021–2025 döneminde %22,5–%23,3 bandına inmiştir. Buna karşın adli dolandırıcılık dosyaları asıl üstel patlamasını tam bu gerileme döneminde yaşamıştır.
+          </p>
+          <div class="p-3 rounded-lg bg-white border border-[#E2DFD7] text-xs text-slate-700 space-y-1">
+            <div><strong>• 2020–2025 NEET:</strong> %28,3 → %23,3 (-5,0 puan)</div>
+            <div><strong>• 2020–2025 Mahkeme:</strong> 48.300 → 199.051 (+%312)</div>
+          </div>`;
+
+        spuriousChartInstance = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels: years16_25,
+            datasets: [
+              {
+                label: 'Mahkeme Dosyası (Bin)',
+                data: mahkeme16_25,
+                borderColor: '#8B1E3F',
+                yAxisID: 'y',
+                borderWidth: 2.5,
+                tension: 0.3
+              },
+              {
+                label: '15–24 Yaş NEET Oranı (%)',
+                data: neet16_25,
+                borderColor: '#0369A1',
+                backgroundColor: 'rgba(3, 105, 161, 0.1)',
+                yAxisID: 'y1',
+                borderWidth: 2.5,
+                tension: 0.3,
+                fill: true
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            scales: {
+              y: { type: 'linear', position: 'left', title: { display: true, text: 'Mahkeme Dosyası (Bin)' } },
+              y1: { type: 'linear', position: 'right', grid: { drawOnChartArea: false }, title: { display: true, text: '15–24 NEET (%)' }, min: 18, max: 32 }
+            }
+          }
+        });
+      }
+    }
+
+    let laborChartInstance = null;
+    function updateLaborChart() {
+      const mode = document.getElementById('labor-view-select').value;
+      const desc = document.getElementById('labor-chart-desc');
+      const ctx = document.getElementById('laborChart').getContext('2d');
+      if (laborChartInstance) laborChartInstance.destroy();
+
+      if (mode === 'overview') {
+        desc.textContent = 'Dar tanımlı manşet işsizlik %8,3–%8,4 bandına gerilerken, zamana bağlı eksik istihdam ve potansiyel işgücünü içeren atıl işgücü oranı Mart 2026’da %31,5 ile tarihi zirveye ulaşmıştır.';
+        laborChartInstance = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels: ['2014', '2015', '2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026*'],
+            datasets: [
+              {
+                label: '15+ Atıl İşgücü (%)',
+                data: [17.4, 17.1, 17.6, 16.8, 16.5, 19.1, 25.4, 24.4, 21.3, 22.8, 26.7, 29.7, 31.5],
+                borderColor: '#B45309',
+                backgroundColor: 'rgba(180, 83, 9, 0.1)',
+                borderWidth: 2.5,
+                tension: 0.25,
+                fill: true
+              },
+              {
+                label: '15–24 NEET Toplam (%)',
+                data: [24.9, 24.0, 24.0, 24.2, 24.5, 26.0, 28.3, 24.7, 24.2, 22.5, 22.9, 23.3, null],
+                borderColor: '#1E3A5F',
+                borderWidth: 2.5,
+                tension: 0.25
+              },
+              {
+                label: '15+ Dar İşsizlik (%)',
+                data: [null, null, null, null, null, 13.7, null, null, 10.4, 9.4, 8.7, 8.3, 8.4],
+                borderColor: '#64748B',
+                borderDash: [4, 4],
+                borderWidth: 2,
+                spanGaps: true
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: { y: { min: 5, max: 35, title: { display: true, text: 'Oran (%)' } } }
+          }
+        });
+      } else if (mode === 'gender') {
+        desc.textContent = 'Türkiye’de NEET olgusu ağır bir toplumsal cinsiyet uçurumu taşımaktadır: 2025’te 15–24 yaş genç kadınlarda NEET oranı %30,9 iken erkeklerde %16,3’tür.';
+        laborChartInstance = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: ['2010', '2015', '2017', '2019', '2020', '2021', '2023', '2024', '2025'],
+            datasets: [
+              {
+                label: '15–24 NEET Kadın (%)',
+                data: [44.4, 33.8, 34.0, 34.0, 35.8, 32.4, 29.8, 30.1, 30.9],
+                backgroundColor: '#8B1E3F',
+                borderRadius: 4
+              },
+              {
+                label: '15–24 NEET Erkek (%)',
+                data: [19.6, 14.3, 14.6, 18.3, 21.2, 17.5, 15.6, 16.2, 16.3],
+                backgroundColor: '#0369A1',
+                borderRadius: 4
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: { y: { beginAtZero: true, max: 50, title: { display: true, text: 'NEET Oranı (%)' } } }
+          }
+        });
+      } else {
+        desc.textContent = 'TÜİK Kazanç Yapısı mikro verilerine göre yükseköğretim mezunlarının lise mezunlarına kıyasla brüt ücret çarpanı 2014’teki 2,32 kattan (%131,5 prim) 2023’te 1,60 kata (%60,0 prim) erimiştir.';
+        laborChartInstance = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: ['2010', '2014', '2018', '2023'],
+            datasets: [
+              {
+                label: 'Üniv / Lise Brüt Ücret Çarpanı (Kat)',
+                data: [2.08, 2.32, 1.92, 1.60],
+                backgroundColor: '#1E3A5F',
+                yAxisID: 'y',
+                borderRadius: 6
+              },
+              {
+                label: 'Yıllık TÜFE Enflasyonu (%)',
+                data: [6.40, 8.17, 20.30, 64.77],
+                type: 'line',
+                borderColor: '#8B1E3F',
+                backgroundColor: '#8B1E3F',
+                yAxisID: 'y1',
+                borderWidth: 2.5
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              y: { min: 1.0, max: 2.6, position: 'left', title: { display: true, text: 'Ücret Çarpanı (Kat)' } },
+              y1: { min: 0, max: 75, position: 'right', grid: { drawOnChartArea: false }, title: { display: true, text: 'Enflasyon (%)' } }
+            }
+          }
+        });
+      }
+    }
+
+    let crimeChartInstance = null;
+    function updateCrimeChart() {
+      const mode = document.getElementById('crime-view-select').value;
+      const desc = document.getElementById('crime-chart-desc');
+      const ctx = document.getElementById('crimeChart').getContext('2d');
+      if (crimeChartInstance) crimeChartInstance.destroy();
+
+      if (mode === 'index2025') {
+        desc.textContent = '2016 baz yılına göre 2025’te sahtecilik 72–77 endeksine gerilerken ve fiziksel hırsızlık -%32 düşerken, dolandırıcılık mahkeme dosyaları 536’ya, TCK m.191 savcılık dosyaları 373’e sıçramıştır.';
+        crimeChartInstance = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: ['Dolandırıcılık (TCK 157-159)', 'Uyuşturucu Kullanma (TCK 191)', 'Uyuşturucu Ticareti (TCK 188)', 'Sahtecilik Suçları'].map(wrapLabel),
+            datasets: [
+              {
+                label: 'Savcılık 2025 Endeksi (2016=100)',
+                data: [272, 373, 260, 72],
+                backgroundColor: '#0369A1',
+                borderRadius: 4
+              },
+              {
+                label: 'Ceza Mahkemesi 2025 Endeksi (2016=100)',
+                data: [536, 328, 304, 77],
+                backgroundColor: '#8B1E3F',
+                borderRadius: 4
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: { y: { beginAtZero: true, title: { display: true, text: 'Endeks (2016 = 100)' } } }
+          }
+        });
+      } else if (mode === 'files_trend') {
+        desc.textContent = 'Ceza mahkemesinde açılan yeni davaların savcılık dosyalarına oranı 2020’deki %19,0 düzeyinden 2025’te %37,2’ye yükselmiştir; bu durum uzlaştırma dışı TCK m.158 dosya çarpanını yansıtır.';
+        crimeChartInstance = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: years16_25,
+            datasets: [
+              {
+                label: 'Savcılık Yeni Dosya (Bin)',
+                data: [196.5, 218.1, 243.7, 249.6, 253.5, 347.8, 410.7, 485.4, 534.4, 534.5],
+                backgroundColor: '#E2DFD7',
+                borderRadius: 4
+              },
+              {
+                label: 'Ceza Mahkemesi Yeni Dosya (Bin)',
+                data: mahkeme16_25,
+                backgroundColor: '#8B1E3F',
+                borderRadius: 4
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: { y: { beginAtZero: true, title: { display: true, text: 'Dosya Sayısı (Bin)' } } }
+          }
+        });
+      } else {
+        desc.textContent = 'CTE istatistiklerine göre 2016–2023 döneminde cezaevine giren 18–24 yaş genç hükümlüler +%57,9, 25–34 yaş grubu +%88,0 artmış olup 35 yaş altı grup toplam girişlerin %45,4’ünü oluşturmaktadır.';
+        crimeChartInstance = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels: ['2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023'],
+            datasets: [
+              {
+                label: '25–34 Yaş Hükümlü Girişi (Bin)',
+                data: [53.3, 64.3, 73.6, 74.4, 68.2, 91.4, 103.7, 100.2],
+                borderColor: '#1E3A5F',
+                backgroundColor: 'rgba(30, 41, 59, 0.1)',
+                borderWidth: 2.5,
+                fill: true
+              },
+              {
+                label: '18–24 Yaş Hükümlü Girişi (Bin)',
+                data: [20.6, 27.8, 29.0, 26.5, 22.8, 28.6, 33.4, 32.5],
+                borderColor: '#B45309',
+                borderWidth: 2.5
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: { y: { beginAtZero: true, title: { display: true, text: 'Hükümlü Sayısı (Bin)' } } }
+          }
+        });
+      }
+    }
+
+    function switchDataTable(source) {
+      const btnTuik = document.getElementById('tbl-btn-tuik');
+      const btnAsigm = document.getElementById('tbl-btn-asigm');
+      const table = document.getElementById('official-data-table');
+
+      if (source === 'tuik') {
+        btnTuik.className = 'px-3 py-1 rounded-md text-xs font-semibold bg-[#1E3A5F] text-white transition';
+        btnAsigm.className = 'px-3 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-[#121417] transition';
+        table.innerHTML = `
+          <thead class="bg-[#1E3A5F] text-white">
+            <tr>
+              <th class="px-3 py-2.5">Yıl</th>
+              <th class="px-3 py-2.5">15–24 NEET (%)</th>
+              <th class="px-3 py-2.5">Erkek / Kadın (%)</th>
+              <th class="px-3 py-2.5">15–29 NEET (%)</th>
+              <th class="px-3 py-2.5">15+ Dar İşsizlik (%)</th>
+              <th class="px-3 py-2.5">15+ Atıl İşgücü (%)</th>
+              <th class="px-3 py-2.5">Üniv. NEET (%)</th>
+              <th class="px-3 py-2.5">Yıllık TÜFE (%)</th>
+              <th class="px-3 py-2.5">Üniv/Lise Ücret</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-stone-200 bg-white">
+            ${tuikData.map(r => `
+              <tr class="hover:bg-stone-50">
+                <td class="px-3 py-2 font-bold text-[#121417]">${r.yil}</td>
+                <td class="px-3 py-2 font-semibold text-[#1E3A5F]">${r.neet24}</td>
+                <td class="px-3 py-2 text-slate-600">${r.gender}</td>
+                <td class="px-3 py-2 text-slate-700">${r.neet29}</td>
+                <td class="px-3 py-2 text-slate-600">${r.dar}</td>
+                <td class="px-3 py-2 font-semibold text-amber-800">${r.atil}</td>
+                <td class="px-3 py-2 text-slate-600">${r.unineet}</td>
+                <td class="px-3 py-2 text-slate-700">${r.tufe}</td>
+                <td class="px-3 py-2 font-semibold text-[#121417]">${r.prim}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        `;
+      } else {
+        btnAsigm.className = 'px-3 py-1 rounded-md text-xs font-semibold bg-[#1E3A5F] text-white transition';
+        btnTuik.className = 'px-3 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-[#121417] transition';
+        table.innerHTML = `
+          <thead class="bg-[#1E3A5F] text-white">
+            <tr>
+              <th class="px-3 py-2.5">Yıl</th>
+              <th class="px-3 py-2.5">Savcılık Yeni Dosya (100 Binde)</th>
+              <th class="px-3 py-2.5">Mahkeme Yeni Dosya (100 Binde)</th>
+              <th class="px-3 py-2.5">Mahkeme / Savcılık (%)</th>
+              <th class="px-3 py-2.5">Şüpheli / Sanık</th>
+              <th class="px-3 py-2.5">Hükümlü 18–24 Yaş</th>
+              <th class="px-3 py-2.5">Hükümlü 25–34 Yaş</th>
+              <th class="px-3 py-2.5">Suça Sürüklenen Çocuk</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-stone-200 bg-white">
+            ${asigmData.map(r => `
+              <tr class="hover:bg-stone-50">
+                <td class="px-3 py-2 font-bold text-[#121417]">${r.yil}</td>
+                <td class="px-3 py-2 font-semibold text-sky-800">${r.savci}</td>
+                <td class="px-3 py-2 font-semibold text-rose-800">${r.mahkeme}</td>
+                <td class="px-3 py-2 font-bold text-[#121417]">${r.oran}</td>
+                <td class="px-3 py-2 text-slate-600">${r.supheli}</td>
+                <td class="px-3 py-2 text-slate-700">${r.h1824}</td>
+                <td class="px-3 py-2 text-slate-700">${r.h2534}</td>
+                <td class="px-3 py-2 text-slate-600">${r.cocuk}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        `;
+      }
+    }
+
+    function runSvolikSim() {
+      const pol = parseFloat(document.getElementById('sim-pol').value);
+      const alpha = parseFloat(document.getElementById('sim-alpha').value);
+      const delta = parseFloat(document.getElementById('sim-delta').value);
+
+      document.getElementById('sim-pol-val').textContent = pol.toFixed(2) + (pol >= 0.7 ? ' (Yüksek)' : pol >= 0.45 ? ' (Orta)' : ' (Düşük)');
+      document.getElementById('sim-alpha-val').textContent = alpha.toFixed(2) + (alpha >= 1.4 ? ' (Güçlü)' : ' (Ilımlı)');
+      document.getElementById('sim-delta-val').textContent = delta.toFixed(2);
+
+      const shift = Math.min(100, (delta / (2 * alpha * pol)) * 100);
+      document.getElementById('sim-threshold').textContent = '%' + shift.toFixed(1);
+      document.getElementById('sim-bar').style.width = Math.min(100, shift * 1.5) + '%';
+
+      const verdict = document.getElementById('sim-verdict');
+      if (shift < 15) {
+        verdict.textContent = 'Kritik Kutuplaşma Kıskacı: İktidar seçmeni kurumsal norm ihlalini cezalandırmak için rakip bloka oy vermeyi varoluşsal tehdit görür; sandık denetimi kilitlenir.';
+      } else if (shift < 35) {
+        verdict.textContent = 'Sınırlı Cezalandırma: Siyasi ılımlılar ve kararsız seçmenler kısmen oy değiştirirken, çekirdek seçmen bloğu partizan sadakati kurumsal liyakate tercih eder.';
+      } else {
+        verdict.textContent = 'Kendi Kendini Denetleyen Denge: Düşük kutuplaşma ve yüksek norm duyarlılığı sayesinde seçmenler kurumsal/liyakat aşınmasını sandıkta güçlü biçimde cezalandırır.';
+      }
+    }
+
+    function renderTurkishExperiments() {
+      const grid = document.getElementById('turkish-experiments-grid');
+      grid.innerHTML = turkishExperiments.map(exp => `
+        <div class="rounded-xl border border-[#E2DFD7] bg-stone-50 p-4 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-extrabold text-[#1E3A5F] block mb-1">${exp.author}</span>
+            <h4 class="font-bold text-[#121417] text-xs sm:text-sm mb-2">${exp.method}</h4>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed bg-white p-3 rounded-lg border border-[#E2DFD7]">
+            ${exp.finding}
+          </p>
+        </div>
+      `).join('');
+    }
+
+    function initInstitutionalChart() {
+      const ctx = document.getElementById('institutionalChart').getContext('2d');
+      new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: [
+            'V-Dem Liberal Demokrasi (2010)',
+            'V-Dem Liberal Demokrasi (2020s)',
+            'Yasalar Tarafsız Değil (TÜİK 2024)',
+            'Yargıya Güvensizlik (FES 2024)',
+            'Gelecek Kötü Olacak (FES 2024)',
+            'İş İçin Torpil Şart (FES 2024)'
+          ].map(wrapLabel),
+          datasets: [{
+            label: 'Gösterge Değeri (% veya 0–100 Ölçek)',
+            data: [36.0, 11.0, 46.4, 46.2, 49.4, 58.0],
+            backgroundColor: ['#1E3A5F', '#8B1E3F', '#B45309', '#475569', '#334155', '#1E3A5F'],
+            borderRadius: 6
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: { x: { min: 0, max: 70, title: { display: true, text: 'Oran (%) / Endeks x100' } } }
+        }
+      });
+    }
+
+    function initInternationalChart() {
+      const ctx = document.getElementById('internationalChart').getContext('2d');
+      new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['Türkiye', 'Birleşik Krallık', 'Avrupa Birliği (AB-27)', 'Brezilya'].map(wrapLabel),
+          datasets: [
+            {
+              label: 'Genç NEET Oranı (18–24 / 15–29, %)',
+              data: [31.0, 16.0, 11.0, 23.0],
+              backgroundColor: '#1E3A5F',
+              borderRadius: 5
+            },
+            {
+              label: 'Tespit Edilen Katırlarda Genç Payı (<30/34 Yaş, %)',
+              data: [62.0, 63.0, 61.0, 63.8],
+              backgroundColor: '#B45309',
+              borderRadius: 5
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { y: { beginAtZero: true, max: 75, title: { display: true, text: 'Yüzde (%)' } } }
+        }
+      });
+    }
+
+    function renderInternationalTable() {
+      const tbody = document.getElementById('international-table-body');
+      tbody.innerHTML = internationalRows.map(r => `
+        <tr class="hover:bg-stone-50">
+          <td class="px-4 py-3 font-bold text-[#121417]">${r.country}</td>
+          <td class="px-4 py-3 font-semibold text-[#1E3A5F]">${r.neet}</td>
+          <td class="px-4 py-3 text-slate-700">${r.infra}</td>
+          <td class="px-4 py-3 font-medium text-rose-800">${r.volume}</td>
+          <td class="px-4 py-3 text-slate-700">${r.profile}</td>
+          <td class="px-4 py-3 text-slate-600">${r.policy}</td>
+        </tr>
+      `).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      switchArchitectureMode('empirical');
+      updateSpuriousChart('levels');
+      renderCausalityMatrix('all');
+      updateLaborChart();
+      updateCrimeChart();
+      switchDataTable('tuik');
+      runSvolikSim();
+      renderTurkishExperiments();
+      initInstitutionalChart();
+      initInternationalChart();
+      renderInternationalTable();
+    });
+  </script>
+</body>
+</html>

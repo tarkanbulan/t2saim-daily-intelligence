@@ -68,6 +68,12 @@ export default function RootLayout({
               >
                 Özel Konu: Otopsi
               </Link>
+              <Link
+                href="/ozel-kutuplasma"
+                className="px-3 py-1.5 rounded-lg bg-[#1e3a5f] hover:bg-[#162c48] text-white font-semibold transition-colors"
+              >
+                Özel Konu: NEET &amp; Suçlar
+              </Link>
             </nav>
           </div>
         </header>
