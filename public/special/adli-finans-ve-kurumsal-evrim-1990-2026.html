@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Türkiye Adli Finans, Kurumsal Aşınma ve Akın Dinamikleri Gözlemevi (1990–2026)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <!-- Chosen Palette: Warm Stone & Forensic Slate (Background: #F8F7F4, Surface: #FFFFFF, Border: #E7E5E4, Primary Text: #1C1917, Primary Accent: #0F4C5C Forensic Teal-Navy, Alert Accent: #B45309 Amber & #991B1B Crimson) -->
+  <!-- Application Structure Plan: Designed as a 5-view thematic forensic intelligence dashboard ("Yönetici Özeti & Ekonofizik", "Kurumsal Aşınma & Sayıştay", "Adli Finans Dönüşümü", "Küresel Narko & 2026 Bilançosu", "Yapısal Çıkış Mimarisi") rather than a linear essay. This architecture prevents cognitive overload across 36 years of multi-disciplinary data, allowing users to explore causal lead-lag relationships, toggle between historical periods (1996-2026), compare traditional vs. hybrid money-laundering architectures, inspect global benchmarks, and interactively simulate the 4-step institutional repair sequence. -->
+  <!-- Visualization & Content Choices:
+       1. Lead-Lag Causal Explorer (Chart.js Line/Bar) -> Goal: Change/Relationships -> Interactive driver selector dynamically plots 2003-2025 empirical series (Adalet Erozyonu vs Kurumsal Güven Endeksi/S_gap, Gazeteci Baskısı vs Reform Aşaması-IV, Amigdala vs PFC) with lag explanations -> Canvas.
+       2. Historical Phases Radar & Sayıştay Audit Bars (Chart.js Radar & Bar) -> Goal: Compare/Inform -> Phase buttons (Evre I-VI) dynamically update multi-axis institutional health radar; Sayıştay chart visualizes the 99.38% internal control gap and 18.86x Account 94 surge -> Canvas.
+       3. Hedge Fund Bubble & NHN Swing Charts (Chart.js Bar/Line) -> Goal: Change/Compare -> Visualizes the 49.09x Serbest Fon expansion (101.46B to 4.98T TL), Sept 2026 131-fund liquidation, and Net Hata ve Noksan reversal (+30.6B to -23.5B USD) -> Canvas.
+       4. Kara Para Hollanda Hastalığı & Human Flows (Chart.js Grouped Bar) -> Goal: Compare -> Shows manufacturing GDP share drop (22% to 15.78%) vs services (60.94%) and high-tech share (3.6%), alongside brain drain (8.6% top graduates) and idle labor (30.6%) -> Canvas.
+       5. Structural Exit Simulator (Chart.js Bar + Interactive Checkboxes) -> Goal: Inform/Simulate -> Users toggle the 4 reverse-engineering reform steps (Reform Aşaması-I to IV) to dynamically compute Crisis Countdown Horizon H(t) from 14 days to >180 days -> Canvas.
+       All diagrams, flowcharts, and icons use structured HTML/CSS/Tailwind and Unicode characters. -->
+  <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F8F7F4;
+      color: #1C1917;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .chart-container {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 300px;
+      max-height: 380px;
+    }
+    @media (min-width: 768px) {
+      .chart-container {
+        height: 340px;
+      }
+    }
+    .nav-btn-active {
+      background-color: #0F4C5C;
+      color: #FFFFFF;
+      border-color: #0F4C5C;
+    }
+    .nav-btn-inactive {
+      background-color: #FFFFFF;
+      color: #44403C;
+      border-color: #D6D3D1;
+    }
+    .nav-btn-inactive:hover {
+      background-color: #F5F5F4;
+      color: #1C1917;
+    }
+    .subtab-active {
+      border-bottom: 2px solid #0F4C5C;
+      color: #0F4C5C;
+      font-weight: 600;
+    }
+    .subtab-inactive {
+      border-bottom: 2px solid transparent;
+      color: #78716C;
+    }
+    .subtab-inactive:hover {
+      color: #1C1917;
+    }
+  </style>
+</head>
+<body class="overflow-x-hidden antialiased selection:bg-teal-900 selection:text-white">
+
+  <header class="bg-white border-b border-[#E2DFD7] sticky top-0 z-40 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#1E3A5F]">
+            <span>⚖️ ADLİ FİNANS &amp; EKONOFİZİK KÜLLİYATI</span>
+            <span class="text-stone-300">|</span>
+            <span>KASIM 2026 VERİ KESİTİ</span>
+          </div>
+          <h1 class="text-lg sm:text-xl font-bold text-stone-900 mt-0.5">
+            Türkiye'de Kurumsal Aşınma, Adli Finans Evrimi ve Akın Dinamikleri (1990–2026)
+          </h1>
+        </div>
+        <nav class="flex flex-wrap gap-1.5" aria-label="Ana Bölümler">
+          <button onclick="switchSection('exec')" id="nav-exec" class="nav-btn-active px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg border transition-colors cursor-pointer">
+            1. Nedensel Çekirdek
+          </button>
+          <button onclick="switchSection('inst')" id="nav-inst" class="nav-btn-inactive px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg border transition-colors cursor-pointer">
+            2. Kurumsal Aşınma &amp; Sayıştay
+          </button>
+          <button onclick="switchSection('arch')" id="nav-arch" class="nav-btn-inactive px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg border transition-colors cursor-pointer">
+            3. Adli Finans Dönüşümü
+          </button>
+          <button onclick="switchSection('narco')" id="nav-narco" class="nav-btn-inactive px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg border transition-colors cursor-pointer">
+            4. Narko-Finans &amp; 2026 Bilançosu
+          </button>
+          <button onclick="switchSection('exit')" id="nav-exit" class="nav-btn-inactive px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg border transition-colors cursor-pointer">
+            5. Yapısal Çıkış Mimarisi
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+    <section id="sec-exec" class="space-y-8">
+      <div class="bg-white rounded-2xl border border-[#E2DFD7] p-6 sm:p-8 shadow-sm">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#f4f7fb] text-teal-900 text-xs font-semibold mb-4">
+          <span>🔬 TEMEL NEDENSEL BULGU</span>
+          <span>•</span>
+          <span>10 RAPORLUK BÜTÜNCÜL SENTEZ</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-stone-900 leading-tight">
+          Kriz Bir "Merkez Bankası Faiz Hatası" Değil, 10–18 Yıl Önce Başlayan Kurumsal Bağışıklık Çöküşüdür
+        </h2>
+        <p class="text-stone-600 mt-4 leading-relaxed text-sm sm:text-base">
+          Bu başlangıç bölümü, 1990–2026 dönemini kapsayan on raporluk adli finans, ekonofizik, kamu denetimi ve narko-ekonomi külliyatının ana teoremine ve matematiksel kanıtlarına odaklanır. 2018–2026 kesitinde yaşanan ağır finansal türbülans, erken sanayisizleşme ve suç ekonomisi genişlemesi; krizden 10 ila 18 yıl önce kurumsal denetim, yargı bağımsızlığı, basın özgürlüğü ve kamu maliyesi iç kontrol katmanlarının (<span class="font-mono-code text-xs bg-stone-100 px-1.5 py-0.5 rounded">Reform Aşaması-I</span> ve Sayıştay <span class="font-mono-code text-xs bg-stone-100 px-1.5 py-0.5 rounded">DM-10</span>) aşınmasıyla tetiklenmiştir. Aşağıdaki göstergeler ve gecikmeli (lead-lag) ekonofizik simülatörü üzerinden bu aktarım mekanizmasını inceleyebilirsiniz.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mt-6">
+          <div class="bg-stone-50 rounded-xl p-4 border border-[#E2DFD7]">
+            <div class="text-xs font-medium text-stone-500 uppercase">Sayıştay İç Kontrol Açığı</div>
+            <div class="text-2xl font-bold text-teal-900 mt-1">%99,38</div>
+            <div class="text-xs text-stone-600 mt-1">5.507 raporun 5.473'ünde 5018 s.K. iç kontrol işlevsiz (<span class="font-mono-code">d'=5,59</span>)</div>
+          </div>
+          <div class="bg-stone-50 rounded-xl p-4 border border-[#E2DFD7]">
+            <div class="text-xs font-medium text-stone-500 uppercase">Varlık Barışı Açıklık Oranı</div>
+            <div class="text-2xl font-bold text-amber-800 mt-1">%89,09</div>
+            <div class="text-xs text-stone-600 mt-1">2018–2023 arası 1.779 günün 1.585'inde kaynak sorma kapalı</div>
+          </div>
+          <div class="bg-stone-50 rounded-xl p-4 border border-[#E2DFD7]">
+            <div class="text-xs font-medium text-stone-500 uppercase">Serbest Fon Büyümesi</div>
+            <div class="text-2xl font-bold text-teal-900 mt-1">49,09x</div>
+            <div class="text-xs text-stone-600 mt-1">2021–2025'te 101,46 Mr TL'den 4,98 Trilyon TL'ye balon</div>
+          </div>
+          <div class="bg-stone-50 rounded-xl p-4 border border-[#E2DFD7]">
+            <div class="text-xs font-medium text-stone-500 uppercase">Konut Fiyat Endeksi Artışı</div>
+            <div class="text-2xl font-bold text-red-800 mt-1">19,5 Kat</div>
+            <div class="text-xs text-stone-600 mt-1">Aralık 2019–Eylül 2026 nominal; Haziran 2026 reel -%5,8</div>
+          </div>
+          <div class="bg-stone-50 rounded-xl p-4 border border-[#E2DFD7]">
+            <div class="text-xs font-medium text-stone-500 uppercase">Kiralık IBAN &amp; Beyin Göçü</div>
+            <div class="text-2xl font-bold text-stone-900 mt-1">~300 Bin</div>
+            <div class="text-xs text-stone-600 mt-1">Kiralık hesap (50 bin+ sanık); tam burslu göçü %8,6</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-[#E2DFD7] p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+              <div>
+                <h3 class="text-lg font-bold text-stone-900">Gecikmeli (Lead-Lag) Nedensellik Gezgini (2003–2025)</h3>
+                <p class="text-xs text-stone-500 mt-0.5">Kurumsal aşınmanın finansal krizi 3 ila 10 yıl önceden nasıl öngördüğünü seçerek inceleyin.</p>
+              </div>
+              <select id="causalSelector" onchange="updateCausalChart()" class="text-xs sm:text-sm bg-stone-50 border border-stone-300 rounded-lg px-3 py-2 font-medium text-stone-800 focus:outline-none focus:border-teal-700">
+                <option value="justice">Adalet Erozyonu (t-5) → Hanehalkı Kurumsal Güven Endeksi (r = +0,960)</option>
+                <option value="press">Gazeteci Baskısı (t-3) → Finans Köpüğü Reform Aşaması-IV (r = +0,905)</option>
+                <option value="neuro">Amigdala Panik Yükü ↔ Prefrontal Denetim (r = -0,978)</option>
+                <option value="poverty">Vergi Yükü Reform Aşaması-III ↔ Yeni Yoksullar (r = +0,935)</option>
+              </select>
+            </div>
+            <div class="chart-container">
+              <canvas id="leadLagChart"></canvas>
+            </div>
+          </div>
+          <div id="causalInsightBox" class="mt-4 p-4 rounded-xl bg-[#f4f7fb]/70 border border-teal-100 text-xs sm:text-sm text-stone-700 leading-relaxed">
+            <strong>Mekanizma Özeti:</strong> Yargı güvencesi ve sözleşme emniyeti (<span class="font-mono-code">Adalet Erozyonu</span>) kırıldıktan tam 5 yıl sonra hanehalkı ve şirketler resmi Türk lirası bankacılık sisteminden fiziki altın, döviz ve stabil kripto varlıklara (<span class="font-mono-code">Kurumsal Güven Endeksi</span>) kaçmaktadır (<span class="font-mono-code">r = +0,960; p &lt; 0,001</span>).
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-[#E2DFD7] p-6 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <h3 class="text-lg font-bold text-stone-900">Ekonofiziksel Akış Yasaları &amp; "Vatansız Para" Yanılgısı</h3>
+            <p class="text-xs text-stone-500 mt-1">
+              Kayıtlı egemen para vatansız değildir: Sınır ötesi USD transferlerinin %95'i New York CHIPS (günlük 2,27 Tn $) ve Fedwire (4,52 Tn $) takas vanalarından geçer; TCMB'de Hazine dışı tüm hissedarlara yıllık azami brüt kâr payı 1.346,40 TL'dir. Gerçek "vatansız" güç, küresel GSYH'nin %2–5'ine (800 Mr–2 Tn $) ulaşan <strong>aklanmış kara paradır</strong>.
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <div class="p-3.5 rounded-xl bg-stone-50 border border-[#E2DFD7]">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-teal-900">1. Karanlık Kütle &amp; Poisson Potansiyel Kuyusu</span>
+                <span class="font-mono-code text-xs bg-white px-2 py-0.5 rounded border border-[#E2DFD7]">∇²Φ = 4πGρ</span>
+              </div>
+              <p class="text-xs text-stone-600 mt-1.5">
+                Denetimsiz sermaye yoğunluğu (<span class="font-mono-code">ρ</span>) ve hukuki gizlilik sabiti (<span class="font-mono-code">G</span>) arttıkça yargı alanı küresel kayıt dışı sermayeyi çeken bir potansiyel kuyusuna dönüşür.
+              </p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-stone-50 border border-[#E2DFD7]">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-amber-800">2. Hidrolik Sifon &amp; Kurumsal Viskozite</span>
+                <span class="font-mono-code text-xs bg-white px-2 py-0.5 rounded border border-[#E2DFD7]">v = -(1/η)∇P</span>
+              </div>
+              <p class="text-xs text-stone-600 mt-1.5">
+                Varlık Barışları ve iç denetim felci kurumsal viskoziteyi (<span class="font-mono-code">η</span>) sıfıra yaklaştırdığında kaynaklar dürüst üretimden alçak basınçlı paravan/offshore havuzlarına akar.
+              </p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-stone-50 border border-[#E2DFD7]">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-red-800">3. Verimlilik Termodinamik Makası &amp; TFP Çöküşü</span>
+                <span class="font-mono-code text-xs bg-white px-2 py-0.5 rounded border border-[#E2DFD7]">d(TFP)/dt = -γΔH - ηθ</span>
+              </div>
+              <p class="text-xs text-stone-600 mt-1.5">
+                Sanal servet (<span class="font-mono-code">S_gap</span>) reel üretimi aştığında imalat marjinal getirisi sıfırlanır; beyin göçü (<span class="font-mono-code">ΔH</span>) ve kurumsal yozlaşma (<span class="font-mono-code">θ</span>) Toplam Faktör Verimliliğini eritir.
+              </p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-stone-50 border border-[#E2DFD7]">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-stone-900">4. Core-20 Ağ Bulaşma Spektral Yarıçapı</span>
+                <span class="font-mono-code text-xs bg-red-50 text-red-800 px-2 py-0.5 rounded border border-red-200">ρ(W) = 2,6380 &gt; 1</span>
+              </div>
+              <p class="text-xs text-stone-600 mt-1.5">
+                Aşırı kaldıraç ve yoğunlaşma rejiminde tekil temerrüt 2 adımda %34,70 sistemik özsermaye kaybı üretir (Eylül 2026 serbest fon tasfiyesinin matematiksel karşılığı).
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-[#E2DFD7] p-6 shadow-sm overflow-x-auto">
+        <h3 class="text-base font-bold text-stone-900 mb-3">Külliyatı Birleştiren Ana İstatistiksel ve Ekonofiziksel Parametre Matrisi</h3>
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="border-b border-[#E2DFD7] bg-stone-50 text-stone-600">
+              <th class="py-2.5 px-3 font-semibold">Nedensel İlişki / Eksen</th>
+              <th class="py-2.5 px-3 font-semibold">Dönem / Örneklem</th>
+              <th class="py-2.5 px-3 font-semibold">İstatistiksel Değer</th>
+              <th class="py-2.5 px-3 font-semibold">Anlamlılık / Eşik</th>
+              <th class="py-2.5 px-3 font-semibold">Sistemik Neden-Sonuç Mekanizması</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-stone-100 text-stone-700">
+            <tr>
+              <td class="py-2.5 px-3 font-medium">Adalet Erozyonu (t-5) → Hanehalkı Kurumsal Güven Endeksi (t)</td>
+              <td class="py-2.5 px-3 font-mono-code text-xs">2003–2025 (N=18)</td>
+              <td class="py-2.5 px-3 font-mono-code font-bold text-teal-900">r = +0,960</td>
+              <td class="py-2.5 px-3 font-mono-code text-xs">p &lt; 0,001</td>
+              <td class="py-2.5 px-3">Yargı güvencesi kaybından 5 yıl sonra resmi paradan altın/FX/USDT'ye kaçış zirve yapar.</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 font-medium">Adalet Erozyonu (t) ↔ Nitelikli Beyin Göçü (t)</td>
+              <td class="py-2.5 px-3 font-mono-code text-xs">2003–2025 (N=23)</td>
+              <td class="py-2.5 px-3 font-mono-code font-bold text-teal-900">r = +0,938</td>
+              <td class="py-2.5 px-3 font-mono-code text-xs">p = 4,18×10⁻¹¹</td>
+              <td class="py-2.5 px-3">Hukuk güvenliği ve liyakat kırılması eşzamanlı olarak bilişsel sermaye göçünü tetikler.</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 font-medium">Vergi Yükü Reform Aşaması-III (t) ↔ Yeni Yoksullar (t)</td>
+              <td class="py-2.5 px-3 font-mono-code text-xs">1996–2025 (N=30)</td>
+              <td class="py-2.5 px-3 font-mono-code font-bold text-amber-800">r = +0,935</td>
+              <td class="py-2.5 px-3 font-mono-code text-xs">p = 3,87×10⁻¹⁴</td>
+              <td class="py-2.5 px-3">Dolaylı vergi ve enflasyon çarpanı orta sınıfı eriterek Hoffer'ın "Yeni Yoksullar" kitlesini büyütür.</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 font-medium">Gazeteci Baskısı (t-3) → Finans Köpüğü Reform Aşaması-IV (t)</td>
+              <td class="py-2.5 px-3 font-mono-code text-xs">2003–2025 (N=20)</td>
+              <td class="py-2.5 px-3 font-mono-code font-bold text-amber-800">r = +0,905</td>
+              <td class="py-2.5 px-3 font-mono-code text-xs">p &lt; 0,001</td>
+              <td class="py-2.5 px-3">Basın karartması Simonov Bilgi Açığını büyüterek 3 yıl içinde spekülatif köpük üretir.</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 font-medium">İnsan Bançı Reform Aşaması-I (t-10) → Verimlilik Makası S_gap (t)</td>
+              <td class="py-2.5 px-3 font-mono-code text-xs">2002–2025 (N=14)</td>
+              <td class="py-2.5 px-3 font-mono-code font-bold text-teal-900">r = +0,881</td>
+              <td class="py-2.5 px-3 font-mono-code text-xs">p &lt; 0,001</td>
+              <td class="py-2.5 px-3">İnsani/kurumsal çürüme 10 yıllık State Capture ufkunda sanal para/rezerv kopuşuna dönüşür.</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 font-medium">Amigdala Yükü (Stres Düzeyi) ↔ Prefrontal Denetim (PFC)</td>
+              <td class="py-2.5 px-3 font-mono-code text-xs">2003–2025 (N=23)</td>
+              <td class="py-2.5 px-3 font-mono-code font-bold text-red-800">r = -0,978</td>
+              <td class="py-2.5 px-3 font-mono-code text-xs">p = 7,25×10⁻¹⁶</td>
+              <td class="py-2.5 px-3">Kutuplaşma ve panik yükü 0,65 eşiğini aştığında kurumsal rasyonel karar alma çöker.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="sec-inst" class="hidden space-y-8">
+      <div class="bg-white rounded-2xl border border-[#E2DFD7] p-6 sm:p-8 shadow-sm">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 text-amber-900 text-xs font-semibold mb-3">
+          <span>🏛️ KURUMSAL TARİH &amp; KAMU DENETİMİ OTOPSİSİ</span>
+        </div>
+        <h2 class="text-2xl font-bold text-stone-900">
+          1996–2026 Altı Tarihsel Evre ve Sayıştay "Defter Alt-Uzayı" Bulguları
+        </h2>
+        <p class="text-stone-600 mt-3 leading-relaxed text-sm sm:text-base">
+          Bu bölüm, 2001 krizi sonrasında inşa edilen kurumsal çapaların (TCMB bağımsızlığı, BDDK, 4734 KİK, 5018 KMYKK) 2008–2013 kesitinden itibaren nasıl aşındığını ve devletin iç mali denetim mekanizmasının nasıl devre dışı kaldığını inceler. Aşağıdaki etkileşimli evre seçicisinden 6 tarihsel dönemi karşılaştırabilir ve T.C. Sayıştay Başkanlığı'nın 1998–2025 dönemindeki 5.507 fiziksel denetim raporunun otopsisini inceleyebilirsiniz.
+        </p>
+
+        <div class="mt-6">
+          <div class="text-xs font-semibold text-stone-500 uppercase mb-2">Tarihsel Evre Seçin (1996–2026):</div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+            <button onclick="selectPhase(0)" id="phase-btn-0" class="phase-btn px-3 py-2.5 rounded-xl border text-left transition-all cursor-pointer bg-teal-900 text-white border-teal-900">
+              <div class="text-[11px] opacity-80">EVRE I</div>
+              <div class="text-xs font-bold">1996–2001</div>
+              <div class="text-[11px] truncate">Kriz &amp; Çapa Öncesi</div>
+            </button>
+            <button onclick="selectPhase(1)" id="phase-btn-1" class="phase-btn px-3 py-2.5 rounded-xl border text-left transition-all cursor-pointer bg-white text-stone-800 border-[#E2DFD7] hover:bg-stone-50">
+              <div class="text-[11px] text-stone-500">EVRE II</div>
+              <div class="text-xs font-bold">2002–2007</div>
+              <div class="text-[11px] text-stone-600 truncate">Kurumsal Reform</div>
+            </button>
+            <button onclick="selectPhase(2)" id="phase-btn-2" class="phase-btn px-3 py-2.5 rounded-xl border text-left transition-all cursor-pointer bg-white text-stone-800 border-[#E2DFD7] hover:bg-stone-50">
+              <div class="text-[11px] text-stone-500">EVRE III</div>
+              <div class="text-xs font-bold">2008–2013</div>
+              <div class="text-[11px] text-stone-600 truncate">Kırılma &amp; İlk Aflar</div>
+            </button>
+            <button onclick="selectPhase(3)" id="phase-btn-3" class="phase-btn px-3 py-2.5 rounded-xl border text-left transition-all cursor-pointer bg-white text-stone-800 border-[#E2DFD7] hover:bg-stone-50">
+              <div class="text-[11px] text-stone-500">EVRE IV</div>
+              <div class="text-xs font-bold">2014–2017</div>
+              <div class="text-[11px] text-stone-600 truncate">OHAL &amp; Yargı Erozyonu</div>
+            </button>
+            <button onclick="selectPhase(4)" id="phase-btn-4" class="phase-btn px-3 py-2.5 rounded-xl border text-left transition-all cursor-pointer bg-white text-stone-800 border-[#E2DFD7] hover:bg-stone-50">
+              <div class="text-[11px] text-stone-500">EVRE V</div>
+              <div class="text-xs font-bold">2018–2022</div>
+              <div class="text-[11px] text-stone-600 truncate">Kur Şoku &amp; Gri Liste</div>
+            </button>
+            <button onclick="selectPhase(5)" id="phase-btn-5" class="phase-btn px-3 py-2.5 rounded-xl border text-left transition-all cursor-pointer bg-white text-stone-800 border-[#E2DFD7] hover:bg-stone-50">
+              <div class="text-[11px] text-stone-500">EVRE VI</div>
+              <div class="text-xs font-bold">2023–2026</div>
+              <div class="text-[11px] text-stone-600 truncate">Hibrit Balon &amp; Tasfiye</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6 items-center">
+          <div class="lg:col-span-6">
+            <div class="chart-container">
+              <canvas id="phaseRadarChart"></canvas>
+            </div>
+          </div>
+          <div id="phaseDetailCard" class="lg:col-span-6 bg-stone-50 rounded-2xl border border-[#E2DFD7] p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between border-b border-[#E2DFD7] pb-3">
+              <div>
+                <span class="text-xs font-bold text-teal-900 uppercase">EVRE I • 1996–2001</span>
+                <h3 class="text-lg font-bold text-stone-900">Yüksek Enflasyon Dönemi ve Görece Yargı Özerkliği</h3>
+              </div>
+              <div class="text-right">
+                <div class="text-[11px] text-stone-500">Kriz Geri Sayım H(t)</div>
+                <div class="font-mono-code font-bold text-red-700 text-base">13–20 Gün</div>
+              </div>
+            </div>
+            <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
+              Kamu açıkları, görev zararları ve yüksek enflasyon nedeniyle <span class="font-mono-code">Reform Aşaması-III</span> (76,70) ve <span class="font-mono-code">Reform Aşaması-IV</span> (70,23) alarm seviyesindeydi. Ancak yargı özerkliği (<span class="font-mono-code">Adalet Erozyonu</span> ort. 50,30) ve basın çoğulculuğu korunduğu için Şubat 2001 çöküşünün ardından güçlü kurumsal çapalar hızla inşa edilebildi.
+            </p>
+            <div class="grid grid-cols-3 gap-2 pt-2">
+              <div class="bg-white p-2.5 rounded-lg border border-[#E2DFD7] text-center">
+                <div class="text-[11px] text-stone-500">Adalet Erozyonu</div>
+                <div class="font-mono-code font-bold text-stone-900 text-sm">50,3 / 100</div>
+              </div>
+              <div class="bg-white p-2.5 rounded-lg border border-[#E2DFD7] text-center">
+                <div class="text-[11px] text-stone-500">Hanehalkı Kurumsal Güven Endeksi</div>
+                <div class="font-mono-code font-bold text-stone-900 text-sm">%24,0</div>
+              </div>
+              <div class="bg-white p-2.5 rounded-lg border border-[#E2DFD7] text-center">
+                <div class="text-[11px] text-stone-500">PFC Rasyonel Denetim</div>
+                <div class="font-mono-code font-bold text-stone-900 text-sm">0,220</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-6 bg-white rounded-2xl border border-[#E2DFD7] p-6 shadow-sm">
+          <h3 class="text-lg font-bold text-stone-900">Sayıştay 5.507 Fiziksel PDF Otopsisi (1998–2025)</h3>
+          <p class="text-xs text-stone-500 mt-1 mb-4">
+            97 makro rapor (8.501 sayfa) ve 4.908 kuruma ait 5.410 denetim raporunda (<span class="font-mono-code">d' = 5,5915 ≥ 1,78</span> İstatistiksel Kanıt eşiği) tespit edilen "Defter Alt-Uzayı" ve 94 Nazım Hesap patlaması.
+          </p>
+          <div class="chart-container">
+            <canvas id="sayistayChart"></canvas>
+          </div>
+          <div class="mt-4 text-xs text-stone-600 bg-stone-50 p-3.5 rounded-xl border border-[#E2DFD7]">
+            <strong>Kritik Bulgu:</strong> Genel Yönetim Nazım Hesaplarındaki <strong>94 Değerli Kağıt ve Özel Tahakkuklar</strong> (<span class="font-mono-code">940/942</span> zimmetli değerli kağıtlar ve <span class="font-mono-code">948/949</span> alacak emanetleri) 2013 sonundaki <strong>5,28 milyar TL</strong>'den 2024 sonunda <strong>99,60 milyar TL</strong>'ye (18,86 kat) fırlamıştır. 2015–2025 Bulgu İzleme Cetvellerindeki 306 kanonik bulgudan 133'ü 5–10 yıl boyunca düzeltilmemiştir.
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 bg-white rounded-2xl border border-[#E2DFD7] p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-lg font-bold text-stone-900">"Tek Mutfak İzi" &amp; 380 Örgütsel İkiz Şablonları</h3>
+              <span class="text-xs font-mono-code bg-[#f4f7fb] text-teal-900 px-2.5 py-1 rounded-full font-semibold">cos ≥ 0,91</span>
+            </div>
+            <p class="text-xs text-stone-600 mb-4 leading-relaxed">
+              Merkezi idare kuruluşları (Vakıflar GM, Ulaştırma Bak., KİT'ler, Kalkınma Ajansları) ile farklı partilerdeki belediyelerin siyasi ayrım gözetmeksizin eşzamanlı uyguladığı kanonik bypass şablonları:
+            </p>
+            <div class="space-y-2.5">
+              <div class="p-3 rounded-xl border border-[#E2DFD7] bg-stone-50">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono-code text-xs font-bold text-teal-900">SKB-01 • Liyakat Bypass</span>
+                  <span class="text-[11px] text-stone-500">657 s.K. İstisnası</span>
+                </div>
+                <p class="text-xs text-stone-700 mt-1">Özel Kalem müdürlükleri üzerinden sınavsız devlet memuriyeti kadrosu dağıtımı.</p>
+              </div>
+              <div class="p-3 rounded-xl border border-[#E2DFD7] bg-stone-50">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono-code text-xs font-bold text-teal-900">SKB-02 • SPE Kaynak Aktarımı &amp; 360/361</span>
+                  <span class="text-[11px] text-stone-500">4734 KİK Dışı Bütçe</span>
+                </div>
+                <p class="text-xs text-stone-700 mt-1">Belediye şirketlerine sermaye artırımı adıyla aktarılan kaynağın KİK dışına çıkarılması ve <span class="font-mono-code">360/361</span> vergi/SGK kesintilerinin bedelsiz kredi gibi kullanılması.</p>
+              </div>
+              <div class="p-3 rounded-xl border border-[#E2DFD7] bg-stone-50">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono-code text-xs font-bold text-teal-900">SKB-03/04 • 22/d Bölme &amp; 21/b Pazarlık</span>
+                  <span class="text-[11px] text-stone-500">200+ KİK Değişikliği</span>
+                </div>
+                <p class="text-xs text-stone-700 mt-1">İhalelerin parasal limit altında kalacak şekilde kısımlara bölünmesi (<span class="font-mono-code">22/d</span>) ve olağan işlerin doğal afet/acil durum istisnasıyla (<span class="font-mono-code">21/b</span>) davet usulü verilmesi.</p>
+              </div>
+              <div class="p-3 rounded-xl border border-[#E2DFD7] bg-stone-50">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono-code text-xs font-bold text-teal-900">SKB-08 • Muhasebe Dışı 102 Banka &amp; 431 Otomatik Geçersizlik</span>
+                  <span class="text-[11px] text-stone-500">Bilanço Dışı Sızıntı</span>
+                </div>
+                <p class="text-xs text-stone-700 mt-1">Kamu idareleri adına bankalarda açılan hesapların <span class="font-mono-code">102 Banka Hesabı</span> dışında gizlenmesi, konsolidasyon eliminasyonu yapılmayarak fiktif değer artışı yaratılması.</p>
+              </div>
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-[#E2DFD7] flex items-center justify-between text-xs text-stone-500">
+            <span>Dünya Bankası WGI Hukukun Üstünlüğü (2013 → 2023):</span>
+            <span class="font-mono-code font-bold text-red-800">%54,46 → %32,55 (-0,51)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-arch" class="hidden space-y-8">
+      <div class="bg-white rounded-2xl border border-[#E2DFD7] p-6 sm:p-8 shadow-sm">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#f4f7fb] text-teal-900 text-xs font-semibold mb-3">
+          <span>🔄 MİMARİ DÖNÜŞÜM (2012–2022 vs. 2023–2026)</span>
+        </div>
+        <h2 class="text-2xl font-bold text-stone-900">
+          Geleneksel Altın-Gıda Koridorundan Üç Ayaklı Hibrit Finansal Patlamaya
+        </h2>
+        <p class="text-stone-600 mt-3 leading-relaxed text-sm sm:text-base">
+          31 Mart 2023'te 7. Varlık Barışı'nın (7417 s.K.) sona ermesiyle doğan 38 aylık yasal boşluk ve 7 Ağustos 2023'te getirilen aylık 12 ton altın ithalat kotası, kayıt dışı likiditeyi klasik banka gişesinden kopararak üç ayaklı hibrit bir mimariye (E-Para/Sanal POS, Kapalıçarşı-USDT ve Serbest Yatırım Fonları) yöneltti. Aşağıda iki tarihsel mimariyi aşama aşama karşılaştırabilir ve 2023–2026 patlamasının sayısal verilerini inceleyebilirsiniz.
+        </p>
+
+        <div class="mt-6 flex flex-wrap gap-2 border-b border-[#E2DFD7] pb-3">
+          <button onclick="setArchTab('compare')" id="arch-tab-compare" class="subtab-active px-4 py-2 text-xs sm:text-sm cursor-pointer">
+            ⚖️ İki Mimari Karşılaştırma Matrisi
+          </button>
+          <button onclick="setArchTab('leg1')" id="arch-tab-leg1" class="subtab-inactive px-4 py-2 text-xs sm:text-sm cursor-pointer">
+            📱 1. Ayak: E-Para &amp; Sanal POS (18+ İptal)
+          </button>
+          <button onclick="setArchTab('leg2')" id="arch-tab-leg2" class="subtab-inactive px-4 py-2 text-xs sm:text-sm cursor-pointer">
+            🪙 2. Ayak: Kapalıçarşı &amp; OTC USDT (369 Şirket)
+          </button>
+          <button onclick="setArchTab('leg3')" id="arch-tab-leg3" class="subtab-inactive px-4 py-2 text-xs sm:text-sm cursor-pointer">
+            📈 3. Ayak: Serbest Fonlar &amp; Eylül 2026 Çöküşü
+          </button>
+        </div>
+
+        <div id="arch-panel-compare" class="mt-5 overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-stone-50 border-b border-[#E2DFD7] text-stone-700">
+                <th class="py-3 px-3 font-semibold w-1/5">Yapısal Aşama</th>
+                <th class="py-3 px-3 font-semibold w-2/5 text-amber-900">Mimari I: 2012–2016 Geleneksel Koridoru (SDNY 15 Cr. 867)</th>
+                <th class="py-3 px-3 font-semibold w-2/5 text-teal-900">Mimari II: 2021–2026 Çok Katmanlı Hibrit Mekanizması</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-stone-100 text-stone-700">
+              <tr>
+                <td class="py-3 px-3 font-semibold">1. Düzenleyici Arbitraj</td>
+                <td class="py-3 px-3">ABD İran yaptırımları (IEEPA), ikili ticaret ve insani gıda istisnası (~20 Mr USD bloke enerji fonu).</td>
+                <td class="py-3 px-3">Serbest fon muafiyetleri (4,98 Tn TL), aylık 12 ton altın ithalat kotası / DİR istisnası ve yasa dışı bahis/Forex ağları.</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-3 font-semibold">2. Yerleştirme (Placement)</td>
+                <td class="py-3 px-3">Halkbank nezdindeki NIOC, NIGC, İran MB ve Sarmayeh Bank bloke enerji mevduat hesapları.</td>
+                <td class="py-3 px-3">E-para/sanal POS kuruluşları (Papara, Pay Fix, Dinamikpay), ~300.000 kiralık IBAN, 369 paravan şirket ve TEFAS girişleri.</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-3 font-semibold">3. Katmanlaştırma (Layering)</td>
+                <td class="py-3 px-3">Fiziki sevkiyatsız hayali gıda faturaları (Dubai menşeli buğday, 14 bin tonluk gemiye 20 bin ton beyan; Volgam → Centrica).</td>
+                <td class="py-3 px-3">Sığ 51 BIST hissesinde çapraz fon işlemleri, TPP/OTC ters repo kaldıracı, Gildencrest → İsviçre "bıyıklı yabancı" ve "M80" yazılımı.</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-3 font-semibold">4. Değer Dönüşümü</td>
+                <td class="py-3 px-3">Royal Holding, Asi Kıymetli Madenler, ECB Kuyumculuk ve Durak Döviz üzerinden fiziki külçe altın alımı ve Dubai ihracı.</td>
+                <td class="py-3 px-3">Kapalıçarşı yetkili müesseselerinde (Venüs, Özbey, Angun Döviz) fiziki altın/döviz ve OTC masalarda <strong>USDT (Tether)</strong> dönüşümü.</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-3 font-semibold">5. Sınır Ötesi Çıkış</td>
+                <td class="py-3 px-3">Rostamani &amp; Al Nafees Exchange üzerinden ABD muhabir bankalarında (~1 Mr USD) dolar takası.</td>
+                <td class="py-3 px-3">İngiltere, İsviçre, Bahamalar, Çekya dahil 9 ülkede banka/aracı hesapları (7,8 Mr TL kâr) ve soğuk kripto cüzdanları.</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-3 font-semibold">6. Hukuki Sonuç (2026)</td>
+                <td class="py-3 px-3">Atilla 32 ay hapis (2018); Halkbank Mart 2026 DPA ve 17 Haziran 2026 suç ikrarsız/cezasız düşme; Zarrab 14 Temmuz 2026 <em>time served</em>.</td>
+                <td class="py-3 px-3">SPK 131 fon tasfiyesi, 7596 s.K. (161 Mr TL iade), TCMB 18+ e-para iptali, 4 banka ve 91 şirkette TMSF kayyımı, 133+ tutuklu.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="arch-panel-leg1" class="hidden mt-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-5 rounded-xl bg-stone-50 border border-[#E2DFD7] space-y-2">
+            <div class="text-xs font-bold text-teal-900 uppercase">PAPARA İDDİANAMESİ &amp; TCMB DENETİM RAPORU</div>
+            <h4 class="text-base font-bold text-stone-900">Sektör Bahis Hesaplarının %94,4'ü Tek Platformda</h4>
+            <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
+              11 Ekim 2025 tarihli iddianameye göre 2021–2023'te yasa dışı bahis nedeniyle kapatılan tüm sektör hesaplarının <strong>%94,4'ü (21.088 hesap)</strong> Papara'da toplandı. 26.012 hesap üzerinden 102 bahis sitesinde <strong>12,88 milyar TL</strong> hacim üretildi ve fonlar 274 banka hesabından Veysel Şahin (30 Ocak 2026'da 460 milyon avro kriptosu donduruldu) bağlantılı cüzdanlara aktarıldı. TCMB 30 Ekim 2025'te izni iptal etti, idare mahkemesi yürütmeyi durdurunca 21 Ocak 2026'da iptali kaldırdı ve şirket TMSF ihalesiyle Emlak Katılım Bankası'na devredilerek 15 Eylül 2026'da yeniden açıldı.
+            </p>
+          </div>
+          <div class="p-5 rounded-xl bg-stone-50 border border-[#E2DFD7] space-y-2">
+            <div class="text-xs font-bold text-red-800 uppercase">18+ E-PARA KURULUŞUNA KALICI İPTAL</div>
+            <h4 class="text-base font-bold text-stone-900">Pay Fix, Dinamikpay ve Lisans İptali Dalgası</h4>
+            <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
+              14 Mart 2025'te Pay Fix, İninal ve Aypara operasyonunda 6,9 milyar TL'ye el konuldu (Bankpozitif 17 Mart 2025'te TMSF'ye devredildi). 25 Ağustos 2026 Dinamikpay operasyonunda <strong>17,9 milyar TL</strong> transfer hacmi saptandı. Ozan Elektronik Para, A Ödeme, PAYCO, Papel, Vizyon, BSM, Vepara, Mypayz, Fzypay, Klon, TTM, ParaQR, Parolapara, Vezne24, Junomoney ve Parakolay dahil en az <strong>18 kuruluşun faaliyet izni kalıcı olarak iptal edildi</strong>.
+            </p>
+          </div>
+        </div>
+
+        <div id="arch-panel-leg2" class="hidden mt-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-5 rounded-xl bg-stone-50 border border-[#E2DFD7] space-y-2">
+            <div class="text-xs font-bold text-amber-800 uppercase">1.548 SAYFALIK KAPALIÇARŞI ANA İDDİANAMESİ</div>
+            <h4 class="text-base font-bold text-stone-900">369 Paravan Şirket ve "M80" Muhasebe Yazılımı</h4>
+            <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
+              10 Temmuz 2026 tarihli iddianamede (504 şüpheli), çöpten plastik toplayan işçiler, temizlik personeli ve öğrenciler adına ayda 5.000–40.000 TL karşılığında kurulan <strong>369 paravan şirketin</strong> para trafiğinin örgüte özel <strong>"M80" yazılımıyla</strong> yönetildiği (kayyım atanan Param üzerindeki 40 hesaptan 10,2 milyar TL geçtiği) belgelendi.
+            </p>
+          </div>
+          <div class="p-5 rounded-xl bg-stone-50 border border-[#E2DFD7] space-y-2">
+            <div class="text-xs font-bold text-teal-900 uppercase">FİZİKİ ALTIN → USDT KÖPRÜSÜ &amp; 8. VARLIK BARIŞI</div>
+            <h4 class="text-base font-bold text-stone-900">26 Milyar TL OTC Kripto Hattı ve 7582 s.K.</h4>
+            <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
+              Bankalardan çekilen nakit Venüs Döviz, Özbey Altın ve Angun Döviz gibi yetkili müesseselerde fiziki altına, ardından Cointral ve ~26 milyar TL hacimli tezgah üstü (OTC) masalar üzerinden <strong>USDT</strong>'ye çevrilerek yurt dışı soğuk cüzdanlara aktarıldı. Devlet 17 Nisan 2026'da kıymetli taşlara %20 ÖTV ve 29 Temmuz 2026'da KMTS dijital stok takibi getirirken, <strong>4 Haziran 2026'da 7582 sayılı 8. Varlık Barışı Kanunu</strong> ile 31 Temmuz 2027'ye kadar yeni bildirim penceresi açtı.
+            </p>
+          </div>
+        </div>
+
+        <div id="arch-panel-leg3" class="hidden mt-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-5 rounded-xl bg-stone-50 border border-[#E2DFD7] space-y-2">
+            <div class="text-xs font-bold text-teal-900 uppercase">BIYIKLI YABANCI &amp; SIĞ HİSSE MANİPÜLASYONU</div>
+            <h4 class="text-base font-bold text-stone-900">Gildencrest → Century City → 51 BIST Hissesi</h4>
+            <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
+              Tera Portföy Birinci Serbest Fon (TLY) 2025'te BIST 100 %14,6 artarken <strong>%4.233 getiri</strong> açıkladı. MASAK'ın 21 Kasım 2026 raporuna göre Londra merkezli Gildencrest Capital (Emre &amp; Oğuz Tezmen) ve İsviçre'deki Century City üzerinden "yabancı kurumsal yatırımcı" görünümüyle Türkiye'den çıkan 21 milyar TL'lik trafik BIST'teki sığ 51 hisseye yönlendirildi, TPP/OTC ters repo kaldıracıyla fiyatlar şişirilerek yurt dışında 7,8 milyar TL kâr biriktirildi.
+            </p>
+          </div>
+          <div class="p-5 rounded-xl bg-stone-50 border border-[#E2DFD7] space-y-2">
+            <div class="text-xs font-bold text-red-800 uppercase">EYLÜL 2026 TASFİYESİ &amp; TMSF KAYYIM DALGASI</div>
+            <h4 class="text-base font-bold text-stone-900">131 Fon Tasfiyesi ve 161 Milyar TL İade (7596 s.K.)</h4>
+            <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
+              SPK'nın 28 Ağustos 2026 (<span class="font-mono-code">2026/54</span>) kaldıraç ve yoğunlaşma kısıtlaması sonrası 1 ayda fonlardan <strong>678,1 milyar TL</strong> çıkış yaşandı. 17 Eylül 2026'da 7 PYŞ'ye ait <strong>131 fon (&gt;800 milyar TL, 455.758 yatırımcı)</strong> tasfiyeye alındı; 7596 s.K. ile kamu kaynağı kullanılmadan 444.987 yatırımcıya <strong>161 milyar TL</strong> iade edildi. 91 şirkete, 4 bankaya (Tera, Destek, Hedef Yatırım ve dijital Adil Katılım) ve 2 faktoringe TMSF kayyımı atandı; 133+ kişi tutuklandı ve BDDK Başkanı Şahap Kavcıoğlu 11 Kasım 2026'da istifa etti.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl border border-[#E2DFD7] p-6 shadow-sm">
+          <h3 class="text-lg font-bold text-stone-900">Serbest Yatırım Fonları Balonu ve Eylül 2026 Tasfiyesi (Milyar TL)</h3>
+          <p class="text-xs text-stone-500 mt-1 mb-4">
+            4 yılda 49,09 kat büyüyen serbest fon hacmi, SPK'nın 28 Ağustos 2026 kısıtlamasıyla yangın satışına (fire-sale) girdi.
+          </p>
+          <div class="chart-container">
+            <canvas id="hedgeFundChart"></canvas>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-[#E2DFD7] p-6 shadow-sm">
+          <h3 class="text-lg font-bold text-stone-900">Ödemeler Dengesi Net Hata ve Noksan (NHN) Makası (Milyar USD)</h3>
+          <p class="text-xs text-stone-500 mt-1 mb-4">
+            Ağustos 2023 altın kotası öncesi +30,6 Mr $ olan giriş, kota sonrası kaçak altın finansmanı ve sermaye çıkışıyla negatife döndü (Ağustos 2026 revizyonu sonrası dahi -23,5 Mr $ bakiye).
+          </p>
+          <div class="chart-container">
+            <canvas id="nhnChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-narco" class="hidden space-y-8">
+      <div class="bg-white rounded-2xl border border-[#E2DFD7] p-6 sm:p-8 shadow-sm">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-50 text-red-900 text-xs font-semibold mb-3">
+          <span>🌐 KÜRESEL NARKO-FİNANS &amp; 2026 SONUÇ BİLANÇOSU</span>
+        </div>
+        <h2 class="text-2xl font-bold text-stone-900">
+          Küresel Suç Koridorları, "Kara Para Hollanda Hastalığı" ve Seçici İnfaz Bilançosu
+        </h2>
+        <p class="text-stone-600 mt-3 leading-relaxed text-sm sm:text-base">
+          Bu bölüm, Türkiye'deki kayıt dışı sermaye akınını küresel narko-ekonomi laboratuvarlarıyla (Meksika, Çin ayna takası, Rus kripto çamaşırhaneleri ve ABD Darnell Garcia karışma içtihadı) kıyaslar; ardından Kasım 2026 itibarıyla reel ekonomi, işgücü, beyin göçü ve yargı sistemi üzerinde oluşan dört yapısal kırılmayı ve 5 adli öncü alarm kriterini sunar.
+        </p>
+
+        <div class="mt-6">
+          <div class="text-xs font-semibold text-stone-500 uppercase mb-2">Küresel Narko-Finans Karşılaştırma Laboratuvarı Seçin:</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+            <button onclick="selectGlobalCase(0)" id="gcase-0" class="gcase-btn p-3 rounded-xl border text-left cursor-pointer bg-teal-900 text-white border-teal-900">
+              <div class="text-xs font-bold">1. Balkan &amp; Post-Esad Metamfetamin</div>
+              <div class="text-[11px] opacity-80 mt-0.5">Captagon'dan Kristal Meth'e Geçiş</div>
+            </button>
+            <button onclick="selectGlobalCase(1)" id="gcase-1" class="gcase-btn p-3 rounded-xl border text-left cursor-pointer bg-white text-stone-800 border-[#E2DFD7] hover:bg-stone-50">
+              <div class="text-xs font-bold">2. Kokain &amp; Rus Kripto Çamaşırhanesi</div>
+              <div class="text-[11px] text-stone-500 mt-0.5">Operation Destabilise &amp; Orkinos</div>
+            </button>
+            <button onclick="selectGlobalCase(2)" id="gcase-2" class="gcase-btn p-3 rounded-xl border text-left cursor-pointer bg-white text-stone-800 border-[#E2DFD7] hover:bg-stone-50">
+              <div class="text-xs font-bold">3. Meksika CURP &amp; Çin Ayna Takası</div>
+              <div class="text-[11px] text-stone-500 mt-0.5">Süper Peso Altındaki 641 Bin Cinayet</div>
+            </button>
+            <button onclick="selectGlobalCase(3)" id="gcase-3" class="gcase-btn p-3 rounded-xl border text-left cursor-pointer bg-white text-stone-800 border-[#E2DFD7] hover:bg-stone-50">
+              <div class="text-xs font-bold">4. DEA Darnell Garcia İçtihadı</div>
+              <div class="text-[11px] text-stone-500 mt-0.5">Karışma (Commingling) vs. Varlık Barışı</div>
+            </button>
+          </div>
+          <div id="globalCaseDetail" class="mt-4 p-5 rounded-2xl bg-stone-50 border border-[#E2DFD7] text-xs sm:text-sm text-stone-700 leading-relaxed">
+            <strong>Balkan &amp; Post-Esad Sentetik Madde Koridoru:</strong> UNODC 2025 verilerine göre Balkan rotası yıllık 13,9–21,4 milyar USD brüt gelir üretmektedir. Aralık 2024'te Esad rejiminin devrilmesiyle Mahir Esad'ın 4. Tümeni himayesindeki 15–16 endüstriyel Captagon laboratuvarı 2025'te imha edilmiş (177 milyon tablet ele geçirildi), ancak şebekeler hızla kristal metamfetamine kayarak İran hattıyla (İran meth yakalamaları 2022'de 30,39 tondan 2025'te 40,45 tona çıktı) birleşmiştir. TUBİM verilerine göre Türkiye'de yatarak tedavide <strong>metamfetamin %37,1 ile eroini (%28,0) geçerek birinci sıraya yerleşmiş</strong> ve doğrudan madde ölümlerinin %49,3'ünde saptanmıştır.
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl border border-[#E2DFD7] p-6 shadow-sm">
+          <h3 class="text-lg font-bold text-stone-900">"Kara Para Hollanda Hastalığı" ve Erken Sanayisizleşme (%)</h3>
+          <p class="text-xs text-stone-500 mt-1 mb-4">
+            Fiyat duyarsız kayıt dışı likidite konut fiyatlarını 19,5 kat şişirirken imalat sanayisinin GSYH payı %15,78'e geriledi; yüksek teknoloji ihracat payı %3,6'da kaldı.
+          </p>
+          <div class="chart-container">
+            <canvas id="dutchDiseaseChart"></canvas>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-[#E2DFD7] p-6 shadow-sm">
+          <h3 class="text-lg font-bold text-stone-900">Beşeri Akın Dinamikleri: Beyin Göçü, Atıl İşgücü ve Sığınmacılar</h3>
+          <p class="text-xs text-stone-500 mt-1 mb-4">
+            Tam burslu vakıf mezunlarında beyin göçü %8,6'ya çıkarken (Almanya %22, ABD %16,9, İngiltere %10,5), %30,6'lık atıl işgücü havuzundan ~300.000 kiralık IBAN devşirildi. Geçici koruma altındaki Suriyeli nüfus 2021'deki 3,74 milyondan Kasım 2026'da 2,19 milyona geriledi.
+          </p>
+          <div class="chart-container">
+            <canvas id="humanFlowChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-[#E2DFD7] p-6 shadow-sm overflow-x-auto">
+          <h3 class="text-lg font-bold text-stone-900 mb-3">5 Adli Öncü Alarm (Red Flag) Kriteri ve Kasım 2026 Teşhisi</h3>
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-stone-50 border-b border-[#E2DFD7] text-stone-600">
+                <th class="py-2.5 px-3 font-semibold">Adli Alarm Kriteri</th>
+                <th class="py-2.5 px-3 font-semibold">Türkiye 2021–2026 Gerçekleşmesi</th>
+                <th class="py-2.5 px-3 font-semibold text-center">Durum</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-stone-100 text-stone-700">
+              <tr>
+                <td class="py-2.5 px-3 font-medium">1. Net Hata ve Noksan Sapması</td>
+                <td class="py-2.5 px-3">2022'de +23,3/+24,2 Mr $ giriş; 2023–2026 revizyon sonrası dahi -23,5 Mr $ çıkış.</td>
+                <td class="py-2.5 px-3 text-center"><span class="px-2 py-0.5 rounded bg-red-100 text-red-900 font-bold">AŞILDI</span></td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-medium">2. Konut Fiyatı / Gelir Kopuşu</td>
+                <td class="py-2.5 px-3">Aralık 2019–Eylül 2026 KFE nominal 19,5 kat; Haziran 2026 reel -%5,8 daralma.</td>
+                <td class="py-2.5 px-3 text-center"><span class="px-2 py-0.5 rounded bg-red-100 text-red-900 font-bold">AŞILDI</span></td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-medium">3. FATF 2026 MER (IO.7 &amp; IO.8)</td>
+                <td class="py-2.5 px-3">Artırılmış izleme; 7.248 bekleyen kara para davası; yurt dışı varlık iadesinde açık; Basel AML 5,65/10.</td>
+                <td class="py-2.5 px-3 text-center"><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-bold">KRİTİK</span></td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-medium">4. Müteselsil Varlık Barışı</td>
+                <td class="py-2.5 px-3">2008–2026'da 8 Varlık Barışı (4 Haziran 2026'da 7582 s.K. ile 31 Temmuz 2027'ye uzatıldı).</td>
+                <td class="py-2.5 px-3 text-center"><span class="px-2 py-0.5 rounded bg-red-100 text-red-900 font-bold">AŞIRI KRİTİK</span></td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-medium">5. Beyin Göçü &amp; İşgücü Kırılması</td>
+                <td class="py-2.5 px-3">Tam burslu mezunlarda %8,6 beyin göçü; %30,6 atıl işgücü; 6,95 Mn NEET; ~300 bin kiralık IBAN.</td>
+                <td class="py-2.5 px-3 text-center"><span class="px-2 py-0.5 rounded bg-red-100 text-red-900 font-bold">AŞILDI</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-[#E2DFD7] p-6 shadow-sm space-y-3">
+          <h3 class="text-lg font-bold text-stone-900">Yargısal "Seçici İnfaz" ve Döner Kapı Kronolojisi</h3>
+          <p class="text-xs text-stone-600">
+            Cezaevlerinde 651'i ağır en az 1.517 hasta mahpus bulunurken ağır insanlığa karşı suç faillerine uygulanan istisnai tahliyeler:
+          </p>
+          <div class="space-y-2.5 text-xs">
+            <div class="p-3 rounded-xl bg-stone-50 border border-[#E2DFD7]">
+              <div class="font-bold text-stone-900">Temmuz 2026 • Hizbullah Lider Kadrosu Tahliyesi</div>
+              <p class="text-stone-600 mt-1">15 yıldır firari Edip Gümüş ve Cemal Tutar'ın yakalama kararları Nisan 2026'da kaldırıldı, Mayıs 2026'da kırmızı listeden çıkarıldı ve Temmuz 2026'da SEGBİS üzerinden "iyi hal indirimiyle" cezaları 6 yıl 3 aya düşürülerek serbest bırakıldılar (2023'te M. Emin Alpsoy ve Madımak faili Hayrettin Gül'e Anayasa m.104/16 özel affı; 14 Eylül 2023'te Madımak davasına zamanaşımı).</p>
+            </div>
+            <div class="p-3 rounded-xl bg-stone-50 border border-[#E2DFD7]">
+              <div class="font-bold text-stone-900">2014–2026 • Selefi-Cihadist "Döner Kapı" Vakaları</div>
+              <p class="text-stone-600 mt-1">Telefonunda infaz videoları bulunan Ahmet Güneş'in "kaydı yok" yazısıyla tahliye edilip 10 Ekim 2015 Ankara Garı Katliamı firarisi olması; kırmızı bültenli İlhami Balı'nın Temmuz 2016'da Cihanbeyli Devlet Hastanesi'nde resmi kayıtla tedavi görmesi; firari Ömer Deniz Dündar'ın 10 yıl sonra 23 Mayıs 2026'da yakalanması ve AYM'nin 2026'da 10 Ekim başvurularını reddetmesi.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-exit" class="hidden space-y-8">
+      <div class="bg-white rounded-2xl border border-[#E2DFD7] p-6 sm:p-8 shadow-sm">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#f4f7fb] text-teal-900 text-xs font-semibold mb-3">
+          <span>🧭 TERSİNE MÜHENDİSLİK &amp; ONARIM SİMÜLATÖRÜ</span>
+        </div>
+        <h2 class="text-2xl font-bold text-stone-900">
+          Yapısal Çıkış Mimarisi: 1. Bançtan 4. Banca Doğru Kurumsal Onarım Sıralaması
+        </h2>
+        <p class="text-stone-600 mt-3 leading-relaxed text-sm sm:text-base">
+          Yalnızca finansal vitrine (<span class="font-mono-code">Reform Aşaması-IV</span>: kısa vadeli faiz ayarlamaları veya olay sonrası kayyım kararları) yönelik müdahaleler, kriz geri sayım ufkunu <span class="font-mono-code">H(t) = 14 Gün</span> darboğazından güvenli bölgeye (<span class="font-mono-code">&gt; 180 Gün</span>) taşıyamaz. Çünkü gerçeklik paydası <span class="font-mono-code">R_Gerçeklik = NIR × DEI × (Export_tech / Import_raw) × Denetim Kapasitesi</span> kurumsal denetim (<span class="font-mono-code">PFC = 0,053</span>) ve yüksek teknoloji ihracatı (%3,6) dip seviyede kaldıkça sıfıra yakındır. Aşağıdaki dört reform adımını sırayla etkinleştirerek sistemik onarım simülasyonunu test edin.
+        </p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6">
+          <div class="lg:col-span-6 space-y-3">
+            <div class="text-xs font-semibold text-stone-500 uppercase">Onarım Adımlarını Etkinleştirin (1 → 4 Sıralaması):</div>
+
+            <label class="flex items-start gap-3 p-4 rounded-xl border border-[#E2DFD7] bg-stone-50 cursor-pointer hover:border-teal-700 transition-colors">
+              <input type="checkbox" id="step-1" onchange="updateExitSim()" class="mt-1 h-4 w-4 accent-teal-800 rounded" />
+              <div>
+                <div class="text-sm font-bold text-stone-900">Adım 1: Hukuk Devleti Viskozitesi ve Sayıştay DM-10 İhyası (Reform Aşaması-I)</div>
+                <p class="text-xs text-stone-600 mt-1">
+                  Seçici infaza son verilmesi, yargı bağımsızlığı ve basın şeffaflığı (<span class="font-mono-code">COL8</span>) ile Simonov Bilgi Açığının kapatılması; 5018 s.K. iç kontrolünün çalıştırılması, muhasebe dışı <span class="font-mono-code">102 Banka</span> ve <span class="font-mono-code">94</span> nazım hesap sızıntıları ile <span class="font-mono-code">KİK 21/b - 22/d</span> istisnalarının kapatılması.
+                </p>
+              </div>
+            </label>
+
+            <label class="flex items-start gap-3 p-4 rounded-xl border border-[#E2DFD7] bg-stone-50 cursor-pointer hover:border-teal-700 transition-colors">
+              <input type="checkbox" id="step-2" onchange="updateExitSim()" class="mt-1 h-4 w-4 accent-teal-800 rounded" />
+              <div>
+                <div class="text-sm font-bold text-stone-900">Adım 2: Varlık Barışı Kilidi ve Gerçek Zamanlı Çapraz Sicil (CURP/PUI)</div>
+                <p class="text-xs text-stone-600 mt-1">
+                  31 Temmuz 2027'de dolacak 7582 s.K. sonrası kaynak sormama aflarına kalıcı anayasal/yasal kilit; banka, e-para, tapu, gümrük, KAP, MKK ve kripto platformları arasında gerçek lehdar doğrulaması ve ağ spektral yarıçapını <span class="font-mono-code">ρ(W) &lt; 1,0</span> tutan özsermaye tamponları.
+                </p>
+              </div>
+            </label>
+
+            <label class="flex items-start gap-3 p-4 rounded-xl border border-[#E2DFD7] bg-stone-50 cursor-pointer hover:border-teal-700 transition-colors">
+              <input type="checkbox" id="step-3" onchange="updateExitSim()" class="mt-1 h-4 w-4 accent-teal-800 rounded" />
+              <div>
+                <div class="text-sm font-bold text-stone-900">Adım 3: Rant Sifonundan Yüksek Teknolojili Fiziksel Üretime Dönüş (Reform Aşaması-II)</div>
+                <p class="text-xs text-stone-600 mt-1">
+                  Zombi şirket yüzdürmesi ve sığ hisse manipülasyonunun kapatılması; Ar-Ge ve yüksek teknolojili imalat kümelerinin hukuki güvenceyle desteklenerek %8,6'lık nitelikli beyin göçünün tersine çevrilmesi ve %30,6'lık atıl genç işgücünün (~300 bin kiralık IBAN havuzu) nitelikli istihdama çekilmesi.
+                </p>
+              </div>
+            </label>
+
+            <label class="flex items-start gap-3 p-4 rounded-xl border border-[#E2DFD7] bg-stone-50 cursor-pointer hover:border-teal-700 transition-colors">
+              <input type="checkbox" id="step-4" onchange="updateExitSim()" class="mt-1 h-4 w-4 accent-teal-800 rounded" />
+              <div>
+                <div class="text-sm font-bold text-stone-900">Adım 4: Vergi Adaleti ve Egemen Verimlilik Makasının Kapatılması (Reform Aşaması-III &amp; IV)</div>
+                <p class="text-xs text-stone-600 mt-1">
+                  Vergi yükünün ücretli ve dar gelirli üzerindeki dolaylı KDV/ÖTV'den spekülatif rant ve servet kazançlarına kaydırılması; swap hariç pozitif <span class="font-mono-code">NIR</span> birikimiyle sanal para genişlemesinin reel üretimle hizalanarak <span class="font-mono-code">S_gap &lt; 1,0x</span> düzeyine indirilmesi.
+                </p>
+              </div>
+            </label>
+          </div>
+
+          <div class="lg:col-span-6 bg-stone-50 rounded-2xl border border-[#E2DFD7] p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="text-base font-bold text-stone-900">Simüle Edilen Sistemik İyileşme ve Kriz Ufku H(t)</h3>
+                <span id="simStatusBadge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-red-100 text-red-900">DARBOĞAZ (14 GÜN)</span>
+              </div>
+              <p class="text-xs text-stone-500 mb-4">
+                Seçilen reform adımlarına göre Prefrontal Denetim (<span class="font-mono-code">PFC</span>), Kurumsal Viskozite (<span class="font-mono-code">η</span>) ve Kriz Geri Sayım Ufku <span class="font-mono-code">H(t)</span> değişimi:
+              </p>
+              <div class="chart-container">
+                <canvas id="exitHorizonChart"></canvas>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3 mt-4 pt-4 border-t border-[#E2DFD7] text-center">
+              <div class="bg-white p-3 rounded-xl border border-[#E2DFD7]">
+                <div class="text-[11px] text-stone-500">Geri Sayım Ufku H(t)</div>
+                <div id="simHorizonVal" class="font-mono-code font-bold text-lg text-red-800">14 Gün</div>
+              </div>
+              <div class="bg-white p-3 rounded-xl border border-[#E2DFD7]">
+                <div class="text-[11px] text-stone-500">PFC Rasyonel Denetim</div>
+                <div id="simPfcVal" class="font-mono-code font-bold text-lg text-stone-900">0,053</div>
+              </div>
+              <div class="bg-white p-3 rounded-xl border border-[#E2DFD7]">
+                <div class="text-[11px] text-stone-500">Verimlilik Makası (S_gap)</div>
+                <div id="simSgapVal" class="font-mono-code font-bold text-lg text-amber-800">3,35x</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-white border-t border-[#E2DFD7] mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500">
+      <div>
+        <strong>Metodolojik Not:</strong> Kasım 2026 veri kesitini esas alan bu etkileşimli gözlemevi, takvim yakınlığı korelasyonlarını (<span class="font-mono-code">Δt</span>) yapısal rejim göstergesi olarak sunar; idari tedbirler ve devam eden savcılık iddianameleri kesinleşmiş mahkûmiyet hükümlerinden ayrıştırılmıştır.
+      </div>
+      <div class="font-mono-code text-stone-400 shrink-0">
+        1990–2026 ADLİ FİNANS SENTEZİ
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function wrapLabel(str) {
+      if (typeof str !== 'string' || str.length <= 16) return str;
+      const words = str.split(' ');
+      const lines = [];
+      let current = '';
+      words.forEach(w => {
+        if ((current + ' ' + w).trim().length <= 16) {
+          current = (current + ' ' + w).trim();
+        } else {
+          if (current) lines.push(current);
+          current = w;
+        }
+      });
+      if (current) lines.push(current);
+      return lines;
+    }
+
+    const commonTooltip = {
+      backgroundColor: '#1C1917',
+      titleColor: '#F8F7F4',
+      bodyColor: '#E7E5E4',
+      padding: 10,
+      cornerRadius: 8
+    };
+
+    let charts = {};
+
+    const causalDatasets = {
+      justice: {
+        labels: ['2003', '2006', '2009', '2012', '2015', '2018', '2021', '2025'],
+        d1Label: 'Adalet Erozyonu Endeksi (0-100)',
+        d1: [44.2, 41.0, 46.5, 54.8, 74.0, 90.5, 92.2, 93.8],
+        d2Label: '5 Yıl Gecikmeli Hanehalkı Kurumsal Güven Endeksi (%)',
+        d2: [8.5, 2.4, 3.1, 6.8, 14.5, 24.8, 33.6, 38.2],
+        insight: '<strong>Mekanizma Özeti:</strong> Yargı güvencesi ve sözleşme emniyeti (<span class="font-mono-code">Adalet Erozyonu</span>) kırıldıktan tam 5 yıl sonra hanehalkı ve şirketler resmi Türk lirası bankacılık sisteminden fiziki altın, döviz ve stabil kripto varlıklara (<span class="font-mono-code">Kurumsal Güven Endeksi</span>) kaçmaktadır (<span class="font-mono-code">r = +0,960; p &lt; 0,001</span>).'
+      },
+      press: {
+        labels: ['2003', '2006', '2009', '2012', '2015', '2018', '2021', '2025'],
+        d1Label: 'Gazeteci Baskısı COL8 (0-100)',
+        d1: [52.0, 49.5, 61.0, 67.5, 78.4, 88.0, 91.2, 92.5],
+        d2Label: '3 Yıl Gecikmeli Finans Köpüğü Reform Aşaması-IV',
+        d2: [38.0, 34.5, 42.0, 51.5, 64.0, 79.5, 89.0, 94.2],
+        insight: '<strong>Mekanizma Özeti:</strong> Pavel Simonov\'un Bilgi Açığı yasası gereği basın üzerindeki baskı (<span class="font-mono-code">COL8</span>) arttığında piyasa aktörleri gerçek risk verisini göremediğinden yanlış fiyatlama büyür ve 3 yıl gecikmeli olarak <span class="font-mono-code">Reform Aşaması-IV</span> finansal köpüğü tırmanır (<span class="font-mono-code">r = +0,905; p &lt; 0,001</span>).'
+      },
+      neuro: {
+        labels: ['2003', '2006', '2009', '2012', '2015', '2018', '2021', '2025'],
+        d1Label: 'Amigdala Panik Yükü Stres Düzeyi (0-1)',
+        d1: [0.42, 0.34, 0.48, 0.56, 0.72, 0.85, 0.89, 0.91],
+        d2Label: 'Prefrontal Rasyonel Denetim PFC (0-1)',
+        d2: [0.31, 0.35, 0.26, 0.19, 0.11, 0.06, 0.05, 0.053],
+        insight: '<strong>Mekanizma Özeti:</strong> Toplumsal kutuplaşma ve panik yükü (<span class="font-mono-code">Stres Düzeyi</span>) 0,65 eşiğini aştığında kurumsal rasyonel karar alma kapasitesi (<span class="font-mono-code">Denetim Kapasitesi</span>) ters yönlü kilitlenmeyle çöker (<span class="font-mono-code">r = -0,9784</span>) ve Kalman öğrenme kazancı <span class="font-mono-code">0,115</span> düzeyinde donar.'
+      },
+      poverty: {
+        labels: ['1998', '2004', '2008', '2012', '2016', '2020', '2023', '2025'],
+        d1Label: 'Maliye & Dolaylı Vergi Yükü Reform Aşaması-III',
+        d1: [76.7, 48.0, 52.5, 58.0, 66.5, 78.0, 86.4, 89.2],
+        d2Label: 'Yeni Yoksullar & Kırılgan Kesim (%)',
+        d2: [31.0, 19.5, 21.0, 23.4, 27.8, 33.5, 36.9, 38.4],
+        insight: '<strong>Mekanizma Özeti:</strong> Enflasyon vergisi ve dolaylı tüketim vergileri (<span class="font-mono-code">Reform Aşaması-III</span>) orta sınıfı eriterek Eric Hoffer\'ın tanımladığı "Yeni Yoksullar" kitlesini (%38,4; "Önü Tıkanmış Diplomalılar" %25,7 ile birlikte toplumun %64,1\'i) büyütür (<span class="font-mono-code">r = +0,935</span>).'
+      }
+    };
+
+    function initCausalChart() {
+      const ctx = document.getElementById('leadLagChart').getContext('2d');
+      const data = causalDatasets.justice;
+      charts.causal = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: data.labels,
+          datasets: [
+            {
+              label: data.d1Label,
+              data: data.d1,
+              borderColor: '#0F4C5C',
+              backgroundColor: 'rgba(15, 76, 92, 0.1)',
+              borderWidth: 2.5,
+              tension: 0.3,
+              yAxisID: 'y'
+            },
+            {
+              label: data.d2Label,
+              data: data.d2,
+              borderColor: '#B45309',
+              backgroundColor: 'rgba(180, 83, 9, 0.1)',
+              borderWidth: 2.5,
+              borderDash: [5, 5],
+              tension: 0.3,
+              yAxisID: 'y1'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            tooltip: commonTooltip,
+            legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } }
+          },
+          scales: {
+            y: { type: 'linear', position: 'left', grid: { color: '#F5F5F4' } },
+            y1: { type: 'linear', position: 'right', grid: { drawOnChartArea: false } }
+          }
+        }
+      });
+    }
+
+    function updateCausalChart() {
+      const key = document.getElementById('causalSelector').value;
+      const d = causalDatasets[key];
+      charts.causal.data.labels = d.labels;
+      charts.causal.data.datasets[0].label = d.d1Label;
+      charts.causal.data.datasets[0].data = d.d1;
+      charts.causal.data.datasets[1].label = d.d2Label;
+      charts.causal.data.datasets[1].data = d.d2;
+      charts.causal.update();
+      document.getElementById('causalInsightBox').innerHTML = d.insight;
+    }
+
+    const phaseData = [
+      {
+        tag: 'EVRE I • 1996–2001',
+        title: 'Yüksek Enflasyon Dönemi ve Görece Yargı Özerkliği',
+        horizon: '13–20 Gün',
+        horizonColor: 'text-red-700',
+        desc: 'Kamu açıkları, görev zararları ve yüksek enflasyon nedeniyle <span class="font-mono-code">Reform Aşaması-III</span> (76,70) ve <span class="font-mono-code">Reform Aşaması-IV</span> (70,23) alarm seviyesindeydi. Ancak yargı özerkliği (<span class="font-mono-code">Adalet Erozyonu</span> ort. 50,30) ve basın çoğulculuğu korunduğu için Şubat 2001 çöküşünün ardından güçlü kurumsal çapalar hızla inşa edilebildi.',
+        justice: '50,3 / 100',
+        dolgap: '%24,0',
+        pfc: '0,220',
+        radar: [48, 76.7, 70.2, 50.3, 24.0]
+      },
+      {
+        tag: 'EVRE II • 2002–2007',
+        title: 'Kurumsal Çapaların İnşası ve Rasyonel Denetim Zirvesi',
+        horizon: '172 Gün',
+        horizonColor: 'text-[#1E3A5F]',
+        desc: 'TCMB bağımsızlığı, BDDK, 4734 KİK ve 5018 KMYKK reformlarıyla enflasyon %8,2–%9,6 bandına çekildi. Prefrontal rasyonel denetim 2004\'te <span class="font-mono-code">0,350</span> ile zirveye ulaştı ve hanehalkı <span class="font-mono-code">Kurumsal Güven Endeksi</span> kaçışı %1,96–%2,63 bandına indi. Ancak ucuz küresel likidite yüksek teknoloji yerine inşaata yöneldi.',
+        justice: '41,2 / 100',
+        dolgap: '%2,3',
+        pfc: '0,350',
+        radar: [38, 46.0, 35.0, 41.2, 2.3]
+      },
+      {
+        tag: 'EVRE III • 2008–2013',
+        title: 'Sessiz Kurumsal Kırılma, İlk Varlık Barışları ve Yargı Değişikliği',
+        horizon: '98 Gün',
+        horizonColor: 'text-amber-700',
+        desc: 'Vitrinde USD/TRY 1,50–1,80 iken 2008 (5811 s.K.) ve 2013 (6486 s.K.) Varlık Barışları ile kaynak sormama refleksi yerleşti. 2010 yargı kırılmasıyla <span class="font-mono-code">Adalet Erozyonu</span> 40,4\'ten 56,3\'e sıçradı, Ocak 2011\'de Hizbullah üst yönetimi CMK 102 tahliyesiyle İran\'a firar etti ve 2012\'de İran altın-gıda yaptırım koridoru başladı.',
+        justice: '56,3 / 100',
+        dolgap: '%5,8',
+        pfc: '0,190',
+        radar: [58, 55.0, 48.0, 56.3, 5.8]
+      },
+      {
+        tag: 'EVRE IV • 2014–2017',
+        title: 'OHAL KHK Rejimi, Sınır Döner Kapısı ve Kurumsal Viskozite Kaybı',
+        horizon: '42 Gün',
+        horizonColor: 'text-amber-800',
+        desc: 'Suriye iç savaşı, 2016 darbe girişimi ve 2017 sistem değişikliğiyle <span class="font-mono-code">Adalet Erozyonu</span> 90,2\'ye fırladı; Amigdala panik yükü 0,834\'e çıkarak 0,65 eşiğini kalıcı aştı. Nitelikli beyin göçü 84,8\'e sıçrarken selefi-cihadist ağlarda döner kapı tahliyeleri ve yoğun sığınmacı akını yaşandı.',
+        justice: '90,2 / 100',
+        dolgap: '%14,2',
+        pfc: '0,071',
+        radar: [84, 68.0, 65.0, 90.2, 14.2]
+      },
+      {
+        tag: 'EVRE V • 2018–2022',
+        title: 'Ağustos 2018 Kur Şoku, KKM, Kesintisiz Varlık Barışı ve FATF Gri Listesi',
+        horizon: '18 Gün',
+        horizonColor: 'text-red-700',
+        desc: 'Reform Aşaması-I\'in 8 yıl önceden haber verdiği erozyon kur şokuyla yüzeye çarptı. 128 Mr $ rezerv satışı ve KKM ile <span class="font-mono-code">S_gap</span> 3,42x\'e çıktı. 2018–2023 günlerinin %89,09\'unda açık tutulan Varlık Barışı ve limanlardaki rekor narkotik yakalamaları sonrası Türkiye Ekim 2021\'de FATF Gri Listesi\'ne alındı; 2022 NHN +23,3 Mr $ rekor kırdı.',
+        justice: '92,5 / 100',
+        dolgap: '%33,6',
+        pfc: '0,047',
+        radar: [91, 84.0, 89.0, 92.5, 33.6]
+      },
+      {
+        tag: 'EVRE VI • 2023–2026',
+        title: '38 Aylık Boşluk, Hibrit Finansal Patlama, Eylül 2026 Çöküşü ve Hollanda Hastalığı',
+        horizon: '14 Gün',
+        horizonColor: 'text-red-800',
+        desc: 'Mart 2023\'te Varlık Barışı\'nın kapanması ve Ağustos 2023 altın kotası sonrası kayıt dışı likidite e-para (18+ iptal), Kapalıçarşı-USDT (369 paravan şirket) ve 4,98 Tn TL\'lik serbest fon balonuna aktı. Eylül 2026\'da 131 fon tasfiye edilirken imalat payı %15,78\'e düştü ve ~300 bin kiralık IBAN vakası doğdu.',
+        justice: '93,8 / 100',
+        dolgap: '%38,2',
+        pfc: '0,053',
+        radar: [94, 89.2, 94.2, 93.8, 38.2]
+      }
+    ];
+
+    function initInstCharts() {
+      const ctxRadar = document.getElementById('phaseRadarChart').getContext('2d');
+      charts.phaseRadar = new Chart(ctxRadar, {
+        type: 'radar',
+        data: {
+          labels: [
+            wrapLabel('İnsan & Kurum Reform Aşaması-I'),
+            wrapLabel('Maliye Yükü Reform Aşaması-III'),
+            wrapLabel('Finans Köpüğü Reform Aşaması-IV'),
+            wrapLabel('Adalet Erozyonu'),
+            wrapLabel('Hanehalkı Kurumsal Güven Endeksi (%)')
+          ],
+          datasets: [{
+            label: 'Seçili Evre Göstergeleri',
+            data: phaseData[0].radar,
+            backgroundColor: 'rgba(15, 76, 92, 0.2)',
+            borderColor: '#0F4C5C',
+            pointBackgroundColor: '#0F4C5C',
+            borderWidth: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { tooltip: commonTooltip, legend: { display: false } },
+          scales: {
+            r: { min: 0, max: 100, ticks: { stepSize: 25, font: { size: 10 } }, pointLabels: { font: { size: 11 } } }
+          }
+        }
+      });
+
+      const ctxSay = document.getElementById('sayistayChart').getContext('2d');
+      charts.sayistay = new Chart(ctxSay, {
+        type: 'bar',
+        data: {
+          labels: [
+            wrapLabel('İç Kontrol Eksik Rapor (%)'),
+            wrapLabel('94 Nazım Hesap 2013 (Mr TL)'),
+            wrapLabel('94 Nazım Hesap 2024 (Mr TL)'),
+            wrapLabel('Düzeltilmeyen Kanonik Bulgu (%)')
+          ],
+          datasets: [{
+            label: 'Sayıştay Otopsi Bulgusu',
+            data: [99.38, 5.28, 99.60, 43.46],
+            backgroundColor: ['#0F4C5C', '#78716C', '#991B1B', '#B45309'],
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            tooltip: commonTooltip,
+            legend: { display: false }
+          },
+          scales: {
+            y: { beginAtZero: true, max: 110, grid: { color: '#F5F5F4' } }
+          }
+        }
+      });
+    }
+
+    function selectPhase(idx) {
+      for (let i = 0; i < 6; i++) {
+        const btn = document.getElementById('phase-btn-' + i);
+        if (i === idx) {
+          btn.className = 'phase-btn px-3 py-2.5 rounded-xl border text-left transition-all cursor-pointer bg-teal-900 text-white border-teal-900';
+          btn.children[0].className = 'text-[11px] opacity-80';
+          btn.children[2].className = 'text-[11px] truncate';
+        } else {
+          btn.className = 'phase-btn px-3 py-2.5 rounded-xl border text-left transition-all cursor-pointer bg-white text-stone-800 border-[#E2DFD7] hover:bg-stone-50';
+          btn.children[0].className = 'text-[11px] text-stone-500';
+          btn.children[2].className = 'text-[11px] text-stone-600 truncate';
+        }
+      }
+      const p = phaseData[idx];
+      charts.phaseRadar.data.datasets[0].data = p.radar;
+      charts.phaseRadar.update();
+
+      document.getElementById('phaseDetailCard').innerHTML = `
+        <div class="flex items-center justify-between border-b border-[#E2DFD7] pb-3">
+          <div>
+            <span class="text-xs font-bold text-teal-900 uppercase">${p.tag}</span>
+            <h3 class="text-lg font-bold text-stone-900">${p.title}</h3>
+          </div>
+          <div class="text-right shrink-0 ml-2">
+            <div class="text-[11px] text-stone-500">Kriz Geri Sayım H(t)</div>
+            <div class="font-mono-code font-bold ${p.horizonColor} text-base">${p.horizon}</div>
+          </div>
+        </div>
+        <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">${p.desc}</p>
+        <div class="grid grid-cols-3 gap-2 pt-2">
+          <div class="bg-white p-2.5 rounded-lg border border-[#E2DFD7] text-center">
+            <div class="text-[11px] text-stone-500">Adalet Erozyonu</div>
+            <div class="font-mono-code font-bold text-stone-900 text-sm">${p.justice}</div>
+          </div>
+          <div class="bg-white p-2.5 rounded-lg border border-[#E2DFD7] text-center">
+            <div class="text-[11px] text-stone-500">Hanehalkı Kurumsal Güven Endeksi</div>
+            <div class="font-mono-code font-bold text-stone-900 text-sm">${p.dolgap}</div>
+          </div>
+          <div class="bg-white p-2.5 rounded-lg border border-[#E2DFD7] text-center">
+            <div class="text-[11px] text-stone-500">PFC Denetim</div>
+            <div class="font-mono-code font-bold text-stone-900 text-sm">${p.pfc}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function setArchTab(tab) {
+      const tabs = ['compare', 'leg1', 'leg2', 'leg3'];
+      tabs.forEach(t => {
+        const btn = document.getElementById('arch-tab-' + t);
+        const panel = document.getElementById('arch-panel-' + t);
+        if (t === tab) {
+          btn.className = 'subtab-active px-4 py-2 text-xs sm:text-sm cursor-pointer';
+          panel.classList.remove('hidden');
+        } else {
+          btn.className = 'subtab-inactive px-4 py-2 text-xs sm:text-sm cursor-pointer';
+          panel.classList.add('hidden');
+        }
+      });
+    }
+
+    function initArchCharts() {
+      const ctxHedge = document.getElementById('hedgeFundChart').getContext('2d');
+      charts.hedge = new Chart(ctxHedge, {
+        type: 'bar',
+        data: {
+          labels: [
+            wrapLabel('2021 Sonu Serbest Fon'),
+            wrapLabel('2025 Sonu Zirve Hacim'),
+            wrapLabel('Eylül 2026 Tasfiye (131 Fon)'),
+            wrapLabel('Eylül 2026 Net Fon Çıkışı'),
+            wrapLabel('7596 s.K. Yatırımcı İadesi')
+          ],
+          datasets: [{
+            label: 'Milyar TL',
+            data: [101.46, 4980.0, 800.0, 678.1, 161.0],
+            backgroundColor: ['#78716C', '#0F4C5C', '#991B1B', '#B45309', '#0D9488'],
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { tooltip: commonTooltip, legend: { display: false } },
+          scales: { y: { beginAtZero: true, grid: { color: '#F5F5F4' } } }
+        }
+      });
+
+      const ctxNhn = document.getElementById('nhnChart').getContext('2d');
+      charts.nhn = new Chart(ctxNhn, {
+        type: 'bar',
+        data: {
+          labels: [
+            wrapLabel('2022 Tarihi Giriş Rekoru'),
+            wrapLabel('Altın Kotası Öncesi (29 Ay)'),
+            wrapLabel('Kota Sonrası Eski Seri (29 Ay)'),
+            wrapLabel('Ağustos 2026 Revizyon Sonrası')
+          ],
+          datasets: [{
+            label: 'Milyar ABD Doları',
+            data: [23.3, 30.6, -32.1, -23.5],
+            backgroundColor: ['#0F4C5C', '#0D9488', '#B45309', '#991B1B'],
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { tooltip: commonTooltip, legend: { display: false } },
+          scales: { y: { grid: { color: '#F5F5F4' } } }
+        }
+      });
+    }
+
+    const globalCases = [
+      '<strong>Balkan &amp; Post-Esad Sentetik Madde Koridoru:</strong> UNODC 2025 verilerine göre Balkan rotası yıllık 13,9–21,4 milyar USD brüt gelir üretmektedir. Aralık 2024\'te Esad rejiminin devrilmesiyle Mahir Esad\'ın 4. Tümeni himayesindeki 15–16 endüstriyel Captagon laboratuvarı 2025\'te imha edilmiş (177 milyon tablet ele geçirildi), ancak şebekeler hızla kristal metamfetamine kayarak İran hattıyla (İran meth yakalamaları 2022\'de 30,39 tondan 2025\'te 40,45 tona çıktı) birleşmiştir. TUBİM verilerine göre Türkiye\'de yatarak tedavide <strong>metamfetamin %37,1 ile eroini (%28,0) geçerek birinci sıraya yerleşmiş</strong> ve doğrudan madde ölümlerinin %49,3\'ünde saptanmıştır.',
+      '<strong>Latin Amerika Kokaini &amp; Rus Kripto Çamaşırhanesi (Operation Destabilise):</strong> Santos ve Ekvador limanlarından çıkan kokain (15 Nisan 2025 <em>Orkinos-Bulut</em>: 21.251 kg, 13 Mr TL ve 681 taşınmaz; Kasım 2025 <em>Orkinos-Bulut-2</em>: 18.129 kg, 15 Mr TL ve 647 taşınmaz) Avrupa sokak nakdiyle birleşti. İngiltere NCA\'nın <em>Operation Destabilise</em> soruşturması, Rusça konuşan <strong>Smart</strong> (E. Zhdanova) ve <strong>TGR Group</strong> (G. Rossi, A. Bradens) ağlarının 22 suç örgütü adına nakit toplayıp yaptırımlı <strong>Garantex</strong> borsası bağlantılı <strong>USDT</strong> ile Latin Amerika kartellerine ödediğini ve TGR yöneticisi Bradens\'ın Türkiye\'de <em>Altair Lojistik</em> üzerinden 23,4 milyon USD\'lik kablo ihalesi yürüttüğünü ortaya koydu.',
+      '<strong>Meksika CURP Biyometrik Reformu &amp; Çin Ayna Takası (CMLN):</strong> Meksika\'da "Süper Peso" (%15 değer kazancı) vitrininin altında 1996–2025 arasında <strong>641.369 cinayet</strong> ve Mayıs 2026 itibarıyla <strong>132.534 kayıp kişi</strong> birikti. Kayıp kişilerin 18 haneli nüfus kodlarının (<span class="font-mono-code">CURP</span>) uzaktan 5 dakikada açılan fintech hesaplarında istismar edilmesi üzerine 2026\'da biyometrik canlılık testi ve savcılık anlık izleme (<span class="font-mono-code">PUI</span>) zorunlu kılındı. Toptan kartel doları ise Çinli kara para ağlarının (%1–2 komisyonlu ayna takas ve ~120 Mr $ ticaret açığı) Meksika\'nın %25,4\'lük kayıt dışı ekonomisine karışmasıyla aklandı.',
+      '<strong>ABD DEA Ajanı Darnell Garcia Laboratuvarı ve Karışma (Commingling) İçtihadı:</strong> 1982–1989\'da delil kasasından çaldığı uyuşturucu nakdini 10.000 $ bildirim eşiği altında kalmak için 9.900 $ gişe çeklerine bölerek İsviçre\'deki 1,7 milyon $ hesabına aktaran ve sahte kredi senediyle malikane alan Garcia, "hesapta yasal altın param da vardı" savunması yaptı. ABD 9. Daire İstinaf Mahkemesi <strong>karışma (commingling) içtihadıyla</strong> kirli paranın tüm bakiyeyi kirlettiğine hükmedip 80 yıl hapis verdi. Türkiye\'deki yapısal fark, müteselsil Varlık Barışlarının karışma denetimini yasal düzenlemeyle askıya almış olmasıdır.'
+    ];
+
+    function selectGlobalCase(idx) {
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById('gcase-' + i);
+        if (i === idx) {
+          btn.className = 'gcase-btn p-3 rounded-xl border text-left cursor-pointer bg-teal-900 text-white border-teal-900';
+          btn.children[1].className = 'text-[11px] opacity-80 mt-0.5';
+        } else {
+          btn.className = 'gcase-btn p-3 rounded-xl border text-left cursor-pointer bg-white text-stone-800 border-[#E2DFD7] hover:bg-stone-50';
+          btn.children[1].className = 'text-[11px] text-stone-500 mt-0.5';
+        }
+      }
+      document.getElementById('globalCaseDetail').innerHTML = globalCases[idx];
+    }
+
+    function initNarcoCharts() {
+      const ctxDutch = document.getElementById('dutchDiseaseChart').getContext('2d');
+      charts.dutch = new Chart(ctxDutch, {
+        type: 'bar',
+        data: {
+          labels: [
+            wrapLabel('İmalat GSYH Payı (1998)'),
+            wrapLabel('İmalat GSYH Payı (2023)'),
+            wrapLabel('İmalat GSYH Payı (2026 Ç2)'),
+            wrapLabel('Yüksek Teknoloji İhracat Payı'),
+            wrapLabel('Hizmetler GSYH Payı (2026)')
+          ],
+          datasets: [{
+            label: 'Pay (%)',
+            data: [22.0, 19.5, 15.78, 3.6, 60.94],
+            backgroundColor: ['#78716C', '#0F4C5C', '#991B1B', '#B45309', '#0D9488'],
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { tooltip: commonTooltip, legend: { display: false } },
+          scales: { y: { beginAtZero: true, max: 70, grid: { color: '#F5F5F4' } } }
+        }
+      });
+
+      const ctxHuman = document.getElementById('humanFlowChart').getContext('2d');
+      charts.human = new Chart(ctxHuman, {
+        type: 'bar',
+        data: {
+          labels: [
+            wrapLabel('Genel Üniversite Beyin Göçü'),
+            wrapLabel('Vakıf Üni. Beyin Göçü'),
+            wrapLabel('Tam Burslu Vakıf Göçü'),
+            wrapLabel('Kayıt Dışı İstihdam (2025)'),
+            wrapLabel('Geniş Tanımlı Atıl İşgücü')
+          ],
+          datasets: [{
+            label: 'Oran (%)',
+            data: [2.2, 4.4, 8.6, 26.9, 30.6],
+            backgroundColor: ['#78716C', '#0F4C5C', '#991B1B', '#B45309', '#1C1917'],
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { tooltip: commonTooltip, legend: { display: false } },
+          scales: { y: { beginAtZero: true, max: 36, grid: { color: '#F5F5F4' } } }
+        }
+      });
+    }
+
+    function initExitChart() {
+      const ctxExit = document.getElementById('exitHorizonChart').getContext('2d');
+      charts.exit = new Chart(ctxExit, {
+        type: 'bar',
+        data: {
+          labels: [
+            wrapLabel('Mevcut Durum (2026 Kesiti)'),
+            wrapLabel('Simüle Edilen Onarım Sonucu'),
+            wrapLabel('Güvenli Sistem Eşiği')
+          ],
+          datasets: [{
+            label: 'Kriz Geri Sayım Ufku H(t) - Gün',
+            data: [14, 14, 180],
+            backgroundColor: ['#991B1B', '#0F4C5C', '#D6D3D1'],
+            borderRadius: 8
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { tooltip: commonTooltip, legend: { display: false } },
+          scales: { y: { beginAtZero: true, max: 220, grid: { color: '#E7E5E4' } } }
+        }
+      });
+    }
+
+    function updateExitSim() {
+      const s1 = document.getElementById('step-1').checked;
+      const s2 = document.getElementById('step-2').checked;
+      const s3 = document.getElementById('step-3').checked;
+      const s4 = document.getElementById('step-4').checked;
+
+      let horizon = 14;
+      let pfc = 0.053;
+      let sgap = 3.35;
+
+      if (s1) { horizon += 48; pfc += 0.145; sgap -= 0.45; }
+      if (s2) { horizon += 46; pfc += 0.075; sgap -= 0.75; }
+      if (s3) { horizon += 44; pfc += 0.052; sgap -= 0.65; }
+      if (s4) { horizon += 43; pfc += 0.035; sgap -= 0.62; }
+
+      sgap = Math.max(0.88, sgap);
+
+      charts.exit.data.datasets[0].data[1] = horizon;
+      charts.exit.data.datasets[0].backgroundColor[1] = horizon >= 180 ? '#0D9488' : (horizon >= 90 ? '#0F4C5C' : '#B45309');
+      charts.exit.update();
+
+      document.getElementById('simHorizonVal').textContent = horizon + ' Gün';
+      document.getElementById('simHorizonVal').className = horizon >= 180 ? 'font-mono-code font-bold text-lg text-[#1E3A5F]' : 'font-mono-code font-bold text-lg text-amber-800';
+      document.getElementById('simPfcVal').textContent = pfc.toFixed(3);
+      document.getElementById('simSgapVal').textContent = sgap.toFixed(2) + 'x';
+
+      const badge = document.getElementById('simStatusBadge');
+      if (horizon >= 180) {
+        badge.textContent = 'GÜVENLİ BÖLGE (>180 GÜN)';
+        badge.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-teal-100 text-teal-900';
+      } else if (horizon >= 90) {
+        badge.textContent = 'GEÇİŞ REJİMİ (' + horizon + ' GÜN)';
+        badge.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900';
+      } else {
+        badge.textContent = 'DARBOĞAZ (' + horizon + ' GÜN)';
+        badge.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-red-100 text-red-900';
+      }
+    }
+
+    function switchSection(secId) {
+      const sections = ['exec', 'inst', 'arch', 'narco', 'exit'];
+      sections.forEach(s => {
+        const el = document.getElementById('sec-' + s);
+        const btn = document.getElementById('nav-' + s);
+        if (s === secId) {
+          el.classList.remove('hidden');
+          btn.className = 'nav-btn-active px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg border transition-colors cursor-pointer';
+        } else {
+          el.classList.add('hidden');
+          btn.className = 'nav-btn-inactive px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg border transition-colors cursor-pointer';
+        }
+      });
+
+      if (secId === 'inst' && !charts.phaseRadar) {
+        initInstCharts();
+      } else if (secId === 'arch' && !charts.hedge) {
+        initArchCharts();
+      } else if (secId === 'narco' && !charts.dutch) {
+        initNarcoCharts();
+      } else if (secId === 'exit' && !charts.exit) {
+        initExitChart();
+      }
+
+      Object.values(charts).forEach(c => {
+        if (c && typeof c.resize === 'function') c.resize();
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initCausalChart();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Türkiye'de Kamu ve Yargıda İnsan Kaynağı ve Atama Rejiminin Dönüşümü (2002–2026)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <style>
+    body {
+      background-color: #FAF9F6;
+      color: #1E3A5F;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .chart-container {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 290px;
+      max-height: 360px;
+    }
+    @media (min-width: 768px) {
+      .chart-container {
+        height: 330px;
+      }
+    }
+    .tab-btn-active {
+      background-color: #1E3A5F;
+      color: #FFFFFF;
+      border-color: #1E3A5F;
+    }
+    .tab-btn-inactive {
+      background-color: #FFFFFF;
+      color: #334155;
+      border-color: #E2E8F0;
+    }
+    .tab-btn-inactive:hover {
+      background-color: #F3F1EB;
+      color: #121417;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #F3F1EB;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #E2DFD7;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-100 selection:text-[#121417]">
+<!-- Chosen Palette: Warm Stone & Navy Legal-Analytical Minimalism -->
+<!-- Application Structure Plan: The SPA is architected into five task-oriented interactive modules accessible via a persistent top navigation bar to prevent excessive page scroll and allow non-linear synthesis: (1) Yönetici Özeti & Makro Göstergeler (KPI cards, interactive 5-era institutional period explorer derived from H3, and core judiciary staffing/seniority visualizations); (2) Mevzuat Kronolojisi & Kural Dönüşümü (searchable, category-filtered 23-norm chronology from 2003 to 2026 plus 4 thematic rule-pendulum trackers); (3) Nicel Zaman Serileri & Performans (interactive multi-metric Chart.js explorers for appellate clearance/reversals, WJP rule of law, and AYM/ECHR rights data, paired with a switchable 3-table data browser); (4) Yargısal Denetim & İçtihat Analizi (interactive HTML/CSS legal comparison matrix contrasting Sayıştay public-loss audit vs. Danıştay İYUK legality review, plus a filterable 10-case precedent explorer); and (5) Hipotez Çarpıştırması H1–H3 (interactive radar comparison and structured evaluation matrix). This structure synthesizes dense legal texts and multi-year statistical tables into progressive, self-contained analytical views. -->
+<!-- Visualization & Content Choices: 1. Judiciary Headcount & Growth (2002–2026) -> Goal: Change/Shock -> Combo Bar+Line Chart (Chart.js Canvas) -> Hover tooltips & era context -> Highlights the 2016 purge and 2018 +20.7% surge. 2. HSK 2025 Seniority & Class Distribution -> Goal: Inform/Proportions -> Toggleable Doughnut/Horizontal Bar Chart (Chart.js Canvas) -> Button toggle between Degree Groups and Class/Registry Status -> Illustrates that 57.50% are not yet separated into 1st class. 3. Appellate, WJP & Rights Time Series -> Goal: Change/Compare -> Interactive Switcher Line/Bar Charts (Chart.js Canvas) -> Metric tabs switching between Yargıtay/BAM rates, WJP Rule of Law decline (0.46 to 0.41), and AYM/ECHR violation breakdowns. 4. Sayıştay vs. Danıştay Legal Divergence -> Goal: Organize/Compare -> Interactive 4-dimension HTML/CSS Grid Matrix + Filterable Precedent Cards -> Clickable dimensions & court filters -> Clarifies why financial audits differ from administrative annulments without using SVG/Mermaid. 5. Hypothesis Comparison (H1, H2, H3) -> Goal: Synthesize/Compare -> 5-axis Radar Chart (Chart.js Canvas) + Interactive Hypothesis Detail Cards -> Demonstrates why H3 (Multi-Layered Periodic Rupture) has the highest explanatory power. -->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+  <header class="bg-white border-b border-[#E2DFD7] sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded text-xs font-semibold bg-slate-800 text-white tracking-wide">AMPİRİK &amp; HUKUKİ ANALİZ</span>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded text-xs font-medium bg-amber-100 text-amber-900">2002–2026 Dönemi</span>
+            <button id="methodToggleBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded text-xs font-medium bg-stone-100 text-stone-700 hover:bg-stone-200 border border-stone-300 transition">
+              <span>&#9432;</span> Metodolojik Sınırlar
+            </button>
+          </div>
+          <h1 class="text-lg sm:text-xl font-bold text-[#121417] leading-snug">
+            Merkezî İdare, Düzenleyici Kurumlar ve Yargıda İnsan Kaynağı ve Atama Rejimi
+          </h1>
+        </div>
+        <nav aria-label="Ana Bölümler" class="flex flex-wrap gap-1.5 sm:gap-2">
+          <button type="button" data-tab="overview" class="nav-tab tab-btn-active px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border transition">
+            1. Yönetici Özeti
+          </button>
+          <button type="button" data-tab="chronology" class="nav-tab tab-btn-inactive px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border transition">
+            2. Mevzuat Kronolojisi
+          </button>
+          <button type="button" data-tab="timeseries" class="nav-tab tab-btn-inactive px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border transition">
+            3. Nicel Zaman Serileri
+          </button>
+          <button type="button" data-tab="judicial" class="nav-tab tab-btn-inactive px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border transition">
+            4. Yargısal Denetim
+          </button>
+          <button type="button" data-tab="hypotheses" class="nav-tab tab-btn-inactive px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border transition">
+            5. Hipotez Testi (H1–H3)
+          </button>
+        </nav>
+      </div>
+
+      <div id="methodDrawer" class="hidden mt-3 p-3.5 rounded-lg bg-amber-50/90 border border-amber-200 text-xs text-slate-700 leading-relaxed">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <p class="font-semibold text-amber-950 mb-1">&#9888; Resmî Veri Kapsamı ve Metodolojik Sınırlar:</p>
+            <ul class="list-disc pl-4 space-y-1">
+              <li><strong>Avukatlıktan Geçiş Payı:</strong> HSK ve Adalet Bakanlığı resmî yayınlarında avukatlıktan geçenlerin toplam kürsü içindeki kümülatif oranına dair ayrıştırılmış bir zaman serisi yayımlanmadığından, bulgular dönem kuraları ve TBMM tutanakları üzerinden değerlendirilmiştir.</li>
+              <li><strong>Kıdem Dağılımı Formatı:</strong> HSK raporlarında hizmet yılı dilimleri (0–3, 3–5, 5–10 yıl) yerine resmî <em>derece (1–8)</em> ve <em>defter/sınıf statüsü</em> yayımlandığından kıdem yapısı bu resmî sınıflandırmayla sunulmuştur.</li>
+              <li><strong>BAM Karar Türleri:</strong> <em>Adalet İstatistikleri 2025</em> kitabında Bölge Adliye Mahkemeleri (BAM) kararlarının onama/bozma/kaldırma dağılımına yer verilmediğinden BAM performansı dosya eritme oranı ve devir yükü üzerinden analiz edilmiştir.</li>
+            </ul>
+          </div>
+          <button id="methodCloseBtn" type="button" class="text-amber-900 font-bold px-2 py-0.5 rounded hover:bg-amber-200/60">&#10005;</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- SECTION 1: EXECUTIVE OVERVIEW -->
+    <section id="tab-overview" class="tab-panel space-y-6">
+      <div class="bg-white rounded-xl border border-[#E2DFD7] p-5 sm:p-6 shadow-sm">
+        <h2 class="text-base sm:text-lg font-bold text-[#121417] mb-2">Yönetici Özeti ve Kurumsal Dönüşüm Panoraması</h2>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Bu bölüm, 2002–2026 döneminde Türkiye'de merkezî idare, düzenleyici ve denetleyici kurumlar (DDK) ile yargı teşkilatının insan kaynağı rejimindeki yapısal dönüşümü temel makro göstergeler ve beş ardışık kurumsal evre üzerinden özetlemektedir. 2013–2018 arasında sözlü sınavların yaygınlaşması, kıdem eşiklerinin indirilmesi ve 2016 darbe girişimi sonrası yaşanan tasfiyelerin ardından 2019–2026 döneminde alt ve orta kademede kanuni tahkimat adımları (70 barajı iadesi, HMGS, 3 yıllık yardımcılık, DMK m.68/B'de 8–12 yıla dönüş) atılırken en üst yönetici kademesinde istisnai atama rejimi korunmuştur.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-xl border border-[#E2DFD7] p-4 shadow-sm border-l-4 border-l-slate-800">
+          <div class="flex items-center justify-between text-xs font-medium text-slate-500 mb-1">
+            <span>TOPLAM HÂKİM &amp; SAVCI (2025)</span>
+            <span class="text-base">&#9878;</span>
+          </div>
+          <div class="text-2xl font-bold text-[#121417]">26.781</div>
+          <p class="text-xs text-slate-600 mt-1">
+            2002'de <strong>9.467</strong> idi (+%182,9). 2018'de tek yılda <strong>+%20,7</strong> artış; 2026'da ek <strong>3.106</strong> yardımcı.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-xl border border-[#E2DFD7] p-4 shadow-sm border-l-4 border-l-amber-600">
+          <div class="flex items-center justify-between text-xs font-medium text-slate-500 mb-1">
+            <span>2016 TASFİYE &amp; İHRAÇ ŞOKU</span>
+            <span class="text-base">&#9888;</span>
+          </div>
+          <div class="text-2xl font-bold text-amber-800">4.362 <span class="text-sm font-semibold text-slate-600">Yargı</span></div>
+          <p class="text-xs text-slate-600 mt-1">
+            Kamu genelinde <strong>125.678</strong> OHAL ihracı (OHAL Komisyonu kabul: %14,1 / ret: %85,9).
+          </p>
+        </div>
+
+        <div class="bg-white rounded-xl border border-[#E2DFD7] p-4 shadow-sm border-l-4 border-l-teal-700">
+          <div class="flex items-center justify-between text-xs font-medium text-slate-500 mb-1">
+            <span>1. SINIFA AYRILMAMIŞ ORANI</span>
+            <span class="text-base">&#128202;</span>
+          </div>
+          <div class="text-2xl font-bold text-[#1E3A5F]">%57,50</div>
+          <p class="text-xs text-slate-600 mt-1">
+            2025 sonu 26.777 mensubun <strong>15.398'i</strong> derece terfisinde; 1. sınıf/ayrılan: <strong>%42,50</strong>.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-xl border border-[#E2DFD7] p-4 shadow-sm border-l-4 border-l-indigo-700">
+          <div class="flex items-center justify-between text-xs font-medium text-slate-500 mb-1">
+            <span>WJP HUKUKUN ÜSTÜNLÜĞÜ</span>
+            <span class="text-base">&#127760;</span>
+          </div>
+          <div class="text-2xl font-bold text-indigo-900">0,41 <span class="text-sm font-semibold text-slate-600">(117/143)</span></div>
+          <p class="text-xs text-slate-600 mt-1">
+            2015'te <strong>0,46</strong> (80. sıra) idi. Hukuk Yargısı alt faktörü <strong>0,51'den 0,39'a</strong> geriledi.
+          </p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-[#E2DFD7] p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+          <div>
+            <h3 class="text-sm sm:text-base font-bold text-[#121417]">Etkileşimli Dönemsel Kırılma Gezgini (5 Kurumsal Katman)</h3>
+            <p class="text-xs text-slate-500">2002–2026 dönemindeki politika değişimlerini incelemek için bir kurumsal evre seçin.</p>
+          </div>
+          <span class="text-xs font-medium text-slate-500 bg-stone-100 px-2.5 py-1 rounded">H3 Çok Katmanlı Çerçeve</span>
+        </div>
+
+        <div id="eraSelector" class="grid grid-cols-2 sm:grid-cols-5 gap-2 mb-4"></div>
+
+        <div id="eraDetailBox" class="rounded-xl bg-stone-50 border border-[#E2DFD7] p-4 sm:p-5 transition-all"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-xl border border-[#E2DFD7] p-5 shadow-sm flex flex-col">
+          <div class="mb-3">
+            <h3 class="text-sm sm:text-base font-bold text-[#121417]">Yargı İnsan Kaynağı Hacmi ve Yıllık Büyüme (2002–2026)</h3>
+            <p class="text-xs text-slate-500 mt-0.5">
+              2016 ihraçlarının ardından 2017–2019 arasında 5.988 yeni atama yapılmış, 2018'de net kadro %20,7 sıçramıştır.
+            </p>
+          </div>
+          <div class="chart-container my-auto">
+            <canvas id="headcountChart"></canvas>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl border border-[#E2DFD7] p-5 shadow-sm flex flex-col">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+            <div>
+              <h3 class="text-sm sm:text-base font-bold text-[#121417]">HSK 2025 Kıdem, Derece ve Defter Statüsü</h3>
+              <p class="text-xs text-slate-500 mt-0.5">
+                Hızlı genişleme sonrası teşkilatın yarıdan fazlası henüz birinci sınıfa ayrılmamış mensuplardan oluşmaktadır.
+              </p>
+            </div>
+            <div class="inline-flex rounded-lg border border-[#E2DFD7] p-0.5 bg-stone-50 self-start">
+              <button type="button" data-seniority-mode="defter" class="seniority-toggle px-2.5 py-1 text-xs font-semibold rounded-md bg-slate-800 text-white transition">
+                Defter Statüsü
+              </button>
+              <button type="button" data-seniority-mode="derece" class="seniority-toggle px-2.5 py-1 text-xs font-semibold rounded-md text-slate-600 hover:text-[#121417] transition">
+                Derece Grupları
+              </button>
+            </div>
+          </div>
+          <div class="chart-container my-auto">
+            <canvas id="seniorityChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: LEGISLATIVE CHRONOLOGY -->
+    <section id="tab-chronology" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-xl border border-[#E2DFD7] p-5 sm:p-6 shadow-sm">
+        <h2 class="text-base sm:text-lg font-bold text-[#121417] mb-2">Mevzuat Kronolojisi ve Kurumsal Kural Dönüşümü (2002–2026)</h2>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Bu bölüm, 657 sayılı Devlet Memurları Kanunu (DMK m.59, m.68/B, m.76, m.86, Ek m.41), düzenleyici ve denetleyici kurumlara (DDK) ilişkin KHK/CBK düzenlemeleri ile 2802 sayılı Hâkimler ve Savcılar Kanunu'ndaki (m.8, m.9/A, m.10) normatif değişiklikleri karşılaştırmalı olarak sunmaktadır. Üstteki kural sarkacı kartları dört temel alandaki gidiş-gelişleri özetlerken, alttaki tam kronoloji tablosu 2003–2026 arasındaki 23 temel düzenlemeyi alan ve anahtar kelimeye göre filtrelemenize olanak tanır.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-xl border border-[#E2DFD7] p-4 shadow-sm">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">1. Yargı Yazılı Sınav Barajı</div>
+          <div class="space-y-1.5 text-xs">
+            <div class="p-2 rounded bg-stone-50 border border-[#E2DFD7]"><strong>2007 (5720 s.K.):</strong> 70 puan barajı ve 1 katı mülakat çağrısı kanunlaştı.</div>
+            <div class="p-2 rounded bg-amber-50 border border-amber-200"><strong>2011 &amp; 2017 (650 &amp; 680 KHK):</strong> Mülakat 2 katına çıktı; Ocak 2017'de <strong>70 barajı kaldırıldı</strong>.</div>
+            <div class="p-2 rounded bg-[#f4f7fb] border border-[#d6e2f0]"><strong>2019 &amp; 2024 (7165 &amp; 7524 s.K.):</strong> 70 barajı iade edildi, kurul 7 üye oldu, çağrı tekrar 1 katına indi.</div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl border border-[#E2DFD7] p-4 shadow-sm">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">2. Avukatlıktan Geçiş &amp; Giriş</div>
+          <div class="space-y-1.5 text-xs">
+            <div class="p-2 rounded bg-stone-50 border border-[#E2DFD7]"><strong>2007 (5720 s.K.):</strong> Fiilen en az <strong>5 yıl</strong> avukatlık kıdemi şartı.</div>
+            <div class="p-2 rounded bg-amber-50 border border-amber-200"><strong>2014 (6572 s.K.):</strong> Kıdem şartı <strong>3 yıla</strong> indirildi, yaş sınırı 45 olarak düzenlendi.</div>
+            <div class="p-2 rounded bg-[#f4f7fb] border border-[#d6e2f0]"><strong>2019 &amp; 2023 (7188 &amp; 7413 s.K.):</strong> HMGS/İYÖS ön sınavları ve <strong>3 yıllık Yardımcılık</strong> modeli getirildi.</div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl border border-[#E2DFD7] p-4 shadow-sm">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">3. DMK m.68/B &amp; Üst Yöneticilik</div>
+          <div class="space-y-1.5 text-xs">
+            <div class="p-2 rounded bg-stone-50 border border-[#E2DFD7]"><strong>2002–2018:</strong> 1–4. dereceli yönetici kadrolarında <strong>8–12 yıl</strong> hizmet şartı.</div>
+            <div class="p-2 rounded bg-amber-50 border border-amber-200"><strong>2018 (703 KHK &amp; 3 CBK):</strong> Daire başkanlığı ve üst yöneticilikte <strong>5 yıl</strong> hizmet yeterli kılındı.</div>
+            <div class="p-2 rounded bg-[#f4f7fb] border border-[#d6e2f0]"><strong>2025–2026 (7547 &amp; 7590 s.K.):</strong> Üst yöneticide muafiyet korundu; daire başkanlığında <strong>8–12 yıla dönüldü</strong>.</div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl border border-[#E2DFD7] p-4 shadow-sm">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">4. Sözlü Sınav &amp; Akademiler</div>
+          <div class="space-y-1.5 text-xs">
+            <div class="p-2 rounded bg-amber-50 border border-amber-200"><strong>2013 &amp; 2016 BKK:</strong> Sözlü sınav tüm görevde yükselme ve unvan değişikliğine yayıldı.</div>
+            <div class="p-2 rounded bg-stone-50 border border-[#E2DFD7]"><strong>2018–2025 TAA:</strong> 703 KHK ile kapatıldı, 34 CBK AYM'ce iptal edildi, <strong>7540 s.K.</strong> ile kuruldu.</div>
+            <div class="p-2 rounded bg-[#f4f7fb] border border-[#d6e2f0]"><strong>Ekim 2024 (7528 s.K.):</strong> Öğretmenlikte giriş/adaylık mülakatı kaldırılıp <strong>Millî Eğitim Akademisi</strong> kuruldu.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-[#E2DFD7] p-5 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
+          <div class="flex flex-wrap gap-1.5" id="chronoFilters">
+            <button type="button" data-cat="ALL" class="chrono-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-white transition">Tümü (23)</button>
+            <button type="button" data-cat="Yargı" class="chrono-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-100 text-slate-700 hover:bg-stone-200 transition">Yargı</button>
+            <button type="button" data-cat="Merkezî İdare" class="chrono-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-100 text-slate-700 hover:bg-stone-200 transition">Merkezî İdare</button>
+            <button type="button" data-cat="DDK / Üst Kademe" class="chrono-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-100 text-slate-700 hover:bg-stone-200 transition">DDK / Üst Kademe</button>
+            <button type="button" data-cat="AYM İptal / Kanunilik" class="chrono-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-100 text-slate-700 hover:bg-stone-200 transition">AYM İptal / Kanunilik</button>
+          </div>
+          <div class="w-full md:w-72">
+            <input id="chronoSearch" type="text" placeholder="Kanun no, madde veya kavram ara (ör. 7590, baraj)..." class="w-full px-3 py-1.5 text-xs rounded-lg border border-stone-300 focus:outline-none focus:ring-2 focus:ring-slate-700 bg-stone-50">
+          </div>
+        </div>
+
+        <div class="text-xs text-slate-500 mb-3" id="chronoCountLabel">23 düzenleme gösteriliyor</div>
+
+        <div class="overflow-x-auto custom-scrollbar border border-[#E2DFD7] rounded-lg">
+          <table class="min-w-full divide-y divide-stone-200 text-xs">
+            <thead class="bg-stone-100 text-slate-700 font-semibold">
+              <tr>
+                <th class="px-3.5 py-2.5 text-left w-32">Tarih</th>
+                <th class="px-3.5 py-2.5 text-left w-48">Norm ve Madde</th>
+                <th class="px-3.5 py-2.5 text-left w-32">Alan</th>
+                <th class="px-3.5 py-2.5 text-left">Değişiklik Öncesi Durum</th>
+                <th class="px-3.5 py-2.5 text-left">Değişiklik Sonrası Hukuki Sonuç</th>
+              </tr>
+            </thead>
+            <tbody id="chronoTableBody" class="divide-y divide-stone-200 bg-white"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: QUANTITATIVE TIME SERIES -->
+    <section id="tab-timeseries" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-xl border border-[#E2DFD7] p-5 sm:p-6 shadow-sm">
+        <h2 class="text-base sm:text-lg font-bold text-[#121417] mb-2">Nicel Göstergeler ve Ampirik Zaman Serisi Analizi (2002–2026)</h2>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Bu bölüm, kadro genişlemesinin kanun yolu denetimine (Yargıtay ve Bölge Adliye Mahkemeleri), yargılama sürelerine, Avrupa Konseyi CEPEJ karşılaştırmalarına ve ulusal/uluslararası hak ihlali ile hukukun üstünlüğü endekslerine yansımasını görselleştirmektedir. Grafikler arasında geçiş yaparak BAM'ların filtreleme etkisiyle Yargıtay'daki bozma oranlarının düşüşü ile BAM'larda biriken iş yükü arasındaki yapısal kaymayı inceleyebilirsiniz.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-xl border border-[#E2DFD7] p-5 shadow-sm flex flex-col">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+            <div>
+              <h3 class="text-sm sm:text-base font-bold text-[#121417]">Kanun Yolu Performansı ve İş Yükü Dinamikleri</h3>
+              <p id="perfChartSubtitle" class="text-xs text-slate-500 mt-0.5">
+                Yargıtay Ceza/Hukuk doğrudan bozma oranları ile BAM toplam dosya eritme oranı (%)
+              </p>
+            </div>
+            <div class="inline-flex rounded-lg border border-[#E2DFD7] p-0.5 bg-stone-50 self-start">
+              <button type="button" data-perf-mode="appellate" class="perf-toggle px-2.5 py-1 text-xs font-semibold rounded-md bg-slate-800 text-white transition">
+                Bozma &amp; Eritme
+              </button>
+              <button type="button" data-perf-mode="caseload" class="perf-toggle px-2.5 py-1 text-xs font-semibold rounded-md text-slate-600 hover:text-[#121417] transition">
+                Dosya Yükü
+              </button>
+            </div>
+          </div>
+          <div class="chart-container my-auto">
+            <canvas id="perfChart"></canvas>
+          </div>
+          <div class="mt-3 pt-3 border-t border-stone-100 grid grid-cols-3 gap-2 text-center text-xs">
+            <div class="bg-stone-50 p-2 rounded">
+              <span class="block text-slate-500">CEPEJ Hâkim/100B</span>
+              <strong class="text-[#121417]">18 <span class="text-[#8B1E3F] font-normal">(Medyan: 18)</span></strong>
+            </div>
+            <div class="bg-stone-50 p-2 rounded">
+              <span class="block text-slate-500">CEPEJ Bütçe/Kişi</span>
+              <strong class="text-amber-800">40 € <span class="text-slate-500 font-normal">(Medyan: 94,3 €)</span></strong>
+            </div>
+            <div class="bg-stone-50 p-2 rounded">
+              <span class="block text-slate-500">BAM 2026 Devir</span>
+              <strong class="text-[#121417]">1.347.631 <span class="text-slate-500 font-normal">Dosya</span></strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl border border-[#E2DFD7] p-5 shadow-sm flex flex-col">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+            <div>
+              <h3 class="text-sm sm:text-base font-bold text-[#121417]">Hukukun Üstünlüğü ve Hak İhlali Göstergeleri</h3>
+              <p id="rightsChartSubtitle" class="text-xs text-slate-500 mt-0.5">
+                WJP Hukukun Üstünlüğü Genel Puanı ve Hukuk Yargısı (Faktör 7) Trendi (2015–2026)
+              </p>
+            </div>
+            <div class="inline-flex rounded-lg border border-[#E2DFD7] p-0.5 bg-stone-50 self-start">
+              <button type="button" data-rights-mode="wjp" class="rights-toggle px-2.5 py-1 text-xs font-semibold rounded-md bg-slate-800 text-white transition">
+                WJP Endeksi
+              </button>
+              <button type="button" data-rights-mode="aym" class="rights-toggle px-2.5 py-1 text-xs font-semibold rounded-md text-slate-600 hover:text-[#121417] transition">
+                AYM İhlal Türleri
+              </button>
+              <button type="button" data-rights-mode="echr" class="rights-toggle px-2.5 py-1 text-xs font-semibold rounded-md text-slate-600 hover:text-[#121417] transition">
+                AİHM Derdest
+              </button>
+            </div>
+          </div>
+          <div class="chart-container my-auto">
+            <canvas id="rightsChart"></canvas>
+          </div>
+          <div class="mt-3 pt-3 border-t border-stone-100 grid grid-cols-3 gap-2 text-center text-xs">
+            <div class="bg-stone-50 p-2 rounded">
+              <span class="block text-slate-500">AYM Toplam İhlal</span>
+              <strong class="text-[#121417]">78.003 <span class="text-slate-500 font-normal">(2012–24)</span></strong>
+            </div>
+            <div class="bg-stone-50 p-2 rounded">
+              <span class="block text-slate-500">AİHM Derdest (2025)</span>
+              <strong class="text-amber-800">18.450 <span class="text-slate-500 font-normal">(Avrupa 1.)</span></strong>
+            </div>
+            <div class="bg-stone-50 p-2 rounded">
+              <span class="block text-slate-500">GRECO 5. Tur (2026)</span>
+              <strong class="text-amber-800">%65,6 <span class="text-slate-500 font-normal">Uygulanmadı</span></strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-[#E2DFD7] p-5 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+          <div>
+            <h3 class="text-sm sm:text-base font-bold text-[#121417]">Resmî İstatistik Veri Tabloları</h3>
+            <p class="text-xs text-slate-500">Rapordaki üç temel ampirik veri seti arasında geçiş yapın.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-table="t1" class="data-table-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-white transition">
+              Tablo 1: Yargı &amp; Kamu İstihdamı
+            </button>
+            <button type="button" data-table="t2" class="data-table-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-100 text-slate-700 hover:bg-stone-200 transition">
+              Tablo 2: HSK 2025 Derece &amp; Sınıf
+            </button>
+            <button type="button" data-table="t3" class="data-table-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-100 text-slate-700 hover:bg-stone-200 transition">
+              Tablo 3: Kanun Yolu &amp; Endeksler
+            </button>
+          </div>
+        </div>
+        <div id="dataTableContainer" class="overflow-x-auto custom-scrollbar border border-[#E2DFD7] rounded-lg"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: JUDICIAL REVIEW & PRECEDENTS -->
+    <section id="tab-judicial" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-xl border border-[#E2DFD7] p-5 sm:p-6 shadow-sm">
+        <h2 class="text-base sm:text-lg font-bold text-[#121417] mb-2">Yargısal Denetim Analizi: Sayıştay, Danıştay ve AYM Karşılaştırması</h2>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Merkezî idare kurumlarına ilişkin Sayıştay düzenlilik denetimi raporlarında personel atama bulgularının sınırlı görünmesi ile Danıştay'daki yoğun iptal içtihadı arasındaki fark, iki kurumun normatif görev alanı ve yargılama ölçütü arasındaki yapısal hukuki ayrımdan kaynaklanmaktadır. Aşağıdaki etkileşimli karşılaştırma matrisi bu dört temel hukuki nedeni ayrıştırmakta, emsal karar gezgini ise 2008–2025 döneminin kırılma yaratan yüksek yargı kararlarını sunmaktadır.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-xl border border-[#E2DFD7] p-5 shadow-sm">
+        <h3 class="text-sm sm:text-base font-bold text-[#121417] mb-1">Sayıştay ve Danıştay Denetim Mekanizmalarının Yapısal Ayrımı</h3>
+        <p class="text-xs text-slate-500 mb-4">Boyutlara tıklayarak mali hesap yargılaması ile idari işlem denetimi arasındaki hukuki farkı inceleyin.</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-2.5 mb-4" id="auditDimSelector"></div>
+        <div id="auditDimDetail" class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-stone-50 border border-[#E2DFD7] rounded-xl p-4"></div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-[#E2DFD7] p-5 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+          <div>
+            <h3 class="text-sm sm:text-base font-bold text-[#121417]">Yüksek Yargı Emsal Karar Matrisi (2008–2025)</h3>
+            <p class="text-xs text-slate-500">Mülakat kaydı, özel kalem geçişleri, vekâlet ve kanunilik ilkesi kararlarını merciye göre filtreleyin.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="precedentFilters">
+            <button type="button" data-court="ALL" class="court-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-white transition">Tümü (10)</button>
+            <button type="button" data-court="Danıştay" class="court-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-100 text-slate-700 hover:bg-stone-200 transition">Danıştay</button>
+            <button type="button" data-court="Anayasa Mahkemesi" class="court-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-100 text-slate-700 hover:bg-stone-200 transition">Anayasa Mahkemesi</button>
+            <button type="button" data-court="Sayıştay" class="court-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-100 text-slate-700 hover:bg-stone-200 transition">Sayıştay</button>
+          </div>
+        </div>
+
+        <div id="precedentGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: COMPETING HYPOTHESES -->
+    <section id="tab-hypotheses" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-xl border border-[#E2DFD7] p-5 sm:p-6 shadow-sm">
+        <h2 class="text-base sm:text-lg font-bold text-[#121417] mb-2">Rakip Hipotezlerin Ampirik Çarpıştırılması (H1, H2 ve H3)</h2>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Çalışma, 2002–2026 dönemindeki kurumsal dönüşümü üç rakip teorik açıklama üzerinden test etmektedir. Ampirik bulgular; ne yalnızca 2016 sonrası iş yükü şokuna dayanan <em>Zorunlu Kapasite Hipotezi</em>ni (H1) ne de tek yönlü doğrusal bir aşınma öngören <em>Kurumsal Özerklik Aşınması Hipotezi</em>ni (H2) tüm dönem için tek başına doğrulamakta; 2011–2014 erken düzenlemeleri ile 2022–2026 alt/orta kademe tahkimatını birleştiren <strong>Çok Katmanlı ve Dönemsel Kırılma Hipotezi (H3)</strong> en yüksek açıklayıcılık gücünü sunmaktadır.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-5 bg-white rounded-xl border border-[#E2DFD7] p-5 shadow-sm">
+          <h3 class="text-sm sm:text-base font-bold text-[#121417] mb-1">Açıklayıcılık Gücü Karşılaştırması</h3>
+          <p class="text-xs text-slate-500 mb-3">Beş temel ampirik kırılma boyutunda hipotezlerin kapsayıcılık profili</p>
+          <div class="chart-container">
+            <canvas id="hypothesisChart"></canvas>
+          </div>
+          <div class="mt-3 p-3 rounded-lg bg-[#f4f7fb] border border-[#d6e2f0] text-xs text-teal-950">
+            <strong>Sentez Sonucu:</strong> H3 çerçevesi, H1'in 2016–2018 nicel kadro şokunu ve H2'nin 2011–2026 üst kurul/kayıt dışı mülakat sürekliliğini ardışık alt-dönemsel kurumsal mantıklar içinde birleştirmektedir.
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-4">
+          <div class="bg-white rounded-xl border border-[#E2DFD7] p-5 shadow-sm">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h3 class="text-sm sm:text-base font-bold text-[#121417]">H1: Zorunlu Kapasite ve İş Yükü Şoku Hipotezi</h3>
+              <span class="px-2.5 py-0.5 rounded text-xs font-semibold bg-amber-100 text-amber-900">Kısmi Açıklayıcılık (2016–2019)</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div class="p-3 rounded-lg bg-stone-50 border border-[#E2DFD7]">
+                <span class="font-bold text-[#1E3A5F] block mb-1">&#10003; En Güçlü Ampirik Kanıtlar</span>
+                <p class="text-slate-600 leading-relaxed">2016 sonrası 125.678 kamu ve 4.362 yargı ihracı ile soruşturma dosyalarının %57,7 artması; 2018'de kadronun +%20,7 büyümesi; 2019'da 70 barajının iadesi ve Yargıtay Ceza bozma oranının %34,9'dan %24,3'e düşmesi.</p>
+              </div>
+              <div class="p-3 rounded-lg bg-stone-50 border border-[#E2DFD7]">
+                <span class="font-bold text-amber-800 block mb-1">&#10007; Açıklayamadığı Temel Anomali</span>
+                <p class="text-slate-600 leading-relaxed">2011'de DDK'ların bakan denetimine açılması, yargı mülakat çağrısının 2 katına çıkması, 2013 şube müdürlüğü mülakatı ve 2014 avukatlık kıdem indiriminin (3 yıl) 2016 şokundan yıllar önce yapılması.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl border border-[#E2DFD7] p-5 shadow-sm">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h3 class="text-sm sm:text-base font-bold text-[#121417]">H2: Kurumsal Özerklik Aşınması ve Sadakat-Liyakat Ödünleşimi</h3>
+              <span class="px-2.5 py-0.5 rounded text-xs font-semibold bg-indigo-100 text-indigo-900">Yüksek (Üst Kademe &amp; Üst Kurullar)</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div class="p-3 rounded-lg bg-stone-50 border border-[#E2DFD7]">
+                <span class="font-bold text-[#1E3A5F] block mb-1">&#10003; En Güçlü Ampirik Kanıtlar</span>
+                <p class="text-slate-600 leading-relaxed">DDK'larda yetki geri alımı (2011 ve 2018), 13 üyeli HSK yapısı, 7547 s.K. ile üst yöneticide kariyer şartı muafiyeti, WJP skorunun 0,46'dan 0,41'e düşmesi ve GRECO 5. Tur %65,6 uyumsuzluk.</p>
+              </div>
+              <div class="p-3 rounded-lg bg-stone-50 border border-[#E2DFD7]">
+                <span class="font-bold text-amber-800 block mb-1">&#10007; Açıklayamadığı Temel Anomali</span>
+                <p class="text-slate-600 leading-relaxed">HMGS/İYÖS ön eleme sınavları, 3 yıllık hâkim-savcı yardımcılığı, 7528 s.K. ile öğretmenlikte mülakatın kaldırılması, 7590 s.K. ile DMK m.68/B'de 8–12 yıla dönüş ve AYM iptalleri.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl border-2 border-teal-700 p-5 shadow-sm">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h3 class="text-sm sm:text-base font-bold text-[#121417]">H3: Çok Katmanlı ve Dönemsel Kırılma Hipotezi</h3>
+              <span class="px-2.5 py-0.5 rounded text-xs font-semibold bg-teal-700 text-white">En Yüksek Bütünsel Açıklayıcılık</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div class="p-3 rounded-lg bg-[#f4f7fb]/60 border border-teal-100">
+                <span class="font-bold text-teal-900 block mb-1">&#10003; En Güçlü Ampirik Kanıtlar</span>
+                <p class="text-slate-700 leading-relaxed">Mülakat ve kıdem esnetmelerinin 2011–2014'te başlaması, 2016–2018'de zirve yapması, 2022–2026'da ise AYM kararları ve kalite darboğazlarıyla alt/orta kademede sıkılaştırılırken üst kademede korunması.</p>
+              </div>
+              <div class="p-3 rounded-lg bg-stone-50 border border-[#E2DFD7]">
+                <span class="font-bold text-slate-700 block mb-1">&#9432; Sınırlı Yönü &amp; İhtiyat Kaydı</span>
+                <p class="text-slate-600 leading-relaxed">Dönemler değişse de yürütmenin üst kurullar üzerindeki belirleyici konumu ve aday yanıtlarının sesli/görüntülü kayda alınmadığı sözlü sınav çekirdeği 2011–2026 boyunca süreklilik göstermektedir.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-[#E2DFD7] bg-white mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>Kaynak: Türkiye'de Merkezî İdare, Düzenleyici Kurumlar ve Yargıda İnsan Kaynağı Dönüşümü Raporu (2002–2026)</span>
+      <span>Veri Kaynakları: Resmî Gazete, HSK, Adalet Bakanlığı, SBB, Sayıştay, Danıştay, AYM, CEPEJ, WJP, GRECO</span>
+    </div>
+  </footer>
+
+  <script>
+    const erasData = [
+      {
+        id: 'e1',
+        years: '2002–2010',
+        title: '1. Katman: AB/IMF Uyum ve Kurumsallaşma',
+        badge: 'Kural Bazlı Eleme',
+        logic: 'AB üyelik süreci ve 2001 krizi sonrası yapısal reformlar çerçevesinde merkezi sınav, idari özerklik ve yargısal denetim standartları kurumsallaştırıldı.',
+        central: 'KPSS (B) merkezi yerleştirme esası; 2001 sonrası 6 yıllık sabit görev süreli özerk düzenleyici kurullar (DDK); Danıştay 2008 kararlarıyla sözlü sınavda sesli/görüntülü kayıt zorunluluğu.',
+        judiciary: '2003 (4954 s.K.) ile bilimsel/idari/mali özerk Türkiye Adalet Akademisi; 2007 (5720 s.K.) ile ÖSYM yazılı sınavında 70 puan barajı, 1 katı mülakat çağrısı ve avukatlıktan geçişte 5 yıl kıdem.',
+        metric: '2002\'de 9.467 olan hâkim-savcı sayısı kademeli artışla 2010\'da 11.659\'a ulaştı.'
+      },
+      {
+        id: 'e2',
+        years: '2010–2015',
+        title: '2. Katman: Bürokrasi İçi Yeniden Dağılım',
+        badge: 'Mülakat & Kıdem Esnetmesi',
+        logic: '2016 darbe girişiminden yıllar önce başlayan düzenlemelerle yürütmenin üst kurullar ve terfi kanalları üzerindeki belirleyiciliği artırıldı.',
+        central: '2011 (649 KHK) ile DDK\'ların bakan denetimine açılması; Bakan Yardımcılığının DMK m.59\'a eklenmesi; 2013 BKK ile şube müdürlüklerine sözlü sınav getirilmesi (2014\'te yazılı+sözlü ortalama).',
+        judiciary: '2011 (650 KHK) ile mülakat çağrısının kadronun 2 katına çıkarılması; 2014 (6572 s.K.) ile avukatlıktan geçiş kıdeminin 5 yıldan 3 yıla indirilmesi; 2013–2015\'te mülakatta kamera kaydından dönüş.',
+        metric: '2015\'te yargı kadrosu 14.729; Yargıtay Ceza doğrudan bozma oranı %15,8; WJP genel skoru 0,46.'
+      },
+      {
+        id: 'e3',
+        years: '2016–2018',
+        title: '3. Katman: OHAL Tasfiye Şoku ve Hızlı İkame',
+        badge: 'Kapasite & Tasfiye Şoku',
+        logic: '15 Temmuz 2016 darbe girişimi sonrası yaşanan kitlesel ihraçların yarattığı acil kadro boşluğunu doldurmak amacıyla eleme barajları esnetildi.',
+        central: 'Kamu genelinde 125.678 OHAL ihracı; Ekim 2016 BKK ile sözlü sınavın tüm görevde yükselme ve unvan değişikliği kadrolarına (baraj 70) teşmil edilmesi.',
+        judiciary: 'Yargıda 4 bini aşkın (izleme derlemelerinde 4.362) ihraç; Ocak 2017 (680 KHK) ile yazılı sınavdaki 70 puan barajının kaldırılması; 2017 Anayasa değişikliği ile 13 üyeli HSK.',
+        metric: '2018\'de yargı kadrosu tek yılda +%20,7 sıçrayarak 19.427\'ye çıktı; 2017\'de Yargıtay Ceza bozma %34,9 ile zirve yaptı.'
+      },
+      {
+        id: 'e4',
+        years: '2018–2022',
+        title: '4. Katman: CBK Merkezîleşmesi & İlk Kalibrasyon',
+        badge: 'Üst Kademe Esnekliği',
+        logic: 'Cumhurbaşkanlığı Hükümet Sistemi geçişiyle üst ve orta kademe yöneticilikte kıdem şartları indirilirken yargıda giriş filtreleri yeniden devreye alındı.',
+        central: '703 KHK ve 3 s. CBK ile (I) sayılı cetvel ve daire başkanlığında (DMK m.68/B) 5 yıl hizmetin yeterli sayılması; 8 DDK\'da 4 yılını dolduran üyelerin görevinin bitirilmesi; TAA\'nın kapatılması.',
+        judiciary: 'Şubat 2019 (7165 s.K.) ile 70 puan barajının geri getirilmesi ve Mülakat Kurulunun 7 üyeye çıkarılması; Ekim 2019 (7188 s.K.) ile HMGS ve İYÖS ön eleme sınavlarının ihdası.',
+        metric: 'BAM dosya eritme oranı 2017\'deki %71,7\'den 2020\'de %51,1\'e geriledi; dosya yükü istinafta birikti.'
+      },
+      {
+        id: 'e5',
+        years: '2022–2026',
+        title: '5. Katman: AYM İptalleri & Hibrit Tahkimat',
+        badge: 'Alt/Orta Sıkılaşma, Üst Muafiyet',
+        logic: 'Kalite darboğazları ve AYM\'nin kanunilik iptalleri sonucunda alt/orta kademede teknik eleme ve kıdem sıkılaştırılırken en üst kademede muafiyet kanunlaştırıldı.',
+        central: '7528 s.K. (2024) ile öğretmenlikte mülakatın kaldırılması ve MEB Akademisi; 7547 s.K. (2025) ile üst yöneticide kariyer muafiyeti; 194 s. CBK ve 7590 s.K. (2026) ile DMK m.68/B\'de tekrar 8–12 yıla dönüş.',
+        judiciary: '2023\'te 3 yıllık Hâkim ve Savcı Yardımcılığı; 2024 (7524 s.K.) ile mülakat çağrısının tekrar 1 katına düşürülmesi; 2025 (7540 s.K.) ile TAA\'nın kanunla yeniden kurulması.',
+        metric: '2025 sonu kadro 26.781 (2026\'da +3.106 yardımcı); %57,50 henüz 1. sınıfa ayrılmamış; WJP skoru 0,41.'
+      }
+    ];
+
+    const chronoData = [
+      { date: '23.07.2003', norm: '4954 s. Kanun (ve 5435 s.K. m.3)', cat: 'Yargı', before: 'Hâkim-savcı aday eğitimi Adalet Bakanlığı Eğitim Merkezince yürütülmekteydi.', after: 'Kamu tüzel kişiliğini haiz, bilimsel, idari ve mali özerkliğe sahip Türkiye Adalet Akademisi (TAA) kuruldu.' },
+      { date: '28.12.2004', norm: '2004/8246 s. BKK (GYUDY m.1, m.2)', cat: 'Merkezî İdare', before: 'Yönetmelik yalnızca görevde yükselme esaslarını kapsamaktaydı.', after: 'Unvan değişikliği sınavı ve m.2 istisnaları genel yönetmeliğe dahil edildi.' },
+      { date: '21.06.2005 & 21.03.2006', norm: '5371 s.K. m.5 ve 5473 s.K. m.3 (DMK m.86/3)', cat: 'Merkezî İdare', before: 'Boş kadrolara açıktan vekil atamasında köy/belde ebe-hemşireliği ve Maliye izni yoktu.', after: 'Köy/belde ebe-hemşireliği eklendi; boş kadroya açıktan vekil ataması Maliye Bakanlığı iznine bağlandı.' },
+      { date: '28.06.2007', norm: '2007/12251 s. BKK (Sözleşmeli Pers. Ek m.2)', cat: 'Merkezî İdare', before: '657 m.4/B sözleşmeli alımında merkezi sınav kuralı standartlaştırılmamıştı.', after: 'KPSS (B) puan sırası esası getirildi; belirli unvanlarda KPSS sonrası yazılı/sözlü sınav imkânı tanındı.' },
+      { date: '01.12.2007', norm: '5720 s. Kanun m.1, m.3 (2802 m.8/k, m.9/A)', cat: 'Yargı', before: 'Sınav ve mülakat usulü yönetmelikle düzenlenmekteydi.', after: 'ÖSYM yazılı sınavı (70 puan barajı, kadronun 1 katı fazlası mülakat), %70 yazılı + %30 mülakat, 5 üyeli kurul ve avukatlıktan geçiş (en az 5 yıl kıdem) kanunlaştı.' },
+      { date: '12.09.2010 & 11.12.2010', norm: '5982 s. Anayasa Değ. ve 6087 s. HSYK K.', cat: 'Yargı', before: '1982 Anayasası\'nın ilk HSYK yapısı yürürlükteydi; kürsüden üye seçimi yoktu.', after: 'HSYK yeniden yapılandırılarak kürsü hâkim ve savcılarının üye seçmesi usulü getirildi (2014\'te 6524 s.K. ile revize edildi).' },
+      { date: '13.02.2011', norm: '6111 s. Kanun m.101, m.117 (DMK m.68/A-d, 68/C)', cat: 'Merkezî İdare', before: 'Derece yükselmesinde olumlu sicil şartı aranmaktaydı.', after: 'Sicil sistemi kaldırıldı; son 8 yılda disiplin cezası almama ölçütü ve atamaya yetkili amir onayı getirildi.' },
+      { date: '08.08.2011', norm: '643, 649, 650 ve 653 s. KHK\'lar', cat: 'DDK / Üst Kademe', before: 'DDK\'lar bakanlık denetimi dışındaydı; yargı mülakatına kadronun 1 katı fazlası çağrılıyordu.', after: 'Bakan Yardımcılığı DMK m.59\'a eklendi; 649 s. KHK ile DDK\'lar bakan denetimine açıldı; 650 s. KHK ile yargı mülakat çağrısı kadronun 2 katına çıkarıldı.' },
+      { date: '05.07.2012 & 12.07.2013', norm: 'AYM E.2012/11, K.2012/104 & 6495 s.K. m.8', cat: 'Merkezî İdare', before: 'Daimî boş kadrolara kurum içi vekâlette vekâlet aylığı ödenemiyordu; açıktan vekilin yıllık izni yoktu.', after: 'AYM ibare iptaliyle 3 aydan sonra vekâlet aylığı yolu açıldı; 6495 s.K. ile açıktan vekillere yılda 20 gün izin verildi.' },
+      { date: '31.08.2013', norm: '2013/4957 s. BKK (GYUDY m.2, 12/A, 12/B)', cat: 'Merkezî İdare', before: 'Görevde yükselme eğitimi ve yazılı sınav puanı esastı.', after: 'Şube müdürü ve müdür kadrolarına sözlü sınav getirildi, başarı tek başına sözlü puana bağlandı; bazı ilçe/merkez müdürlükleri sınav dışına çıkarıldı.' },
+      { date: '23.07.2014', norm: '2014/6579 s. BKK (GYUDY m.6, m.12/B)', cat: 'Merkezî İdare', before: 'Şube müdürlüğünde başarı sıralaması yalnızca sözlü puana dayanmaktaydı (Danıştay YD kararı verdi).', after: 'Danıştay YD kararı sonrası başarı puanının yazılı ve sözlü sınav puanlarının aritmetik ortalaması ile belirlenmesine geçildi.' },
+      { date: '02.12.2014', norm: '6572 s. Kanun m.28 (2802 s.K. m.8/b, m.8/k)', cat: 'Yargı', before: 'Avukatlıktan adaylığa geçişte fiilen en az 5 yıl kıdem aranmaktaydı.', after: 'Genel adaylıkta 35 yaş; avukatlıktan geçişte fiilen en az 3 yıl çalışma ve 45 yaşını doldurmama şartı getirildi.' },
+      { date: '22.10.2016', norm: '2016/9380 s. BKK (GYUDY m.8, m.12)', cat: 'Merkezî İdare', before: 'Sözlü sınav yalnızca şube müdürü/müdür düzeyi kadrolarda uygulanmaktaydı.', after: 'Tüm görevde yükselme ve unvan değişikliği kadrolarında yazılı (baraj 60) + sözlü sınav (5 katı aday, baraj 70, aritmetik ortalama) zorunlu kılındı.' },
+      { date: '06.01.2017', norm: '680 s. OHAL KHK m.6 (7072 s.K. m.5 ile kabul)', cat: 'Yargı', before: '2802 m.9/A uyarınca yazılı yarışma sınavında en az 70 puan barajı bulunmaktaydı.', after: 'Yazılı sınavdaki "en az yetmiş puan almak kaydıyla" barajı yürürlükten kaldırıldı.' },
+      { date: '16.04.2017', norm: '6771 s. Anayasa Değişikliği Kanunu', cat: 'Yargı', before: 'Kürsü seçimli HSYK; üst kademe atama şartları kanunla düzenlenmekteydi.', after: 'HSYK adı HSK oldu ve üye sayısı 13\'e indirildi (kürsü seçimi kaldırıldı); Anayasa m.104/9 ile üst kademe CBK yetkisi tanındı.' },
+      { date: '09.07.2018 & 10.07.2018', norm: '703 s. KHK & 3 sayılı CBK (DMK m.59, m.68/B, DDK, TAA)', cat: 'DDK / Üst Kademe', before: 'DMK m.68/B\'de 8–12 yıl hizmet; DDK\'larda 6 yıl sabit süre; 4954 s.K. ile özerk TAA vardı.', after: '3 s. CBK ile (I) sayılı cetvelde 5 yıl kamu/özel sektör kıdemi yeterli sayıldı; 703 s. KHK ile daire başkanlığında 5 yıl istisnası getirildi, 8 DDK\'da 4 yılını dolduran üyelerin görevi bitti ve TAA kapatıldı.' },
+      { date: '20.02.2019 & 02.05.2019', norm: '7165 s.K. m.4–5 (2802 m.9/A, m.10) & 34 sayılı CBK', cat: 'Yargı', before: 'Yazılı sınavda 70 barajı yoktu; Mülakat Kurulu 5 üyeliydi; TAA kapalıydı.', after: '7165 s.K. ile yazılı sınavda 70 puan barajı geri getirildi, Mülakat Kurulu 7 üyeye (HSK Gen. Sek. + TAA üyesi) çıkarıldı; 34 s. CBK ile TAA yeniden kuruldu.' },
+      { date: '17.10.2019', norm: '7188 s. Kanun m.5, m.10 (2547 Ek m.41, 2802 m.9/A)', cat: 'Yargı', before: 'Hukuk fakültesi mezunları doğrudan yarışma sınavına veya avukatlık stajına başvurabilmekteydi.', after: 'Hukuk Mesleklerine Giriş Sınavı (HMGS) ve İdari Yargı Ön Sınavı (İYÖS) ön şart olarak ihdas edildi.' },
+      { date: '23.06.2022', norm: '7413 s. Kanun (Yür: 01.01.2023; 2802 m.7–10/A)', cat: 'Yargı', before: '2 yıllık hâkim ve savcı adaylığı (avukatlıktan geçenler için 1 yıl) uygulanmaktaydı.', after: 'Adaylık kaldırılarak 3 yıllık Hâkim ve Savcı Yardımcılığı modeline geçildi (avukatlıktan geçişte en az 3 yıl kıdem ve 45 yaş şartı uyarlandı).' },
+      { date: '28.12.2023 & 04.06.2024', norm: 'AYM E.2019/72, K.2023/229 & 703 s. KHK İptalleri', cat: 'AYM İptal / Kanunilik', before: 'TAA 34 s. CBK ile, birçok üst kademe atama/mali hak hükmü 703 s. KHK ile düzenlenmekteydi.', after: 'AYM, 34 s. CBK\'nın tümünü (Anayasa m.140 kanunilik) ve 703 s. KHK\'daki rektör, TCMB Başkanı ve üst kademe kurallarını yetki aşımından iptal etti.' },
+      { date: '28.07.2024 & Ekim 2024', norm: '7524 s.K. m.57 (2802 m.9/A) & 7528 s. Öğretmenlik K.', cat: 'Merkezî İdare', before: 'Yargı mülakatına kadronun 2 katı çağrılıyordu; öğretmen alımında sözlü mülakat vardı.', after: '7524 s.K. ile yargı mülakat çağrısı kadronun 1 katı fazlasına düşürüldü; 7528 s.K. ile öğretmenlikte giriş/adaylık mülakatı kaldırılıp Millî Eğitim Akademisi kuruldu.' },
+      { date: '10.01.2025 – 08.05.2025', norm: '178 s. CBK; 7540 s. TAA K.; 7547 s.K. (375 Ek m.34–36)', cat: 'AYM İptal / Kanunilik', before: 'Yurtdışı daimî görevde dil şartı vardı; AYM iptalleri sonrası kanuni düzenleme gerekmekteydi.', after: '178 s. CBK dil fıkrasını kaldırdı; 7540 s.K. TAA\'yı kanunla kurdu (AYM 09.12.2025\'te yönetmelik yetkisini iptal etti); 7547 s.K. üst yöneticilerin 657 ve kariyer muafiyetini kanunlaştırdı.' },
+      { date: '19.02.2026 & 31.07.2026', norm: '194 sayılı CBK & 7590 s.K. m.2 (DMK m.68/B)', cat: 'DDK / Üst Kademe', before: '(II) sayılı cetvel 3 s. CBK\'ya tabiydi; daire başkanı ve denk kadrolarda DMK m.68/B 5 yıl istisnası yürürlükteydi.', after: '194 s. CBK (II) sayılı cetveli atama usulü dışında 3 s. CBK kapsamından çıkardı; 7590 s.K. m.2 DMK m.68/B\'deki 5 yıl istisnasını kaldırarak tekrar 8/10/12 yıl şartına döndü.' }
+    ];
+
+    const auditDimensions = [
+      {
+        id: 'd1',
+        title: '1. Denetim Ölçütü ve Yasal Dayanak',
+        sayistayTitle: 'Sayıştay (6085 s.K. & 5018 m.71: Kamu Zararı)',
+        sayistayText: 'Hesap yargılamasında tazmin hükmü verilebilmesi için mevzuata aykırı işlem sonucunda kamu kaynağında eksilme (fazla ödeme veya hizmet alınmadan ödeme) oluşması ve illiyet bağı zorunludur. Mülakat komisyonunun takdir yetkisi veya elenen adaylara göre liyakat üstünlüğü mali denetimin konusu değildir.',
+        danistayTitle: 'Danıştay (2577 s. İYUK: Hukuka Uygunluk)',
+        danistayText: 'Menfaati ihlal edilen adayın veya sendikanın iptal davası üzerine idari işlemin yetki, şekil, sebep, konu ve maksat unsurları denetlenir. Hiçbir kamu zararı doğurmayan bir atama işlemi; kariyer, liyakat, kamu yararı ve hizmet gereklerine aykırılık nedeniyle iptal edilir.'
+      },
+      {
+        id: 'd2',
+        title: '2. Fiilî Hizmet Unsuru',
+        sayistayTitle: 'Sayıştay: Fiilen Çalışılan Kadroda Mali Zarar Yok',
+        sayistayText: 'Sözlü sınav veya mülakat sonucunda atanan personel, yetkili makam onayıyla göreve başlayıp fiilen kamu hizmeti ifa ettiğinde, ödenen maaş yapılmış bir hizmetin yasal karşılığı sayılır ve tazmin ilamı tesis edilmez.',
+        danistayTitle: 'Danıştay: Fiilî Çalışma Hukuka Aykırılığı Gidermez',
+        danistayText: 'Atama işleminin dayanağı olan mülakatın objektif ölçütlerden yoksun olması veya sınavsız geçiş amacı taşıması halinde, personelin fiilen çalışmış olması idari işlemin iptalini engellemez.'
+      },
+      {
+        id: 'd3',
+        title: '3. Özel Kalem & Yasal Muafiyetler',
+        sayistayTitle: 'Sayıştay: Belediyelerde Tazmin, Merkezde Muafiyet',
+        sayistayText: 'Merkezî idarede üst/orta kademe atamalar 3 s. CBK, 375 KHK Ek m.35–36 ve (31.07.2026\'ya kadar) DMK m.68/B 5 yıl istisnasına dayandığından harcama mevzuatına uygundur. Ancak belediyelerde özel kalemden sınavsız mühendis atanan kişiye ödenen zam/tazminat farkları kamu zararı sayılır (Temyiz Kurulu, 06.03.2024).',
+        danistayTitle: 'Danıştay: Maksat Unsuru ve Kazanılmış Hak Yasağı',
+        danistayText: 'DMK m.59/3 uyarınca istisnai memurluk diğer sınıflar için kazanılmış hak oluşturmaz. VHKİ personelin kısa süreliğine belediye özel kalem müdürü yapılıp sınavsız Yazı İşleri Müdürü atanması sınavı aşma amacı taşıdığı gerekçesiyle iptal edilir (D.2.D., 18.02.2020).'
+      },
+      {
+        id: 'd4',
+        title: '4. Vekâleten ve Tedviren Görevlendirme',
+        sayistayTitle: 'Sayıştay: Ücretsiz Vekâlet/Tedvirde Tazmin Çıkmaz',
+        sayistayText: 'DMK m.86/5 uyarınca daimî boş kadrolarda ücretsiz vekâlet asıl olduğundan ya da tedviren görevlendirmede üst kadronun mali hakları ödenmediğinden fazla ödeme doğmaz; konu yalnızca uygunluk raporlarında kurumsal uzmanlaşma eksikliği olarak gözlemlenir.',
+        danistayTitle: 'Danıştay: Sürekli Vekâlet ve Tedvir Hukuka Aykırı',
+        danistayText: 'Vekâleten atamanın geçici ve istisnai olduğu, kanuni dayanağı bulunmayan tedviren görevlendirmenin ve asilde aranan şartları taşımayan kişilerin sürekli biçimde yönetici kadrolarında tutulmasının hukuka aykırı olduğu kabul edilir.'
+      }
+    ];
+
+    const precedentData = [
+      { court: 'Danıştay', ref: 'D.12.D. (09.06.2008, E.2008/535) & İDDK (13.11.2008, E.2008/774 YD)', topic: 'Sözlü sınavlarda sesli/görüntülü kayıt', rationale: 'Hukuk devleti ve etkin yargısal denetim için soruların önceden hazırlanması, gerekçeli puanlama ve sesli/görüntülü kayıt zorunlu sayıldı.' },
+      { court: 'Anayasa Mahkemesi', ref: 'AYM (05.07.2012, E.2012/11, K.2012/104)', topic: '657 s. DMK m.86/4 (Vekâlet aylığı)', rationale: '"...birinci fıkrada sayılan..." ibaresi iptal edilerek daimî boş kadrolara kurum içi vekâlette de 3 aydan sonra vekâlet aylığı yolu açıldı.' },
+      { court: 'Anayasa Mahkemesi', ref: 'AYM (14.02.2013, E.2011/89, K.2013/29)', topic: '643 s. KHK m.12 (2802 m.8/b adaylık)', rationale: 'Hâkim ve savcı adaylığı niteliklerinin KHK ile değiştirilmesi iptal edildi; 2014\'te 6572 s. Kanun çıkarıldı.' },
+      { court: 'Danıştay', ref: 'İDDK (18.11.2013, K.2013/4094) & 2020–2022 İDDK Kararları', topic: 'Sözlü sınavda kamera kaydından dönüş', rationale: 'Kanunlarda teknolojik kayıt öngörülmemesi üzerine kamera şartından dönüldü; denetim 3 tutanak kriteriyle (önceden soru, sorulan soru kaydı, üye bazlı ayrı puan) sınırlandı.' },
+      { court: 'Danıştay', ref: 'D.16.D. (15.12.2015, K.2015/8241) & İDDK (15.06.2017)', topic: 'Görevde Yükselme Yön. m.2 istisnaları', rationale: 'SGK merkez müdürü, gençlik merkezi müdürü, yurt müdürü ve ilçe müdürü kadrolarının görevde yükselme sınavı dışına çıkarılması iptal edildi.' },
+      { court: 'Danıştay', ref: 'D.2.D. (18.02.2020, E.2016/15674, K.2020/969)', topic: 'DMK m.59 Özel kalemden sınavsız müdürlük', rationale: 'VHKİ personelin kısa süreli belediye özel kalem müdürlüğü üzerinden sınavsız Yazı İşleri Müdürü atanması m.59/3 kazanılmış hak yasağına aykırı bulunup iptal edildi.' },
+      { court: 'Anayasa Mahkemesi', ref: 'AYM (28.12.2023, E.2019/72, K.2023/229)', topic: '34 sayılı CBK (Türkiye Adalet Akademisi)', rationale: 'Anayasa m.140 uyarınca hâkim ve savcı eğitimi CBK ile düzenlenemeyeceğinden 34 s. CBK\'nın tümü iptal edildi; 2025\'te 7540 s. Kanun çıkarıldı.' },
+      { court: 'Sayıştay', ref: 'Sayıştay Temyiz Kurulu (06.03.2024, Tutanak: 56550)', topic: 'Özel kalemden sınavsız mühendisliğe geçiş', rationale: 'Sınavsız mühendis atanan kişiye ödenen zam ve tazminat farkları, fiilen mühendislik yapsa dahi 5018 m.71 kapsamında kamu zararı sayıldı.' },
+      { court: 'Anayasa Mahkemesi', ref: 'AYM (11.10.2023, K.2023/171 & 04.06.2024 R.G.)', topic: '703 s. KHK ve 3 s. CBK üst yönetici kuralları', rationale: 'Rektör, TCMB Başkanı ve üst kademe yönetici atama/mali kurallarının KHK ile düzenlenmesi yetki aşımından iptal edildi; 2025\'te 7547 s.K. çıkarıldı.' },
+      { court: 'Anayasa Mahkemesi', ref: 'AYM (09.12.2025 Norm Denetimi Kararı)', topic: '7540 s.K. Yardımcılık sonu sözlü sınav', rationale: 'Sözlü sınav şartı Anayasa\'ya uygun bulundu; ancak sınav ve eğitim usulünün Akademi yönetmeliğine bırakılması kanunilik ilkesinden iptal edildi.' }
+    ];
+
+    function wrapLabel(label, maxLen = 16) {
+      if (typeof label !== 'string' || label.length <= maxLen) return label;
+      const words = label.split(' ');
+      const lines = [];
+      let current = '';
+      words.forEach(w => {
+        if ((current + ' ' + w).trim().length <= maxLen) {
+          current = (current + ' ' + w).trim();
+        } else {
+          if (current) lines.push(current);
+          current = w;
+        }
+      });
+      if (current) lines.push(current);
+      return lines;
+    }
+
+    const commonTooltip = {
+      backgroundColor: '#121417',
+      titleColor: '#F8FAFC',
+      bodyColor: '#E2E8F0',
+      padding: 10,
+      cornerRadius: 8,
+      callbacks: {
+        title: function(items) {
+          if (!items.length) return '';
+          const raw = items[0].label;
+          return Array.isArray(raw) ? raw.join(' ') : raw;
+        }
+      }
+    };
+
+    const tabButtons = document.querySelectorAll('.nav-tab');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+        tabButtons.forEach(b => {
+          b.classList.remove('tab-btn-active');
+          b.classList.add('tab-btn-inactive');
+        });
+        btn.classList.remove('tab-btn-inactive');
+        btn.classList.add('tab-btn-active');
+        tabPanels.forEach(p => {
+          p.classList.toggle('hidden', p.id !== 'tab-' + target);
+        });
+      });
+    });
+
+    const methodToggleBtn = document.getElementById('methodToggleBtn');
+    const methodDrawer = document.getElementById('methodDrawer');
+    const methodCloseBtn = document.getElementById('methodCloseBtn');
+    methodToggleBtn.addEventListener('click', () => methodDrawer.classList.toggle('hidden'));
+    methodCloseBtn.addEventListener('click', () => methodDrawer.classList.add('hidden'));
+
+    const eraSelector = document.getElementById('eraSelector');
+    const eraDetailBox = document.getElementById('eraDetailBox');
+    let activeEraId = 'e3';
+
+    function renderEras() {
+      eraSelector.innerHTML = erasData.map(e => {
+        const isActive = e.id === activeEraId;
+        return `
+          <button type="button" data-era="${e.id}" class="era-btn text-left p-3 rounded-xl border transition ${isActive ? 'bg-slate-800 text-white border-slate-800 shadow-sm' : 'bg-white text-slate-800 border-[#E2DFD7] hover:bg-stone-50'}">
+            <div class="text-xs font-bold ${isActive ? 'text-amber-300' : 'text-amber-700'}">${e.years}</div>
+            <div class="text-xs font-semibold mt-0.5 leading-snug">${e.badge}</div>
+          </button>
+        `;
+      }).join('');
+
+      const active = erasData.find(e => e.id === activeEraId);
+      eraDetailBox.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 mb-3 border-b border-[#E2DFD7]">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-800">${active.years} Dönemi</span>
+            <h4 class="text-sm sm:text-base font-bold text-[#121417]">${active.title}</h4>
+          </div>
+          <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-800 text-white self-start">${active.metric}</span>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-700 mb-3 leading-relaxed"><strong>Kurumsal Mantık:</strong> ${active.logic}</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div class="p-3 rounded-lg bg-white border border-[#E2DFD7]">
+            <span class="font-bold text-[#121417] block mb-1">&#127963; Merkezî İdare &amp; DDK Kuralları</span>
+            <p class="text-slate-600 leading-relaxed">${active.central}</p>
+          </div>
+          <div class="p-3 rounded-lg bg-white border border-[#E2DFD7]">
+            <span class="font-bold text-[#121417] block mb-1">&#9878; Yargı Giriş &amp; Eğitim Mimarisi</span>
+            <p class="text-slate-600 leading-relaxed">${active.judiciary}</p>
+          </div>
+        </div>
+      `;
+
+      document.querySelectorAll('.era-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeEraId = btn.getAttribute('data-era');
+          renderEras();
+        });
+      });
+    }
+    renderEras();
+
+    const hcCtx = document.getElementById('headcountChart').getContext('2d');
+    new Chart(hcCtx, {
+      type: 'bar',
+      data: {
+        labels: ['2002', '2005', '2007', '2010', '2013', '2015', '2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026*'],
+        datasets: [
+          {
+            label: 'Toplam Hâkim + Savcı',
+            data: [9467, 9084, 10882, 11659, 13603, 14729, 15945, 16101, 19427, 20629, 21772, 22800, 22861, 23759, 24641, 26781, 26612],
+            backgroundColor: ctx => ctx.dataIndex === 8 ? '#B45309' : '#1E3A5F',
+            borderRadius: 4,
+            yAxisID: 'y'
+          },
+          {
+            label: 'Yıllık Değişim (%)',
+            type: 'line',
+            data: [2.4, -0.9, 6.9, 1.6, 9.0, -0.5, 8.3, 1.0, 20.7, 6.2, 5.5, 4.7, 0.3, 3.9, 3.7, 8.7, null],
+            borderColor: '#1E3A5F',
+            backgroundColor: '#1E3A5F',
+            borderWidth: 2,
+            pointRadius: 3,
+            tension: 0.25,
+            yAxisID: 'y1'
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } },
+          tooltip: commonTooltip
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            grid: { color: '#F3F1EB' },
+            ticks: { font: { size: 10 } }
+          },
+          y1: {
+            position: 'right',
+            grid: { drawOnChartArea: false },
+            ticks: { font: { size: 10 }, callback: v => '%' + v }
+          },
+          x: {
+            grid: { display: false },
+            ticks: { font: { size: 10 } }
+          }
+        }
+      }
+    });
+
+    const senCtx = document.getElementById('seniorityChart').getContext('2d');
+    const seniorityDatasets = {
+      defter: {
+        type: 'doughnut',
+        labels: [
+          wrapLabel('Derece Terfisinde (Henüz 1. Sınıf Değil) — %57,50'),
+          wrapLabel('Birinci Sınıf Olmuş Olanlar — %29,62'),
+          wrapLabel('Birinci Sınıfa Ayrılanlar — %12,88')
+        ],
+        data: [15398, 7931, 3448],
+        colors: ['#B45309', '#1E3A5F', '#1E3A5F']
+      },
+      derece: {
+        type: 'bar',
+        labels: [
+          wrapLabel('7–8. Derece (En Alt Basamak)'),
+          wrapLabel('5–6. Derece (Alt-Orta)'),
+          wrapLabel('2–4. Derece (Orta-Üst)'),
+          wrapLabel('1. Derece (En Üst Derece)')
+        ],
+        data: [3411, 4130, 6879, 12357],
+        colors: ['#D97706', '#475569', '#1E3A5F', '#1E3A5F']
+      }
+    };
+
+    let seniorityChartInstance = new Chart(senCtx, {
+      type: 'doughnut',
+      data: {
+        labels: seniorityDatasets.defter.labels,
+        datasets: [{
+          data: seniorityDatasets.defter.data,
+          backgroundColor: seniorityDatasets.defter.colors,
+          borderWidth: 2,
+          borderColor: '#FFFFFF'
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'right', labels: { boxWidth: 12, font: { size: 11 } } },
+          tooltip: commonTooltip
+        }
+      }
+    });
+
+    document.querySelectorAll('.seniority-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const mode = btn.getAttribute('data-seniority-mode');
+        document.querySelectorAll('.seniority-toggle').forEach(b => {
+          b.classList.remove('bg-slate-800', 'text-white');
+          b.classList.add('text-slate-600');
+        });
+        btn.classList.add('bg-slate-800', 'text-white');
+        btn.classList.remove('text-slate-600');
+
+        seniorityChartInstance.destroy();
+        const cfg = seniorityDatasets[mode];
+        seniorityChartInstance = new Chart(senCtx, {
+          type: cfg.type,
+          data: {
+            labels: cfg.labels,
+            datasets: [{
+              label: 'Mensup Sayısı (Kişi)',
+              data: cfg.data,
+              backgroundColor: cfg.colors,
+              borderRadius: cfg.type === 'bar' ? 6 : 0,
+              borderWidth: cfg.type === 'doughnut' ? 2 : 0,
+              borderColor: '#FFFFFF'
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                display: cfg.type === 'doughnut',
+                position: 'right',
+                labels: { boxWidth: 12, font: { size: 11 } }
+              },
+              tooltip: commonTooltip
+            },
+            scales: cfg.type === 'bar' ? {
+              y: { beginAtZero: true, grid: { color: '#F3F1EB' }, ticks: { font: { size: 10 } } },
+              x: { grid: { display: false }, ticks: { font: { size: 10 } } }
+            } : {}
+          }
+        });
+      });
+    });
+
+    const chronoTableBody = document.getElementById('chronoTableBody');
+    const chronoCountLabel = document.getElementById('chronoCountLabel');
+    const chronoSearch = document.getElementById('chronoSearch');
+    let activeChronoCat = 'ALL';
+
+    function renderChronology() {
+      const q = chronoSearch.value.trim().toLowerCase();
+      const filtered = chronoData.filter(item => {
+        const matchCat = activeChronoCat === 'ALL' || item.cat === activeChronoCat;
+        const matchQuery = !q ||
+          item.date.toLowerCase().includes(q) ||
+          item.norm.toLowerCase().includes(q) ||
+          item.before.toLowerCase().includes(q) ||
+          item.after.toLowerCase().includes(q);
+        return matchCat && matchQuery;
+      });
+
+      chronoCountLabel.textContent = `${filtered.length} düzenleme gösteriliyor`;
+      chronoTableBody.innerHTML = filtered.map(item => `
+        <tr class="hover:bg-stone-50 transition">
+          <td class="px-3.5 py-2.5 font-semibold text-[#121417] whitespace-nowrap align-top">${item.date}</td>
+          <td class="px-3.5 py-2.5 font-medium text-slate-800 align-top">${item.norm}</td>
+          <td class="px-3.5 py-2.5 align-top">
+            <span class="inline-block px-2 py-0.5 rounded text-[11px] font-semibold bg-stone-100 text-slate-700 border border-[#E2DFD7]">${item.cat}</span>
+          </td>
+          <td class="px-3.5 py-2.5 text-slate-600 align-top leading-relaxed">${item.before}</td>
+          <td class="px-3.5 py-2.5 text-slate-800 align-top leading-relaxed">${item.after}</td>
+        </tr>
+      `).join('');
+    }
+    renderChronology();
+
+    document.querySelectorAll('.chrono-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeChronoCat = btn.getAttribute('data-cat');
+        document.querySelectorAll('.chrono-filter-btn').forEach(b => {
+          b.classList.remove('bg-slate-800', 'text-white');
+          b.classList.add('bg-stone-100', 'text-slate-700');
+        });
+        btn.classList.add('bg-slate-800', 'text-white');
+        btn.classList.remove('bg-stone-100', 'text-slate-700');
+        renderChronology();
+      });
+    });
+    chronoSearch.addEventListener('input', renderChronology);
+
+    const perfCtx = document.getElementById('perfChart').getContext('2d');
+    const perfSubtitle = document.getElementById('perfChartSubtitle');
+    let perfChartInstance = null;
+
+    function renderPerfChart(mode) {
+      if (perfChartInstance) perfChartInstance.destroy();
+      if (mode === 'appellate') {
+        perfSubtitle.textContent = 'Yargıtay Ceza/Hukuk doğrudan bozma oranları ile BAM toplam dosya eritme oranı (%)';
+        perfChartInstance = new Chart(perfCtx, {
+          type: 'line',
+          data: {
+            labels: ['2015', '2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025'],
+            datasets: [
+              {
+                label: 'Yargıtay Ceza Bozma (%)',
+                data: [15.8, 22.7, 34.9, 31.2, 26.5, 29.8, null, null, null, null, 24.3],
+                borderColor: '#B45309',
+                backgroundColor: '#B45309',
+                spanGaps: true,
+                tension: 0.25,
+                borderWidth: 2.5
+              },
+              {
+                label: 'Yargıtay Hukuk Bozma (%)',
+                data: [19.6, 20.7, 17.6, 24.6, 21.6, 16.9, null, null, null, null, 14.6],
+                borderColor: '#1E3A5F',
+                backgroundColor: '#1E3A5F',
+                spanGaps: true,
+                tension: 0.25,
+                borderWidth: 2.5
+              },
+              {
+                label: 'BAM Dosya Eritme Oranı (%)',
+                data: [null, null, 71.7, 58.0, 51.5, 51.1, 56.1, 55.4, 53.2, 52.1, 51.4],
+                borderColor: '#1E3A5F',
+                backgroundColor: '#1E3A5F',
+                borderDash: [5, 4],
+                tension: 0.25,
+                borderWidth: 2.5
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } }, tooltip: commonTooltip },
+            scales: {
+              y: { min: 0, max: 85, grid: { color: '#F3F1EB' }, ticks: { font: { size: 10 }, callback: v => '%' + v } },
+              x: { grid: { display: false }, ticks: { font: { size: 10 } } }
+            }
+          }
+        });
+      } else {
+        perfSubtitle.textContent = 'İlk derece mahkemelerinde hâkim başına düşen yıllık dosya yükü (2015–2025)';
+        perfChartInstance = new Chart(perfCtx, {
+          type: 'bar',
+          data: {
+            labels: ['2015', '2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025'],
+            datasets: [{
+              label: 'İlk Derece Hâkim Başına Dosya',
+              data: [914, 872, 936, 807, 806, 710, 800, 829, 828, 892, 875],
+              backgroundColor: '#1E3A5F',
+              borderRadius: 5
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } }, tooltip: commonTooltip },
+            scales: {
+              y: { beginAtZero: true, grid: { color: '#F3F1EB' }, ticks: { font: { size: 10 } } },
+              x: { grid: { display: false }, ticks: { font: { size: 10 } } }
+            }
+          }
+        });
+      }
+    }
+    renderPerfChart('appellate');
+
+    document.querySelectorAll('.perf-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.perf-toggle').forEach(b => {
+          b.classList.remove('bg-slate-800', 'text-white');
+          b.classList.add('text-slate-600');
+        });
+        btn.classList.add('bg-slate-800', 'text-white');
+        btn.classList.remove('text-slate-600');
+        renderPerfChart(btn.getAttribute('data-perf-mode'));
+      });
+    });
+
+    const rightsCtx = document.getElementById('rightsChart').getContext('2d');
+    const rightsSubtitle = document.getElementById('rightsChartSubtitle');
+    let rightsChartInstance = null;
+
+    function renderRightsChart(mode) {
+      if (rightsChartInstance) rightsChartInstance.destroy();
+      if (mode === 'wjp') {
+        rightsSubtitle.textContent = 'WJP Hukukun Üstünlüğü Genel Puanı ve Hukuk Yargısı (Faktör 7) Trendi (2015–2026)';
+        rightsChartInstance = new Chart(rightsCtx, {
+          type: 'line',
+          data: {
+            labels: ['2015', '2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026'],
+            datasets: [
+              {
+                label: 'WJP Genel Skor',
+                data: [0.46, 0.44, 0.42, 0.42, 0.43, 0.43, 0.42, 0.42, 0.41, 0.42, 0.41, 0.41],
+                borderColor: '#1E3A5F',
+                backgroundColor: '#1E3A5F',
+                tension: 0.2,
+                borderWidth: 2.5
+              },
+              {
+                label: 'Hukuk Yargısı (Faktör 7)',
+                data: [0.51, 0.46, 0.45, 0.45, 0.45, 0.44, 0.43, 0.43, 0.41, 0.40, 0.40, 0.39],
+                borderColor: '#B45309',
+                backgroundColor: '#B45309',
+                tension: 0.2,
+                borderWidth: 2.5
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } }, tooltip: commonTooltip },
+            scales: {
+              y: { min: 0.30, max: 0.60, grid: { color: '#F3F1EB' }, ticks: { font: { size: 10 } } },
+              x: { grid: { display: false }, ticks: { font: { size: 10 } } }
+            }
+          }
+        });
+      } else if (mode === 'aym') {
+        rightsSubtitle.textContent = 'AYM Bireysel Başvuru İhlal Kararlarının Hak Türüne Göre Dağılımı (2012–2024 Kümülatif: 78.003)';
+        rightsChartInstance = new Chart(rightsCtx, {
+          type: 'bar',
+          data: {
+            labels: [
+              wrapLabel('Makul Sürede Yargılanma'),
+              wrapLabel('Adil Yargılanma (Diğer)'),
+              wrapLabel('Mülkiyet Hakkı'),
+              wrapLabel('İfade Özgürlüğü'),
+              wrapLabel('Diğer Temel Haklar')
+            ],
+            datasets: [{
+              label: 'İhlal Kararı Sayısı',
+              data: [56443, 6828, 5623, 4432, 4677],
+              backgroundColor: ['#B45309', '#1E3A5F', '#1E3A5F', '#4338CA', '#64748B'],
+              borderRadius: 5
+            }]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false }, tooltip: commonTooltip },
+            scales: {
+              x: { beginAtZero: true, grid: { color: '#F3F1EB' }, ticks: { font: { size: 10 } } },
+              y: { grid: { display: false }, ticks: { font: { size: 10 } } }
+            }
+          }
+        });
+      } else {
+        rightsSubtitle.textContent = 'AİHM Önünde Türkiye Aleyhine Bekleyen Derdest Başvuru Sayısı (2012–2025)';
+        rightsChartInstance = new Chart(rightsCtx, {
+          type: 'bar',
+          data: {
+            labels: ['2012', '2015', '2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025'],
+            datasets: [{
+              label: 'Derdest Başvuru (Yıl Sonu)',
+              data: [16876, 8446, 12575, 7518, 7107, 9257, 11750, 15251, 20100, 23400, 21600, 18450],
+              backgroundColor: '#4338CA',
+              borderRadius: 4
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } }, tooltip: commonTooltip },
+            scales: {
+              y: { beginAtZero: true, grid: { color: '#F3F1EB' }, ticks: { font: { size: 10 } } },
+              x: { grid: { display: false }, ticks: { font: { size: 10 } } }
+            }
+          }
+        });
+      }
+    }
+    renderRightsChart('wjp');
+
+    document.querySelectorAll('.rights-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.rights-toggle').forEach(b => {
+          b.classList.remove('bg-slate-800', 'text-white');
+          b.classList.add('text-slate-600');
+        });
+        btn.classList.add('bg-slate-800', 'text-white');
+        btn.classList.remove('text-slate-600');
+        renderRightsChart(btn.getAttribute('data-rights-mode'));
+      });
+    });
+
+    const dataTableContainer = document.getElementById('dataTableContainer');
+    const tablesHTML = {
+      t1: `
+        <table class="min-w-full divide-y divide-stone-200 text-xs">
+          <thead class="bg-stone-100 text-slate-700 font-semibold">
+            <tr>
+              <th class="px-3 py-2 text-left">Yıl</th>
+              <th class="px-3 py-2 text-right">Toplam Hâkim + Savcı</th>
+              <th class="px-3 py-2 text-right">Yıllık Değişim</th>
+              <th class="px-3 py-2 text-right">Hâkim Başına Dosya</th>
+              <th class="px-3 py-2 text-right">Kadrolu Memur (SBB)</th>
+              <th class="px-3 py-2 text-right">Sözleşmeli (SBB)</th>
+              <th class="px-3 py-2 text-right">Toplam Kamu İstihdamı</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-stone-200 bg-white">
+            <tr><td class="px-3 py-2 font-semibold">2002</td><td class="px-3 py-2 text-right">9.467</td><td class="px-3 py-2 text-right">+%2,4</td><td class="px-3 py-2 text-right text-slate-400">Veri yok</td><td class="px-3 py-2 text-right text-slate-400">—</td><td class="px-3 py-2 text-right text-slate-400">—</td><td class="px-3 py-2 text-right text-slate-400">—</td></tr>
+            <tr><td class="px-3 py-2 font-semibold">2007</td><td class="px-3 py-2 text-right">10.882</td><td class="px-3 py-2 text-right">+%6,9</td><td class="px-3 py-2 text-right text-slate-400">Veri yok</td><td class="px-3 py-2 text-right">2.235.764 (Haz.)</td><td class="px-3 py-2 text-right text-slate-400">(Dahil)</td><td class="px-3 py-2 text-right text-slate-400">—</td></tr>
+            <tr><td class="px-3 py-2 font-semibold">2013</td><td class="px-3 py-2 text-right">13.603</td><td class="px-3 py-2 text-right">+%9,0</td><td class="px-3 py-2 text-right text-slate-400">Veri yok</td><td class="px-3 py-2 text-right">2.719.967 (Ara.)</td><td class="px-3 py-2 text-right">105.284 (Ara.)</td><td class="px-3 py-2 text-right">3.319.584 (Ara.)</td></tr>
+            <tr><td class="px-3 py-2 font-semibold">2015</td><td class="px-3 py-2 text-right">14.729</td><td class="px-3 py-2 text-right">−%0,5</td><td class="px-3 py-2 text-right">914</td><td class="px-3 py-2 text-right text-slate-400">—</td><td class="px-3 py-2 text-right text-slate-400">—</td><td class="px-3 py-2 text-right text-slate-400">—</td></tr>
+            <tr><td class="px-3 py-2 font-semibold">2016</td><td class="px-3 py-2 text-right">15.945</td><td class="px-3 py-2 text-right">+%8,3</td><td class="px-3 py-2 text-right">872</td><td class="px-3 py-2 text-right text-slate-400">—</td><td class="px-3 py-2 text-right text-slate-400">—</td><td class="px-3 py-2 text-right text-slate-400">—</td></tr>
+            <tr><td class="px-3 py-2 font-semibold">2017</td><td class="px-3 py-2 text-right">16.101</td><td class="px-3 py-2 text-right">+%1,0</td><td class="px-3 py-2 text-right font-semibold text-amber-800">936</td><td class="px-3 py-2 text-right text-slate-400">—</td><td class="px-3 py-2 text-right text-slate-400">—</td><td class="px-3 py-2 text-right text-slate-400">—</td></tr>
+            <tr class="bg-amber-50/50"><td class="px-3 py-2 font-bold">2018</td><td class="px-3 py-2 text-right font-bold">19.427</td><td class="px-3 py-2 text-right font-bold text-amber-800">+%20,7</td><td class="px-3 py-2 text-right">807</td><td class="px-3 py-2 text-right text-slate-400">—</td><td class="px-3 py-2 text-right text-slate-400">—</td><td class="px-3 py-2 text-right text-slate-400">—</td></tr>
+            <tr><td class="px-3 py-2 font-semibold">2020</td><td class="px-3 py-2 text-right">21.772</td><td class="px-3 py-2 text-right">+%5,5</td><td class="px-3 py-2 text-right">710</td><td class="px-3 py-2 text-right text-slate-400">—</td><td class="px-3 py-2 text-right text-slate-400">—</td><td class="px-3 py-2 text-right text-slate-400">—</td></tr>
+            <tr><td class="px-3 py-2 font-semibold">2022</td><td class="px-3 py-2 text-right">22.861</td><td class="px-3 py-2 text-right">+%0,3</td><td class="px-3 py-2 text-right">829</td><td class="px-3 py-2 text-right text-slate-400">—</td><td class="px-3 py-2 text-right text-slate-400">—</td><td class="px-3 py-2 text-right text-slate-400">—</td></tr>
+            <tr><td class="px-3 py-2 font-semibold">2024</td><td class="px-3 py-2 text-right">24.641</td><td class="px-3 py-2 text-right">+%3,7</td><td class="px-3 py-2 text-right">892</td><td class="px-3 py-2 text-right text-slate-400">—</td><td class="px-3 py-2 text-right text-slate-400">—</td><td class="px-3 py-2 text-right text-slate-400">—</td></tr>
+            <tr class="bg-stone-50"><td class="px-3 py-2 font-bold">2025</td><td class="px-3 py-2 text-right font-bold">26.781</td><td class="px-3 py-2 text-right">+%8,7</td><td class="px-3 py-2 text-right">875</td><td class="px-3 py-2 text-right text-slate-400">—</td><td class="px-3 py-2 text-right text-slate-400">—</td><td class="px-3 py-2 text-right text-slate-400">—</td></tr>
+            <tr class="bg-[#f4f7fb]/40"><td class="px-3 py-2 font-bold">2026</td><td class="px-3 py-2 text-right font-bold">26.612 (+3.106 Yrd.)</td><td class="px-3 py-2 text-right text-slate-400">—</td><td class="px-3 py-2 text-right text-slate-400">—</td><td class="px-3 py-2 text-right font-semibold">3.650.431 (Eyl.)</td><td class="px-3 py-2 text-right font-semibold">357.153 (Eyl.)</td><td class="px-3 py-2 text-right font-bold">5.425.526 (Eyl.)</td></tr>
+          </tbody>
+        </table>
+      `,
+      t2: `
+        <table class="min-w-full divide-y divide-stone-200 text-xs">
+          <thead class="bg-stone-100 text-slate-700 font-semibold">
+            <tr>
+              <th class="px-3 py-2 text-left">Resmî Derece / Defter Statüsü</th>
+              <th class="px-3 py-2 text-right">Adli Yargı Hâkimi</th>
+              <th class="px-3 py-2 text-right">Adli Yargı C. Savcısı</th>
+              <th class="px-3 py-2 text-right">İdari Yargı Hâkimi</th>
+              <th class="px-3 py-2 text-right">Toplam Kişi</th>
+              <th class="px-3 py-2 text-right">Genel Toplam Payı</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-stone-200 bg-white">
+            <tr><td class="px-3 py-2 font-semibold">8. Derece</td><td class="px-3 py-2 text-right">743</td><td class="px-3 py-2 text-right">537</td><td class="px-3 py-2 text-right">107</td><td class="px-3 py-2 text-right">1.387</td><td class="px-3 py-2 text-right">%5,18</td></tr>
+            <tr><td class="px-3 py-2 font-semibold">7. Derece</td><td class="px-3 py-2 text-right">1.372</td><td class="px-3 py-2 text-right">550</td><td class="px-3 py-2 text-right">102</td><td class="px-3 py-2 text-right">2.024</td><td class="px-3 py-2 text-right">%7,56</td></tr>
+            <tr><td class="px-3 py-2 font-semibold">6. Derece</td><td class="px-3 py-2 text-right">1.211</td><td class="px-3 py-2 text-right">583</td><td class="px-3 py-2 text-right">100</td><td class="px-3 py-2 text-right">1.894</td><td class="px-3 py-2 text-right">%7,07</td></tr>
+            <tr><td class="px-3 py-2 font-semibold">5. Derece</td><td class="px-3 py-2 text-right">1.292</td><td class="px-3 py-2 text-right">903</td><td class="px-3 py-2 text-right">41</td><td class="px-3 py-2 text-right">2.236</td><td class="px-3 py-2 text-right">%8,35</td></tr>
+            <tr><td class="px-3 py-2 font-semibold">4. Derece</td><td class="px-3 py-2 text-right">1.775</td><td class="px-3 py-2 text-right">1.232</td><td class="px-3 py-2 text-right">44</td><td class="px-3 py-2 text-right">3.051</td><td class="px-3 py-2 text-right">%11,39</td></tr>
+            <tr><td class="px-3 py-2 font-semibold">3. Derece</td><td class="px-3 py-2 text-right">685</td><td class="px-3 py-2 text-right">419</td><td class="px-3 py-2 text-right">110</td><td class="px-3 py-2 text-right">1.214</td><td class="px-3 py-2 text-right">%4,53</td></tr>
+            <tr><td class="px-3 py-2 font-semibold">2. Derece</td><td class="px-3 py-2 text-right">1.481</td><td class="px-3 py-2 text-right">831</td><td class="px-3 py-2 text-right">302</td><td class="px-3 py-2 text-right">2.614</td><td class="px-3 py-2 text-right">%9,76</td></tr>
+            <tr class="bg-stone-50"><td class="px-3 py-2 font-bold">1. Derece</td><td class="px-3 py-2 text-right font-bold">7.146</td><td class="px-3 py-2 text-right font-bold">3.459</td><td class="px-3 py-2 text-right font-bold">1.752</td><td class="px-3 py-2 text-right font-bold">12.357</td><td class="px-3 py-2 text-right font-bold">%46,15</td></tr>
+            <tr class="bg-slate-800 text-white"><td class="px-3 py-2 font-bold">GENEL TOPLAM</td><td class="px-3 py-2 text-right font-bold">15.705</td><td class="px-3 py-2 text-right font-bold">8.514</td><td class="px-3 py-2 text-right font-bold">2.558</td><td class="px-3 py-2 text-right font-bold">26.777</td><td class="px-3 py-2 text-right font-bold">%100,00</td></tr>
+            <tr class="bg-amber-50"><td class="px-3 py-2 font-semibold">Defter: Derece Terfisinde Olanlar</td><td class="px-3 py-2 text-right text-slate-400">—</td><td class="px-3 py-2 text-right text-slate-400">—</td><td class="px-3 py-2 text-right text-slate-400">—</td><td class="px-3 py-2 text-right font-bold text-amber-900">15.398</td><td class="px-3 py-2 text-right font-bold text-amber-900">%57,50</td></tr>
+            <tr><td class="px-3 py-2 font-semibold">Defter: Birinci Sınıfa Ayrılanlar</td><td class="px-3 py-2 text-right text-slate-400">—</td><td class="px-3 py-2 text-right text-slate-400">—</td><td class="px-3 py-2 text-right text-slate-400">—</td><td class="px-3 py-2 text-right">3.448</td><td class="px-3 py-2 text-right">%12,88</td></tr>
+            <tr><td class="px-3 py-2 font-semibold">Defter: Birinci Sınıf Olmuş Olanlar</td><td class="px-3 py-2 text-right text-slate-400">—</td><td class="px-3 py-2 text-right text-slate-400">—</td><td class="px-3 py-2 text-right text-slate-400">—</td><td class="px-3 py-2 text-right">7.931</td><td class="px-3 py-2 text-right">%29,62</td></tr>
+          </tbody>
+        </table>
+      `,
+      t3: `
+        <table class="min-w-full divide-y divide-stone-200 text-xs">
+          <thead class="bg-stone-100 text-slate-700 font-semibold">
+            <tr>
+              <th class="px-3 py-2 text-left">Yıl</th>
+              <th class="px-3 py-2 text-right">Yargıtay Ceza Bozma / Onama</th>
+              <th class="px-3 py-2 text-right">Yargıtay Hukuk Bozma / Onama</th>
+              <th class="px-3 py-2 text-right">BAM Eritme Oranı</th>
+              <th class="px-3 py-2 text-right">AİHM Derdest</th>
+              <th class="px-3 py-2 text-right">AİHM İhlal</th>
+              <th class="px-3 py-2 text-right">WJP Genel / Hukuk Yargısı</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-stone-200 bg-white">
+            <tr><td class="px-3 py-2 font-semibold">2015</td><td class="px-3 py-2 text-right">%15,8 / %33,4</td><td class="px-3 py-2 text-right">%19,6 / %43,3</td><td class="px-3 py-2 text-right text-slate-400">—</td><td class="px-3 py-2 text-right">8.446</td><td class="px-3 py-2 text-right text-slate-400">—</td><td class="px-3 py-2 text-right font-semibold">0,46 (80.) / 0,51</td></tr>
+            <tr><td class="px-3 py-2 font-semibold">2016</td><td class="px-3 py-2 text-right">%22,7 / %43,8</td><td class="px-3 py-2 text-right">%20,7 / %40,3</td><td class="px-3 py-2 text-right text-slate-500">Açılış (20.07)</td><td class="px-3 py-2 text-right">12.575</td><td class="px-3 py-2 text-right text-slate-400">—</td><td class="px-3 py-2 text-right">0,44 / 0,46</td></tr>
+            <tr class="bg-amber-50/50"><td class="px-3 py-2 font-bold">2017</td><td class="px-3 py-2 text-right font-bold text-amber-800">%34,9 / %34,5</td><td class="px-3 py-2 text-right">%17,6 / %34,7</td><td class="px-3 py-2 text-right font-semibold">%71,7</td><td class="px-3 py-2 text-right">7.518</td><td class="px-3 py-2 text-right text-slate-400">—</td><td class="px-3 py-2 text-right">0,42 / 0,45</td></tr>
+            <tr><td class="px-3 py-2 font-semibold">2018</td><td class="px-3 py-2 text-right">%31,2 / %45,6</td><td class="px-3 py-2 text-right font-bold text-amber-800">%24,6 / %43,9</td><td class="px-3 py-2 text-right">%58,0</td><td class="px-3 py-2 text-right">7.107</td><td class="px-3 py-2 text-right font-semibold">140</td><td class="px-3 py-2 text-right">0,42 / 0,45</td></tr>
+            <tr><td class="px-3 py-2 font-semibold">2020</td><td class="px-3 py-2 text-right">%29,8 / %28,8</td><td class="px-3 py-2 text-right">%16,9 / %46,3</td><td class="px-3 py-2 text-right">%51,1</td><td class="px-3 py-2 text-right">11.750</td><td class="px-3 py-2 text-right">85</td><td class="px-3 py-2 text-right">0,43 / 0,44</td></tr>
+            <tr><td class="px-3 py-2 font-semibold">2023</td><td class="px-3 py-2 text-right text-slate-400">—</td><td class="px-3 py-2 text-right text-slate-400">—</td><td class="px-3 py-2 text-right">%53,2</td><td class="px-3 py-2 text-right font-bold text-amber-800">23.400</td><td class="px-3 py-2 text-right">72</td><td class="px-3 py-2 text-right">0,41 / 0,41</td></tr>
+            <tr><td class="px-3 py-2 font-semibold">2024</td><td class="px-3 py-2 text-right text-slate-400">—</td><td class="px-3 py-2 text-right text-slate-400">—</td><td class="px-3 py-2 text-right">%52,1</td><td class="px-3 py-2 text-right">21.600</td><td class="px-3 py-2 text-right">67</td><td class="px-3 py-2 text-right">0,42 (117/142) / 0,40</td></tr>
+            <tr class="bg-stone-50"><td class="px-3 py-2 font-bold">2025</td><td class="px-3 py-2 text-right font-semibold">%24,3 / %37,4</td><td class="px-3 py-2 text-right font-semibold">%14,6 / %56,3</td><td class="px-3 py-2 text-right font-bold">%51,4</td><td class="px-3 py-2 text-right font-semibold">18.450</td><td class="px-3 py-2 text-right">66</td><td class="px-3 py-2 text-right">0,41 (118/143) / 0,40</td></tr>
+            <tr class="bg-[#f4f7fb]/40"><td class="px-3 py-2 font-bold">2026</td><td class="px-3 py-2 text-right text-slate-400">—</td><td class="px-3 py-2 text-right text-slate-400">—</td><td class="px-3 py-2 text-right text-slate-400">—</td><td class="px-3 py-2 text-right text-slate-400">—</td><td class="px-3 py-2 text-right text-slate-400">—</td><td class="px-3 py-2 text-right font-bold">0,41 (117/143) / 0,39</td></tr>
+          </tbody>
+        </table>
+      `
+    };
+    dataTableContainer.innerHTML = tablesHTML.t1;
+
+    document.querySelectorAll('.data-table-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-table');
+        document.querySelectorAll('.data-table-btn').forEach(b => {
+          b.classList.remove('bg-slate-800', 'text-white');
+          b.classList.add('bg-stone-100', 'text-slate-700');
+        });
+        btn.classList.add('bg-slate-800', 'text-white');
+        btn.classList.remove('bg-stone-100', 'text-slate-700');
+        dataTableContainer.innerHTML = tablesHTML[key];
+      });
+    });
+
+    const auditDimSelector = document.getElementById('auditDimSelector');
+    const auditDimDetail = document.getElementById('auditDimDetail');
+    let activeAuditDim = 'd1';
+
+    function renderAuditComparison() {
+      auditDimSelector.innerHTML = auditDimensions.map(d => {
+        const isAct = d.id === activeAuditDim;
+        return `
+          <button type="button" data-dim="${d.id}" class="audit-dim-btn text-left p-3 rounded-xl border text-xs font-semibold transition ${isAct ? 'bg-slate-800 text-white border-slate-800' : 'bg-white text-slate-700 border-[#E2DFD7] hover:bg-stone-50'}">
+            ${d.title}
+          </button>
+        `;
+      }).join('');
+
+      const dim = auditDimensions.find(d => d.id === activeAuditDim);
+      auditDimDetail.innerHTML = `
+        <div class="bg-white rounded-lg border border-[#E2DFD7] p-4">
+          <div class="flex items-center gap-2 text-xs font-bold text-amber-900 mb-2">
+            <span>&#128209;</span>
+            <span>${dim.sayistayTitle}</span>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">${dim.sayistayText}</p>
+        </div>
+        <div class="bg-white rounded-lg border border-[#E2DFD7] p-4">
+          <div class="flex items-center gap-2 text-xs font-bold text-[#121417] mb-2">
+            <span>&#9878;</span>
+            <span>${dim.danistayTitle}</span>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">${dim.danistayText}</p>
+        </div>
+      `;
+
+      document.querySelectorAll('.audit-dim-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeAuditDim = btn.getAttribute('data-dim');
+          renderAuditComparison();
+        });
+      });
+    }
+    renderAuditComparison();
+
+    const precedentGrid = document.getElementById('precedentGrid');
+    let activeCourt = 'ALL';
+
+    function renderPrecedents() {
+      const list = activeCourt === 'ALL' ? precedentData : precedentData.filter(p => p.court === activeCourt);
+      precedentGrid.innerHTML = list.map(p => {
+        const badgeColor = p.court === 'Danıştay' ? 'bg-slate-800 text-white' : p.court === 'Anayasa Mahkemesi' ? 'bg-teal-800 text-white' : 'bg-amber-800 text-white';
+        return `
+          <div class="rounded-xl border border-[#E2DFD7] bg-stone-50/70 p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded text-[11px] font-semibold ${badgeColor}">${p.court}</span>
+                <span class="text-[11px] font-medium text-slate-500">${p.ref}</span>
+              </div>
+              <h4 class="text-xs sm:text-sm font-bold text-[#121417] mb-1.5">${p.topic}</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">${p.rationale}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+    renderPrecedents();
+
+    document.querySelectorAll('.court-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeCourt = btn.getAttribute('data-court');
+        document.querySelectorAll('.court-filter-btn').forEach(b => {
+          b.classList.remove('bg-slate-800', 'text-white');
+          b.classList.add('bg-stone-100', 'text-slate-700');
+        });
+        btn.classList.add('bg-slate-800', 'text-white');
+        btn.classList.remove('bg-stone-100', 'text-slate-700');
+        renderPrecedents();
+      });
+    });
+
+    const hypCtx = document.getElementById('hypothesisChart').getContext('2d');
+    new Chart(hypCtx, {
+      type: 'radar',
+      data: {
+        labels: [
+          wrapLabel('2011–2014 Erken Düzenlemeler'),
+          wrapLabel('2016–2018 Kadro & Yük Şoku'),
+          wrapLabel('Üst Kurul & Mülakat Sürekliliği'),
+          wrapLabel('2022–2026 Alt/Orta Tahkimatı'),
+          wrapLabel('Bütünsel Dönem Tutarlılığı')
+        ],
+        datasets: [
+          {
+            label: 'H1: Kapasite Şoku',
+            data: [15, 95, 25, 65, 45],
+            borderColor: '#D97706',
+            backgroundColor: 'rgba(217, 119, 6, 0.12)',
+            borderWidth: 2
+          },
+          {
+            label: 'H2: Özerklik Aşınması',
+            data: [85, 50, 95, 25, 60],
+            borderColor: '#4338CA',
+            backgroundColor: 'rgba(67, 56, 202, 0.12)',
+            borderWidth: 2
+          },
+          {
+            label: 'H3: Çok Katmanlı Kırılma',
+            data: [90, 92, 85, 95, 92],
+            borderColor: '#1E3A5F',
+            backgroundColor: 'rgba(15, 118, 110, 0.18)',
+            borderWidth: 2.5
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } },
+          tooltip: commonTooltip
+        },
+        scales: {
+          r: {
+            min: 0,
+            max: 100,
+            ticks: { display: false },
+            pointLabels: { font: { size: 10 }, color: '#334155' },
+            grid: { color: '#E2E8F0' }
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

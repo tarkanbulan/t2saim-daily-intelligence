@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Özel Analiz | Lüks Saatler Üzerinden Kara Para Aklama &amp; Karanlık Madde Analizi</title>
+  <!-- Chosen Palette: Warm Alabaster & Obsidian Slate (Background: #FAF8F5, Surface: #FFFFFF, Primary Text: #1C1917, Secondary Text: #57534E, Accents: Burnished Brass #B45309, Forensic Navy #1E3A5F, Risk Crimson #8B1E3F) -->
+  <!-- Application Structure Plan: The SPA is architected into 5 thematic analytical modules designed for non-linear forensic exploration rather than linear reading: (1) Değer Yoğunluğu Fiziği & Küresel Mevzuat Arbitrajı (interactive $100k–$10M portability calculator, logarithmic Chart.js mass comparison, and interactive GTİP 9101 vs 9102 jurisdiction switcher); (2) Saat–Hawala–USDT Derin Takas Mimarisi (interactive 3-corridor HTML/CSS clearing diagram linked to a live Bağımsız Analiz sensor inspector, plus 7 clickable typology cards); (3) Türkiye Gerçekliği (2024–2026) & İkame Şoku (gold quota & KMTS displacement Chart.js visualization, filterable field operations matrix, and 4 legal/tax fracture accordions); (4) Bağımsız Analiz Katman 09 Karanlık Madde & Dark Flow (TCMB Hazne vs Sifon regime chart, F82 Switzerland-Turkey mirror trade & demand decoupling chart, Walker gravity hubs chart, and an interactive DF-EWS D_TR=0.78 policy simulator); (5) Bağımsız Analiz Forensics, VAU/İstatistiksel Kanıt Kanıt Matrisi & Politika Yol Haritası (RTPE sensor cross-matrix, Tier-1/2/3 epistemic evidence filter, and 5 Dark Flow Inversion actions). -->
+  <!-- Visualization & Content Choices: 1. Portability Mass Comparison -> Inform/Compare -> Horizontal Bar Chart (Log Scale) + Live JS Slider -> Shows 77,800x mass compression from 200 TL bills to RM 27-05 -> Chart.js (Canvas). 2. Regulatory Arbitrage Matrix -> Organize/Compare -> Interactive Jurisdiction & GTİP Filter Table -> Clarifies steel/carbon (GTİP 9102) AML loopholes across TR, EU, CH, UAE, US -> HTML/Tailwind + Vanilla JS. 3. Hawala-Watch-USDT Clearing Architecture -> Organize/Relationships -> Interactive Multi-Node Flow Diagram -> Clickable nodes reveal settlement mechanics and MO1/MO5/F82/F84 sensors -> HTML/CSS Grid + Vanilla JS (NO SVG/Mermaid). 4. Turkey Displacement Shock & Field Ops -> Change/Organize -> Grouped Bar Chart + Filterable Operations Cards -> Connects 2023 Gold Quota & 2026 KMTS to $3.56B P2P USDT, $974M tokenized gold, and Kapalıçarşı/Nişantaşı busts -> Chart.js + JS. 5. TCMB NEO Regime & F82 Mirror Trade -> Change/Compare -> Dual Bar Charts -> Visualizes +$29.4B Hazne to -$22.3B Sifon swing and +13.1% TR watch import surge vs -1.7% global contraction -> Chart.js. 6. Dark Flow (D_TR = 0.78) Simulator -> Relationships/Inform -> Interactive 5-Factor Weighted Sliders -> Lets analysts simulate Dark Flow Inversion below the 0.70 Resonance threshold -> Vanilla JS. 7. VAU/İstatistiksel Kanıt Evidence Matrix -> Organize -> Tier-1/2/3 Epistemic Filter -> Separates Verified, Assumed, and Unverified findings -> HTML/JS. -->
+  <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #1C1917;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    .chart-container {
+      position: relative;
+      width: 100%;
+      max-width: 650px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 310px;
+      max-height: 400px;
+    }
+    @media (min-width: 768px) {
+      .chart-container {
+        height: 350px;
+      }
+    }
+    .tab-active {
+      background-color: #1C1917;
+      color: #FAF8F5;
+      border-color: #1C1917;
+    }
+    .node-active {
+      border-color: #B45309 !important;
+      background-color: #FFFBEB !important;
+      box-shadow: 0 4px 14px rgba(180, 83, 9, 0.15);
+    }
+    input[type="range"] {
+      accent-color: #B45309;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-200 selection:text-stone-900 overflow-x-hidden">
+
+  <header class="sticky top-0 z-50 bg-[#FAF8F5]/95 backdrop-blur border-b border-[#E2DFD7]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-2">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-stone-900 text-amber-400 font-bold text-lg">⌚</span>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-bold tracking-tight text-stone-900 text-sm sm:text-base">Bağımsız Analiz FORENSICS</span>
+                <span class="text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300">EWS v6.0 Katman 09</span>
+              </div>
+              <p class="text-xs text-stone-500">Lüks Saat Aklama, Hawala–Kripto Ağları &amp; Karanlık Madde Analizi (Kasım 2026)</p>
+            </div>
+          </div>
+          <div class="md:hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-50 border border-rose-200 text-rose-800 text-xs font-semibold">
+            <span>●</span>
+            <span>D_TR: 0,78</span>
+          </div>
+        </div>
+
+        <nav class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 text-xs font-medium">
+          <a href="#bolum-1" class="px-3 py-1.5 rounded-md text-stone-700 hover:bg-stone-200/70 whitespace-nowrap transition">1. Değer Fiziği &amp; Mevzuat</a>
+          <a href="#bolum-2" class="px-3 py-1.5 rounded-md text-stone-700 hover:bg-stone-200/70 whitespace-nowrap transition">2. Hawala–USDT Takas</a>
+          <a href="#bolum-3" class="px-3 py-1.5 rounded-md text-stone-700 hover:bg-stone-200/70 whitespace-nowrap transition">3. Türkiye İkame Şoku</a>
+          <a href="#bolum-4" class="px-3 py-1.5 rounded-md text-stone-700 hover:bg-stone-200/70 whitespace-nowrap transition">4. Karanlık Madde &amp; Dark Flow</a>
+          <a href="#bolum-5" class="px-3 py-1.5 rounded-md text-stone-700 hover:bg-stone-200/70 whitespace-nowrap transition">5. Sensörler &amp; VAU Kanıt</a>
+        </nav>
+
+        <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-rose-50 border border-rose-200 text-rose-900 text-xs font-semibold">
+          <span class="text-rose-600">▲</span>
+          <span>D_TR(2026) = 0,78 (Rezonans)</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-14">
+
+    <section class="bg-white rounded-2xl border border-[#E2DFD7] p-6 sm:p-8 shadow-sm">
+      <div class="max-w-4xl">
+        <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-amber-800 bg-amber-50 border border-amber-200 px-3 py-1 rounded-full mb-4">
+          <span>⚖️</span>
+          <span>Adli Finans &amp; Makro-Ekonofizik Yönetici Özeti</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-stone-900 tracking-tight leading-tight mb-4">
+          Aşırı Pahalı Saatler Üzerinden Kara Para Aklama: Türkiye Gerçekliği ve Karanlık Madde Matematiği
+        </h1>
+        <p class="text-stone-600 text-sm sm:text-base leading-relaxed mb-6">
+          Merkezi mülkiyet sicili bulunmayan, gram başına değer yoğunluğu saf altını iki bin katı aşabilen Richard Mille, Patek Philippe, Audemars Piguet ve Rolex saatler; 2023 altın ithalat kotası, Nisan 2026 Kıymetli Maden Takip Sistemi (KMTS) ve 30.000 TL nakit tevsik sınırı kıskacındaki Türkiye'de kayıt dışı sermaye ve kara para için düşük sürtünmeli bir tahliye valfine dönüşmüştür. Kapalıçarşı döviz ağları, Nişantaşı–Bağdat Caddesi kayıt dışı konsinye tezgâhları, lisanssız <strong>hawala</strong> güven defterleri ve 3,56 milyar dolara fırlayan yurt içi P2P <strong>USDT</strong> kanalları; Dubai, Cenevre ve Hong Kong koridorlarında çok katmanlı bir derin takas altyapısı işletmektedir.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
+        <div class="p-4 rounded-xl bg-[#FAF8F5] border border-[#E2DFD7]">
+          <div class="flex items-center justify-between text-xs font-semibold text-stone-500 mb-1">
+            <span>TCMB NHN REJİM SALINIMI</span>
+            <span class="text-rose-700">SİFON FAZI</span>
+          </div>
+          <div class="text-2xl font-bold text-stone-900">51,7 Milyar $</div>
+          <p class="text-xs text-stone-600 mt-1">2021–23 (+29,4B $ Hazne) → 2024–Ağu 2026 (-22,3B $ Sifon; Oca–Nis 2026: -15,1B $).</p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-[#FAF8F5] border border-[#E2DFD7]">
+          <div class="flex items-center justify-between text-xs font-semibold text-stone-500 mb-1">
+            <span>TR SAAT İTHALAT ARTIŞI (2025)</span>
+            <span class="text-amber-700">DÜNYA #17</span>
+          </div>
+          <div class="text-2xl font-bold text-stone-900">611 Milyon $</div>
+          <p class="text-xs text-stone-600 mt-1">Küresel İsviçre ihracatı -%1,7 daralırken Türkiye 91. fasıl ithalatı +%13,1 büyüdü.</p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-[#FAF8F5] border border-[#E2DFD7]">
+          <div class="flex items-center justify-between text-xs font-semibold text-stone-500 mb-1">
+            <span>TR P2P KRİPTO / USDT HACMİ</span>
+            <span class="text-emerald-800">5X SIÇRAMA</span>
+          </div>
+          <div class="text-2xl font-bold text-stone-900">3,56 Milyar $</div>
+          <p class="text-xs text-stone-600 mt-1">Chainalysis Ekim 2026 verisi; tokenize altın hacmi de sıfırdan 974 milyon $'a ulaştı.</p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-[#FAF8F5] border border-[#E2DFD7]">
+          <div class="flex items-center justify-between text-xs font-semibold text-stone-500 mb-1">
+            <span>Bağımsız Analiz DARK FLOW SKORU</span>
+            <span class="text-rose-700">EŞİK: 0,70</span>
+          </div>
+          <div class="text-2xl font-bold text-rose-800">D_TR = 0,78</div>
+          <p class="text-xs text-stone-600 mt-1">Rezonans bölgesi (0,70–0,85); 0,85 üzeri kurumsal ve finansal Faz Geçişi sınırıdır.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="bolum-1" class="space-y-6">
+      <div class="border-l-4 border-amber-700 pl-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-800">Bölüm 01 • Fiziksel Taşınabilirlik ve Hukuki Kör Nokta</span>
+        <h2 class="text-2xl font-bold text-stone-900 mt-1">Değer Yoğunluğu Fiziği ve Küresel Mevzuat Arbitrajı (GTİP 9102 Boşluğu)</h2>
+        <p class="text-sm text-stone-600 mt-2 max-w-4xl leading-relaxed">
+          Bu bölüm, lüks saatlerin neden klasik nakit ve külçe altını geride bırakarak hamiline bir paralel değer taşıyıcısına dönüştüğünü iki temel eksende inceler: (1) gram başına değer yoğunluğu sayesinde gümrük X-ray ve kütle kısıtlarının aşılması, (2) çelik, titanyum ve karbon kasalı saatlerin (GTİP 9102) geleneksel kıymetli maden/mücevher kara para aklama mevzuatlarının dışına düşmesi. Aşağıdaki simülatörü kullanarak taşınmak istenen tutara göre fiziksel kütle sıkışmasını hesaplayabilir ve beş yargı bölgesindeki mevzuat boşluklarını karşılaştırabilirsiniz.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-[#E2DFD7] p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+              <div>
+                <h3 class="text-base font-bold text-stone-900">1 Milyon $ Değer Taşıma Kütlesi (Logaritmik Ölçek)</h3>
+                <p class="text-xs text-stone-500">Kasım 2026 referansları: 1 USD = 50,54 TL | 24 Ayar Altın = 6.249,10 TL/g (123,65 $)</p>
+              </div>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded bg-stone-100 text-stone-700 self-start">77.864x Kütle Sıkışması</span>
+            </div>
+            <div class="chart-container">
+              <canvas id="portabilityChart"></canvas>
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-stone-100 text-xs text-stone-600 leading-relaxed">
+            <strong>Adli Çıkarım:</strong> 1 milyon ABD dolarını 200 TL'lik banknotlarla taşımak <strong>288,1 kg</strong> (252.694 adet banknot), 24 ayar külçe altınla taşımak <strong>8,09 kg</strong> metal yükü ve belirgin X-ray izi üretirken; Carbon TPT kasalı tek bir Richard Mille RM 27-05 yalnızca <strong>11,5 gram</strong> (değer bazında ~3,7 g eşdeğeri) ile bilekte sıfır metal imzasıyla taşınabilmektedir.
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-[#E2DFD7] p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <h3 class="text-base font-bold text-stone-900 mb-1">Etkileşimli Değer Yoğunluğu Hesaplayıcısı</h3>
+            <p class="text-xs text-stone-500 mb-4">Sınır ötesine taşınmak istenen fon tutarını kaydırarak fiziksel yük farkını inceleyin.</p>
+
+            <div class="bg-[#FAF8F5] p-4 rounded-xl border border-[#E2DFD7] mb-4">
+              <div class="flex justify-between items-center mb-2">
+                <label for="amountSlider" class="text-xs font-semibold text-stone-700">Taşınacak Değer (USD):</label>
+                <span id="amountDisplay" class="text-lg font-bold text-amber-800">$1.000.000</span>
+              </div>
+              <input id="amountSlider" type="range" min="100000" max="5000000" step="100000" value="1000000" class="w-full cursor-pointer" />
+              <div class="flex justify-between text-[11px] text-stone-500 mt-1">
+                <span>$100 Bin</span>
+                <span>$2,5 Milyon</span>
+                <span>$5 Milyon</span>
+              </div>
+            </div>
+
+            <div id="portabilityReadout" class="space-y-2.5 text-xs"></div>
+          </div>
+
+          <div class="mt-4 p-3 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-950">
+            <strong>GTİP 9101 vs. 9102 Paradoksu:</strong> Klasik DPMS denetimi altın/platin kasalı (9101) saatleri hedeflerken, ikincil piyasada en yüksek likidite ve prim paslanmaz çelik (Nautilus 5711/1A: ~1.292 $/g) ve karbon (RM 27-05) kasalı <strong>GTİP 9102</strong> modellerinde toplanmaktadır.
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-[#E2DFD7] p-6 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-5">
+          <div>
+            <h3 class="text-base font-bold text-stone-900">Küresel Düzenleyici Arbitraj Haritası (Kasım 2026)</h3>
+            <p class="text-xs text-stone-500">Yargı bölgeleri arasındaki nakit/KYC eşikleri ve çelik/karbon saat boşluklarını filtreleyin.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="jurisdictionFilters">
+            <button data-jur="all" class="jur-btn tab-active px-3 py-1.5 rounded-lg text-xs font-semibold border border-stone-300 transition">Tümü (5 Bölge)</button>
+            <button data-jur="tr" class="jur-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-stone-300 text-stone-700 hover:bg-stone-100 transition">Türkiye</button>
+            <button data-jur="eu" class="jur-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-stone-300 text-stone-700 hover:bg-stone-100 transition">AB (AMLR 2027)</button>
+            <button data-jur="ch" class="jur-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-stone-300 text-stone-700 hover:bg-stone-100 transition">İsviçre (2026)</button>
+            <button data-jur="ae" class="jur-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-stone-300 text-stone-700 hover:bg-stone-100 transition">BAE (Dubai)</button>
+            <button data-jur="us" class="jur-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-stone-300 text-stone-700 hover:bg-stone-100 transition">ABD (FinCEN)</button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-[#E2DFD7] bg-[#FAF8F5] text-stone-700 uppercase tracking-wider text-[11px]">
+                <th class="py-3 px-3 font-bold">Yargı Bölgesi &amp; Mevzuat</th>
+                <th class="py-3 px-3 font-bold">Çelik/Karbon Saat (GTİP 9102) Kapsamı</th>
+                <th class="py-3 px-3 font-bold">Nakit &amp; KYC Eşiği</th>
+                <th class="py-3 px-3 font-bold">Kritik Uygulama Kırılganlığı</th>
+              </tr>
+            </thead>
+            <tbody id="jurisdictionTableBody" class="divide-y divide-stone-200"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="bolum-2" class="space-y-6">
+      <div class="border-l-4 border-[#1E3A5F] pl-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#1E3A5F]">Bölüm 02 • Çok Katmanlı Takas ve Tipolojiler</span>
+        <h2 class="text-2xl font-bold text-stone-900 mt-1">Saat–Hawala–USDT Derin Takas Mimarisi ve 7 Aklama Tipolojisi</h2>
+        <p class="text-sm text-stone-600 mt-2 max-w-4xl leading-relaxed">
+          Bankaların ödeme izleme ekipleri yalnızca tekil havale/EFT hareketlerine, gümrük ve saat sektörü ise yalnızca fiziksel emtiaya odaklandığı için <strong>silo körlüğü</strong> doğmaktadır. Suç şebekeleri (örneğin OFAC/NCA <em>Operation Destabilise</em> kapsamındaki TGR Group ve Smart Group), İstanbul–Dubai–Cenevre hattında nakit havuzlarını, kayıt dışı saat konsinyelerini, manipulated TBML faturalarını ve USDT cüzdanlarını birleştirerek net mahsuplaşma (<em>net settlement</em>) yürütür. Aşağıdaki mimari şemada düğümlere tıklayarak her katmandaki adli izleri ve Bağımsız Analiz sensörlerini inceleyebilirsiniz.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-[#E2DFD7] p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-5">
+          <div>
+            <h3 class="text-base font-bold text-stone-900">Etkileşimli Üç Koridorlu Derin Takas Şeması</h3>
+            <p class="text-xs text-stone-500">Bir düğüme tıklayarak finansal/fiziksel akış mekanizmasını ve Bağımsız Analiz tespit sensörünü görüntüleyin.</p>
+          </div>
+          <span class="text-xs font-semibold px-2.5 py-1 rounded bg-blue-50 text-[#1E3A5F] border border-blue-200">Silo Körlüğü Çözüm Haritası</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="rounded-xl bg-[#FAF8F5] border border-[#E2DFD7] p-4 flex flex-col justify-between space-y-3">
+              <div class="text-xs font-bold uppercase tracking-wider text-rose-800 border-b border-[#E2DFD7] pb-2">
+                1. Kaynak &amp; Yerleştirme (İstanbul)
+              </div>
+              <button data-node="ist_cash" class="arch-node node-active text-left p-3 rounded-lg bg-white border-2 border-[#E2DFD7] hover:border-amber-600 transition">
+                <div class="font-bold text-xs text-stone-900">💰 Suç Nakdi &amp; E-Para Havuzu</div>
+                <div class="text-[11px] text-stone-600 mt-1">Yasa dışı bahis, forex dolandırıcılığı ve kiralık hesap (money mule) havuzları.</div>
+              </button>
+              <div class="text-center text-stone-400 text-xs font-bold">↓ Smurfing &amp; Elden Nakit</div>
+              <button data-node="ist_boutique" class="arch-node text-left p-3 rounded-lg bg-white border-2 border-[#E2DFD7] hover:border-amber-600 transition">
+                <div class="font-bold text-xs text-stone-900">⌚ Nişantaşı / Bağdat Cd. Konsinye</div>
+                <div class="text-[11px] text-stone-600 mt-1">Faturasız/kayıt dışı ikinci el konsinye tezgâhları; 375.000 $'a kadar elden takas.</div>
+              </button>
+              <div class="text-center text-stone-400 text-xs font-bold">⇄ Kapalıçarşı Takas Odası</div>
+              <button data-node="ist_bazaar" class="arch-node text-left p-3 rounded-lg bg-white border-2 border-[#E2DFD7] hover:border-amber-600 transition">
+                <div class="font-bold text-xs text-stone-900">🏛️ Kapalıçarşı Hawala &amp; OTC</div>
+                <div class="text-[11px] text-stone-600 mt-1">6493 s.K. dışı güven defterleri, 93 paravan şirket ve yerel USDT OTC masaları.</div>
+              </button>
+            </div>
+
+            <div class="rounded-xl bg-[#FAF8F5] border border-[#E2DFD7] p-4 flex flex-col justify-between space-y-3">
+              <div class="text-xs font-bold uppercase tracking-wider text-amber-800 border-b border-[#E2DFD7] pb-2">
+                2. Sınır Geçişi &amp; Net Mahsuplaşma
+              </div>
+              <button data-node="corridor_wrist" class="arch-node text-left p-3 rounded-lg bg-white border-2 border-[#E2DFD7] hover:border-amber-600 transition">
+                <div class="font-bold text-xs text-stone-900">✈️ Kolda Taşıma (Wrist-Smuggling)</div>
+                <div class="text-[11px] text-stone-600 mt-1">Ek-9 kişisel eşya istismarı ile yeşil hattan kutusuz saat transferi ("kaçış parası").</div>
+              </button>
+              <div class="text-center text-stone-400 text-xs font-bold">⇄ Hibrit Mahsuplaşma</div>
+              <button data-node="corridor_usdt" class="arch-node text-left p-3 rounded-lg bg-white border-2 border-[#E2DFD7] hover:border-amber-600 transition">
+                <div class="font-bold text-xs text-stone-900">⛓️ USDT / Self-Custodial Köprüsü</div>
+                <div class="text-[11px] text-stone-600 mt-1">MKK radarı dışındaki soğuk cüzdanlar üzerinden hawaladar net bakiye kapaması.</div>
+              </button>
+              <div class="text-center text-stone-400 text-xs font-bold">⇄ Fatura Manipülasyonu</div>
+              <button data-node="corridor_tbml" class="arch-node text-left p-3 rounded-lg bg-white border-2 border-[#E2DFD7] hover:border-amber-600 transition">
+                <div class="font-bold text-xs text-stone-900">📄 TBML &amp; Süper Klon Örtüsü</div>
+                <div class="text-[11px] text-stone-600 mt-1">Aşırı/düşük faturalama, yedek parça yanlış beyanı ve sahte saat enjeksiyonu.</div>
+              </button>
+            </div>
+
+            <div class="rounded-xl bg-[#FAF8F5] border border-[#E2DFD7] p-4 flex flex-col justify-between space-y-3">
+              <div class="text-xs font-bold uppercase tracking-wider text-[#1E3A5F] border-b border-[#E2DFD7] pb-2">
+                3. Çekim &amp; Bütünleştirme (Hubs)
+              </div>
+              <button data-node="hub_dubai" class="arch-node text-left p-3 rounded-lg bg-white border-2 border-[#E2DFD7] hover:border-amber-600 transition">
+                <div class="font-bold text-xs text-stone-900">🇦🇪 Dubai (DMCC / Deira Limanı)</div>
+                <div class="text-[11px] text-stone-600 mt-1">%0 saat vergisi, 1,41B CHF saat stoğu, VARA kripto ve çelik saat DPMS esnekliği.</div>
+              </button>
+              <div class="text-center text-stone-400 text-xs font-bold">↓ İkincil Piyasa Likidasyonu</div>
+              <button data-node="hub_geneva" class="arch-node text-left p-3 rounded-lg bg-white border-2 border-[#E2DFD7] hover:border-amber-600 transition">
+                <div class="font-bold text-xs text-stone-900">🇨🇭 Cenevre / Londra Müzayede</div>
+                <div class="text-[11px] text-stone-600 mt-1">İsviçre 100.000 CHF GTİP 9102 nakit eşiği ve küresel müzayede evleri.</div>
+              </button>
+              <div class="text-center text-stone-400 text-xs font-bold">↓ Temiz Servet Dönüşümü</div>
+              <button data-node="hub_integration" class="arch-node text-left p-3 rounded-lg bg-white border-2 border-[#E2DFD7] hover:border-amber-600 transition">
+                <div class="font-bold text-xs text-stone-900">🏢 Gayrimenkul &amp; Paravan Concierge</div>
+                <div class="text-[11px] text-stone-600 mt-1">TGR Group / Smart Group modeli: Temiz ticari hâsılat ve mülk edinimi.</div>
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 rounded-xl bg-stone-900 text-stone-100 p-5 flex flex-col justify-between">
+            <div id="nodeInspectorContent"></div>
+            <div class="mt-6 pt-4 border-t border-stone-700 text-[11px] text-stone-400">
+              <strong>Bağımsız Analiz Graf Prensibi:</strong> Hawala masaları çoktan-aza huni (<em>many-to-few funnel</em>) ve yüksek arasındalık merkeziliği (<em>C_Betweenness</em>) ile klasik smurfing ağlarından ayrıştırılır.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-[#E2DFD7] p-6 shadow-sm">
+        <h3 class="text-base font-bold text-stone-900 mb-1">Sahada Gözlemlenen 7 Lüks Saat Aklama Tipolojisi</h3>
+        <p class="text-xs text-stone-500 mb-4">Her bir tipoloji sekmesini seçerek işleyiş mekanizmasını ve uluslararası/yerel adli vaka karşılığını inceleyin.</p>
+
+        <div class="flex flex-wrap gap-2 mb-5" id="typologyTabs"></div>
+        <div id="typologyDetailBox" class="p-5 rounded-xl bg-[#FAF8F5] border border-[#E2DFD7]"></div>
+      </div>
+    </section>
+
+    <section id="bolum-3" class="space-y-6">
+      <div class="border-l-4 border-rose-700 pl-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-rose-800">Bölüm 03 • Makro İkame Şoku ve Saha Operasyonları</span>
+        <h2 class="text-2xl font-bold text-stone-900 mt-1">Türkiye Gerçekliği (2024–2026): Altın Kotası, KMTS Kıskacı ve Hukuki Kırılmalar</h2>
+        <p class="text-sm text-stone-600 mt-2 max-w-4xl leading-relaxed">
+          Türkiye'de lüks saatlerin kayıt dışı değer taşıyıcısı olarak yükselişi, 2023 işlenmemiş altın ithalat kotası (kilogram başına 10.000–15.000 $ iç piyasa makası) ve Nisan 2026'da tam uygulamaya geçen Kıymetli Maden Takip Sistemi'nin (KMTS) yarattığı <strong>ikame etkisinden (displacement effect)</strong> beslenmektedir. 30.000 TL nakit tevsik sınırı altında yalnızca 4,80 gram külçe altın alınabilmesi; sermayeyi tokenize altına (974 milyon $), yurt içi P2P USDT'ye (3,56 milyar $) ve lazer bandrolsüz çelik/karbon saatlere yöneltmiştir.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-6 bg-white rounded-2xl border border-[#E2DFD7] p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <h3 class="text-base font-bold text-stone-900 mb-1">Altın Kotası &amp; KMTS İkame Şoku (2024 vs. 2026)</h3>
+            <p class="text-xs text-stone-500 mb-4">Kısıtlanan külçe altın kanalından alternatif dijital ve fiziksel araçlara kayan hacimler (Milyar $).</p>
+            <div class="chart-container">
+              <canvas id="displacementChart"></canvas>
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-stone-100 text-xs text-stone-600">
+            <strong>Kuyumcukent Daralması:</strong> İşlenmiş mücevher ihracatı tonaj bazında %50'nin üzerinde daralıp işletmelerin %30–35'i kapanırken, işlenmiş mücevher ithalatı 6,5 milyar $'a fırlamış ve KMTS dışı GTİP 9102 saatler fiziksel ikame aracına dönüşmüştür.
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 bg-white rounded-2xl border border-[#E2DFD7] p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <h3 class="text-base font-bold text-stone-900 mb-1">4 Hukuki, Gümrük ve Vergisel Kırılma Hattı</h3>
+            <p class="text-xs text-stone-500 mb-4">Kasım 2026 güncel mevzuatındaki gri alanları açmak için başlıklara tıklayın.</p>
+            <div class="space-y-2.5" id="legalAccordion"></div>
+          </div>
+          <div class="mt-4 p-3 rounded-lg bg-rose-50 border border-rose-200 text-xs text-rose-950">
+            <strong>FATF 23 Eylül 2026 Uyarısı:</strong> Türkiye Gri Liste'ye alınmayıp Gelişmiş Takip'e yerleştirilmiştir; ancak <strong>7.248 derdest kara para davası</strong> ve yurt dışına çıkarılan varlıkların takibindeki (<strong>IO.8</strong>) açık en kritik kırılganlıktır.
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-[#E2DFD7] p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
+          <div>
+            <h3 class="text-base font-bold text-stone-900">2024–2026 Türkiye Saha Operasyonları ve Adli Dosyalar Matrisi</h3>
+            <p class="text-xs text-stone-500">Operasyon dalgalarını kanal türüne göre filtreleyerek el koyma ölçeğini ve Bağımsız Analiz bağlantılarını inceleyin.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="opsFilters">
+            <button data-op="all" class="op-btn tab-active px-3 py-1.5 rounded-lg text-xs font-semibold border border-stone-300 transition">Tümü (7 Dosya)</button>
+            <button data-op="bazaar" class="op-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-stone-300 text-stone-700 hover:bg-stone-100 transition">Kapalıçarşı</button>
+            <button data-op="watch" class="op-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-stone-300 text-stone-700 hover:bg-stone-100 transition">Lüks Saat &amp; Fenomen</button>
+            <button data-op="epara" class="op-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-stone-300 text-stone-700 hover:bg-stone-100 transition">E-Para &amp; Bahis</button>
+            <button data-op="customs" class="op-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-stone-300 text-stone-700 hover:bg-stone-100 transition">Gümrük</button>
+          </div>
+        </div>
+
+        <div id="operationsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <section id="bolum-4" class="space-y-6">
+      <div class="border-l-4 border-stone-900 pl-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-stone-700">Bölüm 04 • Bağımsız Analiz EWS Katman 09 &amp; Dark Flow</span>
+        <h2 class="text-2xl font-bold text-stone-900 mt-1">Karanlık Madde Matematiği, Ayna Ticaret Paradoksu ve Dark Flow (D_TR = 0,78)</h2>
+        <p class="text-sm text-stone-600 mt-2 max-w-4xl leading-relaxed">
+          Bağımsız Analiz Katman 09, resmi istatistiklerin açıklayamadığı servet birikimini (<strong>Hazne</strong>) ve ani likidite tahliyesini (<strong>Sifon</strong>) dolaylı kütleçekimsel izler üzerinden ölçer. İsviçre–Türkiye doğrudan saat hattında %0 EFTA (EUR.1) vergisi nedeniyle ayna fatura makası yalnızca +%2,38 iken; asıl karanlık madde Türkiye'nin saat ithalatındaki +%13,1'lik makro talep kopuşunda, BAE–Türkiye koridorundaki görünmezlikte ve <strong>D_TR(2026) = 0,78</strong> seviyesindeki Dark Flow rezonansında yoğunlaşmaktadır.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-6 bg-white rounded-2xl border border-[#E2DFD7] p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <h3 class="text-base font-bold text-stone-900">TCMB Net Hata ve Noksan: Hazne → Sifon Salınımı</h3>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-rose-100 text-rose-800">Ekim 2026 Revize</span>
+            </div>
+            <p class="text-xs text-stone-500 mb-4">2021–2023 (+29,4 Milyar $ Birikim) vs. 2024–Ağustos 2026 (-22,3 Milyar $ Tahliye).</p>
+            <div class="chart-container">
+              <canvas id="tcmbRegimeChart"></canvas>
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-stone-100 text-xs text-stone-600">
+            <strong>FSB Eylül 2026 Tespiti:</strong> 13 Kasım 2026 revizyonuyla 3,2 milyar $ kripto akışı bilançoya alınsa da, MKK yalnızca yurt içi lisanslı platformlardaki ~3 milyar $ stoğu görmekte; <em>self-custodial</em> soğuk cüzdanlar ve yurt dışı borsalar karanlık madde olarak kalmaktadır.
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 bg-white rounded-2xl border border-[#E2DFD7] p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+              <h3 class="text-base font-bold text-stone-900">F82 Ayna Ticaret &amp; Makro-Talep Kopuşu</h3>
+              <div class="flex gap-1">
+                <button id="mirrorModeDemand" class="px-2.5 py-1 rounded text-[11px] font-semibold bg-stone-900 text-white">Talep Kopuşu (%)</button>
+                <button id="mirrorModeTrade" class="px-2.5 py-1 rounded text-[11px] font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200">Ayna &amp; İhracat ($M)</button>
+              </div>
+            </div>
+            <p id="mirrorChartSubtitle" class="text-xs text-stone-500 mb-4">Küresel İsviçre saat ihracatı daralırken Türkiye saat ithalatı ve lüks pazarındaki ayrışma.</p>
+            <div class="chart-container">
+              <canvas id="mirrorTradeChart"></canvas>
+            </div>
+          </div>
+          <div id="mirrorChartNote" class="mt-4 pt-3 border-t border-stone-100 text-xs text-stone-600">
+            <strong>BAE Koridor Asimetrisi:</strong> BAE 2024'te Türkiye'ye 13,18 milyon $ saat ihracatı beyan etmişken, 2025'te BAE Türkiye'nin ilk 10 kaynağı (&lt;2,6M $) dışına düşmüştür; %32'lik menşesiz İGV+KDV yükü kolda kurye geçişini teşvik etmektedir.
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-[#E2DFD7] p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <h3 class="text-base font-bold text-stone-900 mb-1">Walker Kütleçekim Çekim Merkezleri</h3>
+            <p class="text-xs text-stone-500 mb-4">İstanbul çıkışlı saat–hawala akışlarının yöneldiği 5 küresel çekim kuyusu (Ortalama Birim Değer CHF &amp; Uçuş Süresi).</p>
+            <div class="chart-container">
+              <canvas id="gravityHubsChart"></canvas>
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-stone-100 text-xs text-stone-600">
+            <strong>Birincil Liman Dubai:</strong> ~4,5 saat uçuş mesafesi, %0 gümrük vergisi, 1,411 milyar CHF (+%11,7) ultra-lüks saat hacmi ve 104,8 milyar $'lık VARA kripto ekosistemi ile en yüksek çekim gücüne sahiptir.
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-[#E2DFD7] p-6 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-base font-bold text-stone-900">Dark Flow Erken Uyarı Simülatörü (DF-EWS)</h3>
+              <p class="text-xs text-stone-500">5 katmanlı sinyalleri ayarlayarak Türkiye'nin 2026 baz skorunu (0,78) Rezonans eşiği (0,70) altına indirmeyi test edin.</p>
+            </div>
+            <button id="resetDarkFlowBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-100 hover:bg-stone-200 text-stone-800 border border-stone-300 self-start">2026 Baz Değerine Sıfırla</button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
+            <div class="p-3.5 rounded-xl bg-[#FAF8F5] border border-[#E2DFD7]">
+              <div class="text-[11px] font-semibold text-stone-500 uppercase">Hesaplanan D_TR Skoru</div>
+              <div id="dfScoreValue" class="text-3xl font-extrabold text-rose-800 mt-0.5">0,78</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#FAF8F5] border border-[#E2DFD7]">
+              <div class="text-[11px] font-semibold text-stone-500 uppercase">Sistem Rejim Durumu</div>
+              <div id="dfRegimeBadge" class="inline-block mt-1.5 px-2.5 py-1 rounded-md text-xs font-bold bg-rose-100 text-rose-900 border border-rose-300">
+                REZONANS BÖLGESİ (0,70–0,85)
+              </div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#FAF8F5] border border-[#E2DFD7]">
+              <div class="text-[11px] font-semibold text-stone-500 uppercase">Faz Geçişi Mesafesi</div>
+              <div id="dfMarginText" class="text-sm font-bold text-stone-800 mt-1">Kritik eşiğe +0,07 kaldı</div>
+            </div>
+          </div>
+
+          <div class="space-y-3 text-xs" id="dfSlidersContainer"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="bolum-5" class="space-y-6">
+      <div class="border-l-4 border-emerald-800 pl-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-800">Bölüm 05 • Adli Sensörler, Epistemik Kanıt ve Politika</span>
+        <h2 class="text-2xl font-bold text-stone-900 mt-1">Bağımsız Analiz Forensics Protokolü, İstatistiksel Kanıt/VAU Kanıt Matrisi ve Dark Flow Inversion</h2>
+        <p class="text-sm text-stone-600 mt-2 max-w-4xl leading-relaxed">
+          Çift taraflı defterlerin denk olması kara parayı gizlemeye yetmez; çünkü her işlem zaman, mekân, ağ topolojisi ve sayısal dağılımda kalıcı entropi izleri bırakır. Aşağıda Bağımsız Analiz-FDM ve Siber-Fiziksel Gerçeklik Testi (RTPE) sensör matrisini, mahkeme ve MASAK standartlarına uygun <strong>İstatistiksel Kanıt FRE 702 / VAU Hakikat Matrisi</strong> filtresini ve 10 Temmuz 2027 AB AMLR öncesi uygulanması gereken 5 yapısal politika adımını bulabilirsiniz.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-[#E2DFD7] p-6 shadow-sm">
+        <h3 class="text-base font-bold text-stone-900 mb-1">Bağımsız Analiz-FDM &amp; RTPE Siber-Fiziksel Sensör Çapraz Eşleme Matrisi</h3>
+        <p class="text-xs text-stone-500 mb-4">Her bir saat–hawala aklama tekniğinin matematiksel imzası ve Türkiye'deki birincil adli veri kaynağı.</p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-[#E2DFD7] bg-[#FAF8F5] text-stone-700 uppercase tracking-wider text-[11px]">
+                <th class="py-3 px-3 font-bold">Saat–Hawala Aklama Tekniği</th>
+                <th class="py-3 px-3 font-bold">Bağımsız Analiz Sensörü &amp; Matematiksel İmza</th>
+                <th class="py-3 px-3 font-bold">Türkiye Birincil Adli Veri Kaynağı</th>
+              </tr>
+            </thead>
+            <tbody id="sensorTableBody" class="divide-y divide-stone-200"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-[#E2DFD7] p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
+          <div>
+            <h3 class="text-base font-bold text-stone-900">İstatistiksel Kanıt FRE 702 / VAU Epistemik Kanıt Matrisi</h3>
+            <p class="text-xs text-stone-500">Bulguları ispat derecesine göre ayırın: Doğrulanmış olgular (Tier-1), ampirik çıkarımlar (Tier-2) ve gözlemlenemeyen kör noktalar (Tier-3).</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="vauFilters">
+            <button data-vau="all" class="vau-btn tab-active px-3 py-1.5 rounded-lg text-xs font-semibold border border-stone-300 transition">Tümü</button>
+            <button data-vau="verified" class="vau-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-stone-300 text-emerald-900 bg-emerald-50/50 hover:bg-emerald-100 transition">✓ Bildiğim (Tier-1)</button>
+            <button data-vau="assumed" class="vau-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-stone-300 text-amber-900 bg-amber-50/50 hover:bg-amber-100 transition">▲ Varsaydığım (Tier-2)</button>
+            <button data-vau="unverified" class="vau-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-stone-300 text-rose-900 bg-rose-50/50 hover:bg-rose-100 transition">? Doğrulayamadığım (Tier-3)</button>
+          </div>
+        </div>
+
+        <div id="vauCardsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+      </div>
+
+      <div class="bg-stone-900 text-stone-100 rounded-2xl p-6 sm:p-8 shadow-sm">
+        <div class="max-w-3xl mb-6">
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Dark Flow Inversion • Stratejik Yol Haritası</span>
+          <h3 class="text-xl sm:text-2xl font-bold text-white mt-1">Karanlık Akışı Tersine Çevirmek İçin 5 Yapısal Reform</h3>
+          <p class="text-xs sm:text-sm text-stone-300 mt-2 leading-relaxed">
+            FATF 23 Eylül 2026 raporu kapsamındaki 3 yıllık eylem planı ve Avrupa Birliği'nin 10 Temmuz 2027 AMLR yürürlük tarihi öncesi yaşanabilecek sermaye kayması dalgasına karşı öncelikli politika adımları:
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="policyGrid"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-[#E2DFD7] bg-white mt-12 py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-500">
+      <div>
+        <strong>Bağımsız Analiz Forensics &amp; Corpus EWS v6.0 (Katman 09)</strong> • Kaynak Rapor Sentezi (Kasım 2026)
+      </div>
+      <div>
+        Epistemik Standart: İstatistiksel Kanıt FRE 702 / VAU (Verified • Assumed • Unverified)
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function wrapLabel(label, maxLen = 16) {
+      if (label.length <= maxLen) return label;
+      const words = label.split(' ');
+      const lines = [];
+      let current = '';
+      words.forEach(word => {
+        if ((current + ' ' + word).trim().length <= maxLen) {
+          current = (current + ' ' + word).trim();
+        } else {
+          if (current) lines.push(current);
+          current = word;
+        }
+      });
+      if (current) lines.push(current);
+      return lines;
+    }
+
+    const commonTooltipConfig = {
+      backgroundColor: '#1C1917',
+      titleColor: '#FDE68A',
+      bodyColor: '#FAF8F5',
+      padding: 10,
+      cornerRadius: 8,
+      displayColors: true
+    };
+
+    const portabilityAssets = [
+      { name: '200 TL Banknot (50,54 Kur)', gramsPerMillion: 288100, unitDesc: '252.694 adet banknot (~1,14 g/adet)', note: 'Bavul hacmi, gümrük 185.000 TL beyan sınırı' },
+      { name: '100 ABD Doları Banknot', gramsPerMillion: 10000, unitDesc: '10.000 adet banknot (~1,00 g/adet)', note: '10.000 € üstü gümrük beyanı ve hacim riski' },
+      { name: '24 Ayar Külçe Altın', gramsPerMillion: 8087, unitDesc: '8,09 kg (123,65 $/g | 6.249,10 TL/g)', note: '19,3 g/cm³ yoğunluk, güçlü X-ray metal imzası' },
+      { name: 'Çelik Patek 5711/1A', gramsPerMillion: 774, unitDesc: '~6,56 adet saat (152.440 $ / ~118 g)', note: 'Gram başına ~1.292 $ (altının 10,5 katı)' },
+      { name: 'Karbon RM 055 (Seramik)', gramsPerMillion: 68, unitDesc: '~2,13 adet saat (~470.000 $ / 32 g)', note: 'GTİP 9102 kıymetli metal dışı düşük radar' },
+      { name: 'Karbon RM 27-05 (TPT)', gramsPerMillion: 3.71, unitDesc: '0,32 adet (Tek saat: 11,5 g / 3,1M $+)', note: 'Altının 2.180 katı değer yoğunluğu, sıfır metal' }
+    ];
+
+    const portabilityCtx = document.getElementById('portabilityChart').getContext('2d');
+    new Chart(portabilityCtx, {
+      type: 'bar',
+      data: {
+        labels: portabilityAssets.map(a => wrapLabel(a.name, 16)),
+        datasets: [{
+          label: '1 Milyon $ İçin Kütle (Gram - Log Ölçek)',
+          data: portabilityAssets.map(a => a.gramsPerMillion),
+          backgroundColor: ['#78716C', '#A8A29E', '#D97706', '#1E3A5F', '#B45309', '#8B1E3F'],
+          borderRadius: 6
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          x: {
+            type: 'logarithmic',
+            grid: { color: '#E7E2D8' },
+            ticks: {
+              color: '#57534E',
+              font: { size: 11 },
+              callback: function(val) {
+                if (val === 1 || val === 10 || val === 100 || val === 1000 || val === 10000 || val === 100000) {
+                  return val >= 1000 ? (val / 1000) + ' kg' : val + ' g';
+                }
+                return '';
+              }
+            }
+          },
+          y: {
+            grid: { display: false },
+            ticks: { color: '#1C1917', font: { size: 11, weight: '600' } }
+          }
+        },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            ...commonTooltipConfig,
+            callbacks: {
+              label: function(ctx) {
+                const item = portabilityAssets[ctx.dataIndex];
+                const massStr = item.gramsPerMillion >= 1000
+                  ? (item.gramsPerMillion / 1000).toFixed(2) + ' kg'
+                  : item.gramsPerMillion.toFixed(2) + ' g';
+                return ['Kütle: ' + massStr, item.unitDesc, item.note];
+              }
+            }
+          }
+        }
+      }
+    });
+
+    const amountSlider = document.getElementById('amountSlider');
+    const amountDisplay = document.getElementById('amountDisplay');
+    const portabilityReadout = document.getElementById('portabilityReadout');
+
+    function updatePortabilityCalculator() {
+      const usd = Number(amountSlider.value);
+      amountDisplay.textContent = '$' + usd.toLocaleString('tr-TR');
+      const ratio = usd / 1000000;
+
+      const items = [
+        { label: '200 TL Banknot Yükü', val: (288.1 * ratio).toFixed(1) + ' kg', sub: Math.round(252694 * ratio).toLocaleString('tr-TR') + ' adet banknot', badge: 'bg-stone-100 text-stone-700' },
+        { label: '24 Ayar Külçe Altın', val: (8.09 * ratio).toFixed(2) + ' kg', sub: 'Yüksek X-ray yoğunluğu (19,3 g/cm³)', badge: 'bg-amber-100 text-amber-900' },
+        { label: 'Çelik Patek 5711/1A', val: (774 * ratio).toFixed(0) + ' g', sub: (6.56 * ratio).toFixed(1) + ' adet saat (~152.440 $/adet)', badge: 'bg-blue-50 text-[#1E3A5F]' },
+        { label: 'Karbon RM 27-05', val: (3.71 * ratio).toFixed(2) + ' g eşdeğeri', sub: Math.max(1, Math.ceil(usd / 3100000)) + ' adet saat bilekte (11,5 g/saat)', badge: 'bg-rose-100 text-rose-900' }
+      ];
+
+      portabilityReadout.innerHTML = items.map(it => `
+        <div class="flex items-center justify-between p-2.5 rounded-lg border border-[#E2DFD7] bg-white">
+          <div>
+            <div class="font-bold text-stone-900">${it.label}</div>
+            <div class="text-[11px] text-stone-500">${it.sub}</div>
+          </div>
+          <span class="px-2.5 py-1 rounded font-bold text-xs ${it.badge}">${it.val}</span>
+        </div>
+      `).join('');
+    }
+    amountSlider.addEventListener('input', updatePortabilityCalculator);
+    updatePortabilityCalculator();
+
+    const jurisdictions = [
+      {
+        id: 'tr',
+        name: 'Türkiye (5549 s.K., Tedbirler Yön. m.4/1-k & VUK)',
+        scope: 'Yalnızca "kıymetli maden, taş veya mücevher" tacirleri MASAK yükümlüsüdür. Salt modern çelik/titanyum/karbon (GTİP 9102) satan ikinci el butikler gri alandadır; tüm tacirler VUK tevsik sınırına tabidir.',
+        threshold: 'VUK Nakit Tavanı: 30.000 TL (~594 $). MASAK Genel KYC (7 Ekim 2026): 370.000 TL (~7.321 $). EFT/Kripto KYC: 30.000 TL.',
+        risk: 'ŞİB tutar gözetmeksizin zorunludur; ancak Nişantaşı/Bağdat Cd. kayıt dışı konsinye satışlarında fatura ve banka kaydı hiç üretilmediğinden denetim körleşir.'
+      },
+      {
+        id: 'eu',
+        name: 'Avrupa Birliği — AMLR (AB) 2024/1624 (10 Temmuz 2027)',
+        scope: 'Çelik/karbon boşluğunu kapatır: Ek IV uyarınca malzeme ayrımı olmaksızın değeri 10.000 €\'yu aşan TÜM saatlerin ticaretini yapanlar (serbest bölge dahil) yükümlü olur.',
+        threshold: 'Ticari Nakit Tavanı (Md. 80): 10.000 € (Fransa gibi ülkelerde 1.000 €). Nakit KYC: 3.000 €; tam CDD 10.000 €.',
+        risk: 'Ticari olmayan bireyler arası (P2P) satışlar Md. 80 dışındadır. Temmuz 2027 yaklaştıkça kayıt dışı talebin Dubai, İsviçre ve Türkiye\'ye kayma riski artmaktadır.'
+      },
+      {
+        id: 'ch',
+        name: 'İsviçre — Revize AMLA (GwG) & TLEA (1 Ekim 2026)',
+        scope: 'İkili eşik asimetrisi: Kıymetli maden/taş ticaretinde nakit eşiği 15.000 CHF\'ye indirilmiş, gayrimenkulde sıfırlanmış; ancak genel saat tacirlerinde (GTİP 9102) 100.000 CHF korunmuştur.',
+        threshold: 'Kıymetli maden/taş: >15.000 CHF. Genel saat tacirleri (GTİP 9102): >100.000 CHF nakit (Md. 8a/1).',
+        risk: 'Çelik/karbon ultra-lüks saatler 100.000 CHF\'ye kadar daha düşük gözetim alanında kalabilir; tacirler SRO yerine dış denetim firmasına tabidir.'
+      },
+      {
+        id: 'ae',
+        name: 'Birleşik Arap Emirlikleri (Dubai) — MoET DPMS & goAML',
+        scope: 'İşlevsel malzeme sınırı: Altın, platin veya elmaslı saat alım-satım/tamiri (de minimis yok) DPMS kapsamına girer; salt çelik/titanyum saat tamiri kapsam dışı kalabilir.',
+        threshold: 'DPMSR Bildirimi: Bireylerle 55.000 AED (~15.000 $) ve üzeri nakit; şirketlerle 55.000 AED üzeri nakit veya döviz bürosu transferi.',
+        risk: 'BAE Şubat 2024\'te FATF gri listesinden, Temmuz 2025\'te AB yüksek risk listesinden çıkmış olsa da serbest bölgelerdeki çok katmanlı UBO gizliliği adli takibi zorlaştırır.'
+      },
+      {
+        id: 'us',
+        name: 'ABD — FinCEN 31 CFR Part 1027 & BSA Form 8300',
+        scope: '%50 Kıymetli Metal Kuralı: Bir saatin değeri en az %50 kıymetli metal/taştan kaynaklanmıyorsa AML programı zorunluluğu (Part 1027) doğmaz.',
+        threshold: 'Form 8300: 10.000 $ üzeri tekil/bağlantılı nakit ödemede 15 gün içinde bildirim. AML Programı: Yıllık >50.000 $ alış ve satış.',
+        risk: '31 CFR 1027 tacirleri zorunlu SAR bildiriminden hâlâ muaftır; çelik/karbon saatlerin %50 metal barajını aşmaması yapısal boşluk yaratır.'
+      }
+    ];
+
+    function renderJurisdictions(filter) {
+      const tbody = document.getElementById('jurisdictionTableBody');
+      const filtered = filter === 'all' ? jurisdictions : jurisdictions.filter(j => j.id === filter);
+      tbody.innerHTML = filtered.map(j => `
+        <tr class="hover:bg-amber-50/40 transition">
+          <td class="py-3.5 px-3 font-bold text-stone-900 align-top w-1/4">${j.name}</td>
+          <td class="py-3.5 px-3 text-stone-700 align-top w-1/4 leading-relaxed">${j.scope}</td>
+          <td class="py-3.5 px-3 text-stone-700 align-top w-1/4 leading-relaxed">${j.threshold}</td>
+          <td class="py-3.5 px-3 text-stone-600 align-top w-1/4 leading-relaxed">${j.risk}</td>
+        </tr>
+      `).join('');
+    }
+    renderJurisdictions('all');
+
+    document.querySelectorAll('.jur-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.jur-btn').forEach(b => {
+          b.classList.remove('tab-active');
+          b.classList.add('text-stone-700');
+        });
+        btn.classList.add('tab-active');
+        btn.classList.remove('text-stone-700');
+        renderJurisdictions(btn.dataset.jur);
+      });
+    });
+
+    const nodeDetails = {
+      ist_cash: {
+        badge: 'YERLEŞTİRME • KAYNAK HAVUZU',
+        title: 'Suç Nakdi & E-Para Kiralık Hesap (Money Mule) Havuzu',
+        mechanism: 'Yasa dışı bahis (Payfix 6,9B TL, Papara 5–12B TL dosyaları), forex yatırım dolandırıcılığı ve klonlanmış POS sitelerinden toplanan nakit, 370.000 TL MASAK ve 30.000 TL VUK/EFT eşiklerinin altında parçalanarak (smurfing) vekil alıcılara dağıtılır.',
+        sensor: 'MO17 (S_pos) & MLD_ASA_Mahalanobis: Kiralık hesap havuzlarındaki Poisson zaman boşluğu anomalisi ve parçalama örüntüsü.',
+        evidence: 'BKM/POS logları, MASAK 30.000 TL EFT mesajları ve e-para kuruluşu cihaz/IP eşleşmeleri.'
+      },
+      ist_boutique: {
+        badge: 'YERLEŞTİRME & TAKAS • GRİ PİYASA',
+        title: 'Nişantaşı & Bağdat Caddesi Kayıt Dışı Konsinye Tezgâhları',
+        mechanism: 'Sosyal medya fenomenleri ve iş insanlarının ikinci el lüks saatleri komisyon karşılığı vitrine/Instagram\'a bırakılır. Alıcı suç nakdini faturasız saate çevirirken, satıcı saati banka izi bırakmadan dövize çevirir; 375.000 $ ve 1 milyon €\'luk işlemler fatura dışı döner.',
+        sensor: 'MO1 (S_off-book) & GTİP 9102 Gözetimi: Fiziki vitrin/sosyal medya ilan stoğu ile e-Fatura cirosu arasındaki makas.',
+        evidence: 'Instagram ilan arşivleri, fiziki kasa sayımı, gider pusulası eksikliği ve saat seri numarası taraması.'
+      },
+      ist_bazaar: {
+        badge: 'KATMANLAMA • HAWALA TAKAS ODASI',
+        title: 'Kapalıçarşı Güven Defterleri & OTC Kripto Masaları',
+        mechanism: '6493 sayılı Kanun kapsamında izinsiz ödeme hizmeti teşkil eden hawala ağları, fiziksel para sınır geçmeden yerel havuzlardan ödeme yapar. Kapalıçarşı operasyonlarında (9B TL ve 7B TL dosyaları) 93 paravan şirket ve 102 aracı üzerinden döviz–kripto mahsuplaşması tespit edilmiştir.',
+        sensor: 'F84 R-GCN & C_Betweenness: Çoktan-aza huni (many-to-few funnel) ve yüksek arasındalık merkeziliğine sahip gizli takas düğümleri.',
+        evidence: 'Paravan şirket MERSİS ortaklık grafı, döviz bürosu kamera/kasa kayıtları ve OTC cüzdan kümeleri.'
+      },
+      corridor_wrist: {
+        badge: 'SINIR GEÇİŞİ • FİZİKSEL TAŞIMA',
+        title: 'Kolda Taşıma (Wrist-Smuggling) & Ek-9 İstismarı',
+        mechanism: 'Kurye veya yolcu, saati bileğine takarak havalimanı gümrük yeşil hattından geçer; kutu ve garanti kartı ayrı kargo veya başka yolcuyla taşınır. 2009/15481 s.K. Ek-9 kişisel eşya muafiyeti istismar edilerek hem %20–32 vergi yükünden kaçılır hem de "kaçış parası" taşınır.',
+        sensor: 'RTPE (Siber-Fiziksel Gerçeklik Testi): Garanti kartı aktivasyon tarihi/ülkesi ile yolcu PNR uçuş kayıtlarının hizalanması.',
+        evidence: 'PNR uçuş geçmişi, gümrük yeşil hat kamera arşivleri, The Watch Register ve Enquirus seri numarası sorgusu.'
+      },
+      corridor_usdt: {
+        badge: 'KATMANLAMA • DİJİTAL KÖPRÜ',
+        title: 'USDT & Self-Custodial Soğuk Cüzdan Mahsuplaşması',
+        mechanism: 'FATF\'ın "Hybrid/Criminal Hawala" sınıfında hawaladarlar arasındaki net borç-alacak dengesi banka SWIFT\'i yerine USDT transferleriyle kapatılır. Türkiye\'de yurt içi P2P kripto hacmi 3,56 milyar $\'a çıkarken MKK yalnızca lisanslı borsalardaki ~3 milyar $ stoğu görebilmektedir.',
+        sensor: 'MO5 (S_crypto) & MLD_Crypto_Exchange_Risk: Cüzdan hızı, mikser teması ve OTC çıkış kümelenmesi.',
+        evidence: 'MKK/KVMKS kayıtları, blokzincir analitiği (Chainalysis Reactor) ve el konulan cihazlardaki soğuk cüzdan anahtarları.'
+      },
+      corridor_tbml: {
+        badge: 'KATMANLAMA • TİCARİ ÖRTÜ',
+        title: 'Ticarete Dayalı Aklama (TBML) & Süper Klon Enjeksiyonu',
+        mechanism: 'İhracatın aşırı faturalandırılması, ithalatın düşük faturalandırılması, saatin düşük değerli yedek parça olarak beyanı veya Anvers Ozark davasındaki gibi (%50 sahte/çalıntı) düşük maliyetli "süper klon" saatlerin milyon dolarlık naylon faturalara fiziksel örtü yapılması.',
+        sensor: 'F82 (MLD_TBML_Mirror_Discrepancy) & F81 Benford: Gümrük birim ağırlık/değer sapması ve ilk basamak dağılım bozulması.',
+        evidence: 'Ticaret Bakanlığı BİLGE beyannameleri, konşimento ağırlıkları, FHS/UN Comtrade ayna verileri ve ekspertiz raporu.'
+      },
+      hub_dubai: {
+        badge: 'ÇEKİM LİMANI • BİRİNCİL HUB',
+        title: 'Dubai (DMCC / Deira): Sıfır Vergi ve Derin Likidite',
+        mechanism: 'İstanbul\'a ~4,5 saat mesafede, saat ithalatında %0 gümrük vergisi, 1,411 milyar CHF (+%11,7) ultra-lüks saat hacmi ve 104,8 milyar $ VARA kripto ekosistemi sunar. BAE\'de çelik/titanyum saat tamir/işlemlerinin DPMS sınırı dışında kalabilmesi esneklik yaratır.',
+        sensor: 'Walker Kütleçekim Modeli & F82 Koridor Sensörü: BAE–TR 2024 (13,18M $) vs 2025 (<2,6M $) resmi beyan düşüşü.',
+        evidence: 'BAE gümrük/serbest bölge manifestoları, goAML DPMSR eşik analizleri (55.000 AED) ve uluslararası adli yardımlaşma.'
+      },
+      hub_geneva: {
+        badge: 'ÇEKİM LİMANI • MÜZAYEDE & NAKİT EŞİĞİ',
+        title: 'Cenevre / Zürih & Londra İkincil Piyasa Derinliği',
+        mechanism: 'İsviçre\'de 1 Ekim 2026 reformunda kıymetli maden nakit eşiği 15.000 CHF\'ye inse de genel saat tacirlerinde (GTİP 9102) 100.000 CHF nakit eşiği korunmuştur. Cenevre müzayedeleri ve Londra gri piyasası yüksek hacimli likidasyon sağlar.',
+        sensor: 'Cross-Border Provenance & Aura/Arianee Blokzincir Pasaport İzleme.',
+        evidence: 'Müzayede evi katalog ve alıcı kayıtları, İsviçre dış denetim firması raporları ve UK NCA mali istihbaratı.'
+      },
+      hub_integration: {
+        badge: 'BÜTÜNLEŞTİRME • TEMİZ SERVET',
+        title: 'Gayrimenkul, Paravan Concierge ve Kurumsal Meşrulaştırma',
+        mechanism: 'Operation Destabilise\'da belgelendiği üzere (TGR DWC-LLC & Smart Group), saat satışından elde edilen veya wash-trading ile faturalandırılan fonlar Birleşik Krallık/BAE gayrimenkullerine, lüks araçlara ve paravan danışmanlık şirketlerine aktarılarak temiz servete dönüşür.',
+        sensor: 'MO7 (S_related) & Somatic Regression Cascade: Beyan edilen gelir matrahı ile lüks varlık edinim hızı uyumsuzluğu.',
+        evidence: 'Tapu/mülkiyet sicilleri, TLEA/UBO gerçek faydalanıcı kayıtları ve GİB KURGAN çapraz denetimi.'
+      }
+    };
+
+    function renderNodeInspector(nodeKey) {
+      const data = nodeDetails[nodeKey];
+      document.getElementById('nodeInspectorContent').innerHTML = `
+        <div>
+          <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 mb-3">
+            ${data.badge}
+          </span>
+          <h4 class="text-base font-bold text-white leading-snug mb-3">${data.title}</h4>
+          <div class="space-y-3 text-xs leading-relaxed">
+            <div class="p-3 rounded-lg bg-stone-800/90 border border-stone-700">
+              <div class="text-amber-400 font-semibold mb-1">Operasyonel Mekanizma:</div>
+              <p class="text-stone-200">${data.mechanism}</p>
+            </div>
+            <div class="p-3 rounded-lg bg-stone-800/90 border border-stone-700">
+              <div class="text-emerald-400 font-semibold mb-1">Bağımsız Analiz Tespit Sensörü:</div>
+              <p class="text-stone-200">${data.sensor}</p>
+            </div>
+            <div class="p-3 rounded-lg bg-stone-800/90 border border-stone-700">
+              <div class="text-sky-400 font-semibold mb-1">Birincil Adli Kanıt İzi:</div>
+              <p class="text-stone-200">${data.evidence}</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    renderNodeInspector('ist_cash');
+
+    document.querySelectorAll('.arch-node').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.arch-node').forEach(b => b.classList.remove('node-active'));
+        btn.classList.add('node-active');
+        renderNodeInspector(btn.dataset.node);
+      });
+    });
+
+    const typologies = [
+      {
+        id: 't1',
+        title: '1. Parçalama (Smurfing) & Vekil Alıcı',
+        mech: 'Suç nakdi, kimlik tespiti ve nakit tavanı eşiklerinin (Türkiye\'de 370.000 TL genel MASAK / 30.000 TL VUK-EFT; BAE\'de 55.000 AED; AB\'de 10.000 €) hemen altında bölünerek çoklu vekil alıcılar (mule shoppers) veya paravan şirket çekleriyle yetkili bayilerden ve gri piyasa satıcılarından saat alımına yönlendirilir.',
+        caseRef: 'Hollanda\'da Louis Vuitton\'a kesilen 500.000 € ceza: Aynı alıcının kısa aralıklarla farklı isimlerle gelip teknik detayla ilgilenmeden yalnızca "ikinci el satış değerini" sorarak toplu alım yapması klasik kırmızı bayraktır.'
+      },
+      {
+        id: 't2',
+        title: '2. İkinci El Konsinye & Elden Nakit Döngüsü',
+        mech: 'Lüks saatler sahiplerinden komisyon karşılığı alınarak fatura ve banka kanalı tamamen atlatılmak suretiyle elden nakit karşılığı satılır. Suç gelirini saate çeviren alıcı ile saatini banka izi bırakmadan dövize çeviren satıcı aynı tezgâhta buluşur.',
+        caseRef: 'İstanbul Nişantaşı (3 mağaza) ve Bağdat Caddesi (1 mağaza) denetimleri: 375.000 $\'a kadar elden satışlar ve Instagram\'da sergilenen 1 milyon € (38 milyon TL) değerindeki saat mercek altına alınmıştır.'
+      },
+      {
+        id: 't3',
+        title: '3. Kendi Kendine Satış (Wash Trading)',
+        mech: 'Aklayıcılar, sahte kimlik ve kullan-at hatlarla açılmış banka dışı hesaplar veya ön ödemeli kartlar üzerinden kendilerine ait lüks saatleri çevrimiçi platformlarda veya paravan bayiler arasında rayicin çok üzerinde fiyattan kendilerine satarak yapay ticari fatura üretirler.',
+        caseRef: 'Bağımsız Analiz G4 DFS döngü analizi: MULE_A → MULE_B → MULE_C → MULE_A kapalı klik döngüsünde net varlık değişimi sıfıra yaklaşırken suç nakdine "temiz ticari hâsılat" görünümü kazandırılır.'
+      },
+      {
+        id: 't4',
+        title: '4. Kolda Taşıma (Wrist-Smuggling)',
+        mech: 'Fiziksel saat, kuryenin bileğinde havalimanı yeşil hattından geçirilerek sıfır gümrük vergili Dubai veya Hong Kong\'daki gri piyasa bayisine nakit/USDT karşılığı satılır; kutu ve sertifika ayrı kargoyla gönderilir. Hem vergi arbitrajı hem de kriz anı "kaçış parası" işlevi görür.',
+        caseRef: 'Türkiye\'nin 2025\'te %20–32 ithalat vergisi yükü ve BAE\'den resmi ithalatın 2024\'teki 13,18M $\'dan 2025\'te <2,6M $\'a gerilemesi, kolda geçiş koridorunun ana yapısal tetikleyicisidir.'
+      },
+      {
+        id: 't5',
+        title: '5. TBML & Teminatlı Geri Alım (Loan-Back)',
+        mech: 'Küresel aklamanın %20–30\'unu oluşturan TBML saat ticaretinde ihracatı aşırı faturalama, ithalatı düşük faturalama, çoklu fatura ve adi metal/yedek parça beyanıyla çalışır. Loan-back kurgusunda ise nadir saatler paravan şirkete satılıp önceden belirlenen yüksek fiyattan geri alınarak gizli sermaye aktarılır.',
+        caseRef: 'Türkiye\'nin 2025\'teki 67,6 milyon $ saat ihracatının %12,7\'sinin (8,6M $) doğrudan KKTC, İran, Irak ve Kırgızistan gibi yaptırım ve hawala riski yüksek koridorlara yönelmesi.'
+      },
+      {
+        id: 't6',
+        title: '6. Hawala–Saat–USDT Hibrit Mahsuplaşma',
+        mech: 'FATF\'ın incelediği ülkelerin %80\'inde net mahsuplaşma (net settlement) kullanan hawala şebekeleri, hawaladarlar arası net bakiyeyi banka havalesi yerine lüks saat sevkiyatları ve self-custodial USDT transferleriyle kapatır.',
+        caseRef: 'OFAC / NCA Operation Destabilise (TGR Group & Smart Group): İngiltere uyuşturucu nakdi + Rus elit fonları → Garantex USDT + BAE TGR DWC-LLC + lüks saat TBML şirketi üzerinden küresel mahsuplaşma.'
+      },
+      {
+        id: 't7',
+        title: '7. "Süper Klon" & Frankenwatch Enjeksiyonu',
+        mech: 'Suç şebekeleri orijinal kasa ile sahte mekanizma birleşimi "Frankenstein saatleri" veya yüksek kaliteli taklitleri gerçek saatlerin arasına karıştırarak düşük maliyetli fiziksel emtia üzerinden milyon dolarlık naylon fatura ve gümrük beyanı üretir.',
+        caseRef: 'FHS 2025\'te 1.317.387 sahte ilanı (260M $+) engellemiş; Belçika Anvers Ozark davasında ele geçirilen 1.882 saatin %50\'si sahte/çalıntı çıkmış; Türkiye 62.000 yakalama ile küresel sahte saatlerin %5\'ini oluşturmuştur.'
+      }
+    ];
+
+    const typologyTabs = document.getElementById('typologyTabs');
+    const typologyDetailBox = document.getElementById('typologyDetailBox');
+
+    function renderTypology(id) {
+      const t = typologies.find(x => x.id === id);
+      typologyDetailBox.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-lg bg-white border border-[#E2DFD7]">
+            <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1.5">Aklama Mekanizması &amp; İşleyiş</div>
+            <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">${t.mech}</p>
+          </div>
+          <div class="p-4 rounded-lg bg-white border border-[#E2DFD7]">
+            <div class="text-xs font-bold uppercase tracking-wider text-[#1E3A5F] mb-1.5">Adli Vaka &amp; Ampirik Karşılık</div>
+            <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">${t.caseRef}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    typologies.forEach((t, idx) => {
+      const btn = document.createElement('button');
+      btn.textContent = t.title;
+      btn.className = `typ-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-stone-300 transition ${idx === 0 ? 'tab-active' : 'text-stone-700 hover:bg-stone-100'}`;
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.typ-btn').forEach(b => {
+          b.classList.remove('tab-active');
+          b.classList.add('text-stone-700');
+        });
+        btn.classList.add('tab-active');
+        btn.classList.remove('text-stone-700');
+        renderTypology(t.id);
+      });
+      typologyTabs.appendChild(btn);
+    });
+    renderTypology('t1');
+
+    const displacementCtx = document.getElementById('displacementChart').getContext('2d');
+    new Chart(displacementCtx, {
+      type: 'bar',
+      data: {
+        labels: [
+          wrapLabel('İşlenmiş Mücevher İthalatı', 16),
+          wrapLabel('TR Yurt İçi P2P Kripto (USDT)', 16),
+          wrapLabel('Tokenize Altın İşlem Hacmi', 16),
+          wrapLabel('TR 91. Fasıl Saat İthalatı', 16)
+        ],
+        datasets: [
+          {
+            label: '2024 Baz Dönem (Milyar $)',
+            data: [0.85, 0.71, 0.02, 0.336],
+            backgroundColor: '#A8A29E',
+            borderRadius: 5
+          },
+          {
+            label: '2026 KMTS & Kota Sonrası (Milyar $)',
+            data: [6.50, 3.56, 0.974, 0.611],
+            backgroundColor: '#B45309',
+            borderRadius: 5
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          y: {
+            beginAtZero: true,
+            grid: { color: '#E7E2D8' },
+            ticks: { color: '#57534E', font: { size: 11 }, callback: v => v + 'B $' }
+          },
+          x: {
+            grid: { display: false },
+            ticks: { color: '#1C1917', font: { size: 11, weight: '600' } }
+          }
+        },
+        plugins: {
+          legend: { position: 'top', labels: { font: { size: 11 }, color: '#1C1917' } },
+          tooltip: {
+            ...commonTooltipConfig,
+            callbacks: {
+              label: ctx => ctx.dataset.label + ': ' + ctx.parsed.y.toFixed(3) + ' Milyar $'
+            }
+          }
+        }
+      }
+    });
+
+    const legalFractures = [
+      {
+        title: '1. MASAK 370.000 TL Eşiği vs. VUK 30.000 TL Tevsik Sınırı Makası',
+        body: '7 Ekim 2026 tarihli 11845 sayılı Karar ile MASAK genel KYC eşiği 370.000 TL\'ye (~7.321 $), EFT/kripto eşiği 30.000 TL\'ye güncellenmiştir. VUK gereği 30.000 TL üzeri tüm tahsilatların banka üzerinden yapılması zorunlu olup ŞİB\'de alt sınır yoktur; ancak enflasyonla birleşen bu ikili eşik kayıt dışı piyasada kimliksiz işlemin psikolojik sınırını yukarı çekmektedir.'
+      },
+      {
+        title: '2. "Kolda Tek Saat Muafiyeti" Yanılgısı ve 5607 s.K. Kaçakçılık Riski',
+        body: '2009/15481 s.K. Ek-9 yalnızca kullanılmış kişisel eşyaya muafiyet tanır; hediyelik eşya sınırı 430 € (430–1.500 € arası %30–%60 maktu vergi), 15.000 $ ziynet sınırı ise genel takı toplamıdır. Yurt dışından yeni alınan ticari nitelikli saatin yeşil hattan geçirilmesi 5607 s.K. m.3/1 uyarınca 1–5 yıl hapis ve örgütlü halde iki kat ceza doğurur.'
+      },
+      {
+        title: '3. İkinci El Saat Vergilendirmesi ve Ekim 2025 KURGAN Denetim Rejimi',
+        body: 'Şirket aktifindeki saatin satışı %20 KDV ve %25 Kurumlar Vergisi\'ne; bireylerin yıl içinde birden fazla veya sosyal medya üzerinden yaptığı satışlar %15–40 Gelir Vergisi + %50–100 vergi ziyaı cezasına tabidir. GİB\'in 1 Ekim 2025\'te başlattığı KURGAN sistemi ("bilerek kullanma esas"), naylon fatura zincirleriyle saat gideri şişirmeyi sıkıştırmıştır.'
+      },
+      {
+        title: '4. Haziran 2026 Varlık Barışı (7582 s.K.) vs. FATF 23 Eylül 2026 Raporu',
+        body: '31 Temmuz 2027\'ye kadar geçerli olan yeni Varlık Barışı (Geçici m.19) yalnızca vergi tarhiyatına karşı koruma sağlar; 19/8. madde gereği 5549 sayılı Kanun, MASAK ve ceza soruşturmalarına karşı HİÇBİR dokunulmazlık tanımaz. FATF Eylül 2026 raporu ise 7.248 derdest kara para davası ve yurt dışı varlık takibindeki (IO.8) açığa dikkat çekmektedir.'
+      }
+    ];
+
+    const legalAccordion = document.getElementById('legalAccordion');
+    legalFractures.forEach((lf, idx) => {
+      const item = document.createElement('div');
+      item.className = 'border border-[#E2DFD7] rounded-xl overflow-hidden';
+      item.innerHTML = `
+        <button class="legal-toggle w-full text-left px-4 py-3 bg-[#FAF8F5] hover:bg-stone-100 flex items-center justify-between gap-2 text-xs font-bold text-stone-900 transition">
+          <span>${lf.title}</span>
+          <span class="text-amber-700 font-extrabold">${idx === 0 ? '▲' : '▼'}</span>
+        </button>
+        <div class="legal-body px-4 py-3 bg-white text-xs text-stone-600 leading-relaxed ${idx === 0 ? '' : 'hidden'}">
+          ${lf.body}
+        </div>
+      `;
+      legalAccordion.appendChild(item);
+    });
+
+    document.querySelectorAll('.legal-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const body = btn.nextElementSibling;
+        const icon = btn.querySelector('span:last-child');
+        const isHidden = body.classList.contains('hidden');
+        body.classList.toggle('hidden');
+        icon.textContent = isHidden ? '▲' : '▼';
+      });
+    });
+
+    const operations = [
+      {
+        cat: 'bazaar',
+        badge: 'Kapalıçarşı Dalga 1–2 (Şubat 2025)',
+        scale: '9 Milyar TL Dolaşım • 125M TL El Koyma',
+        desc: 'Ortak çatı altında 8 şirket ve 93 paravan şirket üzerinden nitelikli dolandırıcılık ve suç gelirlerinin dolaşıma sokulması; 4\'ü zırhlı 30 araç ve taşınmazlara el konuldu.',
+        tag: 'MO13/MO14 Paravan Ağ & Gatekeeper Riski'
+      },
+      {
+        cat: 'bazaar',
+        badge: 'Kapalıçarşı Kripto–Döviz Hattı (Haziran 2025)',
+        scale: '7 Milyar TL • 67 Gözaltı • 102 Aracı',
+        desc: 'Forex dolandırıcılığı, klonlanmış web siteleriyle POS dolandırıcılığı ve sanal kumar gelirlerinin önce kriptoya, ardından 102 aracı ve döviz bürolarıyla yurt dışına aktarımı.',
+        tag: 'MO5 Kripto–Hawala Köprüsü & MO17 POS'
+      },
+      {
+        cat: 'bazaar',
+        badge: 'Kapalıçarşı Değerli Taş Baskını (Ağustos 2025)',
+        scale: '1,25 Milyar TL • 23 Dükkân • 50 Gözaltı',
+        desc: 'Yurt dışından kaçak sokulan 1.132 zümrüt/yakut/elmas, 135 mücevher ve 267 tarihi eserin Kapalıçarşı\'da kayıt dışı değer transferi aracı olarak kullanılması.',
+        tag: '5607 s.K. Fiziksel Emtia Kaçakçılığı'
+      },
+      {
+        cat: 'bazaar',
+        badge: 'Kapalıçarşı 4. Dalga & Ocak 2026 "Venüs"',
+        scale: '76 Gözaltı (335M TL) + 80 Gözaltı',
+        desc: 'Yasa dışı bahis ve forex gelirlerinin gerçek kişiler, paravan şirketler, döviz istasyonları ve kripto şirketleri üzerinden yurt dışına kesintisiz Sifon tahliyesi.',
+        tag: 'Çok-Modlu İşbirlikçi Graf (G_collusion)'
+      },
+      {
+        cat: 'watch',
+        badge: 'Nişantaşı & Bağdat Cd. Saat Denetimleri',
+        scale: '5 Mağaza • 375.000 $ Elden • 1M € Saat',
+        desc: '3\'ü Nişantaşı (4 Şişli) ve 1\'i Bağdat Caddesi\'ndeki lüks saat mağazalarında fenomen ve iş insanlarının saatlerinin komisyonla kayıt dışı konsinye ve vergisiz nakit satışı.',
+        tag: 'MO1 Off-Book Konsinye & Kolda Kaçak Şüphesi'
+      },
+      {
+        cat: 'epara',
+        badge: 'Payfix, Papara & Fenomen/Bahis Dosyaları',
+        scale: 'Payfix 6,9B TL • Papara 5B–12B TL • 16 Saat',
+        desc: 'E-para kiralık hesap havuzlarından toplanan bahis gelirlerinin lüks saatlere dönüşümü: Dilan-Engin Polat dosyasında 7 saat, bahis baronu baskınında 500.000 $ değerinde 9 saat.',
+        tag: 'Somatic Regression Cascade & Integration'
+      },
+      {
+        cat: 'customs',
+        badge: 'İstanbul Havalimanı Gümrük Operasyonu',
+        scale: '4 Personel Suçüstü • Rolex + Lüks Emtia',
+        desc: 'Gümrükte el konulan veya kontrolsüz geçirilen Rolex saat, 90 paket sigara, 83 parfüm, 77 gözlük ve 33 lüks çanta/ayakkabının içeriden işbirliğiyle piyasaya sürülmesi.',
+        tag: 'Bağımsız Analiz Insider Collusion & V_farmer Sızıntısı'
+      }
+    ];
+
+    function renderOperations(filter) {
+      const grid = document.getElementById('operationsGrid');
+      const list = filter === 'all' ? operations : operations.filter(o => o.cat === filter);
+      grid.innerHTML = list.map(o => `
+        <div class="p-4 rounded-xl bg-[#FAF8F5] border border-[#E2DFD7] flex flex-col justify-between">
+          <div>
+            <div class="text-[11px] font-bold text-amber-800 uppercase tracking-wide">${o.badge}</div>
+            <div class="text-sm font-extrabold text-stone-900 mt-1 mb-2">${o.scale}</div>
+            <p class="text-xs text-stone-600 leading-relaxed">${o.desc}</p>
+          </div>
+          <div class="mt-3 pt-2.5 border-t border-[#E2DFD7] text-[11px] font-semibold text-[#1E3A5F]">
+            Sensör: ${o.tag}
+          </div>
+        </div>
+      `).join('');
+    }
+    renderOperations('all');
+
+    document.querySelectorAll('.op-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.op-btn').forEach(b => {
+          b.classList.remove('tab-active');
+          b.classList.add('text-stone-700');
+        });
+        btn.classList.add('tab-active');
+        btn.classList.remove('text-stone-700');
+        renderOperations(btn.dataset.op);
+      });
+    });
+
+    const tcmbCtx = document.getElementById('tcmbRegimeChart').getContext('2d');
+    new Chart(tcmbCtx, {
+      type: 'bar',
+      data: {
+        labels: [
+          wrapLabel('2021–2023 Kümülatif Hazne', 16),
+          wrapLabel('2024 Sifon Çıkışı', 16),
+          wrapLabel('2025 Sifon Çıkışı', 16),
+          wrapLabel('Oca–Nis 2026 Şok Çıkış', 16),
+          wrapLabel('Oca–Ağu 2026 Net Sifon', 16)
+        ],
+        datasets: [{
+          label: 'Revize NHN Akışı (Milyar $)',
+          data: [29.4, -7.2, -5.9, -15.1, -9.2],
+          backgroundColor: ['#1E3A5F', '#8B1E3F', '#8B1E3F', '#881337', '#E11D48'],
+          borderRadius: 6
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          y: {
+            grid: { color: '#E7E2D8' },
+            ticks: { color: '#57534E', font: { size: 11 }, callback: v => (v > 0 ? '+' : '') + v + 'B $' }
+          },
+          x: {
+            grid: { display: false },
+            ticks: { color: '#1C1917', font: { size: 11, weight: '600' } }
+          }
+        },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            ...commonTooltipConfig,
+            callbacks: {
+              label: ctx => 'TCMB Revize NHN: ' + (ctx.parsed.y > 0 ? '+' : '') + ctx.parsed.y.toFixed(1) + ' Milyar $'
+            }
+          }
+        }
+      }
+    });
+
+    const mirrorCtx = document.getElementById('mirrorTradeChart').getContext('2d');
+    const mirrorChart = new Chart(mirrorCtx, {
+      type: 'bar',
+      data: {
+        labels: [
+          wrapLabel('Küresel İsviçre İhracatı (2024)', 16),
+          wrapLabel('Küresel İsviçre İhracatı (2025)', 16),
+          wrapLabel('TR 91. Fasıl İthalat Artışı (2025)', 16),
+          wrapLabel('TR Lüks Saat Pazarı Büyüme (2024)', 16)
+        ],
+        datasets: [{
+          label: 'Yıllık Değişim (%)',
+          data: [-2.8, -1.7, 13.1, 24.0],
+          backgroundColor: ['#78716C', '#57534E', '#B45309', '#8B1E3F'],
+          borderRadius: 6
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          y: {
+            grid: { color: '#E7E2D8' },
+            ticks: { color: '#57534E', font: { size: 11 }, callback: v => (v > 0 ? '+' : '') + v + '%' }
+          },
+          x: {
+            grid: { display: false },
+            ticks: { color: '#1C1917', font: { size: 11, weight: '600' } }
+          }
+        },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            ...commonTooltipConfig,
+            callbacks: {
+              label: ctx => (ctx.parsed.y > 0 ? '+' : '') + ctx.parsed.y.toFixed(1) + '%'
+            }
+          }
+        }
+      }
+    });
+
+    document.getElementById('mirrorModeDemand').addEventListener('click', function() {
+      this.className = 'px-2.5 py-1 rounded text-[11px] font-semibold bg-stone-900 text-white';
+      document.getElementById('mirrorModeTrade').className = 'px-2.5 py-1 rounded text-[11px] font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200';
+      document.getElementById('mirrorChartSubtitle').textContent = 'Küresel İsviçre saat ihracatı daralırken Türkiye saat ithalatı ve lüks pazarındaki ayrışma.';
+      mirrorChart.data.labels = [
+        wrapLabel('Küresel İsviçre İhracatı (2024)', 16),
+        wrapLabel('Küresel İsviçre İhracatı (2025)', 16),
+        wrapLabel('TR 91. Fasıl İthalat Artışı (2025)', 16),
+        wrapLabel('TR Lüks Saat Pazarı Büyüme (2024)', 16)
+      ];
+      mirrorChart.data.datasets[0].label = 'Yıllık Değişim (%)';
+      mirrorChart.data.datasets[0].data = [-2.8, -1.7, 13.1, 24.0];
+      mirrorChart.data.datasets[0].backgroundColor = ['#78716C', '#57534E', '#B45309', '#8B1E3F'];
+      mirrorChart.options.scales.y.ticks.callback = v => (v > 0 ? '+' : '') + v + '%';
+      mirrorChart.update();
+    });
+
+    document.getElementById('mirrorModeTrade').addEventListener('click', function() {
+      this.className = 'px-2.5 py-1 rounded text-[11px] font-semibold bg-stone-900 text-white';
+      document.getElementById('mirrorModeDemand').className = 'px-2.5 py-1 rounded text-[11px] font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200';
+      document.getElementById('mirrorChartSubtitle').textContent = '2025 İsviçre–TR Ayna Hacmi (FOB vs CIF: +%2,38) ve Türkiye İhracat Risk Koridorları (Milyon $).';
+      mirrorChart.data.labels = [
+        wrapLabel('İsviçre -> TR İhracat (FOB)', 16),
+        wrapLabel('TR <- İsviçre İthalat (CIF)', 16),
+        wrapLabel('TR Toplam Saat İhracatı (2025)', 16),
+        wrapLabel('Riskli Koridor İhracatı (%12,7)', 16)
+      ];
+      mirrorChart.data.datasets[0].label = '2025 Ticaret Hacmi (Milyon $)';
+      mirrorChart.data.datasets[0].data = [389.54, 398.80, 67.60, 8.60];
+      mirrorChart.data.datasets[0].backgroundColor = ['#1E3A5F', '#2563EB', '#B45309', '#8B1E3F'];
+      mirrorChart.options.scales.y.ticks.callback = v => v + 'M $';
+      mirrorChart.update();
+    });
+
+    const gravityCtx = document.getElementById('gravityHubsChart').getContext('2d');
+    new Chart(gravityCtx, {
+      type: 'bar',
+      data: {
+        labels: [
+          wrapLabel('Dubai (BAE) • 4,5s Uçuş', 16),
+          wrapLabel('Cenevre (İsviçre) • 3,0s Uçuş', 16),
+          wrapLabel('Londra (BK) • 4,0s Uçuş', 16),
+          wrapLabel('Hong Kong • 10,5s Uçuş', 16),
+          wrapLabel('Singapur • 11,0s Uçuş', 16)
+        ],
+        datasets: [{
+          label: 'Ortalama Saat Birim Değeri (CHF)',
+          data: [2891, 4200, 2473, 3803, 7633],
+          backgroundColor: ['#8B1E3F', '#1E3A5F', '#78716C', '#B45309', '#D97706'],
+          borderRadius: 6
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          x: {
+            beginAtZero: true,
+            grid: { color: '#E7E2D8' },
+            ticks: { color: '#57534E', font: { size: 11 }, callback: v => v + ' CHF' }
+          },
+          y: {
+            grid: { display: false },
+            ticks: { color: '#1C1917', font: { size: 11, weight: '600' } }
+          }
+        },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            ...commonTooltipConfig,
+            callbacks: {
+              label: ctx => 'Ort. Saat Değeri: ' + ctx.parsed.x.toLocaleString('tr-TR') + ' CHF'
+            }
+          }
+        }
+      }
+    });
+
+    const dfFactors = [
+      { id: 'f1', name: 'Mikro-Davranışsal (σ_β • w=0,30)', desc: 'Dopaminerjik statü gösterisi (peacocking) & fenomen lüks tüketimi', base: 0.82, weight: 0.30 },
+      { id: 'f2', name: 'Mezo-Ekonomik (Δh(t) • w=0,25)', desc: 'Aklama/rant getirisi vs. reel sanayi getirisi makası', base: 0.78, weight: 0.25 },
+      { id: 'f3', name: 'Makro-Kurumsal (1-J • w=0,20)', desc: 'Zaman ufkunun çöküşü, mülkiyet güvencesi ve yargı hızı (IO.7)', base: 0.75, weight: 0.20 },
+      { id: 'f4', name: 'Kültürel-Normatif (ΔE_i • w=0,15)', desc: 'Kayıt dışı nakit ve vergisiz konsinye normalleşmesi', base: 0.72, weight: 0.15 },
+      { id: 'f5', name: 'Kriminal-Finansal (IllicitFlow • w=0,10)', desc: 'Panik dolarizasyonu (Kurumsal Güven Endeksi), P2P USDT & Sifon akışı', base: 0.81, weight: 0.10 }
+    ];
+
+    const dfSlidersContainer = document.getElementById('dfSlidersContainer');
+    dfFactors.forEach(f => {
+      const row = document.createElement('div');
+      row.className = 'p-2.5 rounded-lg bg-[#FAF8F5] border border-[#E2DFD7]';
+      row.innerHTML = `
+        <div class="flex items-center justify-between mb-1">
+          <div>
+            <span class="font-bold text-stone-900">${f.name}</span>
+            <span class="text-[11px] text-stone-500 block sm:inline sm:ml-1.5">— ${f.desc}</span>
+          </div>
+          <span id="val_${f.id}" class="font-extrabold text-amber-800 ml-2">${f.base.toFixed(2).replace('.', ',')}</span>
+        </div>
+        <input id="inp_${f.id}" type="range" min="0.20" max="1.00" step="0.02" value="${f.base}" class="w-full cursor-pointer" />
+      `;
+      dfSlidersContainer.appendChild(row);
+    });
+
+    function recalculateDarkFlow() {
+      let total = 0;
+      dfFactors.forEach(f => {
+        const val = Number(document.getElementById('inp_' + f.id).value);
+        document.getElementById('val_' + f.id).textContent = val.toFixed(2).replace('.', ',');
+        total += val * f.weight;
+      });
+
+      const scoreEl = document.getElementById('dfScoreValue');
+      const badgeEl = document.getElementById('dfRegimeBadge');
+      const marginEl = document.getElementById('dfMarginText');
+
+      scoreEl.textContent = total.toFixed(2).replace('.', ',');
+
+      if (total >= 0.85) {
+        scoreEl.className = 'text-3xl font-extrabold text-rose-900 mt-0.5';
+        badgeEl.className = 'inline-block mt-1.5 px-2.5 py-1 rounded-md text-xs font-bold bg-rose-900 text-white';
+        badgeEl.textContent = 'FAZ GEÇİŞİ (>0,85 KRİTİK)';
+        marginEl.textContent = 'Kritik eşik +' + (total - 0.85).toFixed(2).replace('.', ',') + ' aşıldı!';
+      } else if (total >= 0.70) {
+        scoreEl.className = 'text-3xl font-extrabold text-rose-800 mt-0.5';
+        badgeEl.className = 'inline-block mt-1.5 px-2.5 py-1 rounded-md text-xs font-bold bg-rose-100 text-rose-900 border border-rose-300';
+        badgeEl.textContent = 'REZONANS BÖLGESİ (0,70–0,85)';
+        marginEl.textContent = 'Faz geçişine ' + (0.85 - total).toFixed(2).replace('.', ',') + ' kaldı';
+      } else {
+        scoreEl.className = 'text-3xl font-extrabold text-emerald-800 mt-0.5';
+        badgeEl.className = 'inline-block mt-1.5 px-2.5 py-1 rounded-md text-xs font-bold bg-emerald-100 text-emerald-900 border border-emerald-300';
+        badgeEl.textContent = 'KONTROLLÜ REJİM (<0,70)';
+        marginEl.textContent = 'Dark Flow Inversion başarılı';
+      }
+    }
+
+    dfFactors.forEach(f => {
+      document.getElementById('inp_' + f.id).addEventListener('input', recalculateDarkFlow);
+    });
+
+    document.getElementById('resetDarkFlowBtn').addEventListener('click', () => {
+      dfFactors.forEach(f => {
+        document.getElementById('inp_' + f.id).value = f.base;
+      });
+      recalculateDarkFlow();
+    });
+    recalculateDarkFlow();
+
+    const sensors = [
+      { tech: 'Kayıt dışı konsinye ve elden nakit saat satışı', sig: 'MO1 (S_off-book) & MLD_ASA_Mahalanobis: Fiziki stok/vitrin çıkışı ile faturalı ciro makası; akran grubundan D_M² sapması.', src: 'GİB e-Defter/e-Fatura, banka hesap hareketleri, Instagram/dijital vitrin ilan arşivleri, fiziki stok sayımı.' },
+      { tech: 'Başka mükellef POS\'u veya faturasız nakit çekimi', sig: 'MO17 (S_pos): Üye işyeri VKN ≠ tahsilat VKN, slip-fatura uyumsuzluğu ve Poisson zaman boşluğu testi.', src: 'BKM/POS işlem logları, ÖKC Z-raporları, GİB KURGAN risk skorları.' },
+      { tech: 'USDT / OTC kripto-hawala takası', sig: 'MO5 (S_crypto) & MLD_Crypto_Exchange_Risk: C_crypto = w₁·KYCGap + w₂·WalletVelocity + w₃·ExchangeRisk + w₄·MixerExposure.', src: 'MKK/KVMKS kripto işlem kayıtları, blokzincir analitiği (Chainalysis KYT/Reactor), MASAK 30.000 TL kripto mesajları.' },
+      { tech: 'Aşırı/düşük faturalı saat ithalat-ihracatı (TBML)', sig: 'F82 (MLD_TBML_Mirror_Discrepancy) & MLD_Document_Goods_Mismatch: Ayna değer farkı (Φ_misinv ≥ 0,18), ağırlık/GTİP (9101 vs 9102) sapması.', src: 'Ticaret Bakanlığı BİLGE gümrük beyannameleri, UN Comtrade / FHS ayna verisi, konşimento ve sigorta poliçeleri.' },
+      { tech: 'Paravan şirket & ilişkili taraf fahiş fiyatlı alım', sig: 'MO7 (S_related) & MO12/MO18 (S_vat): C_Betweenness(G_ownership) × |Ödenen - Rayiç| / σ_piyasa ve dairesel fatura grafı.', src: 'MERSİS / Ticaret Sicil ortaklık grafı, GİB e-Arşiv/e-İrsaliye, KURGAN çapraz eşleşmesi.' },
+      { tech: 'Avukat, mali müşavir, kuyumcu veya gümrük kolaylaştırıcılığı', sig: 'MLD_Gatekeeper_Facilitation_Risk & G_collusion: Zayıf CDD/UBO doğrulama örüntüsü, klik yoğunluğu ve Jaccard benzerliği.', src: 'MASAK ŞİB geçmişi (veya sıfır ŞİB anomalisi), noter/vekalet kayıtları, gümrük vardiya/muayene atama logları.' },
+      { tech: 'Meşru yüksek gelirli koleksiyoner vs. aklayıcı ayrımı', sig: 'MLD_Rarity_Not_Anomaly (LR = P(x|H₁)/P(x|H₀)) & MLD_Fairness_DeRisking_Guard: Belgeli nadir yüksek tutarlı işlemi sahte alarmdan ayırma.', src: 'Gelir vergisi matrah geçmişi, sigorta poliçeleri, banka kaynak doğrulama evrakı, tam provenance (kutu/sertifika/servis).' }
+    ];
+
+    document.getElementById('sensorTableBody').innerHTML = sensors.map(s => `
+      <tr class="hover:bg-stone-50 transition">
+        <td class="py-3 px-3 font-bold text-stone-900 align-top w-1/4">${s.tech}</td>
+        <td class="py-3 px-3 text-stone-700 align-top w-2/5 leading-relaxed">${s.sig}</td>
+        <td class="py-3 px-3 text-stone-600 align-top w-1/3 leading-relaxed">${s.src}</td>
+      </tr>
+    `).join('');
+
+    const vauData = [
+      {
+        tier: 'verified',
+        badge: '✓ BİLDİĞİM (VERIFIED — TIER-1)',
+        style: 'border-emerald-300 bg-emerald-50/40',
+        badgeStyle: 'bg-emerald-100 text-emerald-900',
+        points: [
+          'Türkiye\'nin 91. fasıl saat ithalatı 2025\'te +%13,1 artarak 611M $\'a (İsviçre 398,8M $) çıkarken küresel İsviçre ihracatı -%1,7 daraldı; doğrudan İsviçre–TR ayna makası +%2,38\'dir.',
+          'TCMB revize NHN serisi 2021–23\'te +29,4B $ Hazne\'den 2024–Ağu 2026\'da -22,3B $ Sifon\'a döndü (Oca–Nis 2026: -15,1B $); 13 Kasım 2026\'da 3,2B $ kripto akışı sınıflandırıldı.',
+          '7 Ekim 2026\'da MASAK genel KYC 370.000 TL\'ye, EFT/kripto 30.000 TL\'ye güncellendi; KMTS ve 30.000 TL VUK nakit sınırı yürürlüktedir.',
+          'OFAC/NCA Operation Destabilise davasında lüks saat şirketi + USDT + nakit takas şebekesi resmen belgelendi.',
+          'Kapalıçarşı (9B TL, 7B TL, 1,25B TL taş, 335M TL) ve Nişantaşı/Bağdat Cd. (5 saat mağazası, 1M € saat) operasyonları icra edildi.',
+          'FATF 23 Eylül 2026 Raporu 7.248 derdest kara para davası ve yurt dışı varlık takibinde (IO.8) büyük açık tespit etti; 7582 s.K. Geçici m.19 MASAK dokunulmazlığı tanımaz.'
+        ]
+      },
+      {
+        tier: 'assumed',
+        badge: '▲ VARSAYDIĞIM (ASSUMED — TIER-2)',
+        style: 'border-amber-300 bg-amber-50/40',
+        badgeStyle: 'bg-amber-100 text-amber-900',
+        points: [
+          '2024\'te BAE\'nin Türkiye\'ye 13,18M $ saat ihracatı beyan etmesine karşın 2025\'te ilk 10 kaynak (<2,6M $) dışında kalması, %32\'lik menşesiz İGV+KDV yükü nedeniyle kolda geçiş veya üçüncü ülke yönlendirmesine işaret eder.',
+          'KMTS ve altın kotası sıkılaştırmasının doğurduğu nakit yerleştirme darboğazı, kayıt dışı sermayenin bir bölümünü GTİP 9102 çelik/karbon lüks saatlere ve P2P USDT kanallarına kaydırmaktadır.',
+          'Türkiye\'nin KKTC, İran, Irak ve Kırgızistan\'a yaptığı 8,6 milyon $\'lık 2025 saat ihracatının bir kısmı yaptırım/bahis/hawala takas döngülerinin ticari bacağını oluşturmaktadır.'
+        ]
+      },
+      {
+        tier: 'unverified',
+        badge: '? DOĞRULAYAMADIĞIM (UNVERIFIED — TIER-3)',
+        style: 'border-rose-300 bg-rose-50/40',
+        badgeStyle: 'bg-rose-100 text-rose-900',
+        points: [
+          'İstanbul–Dubai–Cenevre hattında kolda beyansız taşınan lüks saatlerin gerçek toplam dolar hacmi (bağımsız resmi ölçüm bulunmamaktadır).',
+          'MKK/KVMKS gözetim çeperi dışındaki kendi saklamalı (self-custodial) soğuk cüzdanlar, gizlilik protokolleri ve yabancı borsalardaki USDT–saat takas hacmi.',
+          'Bankacılık sistemine hiç değmeyen tamamen kapalı devre ikili hawala güven defterlerindeki net saat mahsuplaşmaları ile serbest bölgelerdeki çok katmanlı paravan şirketlerin gizli gerçek faydalanıcıları (UBO).'
+        ]
+      }
+    ];
+
+    function renderVau(filter) {
+      const grid = document.getElementById('vauCardsGrid');
+      const list = filter === 'all' ? vauData : vauData.filter(v => v.tier === filter);
+      grid.className = list.length === 1 ? 'grid grid-cols-1 gap-4' : 'grid grid-cols-1 md:grid-cols-3 gap-4';
+      grid.innerHTML = list.map(v => `
+        <div class="p-5 rounded-xl border ${v.style} flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-[11px] font-bold px-2.5 py-1 rounded ${v.badgeStyle} mb-3">${v.badge}</span>
+            <ul class="space-y-2.5 text-xs text-stone-700 leading-relaxed">
+              ${v.points.map(p => `<li class="flex items-start gap-2"><span class="font-bold text-stone-400">•</span><span>${p}</span></li>`).join('')}
+            </ul>
+          </div>
+        </div>
+      `).join('');
+    }
+    renderVau('all');
+
+    document.querySelectorAll('.vau-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.vau-btn').forEach(b => b.classList.remove('tab-active'));
+        btn.classList.add('tab-active');
+        renderVau(btn.dataset.vau);
+      });
+    });
+
+    const policies = [
+      { num: '01', title: 'MASAK m.4/1-(k)\'da "Değer" Esasına Geçiş', desc: 'Çelik/karbon saatlerin (GTİP 9102) boşluktan yararlanmasını önlemek için yükümlü tanımı AB AMLR Ek IV uyumlu biçimde malzeme ayrımı olmaksızın belirli birim değer (örn. 10.000 €) üstü tüm yeni, ikinci el ve konsinye saat ticaretini kapsamalıdır.' },
+      { num: '02', title: 'Seri Numarası Zorunlu e-Fatura & Sicil API\'si', desc: 'Yüksek değerli saatlerin e-Fatura, gider pusulası, konsinye sözleşmesi ve BİLGE gümrük beyannamelerinde kasa/mekanizma seri numarası zorunlu tutulmalı; Enquirus ve The Watch Register ile API çaprazlaması kurulmalıdır.' },
+      { num: '03', title: 'Ödeme–Kripto–Gümrük Silo Körlüğünün Kırılması', desc: 'Bankalar, 6493 ödeme kuruluşları, MKK/KVHS kripto akışları ve GİB e-İrsaliye verileri Bağımsız Analiz graf topolojisinde (G_collusion) birleştirilerek ticari fatura üzerinden kapanan trade-settled hawala ağları tespit edilmelidir.' },
+      { num: '04', title: 'IO.8 Sınır Ötesi Varlık İadesi & Yargı Hızı', desc: 'FATF 2026 raporunda vurgulanan 7.248 derdest kara para davası ve yurt dışı varlık takibi (IO.8) açığı için Dubai (BAE), İsviçre ve BK ile ortak soruşturma ekipleri (JIT) kurulmalı; 2026 Varlık Barışı\'nda MASAK kaynak denetimi işletilmelidir.' },
+      { num: '05', title: 'Orantılılık & Meşru Piyasa Koruması (LR Filtresi)', desc: 'Aşırı yasakların dürüst ihracatçıları ve koleksiyonerleri yeraltına itmemesi için denetim mimarisi sabit kısıtlamalar yerine Bağımsız Analiz Likelihood Ratio (MLD_Rarity_Not_Anomaly) ve Mahalanobis akran sapması filtrelerine oturtulmalıdır.' }
+    ];
+
+    document.getElementById('policyGrid').innerHTML = policies.map(p => `
+      <div class="p-4 rounded-xl bg-stone-800/90 border border-stone-700 flex flex-col justify-between">
+        <div>
+          <div class="text-xs font-extrabold text-amber-400 mb-1">ADIM ${p.num}</div>
+          <h4 class="text-sm font-bold text-white mb-2">${p.title}</h4>
+          <p class="text-xs text-stone-300 leading-relaxed">${p.desc}</p>
+        </div>
+      </div>
+    `).join('');
+  </script>
+</body>
+</html>

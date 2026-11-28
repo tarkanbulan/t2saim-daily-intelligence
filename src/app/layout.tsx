@@ -57,22 +57,10 @@ export default function RootLayout({
                 EWS 23 Ülke Takvimi
               </Link>
               <Link
-                href="/special-edition"
-                className="px-3 py-1.5 rounded-lg bg-[#fbf8f1] hover:bg-[#f3ebda] text-[#6b4c1e] border border-[#e2d4b7] font-semibold transition-colors"
-              >
-                Özel Dosya
-              </Link>
-              <Link
-                href="/ozel-otopsi"
+                href="/ozel-konular"
                 className="px-3 py-1.5 rounded-lg bg-[#8b1e3f] hover:bg-[#701631] text-white font-semibold transition-colors"
               >
-                Özel Konu: Otopsi
-              </Link>
-              <Link
-                href="/ozel-kutuplasma"
-                className="px-3 py-1.5 rounded-lg bg-[#1e3a5f] hover:bg-[#162c48] text-white font-semibold transition-colors"
-              >
-                Özel Konu: NEET &amp; Suçlar
+                Özel Konular
               </Link>
             </nav>
           </div>

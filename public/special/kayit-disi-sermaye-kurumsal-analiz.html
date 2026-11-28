@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kayıt Dışı Sermaye Akımları ve Kurumsal Tasarım (2005–2025)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #FAF8F5;
+      color: #1C1917;
+    }
+    h1, h2, .font-serif-title {
+      font-family: 'Merriweather', serif;
+    }
+    .chart-container {
+      position: relative;
+      width: 100%;
+      max-width: 640px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 300px;
+      max-height: 380px;
+    }
+    @media (min-width: 768px) {
+      .chart-container {
+        height: 330px;
+      }
+    }
+    .nav-pill.active {
+      background-color: #1E3A5F;
+      color: #FFFFFF;
+    }
+    .tab-btn.active {
+      background-color: #1E3A5F;
+      color: #FFFFFF;
+      border-color: #1E3A5F;
+    }
+    .highlight-mark {
+      background-color: #FEF08A;
+      color: #1C1917;
+      padding: 0 2px;
+      border-radius: 2px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-200 selection:text-stone-900 overflow-x-hidden">
+<!-- Chosen Palette: Warm Alabaster & Institutional Slate (Main BG: #FAF8F5, Secondary Sand: #F3EFEA, Cards: #FFFFFF, Primary Slate Navy: #1E3A5F, Risk Terracotta: #B45309, Dampening Emerald: #1E3A5F) -->
+<!-- Application Structure Plan: The SPA is architected into 5 task-oriented analytical modules rather than mirroring linear report chapters: (1) Executive Thesis & 4-Link Institutional Complementarity Explorer (allowing users to toggle between Amplifying vs. Dampening institutional architectures and inspect each causal link), (2) Macroeconomic Outcomes Lab (interactive Chart.js visualizations for NEO/GDP trajectories, BIS Real House Prices, Shadow Economy MIMIC estimates, and WJP Rule of Law scores), (3) FATF Intelligence-to-Enforcement Gap Analyzer (comparing IO.6 vs IO.7/IO.8 effectiveness and country-level STR-to-confiscation funnels), (4) Deep Institutional Mechanics Tabs (comparing Tax/Asset Amnesties legal frameworks, SAI powers & sovereign wealth fund exemptions, and Judicial Councils/entry exams vs interviews/elections), and (5) Interactive 5x5 Master Comparative Matrix with multi-criteria filtering and keyword highlighting. This structure prioritizes non-linear cross-country synthesis and immediate empirical pattern discovery. -->
+<!-- Visualization & Content Choices: (1) 4-Link Institutional Chain -> Goal: Organize/Inform -> Interactive HTML/CSS Flexbox Process Diagram + Dynamic Detail Panel -> Toggle Amplifying/Dampening modes & click stages -> Clarifies institutional complementarity without SVG/Mermaid. (2) NEO/GDP & 2025 Balances -> Goal: Change/Compare -> Chart.js Line & Bar Chart (Canvas) -> Toggle between 2005-2025 Turkey vs Mexico time series and 2025 5-country NEO balances -> Highlights amnesty/crisis inflow spikes vs constitutional ban stabilization. (3) BIS Real House Prices -> Goal: Compare -> Chart.js Bar Chart (Canvas) -> Compare 2010-2026 cumulative & peak changes -> Shows capital parking in real estate. (4) Shadow Economy MIMIC -> Goal: Compare/Change -> Chart.js Grouped Bar Chart (Canvas) -> Historical avg vs latest levels -> Contrasts domestic informality with offshore wealth. (5) WJP Rule of Law -> Goal: Change/Compare -> Chart.js Grouped Bar Chart (Canvas) -> 2015 vs 2025/2026 scores -> Links institutional erosion to capital volatility. (6) FATF Effectiveness (IO.6, IO.7, IO.8) -> Goal: Compare/Relationships -> Chart.js Grouped Bar Chart (Canvas) + Country Drill-Down Cards -> Visualizes the gap between financial intelligence (SE) and judicial confiscation (ME/LE). (7) 5x5 Matrix -> Goal: Organize/Explore -> Dynamic HTML Table + JS Filter/Search -> Filter by country, axis, or text query. -->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+  <header class="bg-[#FFFFFF] border-b border-[#E2DFD7] sticky top-0 z-40 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-3">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-[#1E3A5F] text-white font-bold text-lg select-none">⚖</span>
+          <div>
+            <h1 class="text-base sm:text-lg font-bold text-stone-900 leading-tight">Kayıt Dışı Sermaye ve Kurumsal Tasarım</h1>
+            <p class="text-xs text-stone-500">Türkiye • Polonya • İtalya • Arjantin • Meksika (2005–2025)</p>
+          </div>
+        </div>
+        <nav aria-label="Ana Gezinme" class="flex flex-wrap items-center gap-1.5 text-xs sm:text-sm">
+          <a href="#bolum-1" class="nav-pill active px-3 py-1.5 rounded-md font-medium text-stone-700 hover:bg-stone-100 transition">1. Kurumsal Zincir</a>
+          <a href="#bolum-2" class="nav-pill px-3 py-1.5 rounded-md font-medium text-stone-700 hover:bg-stone-100 transition">2. Makro Sonuçlar</a>
+          <a href="#bolum-3" class="nav-pill px-3 py-1.5 rounded-md font-medium text-stone-700 hover:bg-stone-100 transition">3. FATF Makası</a>
+          <a href="#bolum-4" class="nav-pill px-3 py-1.5 rounded-md font-medium text-stone-700 hover:bg-stone-100 transition">4. Kurumsal Mimari</a>
+          <a href="#bolum-5" class="nav-pill px-3 py-1.5 rounded-md font-medium text-stone-700 hover:bg-stone-100 transition">5. 5×5 Matris</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-14">
+
+    <section id="bolum-1" class="scroll-mt-24 space-y-6">
+      <div class="bg-[#FFFFFF] rounded-2xl border border-[#E2DFD7] p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <span class="px-2.5 py-1 text-xs font-semibold rounded-full bg-[#F3EFEA] text-[#1E3A5F] border border-stone-300">BÖLÜM 1 • AMPİRİK SENTEZ VE KURAMSAL ÇERÇEVE</span>
+          <span class="px-2.5 py-1 text-xs font-medium rounded-full bg-amber-50 text-amber-800 border border-amber-200">Referans Aralığı: 2005–2025 (2026 MER & Yargı Güncellemeleri Dahil)</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-stone-900 mb-4">İdeolojik Etiketlerin Ötesinde: Dört Halkalı Kurumsal Tamamlayıcılık Zinciri</h2>
+        <p class="text-stone-700 text-sm sm:text-base leading-relaxed mb-6">
+          Bu bölüm, 2005–2025 döneminde beş farklı ülkede kayıt dışı sermaye akımlarının hacmini ve oynaklığını belirleyen temel yapısal mekanizmayı sunmaktadır. Karşılaştırmalı mevzuat, IMF/Dünya Bankası ve FATF bulguları; hükümetlerin ideolojik kimliklerinden ziyade <strong>vergi afları, yüksek denetim (SAI) kapsamı, yargı kurullarının liyakat filtreleri ve kara para aklamayla mücadele (AML) yaptırım kapasitesi</strong> arasındaki kurumsal etkileşimin belirleyici olduğunu göstermektedir. Aşağıdaki özet göstergeleri inceleyebilir ve etkileşimli kurumsal zincir diyagramını kullanarak kayıt dışı akımları büyüten mimari ile frenleyen mimariyi adım adım karşılaştırabilirsiniz.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+          <div class="p-4 rounded-xl bg-[#FAF8F5] border border-[#E2DFD7]">
+            <div class="flex items-center justify-between text-xs font-semibold text-amber-800 mb-1">
+              <span>TÜRKİYE • 2022 NEO ZİRVESİ</span>
+              <span>↗ Oynaklık</span>
+            </div>
+            <div class="text-2xl font-bold text-stone-900">+%3,18 GSYH</div>
+            <p class="text-xs text-stone-600 mt-1">28,82 milyar USD kaynağı belirsiz giriş; 7 Varlık Barışı ve negatif reel faiz döneminin kesişimi.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-[#FAF8F5] border border-[#E2DFD7]">
+            <div class="flex items-center justify-between text-xs font-semibold text-[#1E3A5F] mb-1">
+              <span>İTALYA • NİHAİ MÜSADERE</span>
+              <span>🛡 Caydırıcılık</span>
+            </div>
+            <div class="text-2xl font-bold text-stone-900">&gt;7 Milyar €</div>
+            <p class="text-xs text-stone-600 mt-1">Tam şeffaf Voluntary Disclosure, öz-aklama suçu ve IO.6–IO.8'de tam SE notu (Polonya'da oran %0,07).</p>
+          </div>
+          <div class="p-4 rounded-xl bg-[#FAF8F5] border border-[#E2DFD7]">
+            <div class="flex items-center justify-between text-xs font-semibold text-amber-800 mb-1">
+              <span>REEL KONUT FİYAT MAKASI</span>
+              <span>🏠 Varlık Parkı</span>
+            </div>
+            <div class="text-2xl font-bold text-stone-900">+%111,2 vs -%24,5</div>
+            <p class="text-xs text-stone-600 mt-1">2010–Haz 2026 BIS endeksinde Türkiye G20 1.'si (2023 zirvesi +%163,7); sıkı AML'li İtalya'da kalıcı reel düşüş.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-[#FAF8F5] border border-[#E2DFD7]">
+            <div class="flex items-center justify-between text-xs font-semibold text-[#1E3A5F] mb-1">
+              <span>MEKSİKA • YAPTIRIM HUNİSİ</span>
+              <span>⚠ Darboğaz</span>
+            </div>
+            <div class="text-2xl font-bold text-stone-900">~%87 İade / %0,53</div>
+            <p class="text-xs text-stone-600 mt-1">UIF'in bloke ettiği fonların ~%87'si mahkemelerce serbest bırakıldı; ASF gözlemlerinin yalnızca %0,53'ü suç duyurusu.</p>
+          </div>
+        </div>
+
+        <div class="bg-[#F3EFEA] rounded-xl p-5 sm:p-6 border border-stone-300">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+            <div>
+              <h3 class="text-lg font-bold text-stone-900">Etkileşimli Kurumsal Tamamlayıcılık Simülatörü</h3>
+              <p class="text-xs sm:text-sm text-stone-600">Rejim tipini seçin ve dört kurumsal halkanın üzerine tıklayarak ampirik kanıtları inceleyin.</p>
+            </div>
+            <div class="inline-flex rounded-lg bg-white p-1 border border-stone-300 shadow-xs self-start">
+              <button type="button" id="btn-mode-amp" class="px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-md bg-amber-700 text-white transition">
+                ▲ Akımları Büyüten Mimari
+              </button>
+              <button type="button" id="btn-mode-damp" class="px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-md text-stone-700 hover:bg-stone-100 transition">
+                ▼ Akımları Frenleyen Mimari
+              </button>
+            </div>
+          </div>
+
+          <div id="chain-nodes" class="grid grid-cols-1 md:grid-cols-4 gap-3 mb-5"></div>
+
+          <div id="chain-detail-panel" class="bg-white rounded-xl p-5 border border-[#E2DFD7] shadow-xs transition-all"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="bolum-2" class="scroll-mt-24 space-y-6">
+      <div class="bg-[#FFFFFF] rounded-2xl border border-[#E2DFD7] p-6 sm:p-8 shadow-sm">
+        <span class="px-2.5 py-1 text-xs font-semibold rounded-full bg-[#F3EFEA] text-[#1E3A5F] border border-stone-300">BÖLÜM 2 • EKSEN 5 MAKROEKONOMİK GÖSTERGELER</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-stone-900 mt-3 mb-4">Makroekonomik Sonuçlar ve Ampirik Göstergeler Laboratuvarı</h2>
+        <p class="text-stone-700 text-sm sm:text-base leading-relaxed mb-6">
+          Kurumsal mimarideki farklılıklar dört temel makroekonomik göstergede somutlaşmaktadır: (1) Ödemeler dengesi <strong>Net Hata ve Noksan (NEO / GSYH)</strong> hareketleri, (2) kayıt dışı ve affedilen sermayenin yurt içi park alanı olan <strong>BIS Reel Konut Fiyat Endeksi</strong>, (3) <strong>Medina &amp; Schneider (MIMIC) kayıt dışı ekonomi</strong> tahminleri ve (4) <strong>World Justice Project (WJP) Hukukun Üstünlüğü</strong> skorları. Grafiklerin üzerindeki kontrolleri kullanarak tarihsel seriler ile güncel kesit verileri arasında geçiş yapabilirsiniz.
+        </p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="bg-[#FAF8F5] rounded-xl border border-[#E2DFD7] p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h3 class="text-base font-bold text-stone-900">1. Ödemeler Dengesi Net Hata ve Noksan (NEO)</h3>
+                <div class="inline-flex rounded-md bg-white p-0.5 border border-stone-300 text-xs">
+                  <button type="button" id="neo-view-ts" class="px-2.5 py-1 rounded font-semibold bg-[#1E3A5F] text-white">2005–2025 (% GSYH)</button>
+                  <button type="button" id="neo-view-2025" class="px-2.5 py-1 rounded font-semibold text-stone-700">2025 Bakiye (Mrd $)</button>
+                </div>
+              </div>
+              <p id="neo-chart-desc" class="text-xs text-stone-600 mb-3">
+                Türkiye'de Varlık Barışı ve kur şoku yıllarında (+%2,02 [2018], +%3,18 [2022]) sert pozitif girişler; Meksika'da 2005–2019 kronik çıkışlarının (-%0,69 ort.) Mart 2020 anayasal af yasağı sonrası (+%0,08 ort.) durması.
+              </p>
+            </div>
+            <div class="chart-container">
+              <canvas id="chartNeo"></canvas>
+            </div>
+          </div>
+
+          <div class="bg-[#FAF8F5] rounded-xl border border-[#E2DFD7] p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h3 class="text-base font-bold text-stone-900">2. BIS Reel Konut Fiyat Değişimi (2010 = 100)</h3>
+                <span class="text-xs font-semibold px-2 py-0.5 rounded bg-amber-100 text-amber-900">Haziran 2026 &amp; Zirve</span>
+              </div>
+              <p class="text-xs text-stone-600 mb-3">
+                Harçsız taşınmaz resmileştiren Varlık Barışları ile negatif reel faizin kesiştiği Türkiye'de endeks Haziran 2023'te +%163,7 zirvesini görmüştür. BIS serisi olmayan Arjantin'de CABA fiyatları 2018 zirvesinden (%-40) düşüp 2024 Blanqueo ile yeniden yükselmiştir.
+              </p>
+            </div>
+            <div class="chart-container">
+              <canvas id="chartHousing"></canvas>
+            </div>
+          </div>
+
+          <div class="bg-[#FAF8F5] rounded-xl border border-[#E2DFD7] p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h3 class="text-base font-bold text-stone-900">3. Kayıt Dışı Ekonomi Tahmini (% GSYH, MIMIC)</h3>
+                <span class="text-xs font-semibold px-2 py-0.5 rounded bg-stone-200 text-stone-800">Medina &amp; Schneider / IMF</span>
+              </div>
+              <p class="text-xs text-stone-600 mb-3">
+                Meksika (%30,5 ort., ~%40 nakit payı) en yüksek yapısal informalliğe sahipken; Polonya %29,9'dan %19,4'e kalıcı düşüş sağlamıştır. Arjantin'de yurt içi MIMIC %20,9'a inse de 2016 affında GSYH'nin %21'i kadar offshore servet ortaya çıkmıştır.
+              </p>
+            </div>
+            <div class="chart-container">
+              <canvas id="chartShadow"></canvas>
+            </div>
+          </div>
+
+          <div class="bg-[#FAF8F5] rounded-xl border border-[#E2DFD7] p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h3 class="text-base font-bold text-stone-900">4. WJP Hukukun Üstünlüğü Endeksi (0–1 Ölçeği)</h3>
+                <span class="text-xs font-semibold px-2 py-0.5 rounded bg-stone-200 text-stone-800">2015 vs 2025/2026</span>
+              </div>
+              <p class="text-xs text-stone-600 mb-3">
+                Türkiye (0,46 → 0,41; 117/143) ve Meksika (0,40; 121/143 ve 2026'da 125/143) en düşük hukukun üstünlüğü skorlarıyla yüksek sermaye oynaklığı veya yargısal cezasızlık kümelerinde yer almaktadır.
+              </p>
+            </div>
+            <div class="chart-container">
+              <canvas id="chartWjp"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="bolum-3" class="scroll-mt-24 space-y-6">
+      <div class="bg-[#FFFFFF] rounded-2xl border border-[#E2DFD7] p-6 sm:p-8 shadow-sm">
+        <span class="px-2.5 py-1 text-xs font-semibold rounded-full bg-[#F3EFEA] text-[#1E3A5F] border border-stone-300">BÖLÜM 3 • EKSEN 4 FATF ETKİNLİK ANALİZİ</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-stone-900 mt-3 mb-4">FATF Statüsü ve "İstihbarat–Yaptırım Makası"</h2>
+        <p class="text-stone-700 text-sm sm:text-base leading-relaxed mb-6">
+          FATF değerlendirme metodolojisi, mali istihbarat üretimini (<strong>IO.6</strong>) soruşturma/kovuşturma (<strong>IO.7</strong>) ve varlık müsaderesinden (<strong>IO.8</strong>) ayrı ölçer. Veriler, İtalya dışındaki dört ülkenin tamamında yüksek Şüpheli İşlem Bildirimi (STR) hacmine rağmen kovuşturma yığılması veya yargısal iptaller nedeniyle nihai müsaderenin çok düşük kaldığını göstermektedir. Soldaki grafikten etkinlik notlarını karşılaştırabilir, sağdaki ülke seçiciden her ülkenin istihbarat-müsadere hunisini inceleyebilirsiniz.
+        </p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-6 bg-[#FAF8F5] rounded-xl border border-[#E2DFD7] p-5">
+            <h3 class="text-base font-bold text-stone-900 mb-1">FATF Etkinlik Notları (IO.6, IO.7, IO.8)</h3>
+            <p class="text-xs text-stone-600 mb-3">Ölçek: 3 = Önemli Ölçüde Etkili (SE), 2 = Orta Düzeyde Etkili (ME), 1 = Düşük Etkili (LE). Polonya (MONEYVAL) nitel değerlendirme ile sağ panelde yer almaktadır.</p>
+            <div class="chart-container">
+              <canvas id="chartFatf"></canvas>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 bg-[#FAF8F5] rounded-xl border border-[#E2DFD7] p-5">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-base font-bold text-stone-900">Ülke Bazlı AML Uygulama Hunisi</h3>
+              <span class="text-xs text-stone-500">Ülke seçiniz:</span>
+            </div>
+            <div id="fatf-country-tabs" class="flex flex-wrap gap-1.5 mb-4"></div>
+            <div id="fatf-detail-card" class="bg-white rounded-xl border border-[#E2DFD7] p-5 shadow-xs space-y-4"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="bolum-4" class="scroll-mt-24 space-y-6">
+      <div class="bg-[#FFFFFF] rounded-2xl border border-[#E2DFD7] p-6 sm:p-8 shadow-sm">
+        <span class="px-2.5 py-1 text-xs font-semibold rounded-full bg-[#F3EFEA] text-[#1E3A5F] border border-stone-300">BÖLÜM 4 • EKSEN 1, 2 VE 3 DERİN KURUMSAL MİMARİ</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-stone-900 mt-3 mb-4">Vergi Afları, Yüksek Denetim Kurumları ve Yargı Atama Kuralları</h2>
+        <p class="text-stone-700 text-sm sm:text-base leading-relaxed mb-6">
+          Kayıt dışı sermayenin hangi hukuki kanallardan sisteme girdiğini veya engellendiğini anlamak için ilk üç kurumsal eksenin mevzuat detaylarına inmek gerekir. Aşağıdaki sekmeleri kullanarak <strong>(1) Vergi ve Varlık Barışı Hukuki Rejimlerini</strong>, <strong>(2) Yüksek Denetim Kurumları (SAI) ve Varlık Fonu Muafiyetlerini</strong> ve <strong>(3) Yargı Kurulları ile Yazılı Sınav vs. Mülakat Dengesini</strong> karşılaştırabilirsiniz.
+        </p>
+
+        <div class="flex flex-wrap gap-2 border-b border-[#E2DFD7] pb-4 mb-6">
+          <button type="button" data-pillar="pillar-1" class="tab-btn active px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold border border-stone-300 transition">
+            Eksen 1: Vergi &amp; Varlık Barışı Tasarımı
+          </button>
+          <button type="button" data-pillar="pillar-2" class="tab-btn px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold border border-stone-300 text-stone-700 hover:bg-stone-100 transition">
+            Eksen 2: Yüksek Denetim (SAI) &amp; Varlık Fonları
+          </button>
+          <button type="button" data-pillar="pillar-3" class="tab-btn px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold border border-stone-300 text-stone-700 hover:bg-stone-100 transition">
+            Eksen 3: Yargı Kurulları &amp; Mesleğe Giriş
+          </button>
+        </div>
+
+        <div id="pillar-content-area"></div>
+      </div>
+    </section>
+
+    <section id="bolum-5" class="scroll-mt-24 space-y-6">
+      <div class="bg-[#FFFFFF] rounded-2xl border border-[#E2DFD7] p-6 sm:p-8 shadow-sm">
+        <span class="px-2.5 py-1 text-xs font-semibold rounded-full bg-[#F3EFEA] text-[#1E3A5F] border border-stone-300">BÖLÜM 5 • SENTEZ VERİ TABANI</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-stone-900 mt-3 mb-4">5 Ülke × 5 Eksen İnteraktif Karşılaştırmalı Matris (2005–2025)</h2>
+        <p class="text-stone-700 text-sm sm:text-base leading-relaxed mb-6">
+          Aşağıdaki matris, beş ülkenin beş analiz eksenindeki tüm kurumsal, hukuki ve makroekonomik bulgularını tek bir etkileşimli tabloda birleştirir. Belirli ülkeleri izole etmek, yalnızca ilgilendiğiniz ekseni görüntülemek veya metin içinde anahtar kavram aramak (ör. <em>"autoriciclaggio", "TVF", "müsadere", "kura", "NEO", "CRS"</em>) için filtreleri kullanabilirsiniz.
+        </p>
+
+        <div class="bg-[#FAF8F5] p-4 rounded-xl border border-[#E2DFD7] mb-5 space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label for="matrix-search" class="block text-xs font-semibold text-stone-700 mb-1">Anahtar Kelime Ara ve Vurgula</label>
+              <input type="text" id="matrix-search" placeholder="Örn: TVF, %0,07, mülakat, 28,82, CRS..." class="w-full px-3 py-2 text-sm bg-white border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1E3A5F]">
+            </div>
+            <div>
+              <label for="matrix-axis-filter" class="block text-xs font-semibold text-stone-700 mb-1">Analiz Ekseni Filtresi</label>
+              <select id="matrix-axis-filter" class="w-full px-3 py-2 text-sm bg-white border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1E3A5F]">
+                <option value="all">Tüm Eksenler (5 Eksen)</option>
+                <option value="axis1">1. Vergi ve Varlık Barışı Sıklığı ve Tasarımı</option>
+                <option value="axis2">2. Yüksek Denetim Kurumu (SAI) Yetkisi</option>
+                <option value="axis3">3. Yargı Kurulları ve Mesleğe Giriş Kuralları</option>
+                <option value="axis4">4. FATF Statüsü ve AML Uygulama İstatistikleri</option>
+                <option value="axis5">5. Makro Sonuçlar (NEO, Kayıt Dışı, Konut, WJP)</option>
+              </select>
+            </div>
+            <div>
+              <span class="block text-xs font-semibold text-stone-700 mb-1">Ülke Sütunları</span>
+              <div id="matrix-country-toggles" class="flex flex-wrap gap-1.5"></div>
+            </div>
+          </div>
+          <div class="flex items-center justify-between text-xs text-stone-500 pt-1 border-t border-[#E2DFD7]">
+            <span id="matrix-status-text">5 ülke × 5 eksen (25 hücre) görüntüleniyor.</span>
+            <button type="button" id="matrix-reset-btn" class="text-[#1E3A5F] font-semibold hover:underline">Filtreleri Sıfırla</button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-stone-300 shadow-xs">
+          <table class="min-w-full divide-y divide-stone-300 text-xs sm:text-sm bg-white" id="comparative-matrix-table">
+            <thead class="bg-[#1E3A5F] text-white" id="matrix-thead"></thead>
+            <tbody class="divide-y divide-stone-200" id="matrix-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-[#F3EFEA] border-t border-stone-300 mt-16 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-xs text-stone-600 flex flex-col sm:flex-row justify-between gap-4">
+      <div>
+        <p class="font-semibold text-stone-800">Kayıt Dışı Sermaye Akımları ve Kurumsal Tasarım Karşılaştırmalı Analizi (2005–2025)</p>
+        <p class="mt-1">Kaynaklar: Ulusal mevzuat ve AYM/Yüksek Mahkeme kararları, IMF Madde IV Raporları, Dünya Bankası WDI, BIS Reel Konut Fiyat Endeksi, FATF &amp; MONEYVAL Karşılıklı Değerlendirme Raporları (MER), Medina &amp; Schneider (MIMIC) ve WJP Hukukun Üstünlüğü Endeksi.</p>
+      </div>
+      <div class="sm:text-right shrink-0">
+        <p>Metodolojik İlke: İdeolojik etiketleme yerine</p>
+        <p class="font-medium text-stone-800">kurumsal tamamlayıcılık ve ampirik doğrulama.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const wrapLabel = (str, maxLen = 16) => {
+      if (typeof str !== 'string') return str;
+      if (str.length <= maxLen) return str;
+      const words = str.split(' ');
+      const lines = [];
+      let current = '';
+      words.forEach(word => {
+        if ((current + (current ? ' ' : '') + word).length <= maxLen) {
+          current += (current ? ' ' : '') + word;
+        } else {
+          if (current) lines.push(current);
+          current = word;
+        }
+      });
+      if (current) lines.push(current);
+      return lines;
+    };
+
+    const chainData = {
+      amp: {
+        label: 'Kayıt Dışı Akımları Büyütüp Kurumsallaştıran Mimari',
+        badgeClass: 'bg-amber-100 text-amber-900 border-amber-300',
+        activeBorder: 'border-amber-600 ring-2 ring-amber-200',
+        stages: [
+          {
+            step: '1. Halka',
+            title: 'Sık Af & Vergi İnceleme Kalkanı',
+            summary: '2–3 yılda bir tekrarlanan %0–%3 oranlı varlık barışları ve matrah artırımı.',
+            detailTitle: 'Beklenti Yaratan Sık Aflar ve "Hiçbir Suretle Vergi İncelemesi Yapılmaz" Kalkanı',
+            explanation: '2–3 yılda bir tekrarlanan, %0–%3 bandında vergilendirilen ve hem yurt dışı hem yurt içi kayıt dışı varlıklar için tam vergi incelemesi muafiyeti ile geçmiş yılları denetime kapatan matrah artırımı sunan düzenlemeler vergi kaçırmanın beklenen maliyetini düşürerek kronik ahlaki tehlike yaratır.',
+            evidence: [
+              'Türkiye: 2008–2023 arasında 7 Varlık Barışı (+Mayıs/Haziran 2026 7582 s. Kanun ile 8.\'si) ve 5 matrah artırımlı yapılandırma; ankete katılan mükelleflerin %80,7\'si yeni af bekliyor.',
+              'Sonuç: Sermaye normal dönemlerde sistem dışına çıkarken, kur şoku ve af pencerelerinde kaynağı belirsiz pozitif NEO dalgalarıyla (2018: +%2,02, 2022: +%3,18 GSYH) geri dönmektedir.'
+            ]
+          },
+          {
+            step: '2. Halka',
+            title: 'Vergi Yasağı + DNFBP Körlüğü',
+            summary: 'Kaynak inceleme yasağı ile emlak/avukat/kripto bildirim boşluğunun birleşmesi.',
+            detailTitle: 'Vergi İnceleme Yasağı ile Finansal Olmayan Sektör (DNFBP) Körlüğünün Birleşmesi',
+            explanation: 'Mevzuatta açık AML istisnası yer almasa dahi, vergi idaresinin bildirilen servetin kaynağını incelemesinin yasaklanması veya emlak geliştiricileri, noter/avukatlar ve sanal varlık sağlayıcılarının şüpheli işlem bildirimi (STR) sisteminin fiilen dışında kalması, kayıt dışı birikimlerin gayrimenkul üzerinden park etmesini teşvik eder.',
+            evidence: [
+              'Türkiye: Yurt dışı bildirimlerin vergi dairesine gidilmeksizin doğrudan bankalara yapılabilmesi ve harçsız taşınmaz resmileştirmesiyle BIS reel konut fiyatları 2010–Haz 2026 arasında +%111,2 (2023 zirvesi +%163,7) arttı.',
+              'Arjantin & Meksika: Arjantin\'de ROS bildirimlerinin %98\'i bankalardan gelirken emlak geliştiricileri kapsam dışıdır; 2016 ve 2024 Blanqueo\'ları doğrudan emlak çevrimlerini beslemiştir.'
+            ]
+          },
+          {
+            step: '3. Halka',
+            title: 'Bütçe Dışı Fon & SAI Hunisi',
+            summary: 'Varlık fonlarının denetim dışı bırakılması ve SAI gözlemlerinin yaptırıma dönüşememesi.',
+            detailTitle: 'Bütçe Dışı Fon Muafiyetleri ve Yüksek Denetim (SAI) Yaptırım Hunisinin Daralması',
+            explanation: 'Büyük kamu bankaları ve stratejik işletmeleri barındıran ulusal varlık fonlarının uzun yıllar yüksek denetim dışında tutulması ya da SAI denetim gözlemlerinin %95\'inin idari/cezai yaptırıma dönüşmeden erimesi, kamusal kaynak sızıntılarını ve ödemeler dengesi kayıt uyumsuzluklarını besler.',
+            evidence: [
+              'Türkiye: ~390 milyar USD aktifli Türkiye Varlık Fonu (TVF) 2016–2025 boyunca Sayıştay denetimi dışında tutuldu (AYM K:2025/133 kararıyla 5 Aralık 2025\'te iptal edildi).',
+              'Meksika & Arjantin: Meksika ASF\'nin 2019–2024 dönemindeki 11.509 Gözlem Raporundan yalnızca 586\'sı (%5,09) idari sorumluluğa ve 61\'i (%0,53) suç duyurusuna dönüşebildi; Arjantin\'de YPF S.A. AGN denetimine direndi.'
+            ]
+          },
+          {
+            step: '4. Halka',
+            title: 'Yargı Filtresi & Müsadere Kaybı',
+            summary: 'Siyasi kurul/mülakat/kura etkisiyle FIU istihbaratının mahkemelerde erimesi.',
+            detailTitle: 'FIU İstihbaratını Etkisizleştiren Yargısal Kapasite ve Bağımsızlık Aşınması',
+            explanation: 'Güçlü finansal istihbarat üretimi tek başına yeterli değildir. Yargıya girişte yazılı liyakatin bağımsız mülakat barajıyla veya siyasi ön elemeli halk seçimiyle zayıflatıldığı ve yargı kurullarının siyasi çoğunluğa bağlandığı sistemlerde, istihbarat dosyaları ya ağır dava yüküne takılmakta ya da mahkemelerce iptal edilmektedir.',
+            evidence: [
+              'Türkiye: MASAK IO.6 notunu SE\'ye çıkarsa da 7.248 derdest kovuşturma ve 6.085 mahkûmiyet dosyası yığılması nedeniyle IO.7 ve IO.8 ME düzeyinde, nihai müsadere mütevazı kaldı.',
+              'Meksika: 2014–2024 arası bloke edilen 84.085 hesabın fonlarının ~%87\'si mahkemelerce serbest bırakıldı; Eylül 2024 reformu yazılı sınavları kaldırıp (%0) halk seçimi ve kurayı getirdi.'
+            ]
+          }
+        ]
+      },
+      damp: {
+        label: 'Kayıt Dışı Akımları ve Varlık Balonunu Frenleyen Mimari',
+        badgeClass: 'bg-teal-100 text-teal-900 border-teal-300',
+        activeBorder: 'border-teal-600 ring-2 ring-teal-200',
+        stages: [
+          {
+            step: '1. Halka',
+            title: 'Anayasal Yasak veya CRS + Tam Şeffaf Beyan',
+            summary: 'Vergi eşitliği denetimiyle af iptali ya da CRS destekli tam kimlik/vergi aslı tahsilatı.',
+            detailTitle: 'Anayasal Vergi Eşitliği Bariyeri veya OECD CRS Destekli Tam Şeffaf Beyan',
+            explanation: 'Vergi aflarının anayasal düzeyde yasaklanması af beklentisini kökten keser. Geçmiş offshore stokun kayda alınması hedeflendiğinde ise kalıcı uyum; anonimlik yerine tam kimlik/belge şeffaflığına, vergi aslının tam tahsiline ve OECD CRS otomatik bilgi paylaşımıyla eş zamanlı yakalanma tehdidine bağlıdır.',
+            evidence: [
+              'Polonya & Meksika: Polonya\'da 2022 Polski Ład affı Anayasa m.84 (vergi eşitliği) itirazıyla (K 4/22) yürürlüğe girmeden iptal edildi; Meksika Mart 2020 Anayasa m.28 reformuyla afları yasaklayarak NEO ortalamasını -%0,69\'dan +%0,08\'e taşıdı.',
+              'İtalya & Arjantin (2016): İtalya 2014 Voluntary Disclosure tam kimlik ve tam vergi aslı şartı getirdi; Arjantin 2016 Sinceramiento Fiscal OECD CRS ile eş zamanlı yürütülerek GSYH\'nin %21\'i (117 milyar USD) varlığı kalıcı vergi tabanına aldı.'
+            ]
+          },
+          {
+            step: '2. Halka',
+            title: 'Öz-Aklama Suçu & Nakit Sınırı',
+            summary: 'Autoriciclaggio suçu, 5.000 € nakit tavanı ve kesintisiz UIF/AML denetimi.',
+            detailTitle: 'Öz-Aklama (Autoriciclaggio) Suçu ve Kesintisiz AML Yükümlülüğü',
+            explanation: 'Vergi uyum mekanizmalarının kara para aklama kalkanına dönüşmesini engellemek için vergi kaçakçılığından kaynaklanan fonların finansal veya ticari sisteme sokulmasının bağımsız bir ceza suçu sayılması, nakit kullanımının sınırlandırılması ve finansal/mesleki aracıların tam bildirim yükümlülüğü altında tutulması gerekir.',
+            evidence: [
+              'İtalya: L. 186/2014 ile gönüllü beyan yasasına eş zamanlı olarak öz-aklama (autoriciclaggio) suçu İtalyan Ceza Kanunu\'na eklendi ve sıfır AML muafiyeti uygulandı.',
+              'Sonuç: 5.000 EUR nakit ödeme tavanı ve yıllık 145.000–162.000 SOS bildirimiyle kayıt dışı ekonomi %27,6 bandında donduruldu ve gayrimenkulde spekülatif balon önlendi (reel fiyat -%24,5).'
+            ]
+          },
+          {
+            step: '3. Halka',
+            title: 'Kapsayıcı SAI & KİT/Fon Denetimi',
+            summary: 'Kamu şirketleri ve ulusal yatırım fonlarının yönetim kurulu düzeyinde denetimi.',
+            detailTitle: 'Kapsayıcı Yüksek Denetim ve Kamu Yatırım Fonlarının Kesintisiz Kontrolü',
+            explanation: 'Yüksek denetim kurumlarının yalnızca merkezi bütçeyi değil, kamu sermayeli anonim şirketleri ve ulusal kalkınma/yatırım fonlarını da istisnasız denetlemesi ve bulgularını doğrudan savcılığa iletmesi kamusal kaynak sızıntılarını kaynağında daraltır.',
+            evidence: [
+              'İtalya (Corte dei Conti): L. 259/1958 uyarınca ulusal yatırım kurumu CDP ve KİT\'lerin yönetim kurullarında bizzat Sayıştay yargıcı (Magistrato Delegato) bulundurur (ancak 2020–2025 Scudo Erariale ve 2026 tazminat tavanı bu caydırıcılığı kısmen aşındırmıştır).',
+              'Polonya (NIK): PFR kalkınma fonunu (73,2 milyar PLN) ve Hazine şirketlerini denetleyerek savcılığa doğrudan suç duyuruları ve GIIF\'e AML bildirimleri yapmaktadır.'
+            ]
+          },
+          {
+            step: '4. Halka',
+            title: 'Yargı Özyönetimi & Müsadere Zinciri',
+            summary: 'Siyasi mülakata kapalı ağır yazılı sınav, yargıç ağırlıklı kurul ve uzman mali polis.',
+            detailTitle: 'Yargısal Özyönetime ve Uzman Mali Kolluğa Dayalı Müsadere Zinciri',
+            explanation: 'Yargı kurullarının yargıç ağırlıklı özyönetimi ve siyasi mülakata tamamen kapalı ağır yazılı giriş sınavları, uzman mali kolluk birimleriyle birleştiğinde finansal istihbaratın yüksek oranda mahkûmiyet ve fiili varlık müsaderesine dönüşmesini sağlar.',
+            evidence: [
+              'İtalya: CSM (20 togati / 10 laici) ve 3×7 saatlik yazılı concorso sınavı, Guardia di Finanza ve DIA ile birleşerek FATF IO.6, IO.7 ve IO.8\'in tamamında SE notu ve >7 milyar EUR nihai müsadere üretmiştir.',
+              'Kırılganlık Uyarısı: Polonya\'da 2017 sonrası KRS kriziyle müsadere oranının %0,07\'de kalması, yerleşik kurumların dahi yasama müdahaleleriyle zayıflayabildiğini gösterir.'
+            ]
+          }
+        ]
+      }
+    };
+
+    let currentChainMode = 'amp';
+    let currentChainStage = 0;
+
+    function renderChainExplorer() {
+      const modeObj = chainData[currentChainMode];
+      const nodesContainer = document.getElementById('chain-nodes');
+      const detailPanel = document.getElementById('chain-detail-panel');
+
+      const btnAmp = document.getElementById('btn-mode-amp');
+      const btnDamp = document.getElementById('btn-mode-damp');
+      if (currentChainMode === 'amp') {
+        btnAmp.className = 'px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-md bg-amber-700 text-white transition';
+        btnDamp.className = 'px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-md text-stone-700 hover:bg-stone-100 transition';
+      } else {
+        btnDamp.className = 'px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-md bg-teal-700 text-white transition';
+        btnAmp.className = 'px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-md text-stone-700 hover:bg-stone-100 transition';
+      }
+
+      nodesContainer.innerHTML = modeObj.stages.map((st, idx) => {
+        const isSelected = idx === currentChainStage;
+        const borderStyle = isSelected ? modeObj.activeBorder + ' bg-white shadow-sm' : 'border-[#E2DFD7] bg-white/80 hover:bg-white';
+        const arrow = idx < 3 ? '<span class="hidden md:inline-block text-stone-400 font-bold ml-auto">➔</span>' : '';
+        return `
+          <button type="button" data-stage="${idx}" class="chain-node-btn text-left p-4 rounded-xl border ${borderStyle} transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-2 mb-1.5">
+                <span class="px-2 py-0.5 text-[11px] font-bold rounded border ${modeObj.badgeClass}">${st.step}</span>
+                ${arrow}
+              </div>
+              <div class="font-bold text-sm text-stone-900 mb-1">${st.title}</div>
+              <p class="text-xs text-stone-600 leading-relaxed">${st.summary}</p>
+            </div>
+            <div class="mt-3 text-[11px] font-semibold ${currentChainMode === 'amp' ? 'text-amber-800' : 'text-[#1E3A5F]'}">
+              ${isSelected ? '● İnceleniyor' : '▸ Detayı Görüntüle'}
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      const activeStage = modeObj.stages[currentChainStage];
+      detailPanel.innerHTML = `
+        <div class="flex flex-wrap items-center gap-2 mb-2">
+          <span class="px-2.5 py-0.5 text-xs font-bold rounded border ${modeObj.badgeClass}">${modeObj.label} • ${activeStage.step}</span>
+        </div>
+        <h4 class="text-base sm:text-lg font-bold text-stone-900 mb-2">${activeStage.detailTitle}</h4>
+        <p class="text-sm text-stone-700 leading-relaxed mb-4">${activeStage.explanation}</p>
+        <div class="bg-[#FAF8F5] rounded-lg p-3.5 border border-[#E2DFD7]">
+          <div class="text-xs font-bold text-stone-800 uppercase tracking-wide mb-2">Ampirik Ülke Kanıtları</div>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-stone-700 list-disc pl-5">
+            ${activeStage.evidence.map(item => `<li>${item}</li>`).join('')}
+          </ul>
+        </div>
+      `;
+
+      document.querySelectorAll('.chain-node-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentChainStage = parseInt(btn.getAttribute('data-stage'), 10);
+          renderChainExplorer();
+        });
+      });
+    }
+
+    document.getElementById('btn-mode-amp').addEventListener('click', () => {
+      currentChainMode = 'amp';
+      renderChainExplorer();
+    });
+    document.getElementById('btn-mode-damp').addEventListener('click', () => {
+      currentChainMode = 'damp';
+      renderChainExplorer();
+    });
+
+    let neoChartInstance = null;
+
+    function renderNeoChart(mode) {
+      const ctx = document.getElementById('chartNeo').getContext('2d');
+      if (neoChartInstance) {
+        neoChartInstance.destroy();
+      }
+
+      const descEl = document.getElementById('neo-chart-desc');
+      const btnTs = document.getElementById('neo-view-ts');
+      const btn2025 = document.getElementById('neo-view-2025');
+
+      if (mode === 'ts') {
+        btnTs.className = 'px-2.5 py-1 rounded font-semibold bg-[#1E3A5F] text-white';
+        btn2025.className = 'px-2.5 py-1 rounded font-semibold text-stone-700';
+        descEl.textContent = 'Türkiye\'de Varlık Barışı ve kur şoku yıllarında (+%2,02 [2018], +%3,18 [2022]) sert pozitif girişler; Meksika\'da 2005–2019 kronik çıkışlarının (-%0,69 ort.) Mart 2020 anayasal af yasağı sonrası (+%0,08 ort.) durması.';
+
+        const labels = [
+          '2008 (TR Af 1)',
+          '2010 (MX Çıkış)',
+          '2016 (TR Af 3)',
+          '2017 (MX Af)',
+          '2018 (TR Şok/Af)',
+          '2020 (MX Yasak)',
+          '2021 (TR Gri Liste)',
+          '2022 (TR Af Zirve)',
+          '2023 (TR Sıkılaşma)',
+          '2024',
+          '2025'
+        ].map(l => wrapLabel(l, 14));
+
+        neoChartInstance = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels,
+            datasets: [
+              {
+                label: 'Türkiye NEO / GSYH (%)',
+                data: [0.72, 0.15, 0.62, 0.05, 2.02, -0.45, 1.19, 3.18, -0.87, -0.82, -0.42],
+                borderColor: '#B45309',
+                backgroundColor: 'rgba(180, 83, 9, 0.15)',
+                borderWidth: 2.5,
+                pointRadius: 4,
+                pointHoverRadius: 6,
+                tension: 0.25,
+                fill: true
+              },
+              {
+                label: 'Meksika NEO / GSYH (%)',
+                data: [-0.55, -2.32, -0.68, -1.03, -0.61, 0.05, 0.09, 0.06, 0.04, 0.08, 0.19],
+                borderColor: '#1E3A5F',
+                backgroundColor: 'rgba(30, 58, 95, 0.10)',
+                borderWidth: 2.5,
+                pointRadius: 4,
+                pointHoverRadius: 6,
+                tension: 0.25,
+                fill: false
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } },
+              tooltip: {
+                callbacks: {
+                  label: ctx => `${ctx.dataset.label}: ${ctx.parsed.y > 0 ? '+' : ''}${ctx.parsed.y.toFixed(2)}%`
+                }
+              }
+            },
+            scales: {
+              y: {
+                title: { display: true, text: '% GSYH', font: { size: 11 } },
+                grid: { color: '#E7E5E4' },
+                ticks: { font: { size: 11 } }
+              },
+              x: {
+                grid: { display: false },
+                ticks: { font: { size: 10 } }
+              }
+            }
+          }
+        });
+      } else {
+        btn2025.className = 'px-2.5 py-1 rounded font-semibold bg-[#1E3A5F] text-white';
+        btnTs.className = 'px-2.5 py-1 rounded font-semibold text-stone-700';
+        descEl.textContent = '2025 yılı ödemeler dengesi Net Hata ve Noksan (NEO) net bakiyeleri (Milyar USD): İtalya\'da neredeyse sıfır (-0,20 Mrd $), Meksika\'da af yasağı sonrası pozitif (+3,37 Mrd $), Polonya\'da revize istatistiksel fark (-11,23 Mrd $).';
+
+        const countries = ['Türkiye', 'Polonya (Revize)', 'İtalya', 'Arjantin', 'Meksika'].map(l => wrapLabel(l, 16));
+        const values = [-5.94, -11.23, -0.20, -4.67, 3.37];
+        const colors = values.map(v => v >= 0 ? '#1E3A5F' : '#B45309');
+
+        neoChartInstance = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: countries,
+            datasets: [{
+              label: '2025 NEO Bakiyesi (Milyar USD)',
+              data: values,
+              backgroundColor: colors,
+              borderRadius: 6
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: ctx => `2025 NEO: ${ctx.parsed.y > 0 ? '+' : ''}${ctx.parsed.y.toFixed(2)} Milyar USD`
+                }
+              }
+            },
+            scales: {
+              y: {
+                title: { display: true, text: 'Milyar USD', font: { size: 11 } },
+                grid: { color: '#E7E5E4' },
+                ticks: { font: { size: 11 } }
+              },
+              x: {
+                grid: { display: false },
+                ticks: { font: { size: 11 } }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    document.getElementById('neo-view-ts').addEventListener('click', () => renderNeoChart('ts'));
+    document.getElementById('neo-view-2025').addEventListener('click', () => renderNeoChart('2025'));
+
+    function renderStaticMacroCharts() {
+      const ctxHousing = document.getElementById('chartHousing').getContext('2d');
+      new Chart(ctxHousing, {
+        type: 'bar',
+        data: {
+          labels: ['Türkiye (G20 1.)', 'Meksika', 'Polonya', 'İtalya'].map(l => wrapLabel(l, 16)),
+          datasets: [
+            {
+              label: '2010–Haziran 2026 Değişim (%)',
+              data: [111.2, 55.5, 23.5, -24.5],
+              backgroundColor: ['#B45309', '#1E3A5F', '#475569', '#1E3A5F'],
+              borderRadius: 6
+            },
+            {
+              label: 'Dönem İçi Zirve Değişim (%)',
+              data: [163.7, 55.5, 45.8, -4.5],
+              backgroundColor: 'rgba(180, 83, 9, 0.28)',
+              borderColor: '#B45309',
+              borderWidth: 1,
+              borderRadius: 6
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } },
+            tooltip: {
+              callbacks: {
+                label: ctx => `${ctx.dataset.label}: ${ctx.parsed.y > 0 ? '+' : ''}${ctx.parsed.y.toFixed(1)}%`
+              }
+            }
+          },
+          scales: {
+            y: {
+              title: { display: true, text: 'Reel Değişim (%)', font: { size: 11 } },
+              grid: { color: '#E7E5E4' },
+              ticks: { font: { size: 11 } }
+            },
+            x: { grid: { display: false }, ticks: { font: { size: 11 } } }
+          }
+        }
+      });
+
+      const ctxShadow = document.getElementById('chartShadow').getContext('2d');
+      new Chart(ctxShadow, {
+        type: 'bar',
+        data: {
+          labels: ['Meksika', 'Türkiye', 'İtalya', 'Polonya', 'Arjantin (Yurt İçi)'].map(l => wrapLabel(l, 16)),
+          datasets: [
+            {
+              label: 'Dönem Başı / Ort. (% GSYH)',
+              data: [30.5, 29.8, 28.2, 24.4, 26.3],
+              backgroundColor: '#94A3B8',
+              borderRadius: 5
+            },
+            {
+              label: 'Son Gözlem / Reform Sonrası (% GSYH)',
+              data: [26.6, 28.8, 27.6, 19.4, 20.9],
+              backgroundColor: '#1E3A5F',
+              borderRadius: 5
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } },
+            tooltip: {
+              callbacks: {
+                label: ctx => `${ctx.dataset.label}: %${ctx.parsed.y.toFixed(1)} GSYH`
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 36,
+              title: { display: true, text: '% GSYH', font: { size: 11 } },
+              grid: { color: '#E7E5E4' },
+              ticks: { font: { size: 11 } }
+            },
+            x: { grid: { display: false }, ticks: { font: { size: 11 } } }
+          }
+        }
+      });
+
+      const ctxWjp = document.getElementById('chartWjp').getContext('2d');
+      new Chart(ctxWjp, {
+        type: 'bar',
+        data: {
+          labels: ['Polonya', 'İtalya', 'Arjantin', 'Türkiye', 'Meksika'].map(l => wrapLabel(l, 16)),
+          datasets: [
+            {
+              label: '2015 WJP Skoru',
+              data: [0.71, 0.64, null, 0.46, null],
+              backgroundColor: '#94A3B8',
+              borderRadius: 5
+            },
+            {
+              label: '2025/2026 WJP Skoru',
+              data: [0.67, 0.66, 0.54, 0.41, 0.40],
+              backgroundColor: ['#1E3A5F', '#1E3A5F', '#1E3A5F', '#B45309', '#B45309'],
+              borderRadius: 5
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } },
+            tooltip: {
+              callbacks: {
+                label: ctx => ctx.parsed.y !== null ? `${ctx.dataset.label}: ${ctx.parsed.y.toFixed(2)} / 1.00` : `${ctx.dataset.label}: Seri Dışı (Açık Hükümet: 0,56)`
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 0.85,
+              title: { display: true, text: 'WJP Endeks Skoru (0–1)', font: { size: 11 } },
+              grid: { color: '#E7E5E4' },
+              ticks: { font: { size: 11 } }
+            },
+            x: { grid: { display: false }, ticks: { font: { size: 11 } } }
+          }
+        }
+      });
+    }
+
+    const fatfCountries = [
+      {
+        id: 'it',
+        name: 'İtalya (UIF)',
+        status: 'Olağan İzleme (Regular Follow-up • Nisan 2026 MER)',
+        badgeColor: 'bg-teal-100 text-teal-900 border-teal-300',
+        tc: '36/40 C/LC (4 PC)',
+        ios: 'IO.6: SE • IO.7: SE • IO.8: SE (8/11 SE)',
+        str: '2023: 150.418 | 2024: 145.401 | 2025: 162.059 SOS',
+        funnel: [
+          { label: 'Finansal İstihbarat & SOS Entegrasyonu', pct: 92, color: 'bg-teal-600' },
+          { label: 'Guardia di Finanza & DIA Soruşturma Dönüşümü', pct: 85, color: 'bg-teal-600' },
+          { label: 'Nihai Müsadere (>7 Milyar EUR)', pct: 88, color: 'bg-teal-700' }
+        ],
+        takeaway: 'Banca d\'Italia bünyesindeki UIF bildirimleri doğrudan Guardia di Finanza ve Anti-Mafya Direktörlüğü (DIA) ile entegre çalışmakta; bağımsız aklama ve organize suç dosyalarında 7 milyar EUR üzerinde nihai müsadere ile makas kapatılmaktadır.'
+      },
+      {
+        id: 'tr',
+        name: 'Türkiye (MASAK)',
+        status: 'Artırılmış İzleme (Eylül 2026 MER • Gri Liste Çıkışı: Haz 2024)',
+        badgeColor: 'bg-amber-100 text-amber-900 border-amber-300',
+        tc: '38/40 C/LC (2 PC)',
+        ios: 'IO.6: SE (2019\'da ME) • IO.7: ME • IO.8: ME',
+        str: '2023: 601.555 | 2024: 558.595 | 2025: 464.010 ŞİB',
+        funnel: [
+          { label: 'MASAK Analiz & İstihbarat (IO.6: SE, %71 analiz)', pct: 85, color: 'bg-teal-600' },
+          { label: 'Kovuşturma & Dava Yükü (7.248 derdest, 6.085 mahkûmiyet)', pct: 52, color: 'bg-amber-600' },
+          { label: 'Nihai Varlık Müsaderesi (IO.8: ME)', pct: 35, color: 'bg-amber-700' }
+        ],
+        takeaway: '300\'den fazla veri tabanına erişimle IO.6 notu SE\'ye yükseltilmiş ve önleyici dondurma yaygınlaşmıştır; ancak 7.248 derdest kovuşturma ve 6.085 mahkûmiyet dosyası yığılması ile tüzel kişi yaptırımlarındaki eksiklikler nihai müsadereyi mütevazı düzeyde tutmaktadır.'
+      },
+      {
+        id: 'pl',
+        name: 'Polonya (GIIF)',
+        status: 'MONEYVAL 5. Tur MER (Şubat 2022 / 2024 FUR • Gri Liste Yok)',
+        badgeColor: 'bg-stone-200 text-stone-800 border-stone-300',
+        tc: 'Özel Sektör Önlemleri: SE (MONEYVAL)',
+        ios: 'Dönüşüm ve Müsadere Politikası Zayıf',
+        str: '2023: 3.443 analitik süreç → Savcılığa 473 AML ihbarı (9,61 Mrd PLN)',
+        funnel: [
+          { label: 'Özel Sektör & GIIF Analitik İhbarları', pct: 75, color: 'bg-[#1E3A5F]' },
+          { label: 'Kolluk Soruşturması (Özel AML birimi eksik)', pct: 30, color: 'bg-amber-600' },
+          { label: 'Nihai Müsadere (11,5 Mn PLN = Suç Gelirinin %0,07\'si)', pct: 5, color: 'bg-red-700' }
+        ],
+        takeaway: 'GIIF 9,61 milyar PLN varlığı kapsayan 473 savcılık ihbarı üretse de, kollukta özel AML görevlendirmesi olmaması ve sınır nakit yakalamalarında bakiye iadesi nedeniyle müsadere tahmini suç gelirinin yalnızca %0,07\'sinde kalmıştır.'
+      },
+      {
+        id: 'ar',
+        name: 'Arjantin (UIF)',
+        status: 'Artırılmış İzleme (Aralık 2024 FATF/GAFILAT MER)',
+        badgeColor: 'bg-amber-100 text-amber-900 border-amber-300',
+        tc: '27/40 C/LC (12 PC, 1 NC)',
+        ios: 'IO.6: ME • IO.7: ME • IO.8: ME (IO.11: LE)',
+        str: '2019–2024 Yıllık Ort. ~66.000 ROS (%98 Finansal Sektör)',
+        funnel: [
+          { label: 'Finansal Sektör ROS (%98 banka; DNFBP ~%0)', pct: 60, color: 'bg-[#1E3A5F]' },
+          { label: 'Mahkûmiyet Oranı (5 yılda yalnızca 91 mahkûmiyet)', pct: 22, color: 'bg-amber-600' },
+          { label: 'Nihai & Sınır Ötesi Müsadere', pct: 20, color: 'bg-amber-700' }
+        ],
+        takeaway: 'Bildirimlerin %98\'i bankalardan gelmekte; gayrimenkul geliştiricileri, sanal varlıklar ve avukatlarda bildirim sıfıra yakın seyretmektedir. Beş yılda yalnızca 91 aklama mahkûmiyeti ve düşük sınır ötesi varlık geri kazanımı kaydedilmiştir.'
+      },
+      {
+        id: 'mx',
+        name: 'Meksika (UIF)',
+        status: 'Artırılmış İzleme (2018 MER / 2023 FUR)',
+        badgeColor: 'bg-red-100 text-red-900 border-red-300',
+        tc: '34/40 C/LC (2023 FUR)',
+        ios: 'IO.6: ME • IO.7: LE (Düşük) • IO.8: LE (Düşük)',
+        str: '2022: 321.635 Olağandışı İşlem Raporu (ROI)',
+        funnel: [
+          { label: 'UIF Bildirim & İdari Blokaj (84.085 hesap)', pct: 78, color: 'bg-[#1E3A5F]' },
+          { label: 'Mahkeme Süreci (~%87 bloke fon serbest bırakıldı)', pct: 13, color: 'bg-red-600' },
+          { label: 'Nihai Yasal Aktarım (2024\'te %6,6 / 270 Mn MXN)', pct: 7, color: 'bg-red-800' }
+        ],
+        takeaway: 'UIF 2014–2024 arasında 84.085 hesabı bloke etmesine karşın FGR\'nin soruşturma eksikliği ve yargı kararlarıyla fonların ~%87\'si serbest bırakılmış; sistematik müsadere mekanizması kurulamamıştır.'
+      }
+    ];
+
+    let activeFatfId = 'it';
+
+    function renderFatfSection() {
+      const tabsEl = document.getElementById('fatf-country-tabs');
+      const cardEl = document.getElementById('fatf-detail-card');
+
+      tabsEl.innerHTML = fatfCountries.map(c => {
+        const active = c.id === activeFatfId;
+        return `<button type="button" data-fid="${c.id}" class="fatf-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${active ? 'bg-[#1E3A5F] text-white border-[#1E3A5F]' : 'bg-white text-stone-700 border-stone-300 hover:bg-stone-100'}">${c.name}</button>`;
+      }).join('');
+
+      const country = fatfCountries.find(c => c.id === activeFatfId);
+      cardEl.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2DFD7] pb-3">
+          <div>
+            <h4 class="text-lg font-bold text-stone-900">${country.name}</h4>
+            <p class="text-xs text-stone-500">${country.status}</p>
+          </div>
+          <span class="px-2.5 py-1 text-xs font-bold rounded border ${country.badgeColor}">${country.tc}</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div class="p-2.5 rounded-lg bg-[#FAF8F5] border border-[#E2DFD7]">
+            <span class="text-stone-500 block">Temel IO Notları</span>
+            <strong class="text-stone-900">${country.ios}</strong>
+          </div>
+          <div class="p-2.5 rounded-lg bg-[#FAF8F5] border border-[#E2DFD7]">
+            <span class="text-stone-500 block">Şüpheli İşlem Bildirimi (STR)</span>
+            <strong class="text-stone-900">${country.str}</strong>
+          </div>
+        </div>
+        <div class="space-y-2.5">
+          <div class="text-xs font-bold text-stone-700 uppercase tracking-wide">İstihbarattan Müsadereye Dönüşüm Göstergesi</div>
+          ${country.funnel.map(f => `
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="font-medium text-stone-700">${f.label}</span>
+                <span class="font-bold text-stone-900">%${f.pct}</span>
+              </div>
+              <div class="w-full h-2.5 bg-stone-200 rounded-full overflow-hidden">
+                <div class="h-full ${f.color} rounded-full transition-all duration-500" style="width: ${f.pct}%"></div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+        <p class="text-xs sm:text-sm text-stone-700 bg-[#FAF8F5] p-3.5 rounded-lg border border-[#E2DFD7] leading-relaxed">
+          ${country.takeaway}
+        </p>
+      `;
+
+      document.querySelectorAll('.fatf-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeFatfId = btn.getAttribute('data-fid');
+          renderFatfSection();
+        });
+      });
+    }
+
+    function renderFatfChart() {
+      const ctx = document.getElementById('chartFatf').getContext('2d');
+      new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['İtalya (2026 MER)', 'Türkiye (2026 MER)', 'Arjantin (2024 MER)', 'Meksika (2018/23)'].map(l => wrapLabel(l, 16)),
+          datasets: [
+            {
+              label: 'IO.6 (Mali İstihbarat)',
+              data: [3, 3, 2, 2],
+              backgroundColor: '#1E3A5F',
+              borderRadius: 4
+            },
+            {
+              label: 'IO.7 (AML Kovuşturma)',
+              data: [3, 2, 2, 1],
+              backgroundColor: '#1E3A5F',
+              borderRadius: 4
+            },
+            {
+              label: 'IO.8 (Müsadere)',
+              data: [3, 2, 2, 1],
+              backgroundColor: '#B45309',
+              borderRadius: 4
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } },
+            tooltip: {
+              callbacks: {
+                label: ctx => {
+                  const map = { 3: 'SE (Önemli Ölçüde Etkili)', 2: 'ME (Orta Düzeyde Etkili)', 1: 'LE (Düşük Etkili)' };
+                  return `${ctx.dataset.label}: ${map[ctx.parsed.y]}`;
+                }
+              }
+            }
+          },
+          scales: {
+            y: {
+              min: 0,
+              max: 3.4,
+              ticks: {
+                stepSize: 1,
+                font: { size: 11 },
+                callback: v => ({ 1: 'LE (1)', 2: 'ME (2)', 3: 'SE (3)' }[v] || '')
+              },
+              grid: { color: '#E7E5E4' }
+            },
+            x: { grid: { display: false }, ticks: { font: { size: 11 } } }
+          }
+        }
+      });
+    }
+
+    const pillarTemplates = {
+      'pillar-1': `
+        <div class="space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-[#f4f7fb]/70 border border-[#d6e2f0]">
+              <div class="text-xs font-bold text-teal-900 uppercase mb-1">Anayasal Fren Örnekleri: Polonya &amp; Meksika</div>
+              <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
+                <strong>Polonya:</strong> 2022 <em>Polski Ład</em> (%8 gelir / %2 yurt dışı varlık) geçiş affı, Cumhurbaşkanı tarafından Anayasa m.84 (vergi eşitliği) ve kamu görevlilerinin dışlanmaması gerekçesiyle Anayasa Mahkemesi'ne (K 4/22) taşındı ve Haziran 2022'de yürürlüğe girmeden iptal edildi.<br>
+                <strong>Meksika:</strong> 2005–2017 arası 4 sermaye geri getirme kararnamesinin (2017'de 385,5 Mrd MXN dönüş) ardından <strong>7 Mart 2020 Anayasa m.28 reformuyla</strong> vergi afları anayasal olarak yasaklandı.
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200">
+              <div class="text-xs font-bold text-amber-900 uppercase mb-1">Ahlaki Tehlike &amp; CRS Koşulu: Türkiye &amp; Arjantin</div>
+              <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
+                <strong>Türkiye:</strong> 2008–2023 arasında 7 Varlık Barışı (+2026'da 7582 s. Kanun ile 8.'si) ve 5 matrah artırımlı yapılandırma çıkarıldı; %0–%3 oran ve <em>"hiçbir suretle vergi incelemesi yapılmaz"</em> kalkanı uygulandı.<br>
+                <strong>Arjantin:</strong> 4 federal <em>Blanqueo</em> içinde yalnızca OECD CRS ve otomatik bilgi paylaşımıyla eş zamanlı yürütülen 2016 <em>Sinceramiento Fiscal</em> (117 Mrd $, %21 GSYH) kalıcı taban genişlemesi sağladı; 2024 Ley 27.743 (35,62 Mrd $) ≤100 bin $ için %0 oran uyguladı.
+              </p>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto rounded-xl border border-[#E2DFD7]">
+            <table class="min-w-full divide-y divide-stone-200 text-xs sm:text-sm">
+              <thead class="bg-[#F3EFEA] text-stone-900">
+                <tr>
+                  <th class="px-4 py-3 text-left font-bold">Hukuki Tasarım Boyutu</th>
+                  <th class="px-4 py-3 text-left font-bold">İtalya: Scudo Fiscale (2009)</th>
+                  <th class="px-4 py-3 text-left font-bold">İtalya: Voluntary Disclosure (2014–17)</th>
+                  <th class="px-4 py-3 text-left font-bold">Arjantin: Blanqueo (2016 &amp; 2024)</th>
+                  <th class="px-4 py-3 text-left font-bold">Türkiye: Varlık Barışı (2008–2023)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-stone-200 bg-white">
+                <tr>
+                  <td class="px-4 py-3 font-semibold text-stone-800">Mükellef Kimliği &amp; Şeffaflık</td>
+                  <td class="px-4 py-3 text-stone-700">Vergi idaresine karşı <strong>tam anonimlik</strong> (aracı kurum üzerinden ödeme).</td>
+                  <td class="px-4 py-3 text-teal-900 font-medium"><strong>Tam şeffaflık</strong>; tüm banka belgeleri ve mali müşavir raporu sunulur.</td>
+                  <td class="px-4 py-3 text-stone-700">AFIP/ARCA'ya <strong>tam kimlik ve varlık beyanı</strong>; 2024'te 2038'e dek yeni af yasağı.</td>
+                  <td class="px-4 py-3 text-amber-900 font-medium">Yurt dışı varlıklar vergi dairesine bildirilmeksizin <strong>banka/aracı kuruma bildirimle</strong> girer.</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-semibold text-stone-800">Mali Yük / Vergi Oranı</td>
+                  <td class="px-4 py-3 text-stone-700">Beyan edilen varlık üzerinden <strong>%5–%7</strong> tek seferlik ikame vergi.</td>
+                  <td class="px-4 py-3 text-teal-900 font-medium">Af oranı yok; geçmiş yıllar <strong>vergi asıllarının tamamı</strong> + indirimli ceza.</td>
+                  <td class="px-4 py-3 text-stone-700">2016: 9,5 Mrd $ tahsilat; 2024: ≤100 bin $ (veya CERA) <strong>%0</strong>, aşan kısım %5–%15.</td>
+                  <td class="px-4 py-3 text-amber-900 font-medium">Çoğunlukla <strong>%0–%2</strong>; 2022'de %1–%3 (1 yıl elde tutmada <strong>%0</strong> / iade).</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-semibold text-stone-800">Kapsam Dışı Tutulanlar</td>
+                  <td class="px-4 py-3 text-stone-700">Aktif inceleme/soruşturma altındakiler hariç.</td>
+                  <td class="px-4 py-3 text-stone-700">Aktif vergi incelemesi veya ceza kovuşturması başlamış olanlar hariç.</td>
+                  <td class="px-4 py-3 text-stone-700">Müflisler ve kesinleşmiş vergi/gümrük suçu hükümlüleri <strong>açıkça kapsam dışı</strong>.</td>
+                  <td class="px-4 py-3 text-stone-700">Özel bir suçlu/görevli dışlama listesi yok; mükellef olmayanlar da başvurabilir.</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-semibold text-stone-800">AML / Cezai Koruma</td>
+                  <td class="px-4 py-3 text-stone-700">MEF kararıyla aracı kurumların AML/SOS yükümlülüğü tamdır.</td>
+                  <td class="px-4 py-3 text-teal-900 font-medium"><strong>Sıfır AML muafiyeti</strong> + L. 186/2014 ile <strong>öz-aklama (autoriciclaggio)</strong> suçu.</td>
+                  <td class="px-4 py-3 text-stone-700"><strong>Ley 25.246 (AML/UIF) muafiyeti yoktur</strong>; kurumlar arası bilgi paylaşımı açık.</td>
+                  <td class="px-4 py-3 text-amber-900 font-medium"><strong>Tam vergi incelemesi ve tarhiyat yasağı</strong>; vergi kaynak denetimi kapalı.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `,
+      'pillar-2': `
+        <div class="space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl bg-[#FAF8F5] border border-[#E2DFD7]">
+              <div class="text-xs font-bold text-[#1E3A5F] uppercase mb-1">Yargısal Mahkeme Modeli</div>
+              <h4 class="font-bold text-stone-900 text-sm mb-2">İtalya (Corte dei Conti) &amp; Türkiye (Sayıştay)</h4>
+              <p class="text-xs text-stone-700 leading-relaxed">
+                <strong>İtalya:</strong> Kurum içi bağımsız <em>Procura Contabile</em> kamu zararı davası açar; L. 259/1958 ile CDP ve KİT yönetim kurullarında yargıç bulunur (ancak 2020–2025 <em>Scudo Erariale</em> ve Ocak 2026 L. 1/2026 %30 / 2× maaş tavanı getirdi).<br>
+                <strong>Türkiye:</strong> Kusur şartı olmaksızın kesin tazmin ilamı ve savcılığa doğrudan ihbar vardır; ancak ~390 Mrd $ aktifli <strong>TVF 2016–2025 arası denetim dışı tutuldu</strong> (5 Aralık 2025 AYM K:2025/133 ile iptal).
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-[#FAF8F5] border border-[#E2DFD7]">
+              <div class="text-xs font-bold text-[#1E3A5F] uppercase mb-1">Parlamenter Denetim Modeli</div>
+              <h4 class="font-bold text-stone-900 text-sm mb-2">Polonya (NIK) &amp; Arjantin (AGN)</h4>
+              <p class="text-xs text-stone-700 leading-relaxed">
+                <strong>Polonya (NIK):</strong> Tazmin ilamı yoktur ancak çok aktif savcılık suç duyuruları ve GIIF bildirimleri yapar; Hazine şirketlerini ve 73,2 Mrd PLN pandemi fonu yöneten <strong>PFR</strong>'yi (davalara rağmen) denetler.<br>
+                <strong>Arjantin (AGN):</strong> Emeklilik fonu FGS'yi denetler ve suç duyurusu yapabilir; fakat %51 devlet paylı <strong>YPF S.A.</strong> özel hukuk A.Ş. statüsüyle AGN denetimine direnç göstermiştir.
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-[#FAF8F5] border border-[#E2DFD7]">
+              <div class="text-xs font-bold text-amber-800 uppercase mb-1">İdari Sevkli Hibrit Model</div>
+              <h4 class="font-bold text-stone-900 text-sm mb-2">Meksika (ASF • Anayasa m.79)</h4>
+              <p class="text-xs text-stone-700 leading-relaxed">
+                <strong>Pemex, CFE</strong> ve kamu tröstlerini doğrudan denetler. 2016'ya dek doğrudan tazmin yetkisi (FRR: 4.787 işlem) varken, 2016 reformu sonrasında yalnızca gözlem ve idari/cezai sevk yetkisi kalması ağır bir yaptırım darboğazı yaratmıştır.
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-[#FAF8F5] p-5 rounded-xl border border-[#E2DFD7]">
+            <h4 class="text-sm font-bold text-stone-900 mb-1">Ampirik Darboğaz Örneği: Meksika ASF Yaptırım Hunisi (2019–2024 Kamu Hesapları)</h4>
+            <p class="text-xs text-stone-600 mb-4">Doğrudan tazmin yetkisinin kaldırılması sonrası tespit edilen bulguların %94,9'u idari veya cezai yaptırıma dönüşmeden erimektedir.</p>
+            <div class="space-y-3">
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1">
+                  <span>1. Düzenlenen Gözlem Raporu (Pliegos de Observaciones)</span>
+                  <span>11.509 Rapor (%100)</span>
+                </div>
+                <div class="w-full h-3 bg-stone-200 rounded-full overflow-hidden"><div class="h-full bg-[#1E3A5F]" style="width: 100%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1">
+                  <span>2. Muhtemel İdari Sorumluluk Raporu (IPRA)</span>
+                  <span>586 Rapor (%5,09)</span>
+                </div>
+                <div class="w-full h-3 bg-stone-200 rounded-full overflow-hidden"><div class="h-full bg-amber-600" style="width: 5.09%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1">
+                  <span>3. Başsavcılığa (FGR) Yapılan Cezai Suç Duyurusu (Denuncias de Hechos)</span>
+                  <span>61 Suç Duyurusu (%0,53)</span>
+                </div>
+                <div class="w-full h-3 bg-stone-200 rounded-full overflow-hidden"><div class="h-full bg-red-700" style="width: 1.5%"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `,
+      'pillar-3': `
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="p-5 rounded-xl bg-[#FAF8F5] border border-teal-300 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-bold text-stone-900">İtalya (CSM)</span>
+                <span class="px-2 py-0.5 text-[11px] font-bold rounded bg-teal-100 text-teal-900">Güçlü Özyönetim</span>
+              </div>
+              <p class="text-xs text-stone-700 leading-relaxed mb-3">
+                <strong>Kurul (33 Üye):</strong> 3 doğal üye + <strong>20 yargıçlarca seçilen (togati)</strong> + 10 Parlamento'ca seçilen (laici).<br>
+                <strong>Giriş Sınavı:</strong> 3×7 saatlik sert teorik yazılı sınav (her birinde ≥12/20 barajı) + kamuya açık sözlü (≥108 puan). <strong>Siyasi mülakat yok (%0).</strong>
+              </p>
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px] font-semibold text-teal-900 mb-1"><span>Objektif Yazılı/Sözlü Liyakat</span><span>%100</span></div>
+              <div class="w-full h-2 bg-stone-200 rounded-full"><div class="h-full bg-teal-700 rounded-full" style="width: 100%"></div></div>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-xl bg-[#FAF8F5] border border-stone-300 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-bold text-stone-900">Polonya (KRS &amp; KSSiP)</span>
+                <span class="px-2 py-0.5 text-[11px] font-bold rounded bg-amber-100 text-amber-900">Hibrit Gerilim</span>
+              </div>
+              <p class="text-xs text-stone-700 leading-relaxed mb-3">
+                <strong>Kurul (25 Üye):</strong> 2017 reformuyla 15 yargıç üye seçimi Sejm'e devredildi (<strong>23/25 siyasi seçim</strong>; AİHM/ABAD krizi).<br>
+                <strong>Giriş Sınavı:</strong> KSSiP 36 ay eğitim sonunda 2 günlük yazılı karar yazımı ve 7 dalda sözlü vaka (≥%60 baraj; sübjektif mülakat yok, ancak atama/terfide KRS takdiri var).
+              </p>
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px] font-semibold text-stone-700 mb-1"><span>Giriş Sınavı Liyakati vs. Kurul Siyasallaşması</span><span>Yüksek / Riskli</span></div>
+              <div class="w-full h-2 bg-stone-200 rounded-full"><div class="h-full bg-[#1E3A5F] rounded-full" style="width: 75%"></div></div>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-xl bg-[#FAF8F5] border border-amber-300 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-bold text-stone-900">Türkiye (HSK)</span>
+                <span class="px-2 py-0.5 text-[11px] font-bold rounded bg-amber-100 text-amber-900">Eleme Barajlı Mülakat</span>
+              </div>
+              <p class="text-xs text-stone-700 leading-relaxed mb-3">
+                <strong>Kurul (13 Üye):</strong> 2017 Anayasa m.159 ile kürsü hâkimi seçimi kaldırıldı; Adalet Bakanı, Müsteşar, 4 Cumhurbaşkanı ve 7 TBMM seçimi.<br>
+                <strong>Giriş Sınavı:</strong> HMGS ön şartı sonrası <strong>%70 yazılı + %30 mülakat</strong>; ancak mülakatta <strong>70 puan bağımsız eleme barajı</strong> yazılı birincisini dahi eleyebilir.
+              </p>
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px] font-semibold text-amber-900 mb-1"><span>Yazılı Ağırlık (%70) + Mülakat Eleme Yetkisi</span><span>%70 / %30*</span></div>
+              <div class="w-full h-2 bg-stone-200 rounded-full"><div class="h-full bg-amber-600 rounded-full" style="width: 70%"></div></div>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-xl bg-[#FAF8F5] border border-amber-300 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-bold text-stone-900">Arjantin (Consejo)</span>
+                <span class="px-2 py-0.5 text-[11px] font-bold rounded bg-amber-100 text-amber-900">Sıra Değiştiren Mülakat</span>
+              </div>
+              <p class="text-xs text-stone-700 leading-relaxed mb-3">
+                <strong>Kurul (20 Üye):</strong> CSJN Başkanı, 4 hâkim, 8 parlamenter, 4 avukat, 1 yürütme, 2 akademisyen; atama 4–6 yıl sürer.<br>
+                <strong>Giriş Sınavı:</strong> Özgeçmiş (max 100) + yazılı/sözlü (≥100 baraj), ancak <strong>kişisel mülakat</strong> üst tavan olmaksızın liyakat sırasını değiştirebilir.
+              </p>
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px] font-semibold text-amber-900 mb-1"><span>Sınav Sonrası Sınırsız Mülakat Etkisi</span><span>Değişken</span></div>
+              <div class="w-full h-2 bg-stone-200 rounded-full"><div class="h-full bg-amber-600 rounded-full" style="width: 60%"></div></div>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-xl bg-[#FAF8F5] border border-red-300 flex flex-col justify-between md:col-span-2 lg:col-span-2">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-bold text-stone-900">Meksika (CJF → Eylül 2024 Reformu: OAJ &amp; TDJ)</span>
+                <span class="px-2 py-0.5 text-[11px] font-bold rounded bg-red-100 text-red-900">%0 Yazılı Sınav • Kura &amp; Halk Seçimi</span>
+              </div>
+              <p class="text-xs text-stone-700 leading-relaxed mb-3">
+                <strong>Kurul &amp; Disiplin:</strong> 16 Eylül 2024 Anayasa Reformu ile CJF kapatıldı; idare 5 üyeli OAJ'ye, yargıç görevden alma yetkisi halkça seçilen 5 üyeli Disiplin Mahkemesi'ne (TDJ) verildi.<br>
+                <strong>Giriş Usulü:</strong> Kariyer yazılı sınavları (<em>carrera judicial</em>) <strong>tamamen kaldırıldı (%0 yazılı sınav)</strong>; ~1.600–1.800 federal yargıcın tamamı komite ön elemesi + <strong>kura</strong> + doğrudan <strong>halk seçimine</strong> bağlandı.
+              </p>
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px] font-semibold text-red-900 mb-1"><span>Objektif Yazılı Kariyer Sınavı Payı (2024 Sonrası)</span><span>%0</span></div>
+              <div class="w-full h-2 bg-stone-200 rounded-full"><div class="h-full bg-red-700 rounded-full" style="width: 4%"></div></div>
+            </div>
+          </div>
+        </div>
+      `
+    };
+
+    function renderPillarTab(pillarId) {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        if (btn.getAttribute('data-pillar') === pillarId) {
+          btn.className = 'tab-btn active px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold border border-[#1E3A5F] transition';
+        } else {
+          btn.className = 'tab-btn px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold border border-stone-300 text-stone-700 hover:bg-stone-100 transition';
+        }
+      });
+      document.getElementById('pillar-content-area').innerHTML = pillarTemplates[pillarId];
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => renderPillarTab(btn.getAttribute('data-pillar')));
+    });
+
+    const matrixCountries = [
+      { key: 'tr', label: 'Türkiye' },
+      { key: 'pl', label: 'Polonya' },
+      { key: 'it', label: 'İtalya' },
+      { key: 'ar', label: 'Arjantin' },
+      { key: 'mx', label: 'Meksika' }
+    ];
+
+    const matrixRows = [
+      {
+        id: 'axis1',
+        axisTitle: '1. Vergi ve Varlık Barışı Sıklığı, Oranı ve AML İstisnası',
+        tr: '7 Varlık Barışı (5811, 6486, 6736, 7143, 7186, 7256, 7417; +Mayıs/Haz 2026 7582 ile 8.\'si) + 7 borç yapılandırma kanunu (beşinde matrah artırımı). Oran: %0–%5 (çoğunlukla %0–%2; 2022\'de %1–%3, 1 yıl elde tutmada %0). Tam vergi incelemesi ve tarhiyat kalkanı; açık MASAK muafiyeti yok ancak vergi kaynak denetimi kapalı.',
+        pl: '0 uygulanan genel af. 2022 Polski Ład (%8 gelir / %2 yurt dışı varlık) geçiş affı Cumhurbaşkanı\'nın Anayasa m.84 (vergi eşitliği) ve kamu görevlilerinin dışlanmaması itirazıyla AYM\'ye (K 4/22) taşındı ve Haziran 2022\'de yürürlüğe girmeden iptal edildi.',
+        it: '3 Yurt Dışı Varlık Programı: 2009–2010 Scudo Fiscale Ter (%5–%7 ikame vergi; tam anonimlik) -> 2014–2017 Voluntary Disclosure I & II (tam vergi aslı + indirimli ceza; tam şeffaflık). Sıfır AML muafiyeti + L. 186/2014 ile öz-aklama (autoriciclaggio) suçu.',
+        ar: '4 Federal Blanqueo (2009, 2013–15, 2016–17 Ley 27.260, 2024–25 Ley 27.743). 2016\'da CRS ile eş zamanlı 117 Mrd $ (%21 GSYH) beyan ve 9,5 Mrd $ tahsilat; 2024\'te ≤100 bin $ (veya CERA) %0, aşan kısımda %5–%15 oranla 35,62 Mrd $ beyan. Ley 25.246 (AML/UIF) muafiyeti yok.',
+        mx: '4 Sermaye Geri Getirme Kararnamesi (2005, 2009 [%4–%7], 2016, 2017 [%8 düz ISR, 2 yıl yatırım; 385,5 Mrd MXN dönüş]) + ~1,09 trilyon MXN idari terkin. 7 Mart 2020 Anayasa m.28 reformuyla vergi afları anayasal olarak yasaklandı.'
+      },
+      {
+        id: 'axis2',
+        axisTitle: '2. Yüksek Denetim Kurumu (SAI) Yetkisi',
+        tr: 'Sayıştay (6085 s. Kanun): Savcılığa doğrudan ihbar + kusur şartı aranmaksızın kesin tazmin ilamı. KİT\'leri denetler; ancak Türkiye Varlık Fonu (TVF, ~390 Mrd $ aktif) 2016–2025 arası denetim dışı tutuldu (AYM K:2025/133 kararıyla 5 Aralık 2025\'te iptal edildi).',
+        pl: 'NIK: Tazmin hükmü yok (yargısal değil); savcılığa doğrudan ve çok aktif suç duyurusu + GIIF\'e şüpheli işlem bildirimi. Hazine şirketlerini ve bütçe dışı fon kullanan Polski Fundusz Rozwoju (PFR, 73,2 Mrd PLN) kalkınma fonunu denetler.',
+        it: 'Corte dei Conti: Kurum içi bağımsız Mali Savcılık (Procura Contabile) doğrudan kamu zararı davası açar, yargı daireleri tazmin hükmü verir. L. 259/1958 ile CDP ve KİT yönetim kurullarında yargıç bulunur. 2020–2025 Scudo Erariale ve Ocak 2026 L. 1/2026 (%30 ve 2× maaş tavanı) sorumluluğu sınırladı.',
+        ar: 'AGN (Ley 24.156): Tazmin hükmü yok; cezai suç duyuruları (denuncias penales) yapabilir. Emeklilik fonu FGS\'yi denetler; ancak %51 devlet paylı YPF S.A. özel hukuk A.Ş. statüsüyle AGN denetimine direnç göstermiştir.',
+        mx: 'ASF (Anayasa m.79): Pemex, CFE ve kamu tröstlerini doğrudan denetler. 2016\'ya dek doğrudan tazmin (FRR: 4.787 işlem); sonrasında dolaylı: 2019–2024 hesaplarında 11.509 Gözlem Raporundan yalnızca 586 IPRA (%5,09) ve Başsavcılığa 61 suç duyurusu (%0,53).'
+      },
+      {
+        id: 'axis3',
+        axisTitle: '3. Yargı Kurulları ve Mesleğe Giriş Kuralları',
+        tr: 'HSK (2017 Anayasa m.159): 13 üye (Adalet Bakanı, Müsteşar, 4 Cumhurbaşkanı, 7 TBMM; kürsü hâkimi seçimi kaldırıldı). HMGS sonrası %70 yazılı + %30 mülakat; ancak mülakatta 70 puan bağımsız eleme barajı yazılı birincisini dahi eleyebilir.',
+        pl: 'KRS & KSSiP: 25 üyeli KRS\'de 2017 reformuyla 23/25 üye siyasi seçimle belirlenir hale geldi (AİHM/ABAD krizi). KSSiP 36 ay eğitim sonunda 2 günlük yazılı karar yazımı ve 7 dalda sözlü vaka sınavı (≥%60 baraj; sübjektif mülakat yok, atama/terfide KRS takdiri var).',
+        it: 'CSM (Anayasa m.104 & L. 71/2022): 33 üye (3 doğal, 20 yargıçlarca seçilen togati, 10 Parlamento\'ca seçilen laici). 3×7 saatlik sert yazılı teorik sınav (≥12/20 baraj) + çok dallı sözlü (≥108 puan) + 2024 psiko-yetkinlik testi; siyasi mülakat yok.',
+        ar: 'Consejo de la Magistratura: 20 üyeli karma yapı (CSJN Başkanı, 4 hâkim, 8 parlamenter, 4 avukat, 1 yürütme, 2 akademisyen); atama 4–6 yıl sürer. Özgeçmiş (max 100) + yazılı/sözlü (≥100 baraj), ancak kişisel mülakat üst tavan olmaksızın başarı sırasını değiştirebilir.',
+        mx: 'CJF -> Eylül 2024 Anayasa Reformu (OAJ & TDJ): CJF kapatıldı; idare OAJ\'ye, disiplin halkça seçilen TDJ\'ye verildi; tüm federal yargıçlar (~1.600–1.800) halk seçimine bağlandı. Yazılı kariyer sınavları kaldırıldı (%0 yazılı sınav); komite ön elemesi + kura + genel seçim getirildi.'
+      },
+      {
+        id: 'axis4',
+        axisTitle: '4. FATF Statüsü ve AML Uygulama İstatistikleri',
+        tr: 'FATF Üyesi (MASAK): Ekim 2021–Haziran 2024 Gri Liste; Eylül 2026 MER sonrası Enhanced Follow-up (38/40 C/LC). IO.6: SE (2019\'da ME), IO.7: ME, IO.8: ME. ŞİB: 601.555 (2023), 558.595 (2024), 464.010 (2025). >10.000 kovuşturma ama 7.248 derdest dava ve 6.085 mahkûmiyet yığılması; nihai müsadere mütevazı.',
+        pl: 'MONEYVAL Üyesi (GIIF): Şubat 2022 5. Tur MER (2024 FUR); gri liste yok. Özel sektör önlemleri SE; GIIF analizlerinin soruşturmaya dönüşümü zayıf. 2023\'te 3.443 analitik süreç, savcılığa 473 AML ihbarı (9,61 Mrd PLN). Müsadere (11,5 Mn PLN) tahmini suç gelirinin %0,07\'si.',
+        it: 'FATF Üyesi (UIF - Banca d\'Italia): Nisan 2026 MER\'de Regular Follow-up (36/40 C/LC); 8/11 IO\'da SE (IO.6: SE, IO.7: SE, IO.8: SE). SOS: 150.418 (2023), 145.401 (2024), 162.059 (2025); Guardia di Finanza ve DIA ile entegre. Değerlendirme döneminde >7 milyar EUR nihai müsadere.',
+        ar: 'FATF & GAFILAT Üyesi (UIF): Aralık 2024 MER sonrası Enhanced Follow-up (27/40 C/LC). IO.6: ME, IO.7: ME, IO.8: ME (IO.11: LE). Yıllık ort. ~66.000 ROS (%98\'i finansal sektör; emlak/kripto/avukat ~%0). 5 yılda yalnızca 91 mahkûmiyet; müsadere mütevazı.',
+        mx: 'FATF & GAFILAT Üyesi (UIF): 2018 MER sonrası Enhanced Follow-up (2023 FUR: 34/40 C/LC). IO.6: ME, IO.7: LE (Düşük), IO.8: LE (Düşük). 2022\'de 321.635 ROI. 2014–2024 arası 84.085 hesap bloke edildi, ancak mahkemeler fonların ~%87\'sini serbest bıraktı; sistematik müsadere yok.'
+      },
+      {
+        id: 'axis5',
+        axisTitle: '5. Makro Sonuçlar (2005–2025)',
+        tr: 'NEO/GSYH: En yüksek oynaklık (mutlak ort. %0,93, std. %1,19); 2018: +%2,02, 2022: +%3,18 (+28,82 Mrd $), 2024: -%0,82, 2025: -%0,42 (-5,94 Mrd $). Kayıt dışı: %29,8 -> ~%28,8 (2020 şokunda +3,14 puan). Reel konut (2010–Haz 2026): +%111,2 (G20 1.\'si; Haz 2023 zirvesi +%163,7). WJP: 0,46 (2015) -> 0,41 (2025, 117/143).',
+        pl: 'NEO/GSYH: NBP revizyonuyla -%4,4\'ten -%2,3\'e geriledi; 2024: -11,06 Mrd $, 2025: -11,23 Mrd $. Kayıt dışı: 1991–2017 ort. %24,4 (%29,9\'dan %19,4\'e düşüş). Reel konut: +%23,5 (2015 sonrası +%45,8). WJP: 0,71 (2015, 21/102) -> 0,66 (2025) / 0,67 (2026, 32/143).',
+        it: 'NEO/GSYH: Çok düşük bakiye; 2025\'te yalnızca -200,6 milyon USD. Kayıt dışı: %25,6–%28,2 bandı (son gözlem %27,6). Reel konut (2010–Haz 2026): -%24,5 (kalıcı reel gerileme). WJP: 0,64 (2015) -> 0,66 (2025, 34/143).',
+        ar: 'NEO/GSYH: Kambiyo kısıtlamaları altında negatif sızıntı; 2025\'te -4,67 Mrd $ (~-%0,7 GSYH). Kayıt dışı: Yurt içi MIMIC 2005 %26,3 -> 2017 %20,9 (offshore gizli servet %21 GSYH). Konut (CABA $/m²): 2018 ~2.800 $ zirve -> 2019–23 -%40 reel düşüş -> 2024–25 toparlanma. WJP: 0,54 (2025: 65/143; 2026: 64/143).',
+        mx: 'NEO/GSYH: 2005–2025 ort. -%0,47; 2005–2019 af döneminde -%0,69 (2010: -%2,32) iken 2020 af yasağı sonrası +%0,08 (2025: +3,37 Mrd $). Kayıt dışı: 1991–2017 ort. %30,5 (min. %26,6); nakit payı ~%40. Reel konut: +%55,5. WJP: 0,40 (2025: 121/143; 2026: 125/143).'
+      }
+    ];
+
+    let visibleCountries = new Set(['tr', 'pl', 'it', 'ar', 'mx']);
+    let selectedAxis = 'all';
+    let searchQuery = '';
+
+    function escapeRegExp(string) {
+      return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function highlightText(text, query) {
+      if (!query.trim()) return text;
+      const regex = new RegExp(`(${escapeRegExp(query.trim())})`, 'gi');
+      return text.replace(regex, '<span class="highlight-mark">$1</span>');
+    }
+
+    function renderMatrixControls() {
+      const togglesEl = document.getElementById('matrix-country-toggles');
+      togglesEl.innerHTML = matrixCountries.map(c => {
+        const active = visibleCountries.has(c.key);
+        return `<button type="button" data-ckey="${c.key}" class="m-country-btn px-2.5 py-1.5 rounded-md text-xs font-semibold border transition ${active ? 'bg-[#1E3A5F] text-white border-[#1E3A5F]' : 'bg-white text-stone-600 border-stone-300 hover:bg-stone-100'}">${active ? '✓ ' : ''}${c.label}</button>`;
+      }).join('');
+
+      document.querySelectorAll('.m-country-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-ckey');
+          if (visibleCountries.has(key)) {
+            if (visibleCountries.size > 1) {
+              visibleCountries.delete(key);
+            }
+          } else {
+            visibleCountries.add(key);
+          }
+          renderMatrixControls();
+          renderMatrixTable();
+        });
+      });
+    }
+
+    function renderMatrixTable() {
+      const thead = document.getElementById('matrix-thead');
+      const tbody = document.getElementById('matrix-tbody');
+      const statusText = document.getElementById('matrix-status-text');
+
+      const activeCountries = matrixCountries.filter(c => visibleCountries.has(c.key));
+      thead.innerHTML = `
+        <tr>
+          <th class="px-4 py-3.5 text-left font-bold min-w-[200px] bg-[#162C49]">Analiz Ekseni ve Alt Boyutlar</th>
+          ${activeCountries.map(c => `<th class="px-4 py-3.5 text-left font-bold min-w-[230px]">${c.label}</th>`).join('')}
+        </tr>
+      `;
+
+      const filteredRows = matrixRows.filter(row => {
+        if (selectedAxis !== 'all' && row.id !== selectedAxis) return false;
+        if (!searchQuery.trim()) return true;
+        const q = searchQuery.trim().toLowerCase();
+        const combined = [row.axisTitle, ...activeCountries.map(c => row[c.key])].join(' ').toLowerCase();
+        return combined.includes(q);
+      });
+
+      if (filteredRows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="${activeCountries.length + 1}" class="px-4 py-8 text-center text-stone-500">Arama kriterlerinize uygun kayıt bulunamadı.</td></tr>`;
+      } else {
+        tbody.innerHTML = filteredRows.map((row, idx) => `
+          <tr class="${idx % 2 === 0 ? 'bg-white' : 'bg-[#FAF8F5]'} hover:bg-amber-50/40 transition align-top">
+            <td class="px-4 py-4 font-bold text-stone-900 border-r border-[#E2DFD7]">${highlightText(row.axisTitle, searchQuery)}</td>
+            ${activeCountries.map(c => `<td class="px-4 py-4 text-stone-700 leading-relaxed border-r border-stone-100 last:border-r-0">${highlightText(row[c.key], searchQuery)}</td>`).join('')}
+          </tr>
+        `).join('');
+      }
+
+      statusText.textContent = `${activeCountries.length} ülke × ${filteredRows.length} eksen (${activeCountries.length * filteredRows.length} hücre) görüntüleniyor.`;
+    }
+
+    document.getElementById('matrix-search').addEventListener('input', e => {
+      searchQuery = e.target.value;
+      renderMatrixTable();
+    });
+
+    document.getElementById('matrix-axis-filter').addEventListener('change', e => {
+      selectedAxis = e.target.value;
+      renderMatrixTable();
+    });
+
+    document.getElementById('matrix-reset-btn').addEventListener('click', () => {
+      visibleCountries = new Set(['tr', 'pl', 'it', 'ar', 'mx']);
+      selectedAxis = 'all';
+      searchQuery = '';
+      document.getElementById('matrix-search').value = '';
+      document.getElementById('matrix-axis-filter').value = 'all';
+      renderMatrixControls();
+      renderMatrixTable();
+    });
+
+    const navLinks = document.querySelectorAll('.nav-pill');
+    const sections = document.querySelectorAll('section[id]');
+    window.addEventListener('scroll', () => {
+      let current = 'bolum-1';
+      sections.forEach(sec => {
+        const top = sec.offsetTop - 130;
+        if (window.scrollY >= top) {
+          current = sec.getAttribute('id');
+        }
+      });
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${current}`) {
+          link.classList.add('active');
+        }
+      });
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderChainExplorer();
+      renderNeoChart('ts');
+      renderStaticMacroCharts();
+      renderFatfSection();
+      renderFatfChart();
+      renderPillarTab('pillar-1');
+      renderMatrixControls();
+      renderMatrixTable();
+    });
+  </script>
+</body>
+</html>

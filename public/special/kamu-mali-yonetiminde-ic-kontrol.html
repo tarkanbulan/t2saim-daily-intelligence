@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5018 Sayılı Kanun Sistematiğinde İç Kontrol: De Jure ve De Facto Analiz</title>
+  <!-- Chosen Palette: Warm Stone & Institutional Slate (Ana Arka Plan: #FAF8F5 Sıcak Fildişi/Taş, Kart Yüzeyleri: #FFFFFF, Birincil Metin ve Kurumsal Vurgu: #1E3A5F Koyu Arduvaz, İkincil Destekleyici Tonlar: #1E3A5F Zümrüt Yeşili, #B45309 Kehribar/Toprak ve #991B1B Kiremit Kırmızısı) -->
+  <!-- Application Structure Plan: Uygulama, raporun doğrusal bölüm yapısını doğrudan kopyalamak yerine kullanıcıyı "Kurumsal Mimariden -> Denetim Paradoksuna -> Ampirik Kapasite Verilerine -> Hipotez Testine" taşıyan 4 tematik ve görev odaklı analitik modülden oluşmaktadır: (1) Yönetici Özeti ve Temel Göstergeler (KPI), (2) Harcama Süreci Aktörleri ve 5018 m.61 Kontrol Filtresi Simülatörü (De Jure vs. De Facto ayrımını somutlaştırmak için), (3) Sayıştay Metin İçi Paradoksu (SAYCAP 35 soruluk modüler ölçek grafiği + 5 Somut İhlal Vaka Tipolojisi + 6085 s.K. m.35 Yerindelik Sınırı Denetleyicisi), (4) 2006–2025 İç Denetçi Kadro Doluluk Trendi (dönem filtreli zaman serisi, atanma kaynağı dağılımı, coğrafi/ölçek eşitsizliği grafikleri ve tam veri tablosu) ve (5) Rakip Hipotezlerin Çarpıştırılması (H1, H2, H3 kanıt matrisi ve 5 doğrulanamayan kör nokta). Bu mimari, karmaşık mevzuat hükümleri ile Sayıştay/İDKK istatistiklerini etkileşimli karşılaştırmalarla erişilebilir kılmak için seçilmiştir. -->
+  <!-- Visualization & Content Choices: 1) Harcama Zinciri ve 5018 m.61 Simülatörü -> Amaç: 5 aktörün yasal sınırlarını ve neyin yakalanıp neyin geçtiğini göstermek -> Yöntem: HTML/CSS/Tailwind etkileşimli süreç kartları ve senaryo filtreleyici -> SVG/Mermaid kullanılmadı. 2) 445 Kamu İdaresi SAYCAP İç Kontrol Bileşenleri Grafiği -> Amaç: Görev tanımı uyumu (%58) ile risk/iç denetim boşluğu (%20-%22) arasındaki metin içi paradoksu görselleştirmek -> Yöntem: Chart.js Canvas yatay yığılmış çubuk grafik + tıklanabilir detay kutusu. 3) 2006–2025 İç Denetçi Norm Kadro ve Fiilî Doluluk Grafiği -> Amaç: 2013/4747 BKK sonrası yapısal kırılmayı ve kronik %55+ boşluğu göstermek -> Yöntem: Chart.js Canvas karma çubuk/çizgi grafik + dönem filtre butonları + aranabilir tam tablo. 4) Atanma Kaynağı ve Coğrafi Kapasite Grafikleri -> Amaç: H2 ve H3 hipotezlerini destekleyen yapısal kompozisyonu sunmak -> Yöntem: Chart.js Canvas halka ve gruplu çubuk grafikler. 5) H1-H2-H3 Kanıt Matrisi ve Kör Noktalar -> Amaç: Rakip hipotezleri karşılaştırmak ve veri sınırlarını göstermek -> Yöntem: JS filtreli kanıt kartları ve akordeon paneller. -->
+  <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #FAF8F5;
+      color: #1E3A5F;
+    }
+    h1, h2, .font-serif-title {
+      font-family: 'Merriweather', serif;
+    }
+    .chart-container {
+      position: relative;
+      width: 100%;
+      max-width: 720px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 310px;
+      max-height: 400px;
+    }
+    @media (min-width: 768px) {
+      .chart-container {
+        height: 350px;
+      }
+    }
+    .chart-container-sm {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 270px;
+      max-height: 340px;
+    }
+    .tab-active {
+      background-color: #1E3A5F;
+      color: #FFFFFF;
+      border-color: #1E3A5F;
+    }
+    .tab-inactive {
+      background-color: #FFFFFF;
+      color: #475569;
+      border-color: #E2DFD7;
+    }
+    .tab-inactive:hover {
+      background-color: #F3F1EB;
+      color: #1E3A5F;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-200 selection:text-[#121417] overflow-x-hidden">
+
+  <header class="sticky top-0 z-40 bg-[#FAF8F5]/95 backdrop-blur border-b border-[#E2DFD7]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-3">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-slate-800 text-amber-300 text-lg font-bold shadow-sm">⚖</span>
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-800 block">5018 Sayılı Kanun &amp; Sayıştay Denetim Analizi</span>
+            <span class="text-sm sm:text-base font-bold text-[#121417]">Kamu Mali Yönetiminde İç Kontrol: De Jure vs. De Facto</span>
+          </div>
+        </div>
+        <nav aria-label="Bölüm Gezinmesi" class="flex flex-wrap gap-1.5 sm:gap-2 text-xs font-medium">
+          <a href="#ozet" class="px-2.5 py-1.5 rounded-md bg-white border border-[#E2DFD7] text-slate-700 hover:bg-slate-800 hover:text-white transition">Yönetici Özeti</a>
+          <a href="#mimari" class="px-2.5 py-1.5 rounded-md bg-white border border-[#E2DFD7] text-slate-700 hover:bg-slate-800 hover:text-white transition">Harcama &amp; Kontrol Mimarisi</a>
+          <a href="#paradoks" class="px-2.5 py-1.5 rounded-md bg-white border border-[#E2DFD7] text-slate-700 hover:bg-slate-800 hover:text-white transition">Sayıştay Paradoksu</a>
+          <a href="#kapasite" class="px-2.5 py-1.5 rounded-md bg-white border border-[#E2DFD7] text-slate-700 hover:bg-slate-800 hover:text-white transition">İç Denetim (2006–2025)</a>
+          <a href="#hipotezler" class="px-2.5 py-1.5 rounded-md bg-white border border-[#E2DFD7] text-slate-700 hover:bg-slate-800 hover:text-white transition">Hipotez Testi &amp; Kör Noktalar</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-14">
+
+    <section id="ozet" class="bg-white rounded-2xl border border-[#E2DFD7] p-6 sm:p-8 shadow-sm">
+      <div class="max-w-4xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-xs font-semibold mb-4">
+          <span>🏛</span>
+          <span>Birincil Mevzuat, Sayıştay Raporları, İDKK Verileri ve COSO / INTOSAI Çerçevesi</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#121417] leading-tight mb-4">
+          Türkiye Kamu Mali Yönetiminde Görevler Ayrılığı, Ön Malî Kontrol ve İç Denetimin De Jure ve De Facto Anatomisi
+        </h1>
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+          Bu etkileşimli araştırma panosu, 5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu (m.55–67) ile 5 Mart 2025 tarihli yeni <em>Kamu İç Kontrol</em> ve <em>Kamu Ön Malî Kontrol</em> yönetmeliklerinin kâğıt üzerindeki kurumsal tasarımını (<strong>de jure</strong>), Sayıştay denetim raporları ve İDKK istatistiklerindeki saha gerçekliğiyle (<strong>de facto</strong>) karşılaştırmaktadır. Temel bulgu; ödeme emri ve muhasebe yetkilisi arasındaki imza ayrılığının esasen <strong>biçimsel ve belgesel tamlığı</strong> ölçtüğünü, iç kontrol açıklarının ise büyük idarelerde <em>yönetimin kontrolleri aşması (H2)</em>, küçük ve taşra idarelerinde ise <em>kapasite ve norm kadro kısıtları (H3)</em> yoluyla asimetrik biçimde oluştuğunu göstermektedir.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
+        <div class="rounded-xl bg-[#FAF8F5] border border-[#E2DFD7] p-4">
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-1">
+            <span>2025 SAYIŞTAY RAPOR ANALİZİ</span>
+            <span class="text-red-700 text-base">📋</span>
+          </div>
+          <div class="text-2xl sm:text-3xl font-bold text-[#121417]">10.783</div>
+          <p class="text-xs text-slate-600 mt-1">
+            Toplam tespit edilen bulgu (<strong>7.604'ü</strong> mevzuata uygunluk bulgusu). Biçimsel imza ayrılığı esasa ilişkin aykırılıkları tek başına durduramamaktadır.
+          </p>
+        </div>
+
+        <div class="rounded-xl bg-[#FAF8F5] border border-[#E2DFD7] p-4">
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-1">
+            <span>İÇ DENETÇİ DOLULUK ORANI</span>
+            <span class="text-amber-700 text-base">📉</span>
+          </div>
+          <div class="text-2xl sm:text-3xl font-bold text-amber-800">%44,52</div>
+          <p class="text-xs text-slate-600 mt-1">
+            11 Ağustos 2025 İDKK verisi: 2.100 norm kadronun yalnızca <strong>935'i dolu</strong>, <strong>1.165'i (%55,48)</strong> boş durumdadır.
+          </p>
+        </div>
+
+        <div class="rounded-xl bg-[#FAF8F5] border border-[#E2DFD7] p-4">
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-1">
+            <span>ETKİN RİSK KONTROL ORANI</span>
+            <span class="text-[#8B1E3F] text-base">🔍</span>
+          </div>
+          <div class="text-2xl sm:text-3xl font-bold text-[#1E3A5F]">%20</div>
+          <p class="text-xs text-slate-600 mt-1">
+            445 kamu idaresi SAYCAP verisi: Görev tanımları <strong>%58</strong> etkin iken risk azaltıcı kontrol faaliyetleri idarelerin <strong>%65'inde</strong> eksiktir.
+          </p>
+        </div>
+
+        <div class="rounded-xl bg-[#FAF8F5] border border-[#E2DFD7] p-4">
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-1">
+            <span>2025 ÖN MALÎ KONTROL EŞİĞİ</span>
+            <span class="text-slate-700 text-base">🔒</span>
+          </div>
+          <div class="text-2xl sm:text-3xl font-bold text-[#121417]">10M / 30M TL</div>
+          <p class="text-xs text-slate-600 mt-1">
+            5 Mart 2025 Yönetmeliği eşikleri (yapım hakedişi 60M TL). Görüşler <strong>danışma niteliğindedir</strong> ve harcama yetkilisini bağlamaz.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="mimari" class="space-y-6">
+      <div class="bg-white rounded-2xl border border-[#E2DFD7] p-6 sm:p-8 shadow-sm">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#1E3A5F]">Bölüm 1 • Kavramsal ve Hukuki Çerçeve</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-[#121417] mt-1 mb-3">
+          5018 Sayılı Kanun Sistematiğinde Görevler Ayrılığı Neyi Ölçer, Neyi Ölçmez?
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+          Uluslararası <strong>COSO (İlke 10)</strong> ve <strong>INTOSAI GUID 5270</strong> standartları uyuşmayan görevlerin dört bağımsız halkada ayrılmasını öngörür. Ancak 5018 sayılı Kanun (m.31–33, m.55–62) ile 5 Mart 2025 tarihli <em>Kamu Ön Malî Kontrol Yönetmeliği</em> incelendiğinde, sistemin resmi unvan çakışmalarını engellediği fakat hiyerarşik bağımlılık, 5018 m.61'deki şeklî inceleme sınırı ve veto yetkisi yokluğu nedeniyle harcamanın esasına nüfuz edemediği görülmektedir. Aşağıdaki etkileşimli araçlarda önce <strong>5 kurumsal aktörün</strong> yasal yetki ve saha kırılganlıklarını inceleyebilir, ardından <strong>5018 m.61 Kontrol Filtresi Simülatörü</strong> ile hangi usulsüzlüklerin ödeme aşamasında durdurulabildiğini test edebilirsiniz.
+        </p>
+
+        <div class="mb-8">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold uppercase tracking-wide text-slate-700">1A. Harcama ve Kontrol Zinciri Aktör Keşfi (Bir Aktör Seçin)</h3>
+            <span class="text-xs text-slate-500">Tıklayarak De Jure / De Facto analizi görüntüleyin</span>
+          </div>
+
+          <div id="actor-buttons" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 mb-4"></div>
+
+          <div id="actor-detail-panel" class="rounded-xl border border-[#E2DFD7] bg-[#FAF8F5] p-5 transition-all"></div>
+        </div>
+
+        <div class="pt-6 border-t border-[#E2DFD7]">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-sm font-bold uppercase tracking-wide text-slate-700">1B. 5018 m.61 &amp; Ön Malî Kontrol Filtresi Simülatörü: Ne Yakalanır, Ne Geçer?</h3>
+              <p class="text-xs text-slate-600 mt-0.5">Bir harcama işlem senaryosu seçerek Muhasebe Yetkilisi (m.61), Ön Malî Kontrol (2025 Yön.) ve Sayıştay aşamalarındaki akıbetini görün.</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5" id="scenario-buttons"></div>
+          </div>
+
+          <div id="scenario-result-panel" class="rounded-xl border border-[#E2DFD7] bg-white p-5 shadow-xs"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="paradoks" class="space-y-6">
+      <div class="bg-white rounded-2xl border border-[#E2DFD7] p-6 sm:p-8 shadow-sm">
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-800">Bölüm 2 • Metin İçi Paradoks Testi ve Denetim Sınırları</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-[#121417] mt-1 mb-3">
+          Kurumsal Sayıştay Raporlarındaki Paradoks ve Düzenlilik Denetiminin Sınırları
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+          Kurumsal Sayıştay raporlarının <em>"İç Kontrol Değerlendirmesi"</em> bölümlerinde aynı anda hem <strong>"görevler ayrılığı ilkesine uyulmuştur"</strong> denilip hem de iş akış süreçlerinin, risk kontrol faaliyetlerinin, ön malî kontrol yönergesinin ve iç denetçilerin bulunmadığının yazılması bir çelişki değil; <strong>SAYCAP 35 soruluk modüler değerlendirme ölçeğinin</strong> her standardı ayrı puanlamasından ve MYS bilişim sisteminin ödeme için üç farklı imza tanımlamayı zorunlu kılmasından kaynaklanır. Aşağıda önce 445 kamu idaresinin SAYCAP iç kontrol bileşeni verilerini inceleyebilir, ardından görevler ayrılığının fiilen ihlal edildiği <strong>5 somut vaka tipolojisi</strong> ile <strong>6085 s.K. m.35 yerindelik sınırını</strong> karşılaştırabilirsiniz.
+        </p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-6 bg-[#FAF8F5] rounded-xl border border-[#E2DFD7] p-5">
+            <h3 class="text-sm font-bold text-[#121417] mb-1">445 Kamu İdaresinde SAYCAP İç Kontrol Uygulama Düzeyi (%)</h3>
+            <p class="text-xs text-slate-600 mb-4">
+              Sayıştay 2019 Analiz Kitabı ve 2021 Raporu verileri: Biçimsel görev tanımları %58 etkin iken, risk kontrolü ve iç denetim %20–%22 bandında kalmaktadır. Grafik çubuklarına tıklayarak kurumsal rapor örneklerini görün.
+            </p>
+            <div class="chart-container">
+              <canvas id="saycapChart"></canvas>
+            </div>
+            <div id="saycap-insight" class="mt-4 p-3.5 rounded-lg bg-white border border-[#E2DFD7] text-xs text-slate-700 leading-relaxed">
+              <strong>Etkileşim İpucu:</strong> Grafikteki herhangi bir çubuğa tıkladığınızda ilgili standardın SAYCAP puanlama kriteri ve kurumsal raporlardaki (KGK, Seferihisar, Silifke, Tonya vb.) yansıması burada görüntülenir.
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 space-y-4">
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="btn-tab-cases" onclick="switchParadoksTab('cases')" class="px-3.5 py-2 rounded-lg text-xs font-semibold border tab-active transition">
+                🚨 Görevler Ayrılığı İhlal Vakaları (5 Tipoloji)
+              </button>
+              <button type="button" id="btn-tab-scope" onclick="switchParadoksTab('scope')" class="px-3.5 py-2 rounded-lg text-xs font-semibold border tab-inactive transition">
+                ⚖️ Sayıştay Denetim Kapsamı vs. Yerindelik Sınırı
+              </button>
+            </div>
+
+            <div id="panel-cases" class="bg-[#FAF8F5] rounded-xl border border-[#E2DFD7] p-5 space-y-3">
+              <p class="text-xs text-slate-600">
+                Sayıştay Dış Denetim Genel Değerlendirme Raporlarında <em>"görevler ayrılığı ilkesinin dikkate alınmadığı"</em> bulgusunun dayandığı 5 somut kurumsal vaka kümesi:
+              </p>
+              <div id="violation-cases-list" class="space-y-2.5"></div>
+            </div>
+
+            <div id="panel-scope" class="hidden bg-[#FAF8F5] rounded-xl border border-[#E2DFD7] p-5 space-y-3">
+              <p class="text-xs text-slate-600">
+                6085 sayılı Kanun m.35 ve Anayasa Mahkemesi iptal kararı sonrası Sayıştay denetçisinin <strong>bulgu yazabildiği</strong> işlemler ile <strong>yerindelik / idari takdir</strong> sınırı nedeniyle kapsam dışı bıraktığı alanlar:
+              </p>
+              <div class="flex flex-wrap gap-1.5" id="scope-domain-buttons"></div>
+              <div id="scope-detail-box" class="bg-white rounded-lg border border-[#E2DFD7] p-4 text-xs space-y-3"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="kapasite" class="space-y-6">
+      <div class="bg-white rounded-2xl border border-[#E2DFD7] p-6 sm:p-8 shadow-sm">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#1E3A5F]">Bölüm 3 • Ampirik Kapasite Analizi (2006–2025)</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-[#121417] mt-1 mb-3">
+          Kamu İdarelerinde İç Denetçi Norm Kadro ve Fiilî Doluluk Seyri (2006–2025)
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+          Hazine ve Maliye Bakanlığı İç Denetim Koordinasyon Kurulu (İDKK) verileri, kamu iç denetim kapasitesinin 2008–2012 döneminde ortalama <strong>%55,98</strong> dolulukta seyrettikten sonra 6 Mayıs 2013 tarihli <strong>2013/4747 sayılı BKK</strong> kadro genişlemesiyle yapısal bir kırılma yaşadığını ve 2013–2025 döneminde ortalama <strong>%43,95</strong> bandına gerilediğini göstermektedir. Mevcut iç denetçilerin yalnızca <strong>%24,87'sinin</strong> olağan sınavla (5018 m.65) atanmış olması, 2025'te yeni sınav kararı alınmaması ve 3 büyükşehir (%52,23) ile diğer 78 il (%33,85) arasındaki uçurum sistemin kurumsal darboğazını ortaya koymaktadır.
+        </p>
+
+        <div class="bg-[#FAF8F5] rounded-xl border border-[#E2DFD7] p-5 mb-6">
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
+            <div>
+              <h3 class="text-sm font-bold text-[#121417]">Yıllar İtibarıyla Norm Kadro, Fiilî İç Denetçi ve Boş Kadro Gelişimi</h3>
+              <p class="text-xs text-slate-600" id="trend-period-summary">
+                Tüm Dönem (2006–2025): 2013/4747 BKK ile kadro 1.369'dan 2.075'e çıkmış, Ağustos 2025 itibarıyla 2.100 kadronun 1.165'i (%55,48) boş kalmıştır.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-1.5" id="period-filter-buttons"></div>
+          </div>
+          <div class="chart-container">
+            <canvas id="auditorTrendChart"></canvas>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+          <div class="bg-[#FAF8F5] rounded-xl border border-[#E2DFD7] p-5">
+            <h3 class="text-sm font-bold text-[#121417] mb-1">Mevcut 937 İç Denetçinin Atanma Kaynağı (İDKK Tablo 4)</h3>
+            <p class="text-xs text-slate-600 mb-3">
+              İç denetçilerin %75,13'ü geçiş dönemi veya istisna hükümleriyle atanmıştır; olağan sınav/sertifika (m.65) payı yalnızca %24,87'dir.
+            </p>
+            <div class="chart-container-sm">
+              <canvas id="recruitmentSourceChart"></canvas>
+            </div>
+          </div>
+
+          <div class="bg-[#FAF8F5] rounded-xl border border-[#E2DFD7] p-5">
+            <h3 class="text-sm font-bold text-[#121417] mb-1">Coğrafi ve Kurumsal Ölçek Dağılımı (Doluluk Oranları)</h3>
+            <p class="text-xs text-slate-600 mb-3">
+              3 büyükşehirdeki kadro doluluğu (%52,23) ile diğer 78 ildeki doluluk (%33,85) arasındaki 18,4 puanlık fark H3 kapasite hipotezini doğrulamaktadır.
+            </p>
+            <div class="chart-container-sm">
+              <canvas id="regionalScaleChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="border border-[#E2DFD7] rounded-xl overflow-hidden">
+          <div class="bg-slate-800 text-white px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold">2006–2025 Kamu İdarelerinde İç Denetçi Norm Kadro ve Fiilî Doluluk Tablosu</h3>
+              <p class="text-[11px] text-slate-300">Kaynak: HMB İDKK Genel Raporları ve 11.08.2025 tarihli resmi kadro verisi</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <input type="text" id="table-search-input" placeholder="Yıl veya dönem notu ara..." class="px-3 py-1.5 rounded-md text-xs text-[#121417] bg-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400" />
+            </div>
+          </div>
+          <div class="overflow-x-auto max-h-96">
+            <table class="min-w-full divide-y divide-stone-200 text-xs">
+              <thead class="bg-stone-100 sticky top-0 z-10 text-slate-700 font-semibold">
+                <tr>
+                  <th class="px-3 py-2.5 text-left">Yıl</th>
+                  <th class="px-3 py-2.5 text-right">Norm Kadro</th>
+                  <th class="px-3 py-2.5 text-right">Fiilî Denetçi</th>
+                  <th class="px-3 py-2.5 text-right">Boş Kadro</th>
+                  <th class="px-3 py-2.5 text-right">Doluluk (%)</th>
+                  <th class="px-3 py-2.5 text-right">Boşluk (%)</th>
+                  <th class="px-3 py-2.5 text-left">Dönem Notu ve Veri Kesiti</th>
+                </tr>
+              </thead>
+              <tbody id="auditor-table-body" class="divide-y divide-stone-200 bg-white"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="hipotezler" class="space-y-6">
+      <div class="bg-white rounded-2xl border border-[#E2DFD7] p-6 sm:p-8 shadow-sm">
+        <span class="text-xs font-bold uppercase tracking-wider text-red-800">Bölüm 4 • Rakip Hipotezlerin Ampirik Çarpıştırılması ve Kör Noktalar</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-[#121417] mt-1 mb-3">
+          H1, H2 ve H3 Hipotezleri Kanıt Matrisi ve Doğrulanamayan Kör Noktalar
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+          Ampirik veriler, iç kontrol ve iç denetim zafiyetlerinin tek bir nedene indirgenemeyeceğini ortaya koymaktadır. <strong>İşlevsel Uyum Hipotezi (H1)</strong> yalnızca dar kapsamlı şeklî ve aritmetik filtre düzeyinde işlerken; <strong>Şeklî Uyum ve Yönetimin Kontrolleri Aşması Hipotezi (H2)</strong> büyük ve orta ölçekli idarelerdeki yönetsel aşınmayı, <strong>Kapasite ve Kurumsal Ölçek Hipotezi (H3)</strong> ise ilçe/belde belediyeleri ve taşra teşkilatlarındaki kadro ve personel darboğazını açıklamaktadır. Aşağıdaki matristen hipotezleri filtreleyebilir ve mevcut raporlama sisteminin beş ampirik kör noktasını inceleyebilirsiniz.
+        </p>
+
+        <div class="flex flex-wrap gap-2 mb-5" id="hypothesis-filter-buttons"></div>
+
+        <div id="hypothesis-cards-container" class="grid grid-cols-1 gap-4 mb-8"></div>
+
+        <div class="pt-6 border-t border-[#E2DFD7]">
+          <h3 class="text-base font-bold text-[#121417] mb-1">Doğrulanamayan 5 Ampirik Kör Nokta ve Metodolojik Veri Sınırları</h3>
+          <p class="text-xs text-slate-600 mb-4">
+            Mevcut mevzuat ve kamuya açık dış denetim raporlama mimarisi nedeniyle doğrudan ölçülemeyen beş kurumsal alan (detaylar için başlıklara tıklayın):
+          </p>
+          <div id="blindspots-accordion" class="space-y-2.5"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-[#1E3A5F] text-slate-300 py-8 mt-12 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs">
+      <div>
+        <p class="font-semibold text-white">5018 Sayılı Kanun Sistematiğinde İç Kontrol: De Jure ve De Facto Analiz Panosu</p>
+        <p class="text-slate-400 mt-1">Kaynaklar: 5018 s.K. (m.31–33, m.55–67), 05.03.2025 tarihli Kamu İç Kontrol ve Kamu Ön Malî Kontrol Yönetmelikleri, 6085 s.K. m.35, Sayıştay Denetim Raporları, HMB İDKK (2006–2025) Verileri ve COSO / INTOSAI Standartları.</p>
+      </div>
+      <div class="text-slate-400 shrink-0">
+        Veri Kesiti: Kasım 2026
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const actorsData = [
+      {
+        id: 'ust-yonetici',
+        icon: '🏛️',
+        role: 'Üst Yönetici',
+        subtitle: 'Bakanlık En Üst Yön., Vali, Belediye Başkanı, Rektör',
+        law: '5018 s.K. m.11; Kamu İç Kontrol Yön. m.11',
+        deJure: [
+          'İç kontrol sistemini kurmak, gözetmek, izlemek ve her yıl İç Kontrol Güvence Beyanı imzalamakla yükümlüdür.',
+          'Özel bütçeli idareler ve mahalli idarelerde malî yönetim aktörlerini ve sertifikalı adaylar arasından iç denetçileri atar.',
+          'Meclislere veya üst makamlara karşı yönetsel hesap verme sorumluluğu taşır.'
+        ],
+        deFacto: [
+          'Doğrudan harcama talimatı vermedikçe Sayıştay hesap yargısında mali tazmin sorumlusu olmaz.',
+          'Hem harcama yetkililerini hem de denetleyicileri (iç denetçi, yerel muhasebe yetkilisi) atama/görevden alma yetkisi COSO çerçevesindeki "management override" (yönetimin kontrolleri aşması) riskini doğurur.',
+          'Kocaeli BB (0/9 iç denetçi) gibi yüksek bütçeli idarelerde dahi kadroları boş tutabilmektedir.'
+        ]
+      },
+      {
+        id: 'harcama-yetkilisi',
+        icon: '✍️',
+        role: 'Harcama Yetkilisi',
+        subtitle: 'Bütçeyle Ödenek Tahsis Edilen Birim En Üst Yöneticisi',
+        law: '5018 s.K. m.31–32; Kamu Ön Malî Kontrol Yön. m.6/3',
+        deJure: [
+          'Harcama talimatı verme, gerçekleştirme görevlisini belirleme ve ödeme emri belgesini onaylama yetkisine sahiptir.',
+          'Ödeneklere uygunluk ve kaynakların etkili, ekonomik ve verimli kullanımından sorumludur.',
+          'Sayıştay hesap yargısında (5018 m.71) kamu zararından tam ve doğrudan mali (tazmin) sorumludur.'
+        ],
+        deFacto: [
+          '657 s.K. istisnaları dışında dolu müdürlük kadrolarına vekâleten veya tedviren atama yoluyla asalet güvencesi zayıflatılabilmektedir (ör. İstanbul Şişli Bel. Bulgu 22).',
+          'Malî hizmetler biriminin olumsuz ön malî kontrol görüşünü gerekçeli bir yazıyla aşarak işlemi uygulama yetkisine sahiptir (2025 Yön. m.5/2).'
+        ]
+      },
+      {
+        id: 'gerceklestirme',
+        icon: '📋',
+        role: 'Gerçekleştirme Görevlisi',
+        subtitle: 'Harcama Birimi İçi İşlem ve Belge Düzenleyici',
+        law: '5018 s.K. m.33; Kamu Ön Malî Kontrol Yön. m.6/4',
+        deJure: [
+          'İşin yaptırılması, mal veya hizmetin teslim alınması ve kanıtlayıcı belgelerin düzenlenmesini yürütür.',
+          'Ödeme emri belgesini düzenler ve harcama birimi içi ön malî kontrol şerhi / kontrol listesi hazırlar.',
+          'Düzenlediği belgelerin doğruluğundan doğrudan mali tazmin sorumluluğu taşır.'
+        ],
+        deFacto: [
+          'Harcama yetkilisinin doğrudan hiyerarşik astıdır; emir ve talimat altında çalıştığı için yatay irade özerkliği sınırlıdır.',
+          'Birçok belediyede mevzuata aykırı biçimde memur yerine belediye şirket işçileri gerçekleştirme görevlisi veya komisyon üyesi yapılmaktadır (Edremit, Bayat vb.).'
+        ]
+      },
+      {
+        id: 'on-mali-kontrol',
+        icon: '🛡️',
+        role: 'Malî Hizmetler Ön Malî Kontrol',
+        subtitle: 'Strateji Geliştirme / Malî Hizmetler Birimi Personeli',
+        law: '5018 s.K. m.58, m.60; Kamu Ön Malî Kontrol Yön. m.5–23',
+        deJure: [
+          '5 Mart 2025 Yönetmeliği ile ihale öncesi onay belgesi (m.10/3), KDV hariç 10M TL mal/hizmet ve 30M TL yapım sözleşme tasarıları ile 60M TL üstü yapım hakedişlerini ön kontrolden geçirir.',
+          'İhale ve muayene-kabul komisyonlarında görev alamaz; hazırlık süreçlerine katılamaz.'
+        ],
+        deFacto: [
+          'Verdiği uygun/uygun değil görüşü danışma niteliğindedir; harcama yetkilisini bağlamaz (m.5/1).',
+          'Mali tazmin sorumluluğu yoktur; yalnızca kontrol listesiyle sınırlı idari sorumluluk taşır (m.7/6). Birçok idarede yönerge veya birim kurulmadığı için atıl kalmaktadır.'
+        ]
+      },
+      {
+        id: 'muhasebe-yetkilisi',
+        icon: '🧾',
+        role: 'Muhasebe Yetkilisi',
+        subtitle: 'Ödeme ve Muhasebe Kaydı Yetkilisi',
+        law: '5018 s.K. m.61–62',
+        deJure: [
+          'Gelirleri tahsil eder, giderleri hak sahiplerine öder ve muhasebe kayıtlarını tutar.',
+          'Ödeme emri üzerinde 4 şeklî kriteri kontrol eder: (1) Yetkililerin imzası, (2) Mevzuattaki belgelerin tamlığı, (3) Maddi/aritmetik hata yokluğu, (4) Hak sahibinin kimliği.'
+        ],
+        deFacto: [
+          '5018 m.61 gereği "ilgili mevzuatında düzenlenmiş belgeler dışında belge arayamaz" yasağına tabidir; ihale usulü, piyasa fiyatı veya malın fiili teslimini sorgulayamaz.',
+          'Sayıştay Temyiz Kurulu esasa ilişkin kamu zararlarında belgeler tam ise muhasebe yetkilisini sorumlu tutmamaktadır.'
+        ]
+      }
+    ];
+
+    const scenariosData = [
+      {
+        id: 'sc1',
+        label: '1. İmza Eksik / Hatalı Ödeme Emri',
+        title: 'Harcama Yetkilisi İmzası Eksik veya Maddi Hesap Hatalı Ödeme Emri',
+        muhasebeStatus: 'DURDURULUR (Ret)',
+        muhasebeColor: 'bg-teal-100 text-teal-900 border-teal-300',
+        muhasebeReason: '5018 s.K. m.61/2-(a) ve (c) bentleri uyarınca yetkililerin imzası ve aritmetik doğruluk muhasebe yetkilisinin doğrudan kontrol ve tazmin sorumluluğundadır; MYS sistemi de onay vermez.',
+        omkStatus: 'Süreç Öncesi Uyarı',
+        sayistayStatus: 'Ödeme yapılırsa Muhasebe Yetkilisi ve Harcama Yetkilisi müştereken tazminle sorumlu tutulur.'
+      },
+      {
+        id: 'sc2',
+        label: '2. Rekabeti Kısıtlayan İhale Şartnamesi',
+        title: 'İhale Şartnamesinde Tek Markayı İşaret Eden Teknik Tarif ve Yüksek Fiyat',
+        muhasebeStatus: 'ÖDEME YAPILIR (Geçer)',
+        muhasebeColor: 'bg-red-100 text-red-900 border-red-300',
+        muhasebeReason: '5018 m.61 uyarınca muhasebe yetkilisi ihale şartnamesinin rekabeti kısıtlayıp kısıtlamadığını veya piyasa rayicini denetleyemez; ihale onay belgesi ve fatura tam ise ödemeyi yapmak zorundadır.',
+        omkStatus: '10M/30M TL üstüyse görüş yazılır; harcama yetkilisi gerekçeli yazıyla aşabilir.',
+        sayistayStatus: 'Ex-post düzenlilik denetiminde bulgu konusu yapılır; kamu zararı varsa Harcama Yetkilisi ve Komisyon sorumlu tutulur, Muhasebe Yetkilisi sorumlu tutulmaz.'
+      },
+      {
+        id: 'sc3',
+        label: '3. Kâğıt Üstünde Teslim Alınmış Hayali Mal',
+        title: 'Muayene Kabul Tutanağı Tam Ancak Sahada Teslim Edilmemiş Mal Faturası',
+        muhasebeStatus: 'ÖDEME YAPILIR (Geçer)',
+        muhasebeColor: 'bg-red-100 text-red-900 border-red-300',
+        muhasebeReason: 'Muayene ve kabul komisyonu tutanağı ile fatura ödeme emrine eklenmişse, muhasebe yetkilisinin sahaya inip depoyu sayma yetkisi ve görevi yoktur; biçimsel tamlık şartı sağlanmıştır.',
+        omkStatus: 'Teslim aşaması ön malî kontrol kapsamında değildir.',
+        sayistayStatus: 'Fiziki sayım veya ihbarla tespit edilirse 5018 m.71 kamu zararı (Yargılamaya Esas Rapor) ve ceza soruşturması başlatılır.'
+      },
+      {
+        id: 'sc4',
+        label: '4. Parasal Limit Bölünerek Doğrudan Temin',
+        title: '4734 s.K. Parasal Limitinin Altında Kalmak İçin Parçalara Bölünen Alım',
+        muhasebeStatus: 'ÖDEME YAPILIR (Geçer)',
+        muhasebeColor: 'bg-red-100 text-red-900 border-red-300',
+        muhasebeReason: 'Her bir ödeme emri kendi içinde doğrudan temin belgelerini (onay, piyasa fiyat araştırması, fatura) taşıdığından m.61 filtresinden geçer.',
+        omkStatus: '10M TL eşiğinin altında kaldığı için Malî Hizmetler ön malî kontrolüne hiç girmez.',
+        sayistayStatus: 'Sayıştay yıl sonu toplu harcama analizinde 4734 s.K. m.19/22 ihlali olarak Denetim Raporuna bulgu yazar.'
+      },
+      {
+        id: 'sc5',
+        label: '5. Yönetsel Gereklilik / Öncelik Tercihi',
+        title: 'Bütçe Ödeneği Olan Bir İdarede X Yerine Y Parkının Yapılması Kararı',
+        muhasebeStatus: 'ÖDEME YAPILIR (Geçer)',
+        muhasebeColor: 'bg-stone-100 text-slate-800 border-stone-300',
+        muhasebeReason: 'Ödenek ve belgeler mevzuata uygundur.',
+        omkStatus: 'Mevzuata uygunsa olumlu görüş verilir.',
+        sayistayStatus: 'KAPSAM DIŞI: 6085 s.K. m.35 uyarınca Sayıştay yerindelik denetimi yapamaz; yönetsel gereklilik ve ölçülülük idarenin takdirindedir.'
+      }
+    ];
+
+    const saycapDetails = [
+      {
+        label: 'Yazılı Görev, Yetki ve Sorumluluk Tanımları (KFS 8–9)',
+        etkin: 58,
+        eksik: 42,
+        detail: '445 idarenin %58\'inde yazılı görev dağılımı ve imza ayrılığı mevcuttur. MYS sisteminde ödeme yapılabilmesi için harcama yetkilisi, gerçekleştirme görevlisi ve muhasebe yetkilisinin farklı kişilere tanımlanması zorunlu olduğundan bu oran görece yüksektir (ör. KGK, Seferihisar, Silifke raporlarında görevler ayrılığına uyulduğu yazılmıştır).'
+      },
+      {
+        label: 'Kurumsal Risk Yönetimi ve Risk Belirleme (KFS 7)',
+        etkin: 25,
+        eksik: 75,
+        detail: 'İdarelerin yalnızca %25\'inde etkin kurumsal risk yönetimi bulunmaktadır. COSO İlke 10\'a göre risk analiziyle eşleştirilmeyen görev ayrılığı vitrin uyuma dönüşür. 30 büyükşehir belediyesinin dahi 29\'unda risk kontrol stratejisi belirlenmemiştir.'
+      },
+      {
+        label: 'İç Denetim ve Raporlama Faaliyetleri (İS 18)',
+        etkin: 22,
+        eksik: 78,
+        detail: 'İdarelerin %58\'inde hiç iç denetim ve raporlama yapılmamakta, %9\'unda yalnızca hazırlık bulunmakta, yalnızca %22\'sinde etkin yürütülmektedir. Trabzon Tonya ve Ordu Kabadüz gibi birçok belediye raporunda görevler ayrılığı uyumu ile iç denetim yokluğu aynı sayfada yer alır.'
+      },
+      {
+        label: 'Risk Azaltıcı Kontrol Faaliyetleri ve İş Akışları (KFS 7–8)',
+        etkin: 20,
+        eksik: 80,
+        detail: 'İdarelerin %49\'unda hiç belirlenmemiş, %16\'sında tamamlanmamış (%65 eksik), yalnızca %20\'sinde etkin uygulanmaktadır. SAYCAP 35 soruluk ölçeği bu eksikliklere 0 puan verirken görevler ayrılığı sorusuna tam puan verdiği için metin içi paradoks oluşmaktadır.'
+      }
+    ];
+
+    const violationCases = [
+      {
+        tag: 'Tipoloji 1 • Çoklu Vekâlet',
+        title: 'Uygulama, Ön Malî Kontrol ve Hiyerarşik Gözetimin Tek Kişide Birleşmesi',
+        example: 'Ankara Müzik ve Güzel Sanatlar Üniversitesi (2021 Raporu): Genel Sekreter aynı anda Strateji Geliştirme Daire Başkanlığı, İdari ve Mali İşler Daire Başkanlığı ile Kütüphane Daire Başkanlığına vekâlet ederek harcama, ön kontrol ve üst amirlik rollerini tek kişide toplamıştır.'
+      },
+      {
+        tag: 'Tipoloji 2 • Doğrudan Unvan Çakışması',
+        title: '5018 m.60 İhlali: Harcama / Gerçekleştirme ile Muhasebe Yetkisi Birleşmesi',
+        example: 'Artvin Çoruh Üniversitesi raporunda Strateji Geliştirme Daire Başkanının hem muhasebe yetkilisi hem harcama yetkilisi olması; Sivas Akıncılar Belediyesi (2025) raporunda gerçekleştirme görevlisi ile muhasebe yetkilisinin aynı kişide birleşmesi.'
+      },
+      {
+        tag: 'Tipoloji 3 • Belediye Şirketleri',
+        title: '5018 Dışı Şirketlerde Uçtan Uca Yetki Tekelleşmesi',
+        example: 'Kayseri BB iştiraki KAYMEK A.Ş. (2024 Raporu Bulgu 2): Satın alma onayı veren harcama yetkilisi ile muhasebe kaydı ve ödemeyi yapan kişinin aynı olması; satın alma talebini yapanın muayene-kabul komisyonunda yer alması.'
+      },
+      {
+        tag: 'Tipoloji 4 • Şirket İşçisi ve Tedvir',
+        title: 'Dolu Kadroya Tedvir ve Şirket Personelinin Kamu Görevinde Kullanımı',
+        example: 'İstanbul Şişli Belediyesi (Bulgu 22: dolu müdürlüklere tedviren/vekâleten harcama yetkililiği); Edremit ve Çorum Bayat belediyelerinde belediye şirket işçilerinin gerçekleştirme görevlisi ve ihale/kabul komisyonu üyesi yapılması.'
+      },
+      {
+        tag: 'Tipoloji 5 • Bilişim Sistemi Zafiyeti',
+        title: 'Dijital Görevler Ayrılığı ve Kullanıcı Şifre Paylaşımı',
+        example: 'Antalya ASAT (2024 Raporu): Bilişim sistemlerinde birleşemeyecek görevler tablosunun hazırlanmaması ve kullanıcı şifrelerinin şifre dosyalarında kodlanmadan tutulması nedeniyle dijital kontrol ayrılığının aşınması.'
+      }
+    ];
+
+    const scopeDomains = [
+      {
+        id: 'butce',
+        label: 'Bütçe & Harcama',
+        bulgu: 'Ödeneksiz harcama yapılması, bütçe tertibine aykırılık, mevzuattaki açık tavan sınırlarının aşılması (ör. kasko değerinin %2\'sini aşan araç kiralama ödemesi) veya alınmayan mal/yapılmayan iş için ödeme yapılması (5018 m.71 kamu zararı).',
+        yerindelik: 'Yetkili organlarca usulüne ve bütçe ödeneğine uygun alınmış bir yatırım veya harcama kararının yönetsel bakımdan gerekliliği ve ölçülülüğü (ör. mevzuata uygun iki kamu hizmetinden hangisine öncelik verildiği).'
+      },
+      {
+        id: 'ihale',
+        label: 'İhale & Satın Alma',
+        bulgu: '4734 s.K. parasal limitlerinin bölünerek doğrudan temin yapılması, şartnamede rekabeti engelleyici marka tarifi, belediye şirketine ihalesiz taşınmaz devri veya hakedişten vergi borcu kesintisi yapılmaması.',
+        yerindelik: 'İhale mevzuatının idareye açıkça seçimlik hak tanıdığı hallerde (yasal şartları sağlayan alım usulü veya teknik ihtiyaç tanımı tercihlerinde) yönetsel gereklilik ve ölçülülük takdiri.'
+      },
+      {
+        id: 'omk',
+        label: 'Ön Malî Kontrol',
+        bulgu: 'Ön malî kontrol sisteminin/biriminin kurulmaması, yönergenin veya 2026 itibarıyla kontrol listelerinin hazırlanmaması, zorunlu parasal eşiği (10M/30M/60M TL) aşan işlemin malî hizmetler birimine hiç gönderilmemesi.',
+        yerindelik: 'Malî hizmetler birimince uygun görüş verilmeyen bir işlemin, açık bir mevzuat ihlali ve kamu zararı doğurmadığı sürece, harcama yetkilisince gerekçeli yazı yazılarak uygulanması yönündeki idari takdir (2025 Yön. m.5/1–2).'
+      },
+      {
+        id: 'personel',
+        label: 'Vekâlet & Personel',
+        bulgu: '5018 m.60\'a aykırı harcama-muhasebe yetkisi birleşmesi, 657 s.K. istisnaları dışında dolu müdürlük kadrolarına vekâleten/tedviren harcama yetkilisi atanması, şirket işçisinin komisyon üyesi yapılması, sertifikasız muhasebe yetkilisi.',
+        yerindelik: 'Mevzuattaki asalet ve sertifika şartlarını taşıyan memurlar arasından kimin harcama yetkilisi, gerçekleştirme görevlisi veya muhasebe yetkilisi olarak görevlendirileceği; 657 s.K.\'ya uygun boş kadrolara yapılan vekâlet tercihleri.'
+      },
+      {
+        id: 'icdenetim',
+        label: 'İç Denetim & Planlama',
+        bulgu: 'Tahsis edilmiş iç denetçi kadrolarının tamamen boş tutulması ve birim kurulmaması, Uyum Eylem Planı ve İç Kontrol Değerlendirme Raporu hazırlanmaması, stratejik planın süresinde yayımlanmaması.',
+        yerindelik: 'Üst yöneticinin sertifikalı adaylar arasından hangi iç denetçiyi atayacağı (5018 m.65); idarenin stratejik planında hangi hedef ve göstergeleri belirlediği; iç denetim programında danışmanlık/denetim dengesi.'
+      },
+      {
+        id: 'yolsuzluk',
+        label: 'Yolsuzluk & Muvazaa',
+        bulgu: 'Yolsuzluğa açık iç kontrol boşluklarının (gözetimsiz sözleşme değişikliği, şifre güvenliği zafiyeti, yetki çakışması) sistem bulgusu olarak raporlanması ve suç şüphesi halinde adli mercilere bildirim.',
+        yerindelik: 'INTOSAI GUID 5270 uyarınca Sayıştay kolluk veya savcılık yetkisine sahip olmadığından, belgeler üzerinde şeklen uygun görünen işlemlerdeki gizli rüşvet veya muvazaa (collusion) vakalarında ceza soruşturması yürütmek.'
+      }
+    ];
+
+    const auditorTableData = [
+      { year: 2006, norm: 1308, filled: 0, vacant: 1308, fillRate: 0.00, vacRate: 100.00, phase: 'kurulus', note: '2006/10809 (720) ve 2006/10911 (588) BKK tahsisi; 5436 Geçici m.1 kısıtı nedeniyle ilk fiilî atamalar 2007\'de başladı.' },
+      { year: 2007, norm: 1369, filled: 413, vacant: 956, fillRate: 30.17, vacRate: 69.83, phase: 'kurulus', note: 'Haziran 2007 İDKK resmi bildirimi (413 atama); 31.12.2007 geçiş kapanışında kadro 261 idarede 1.369\'a ulaştı.' },
+      { year: 2008, norm: 1369, filled: 793, vacant: 576, fillRate: 57.93, vacRate: 42.07, phase: 'durgunluk', note: 'İlk yıllık İDKK Raporu (2008 metninde 789 atama / 580 boş; 2024 konsolide serisinde 793 görev yapan).' },
+      { year: 2009, norm: 1369, filled: 768, vacant: 601, fillRate: 56.10, vacRate: 43.90, phase: 'durgunluk', note: '261 kadrolu idarenin 207\'sinde atama mevcut, 54 idarede (%20,69) hiç iç denetçi ataması yok.' },
+      { year: 2010, norm: 1369, filled: 774, vacant: 595, fillRate: 56.54, vacRate: 43.46, phase: 'durgunluk', note: '261 kadrolu idarenin 51\'inde hiç atama yok (İDKK 2024 konsolide zaman serisi).' },
+      { year: 2011, norm: 1369, filled: 730, vacant: 639, fillRate: 53.32, vacRate: 46.68, phase: 'durgunluk', note: 'Dönem raporunda brüt 1.371 kadro; 2024 konsolide serisinde 1.369 standart kadro.' },
+      { year: 2012, norm: 1369, filled: 767, vacant: 602, fillRate: 56.03, vacRate: 43.97, phase: 'durgunluk', note: '2013 kadro genişlemesi öncesi son yıl; 2008–2012 dönem ortalaması %55,98 doluluk.' },
+      { year: 2013, norm: 2075, filled: 873, vacant: 1202, fillRate: 42.07, vacRate: 57.93, phase: 'genisleme', note: '06.05.2013 tarihli 2013/4747 sayılı BKK ile kadro 1.369\'dan 2.075\'e çıkarıldı; yapısal kırılma yılı.' },
+      { year: 2014, norm: 2075, filled: 966, vacant: 1109, fillRate: 46.55, vacRate: 53.45, phase: 'genisleme', note: 'Fiilî iç denetçi sayısında 20 yıllık dönemin en yüksek seviyesi (966 kişi).' },
+      { year: 2015, norm: 2075, filled: 960, vacant: 1115, fillRate: 46.27, vacRate: 53.73, phase: 'genisleme', note: 'İDKK 2024 Yılı Kamu İç Denetim Genel Raporu konsolide zaman serisi.' },
+      { year: 2016, norm: 2075, filled: 906, vacant: 1169, fillRate: 43.66, vacRate: 56.34, phase: 'genisleme', note: 'Kurumdan ayrılışlar sonrası net denetçi sayısında düşüş eğilimi.' },
+      { year: 2017, norm: 2075, filled: 898, vacant: 1177, fillRate: 43.28, vacRate: 56.72, phase: 'genisleme', note: 'İDKK 2024 Yılı Kamu İç Denetim Genel Raporu konsolide zaman serisi.' },
+      { year: 2018, norm: 2075, filled: 891, vacant: 1184, fillRate: 42.94, vacRate: 57.06, phase: 'genisleme', note: 'Cumhurbaşkanlığı Hükümet Sistemi\'ne geçiş yılı bakanlık yeniden yapılanmaları.' },
+      { year: 2019, norm: 2075, filled: 874, vacant: 1201, fillRate: 42.12, vacRate: 57.88, phase: 'genisleme', note: '2013 sonrası en düşük ikinci doluluk oranı (%42,12).' },
+      { year: 2020, norm: 2071, filled: 885, vacant: 1186, fillRate: 42.73, vacRate: 57.27, phase: 'genisleme', note: 'İDKK 2024 Yılı Kamu İç Denetim Genel Raporu konsolide zaman serisi.' },
+      { year: 2021, norm: 2069, filled: 903, vacant: 1166, fillRate: 43.64, vacRate: 56.36, phase: 'genisleme', note: 'Geçici Madde 21 kapsamındaki kurum içi sertifikasyon atamalarının etkisi.' },
+      { year: 2022, norm: 2091, filled: 913, vacant: 1178, fillRate: 43.66, vacRate: 56.34, phase: 'genisleme', note: 'İDKK metin yuvarlamasında %43 olarak raporlanmıştır.' },
+      { year: 2023, norm: 2096, filled: 947, vacant: 1149, fillRate: 45.18, vacRate: 54.82, phase: 'genisleme', note: '221 idareden toplam 1.417 iç denetim raporu üretilmiştir (İDKK yuvarlaması %45).' },
+      { year: 2024, norm: 2096, filled: 937, vacant: 1159, fillRate: 44.70, vacRate: 55.30, phase: 'genisleme', note: '396 kadrolu idarenin 254\'ünde (%64,14) denetçi mevcut; 132\'sinde (%34) Birim Başkanlığı var.' },
+      { year: 2025, norm: 2100, filled: 935, vacant: 1165, fillRate: 44.52, vacRate: 55.48, phase: 'genisleme', note: '11.08.2025 tarihli İDKK resmi kadro kaydı (25.11.2026 onaylı 2025 Genel Raporu alt tablosu ayrıştırılmamıştır).' }
+    ];
+
+    const hypothesesData = [
+      {
+        id: 'H1',
+        code: 'H1 • İşlevsel Uyum Hipotezi',
+        badge: 'Esas Bakımından Desteklenmemektedir',
+        badgeClass: 'bg-red-100 text-red-900 border-red-300',
+        claim: 'Ödeme emri ve muhasebe yetkilisi ayrılığı kamu harcamalarında hata ve usulsüzlüğü önlemede tek başına anlamlı bir kurumsal fren oluşturmaktadır.',
+        supporting: [
+          '5018 m.60–61 ve MYS/muhasebe sistemleri yetkisiz imzayı, mevzuatta sayılan eksik belgeyi ve aritmetik hatayı ödeme öncesi teknik olarak durdurur.',
+          'Sayıştay hesap yargısında (5018 m.71) ödeme emri imzacılarının doğrudan mali tazmin sorumluluğu belgesel özen üretir.'
+        ],
+        refuting: [
+          '5018 m.61 muhasebe yetkilisinin mevzuattaki şeklî belgeler dışında belge aramasını yasaklar; Sayıştay Temyiz Kurulu esasa ilişkin kamu zararlarında muhasebe yetkilisini sorumlu tutmaz.',
+          'Şeklî ayrılığa rağmen 2024\'te 543 idarede 4.339 düzeltilen hata ve 2025 rapor analizlerinde 7.604 uygunluk bulgusu (toplam 10.783 bulgu) tespit edilmiştir.'
+        ],
+        verdict: 'Yalnızca dar kapsamlı belgesel tamlık ve aritmetik hata filtresi olarak kısmen geçerlidir; esasa ilişkin ihale, fiyat veya teslimat usulsüzlüklerini tek başına önleyememektedir.'
+      },
+      {
+        id: 'H2',
+        code: 'H2 • Şeklî/Vitrin Uyum ve COSO "Management Override" Hipotezi',
+        badge: 'Büyük ve Orta Ölçekli İdarelerde Doğrulanmaktadır',
+        badgeClass: 'bg-amber-100 text-amber-900 border-amber-300',
+        claim: 'İki farklı imzanın bulunması yalnızca şeklî bir belge şartını karşılamakta; vekâlet/tedvir, hiyerarşik bağımlılık, şirket personeli kullanımı ve boş tutulan iç denetim kadroları nedeniyle kâğıt üzerindeki görevler ayrılığı sahada etkisizleşmektedir.',
+        supporting: [
+          'Dolu kadrolara vekâleten/tedviren harcama yetkilisi atanması (Şişli Bel.) ve çoklu vekâletle kontrol-uygulama birleşmesi (Ankara Müzik ve Güzel Sanatlar Üni.).',
+          'Şirket işçilerinin gerçekleştirme ve komisyon görevlerinde kullanılması (Edremit, Bayat); 5018 dışı belediye şirketlerinde (KAYMEK A.Ş.) yetki tekelleşmesi.',
+          'Ön malî kontrol görüşünün bağlayıcı olmaması (2025 Yön. m.5/1–2).',
+          'Kocaeli BB (0/9 iç denetçi) ve bakanlık merkezlerinde %82,0 eksik kadro tespiti; 30 büyükşehirde %20 sahiplenme ve yalnızca 1/30 risk kontrol stratejisi oranı.'
+        ],
+        refuting: [
+          'SGK (82 izleme puanı), 36 kurumluk İDKK gözden geçirme grubu (%95 KİDS uyumu) ve Ankara BB (8 iç denetçi, aktif ön malî kontrol ve iş akış süreçleri) veya TKGM gibi kurumlarda üst yönetici sahiplenmesiyle sistem işlevsel çalışabilmektedir.',
+          'Belediye şirketleri 5018 dışı olsa da Sayıştay TTK ve COSO ilkeleri üzerinden denetim yapıp bulgu yazabilmektedir.'
+        ],
+        verdict: 'Kapasite sorunu olmayan merkez idareler ve büyükşehirlerdeki yönetsel aşınmayı yüksek açıklama gücüyle doğrulamaktadır.'
+      },
+      {
+        id: 'H3',
+        code: 'H3 • Kapasite ve Kurumsal Ölçek Hipotezi',
+        badge: 'Küçük ve Taşra İdarelerinde Doğrulanmaktadır',
+        badgeClass: 'bg-teal-100 text-teal-900 border-teal-300',
+        claim: 'İç kontrol eksiklikleri kasıtlı aşındırmadan ziyade personel yetersizliği, norm kadro kısıtları ve 5018 sayılı Kanun\'un yerel/küçük idarelere uyarlanma güçlüğünden kaynaklanmaktadır.',
+        supporting: [
+          'Türkiye\'deki ~1.391–1.403 belediye (ve il özel idareleri) içinde yalnızca 201 mahalli idareye iç denetçi kadrosu verilmesi; 1.200\'den fazla belediyeye hiç kadro tahsis edilmemesi ve %30/%40 personel gider tavanı.',
+          '3 büyükşehirde %52,23 olan iç denetçi doluluğunun diğer 78 ilde %33,85\'e düşmesi; kadrolu mahalli idarelerin %50,25\'inde sıfır denetçi bulunması.',
+          'İlanlara rağmen taşra üniversitelerinde sertifikalı aday bulunamaması ve İDKK\'nın 2025\'te yeni sınav kararı almaması.',
+          'KİKS 9.2 ve 5 Mart 2025 Yönetmeliği m.6\'nın kurumsal kapasite kısıtını açıkça tanıması.'
+        ],
+        refuting: [
+          'Merkez bakanlıklardaki boş kadroları, 30 büyükşehir belediyesinin 29\'unda risk kontrol stratejisi olmamasını ve Kocaeli BB gibi yüksek bütçeli idarelerde 9 kadronun tamamının boş bırakılmasını tek başına açıklayamaz.'
+        ],
+        verdict: 'İlçe/belde belediyeleri, taşra teşkilatları ve yurt dışı temsilcilikler için güçlü biçimde doğrulanmaktadır; H2 ile kurumsal ölçek ekseninde tamamlayıcıdır.'
+      }
+    ];
+
+    const blindspotsData = [
+      {
+        title: '1. Ödeme Öncesi "Sessiz Önleme" (Ex-Ante Deterrence) Hacmi',
+        content: 'Muhasebe yetkililerinin (5018 m.61) veya malî hizmetler birimi ön malî kontrol görevlilerinin (m.58) imza öncesinde eksik veya hatalı bularak harcama birimlerine gayriresmî olarak ya da MYS üzerinden iade ettikleri ve ödeme gerçekleşmeden düzeltilen işlemlerin Türkiye genelindeki toplam tutar ve sayısına ilişkin konsolide bir resmi istatistik yayımlanmamaktadır. Bu veri eksikliği, H1 hipotezinin önleyici etkisinin tam büyüklüğünü ölçmeyi sınırlandırmaktadır.'
+      },
+      {
+        title: '2. Kayıt Dışı Sözlü Talimat ve Öz-Sansür Dinamikleri',
+        content: 'Kamu Ön Malî Kontrol Yönetmeliği\'nin 25\'inci maddesi uygun görüş verilmediği halde harcama yetkilisince gerçekleştirilen işlemlerin kayıt altına alınarak üst yöneticiye ve denetçilere sunulmasını zorunlu kılmakla birlikte; hiyerarşik astlık ve vekâlet baskısı altında kaç işlemin resmi uygunsuzluk görüşü hiç yazılmadan sözlü mutabakatla onaylandığı dış denetim belgelerinden gözlemlenememektedir.'
+      },
+      {
+        title: '3. Biçimsel Uyum Gösteren İdarelerdeki Fiilî Şifre ve E-İmza Paylaşımı',
+        content: 'Kurumsal Sayıştay raporlarında "görevler ayrılığı ilkesine uyulmuştur" tespiti alan idarelerde, MYS veya Elektronik Belge Yönetim Sistemi (EBYS) kullanıcı şifrelerinin ve elektronik imzaların alt kademe personel arasında fiilen paylaşılıp paylaşılmadığı — ASAT raporundaki gibi özel bir bilişim sistemleri denetimi bulgusuna konu olmadıkça — standart mali düzenlilik denetimi örnekleminde tam olarak tespit edilememektedir.'
+      },
+      {
+        title: '4. Belediye Şirketlerine Kaydırılan Harcamaların Sistematik Oranı',
+        content: 'Mahalli idarelerin 5018 sayılı Kanun\'un ön malî kontrol, görevler ayrılığı ve iç denetim kurallarından kaçınmak amacıyla bütçe içi harcamalarının ne kadarını 6102 sayılı TTK\'ya tabi belediye şirketleri üzerinden yürüttüğüne ilişkin ulusal ölçekli bir oran hesaplanamamaktadır; ayrıca 2025 Dış Denetim Genel Değerlendirme Raporu analizlerine yansıyan 9.681 mahalli idare, şirket ve YİKOB taslak bulgusunun tam metin alt kırılımı kamuya açık özetlerde ayrıştırılmamıştır.'
+      },
+      {
+        title: '5. 2025 Yıl Sonu İDKK Kurum Türü Kırılımı ve 2026 Kontrol Listesi Uygulama Sonuçları',
+        content: '25 Kasım 2026 tarihli Bakanlık Makam Onayı ile yayımlanan 2025 Yılı Kamu İç Denetim Genel Raporu\'nun 31 Aralık 2025 yıl sonu tam tablo dökümü kamuya açık metinlerde yer almadığından 11 Ağustos 2025 (935 dolu / 2.100 kadro) sonrası dört aylık net değişim doğrulanamamakta; benzer şekilde 1 Ocak 2026\'da yürürlüğe giren zorunlu ön malî kontrol listelerinin sahadaki ilk yıl denetim sonuçları henüz 2026 yılı dış denetim döngüsü tamamlanmadığından gözlemlenememektedir.'
+      }
+    ];
+
+    function wrapLabel(str, maxLen = 16) {
+      if (typeof str !== 'string' || str.length <= maxLen) return str;
+      const words = str.split(' ');
+      const lines = [];
+      let current = '';
+      for (const word of words) {
+        if ((current + ' ' + word).trim().length <= maxLen) {
+          current = (current + ' ' + word).trim();
+        } else {
+          if (current) lines.push(current);
+          current = word;
+        }
+      }
+      if (current) lines.push(current);
+      return lines;
+    }
+
+    function renderActors(selectedId = 'ust-yonetici') {
+      const btnContainer = document.getElementById('actor-buttons');
+      btnContainer.innerHTML = actorsData.map(actor => {
+        const isActive = actor.id === selectedId;
+        return `
+          <button type="button" onclick="renderActors('${actor.id}')"
+            class="text-left p-3 rounded-xl border transition flex flex-col justify-between ${isActive ? 'bg-slate-800 text-white border-slate-800 shadow-sm' : 'bg-white text-slate-800 border-[#E2DFD7] hover:border-slate-400'}">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-lg">${actor.icon}</span>
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded ${isActive ? 'bg-amber-400/20 text-amber-300' : 'bg-stone-100 text-slate-600'}">Aktör</span>
+            </div>
+            <div>
+              <div class="text-xs font-bold leading-snug">${actor.role}</div>
+              <div class="text-[11px] mt-0.5 ${isActive ? 'text-slate-300' : 'text-slate-500'} line-clamp-1">${actor.subtitle}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      const activeActor = actorsData.find(a => a.id === selectedId);
+      const detailPanel = document.getElementById('actor-detail-panel');
+      detailPanel.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 mb-4 border-b border-[#E2DFD7]">
+          <div>
+            <h4 class="text-base font-bold text-[#121417]">${activeActor.icon} ${activeActor.role}</h4>
+            <p class="text-xs text-slate-500">${activeActor.subtitle}</p>
+          </div>
+          <span class="inline-block px-3 py-1 rounded-md bg-white border border-[#E2DFD7] text-xs font-semibold text-slate-700">
+            Dayanak: ${activeActor.law}
+          </span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-white rounded-lg border border-[#d6e2f0] p-4">
+            <div class="text-xs font-bold uppercase tracking-wider text-[#1E3A5F] mb-2">✓ De Jure: Mevzuat Neyi Ölçer ve Yetkilendirir?</div>
+            <ul class="space-y-2 text-xs text-slate-700">
+              ${activeActor.deJure.map(item => `<li class="flex items-start gap-2"><span class="text-[#8B1E3F] font-bold mt-0.5">•</span><span>${item}</span></li>`).join('')}
+            </ul>
+          </div>
+          <div class="bg-white rounded-lg border border-amber-200 p-4">
+            <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-2">⚠ De Facto: Neyi Ölçemez &amp; Saha Kırılganlığı</div>
+            <ul class="space-y-2 text-xs text-slate-700">
+              ${activeActor.deFacto.map(item => `<li class="flex items-start gap-2"><span class="text-amber-700 font-bold mt-0.5">•</span><span>${item}</span></li>`).join('')}
+            </ul>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderScenarios(selectedId = 'sc2') {
+      const btnContainer = document.getElementById('scenario-buttons');
+      btnContainer.innerHTML = scenariosData.map(sc => {
+        const isActive = sc.id === selectedId;
+        return `
+          <button type="button" onclick="renderScenarios('${sc.id}')"
+            class="px-2.5 py-1.5 rounded-lg text-xs font-medium border transition ${isActive ? 'tab-active' : 'tab-inactive'}">
+            ${sc.label}
+          </button>
+        `;
+      }).join('');
+
+      const activeSc = scenariosData.find(s => s.id === selectedId);
+      const panel = document.getElementById('scenario-result-panel');
+      panel.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+          <h4 class="text-sm font-bold text-[#121417]">${activeSc.title}</h4>
+          <span class="inline-flex items-center px-2.5 py-1 rounded-md border text-xs font-bold ${activeSc.muhasebeColor}">
+            Muhasebe Filtresi: ${activeSc.muhasebeStatus}
+          </span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="p-3 rounded-lg bg-[#FAF8F5] border border-[#E2DFD7]">
+            <div class="font-bold text-slate-800 mb-1">1. Muhasebe Yetkilisi (5018 m.61)</div>
+            <p class="text-slate-600 leading-relaxed">${activeSc.muhasebeReason}</p>
+          </div>
+          <div class="p-3 rounded-lg bg-[#FAF8F5] border border-[#E2DFD7]">
+            <div class="font-bold text-slate-800 mb-1">2. Ön Malî Kontrol (2025 Yönetmeliği)</div>
+            <p class="text-slate-600 leading-relaxed">${activeSc.omkStatus}</p>
+          </div>
+          <div class="p-3 rounded-lg bg-[#FAF8F5] border border-[#E2DFD7]">
+            <div class="font-bold text-slate-800 mb-1">3. Sayıştay Dış Denetimi (6085 s.K.)</div>
+            <p class="text-slate-600 leading-relaxed">${activeSc.sayistayStatus}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function switchParadoksTab(tab) {
+      const btnCases = document.getElementById('btn-tab-cases');
+      const btnScope = document.getElementById('btn-tab-scope');
+      const panelCases = document.getElementById('panel-cases');
+      const panelScope = document.getElementById('panel-scope');
+
+      if (tab === 'cases') {
+        btnCases.className = 'px-3.5 py-2 rounded-lg text-xs font-semibold border tab-active transition';
+        btnScope.className = 'px-3.5 py-2 rounded-lg text-xs font-semibold border tab-inactive transition';
+        panelCases.classList.remove('hidden');
+        panelScope.classList.add('hidden');
+      } else {
+        btnScope.className = 'px-3.5 py-2 rounded-lg text-xs font-semibold border tab-active transition';
+        btnCases.className = 'px-3.5 py-2 rounded-lg text-xs font-semibold border tab-inactive transition';
+        panelScope.classList.remove('hidden');
+        panelCases.classList.add('hidden');
+      }
+    }
+
+    function renderViolationCases() {
+      const container = document.getElementById('violation-cases-list');
+      container.innerHTML = violationCases.map(c => `
+        <div class="bg-white rounded-lg border border-[#E2DFD7] p-3.5">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="text-[11px] font-bold text-amber-800 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded">${c.tag}</span>
+          </div>
+          <div class="text-xs font-bold text-[#121417] mb-1">${c.title}</div>
+          <p class="text-xs text-slate-600 leading-relaxed">${c.example}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderScopeDomains(selectedId = 'butce') {
+      const btnContainer = document.getElementById('scope-domain-buttons');
+      btnContainer.innerHTML = scopeDomains.map(d => {
+        const isActive = d.id === selectedId;
+        return `
+          <button type="button" onclick="renderScopeDomains('${d.id}')"
+            class="px-2.5 py-1.5 rounded-md text-xs font-medium border transition ${isActive ? 'tab-active' : 'tab-inactive'}">
+            ${d.label}
+          </button>
+        `;
+      }).join('');
+
+      const active = scopeDomains.find(d => d.id === selectedId);
+      const box = document.getElementById('scope-detail-box');
+      box.innerHTML = `
+        <div class="pb-2.5 border-b border-[#E2DFD7]">
+          <div class="font-bold text-[#1E3A5F] mb-1">✓ Bulgu / Sorgu Konusu Yapılabilen İşlemler (Hukukilik ve Düzenlilik Alanı)</div>
+          <p class="text-slate-700 leading-relaxed">${active.bulgu}</p>
+        </div>
+        <div>
+          <div class="font-bold text-amber-800 mb-1">✕ "Yerindelik / İdari Takdir" Sınırı Nedeniyle Kapsam Dışı Bırakılan İşlemler</div>
+          <p class="text-slate-700 leading-relaxed">${active.yerindelik}</p>
+        </div>
+      `;
+    }
+
+    let trendChartInstance = null;
+
+    function renderAuditorTrend(periodKey = 'all') {
+      const periods = [
+        { key: 'all', label: 'Tüm Dönem (2006–2025)' },
+        { key: 'kurulus', label: 'Kuruluş (2006–2007)' },
+        { key: 'durgunluk', label: 'Durgunluk (2008–2012 • %55,98)' },
+        { key: 'genisleme', label: 'Genişleme & Boşluk (2013–2025 • %43,95)' }
+      ];
+
+      const btnContainer = document.getElementById('period-filter-buttons');
+      btnContainer.innerHTML = periods.map(p => {
+        const isActive = p.key === periodKey;
+        return `
+          <button type="button" onclick="renderAuditorTrend('${p.key}')"
+            class="px-2.5 py-1.5 rounded-md text-xs font-medium border transition ${isActive ? 'tab-active' : 'tab-inactive'}">
+            ${p.label}
+          </button>
+        `;
+      }).join('');
+
+      const filtered = periodKey === 'all'
+        ? auditorTableData
+        : auditorTableData.filter(row => row.phase === periodKey);
+
+      const summaryMap = {
+        all: 'Tüm Dönem (2006–2025): 2013/4747 BKK ile kadro 1.369\'dan 2.075\'e çıkmış, Ağustos 2025 itibarıyla 2.100 kadronun 1.165\'i (%55,48) boş kalmıştır.',
+        kurulus: 'Kuruluş Evresi (2006–2007): 2006\'da 1.308 kadro tahsis edilmiş, 5436 Geçici m.1 kısıtı sonrası ilk fiilî atamalar 2007\'de (413 atama) başlamıştır.',
+        durgunluk: 'Durgunluk Evresi (2008–2012): Norm kadro 1.369\'da sabit kalmış, fiilî iç denetçi sayısı 730–793 bandında seyrederek dönem ortalaması %55,98 doluluk olarak gerçekleşmiştir.',
+        genisleme: 'Genişleme ve Kronik Boşluk Evresi (2013–2025): 2013/4747 BKK ile kadro 2.075\'e yükselmiş ancak aktif denetçi 874–966 bandında kalarak ortalama doluluk %43,95\'e gerilemiştir.'
+      };
+      document.getElementById('trend-period-summary').textContent = summaryMap[periodKey];
+
+      const ctx = document.getElementById('auditorTrendChart').getContext('2d');
+      if (trendChartInstance) {
+        trendChartInstance.destroy();
+      }
+
+      trendChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: filtered.map(r => String(r.year)),
+          datasets: [
+            {
+              label: 'Fiilen Görev Yapan İç Denetçi',
+              data: filtered.map(r => r.filled),
+              backgroundColor: '#1E3A5F',
+              borderRadius: 4,
+              order: 2
+            },
+            {
+              label: 'Boş Kadro Sayısı',
+              data: filtered.map(r => r.vacant),
+              backgroundColor: '#E2E8F0',
+              borderRadius: 4,
+              order: 3
+            },
+            {
+              label: 'Fiilî Doluluk Oranı (%)',
+              data: filtered.map(r => r.fillRate),
+              type: 'line',
+              borderColor: '#B45309',
+              backgroundColor: '#B45309',
+              borderWidth: 2.5,
+              pointRadius: 3.5,
+              yAxisID: 'y1',
+              tension: 0.25,
+              order: 1
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } },
+            tooltip: {
+              callbacks: {
+                afterBody: function(context) {
+                  const idx = context[0].dataIndex;
+                  const row = filtered[idx];
+                  return `Tahsisli Norm Kadro: ${row.norm.toLocaleString('tr-TR')}\nBoşluk Oranı: %${row.vacRate.toFixed(2).replace('.', ',')}`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: { stacked: true, grid: { display: false }, ticks: { font: { size: 11 } } },
+            y: {
+              stacked: true,
+              beginAtZero: true,
+              max: 2400,
+              title: { display: true, text: 'Kadro / Kişi Sayısı', font: { size: 11 } },
+              ticks: { font: { size: 11 } }
+            },
+            y1: {
+              position: 'right',
+              beginAtZero: true,
+              max: 100,
+              grid: { drawOnChartArea: false },
+              title: { display: true, text: 'Doluluk (%)', font: { size: 11 } },
+              ticks: { callback: val => '%' + val, font: { size: 11 } }
+            }
+          }
+        }
+      });
+    }
+
+    function renderAuditorTable(query = '') {
+      const q = query.trim().toLowerCase();
+      const rows = auditorTableData.filter(r =>
+        String(r.year).includes(q) || r.note.toLowerCase().includes(q)
+      );
+
+      const tbody = document.getElementById('auditor-table-body');
+      tbody.innerHTML = rows.map(r => `
+        <tr class="hover:bg-amber-50/50 transition">
+          <td class="px-3 py-2.5 font-bold text-[#121417]">${r.year}</td>
+          <td class="px-3 py-2.5 text-right font-medium">${r.norm.toLocaleString('tr-TR')}</td>
+          <td class="px-3 py-2.5 text-right font-semibold text-[#1E3A5F]">${r.filled.toLocaleString('tr-TR')}${r.year === 2007 ? '*' : r.year === 2025 ? '**' : ''}</td>
+          <td class="px-3 py-2.5 text-right text-slate-600">${r.vacant.toLocaleString('tr-TR')}${r.year === 2007 ? '*' : r.year === 2025 ? '**' : ''}</td>
+          <td class="px-3 py-2.5 text-right font-bold text-amber-800">%${r.fillRate.toFixed(2).replace('.', ',')}</td>
+          <td class="px-3 py-2.5 text-right text-slate-500">%${r.vacRate.toFixed(2).replace('.', ',')}</td>
+          <td class="px-3 py-2.5 text-slate-600">${r.note}</td>
+        </tr>
+      `).join('');
+    }
+
+    function initStaticCharts() {
+      const saycapCtx = document.getElementById('saycapChart').getContext('2d');
+      new Chart(saycapCtx, {
+        type: 'bar',
+        data: {
+          labels: saycapDetails.map(d => wrapLabel(d.label, 22)),
+          datasets: [
+            {
+              label: 'Etkin Uygulama (%)',
+              data: saycapDetails.map(d => d.etkin),
+              backgroundColor: '#1E3A5F',
+              borderRadius: 4
+            },
+            {
+              label: 'Eksik / Belirlenmemiş / Kurulmamış (%)',
+              data: saycapDetails.map(d => d.eksik),
+              backgroundColor: '#E2DFD7',
+              borderRadius: 4
+            }
+          ]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          onClick: (evt, elements) => {
+            if (elements && elements.length > 0) {
+              const idx = elements[0].index;
+              const item = saycapDetails[idx];
+              document.getElementById('saycap-insight').innerHTML = `
+                <div class="font-bold text-[#121417] mb-1">${item.label} — Etkin: %${item.etkin} | Eksik: %${item.eksik}</div>
+                <p class="text-slate-700">${item.detail}</p>
+              `;
+            }
+          },
+          plugins: {
+            legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } },
+            tooltip: {
+              callbacks: {
+                label: ctx => `${ctx.dataset.label}: %${ctx.parsed.x}`
+              }
+            }
+          },
+          scales: {
+            x: { stacked: true, max: 100, ticks: { callback: v => '%' + v, font: { size: 11 } } },
+            y: { stacked: true, grid: { display: false }, ticks: { font: { size: 11 } } }
+          }
+        }
+      });
+
+      const sourceCtx = document.getElementById('recruitmentSourceChart').getContext('2d');
+      new Chart(sourceCtx, {
+        type: 'doughnut',
+        data: {
+          labels: [
+            wrapLabel('Geçici m.5 & 16 Geçiş Ataması (376)', 20),
+            wrapLabel('Geçici m.21 İstisna Ataması (312)', 20),
+            wrapLabel('5018 m.65 Olağan Sınav & Sertifika (233)', 20),
+            wrapLabel('2802 s.K. Hâkim-Savcı Sınıfı (16)', 20)
+          ],
+          datasets: [{
+            data: [376, 312, 233, 16],
+            backgroundColor: ['#334155', '#B45309', '#1E3A5F', '#94A3B8'],
+            borderWidth: 2,
+            borderColor: '#FFFFFF'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'right', labels: { boxWidth: 12, font: { size: 11 } } },
+            tooltip: {
+              callbacks: {
+                label: ctx => {
+                  const val = ctx.parsed;
+                  const pct = ((val / 937) * 100).toFixed(2).replace('.', ',');
+                  return ` ${val} Kişi (%${pct})`;
+                }
+              }
+            }
+          }
+        }
+      });
+
+      const scaleCtx = document.getElementById('regionalScaleChart').getContext('2d');
+      new Chart(scaleCtx, {
+        type: 'bar',
+        data: {
+          labels: [
+            wrapLabel('3 Büyükşehir (Ank-İst-İzm)', 18),
+            wrapLabel('Diğer 78 İl İdareleri', 18),
+            wrapLabel('Kadrolu Mahalli İdareler (201 Kurum)', 18)
+          ],
+          datasets: [
+            {
+              label: 'Dolu / Denetçi Bulunan Oran (%)',
+              data: [52.23, 33.85, 49.75],
+              backgroundColor: '#1E3A5F',
+              borderRadius: 4
+            },
+            {
+              label: 'Boş / Sıfır Denetçili Kurum Oranı (%)',
+              data: [47.77, 66.15, 50.25],
+              backgroundColor: '#B45309',
+              borderRadius: 4
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } },
+            tooltip: {
+              callbacks: {
+                label: ctx => ` ${ctx.dataset.label}: %${ctx.parsed.y.toFixed(2).replace('.', ',')}`
+              }
+            }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { font: { size: 11 } } },
+            y: { max: 100, ticks: { callback: v => '%' + v, font: { size: 11 } } }
+          }
+        }
+      });
+    }
+
+    function renderHypotheses(filterKey = 'ALL') {
+      const filters = [
+        { key: 'ALL', label: 'Tüm Hipotezleri Karşılaştır (H1 + H2 + H3)' },
+        { key: 'H1', label: 'H1: İşlevsel Uyum' },
+        { key: 'H2', label: 'H2: Vitrin Uyum & Management Override' },
+        { key: 'H3', label: 'H3: Kapasite & Kurumsal Ölçek' }
+      ];
+
+      document.getElementById('hypothesis-filter-buttons').innerHTML = filters.map(f => {
+        const isActive = f.key === filterKey;
+        return `
+          <button type="button" onclick="renderHypotheses('${f.key}')"
+            class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${isActive ? 'tab-active' : 'tab-inactive'}">
+            ${f.label}
+          </button>
+        `;
+      }).join('');
+
+      const items = filterKey === 'ALL'
+        ? hypothesesData
+        : hypothesesData.filter(h => h.id === filterKey);
+
+      document.getElementById('hypothesis-cards-container').innerHTML = items.map(h => `
+        <div class="rounded-xl border border-[#E2DFD7] bg-[#FAF8F5] p-5">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 mb-3 border-b border-[#E2DFD7]">
+            <h3 class="text-base font-bold text-[#121417]">${h.code}</h3>
+            <span class="inline-block px-3 py-1 rounded-md border text-xs font-bold ${h.badgeClass}">
+              ${h.badge}
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm font-medium text-slate-800 mb-4 bg-white p-3 rounded-lg border border-[#E2DFD7]">
+            <strong>Temel Sav:</strong> ${h.claim}
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-3">
+            <div class="bg-white rounded-lg border border-[#d6e2f0] p-3.5">
+              <div class="text-xs font-bold text-[#1E3A5F] mb-2">✓ Doğrulayan Ampirik Kanıtlar</div>
+              <ul class="space-y-1.5 text-xs text-slate-700">
+                ${h.supporting.map(s => `<li class="flex items-start gap-2"><span class="text-[#8B1E3F] font-bold">•</span><span>${s}</span></li>`).join('')}
+              </ul>
+            </div>
+            <div class="bg-white rounded-lg border border-red-200 p-3.5">
+              <div class="text-xs font-bold text-red-800 mb-2">✕ Sınırlandıran / Çürüten Karşı Kanıtlar</div>
+              <ul class="space-y-1.5 text-xs text-slate-700">
+                ${h.refuting.map(r => `<li class="flex items-start gap-2"><span class="text-red-700 font-bold">•</span><span>${r}</span></li>`).join('')}
+              </ul>
+            </div>
+          </div>
+          <div class="text-xs text-slate-700 bg-white px-3.5 py-2.5 rounded-lg border border-[#E2DFD7]">
+            <strong class="text-[#121417]">Kurumsal Geçerlilik Değerlendirmesi:</strong> ${h.verdict}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderBlindspots() {
+      const container = document.getElementById('blindspots-accordion');
+      container.innerHTML = blindspotsData.map((b, idx) => `
+        <div class="border border-[#E2DFD7] rounded-xl bg-[#FAF8F5] overflow-hidden">
+          <button type="button" onclick="toggleBlindspot(${idx})"
+            class="w-full px-4 py-3 text-left flex items-center justify-between gap-3 hover:bg-stone-100 transition">
+            <span class="text-xs sm:text-sm font-bold text-[#121417]">${b.title}</span>
+            <span id="bs-icon-${idx}" class="text-slate-500 font-bold text-sm">+</span>
+          </button>
+          <div id="bs-content-${idx}" class="hidden px-4 pb-3.5 pt-1 text-xs text-slate-700 leading-relaxed bg-white border-t border-[#E2DFD7]">
+            ${b.content}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleBlindspot(idx) {
+      const content = document.getElementById(`bs-content-${idx}`);
+      const icon = document.getElementById(`bs-icon-${idx}`);
+      const isHidden = content.classList.contains('hidden');
+      if (isHidden) {
+        content.classList.remove('hidden');
+        icon.textContent = '−';
+      } else {
+        content.classList.add('hidden');
+        icon.textContent = '+';
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderActors('ust-yonetici');
+      renderScenarios('sc2');
+      renderViolationCases();
+      renderScopeDomains('butce');
+      renderAuditorTrend('all');
+      renderAuditorTable('');
+      initStaticCharts();
+      renderHypotheses('ALL');
+      renderBlindspots();
+
+      document.getElementById('table-search-input').addEventListener('input', (e) => {
+        renderAuditorTable(e.target.value);
+      });
+    });
+  </script>
+</body>
+</html>

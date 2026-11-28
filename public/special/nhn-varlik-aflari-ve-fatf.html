@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Türkiye'de NHN, Varlık Afları, Varlık Piyasaları ve FATF Süreci (2008–2026)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F8F7F4;
+      color: #1C1917;
+    }
+    .font-mono-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .chart-container {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 310px;
+      max-height: 400px;
+    }
+    @media (min-width: 768px) {
+      .chart-container {
+        height: 360px;
+      }
+    }
+    .tab-active {
+      background-color: #1C1917;
+      color: #FAF8F5;
+      border-color: #1C1917;
+    }
+    .tab-inactive {
+      background-color: #FFFFFF;
+      color: #44403C;
+      border-color: #D6D3D1;
+    }
+    .tab-inactive:hover {
+      background-color: #F5F5F4;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-100 selection:text-stone-900">
+
+<!-- Chosen Palette: Warm Ivory & Stone Academic Palette (#F8F7F4 background, #FFFFFF cards, #1C1917 ink, #1E3A5F Teal for H_Ortodoks, #B45309 Amber/Crimson for H_Adli & Legal Boundaries) -->
+
+<!-- Application Structure Plan: The SPA is architected as a five-module interactive research dossier designed for non-linear exploration rather than a static linear document: (1) Executive Thesis & Headline KPI Bar synthesizing the observational equivalence problem; (2) BOP & NHN Revision Laboratory comparing pre- and post-August 2026 TCMB figures with an interactive year-by-year decomposition; (3) Asset Markets & Real Sector Shift examining housing finance, real KFE cycles, free umbrella funds, and manufacturing GDP share; (4) Interactive 2008–2026 Legislative Inventory & Judicial Shield Tester covering 12 tax/amnesty laws and Yargıtay jurisprudence on TCK m.282 / VUK m.359; (5) FATF Grey List, MASAK STR Trends & September 2026 5th Round MER Scorecard; and (6) Econometric & Legal Hypothesis Duel pitting H_Ortodoks against H_Adli across 7 empirical anomalies. This thematic structure enables economists, legal scholars, and policy analysts to cross-filter quantitative series directly against statutory mechanisms. -->
+
+<!-- Visualization & Content Choices:
+1. NHN Revision Chart (Grouped Bar + Line via Chart.js Canvas): Compares pre-revision vs. post-August 2026 revision NHN (2014–2026) and decomposes SWIFT deposits, BDDK/MKK derivatives, and domestic cash regressions -> Goal: Demonstrate how 84.8% of 2021's surge vanishes while +23.2B$ in 2022 persists.
+2. Housing Market Chart (Dual-mode Chart.js Canvas): Mode A shows Mortgaged vs. Cash/Other housing sales shares and foreign buyer share (2015–2026); Mode B shows Nominal vs. Real KFE & CPI -> Goal: Separate rate-driven price cycles (H_Ortodoks) from persistent 80–89.3% cash transactions (H_Adli).
+3. Free Funds & Manufacturing Chart (Dual-mode Chart.js Canvas): Mode A tracks Free Umbrella Funds & FX Free Funds growth (2016–2025); Mode B tracks Manufacturing vs. GFCF share in GDP -> Goal: Illustrate financialization and September 2026 SPK fund liquidations.
+4. MASAK STR Bar Chart (Chart.js Canvas): Visualizes Suspicious Transaction Reports (2019–2025) alongside FATF 2019 vs. 2026 MER rating upgrades -> Goal: Quantify institutional AML enforcement shifts.
+5. Hypothesis Variance Breakdown Chart (Horizontal Stacked Bar via Chart.js Canvas): Quantifies relative explanatory power of H_Ortodoks vs. H_Adli across 7 empirical observations.
+6. Interactive HTML/Tailwind Matrix & Legal Scenario Simulator: Filters 12 laws (5811 to 7582) and tests judicial immunity boundaries without SVG or Mermaid. -->
+
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+  <header class="sticky top-0 z-40 bg-[#F8F7F4]/95 backdrop-blur border-b border-[#E2DFD7]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-stone-900 text-amber-400 font-bold text-sm">TR</span>
+          <div>
+            <span class="font-bold text-stone-900 text-sm sm:text-base tracking-tight block leading-none">Makro-Hukuk Analiz Dosyası</span>
+            <span class="text-[11px] text-stone-500 font-medium">2008–2026 Ekonometrik ve Hukuki İnceleme</span>
+          </div>
+        </div>
+        <nav class="hidden lg:flex items-center gap-1 text-xs font-medium">
+          <a href="#ozet" class="px-3 py-1.5 rounded-md text-stone-700 hover:bg-stone-200/70 transition">Yönetici Özeti</a>
+          <a href="#nhn-lab" class="px-3 py-1.5 rounded-md text-stone-700 hover:bg-stone-200/70 transition">NHN &amp; Revizyon</a>
+          <a href="#varlik-piyasalari" class="px-3 py-1.5 rounded-md text-stone-700 hover:bg-stone-200/70 transition">Konut &amp; Serbest Fonlar</a>
+          <a href="#mevzuat-matrisi" class="px-3 py-1.5 rounded-md text-stone-700 hover:bg-stone-200/70 transition">Mevzuat &amp; Yargıtay</a>
+          <a href="#fatf-masak" class="px-3 py-1.5 rounded-md text-stone-700 hover:bg-stone-200/70 transition">FATF &amp; MASAK</a>
+          <a href="#hipotez-duellosu" class="px-3 py-1.5 rounded-md bg-stone-900 text-white hover:bg-stone-800 transition">Hipotez Çarpıştırması</a>
+        </nav>
+        <button id="mobileMenuBtn" type="button" class="lg:hidden px-3 py-1.5 rounded-md border border-stone-300 bg-white text-xs font-semibold text-stone-800">
+          Menü ☰
+        </button>
+      </div>
+      <div id="mobileMenu" class="hidden lg:hidden pb-3 pt-1 border-t border-[#E2DFD7] flex flex-wrap gap-1.5 text-xs font-medium">
+        <a href="#ozet" class="px-2.5 py-1.5 rounded bg-white border border-[#E2DFD7] text-stone-700">Yönetici Özeti</a>
+        <a href="#nhn-lab" class="px-2.5 py-1.5 rounded bg-white border border-[#E2DFD7] text-stone-700">NHN &amp; Revizyon</a>
+        <a href="#varlik-piyasalari" class="px-2.5 py-1.5 rounded bg-white border border-[#E2DFD7] text-stone-700">Konut &amp; Fonlar</a>
+        <a href="#mevzuat-matrisi" class="px-2.5 py-1.5 rounded bg-white border border-[#E2DFD7] text-stone-700">Mevzuat &amp; Yargıtay</a>
+        <a href="#fatf-masak" class="px-2.5 py-1.5 rounded bg-white border border-[#E2DFD7] text-stone-700">FATF &amp; MASAK</a>
+        <a href="#hipotez-duellosu" class="px-2.5 py-1.5 rounded bg-stone-900 text-white">Hipotez Çarpıştırması</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-14">
+
+    <section id="ozet" class="space-y-6">
+      <div class="bg-white border border-[#E2DFD7] rounded-2xl p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-wrap items-center gap-2 mb-4">
+          <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-[#f4f7fb] text-[#1E3A5F] border border-[#d6e2f0]">TCMB • TÜİK • SPK • MASAK</span>
+          <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">FATF 5. Tur MER (Eylül 2026)</span>
+          <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-stone-100 text-stone-700 border border-[#E2DFD7]">Güncelleme: Kasım 2026</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-stone-900 tracking-tight leading-tight mb-4">
+          Türkiye'de Ödemeler Dengesi "Net Hata ve Noksan" Kalemi, Vergi ve Varlık Afları, Varlık Piyasaları ile FATF Sürecinin Ekonometrik ve Hukuki İncelemesi (2008–2026)
+        </h1>
+        <p class="text-stone-600 text-sm sm:text-base leading-relaxed max-w-4xl">
+          Bu etkileşimli araştırma dosyası; 2008–2026 döneminde çıkarılan <strong>8 Varlık Barışı ve 5 kapsamlı VUK matrah/kasa affını</strong>, TCMB'nin <strong>13 Ağustos 2026 Finans Hesabı revizyonu</strong> sonrası değişen Net Hata ve Noksan (NHN) serilerini, konut ve serbest şemsiye fon piyasalarındaki rejim kırılmalarını ve Türkiye'nin <strong>Ekim 2021 – Haziran 2024 FATF Gri Liste</strong> sürecini eşit bilimsel ciddiyetle iki rakip hipotez (<code class="px-1.5 py-0.5 rounded bg-[#f4f7fb] text-teal-900 font-semibold">H_Ortodoks</code> ve <code class="px-1.5 py-0.5 rounded bg-amber-50 text-amber-900 font-semibold">H_Adli</code>) üzerinden sınamaktadır.
+        </p>
+
+        <div class="mt-6 pt-6 border-t border-[#E2DFD7] grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl bg-[#f4f7fb]/60 border border-[#d6e2f0]/80">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-bold uppercase tracking-wider text-teal-900">H_Ortodoks • Makro-Parasal ve Ölçüm Hipotezi</span>
+              <span class="text-xs font-semibold px-2 py-0.5 rounded bg-teal-100 text-teal-900">Genel Döngü Açıklayıcısı</span>
+            </div>
+            <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
+              2021–2023 NHN dalgalanmalarını, konut/fon patlamasını ve bilanço kaymalarını; negatif reel faiz politikası (-%33,6), yüksek enflasyondan korunma talebi, yastık altı efektif çözülmesi ve istatistiksel ölçüm gecikmeleriyle açıklar. <strong>13 Ağustos 2026 TCMB revizyonu</strong> 2021 NHN'sinin %84,8'ini ve 2023–2026 çıkışının %59,3'ünü bu mekanizmayla doğrulamıştır.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-amber-50/60 border border-amber-200/80">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-900">H_Adli • Kayıt Dışı Sermaye ve Af Tüneli Hipotezi</span>
+              <span class="text-xs font-semibold px-2 py-0.5 rounded bg-amber-100 text-amber-900">Yapısal Kalıntı Açıklayıcısı</span>
+            </div>
+            <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
+              Periyodik Varlık Barışı (%0–%3) ve kasa/matrah aflarının vergi denetim caydırıcılığını aşındırdığını savunur. Tüm revizyonlara rağmen silinmeyen <strong>2022'deki +23,2 milyar $ NHN kalıntısı</strong>, kronik 100/131 kasa-ortaklar şişkinliği ve <strong>Eylül 2026 SPK fon tasfiyeleri</strong> bu mekanizmayla daha güçlü açıklanmaktadır.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white border border-[#E2DFD7] rounded-xl p-5 shadow-sm">
+          <span class="text-xs font-semibold text-stone-500 uppercase tracking-wider">2022 Revize NHN Kalıntısı</span>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span class="text-2xl font-bold font-mono-num text-amber-700">+23,2 Mlr $</span>
+            <span class="text-xs text-stone-500 line-through font-mono-num">+27,9 Mlr $</span>
+          </div>
+          <p class="mt-2 text-xs text-stone-600">2021 girişi revizyonla +10,5B$'dan +1,6B$'a inerken 2022 bakiyesi büyük ölçüde korunmuştur.</p>
+        </div>
+
+        <div class="bg-white border border-[#E2DFD7] rounded-xl p-5 shadow-sm">
+          <span class="text-xs font-semibold text-stone-500 uppercase tracking-wider">Peşin / İpoteksiz Konut Payı</span>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span class="text-2xl font-bold font-mono-num text-stone-900">%86,0</span>
+            <span class="text-xs font-semibold text-[#8B1E3F]">(2024: %89,3)</span>
+          </div>
+          <p class="mt-2 text-xs text-stone-600">2025'te satılan 1,69 milyon konutun 1,45 milyonu banka ipoteği olmaksızın el değiştirmiştir.</p>
+        </div>
+
+        <div class="bg-white border border-[#E2DFD7] rounded-xl p-5 shadow-sm">
+          <span class="text-xs font-semibold text-stone-500 uppercase tracking-wider">Serbest Şemsiye Fon Hacmi</span>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span class="text-2xl font-bold font-mono-num text-[#1E3A5F]">4,99 Trl ₺</span>
+            <span class="text-xs text-stone-500 font-mono-num">(2019: 21,6 Mr ₺)</span>
+          </div>
+          <p class="mt-2 text-xs text-stone-600">2025 sonunda tüm yatırım fonlarının %66,4'üne ulaşmış; Eylül 2026'da SPK tasfiyeleri gelmiştir.</p>
+        </div>
+
+        <div class="bg-white border border-[#E2DFD7] rounded-xl p-5 shadow-sm">
+          <span class="text-xs font-semibold text-stone-500 uppercase tracking-wider">Mevzuat &amp; Hukuk Sınırı</span>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span class="text-2xl font-bold font-mono-num text-rose-700">0 Bağışıklık</span>
+            <span class="text-xs text-stone-500">TCK m.282 / 359</span>
+          </div>
+          <p class="mt-2 text-xs text-stone-600">8 Varlık Barışı ve 5 kasa/matrah affı adli aklama soruşturmalarına ve VUK m.359 cezalarına kalkan sağlamaz.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="nhn-lab" class="space-y-6">
+      <div class="border-l-4 border-teal-700 pl-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#1E3A5F]">Bölüm 1 • Ödemeler Dengesi Ekonometrisi</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-stone-900 mt-1">Net Hata ve Noksan (NHN) Dinamikleri ve 13 Ağustos 2026 TCMB Revizyonu</h2>
+        <p class="text-sm text-stone-600 mt-2 max-w-4xl leading-relaxed">
+          Bu bölümde ödemeler dengesi muhasebe özdeşliği (<code class="bg-stone-200/70 px-1.5 py-0.5 rounded text-xs">NHN = Finans Hesabı - [Cari İşlemler + Sermaye Hesabı]</code>) çerçevesinde 2021–2022'deki +38,4 milyar dolarlık görünür giriş ile 2023–Mayıs 2026 arasındaki -57,8 milyar dolarlık çıkışın nedenleri incelenmektedir. Aşağıdaki kontrolleri kullanarak TCMB'nin <strong>13 Ağustos 2026 Finans Hesabı revizyonunun</strong> (SWIFT gerçek kişi mevduatları, BDDK/MKK türev verileri ve yurt içi efektif regresyon modeli) her bir yıla etkisini etkileşimli olarak ayrıştırabilirsiniz.
+        </p>
+      </div>
+
+      <div class="bg-white border border-[#E2DFD7] rounded-2xl p-6 shadow-sm space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#E2DFD7]">
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-nhn-mode="compare" class="nhn-mode-btn tab-active px-3.5 py-2 rounded-lg text-xs font-semibold border transition">
+              Revizyon Öncesi vs. Sonrası NHN
+            </button>
+            <button type="button" data-nhn-mode="components" class="nhn-mode-btn tab-inactive px-3.5 py-2 rounded-lg text-xs font-semibold border transition">
+              Revizyon Alt Bileşenleri (SWIFT / Türev / Efektif)
+            </button>
+            <button type="button" data-nhn-mode="cah" class="nhn-mode-btn tab-inactive px-3.5 py-2 rounded-lg text-xs font-semibold border transition">
+              Cari Denge vs. Revize NHN (2020–2026)
+            </button>
+          </div>
+          <div class="flex items-center gap-2">
+            <label for="nhnYearSelect" class="text-xs font-semibold text-stone-600">Dönem Detayı Seçin:</label>
+            <select id="nhnYearSelect" class="px-3 py-1.5 rounded-lg border border-stone-300 bg-stone-50 text-xs font-semibold text-stone-800 focus:outline-none focus:ring-2 focus:ring-teal-600">
+              <option value="2021">2021 Yılı (+10,5B$ → +1,6B$)</option>
+              <option value="2022" selected>2022 Yılı (+27,9B$ → +23,2B$ Kalıntı)</option>
+              <option value="2023">2023 Yılı (-9,9B$ → +4,6B$)</option>
+              <option value="2024">2024 Yılı (-10,6B$ → -7,8B$)</option>
+              <option value="2025">2025 Yılı (-18,8B$ → -6,1B$)</option>
+              <option value="2026">2026 Oca–May (-18,5B$ → -14,2B$)</option>
+              <option value="2020">2020 Yılı (-7,7B$ → -7,3B$)</option>
+              <option value="2014-2019">2014–2019 Kümülatif (-7,2B$ → -8,5B$)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-8">
+            <div class="chart-container">
+              <canvas id="nhnChart"></canvas>
+            </div>
+            <p class="text-[11px] text-stone-500 text-center mt-2">
+              Kaynak: TCMB 13 Ağustos 2026 Finans Hesabı Revizyon Duyurusu ve Ödemeler Dengesi İstatistikleri (Milyar ABD Doları).
+            </p>
+          </div>
+
+          <div class="lg:col-span-4 bg-stone-50 border border-[#E2DFD7] rounded-xl p-5 space-y-4">
+            <div class="flex items-center justify-between border-b border-[#E2DFD7] pb-3">
+              <div>
+                <span class="text-[11px] uppercase font-bold text-stone-500">Seçili Dönem Karnesi</span>
+                <h3 id="nhnDetailTitle" class="text-lg font-bold text-stone-900">2022 Yılı</h3>
+              </div>
+              <span id="nhnDetailBadge" class="px-2.5 py-1 rounded-md text-xs font-bold bg-amber-100 text-amber-900">H_Adli Kalıntı</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 text-xs">
+              <div class="bg-white p-3 rounded-lg border border-[#E2DFD7]">
+                <span class="text-stone-500 block">Revizyon Öncesi</span>
+                <span id="nhnPreVal" class="text-base font-bold font-mono-num text-stone-800">+27,9 Mlr $</span>
+              </div>
+              <div class="bg-white p-3 rounded-lg border border-[#E2DFD7]">
+                <span class="text-stone-500 block">Revizyon Sonrası</span>
+                <span id="nhnPostVal" class="text-base font-bold font-mono-num text-[#1E3A5F]">+23,2 Mlr $</span>
+              </div>
+            </div>
+
+            <div class="space-y-2 text-xs">
+              <div class="flex justify-between py-1 border-b border-[#E2DFD7]/70">
+                <span class="text-stone-600">Yurt Dışı Mevduat (SWIFT):</span>
+                <span id="nhnSwiftVal" class="font-mono-num font-semibold text-stone-900">-1,1 Mlr $</span>
+              </div>
+              <div class="flex justify-between py-1 border-b border-[#E2DFD7]/70">
+                <span class="text-stone-600">Finansal Türevler (BDDK/MKK):</span>
+                <span id="nhnDerivVal" class="font-mono-num font-semibold text-stone-900">-0,3 Mlr $</span>
+              </div>
+              <div class="flex justify-between py-1 border-b border-[#E2DFD7]/70">
+                <span class="text-stone-600">Yurt İçi Efektif Regresyonu:</span>
+                <span id="nhnCashVal" class="font-mono-num font-semibold text-stone-900">+2,6 Mlr $</span>
+              </div>
+            </div>
+
+            <p id="nhnDetailComment" class="text-xs text-stone-700 leading-relaxed bg-white p-3 rounded-lg border border-[#E2DFD7]">
+              SWIFT, türev ve yurt içi efektif regresyon modellerinin tamamı uygulandıktan sonra dahi 2022 yılında +23,2 milyar dolarlık açıklanamayan pozitif kalıntı korunmuştur. Bu yıl %0 vergili Varlık Barışlarının kesintisiz açık olduğu ve jeopolitik sermaye girişlerinin zirve yaptığı dönemdir.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2 border-t border-[#E2DFD7] text-xs">
+          <div class="p-3.5 rounded-lg bg-stone-50 border border-[#E2DFD7]">
+            <strong class="text-stone-900 block mb-1">1. SWIFT Gerçek Kişi Mevduatları</strong>
+            <span class="text-stone-600">Ocak 2023 – Mayıs 2026 arasında NHN'de kayıp çıkış gibi görünen <strong>-13,3 Mlr $</strong>, yerleşiklerin bankacılık sistemi üzerinden yaptığı sınır ötesi mevduat transferi olarak kaydedilmiştir.</span>
+          </div>
+          <div class="p-3.5 rounded-lg bg-stone-50 border border-[#E2DFD7]">
+            <strong class="text-stone-900 block mb-1">2. BDDK / MKK Türev Sözleşmeleri</strong>
+            <span class="text-stone-600">2014–Mayıs 2026 döneminde swap, forward ve opsiyon kâr/zararları Finans Hesabı altına taşınarak kümülatif <strong>-6,5 Mlr $</strong> sapma NHN'den arındırılmıştır.</span>
+          </div>
+          <div class="p-3.5 rounded-lg bg-stone-50 border border-[#E2DFD7]">
+            <strong class="text-stone-900 block mb-1">3. Yastık Altı Efektif Ayrıştırması</strong>
+            <span class="text-stone-600">2021 yılındaki <strong>-10,4 Mlr $</strong> efektif düzeltmesi, yurt içi yerleşiklerin bankaya yatırdığı yastık altı dövizlerin dış kaynaklı işlem sayılmasını sonlandırmıştır.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="varlik-piyasalari" class="space-y-6">
+      <div class="border-l-4 border-amber-600 pl-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-800">Bölüm 2 • Varlık Piyasaları ve Reel Sektör Tahsisatı</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-stone-900 mt-1">Konut Piyasası Finansman Yapısı, Serbest Şemsiye Fonlar ve İmalat Sanayii Payı</h2>
+        <p class="text-sm text-stone-600 mt-2 max-w-4xl leading-relaxed">
+          Negatif reel faiz ve finansal represyon döneminde tasarrufların gayrimenkul ve serbest yatırım fonlarına yönelişi iki ayrı katman sergilemektedir: Makro fiyatlama döngüsü para politikasına duyarlı iken, konutta <strong>%80–89,3 bandındaki ipoteksiz/peşin devirler</strong> ile bazı özel serbest fonlardaki değerleme suistimalleri denetim açıklarını öne çıkarmaktadır. Grafik sekmelerini değiştirerek konut, fon ve reel sektör serilerini inceleyebilirsiniz.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white border border-[#E2DFD7] rounded-2xl p-6 shadow-sm flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-base font-bold text-stone-900">Konut Piyasası: Finansman ve Reel Fiyat</h3>
+              <div class="flex gap-1.5">
+                <button type="button" data-housing-mode="shares" class="housing-mode-btn tab-active px-2.5 py-1 rounded text-xs font-semibold border transition">
+                  Peşin vs. İpotekli (%)
+                </button>
+                <button type="button" data-housing-mode="kfe" class="housing-mode-btn tab-inactive px-2.5 py-1 rounded text-xs font-semibold border transition">
+                  Nominal vs. Reel KFE
+                </button>
+              </div>
+            </div>
+            <p id="housingDesc" class="text-xs text-stone-600 leading-relaxed">
+              2020'de %38,2 olan ipotekli (kredili) konut satış payı 2024'te %10,7'ye düşerken peşin/diğer satışlar %89,3'e çıkmıştır. Yabancı alıcı payı ise 2022'deki %4,5 zirvesinden 2025'te %1,3'e gerilemiştir.
+            </p>
+          </div>
+          <div class="chart-container">
+            <canvas id="housingChart"></canvas>
+          </div>
+          <div class="p-3 rounded-lg bg-stone-50 border border-[#E2DFD7] text-xs text-stone-700">
+            <strong>Temel Bulgu:</strong> Konut fiyatları Aralık 2022'de reel <strong>+%63,1</strong> sıçradıktan sonra 2024 (-%10,4), 2025 (-%1,4) ve Ekim 2026'da (-%6,7) reel olarak gerilemiştir; ancak yılda ~1,45 milyon konut kredi filtresi dışında nakit el değiştirmektedir.
+          </div>
+        </div>
+
+        <div class="bg-white border border-[#E2DFD7] rounded-2xl p-6 shadow-sm flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-base font-bold text-stone-900">Serbest Fonlar ve Reel Sektör Kompozisyonu</h3>
+              <div class="flex gap-1.5">
+                <button type="button" data-fund-mode="funds" class="fund-mode-btn tab-active px-2.5 py-1 rounded text-xs font-semibold border transition">
+                  Serbest Fon Büyümesi
+                </button>
+                <button type="button" data-fund-mode="gdp" class="fund-mode-btn tab-inactive px-2.5 py-1 rounded text-xs font-semibold border transition">
+                  İmalat vs. Sabit Sermaye
+                </button>
+              </div>
+            </div>
+            <p id="fundDesc" class="text-xs text-stone-600 leading-relaxed">
+              Serbest Şemsiye Fon portföyü 2019'daki 21,6 milyar TL'den 2025 sonunda 4,994 trilyon TL'ye (1.284 fon) ulaşarak tüm yatırım fonu piyasasının %66,4'ünü oluşturmuştur.
+            </p>
+          </div>
+          <div class="chart-container">
+            <canvas id="fundChart"></canvas>
+          </div>
+          <div class="p-3 rounded-lg bg-stone-50 border border-[#E2DFD7] text-xs text-stone-700">
+            <strong>Temel Bulgu:</strong> İmalat sanayii cari GSYH payı 2021'deki <strong>%22,2</strong> zirvesinden 2025'te <strong>%15,6'ya</strong> inerken inşaat sektörü 2025'te %11,0 reel büyümüştür. SPK ise GYF/GSYF fiktif NAD değerlemesi nedeniyle <strong>17 Eylül 2026'da sorunlu fonları tasfiye etmiştir</strong>.
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white border border-[#E2DFD7] rounded-2xl p-6 shadow-sm">
+        <h3 class="text-sm font-bold uppercase tracking-wider text-stone-800 mb-4">2025–2026 SPK Serbest Fon Müdahale ve Tasfiye Takvimi</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="p-3.5 rounded-xl bg-stone-50 border border-[#E2DFD7]">
+            <span class="font-mono-num font-bold text-amber-800 block mb-1">18 Aralık 2025</span>
+            <strong class="text-stone-900 block mb-1">Nitelikli Yatırımcı Eşiği 10x</strong>
+            <span class="text-stone-600">Enflasyonla eriyen 1 milyon TL finansal varlık şartı <strong>10 milyon TL'ye</strong> yükseltildi.</span>
+          </div>
+          <div class="p-3.5 rounded-xl bg-stone-50 border border-[#E2DFD7]">
+            <span class="font-mono-num font-bold text-amber-800 block mb-1">20–23 Temmuz 2026</span>
+            <strong class="text-stone-900 block mb-1">TEFAS Takas &amp; NAD Kuralı</strong>
+            <span class="text-stone-600">GYF/GSYF paylarının yapay borsa fiyatı yerine <strong>Net Aktif Değer (NAD)</strong> ile değerlenmesi zorunlu kılındı.</span>
+          </div>
+          <div class="p-3.5 rounded-xl bg-stone-50 border border-[#E2DFD7]">
+            <span class="font-mono-num font-bold text-amber-800 block mb-1">28 Ağustos 2026</span>
+            <strong class="text-stone-900 block mb-1">Yeni Yatırım Fonları Rehberi</strong>
+            <span class="text-stone-600">İlişkili taraf teminatsız borçlanmaları ve sığ hisselerde yoğunlaşmayı kısıtlayan sistemik risk kuralları getirildi.</span>
+          </div>
+          <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200">
+            <span class="font-mono-num font-bold text-rose-800 block mb-1">17–18 Eylül 2026</span>
+            <strong class="text-rose-950 block mb-1">Zorunlu Fon Tasfiyeleri</strong>
+            <span class="text-rose-900">Olağandışı fiyat hareketleri ve fiktif değerleme tespit edilen PYŞ serbest/para piyasası fonları tasfiye kapsamına alındı.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="mevzuat-matrisi" class="space-y-6">
+      <div class="border-l-4 border-stone-800 pl-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-stone-700">Bölüm 3 • Vergi ve Ceza Hukuku Analizi</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-stone-900 mt-1">2008–2026 Mevzuat Envanteri ve Hukuki Koruma Kalkanının Sınırları</h2>
+        <p class="text-sm text-stone-600 mt-2 max-w-4xl leading-relaxed">
+          2008–2026 arasında yürürlüğe giren 12 düzenleme üç araç etrafında şekillenmiştir: (a) Varlık Barışı, (b) VUK Matrah/Vergi Artırımı ve (c) Kasa/Ortaklar (131/231/331) ile Stok Affı. Aşağıdaki matristen kanunları filtreleyip inceleyebilir, alt bölümdeki <strong>Adli Koruma ve Yargıtay İçtihat Testi</strong> üzerinden TCK m.282, 5549 s.K. ve VUK m.359 sınırlarını sorgulayabilirsiniz.
+        </p>
+      </div>
+
+      <div class="bg-white border border-[#E2DFD7] rounded-2xl p-6 shadow-sm space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-law-filter="all" class="law-filter-btn tab-active px-3 py-1.5 rounded-lg text-xs font-semibold border transition">
+              Tümü (12 Kanun)
+            </button>
+            <button type="button" data-law-filter="varlik" class="law-filter-btn tab-inactive px-3 py-1.5 rounded-lg text-xs font-semibold border transition">
+              Varlık Barışı (8)
+            </button>
+            <button type="button" data-law-filter="matrah" class="law-filter-btn tab-inactive px-3 py-1.5 rounded-lg text-xs font-semibold border transition">
+              Matrah &amp; Kasa Affı (5)
+            </button>
+            <button type="button" data-law-filter="reform2026" class="law-filter-btn tab-inactive px-3 py-1.5 rounded-lg text-xs font-semibold border transition">
+              2026 Reformu (7582 s.K.)
+            </button>
+          </div>
+          <div class="w-full md:w-64">
+            <input id="lawSearchInput" type="text" placeholder="Kanun no veya anahtar kelime ara..." class="w-full px-3 py-1.5 rounded-lg border border-stone-300 bg-stone-50 text-xs text-stone-800 focus:outline-none focus:ring-2 focus:ring-stone-800" />
+          </div>
+        </div>
+
+        <div class="overflow-x-auto border border-[#E2DFD7] rounded-xl">
+          <table class="min-w-full divide-y divide-stone-200 text-xs text-left">
+            <thead class="bg-stone-100 text-stone-800 font-bold">
+              <tr>
+                <th class="px-3.5 py-3 w-40">Kanun &amp; Dönem</th>
+                <th class="px-3.5 py-3">(a) Varlık Barışı (Oran &amp; Kapsam)</th>
+                <th class="px-3.5 py-3">(b) VUK Matrah / Vergi Artırımı</th>
+                <th class="px-3.5 py-3">(c) Kasa, Ortaklar &amp; Stok Affı</th>
+                <th class="px-3.5 py-3">Kalkan &amp; Adli/Cezai Sınır</th>
+              </tr>
+            </thead>
+            <tbody id="lawTableBody" class="divide-y divide-stone-200 bg-white">
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pt-4 border-t border-[#E2DFD7]">
+          <h3 class="text-sm font-bold text-stone-900 mb-3">İnteraktif Hukuki Kalkan ve Yargıtay İçtihat Sınama Modülü</h3>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <div class="lg:col-span-5 flex flex-col gap-2">
+              <button type="button" data-legal-case="tck282" class="legal-case-btn text-left p-3 rounded-xl border border-stone-900 bg-stone-900 text-white text-xs font-semibold transition">
+                1. TCK m.282 Kara Para Aklama &amp; 5549 s.K. (ŞİB / Elkoyma)
+              </button>
+              <button type="button" data-legal-case="vuk359" class="legal-case-btn text-left p-3 rounded-xl border border-[#E2DFD7] bg-stone-50 hover:bg-stone-100 text-stone-800 text-xs font-semibold transition">
+                2. VUK m.359 Vergi Kaçakçılığı ve Yargıtay CGK İçtihatları
+              </button>
+              <button type="button" data-legal-case="law6736" class="legal-case-btn text-left p-3 rounded-xl border border-[#E2DFD7] bg-stone-50 hover:bg-stone-100 text-stone-800 text-xs font-semibold transition">
+                3. 6736 s.K. m.7 ("Soruşturma Yapılamaz") vs. 7143+ Lafız Farkı
+              </button>
+              <button type="button" data-legal-case="law7582" class="legal-case-btn text-left p-3 rounded-xl border border-[#E2DFD7] bg-stone-50 hover:bg-stone-100 text-stone-800 text-xs font-semibold transition">
+                4. Haziran 2026 Reformu (7582 s.K. / KVK Geçici m.19) Daralması
+              </button>
+            </div>
+            <div id="legalCaseDetail" class="lg:col-span-7 bg-stone-50 border border-[#E2DFD7] rounded-xl p-5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2DFD7] pb-2.5">
+                <h4 id="legalCaseTitle" class="font-bold text-stone-900 text-sm">TCK m.282 ve 5549 s.K. Karşısında Hukuki Durum</h4>
+                <span id="legalCaseTag" class="px-2.5 py-0.5 rounded bg-rose-100 text-rose-800 text-xs font-bold">Koruma Sağlamaz</span>
+              </div>
+              <p id="legalCaseBody" class="text-xs sm:text-sm text-stone-700 leading-relaxed">
+                5237 sayılı TCK m.282/1 uyarınca alt sınırı 6 ay veya daha fazla hapis cezasını gerektiren bir öncül suçtan kaynaklanan malvarlığı değerlerinin gayrimeşru kaynağını gizlemek veya meşru bir yolla elde edildiği kanaatini uyandırmak bağımsız suçtur. Varlık Barışı dekontu yalnızca GİB/VDK'nın sırf bu bildirimden hareketle vergi tarhiyatı yapmasını engeller; CMK m.128 elkoyma tedbirine itirazda paranın meşru kaynağının (SWIFT, gümrük nakit beyanı, miras/bordro zinciri) ispatı zorunludur ve 5549 s.K. kapsamında bankaların ŞİB ve gerçek faydalanıcı yükümlülüğü tam olarak işler.
+              </p>
+              <div id="legalCaseCitation" class="text-[11px] font-mono-num text-stone-600 bg-white p-2.5 rounded border border-[#E2DFD7]">
+                Dayanak: TCK m.282 (5918 s.K. m.5 ile 6 ay eşiği), 5549 s.K. m.4, 14, 15, 17; CMK m.128, 160/1; HMB 1 Seri No.lu Varlık Barışı Tebliğleri.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="fatf-masak" class="space-y-6">
+      <div class="border-l-4 border-teal-700 pl-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#1E3A5F]">Bölüm 4 • Uluslararası Uyum ve Mali İstihbarat</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-stone-900 mt-1">FATF Gri Liste Süreci (2021–2024), MASAK Verileri ve Eylül 2026 Değerlendirme Raporu</h2>
+        <p class="text-sm text-stone-600 mt-2 max-w-4xl leading-relaxed">
+          Türkiye'nin 21 Ekim 2021'de FATF Gri Listesine alınmasından 28 Haziran 2024'teki çıkışına ve <strong>23 Eylül 2026'da yayımlanan 5. Tur Karşılıklı Değerlendirme Raporu'na (MER 2026)</strong> uzanan kurumsal dönüşüm incelenmektedir. Grafik MASAK şüpheli işlem bildirimlerindeki artışı gösterirken, sağ panelde 2019 ile 2026 MER notları ve artırılmış takip kapsamında işaret edilen 4 yapısal kırılganlık yer almaktadır.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-6 bg-white border border-[#E2DFD7] rounded-2xl p-6 shadow-sm space-y-4">
+          <div>
+            <h3 class="text-base font-bold text-stone-900">MASAK Şüpheli İşlem Bildirimleri (ŞİB, 2019–2025)</h3>
+            <p class="text-xs text-stone-600 mt-1">
+              300'ü aşkın veri tabanına doğrudan erişim ve DNFBP/kripto denetimleriyle ŞİB hacmi 2023'te 601.555 zirvesine ulaşmış; 2025'te ön eleme kalibrasyonuyla 464.010 yüksek nitelikli bildirim (%71 analiz oranı) işlenmiştir.
+            </p>
+          </div>
+          <div class="chart-container">
+            <canvas id="masakChart"></canvas>
+          </div>
+          <div class="p-3 rounded-lg bg-stone-50 border border-[#E2DFD7] text-xs text-stone-700">
+            <strong>Kilit Yasal Adımlar:</strong> 7262 s.K. (BM yaptırımları &amp; hamiline payların MKK'ya kaydı), %25+ gerçek faydalanıcı bildirimi, 2023 ihtisas mahkemeleri ve <strong>2 Temmuz 2024 tarihli 7518 s.K.</strong> (Kripto Varlık Yasası).
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 bg-white border border-[#E2DFD7] rounded-2xl p-6 shadow-sm flex flex-col justify-between space-y-5">
+          <div>
+            <h3 class="text-base font-bold text-stone-900 mb-3">FATF Karşılıklı Değerlendirme Karnesi: 2019 vs. Eylül 2026</h3>
+            <div class="overflow-x-auto border border-[#E2DFD7] rounded-xl">
+              <table class="min-w-full divide-y divide-stone-200 text-xs">
+                <thead class="bg-stone-100 font-bold text-stone-800">
+                  <tr>
+                    <th class="px-3 py-2 text-left">Değerlendirme Alanı</th>
+                    <th class="px-3 py-2 text-center">2019 (4. Tur)</th>
+                    <th class="px-3 py-2 text-center">Eyl 2026 (5. Tur)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-stone-200">
+                  <tr>
+                    <td class="px-3 py-2 font-medium text-stone-800">40 Tavsiye Teknik Uyum</td>
+                    <td class="px-3 py-2 text-center text-rose-700 font-semibold">R.7 &amp; R.12 NC</td>
+                    <td class="px-3 py-2 text-center text-[#1E3A5F] font-semibold">0 NC (14 C, 24 LC)</td>
+                  </tr>
+                  <tr>
+                    <td class="px-3 py-2 font-medium text-stone-800">IO6 (Mali İstihbarat / MASAK)</td>
+                    <td class="px-3 py-2 text-center text-amber-700 font-semibold">Orta (ME)</td>
+                    <td class="px-3 py-2 text-center text-[#1E3A5F] font-semibold">Önemli (SE)</td>
+                  </tr>
+                  <tr>
+                    <td class="px-3 py-2 font-medium text-stone-800">IO10 &amp; IO11 (TF &amp; KİS Yaptırım)</td>
+                    <td class="px-3 py-2 text-center text-rose-700 font-semibold">Düşük (LE)</td>
+                    <td class="px-3 py-2 text-center text-[#1E3A5F] font-semibold">Orta (ME)</td>
+                  </tr>
+                  <tr>
+                    <td class="px-3 py-2 font-medium text-stone-800">DNFBP (Emlak, Kuyumcu, Muhasebe)</td>
+                    <td class="px-3 py-2 text-center text-amber-700 font-semibold">R.22/23/28 PC</td>
+                    <td class="px-3 py-2 text-center text-[#1E3A5F] font-semibold">LC'ye Yükseldi</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 space-y-2.5">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-900 block">Eylül 2026 Raporu: Artırılmış Takip (4 Yapısal Risk)</span>
+            <ul class="space-y-1.5 text-xs text-stone-700">
+              <li><strong>1. Yargı Yığılması:</strong> Mahkemelerde <strong>7.248 derdest kovuşturma</strong> ve <strong>6.085 kesinleşmeyi bekleyen mahkumiyet</strong> dosyası bulunmaktadır.</li>
+              <li><strong>2. Mütevazı Müsadere:</strong> Önleyici dondurma yaygın olsa da nihai el koyma/müsadere tutarları düşük kalmakta, yurt dışı varlık geri kazanımı güçlük taşımaktadır.</li>
+              <li><strong>3. Tüzel Kişi &amp; Yabancı Ortaklık:</strong> Tüzel kişilere uygulanan yaptırımların caydırıcılığı ve yabancı bağlantılı gerçek faydalanıcı doğrulaması zayıftır.</li>
+              <li><strong>4. Serbest Meslek Denetimi:</strong> Avukat ve noterlerin kara para aklama karşıtı denetimleri nadir kalmaktadır.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="hipotez-duellosu" class="space-y-6">
+      <div class="border-l-4 border-amber-700 pl-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-800">Bölüm 5 • Ekonometrik Varyans ve Kanıt Ayrıştırması</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-stone-900 mt-1">İki Rakip Hipotezin Nicel Çarpıştırılması: H_Ortodoks vs. H_Adli</h2>
+        <p class="text-sm text-stone-600 mt-2 max-w-4xl leading-relaxed">
+          2020–2023 kesitinde negatif reel faiz ile vergi/varlık aflarının eşzamanlı uygulanması gözlemsel eşdeğerlik yaratsa da; Haziran 2023 parasal sıkılaşması, Ağustos 2026 TCMB revizyonu ve Eylül 2026 SPK tasfiyeleri iki hipotezin açıklama gücünü 7 temel gözlem alanında net biçimde ayrıştırmaktadır. Aşağıdaki filtrelerle her bir ampirik bulgunun kanıt ağırlığını inceleyebilirsiniz.
+        </p>
+      </div>
+
+      <div class="bg-white border border-[#E2DFD7] rounded-2xl p-6 shadow-sm space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-7">
+            <div class="chart-container">
+              <canvas id="hypothesisChart"></canvas>
+            </div>
+            <p class="text-[11px] text-stone-500 text-center mt-2">
+              7 ampirik gözlem alanında kanıt ağırlığı endeksi (100 üzerinden göreli açıklayıcı pay sentezi).
+            </p>
+          </div>
+          <div class="lg:col-span-5 space-y-3">
+            <div class="p-4 rounded-xl bg-[#f4f7fb]/70 border border-[#d6e2f0]">
+              <span class="text-xs font-bold text-teal-900 block mb-1">H_Ortodoks Nerede Üstün?</span>
+              <p class="text-xs text-stone-700 leading-relaxed">
+                2021 NHN sıçramasının %84,8'inin ve 2023–2026 çıkışının %59,3'ünün istatistiksel revizyonla açıklanmasında; konut fiyatlarının reel faiz döngüsüyle paralel (+%63,1'den -%10,4 ve -%6,7'ye) hareket etmesinde ve 4,99 trilyon TL'lik serbest fon hacminin döviz/PPF ağırlığında baskındır.
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200">
+              <span class="text-xs font-bold text-amber-900 block mb-1">H_Adli Nerede Üstün?</span>
+              <p class="text-xs text-stone-700 leading-relaxed">
+                Tüm istatistiksel modellerden sonra dahi silinmeyen <strong>2022'deki +23,2 milyar $ NHN kalıntısında</strong>, enflasyon muhasebesiyle açıklanamayan kronik kasa/ortaklar (100/131) şişkinliğinde ve GYF/GSYF fiktif NAD manipülasyonuyla <strong>Eylül 2026'da tasfiye edilen serbest fonlarda</strong> baskındır.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-[#E2DFD7] space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-stone-900">7 Ampirik Gözlem Alanında Karşılaştırmalı Kanıt Matrisi</h3>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-hyp-filter="all" class="hyp-filter-btn tab-active px-2.5 py-1 rounded text-xs font-semibold border transition">
+                Tümü (7)
+              </button>
+              <button type="button" data-hyp-filter="ortodoks" class="hyp-filter-btn tab-inactive px-2.5 py-1 rounded text-xs font-semibold border transition">
+                H_Ortodoks Baskın (3)
+              </button>
+              <button type="button" data-hyp-filter="adli" class="hyp-filter-btn tab-inactive px-2.5 py-1 rounded text-xs font-semibold border transition">
+                H_Adli Baskın (2)
+              </button>
+              <button type="button" data-hyp-filter="karma" class="hyp-filter-btn tab-inactive px-2.5 py-1 rounded text-xs font-semibold border transition">
+                Tamamlayıcı / Katmanlı (2)
+              </button>
+            </div>
+          </div>
+
+          <div id="hypothesisCardsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-y-4">
+      <div class="bg-white border border-[#E2DFD7] rounded-2xl p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 class="text-base font-bold text-stone-900">Özet Ampirik Makro-Finansal Zaman Serisi (2015–2026)</h3>
+            <p class="text-xs text-stone-500">TCMB, TÜİK, HMB, SPK, TSPB ve MASAK birincil yayınlarından derlenen ana göstergeler.</p>
+          </div>
+          <span class="text-[11px] font-mono-num px-2.5 py-1 rounded bg-stone-100 text-stone-600 border border-[#E2DFD7]">Yatay Kaydırılabilir Tablo</span>
+        </div>
+        <div class="overflow-x-auto border border-[#E2DFD7] rounded-xl">
+          <table class="min-w-full divide-y divide-stone-200 text-[11px] font-mono-num text-right">
+            <thead class="bg-stone-100 text-stone-800 font-sans font-bold">
+              <tr>
+                <th class="px-3 py-2.5 text-left min-w-[190px]">Gösterge</th>
+                <th class="px-2.5 py-2.5">2015</th>
+                <th class="px-2.5 py-2.5">2016</th>
+                <th class="px-2.5 py-2.5">2017</th>
+                <th class="px-2.5 py-2.5">2018</th>
+                <th class="px-2.5 py-2.5">2019</th>
+                <th class="px-2.5 py-2.5">2020</th>
+                <th class="px-2.5 py-2.5">2021</th>
+                <th class="px-2.5 py-2.5">2022</th>
+                <th class="px-2.5 py-2.5">2023</th>
+                <th class="px-2.5 py-2.5">2024</th>
+                <th class="px-2.5 py-2.5">2025</th>
+                <th class="px-2.5 py-2.5">2026*</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-stone-200 bg-white text-stone-800">
+              <tr>
+                <td class="px-3 py-2 text-left font-sans font-semibold">Cari Denge (Mlr $)</td>
+                <td class="px-2.5 py-2">-21,4</td>
+                <td class="px-2.5 py-2">-22,2</td>
+                <td class="px-2.5 py-2">-35,1</td>
+                <td class="px-2.5 py-2">-14,6</td>
+                <td class="px-2.5 py-2 text-[#8B1E3F]">+15,0</td>
+                <td class="px-2.5 py-2">-31,0</td>
+                <td class="px-2.5 py-2">-7,1</td>
+                <td class="px-2.5 py-2">-46,7</td>
+                <td class="px-2.5 py-2">-41,8</td>
+                <td class="px-2.5 py-2">-13,6</td>
+                <td class="px-2.5 py-2">-30,3</td>
+                <td class="px-2.5 py-2">-28,0 (9A)</td>
+              </tr>
+              <tr class="bg-stone-50/60">
+                <td class="px-3 py-2 text-left font-sans font-semibold">NHN Revizyon Öncesi (Mlr $)</td>
+                <td colspan="5" class="px-2.5 py-2 text-center text-stone-500">-7,2 (2014–2019 Kümülatif)</td>
+                <td class="px-2.5 py-2">-7,7</td>
+                <td class="px-2.5 py-2 text-amber-700 font-bold">+10,5</td>
+                <td class="px-2.5 py-2 text-amber-700 font-bold">+27,9</td>
+                <td class="px-2.5 py-2">-9,9</td>
+                <td class="px-2.5 py-2">-10,6</td>
+                <td class="px-2.5 py-2">-18,8</td>
+                <td class="px-2.5 py-2">-18,5 (5A)</td>
+              </tr>
+              <tr class="bg-[#f4f7fb]/40">
+                <td class="px-3 py-2 text-left font-sans font-semibold text-teal-950">NHN Revizyon Sonrası (Mlr $)</td>
+                <td colspan="5" class="px-2.5 py-2 text-center text-stone-500">-8,5 (2014–2019 Kümülatif)</td>
+                <td class="px-2.5 py-2">-7,3</td>
+                <td class="px-2.5 py-2 text-[#1E3A5F] font-bold">+1,6</td>
+                <td class="px-2.5 py-2 text-amber-800 font-bold">+23,2</td>
+                <td class="px-2.5 py-2 text-[#1E3A5F] font-bold">+4,6</td>
+                <td class="px-2.5 py-2">-7,8</td>
+                <td class="px-2.5 py-2">-6,1</td>
+                <td class="px-2.5 py-2">-14,2 (5A)</td>
+              </tr>
+              <tr>
+                <td class="px-3 py-2 text-left font-sans font-semibold">TÜFE Yıl Sonu (%)</td>
+                <td class="px-2.5 py-2">8,81</td>
+                <td class="px-2.5 py-2">8,53</td>
+                <td class="px-2.5 py-2">11,92</td>
+                <td class="px-2.5 py-2">20,30</td>
+                <td class="px-2.5 py-2">11,84</td>
+                <td class="px-2.5 py-2">14,60</td>
+                <td class="px-2.5 py-2">36,08</td>
+                <td class="px-2.5 py-2 text-rose-700 font-bold">64,27</td>
+                <td class="px-2.5 py-2 text-rose-700 font-bold">64,77</td>
+                <td class="px-2.5 py-2">44,38</td>
+                <td class="px-2.5 py-2">30,89</td>
+                <td class="px-2.5 py-2">29,77 (Eki)</td>
+              </tr>
+              <tr class="bg-stone-50/60">
+                <td class="px-3 py-2 text-left font-sans font-semibold">KFE Yıllık Ort. Nominal (%)</td>
+                <td class="px-2.5 py-2">15,8</td>
+                <td class="px-2.5 py-2">12,8</td>
+                <td class="px-2.5 py-2">10,8</td>
+                <td class="px-2.5 py-2">7,8</td>
+                <td class="px-2.5 py-2">4,8</td>
+                <td class="px-2.5 py-2">23,8</td>
+                <td class="px-2.5 py-2">37,5</td>
+                <td class="px-2.5 py-2 font-bold">150,0</td>
+                <td class="px-2.5 py-2 font-bold">102,3</td>
+                <td class="px-2.5 py-2">41,5</td>
+                <td class="px-2.5 py-2">31,8</td>
+                <td class="px-2.5 py-2">21,1 (Eki)</td>
+              </tr>
+              <tr>
+                <td class="px-3 py-2 text-left font-sans font-semibold">Peşin / İpoteksiz Konut (%)</td>
+                <td class="px-2.5 py-2">66,3</td>
+                <td class="px-2.5 py-2">66,5</td>
+                <td class="px-2.5 py-2">66,4</td>
+                <td class="px-2.5 py-2">79,9</td>
+                <td class="px-2.5 py-2">75,3</td>
+                <td class="px-2.5 py-2">61,8</td>
+                <td class="px-2.5 py-2 font-bold">80,3</td>
+                <td class="px-2.5 py-2 font-bold">81,1</td>
+                <td class="px-2.5 py-2">85,5</td>
+                <td class="px-2.5 py-2 text-amber-800 font-bold">89,3</td>
+                <td class="px-2.5 py-2 text-amber-800 font-bold">86,0</td>
+                <td class="px-2.5 py-2">80,6 (9A)</td>
+              </tr>
+              <tr class="bg-stone-50/60">
+                <td class="px-3 py-2 text-left font-sans font-semibold">Serbest Fonlar (Mlr ₺)</td>
+                <td class="px-2.5 py-2">—</td>
+                <td class="px-2.5 py-2">5,4</td>
+                <td class="px-2.5 py-2">—</td>
+                <td class="px-2.5 py-2">—</td>
+                <td class="px-2.5 py-2">21,6</td>
+                <td class="px-2.5 py-2">35,7</td>
+                <td class="px-2.5 py-2">101,0</td>
+                <td class="px-2.5 py-2">356,8</td>
+                <td class="px-2.5 py-2 font-bold">1.050,5</td>
+                <td class="px-2.5 py-2 font-bold">2.220,9</td>
+                <td class="px-2.5 py-2 text-[#1E3A5F] font-bold">4.994,0</td>
+                <td class="px-2.5 py-2">Tasfiye</td>
+              </tr>
+              <tr>
+                <td class="px-3 py-2 text-left font-sans font-semibold">İmalat Sanayii / GSYH (%)</td>
+                <td class="px-2.5 py-2">—</td>
+                <td class="px-2.5 py-2">—</td>
+                <td class="px-2.5 py-2">—</td>
+                <td class="px-2.5 py-2">—</td>
+                <td class="px-2.5 py-2">18,3</td>
+                <td class="px-2.5 py-2">—</td>
+                <td class="px-2.5 py-2 font-bold">22,2</td>
+                <td class="px-2.5 py-2 font-bold">22,1</td>
+                <td class="px-2.5 py-2">19,5</td>
+                <td class="px-2.5 py-2">16,8</td>
+                <td class="px-2.5 py-2 text-rose-700 font-bold">15,6</td>
+                <td class="px-2.5 py-2">—</td>
+              </tr>
+              <tr class="bg-stone-50/60">
+                <td class="px-3 py-2 text-left font-sans font-semibold">MASAK ŞİB (Bin Adet)</td>
+                <td class="px-2.5 py-2">—</td>
+                <td class="px-2.5 py-2">—</td>
+                <td class="px-2.5 py-2">—</td>
+                <td class="px-2.5 py-2">—</td>
+                <td class="px-2.5 py-2">203,8</td>
+                <td class="px-2.5 py-2">237,5</td>
+                <td class="px-2.5 py-2">—</td>
+                <td class="px-2.5 py-2">425,3</td>
+                <td class="px-2.5 py-2 font-bold">601,6</td>
+                <td class="px-2.5 py-2">558,6</td>
+                <td class="px-2.5 py-2">464,0</td>
+                <td class="px-2.5 py-2">—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-[#E2DFD7] bg-white mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500">
+      <div>
+        <strong>Metodolojik Not:</strong> Veriler TCMB EVDS / 13 Ağustos 2026 Finans Hesabı Revizyonu, TÜİK, HMB, SPK, TSPB, MASAK ve 23 Eylül 2026 FATF 5. Tur Türkiye Karşılıklı Değerlendirme Raporu kaynaklarına dayanmaktadır.
+      </div>
+      <div class="font-mono-num text-stone-400">2008–2026 Araştırma Dosyası</div>
+    </div>
+  </footer>
+
+  <script>
+    function wrapLabel(label, maxLen = 16) {
+      if (typeof label !== 'string' || label.length <= maxLen) return label;
+      const words = label.split(' ');
+      const lines = [];
+      let current = '';
+      words.forEach(word => {
+        if ((current + ' ' + word).trim().length <= maxLen) {
+          current = (current + ' ' + word).trim();
+        } else {
+          if (current) lines.push(current);
+          current = word;
+        }
+      });
+      if (current) lines.push(current);
+      return lines;
+    }
+
+    const commonTooltip = {
+      backgroundColor: '#1C1917',
+      titleColor: '#FAF8F5',
+      bodyColor: '#E7E5E4',
+      padding: 10,
+      cornerRadius: 8,
+      callbacks: {
+        title: function(items) {
+          if (!items.length) return '';
+          const lbl = items[0].label;
+          return Array.isArray(lbl) ? lbl.join(' ') : lbl;
+        }
+      }
+    };
+
+    const nhnDetailsData = {
+      '2014-2019': {
+        title: '2014–2019 Kümülatif Blok',
+        badge: 'Yapısal Denge',
+        badgeClass: 'bg-stone-200 text-stone-800',
+        pre: '-7,2 Mlr $',
+        post: '-8,5 Mlr $',
+        swift: '-3,6 Mlr $',
+        deriv: '+1,3 Mlr $',
+        cash: '+6,7 Mlr $',
+        comment: '6 yıllık kümülatif dönemde revizyon öncesi -7,2 milyar dolar olan NHN bakiyesi, yurt dışı mevduat ve türev/efektif yeniden sınıflandırmalarıyla -8,5 milyar dolar düzeyinde dengelenmiştir.'
+      },
+      '2020': {
+        title: '2020 Yılı (Pandemi & Kredi Genişlemesi)',
+        badge: 'H_Ortodoks',
+        badgeClass: 'bg-teal-100 text-teal-900',
+        pre: '-7,7 Mlr $',
+        post: '-7,3 Mlr $',
+        swift: '-3,7 Mlr $',
+        deriv: '-0,4 Mlr $',
+        cash: '+5,0 Mlr $',
+        comment: 'Kasım 2020 tarihli 7256 s.K. (%0 vergili Varlık Barışı) yıl sonunda yürürlüğe girmiş; 2020 genelinde NHN revizyon öncesi -7,7B$, revizyon sonrası -7,3B$ ile sınırlı negatif seyretmiştir.'
+      },
+      '2021': {
+        title: '2021 Yılı (Kırılma Noktası)',
+        badge: 'H_Ortodoks Doğrulandı',
+        badgeClass: 'bg-teal-100 text-teal-900',
+        pre: '+10,5 Mlr $',
+        post: '+1,6 Mlr $',
+        swift: '-4,9 Mlr $',
+        deriv: '+2,2 Mlr $',
+        cash: '-10,4 Mlr $',
+        comment: '13 Ağustos 2026 revizyonunun en çarpıcı sonucudur: Yurt içi yerleşiklerin bankaya yatırdığı yastık altı dövizlerin (-10,4B$) dış işlemden ayrıştırılmasıyla 2021 girişi %84,8 eriyerek +1,6B$ seviyesine inmiştir.'
+      },
+      '2022': {
+        title: '2022 Yılı (+23,2 Mlr $ Kalıntı)',
+        badge: 'H_Adli & Jeopolitik Kalıntı',
+        badgeClass: 'bg-amber-100 text-amber-900',
+        pre: '+27,9 Mlr $',
+        post: '+23,2 Mlr $',
+        swift: '-1,1 Mlr $',
+        deriv: '-0,3 Mlr $',
+        cash: '+2,6 Mlr $',
+        comment: 'SWIFT, türev ve yurt içi efektif regresyon modellerinin tamamı uygulandıktan sonra dahi 2022 yılında +23,2 milyar dolarlık açıklanamayan net giriş korunmuştur. %0 vergili Varlık Barışlarının kesintisiz açık olduğu yıldır.'
+      },
+      '2023': {
+        title: '2023 Yılı (Politika Değişimi)',
+        badge: 'H_Ortodoks Doğrulandı',
+        badgeClass: 'bg-teal-100 text-teal-900',
+        pre: '-9,9 Mlr $',
+        post: '+4,6 Mlr $',
+        swift: 'SWIFT Dahil',
+        deriv: '-0,5 Mlr $',
+        cash: '-3,0 Mlr $',
+        comment: 'Ocak 2023 itibarıyla işlem bazlı SWIFT gerçek kişi mevduat verilerinin entegrasyonu, daha önce -9,9B$ çıkış gibi görünen bakiyeyi +4,6B$ pozitif bölgeye taşımıştır.'
+      },
+      '2024': {
+        title: '2024 Yılı (FATF Çıkışı & Sıkılaşma)',
+        badge: 'Karma Dönem',
+        badgeClass: 'bg-stone-200 text-stone-800',
+        pre: '-10,6 Mlr $',
+        post: '-7,8 Mlr $',
+        swift: 'SWIFT Dahil',
+        deriv: '-1,7 Mlr $',
+        cash: '-0,9 Mlr $',
+        comment: 'Haziran 2024 FATF Gri Liste çıkışı ve sıkı para politikası altında revizyon sonrası NHN -7,8 milyar dolar gerçekleşmiştir.'
+      },
+      '2025': {
+        title: '2025 Yılı (Türev & SWIFT Etkisi)',
+        badge: 'H_Ortodoks Doğrulandı',
+        badgeClass: 'bg-teal-100 text-teal-900',
+        pre: '-18,8 Mlr $',
+        post: '-6,1 Mlr $',
+        swift: 'SWIFT Dahil',
+        deriv: '-4,8 Mlr $',
+        cash: '0,0 Mlr $',
+        comment: 'SWIFT mevduat kayıtları ve -4,8B$ tutarındaki BDDK/MKK finansal türev düzeltmesiyle 2025 NHN açığı -18,8B$ seviyesinden -6,1B$ (OVP güncellemesiyle -5,9B$) düzeyine daralmıştır.'
+      },
+      '2026': {
+        title: '2026 Ocak–Mayıs (5 Aylık Kesit)',
+        badge: 'Güncel Seri',
+        badgeClass: 'bg-stone-200 text-stone-800',
+        pre: '-18,5 Mlr $',
+        post: '-14,2 Mlr $',
+        swift: 'SWIFT Dahil',
+        deriv: '-2,3 Mlr $',
+        cash: '—',
+        comment: '2026 ilk beş ayında türev ve SWIFT güncellemeleri -4,3B$ iyileştirme sağlasa da revizyon sonrası NHN -14,2B$ negatif bakiye vermiştir.'
+      }
+    };
+
+    const nhnLabels = ['2014–19', '2020', '2021', '2022', '2023', '2024', '2025', '2026 (5A)'];
+    const nhnCtx = document.getElementById('nhnChart').getContext('2d');
+    let nhnChart = new Chart(nhnCtx, {
+      type: 'bar',
+      data: {
+        labels: nhnLabels,
+        datasets: [
+          {
+            label: 'Revizyon Öncesi NHN (Mlr $)',
+            data: [-7.2, -7.7, 10.5, 27.9, -9.9, -10.6, -18.8, -18.5],
+            backgroundColor: '#A8A29E',
+            borderRadius: 4
+          },
+          {
+            label: '13 Ağu 2026 Revizyon Sonrası NHN (Mlr $)',
+            data: [-8.5, -7.3, 1.6, 23.2, 4.6, -7.8, -6.1, -14.2],
+            backgroundColor: '#1E3A5F',
+            borderRadius: 4
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'top', labels: { font: { size: 11, family: 'Inter' } } },
+          tooltip: commonTooltip
+        },
+        scales: {
+          y: {
+            grid: { color: '#E7E5E4' },
+            ticks: { font: { size: 11, family: 'JetBrains Mono' }, callback: v => v + 'B$' }
+          },
+          x: {
+            grid: { display: false },
+            ticks: { font: { size: 11, family: 'Inter' } }
+          }
+        }
+      }
+    });
+
+    document.querySelectorAll('.nhn-mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.nhn-mode-btn').forEach(b => {
+          b.classList.remove('tab-active');
+          b.classList.add('tab-inactive');
+        });
+        btn.classList.add('tab-active');
+        btn.classList.remove('tab-inactive');
+        const mode = btn.dataset.nhnMode;
+        if (mode === 'compare') {
+          nhnChart.config.type = 'bar';
+          nhnChart.data.labels = nhnLabels;
+          nhnChart.data.datasets = [
+            {
+              label: 'Revizyon Öncesi NHN (Mlr $)',
+              data: [-7.2, -7.7, 10.5, 27.9, -9.9, -10.6, -18.8, -18.5],
+              backgroundColor: '#A8A29E',
+              borderRadius: 4
+            },
+            {
+              label: 'Revizyon Sonrası NHN (Mlr $)',
+              data: [-8.5, -7.3, 1.6, 23.2, 4.6, -7.8, -6.1, -14.2],
+              backgroundColor: '#1E3A5F',
+              borderRadius: 4
+            }
+          ];
+        } else if (mode === 'components') {
+          nhnChart.config.type = 'bar';
+          nhnChart.data.labels = ['2014–19', '2020', '2021', '2022', '2023', '2024', '2025'];
+          nhnChart.data.datasets = [
+            {
+              label: 'Yurt Dışı Mevduat (2022 öncesi BIS)',
+              data: [-3.6, -3.7, -4.9, -1.1, 0, 0, 0],
+              backgroundColor: '#0284C7',
+              borderRadius: 4
+            },
+            {
+              label: 'Finansal Türevler (BDDK/MKK)',
+              data: [1.3, -0.4, 2.2, -0.3, -0.5, -1.7, -4.8],
+              backgroundColor: '#B45309',
+              borderRadius: 4
+            },
+            {
+              label: 'Yurt İçi Efektif (Yastık Altı Modeli)',
+              data: [6.7, 5.0, -10.4, 2.6, -3.0, -0.9, 0.0],
+              backgroundColor: '#1C1917',
+              borderRadius: 4
+            }
+          ];
+        } else if (mode === 'cah') {
+          nhnChart.config.type = 'bar';
+          nhnChart.data.labels = ['2020', '2021', '2022', '2023', '2024', '2025'];
+          nhnChart.data.datasets = [
+            {
+              label: 'Cari İşlemler Dengesi (Mlr $)',
+              data: [-31.0, -7.1, -46.7, -41.8, -13.6, -30.3],
+              backgroundColor: '#8B1E3F',
+              borderRadius: 4
+            },
+            {
+              label: 'Revize NHN (Mlr $)',
+              data: [-7.3, 1.6, 23.2, 4.6, -7.8, -6.1],
+              backgroundColor: '#1E3A5F',
+              borderRadius: 4
+            }
+          ];
+        }
+        nhnChart.update();
+      });
+    });
+
+    document.getElementById('nhnYearSelect').addEventListener('change', e => {
+      const d = nhnDetailsData[e.target.value];
+      if (!d) return;
+      document.getElementById('nhnDetailTitle').textContent = d.title;
+      const badge = document.getElementById('nhnDetailBadge');
+      badge.textContent = d.badge;
+      badge.className = 'px-2.5 py-1 rounded-md text-xs font-bold ' + d.badgeClass;
+      document.getElementById('nhnPreVal').textContent = d.pre;
+      document.getElementById('nhnPostVal').textContent = d.post;
+      document.getElementById('nhnSwiftVal').textContent = d.swift;
+      document.getElementById('nhnDerivVal').textContent = d.deriv;
+      document.getElementById('nhnCashVal').textContent = d.cash;
+      document.getElementById('nhnDetailComment').textContent = d.comment;
+    });
+
+    const housingCtx = document.getElementById('housingChart').getContext('2d');
+    const housingYears = ['2015', '2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026 (9A)'];
+    let housingChart = new Chart(housingCtx, {
+      type: 'bar',
+      data: {
+        labels: housingYears,
+        datasets: [
+          {
+            label: 'Peşin / İpoteksiz Satış Payı (%)',
+            data: [66.3, 66.5, 66.4, 79.9, 75.3, 61.8, 80.3, 81.1, 85.5, 89.3, 86.0, 80.6],
+            backgroundColor: '#B45309',
+            borderRadius: 3
+          },
+          {
+            label: 'İpotekli (Kredili) Satış Payı (%)',
+            data: [33.7, 33.5, 33.6, 20.1, 24.7, 38.2, 19.7, 18.9, 14.5, 10.7, 14.0, 19.4],
+            backgroundColor: '#1E3A5F',
+            borderRadius: 3
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'top', labels: { font: { size: 11 } } },
+          tooltip: commonTooltip
+        },
+        scales: {
+          x: { stacked: true, grid: { display: false }, ticks: { font: { size: 10 } } },
+          y: { stacked: true, max: 100, grid: { color: '#E7E5E4' }, ticks: { font: { size: 10 }, callback: v => '%' + v } }
+        }
+      }
+    });
+
+    document.querySelectorAll('.housing-mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.housing-mode-btn').forEach(b => {
+          b.classList.remove('tab-active');
+          b.classList.add('tab-inactive');
+        });
+        btn.classList.add('tab-active');
+        btn.classList.remove('tab-inactive');
+        const mode = btn.dataset.housingMode;
+        const desc = document.getElementById('housingDesc');
+        if (mode === 'shares') {
+          desc.textContent = "2020'de %38,2 olan ipotekli (kredili) konut satış payı 2024'te %10,7'ye düşerken peşin/diğer satışlar %89,3'e çıkmıştır. Yabancı alıcı payı ise 2022'deki %4,5 zirvesinden 2025'te %1,3'e gerilemiştir.";
+          housingChart.config.type = 'bar';
+          housingChart.data.labels = housingYears;
+          housingChart.data.datasets = [
+            {
+              label: 'Peşin / İpoteksiz Satış Payı (%)',
+              data: [66.3, 66.5, 66.4, 79.9, 75.3, 61.8, 80.3, 81.1, 85.5, 89.3, 86.0, 80.6],
+              backgroundColor: '#B45309',
+              borderRadius: 3
+            },
+            {
+              label: 'İpotekli (Kredili) Satış Payı (%)',
+              data: [33.7, 33.5, 33.6, 20.1, 24.7, 38.2, 19.7, 18.9, 14.5, 10.7, 14.0, 19.4],
+              backgroundColor: '#1E3A5F',
+              borderRadius: 3
+            }
+          ];
+          housingChart.options.scales = {
+            x: { stacked: true, grid: { display: false }, ticks: { font: { size: 10 } } },
+            y: { stacked: true, max: 100, grid: { color: '#E7E5E4' }, ticks: { font: { size: 10 }, callback: v => '%' + v } }
+          };
+        } else {
+          desc.textContent = "Aralık 2022'de -%33,6 negatif reel faiz altında KFE reel +%63,1 artarken; 2023 sonrası parasal sıkılaşma ile reel konut fiyatları 2024 (-%10,4), 2025 (-%1,4) ve Ekim 2026'da (-%6,7) gerilemiştir.";
+          housingChart.config.type = 'line';
+          housingChart.data.labels = ['Ara 2022', 'Ara 2023', 'Ara 2024', 'Ara 2025', 'Eki 2026'];
+          housingChart.data.datasets = [
+            {
+              label: 'KFE Yıllık Nominal Değişim (%)',
+              data: [168.0, 83.1, 29.4, 29.0, 21.1],
+              borderColor: '#1C1917',
+              backgroundColor: '#1C1917',
+              tension: 0.25
+            },
+            {
+              label: 'TÜFE Yıllık Enflasyon (%)',
+              data: [64.27, 64.77, 44.38, 30.89, 29.77],
+              borderColor: '#8B1E3F',
+              backgroundColor: '#8B1E3F',
+              borderDash: [5, 5],
+              tension: 0.25
+            },
+            {
+              label: 'KFE Reel Değişim (Fisher, %)',
+              data: [63.1, 11.1, -10.4, -1.4, -6.7],
+              borderColor: '#1E3A5F',
+              backgroundColor: '#1E3A5F',
+              tension: 0.25
+            }
+          ];
+          housingChart.options.scales = {
+            x: { stacked: false, grid: { display: false }, ticks: { font: { size: 11 } } },
+            y: { stacked: false, grid: { color: '#E7E5E4' }, ticks: { font: { size: 11 }, callback: v => '%' + v } }
+          };
+        }
+        housingChart.update();
+      });
+    });
+
+    const fundCtx = document.getElementById('fundChart').getContext('2d');
+    let fundChart = new Chart(fundCtx, {
+      type: 'bar',
+      data: {
+        labels: ['2016', '2019', '2020', '2021', '2022', '2023', '2024', '2025'],
+        datasets: [
+          {
+            label: 'Serbest Şemsiye Fon Toplamı (Milyar TL)',
+            data: [5.4, 21.6, 35.7, 101.0, 356.8, 1050.5, 2220.9, 4994.0],
+            backgroundColor: '#1E3A5F',
+            borderRadius: 4
+          },
+          {
+            label: 'Serbest Döviz Fonları (Milyar TL)',
+            data: [0, 0, 12.0, 56.4, 180.0, 611.3, 1402.6, 0],
+            backgroundColor: '#B45309',
+            borderRadius: 4
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'top', labels: { font: { size: 11 } } },
+          tooltip: commonTooltip
+        },
+        scales: {
+          x: { grid: { display: false }, ticks: { font: { size: 11 } } },
+          y: { grid: { color: '#E7E5E4' }, ticks: { font: { size: 10 }, callback: v => v.toLocaleString('tr-TR') + ' Mr' } }
+        }
+      }
+    });
+
+    document.querySelectorAll('.fund-mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.fund-mode-btn').forEach(b => {
+          b.classList.remove('tab-active');
+          b.classList.add('tab-inactive');
+        });
+        btn.classList.add('tab-active');
+        btn.classList.remove('tab-inactive');
+        const mode = btn.dataset.fundMode;
+        const desc = document.getElementById('fundDesc');
+        if (mode === 'funds') {
+          desc.textContent = "Serbest Şemsiye Fon portföyü 2019'daki 21,6 milyar TL'den 2025 sonunda 4,994 trilyon TL'ye (1.284 fon) ulaşarak tüm yatırım fonu piyasasının %66,4'ünü oluşturmuştur (2025 Döviz fonu alt kırılımı kesitte yer almamaktadır).";
+          fundChart.config.type = 'bar';
+          fundChart.data.labels = ['2016', '2019', '2020', '2021', '2022', '2023', '2024', '2025'];
+          fundChart.data.datasets = [
+            {
+              label: 'Serbest Şemsiye Fon Toplamı (Milyar TL)',
+              data: [5.4, 21.6, 35.7, 101.0, 356.8, 1050.5, 2220.9, 4994.0],
+              backgroundColor: '#1E3A5F',
+              borderRadius: 4
+            },
+            {
+              label: 'Serbest Döviz Fonları (Milyar TL)',
+              data: [0, 0, 12.0, 56.4, 180.0, 611.3, 1402.6, 0],
+              backgroundColor: '#B45309',
+              borderRadius: 4
+            }
+          ];
+          fundChart.options.scales.y.ticks.callback = v => v.toLocaleString('tr-TR') + ' Mr';
+        } else {
+          desc.textContent = "İmalat sanayii cari GSYH payı 2021'deki %22,2 zirvesinden 2025'te %15,6'ya (6,6 yüzde puan daralma) gerilerken, sabit sermaye yatırımları içinde inşaat payı 2025 Ç2'de %50,2'ye ulaşmıştır.";
+          fundChart.config.type = 'line';
+          fundChart.data.labels = ['2019', '2021', '2022', '2023', '2024', '2025'];
+          fundChart.data.datasets = [
+            {
+              label: 'İmalat Sanayii / Cari GSYH (%)',
+              data: [18.3, 22.2, 22.1, 19.5, 16.8, 15.6],
+              borderColor: '#8B1E3F',
+              backgroundColor: '#8B1E3F',
+              tension: 0.25
+            },
+            {
+              label: 'Sabit Sermaye (GSSO) / Cari GSYH (%)',
+              data: [25.9, 28.1, 29.2, 31.9, 31.3, 30.7],
+              borderColor: '#1E3A5F',
+              backgroundColor: '#1E3A5F',
+              tension: 0.25
+            }
+          ];
+          fundChart.options.scales.y.ticks.callback = v => '%' + v;
+        }
+        fundChart.update();
+      });
+    });
+
+    const lawsData = [
+      {
+        id: '5811',
+        tags: ['varlik'],
+        title: '5811 s. Kanun',
+        date: 'RG: 22.11.2008 (02.03.2009 dek)',
+        varlik: 'Yurt Dışı: %2 vergi (1 ayda getirme). Yurt İçi: %5 vergi (pasifte özel fon ve 6 ayda sermayeye ilave).',
+        matrah: 'Düzenleme yok.',
+        kasa: 'Düzenleme yok.',
+        shield: '01.01.2008 öncesi için inceleme yapılmaz; diğer incelemelerde mahsup edilir. VUK m.359 ve TCK m.282 koruması yoktur.'
+      },
+      {
+        id: '6111',
+        tags: ['matrah'],
+        title: '6111 s. Kanun',
+        date: 'Kabul: 13.02.2011',
+        varlik: 'Düzenleme yok.',
+        matrah: '2006–2009 yılları GV/KV (%15–30 artırım; %20/%15 vergi), KDV (%1,5–3) ve stopaj artırımı.',
+        kasa: 'Kayıtsız emtia/makine (%10 veya 1/2 KDV) ile kasa ve ortaklardan net alacak düzeltmesi.',
+        shield: 'Artırılan yıl/vergi türünde idari tarhiyat yapılmaz (kâr dağıtımı stopajı hariç). VUK m.359 ve TCK m.282 hariçtir.'
+      },
+      {
+        id: '6486',
+        tags: ['varlik'],
+        title: '6486 s.K. (GVK Geç. m.85)',
+        date: 'Yürürlük: Mayıs 2013',
+        varlik: '15.04.2013 itibarıyla yurt dışındaki para, döviz, altın ve SP araçlarının bildirimi.',
+        matrah: 'Düzenleme yok.',
+        kasa: 'Düzenleme yok.',
+        shield: 'Yalnızca idari vergi incelemesi muafiyeti sağlar; 5549 s.K. ve TCK m.282 soruşturmalarını engellemez.'
+      },
+      {
+        id: '6736',
+        tags: ['varlik', 'matrah'],
+        title: '6736 s. Kanun',
+        date: 'RG: 19.08.2016 (30.06.2017 dek)',
+        varlik: 'Madde 7: Yurt dışı (para, altın, döviz, SP araçları) ve yurt içi varlık bildirimi.',
+        matrah: 'Madde 5: 2011–2015 yılları GV/KV, KDV ve stopaj artırımı (VUK m.359/b hariç).',
+        kasa: 'Madde 6: Emtia/makine stok affı ve m.6/3 fiktif kasa ile ortaklardan alacaklar beyanı.',
+        shield: 'm.7 "Başkaca bir neden saklı kalmak üzere soruşturma/kovuşturma yapılamaz" lafzı; öncül suç TCK m.282 korumasızdır.'
+      },
+      {
+        id: '7020',
+        tags: [],
+        title: '7020 s. Kanun',
+        date: 'Kabul: 18.05.2017',
+        varlik: 'Düzenleme yok.',
+        matrah: 'Düzenleme yok (yalnızca kesinleşmiş kamu alacaklarının Yİ-ÜFE ile yapılandırılması).',
+        kasa: 'Düzenleme yok.',
+        shield: 'İnceleme kalkanı veya varlık bildirimi içermeyen saf borç yapılandırma kanunudur.'
+      },
+      {
+        id: '7143',
+        tags: ['varlik', 'matrah'],
+        title: '7143 s. Kanun',
+        date: 'Yürürlük: Mayıs 2018',
+        varlik: 'Madde 10/13: Yurt dışı ve yurt içi varlıkların ekonomiye kazandırılması.',
+        matrah: 'Madde 5: GV/KV, KDV, stopaj artırımı (önceki inceleme yılları dahil).',
+        kasa: 'Madde 6: Emtia/makine kayda alma (m.6/1), kayıttan çıkarma (m.6/2) ve kasa/ortaklar beyanı.',
+        shield: '6736\'daki "soruşturma/kovuşturma" ibaresi çıkarıldı; koruma yalnızca vergi incelemesi/tarhiyatı ile sınırlandı.'
+      },
+      {
+        id: '7186',
+        tags: ['varlik'],
+        title: '7186 s.K. (GVK Geç. m.90)',
+        date: 'RG: 19.07.2019 (30.06.2020 dek)',
+        varlik: 'Yurt dışı (3 ayda getirme) ve yurt içi (taşınmazlar dahil) varlıklar için %1 vergi.',
+        matrah: 'Düzenleme yok.',
+        kasa: 'Düzenleme yok.',
+        shield: 'Vergi incelemesi yapılmaz; Genel Tebliğ\'de 5549 s.K. hükümlerinin ayrıca işleyeceği açıkça hükme bağlandı.'
+      },
+      {
+        id: '7256',
+        tags: ['varlik'],
+        title: '7256 s.K. (GVK Geç. m.93)',
+        date: 'RG: 17.11.2020 (30.06.2022 dek)',
+        varlik: 'Madde 21: Yurt dışı (3 ayda getirme/dış kredi kapama) ve yurt içi (taşınmaz dahil) varlıklara %0 vergi.',
+        matrah: 'Düzenleme yok (m.2 kesinleşmiş alacak yapılandırması).',
+        kasa: 'Düzenleme yok.',
+        shield: 'Tamamen vergisiz (%0) bildirim; TCK m.282 aklama ve 5549 s.K. ŞİB/elkoyma hükümleri tam uygulanır.'
+      },
+      {
+        id: '7326',
+        tags: ['matrah'],
+        title: '7326 s. Kanun',
+        date: 'Kabul: 03.06.2021',
+        varlik: 'Yeni madde yok (GVK Geçici m.93 %0 Varlık Barışı eşzamanlı yürürlükteydi).',
+        matrah: 'Madde 5: 2016–2020 yılları GV/KV, KDV, stopaj artırımı (VUK m.359 fiilleri hariç).',
+        kasa: 'Madde 6: Emtia/makine stok affı ile fiktif kasa mevcudu ve ortaklardan net alacak beyanı.',
+        shield: 'VUK m.359 fiili saptanırsa artırım geçersiz sayılır; ceza davasını ve TCK m.282 soruşturmasını durdurmaz.'
+      },
+      {
+        id: '7417',
+        tags: ['varlik'],
+        title: '7417 s.K. (KVK Geç. m.15)',
+        date: 'Yürürlük: 05.07.2022 (31.03.2023 dek)',
+        varlik: 'Yurt Dışı: Banka/aracı kurumda en az 1 yıl tutulursa %0 (vergi iadesi). Yurt İçi: Taşınmaz dahil %3 vergi.',
+        matrah: 'Düzenleme yok.',
+        kasa: 'Düzenleme yok.',
+        shield: 'Diğer incelemelerde matrah farkından mahsup imkânı verir; 5549 s.K. ve TCK m.282 saklıdır.'
+      },
+      {
+        id: '7440',
+        tags: ['matrah'],
+        title: '7440 s. Kanun',
+        date: 'RG: 12.03.2023 (03.07.2023 dek)',
+        varlik: 'Yeni madde yok (KVK Geçici m.15 31.03.2023\'e kadar açıktı).',
+        matrah: 'Madde 5: 2018–2022 yılları (%20–35 artırım; %20/%15 vergi). 2022 zararının %100\'ü silinir.',
+        kasa: 'Madde 6: Kayıtsız emtiaya 1/2 KDV; 31.12.2022 fiktif kasa ve ortaklar net alacağına %3 vergi (stopajsız).',
+        shield: 'VUK m.359/b düzenleyenler hariç; sahte belge kullananlar KDV özel esaslardan çıkabilir. Ceza davası düşmez.'
+      },
+      {
+        id: '7582',
+        tags: ['varlik', 'reform2026'],
+        title: '7582 s.K. (KVK Geç. m.19)',
+        date: 'RG: 04.06.2026 (31.07.2027 dek)',
+        varlik: 'Taşınmazlar hariç! %5 peşin vergi; DİBS/mevduat/GSYF\'de 1–4 yıl tutmada %4–%1, 5 yıl tutmada %0.',
+        matrah: 'Matrah artırımı yok (yalnızca 6183 m.48 tecil süresi 72 aya çıkarıldı).',
+        kasa: 'Kasa / ortaklar / stok affı terk edildi.',
+        shield: 'Diğer incelemelerdeki matrah mahsubu kalkanı kaldırıldı; inceleme başladıktan sonraki bildirim korumaz.'
+      }
+    ];
+
+    function renderLawTable(filter = 'all', query = '') {
+      const tbody = document.getElementById('lawTableBody');
+      const q = query.trim().toLowerCase();
+      const filtered = lawsData.filter(item => {
+        const matchTag = filter === 'all' || item.tags.includes(filter);
+        const matchQuery = !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.varlik.toLowerCase().includes(q) ||
+          item.matrah.toLowerCase().includes(q) ||
+          item.kasa.toLowerCase().includes(q) ||
+          item.shield.toLowerCase().includes(q);
+        return matchTag && matchQuery;
+      });
+
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="5" class="px-4 py-6 text-center text-stone-500">Arama kriterine uygun kanun bulunamadı.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(law => `
+        <tr class="hover:bg-stone-50 transition ${law.id === '7582' ? 'bg-amber-50/40' : ''}">
+          <td class="px-3.5 py-3 align-top">
+            <strong class="text-stone-900 block">${law.title}</strong>
+            <span class="text-[11px] text-stone-500 font-mono-num block mt-0.5">${law.date}</span>
+          </td>
+          <td class="px-3.5 py-3 align-top text-stone-700 leading-relaxed">${law.varlik}</td>
+          <td class="px-3.5 py-3 align-top text-stone-700 leading-relaxed">${law.matrah}</td>
+          <td class="px-3.5 py-3 align-top text-stone-700 leading-relaxed">${law.kasa}</td>
+          <td class="px-3.5 py-3 align-top text-stone-800 leading-relaxed font-medium">${law.shield}</td>
+        </tr>
+      `).join('');
+    }
+
+    renderLawTable();
+
+    let currentLawFilter = 'all';
+    document.querySelectorAll('.law-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.law-filter-btn').forEach(b => {
+          b.classList.remove('tab-active');
+          b.classList.add('tab-inactive');
+        });
+        btn.classList.add('tab-active');
+        btn.classList.remove('tab-inactive');
+        currentLawFilter = btn.dataset.lawFilter;
+        renderLawTable(currentLawFilter, document.getElementById('lawSearchInput').value);
+      });
+    });
+
+    document.getElementById('lawSearchInput').addEventListener('input', e => {
+      renderLawTable(currentLawFilter, e.target.value);
+    });
+
+    const legalCases = {
+      tck282: {
+        title: 'TCK m.282 ve 5549 s.K. Karşısında Hukuki Durum',
+        tag: 'Koruma Sağlamaz',
+        tagClass: 'bg-rose-100 text-rose-800',
+        body: '5237 sayılı TCK m.282/1 uyarınca alt sınırı 6 ay veya daha fazla hapis cezasını gerektiren bir öncül suçtan kaynaklanan malvarlığı değerlerinin gayrimeşru kaynağını gizlemek veya meşru bir yolla elde edildiği kanaatini uyandırmak bağımsız suçtur. Varlık Barışı dekontu yalnızca GİB/VDK\'nın sırf bu bildirimden hareketle vergi tarhiyatı yapmasını engeller; CMK m.128 elkoyma tedbirine itirazda paranın meşru kaynağının (SWIFT, gümrük nakit beyanı, miras/bordro zinciri) ispatı zorunludur ve 5549 s.K. kapsamında bankaların ŞİB ve gerçek faydalanıcı yükümlülüğü tam olarak işler.',
+        citation: 'Dayanak: TCK m.282 (5918 s.K. m.5 ile 6 ay eşiği), 5549 s.K. m.4, 14, 15, 17; CMK m.128, 160/1; HMB 1 Seri No.lu Varlık Barışı Tebliğleri.'
+      },
+      vuk359: {
+        title: 'VUK m.359 Vergi Kaçakçılığı ve Yargıtay Ceza Genel Kurulu İçtihatları',
+        tag: 'Kamu Davası Düşmez',
+        tagClass: 'bg-rose-100 text-rose-800',
+        body: 'VUK m.359\'daki defter-belge gizleme, sahte belge düzenleme/kullanma (7394 s.K. ile 3–8 yıl hapis) suçları Yargıtay kabulüne göre sırf hareket ve şeklî tehlike suçlarıdır. Yargıtay Ceza Genel Kurulu ve 11. Ceza Dairesi\'nin yerleşik içtihadına göre; 5811 s.K. Varlık Barışı\'ndan veya 6111, 6736, 7143, 7326 ve 7440 sayılı Kanunların matrah artırımından yararlanarak vergi aslını tam ödemek idari tarhiyatı durdursa bile ceza yargılamasını ve hapis cezasını ortadan kaldırmaz.',
+        citation: 'Dayanak: Yargıtay CGK 11.07.2014, E.2012/11-1512; Yargıtay 11. CD E.2021/2662, K.2021/5811 ve 07.12.2023, E.2023/2325, K.2023/9648.'
+      },
+      law6736: {
+        title: '6736 s.K. m.7 ("Soruşturma Yapılamaz") vs. 7143 Sonrası Lafız Daralması',
+        tag: 'Lafzî Daralma',
+        tagClass: 'bg-amber-100 text-amber-900',
+        body: '2016 tarihli 6736 sayılı Kanun\'un 7. maddesinde yer alan "başkaca bir neden ile gerekli olması hâli saklı kalmak üzere ... soruşturma veya kovuşturma yapılamaz" ibaresi ceza muhakemesi tartışmalarına yol açmış, ancak başındaki saklı tutma şerhi haricî öncül suç soruşturmalarını kapsam dışı bırakmıştır. 2018 tarihli 7143 sayılı Kanun\'dan itibaren yasa koyucu "soruşturma veya kovuşturma" sözcüklerini metinlerden kalıcı olarak çıkararak korumayı yalnızca "vergi incelemesi ve vergi tarhiyatı yapılmaz" ile sınırlandırmıştır.',
+        citation: 'Dayanak: 6736 s.K. m.7 (RG: 19.08.2016) ve 7143 s.K. m.10/13 (Mayıs 2018).'
+      },
+      law7582: {
+        title: 'Haziran 2026 Reformu (7582 s.K. / KVK Geçici m.19) Kısıtlamaları',
+        tag: 'Yapısal Sıkılaşma',
+        tagClass: 'bg-teal-100 text-teal-900',
+        body: '04.06.2026 tarihli 7582 sayılı Kanun ile 18 yıllık af mimarisinde köklü kırılmaya gidilmiştir: (1) VUK matrah artırımı ve kasa/ortaklar/stok affına yer verilmemiş, (2) taşınmazlar Varlık Barışı kapsamından çıkarılmış, (3) peşin vergi %5\'e yükseltilerek %0 vergi ancak DİBS/mevduat/GSYF\'de 5 yıl blokaj şartına bağlanmış ve (4) diğer nedenlerle yapılan vergi incelemelerinde bulunan matrah farkından bildirim tutarının mahsup edilmesi kalkanı tamamen kaldırılmıştır.',
+        citation: 'Dayanak: 7582 s.K. m.10 (KVK Geçici m.19, RG: 04.06.2026) ve 04.07.2026 tarihli 1 Seri No.lu Genel Tebliğ.'
+      }
+    };
+
+    document.querySelectorAll('.legal-case-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.legal-case-btn').forEach(b => {
+          b.className = 'legal-case-btn text-left p-3 rounded-xl border border-[#E2DFD7] bg-stone-50 hover:bg-stone-100 text-stone-800 text-xs font-semibold transition';
+        });
+        btn.className = 'legal-case-btn text-left p-3 rounded-xl border border-stone-900 bg-stone-900 text-white text-xs font-semibold transition';
+        const c = legalCases[btn.dataset.legalCase];
+        if (!c) return;
+        document.getElementById('legalCaseTitle').textContent = c.title;
+        const tag = document.getElementById('legalCaseTag');
+        tag.textContent = c.tag;
+        tag.className = 'px-2.5 py-0.5 rounded text-xs font-bold ' + c.tagClass;
+        document.getElementById('legalCaseBody').textContent = c.body;
+        document.getElementById('legalCaseCitation').textContent = c.citation;
+      });
+    });
+
+    const masakCtx = document.getElementById('masakChart').getContext('2d');
+    new Chart(masakCtx, {
+      type: 'bar',
+      data: {
+        labels: ['2019', '2020', '2022', '2023 (Zirve)', '2024 (FATF Çıkış)', '2025 (Ön Elemeli)'],
+        datasets: [{
+          label: 'MASAK Şüpheli İşlem Bildirimi (Adet)',
+          data: [203786, 237531, 425322, 601555, 558595, 464010],
+          backgroundColor: ['#78716C', '#78716C', '#B45309', '#8B1E3F', '#1E3A5F', '#1E3A5F'],
+          borderRadius: 5
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: commonTooltip
+        },
+        scales: {
+          x: { grid: { display: false }, ticks: { font: { size: 10 } } },
+          y: { grid: { color: '#E7E5E4' }, ticks: { font: { size: 10 }, callback: v => (v / 1000).toFixed(0) + 'K' } }
+        }
+      }
+    });
+
+    const hypRawLabels = [
+      '1. 2021 NHN Sıçraması (+10,5B$) ve 2023–26 Çıkışı',
+      '2. 2022 Yılı +23,2B$ Revize Pozitif NHN Kalıntısı',
+      '3. Konut Fiyatlarında 2022–26 Reel Döngüsü',
+      '4. İpoteksiz / Peşin Konut Satış Payı (%80–89,3)',
+      '5. Bilançolarda Kasa / Ortaklar (100/131) Şişkinliği',
+      '6. Serbest Fon Hacmi ve 2026 SPK Tasfiyeleri',
+      '7. İmalat GSYH Payı Düşüşü vs. İnşaat Büyümesi'
+    ];
+
+    const hypCtx = document.getElementById('hypothesisChart').getContext('2d');
+    new Chart(hypCtx, {
+      type: 'bar',
+      data: {
+        labels: hypRawLabels.map(l => wrapLabel(l, 22)),
+        datasets: [
+          {
+            label: 'H_Ortodoks Açıklama Payı (%)',
+            data: [85, 25, 90, 50, 15, 55, 70],
+            backgroundColor: '#1E3A5F',
+            borderRadius: 3
+          },
+          {
+            label: 'H_Adli Açıklama Payı (%)',
+            data: [15, 75, 10, 50, 85, 45, 30],
+            backgroundColor: '#B45309',
+            borderRadius: 3
+          }
+        ]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'top', labels: { font: { size: 11 } } },
+          tooltip: commonTooltip
+        },
+        scales: {
+          x: { stacked: true, max: 100, grid: { color: '#E7E5E4' }, ticks: { font: { size: 10 }, callback: v => '%' + v } },
+          y: { stacked: true, grid: { display: false }, ticks: { font: { size: 10 } } }
+        }
+      }
+    });
+
+    const hypothesisEvidence = [
+      {
+        cat: 'ortodoks',
+        verdict: 'H_Ortodoks Baskın',
+        verdictClass: 'bg-teal-100 text-teal-900',
+        title: '1. 2021 NHN Sıçraması (+10,5B$) ve 2023–2026 Çıkışı (-57,8B$)',
+        ortodoks: '13.08.2026 revizyonuyla 2021 NHN\'si -10,4B$ yurt içi efektif düzeltmesiyle +1,6B$\'a inmiş; 2023–Mayıs 2026 çıkışının 34,3B$\'ı (%59,3) SWIFT mevduat ve türev işlemlerine taşınmıştır.',
+        adli: '2024 FATF çıkışı sonrasında (2024: -7,8B$, 2025: -6,1B$, 2026 5A: -14,2B$) revizyon sonrası NHN\'nin dahi negatif bölgede kalması sermaye çıkışı endişesini diri tutmuştur.'
+      },
+      {
+        cat: 'adli',
+        verdict: 'H_Adli Baskın',
+        verdictClass: 'bg-amber-100 text-amber-900',
+        title: '2. 2022 Yılı +23,2 Milyar $ Revizyon Sonrası Pozitif NHN Kalıntısı',
+        ortodoks: 'Küresel enerji faturası şoku (96,5B$ ithalat) ve ihracat/hizmet tahsilatlarındaki vade ve kayıt zamanlaması farkları.',
+        adli: 'SWIFT, türev ve efektif regresyon modellerinin tamamı uygulandıktan sonra dahi 2022\'de +23,2B$ açıklanamayan net giriş kalmış; %0 vergili Varlık Barışları kesintisiz açık tutulmuştur.'
+      },
+      {
+        cat: 'ortodoks',
+        verdict: 'H_Ortodoks Çok Güçlü',
+        verdictClass: 'bg-teal-100 text-teal-900',
+        title: '3. Konut Fiyatlarında 2022 Reel Sıçraması (+%63,1) ve 2024–26 Düzeltmesi',
+        ortodoks: 'Aralık 2022\'deki -%33,6 negatif reel faiz altında konut reel +%63,1 artmış; 2023 sıkılaşmasıyla 2024 (-%10,4), 2025 (-%1,4) ve Ekim 2026\'da (-%6,7) reel düşmüştür.',
+        adli: 'Antalya, İstanbul ve Mersin gibi mikro-bölgelerde 2022\'de yoğunlaşan yabancı (67.490 adet) ve nakit alımların yerel fiyat katılığı yaratması.'
+      },
+      {
+        cat: 'karma',
+        verdict: 'Eşit / Tamamlayıcı',
+        verdictClass: 'bg-stone-200 text-stone-800',
+        title: '4. İpoteksiz / Peşin Konut Satışlarının %80–89,3 Bandına Yerleşmesi',
+        ortodoks: 'Yüksek kredi faizleri nedeniyle ipotekli satışların kapanması; altın servet artışı ve firmaların temerrüt riskini azaltmak için konut satması (TCMB 2025 analizleri).',
+        adli: 'Banka kredi istihbarat filtresi dışında yılda 1,38–1,51 milyon nakit devir; tapuda düşük bedel beyanı boşluğu ve 2023\'te 601.555 ŞİB içinde taşınmaz bildiriminin 19 adet kalması.'
+      },
+      {
+        cat: 'adli',
+        verdict: 'H_Adli Çok Güçlü',
+        verdictClass: 'bg-amber-100 text-amber-900',
+        title: '5. Bilançolarda Kasa ve Ortaklar Cari (100/131) Şişkinliği ve Af Döngüsü',
+        ortodoks: '2004–2023 arasında (ve 7571 s.K. VUK Geçici 37 ile 2025–2027\'de) enflasyon düzeltmesinin uygulanmamasının bilanço dengesini bozması.',
+        adli: 'Enflasyon muhasebesi eksikliği parasal kasa/ortaklar hesabında fiktif bakiye üretmez. 5 kez %3 vergili kasa affı çıkarılması ahlaki tehlike yaratmış; 2026\'da 7582 s.K. ile kesilmiştir.'
+      },
+      {
+        cat: 'karma',
+        verdict: 'Katmanlı Ayrışma',
+        verdictClass: 'bg-stone-200 text-stone-800',
+        title: '6. Serbest Fonların 4,99 Trilyon TL\'ye Çıkışı ve 2026 SPK Tasfiyeleri',
+        ortodoks: 'Portföyün ana gövdesinin kur koruması arayan Serbest Döviz Fonları (1,40 Trl TL) ve TLREF/stopaj avantajı arayan Serbest PPF\'lerden (1 Trl TL) oluşması.',
+        adli: 'Bazı PYŞ serbest fonlarında ilişkili taraf teminatsız borçlanmaları, sığ pay manipülasyonu ve GYF/GSYF fiktif NAD değerlemesi nedeniyle 17 Eylül 2026\'da SPK tasfiyeleri.'
+      },
+      {
+        cat: 'ortodoks',
+        verdict: 'H_Ortodoks Birincil',
+        verdictClass: 'bg-teal-100 text-teal-900',
+        title: '7. İmalat Sanayii GSYH Payı Düşüşü (%22,2 → %15,6) vs. İnşaat (+%11,0)',
+        ortodoks: 'Dezenflasyon sürecinde ÜFE–TÜFE makasıyla ticarete konu olmayan inşaat/hizmet göreli fiyat artışı, Euro Bölgesi durgunluğu ve 2023 depremi yeniden inşa yatırımları.',
+        adli: 'Sık vergi/varlık afları ve düşük vergili gayrimenkul/fon getirilerinin sermaye tahsisini yüksek denetime tabi sanayiden varlık parklarına kaydırması.'
+      }
+    ];
+
+    function renderHypothesisCards(filter = 'all') {
+      const container = document.getElementById('hypothesisCardsContainer');
+      const items = hypothesisEvidence.filter(i => filter === 'all' || i.cat === filter);
+      container.innerHTML = items.map(item => `
+        <div class="p-4 rounded-xl border border-[#E2DFD7] bg-stone-50/70 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <h4 class="font-bold text-stone-900 text-xs sm:text-sm leading-snug">${item.title}</h4>
+            <span class="shrink-0 px-2 py-0.5 rounded text-[11px] font-bold ${item.verdictClass}">${item.verdict}</span>
+          </div>
+          <div class="space-y-2 text-xs">
+            <div class="p-2.5 rounded-lg bg-white border border-[#d6e2f0]/70">
+              <strong class="text-teal-900 block mb-0.5">H_Ortodoks Kanıtı:</strong>
+              <span class="text-stone-700 leading-relaxed">${item.ortodoks}</span>
+            </div>
+            <div class="p-2.5 rounded-lg bg-white border border-amber-200/70">
+              <strong class="text-amber-900 block mb-0.5">H_Adli Kanıtı:</strong>
+              <span class="text-stone-700 leading-relaxed">${item.adli}</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    renderHypothesisCards();
+
+    document.querySelectorAll('.hyp-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.hyp-filter-btn').forEach(b => {
+          b.classList.remove('tab-active');
+          b.classList.add('tab-inactive');
+        });
+        btn.classList.add('tab-active');
+        btn.classList.remove('tab-inactive');
+        renderHypothesisCards(btn.dataset.hypFilter);
+      });
+    });
+
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+  </script>
+</body>
+</html>

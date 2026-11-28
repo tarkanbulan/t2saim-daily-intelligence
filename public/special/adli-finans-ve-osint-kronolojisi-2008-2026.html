@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Türkiye Adli Finans ve OSINT Kronolojisi (2008–2026)</title>
+  <!-- Chosen Palette: Warm Alabaster & Forensic Slate (Background: #F9F8F6, Surface: #FFFFFF, Ink: #1C1917, Layer A Slate Blue: #1D4ED8, Layer B Warm Amber: #B45309, Layer C Deep Teal: #1E3A5F) -->
+  <!-- Application Structure Plan: Designed as a four-module forensic intelligence dashboard rather than a linear document mirror. (1) Executive KPI Ribbon & Macro Synthesis: summarizes the 98 verified events across Layers A, B, and C with interactive layer deep-dives and annual distribution charts. (2) Lead/Lag Time Overlap Laboratory: an interactive mathematical window explorer (Δt = t(B/C) - t(A), |Δt| ≤ 60 days) featuring a live day-threshold slider, scatter distribution plot, and dynamic pair table with zero causal attribution. (3) Unified Chronological Explorer: full searchable, filterable, and CSV-exportable table of all 98 primary-verified records with a detail inspector modal showing linked ±60-day overlaps. (4) Methodological Transparency & Unverified Archive: dedicated searchable registry of the 28 excluded records lacking exact calendar days under Rule 3, plus the 11 complementary chamber/circular Layer A dates. Chosen to allow OSINT researchers, legal analysts, and journalists to move seamlessly from macro trends to exact day-level cross-layer queries. -->
+  <!-- Visualization & Content Choices: (1) Annual Event Distribution -> Goal: Change/Compare -> Stacked Bar Chart (Chart.js Canvas) -> Hover tooltips & year-group context -> Shows legislative cycles vs. 2021–2026 enforcement surges. (2) Layer Share & Top Monetary/Seizure Scales -> Goal: Inform/Compare -> Doughnut Chart & Horizontal Bar Chart (Chart.js Canvas) -> Interactive toggle between Financial Volumes (Milyar TL) and Narcotic Seizure Weights (kg) -> Highlights scale disparities clearly. (3) Lead/Lag Δt Distribution -> Goal: Relationships -> Interactive Scatter Plot (Chart.js Canvas) -> Synchronized with Δt slider (0–60 days), layer pair filter (A-B vs A-C), and direction filter -> Visualizes exact calendar proximity around the Δt=0 baseline without implying causality. (4) Chronological & Unverified Tables -> Goal: Organize -> HTML/Tailwind + Vanilla JS state filtering, modal inspection, and UTF-8 CSV download. Confirming NO SVG and NO Mermaid JS used. -->
+  <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #F9F8F6;
+      color: #1C1917;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .chart-container {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 300px;
+      max-height: 400px;
+    }
+    @media (min-width: 768px) {
+      .chart-container {
+        height: 340px;
+      }
+    }
+    .chart-container-wide {
+      position: relative;
+      width: 100%;
+      max-width: 100%;
+      margin-left: auto;
+      margin-right: auto;
+      height: 320px;
+      max-height: 400px;
+    }
+    @media (min-width: 768px) {
+      .chart-container-wide {
+        height: 360px;
+      }
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1EFEA;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #E2DFD7;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-indigo-100 selection:text-indigo-900 overflow-x-hidden">
+
+  <header class="sticky top-0 z-40 bg-[#F9F8F6]/95 backdrop-blur border-b border-[#E5E2DC]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-3">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-stone-900 text-amber-50 font-mono-code text-sm font-semibold shadow-sm">
+            OSINT
+          </span>
+          <div>
+            <h1 class="text-base sm:text-lg font-bold tracking-tight text-stone-900 leading-tight">
+              Türkiye Adli Finans ve Mevzuat Kronolojisi
+            </h1>
+            <p class="text-xs text-stone-500">
+              2008–2026 Birincil Kaynak Veri Seti (2027 Bildirim Eşiği Dahil)
+            </p>
+          </div>
+        </div>
+        <nav aria-label="Ana Gezinme" class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-medium">
+          <a href="#bolum-makro" class="px-3 py-1.5 rounded-md text-stone-700 hover:bg-stone-200/70 transition">1. Makro Analiz</a>
+          <a href="#bolum-cakisma" class="px-3 py-1.5 rounded-md text-stone-700 hover:bg-stone-200/70 transition">2. Zaman Çakışmaları (Δt)</a>
+          <a href="#bolum-kronoloji" class="px-3 py-1.5 rounded-md text-stone-700 hover:bg-stone-200/70 transition">3. 98 Kayıt Gezgini</a>
+          <a href="#bolum-dogrulanamayan" class="px-3 py-1.5 rounded-md text-stone-700 hover:bg-stone-200/70 transition">4. Doğrulanamayanlar (28)</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-12">
+
+    <section aria-label="Yönetici Özeti ve Metodolojik Çerçeve" class="space-y-6">
+      <div class="bg-white border border-[#E5E2DC] rounded-2xl p-5 sm:p-7 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4 pb-5 border-b border-stone-100">
+          <div class="space-y-2 max-w-3xl">
+            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-stone-100 text-stone-700 text-xs font-medium">
+              <span>⚖️ Metodolojik İlke:</span>
+              <span>Kesin Takvim Günü (YYYY-AA-GG) Teyidi • Nedensellik İsnadı İçermez</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold text-stone-900">
+              Üç Olay Katmanının Takvim Günü Hassasiyetinde Karşılaştırmalı Haritası
+            </h2>
+            <p class="text-sm text-stone-600 leading-relaxed">
+              Bu etkileşimli çalışma; TBMM tutanakları, Resmî Gazete, GİB, HMB, TCMB, Darphane, Borsa İstanbul, İçişleri Bakanlığı, EGM, Ticaret Bakanlığı Gümrük Muhafaza, Başsavcılık/MASAK açıklamaları ve Anadolu Ajansı (AA) kayıtlarına dayanarak <strong>2008–2026</strong> dönemindeki yasal eşikleri (Katman A), büyük ölçekli narkotik/suç geliri operasyonlarını (Katman B) ve e-para, kripto-hawala ile Kapalıçarşı aklama soruşturmalarını (Katman C) birleştirir.
+            </p>
+          </div>
+          <div class="bg-amber-50/80 border border-amber-200/80 rounded-xl p-4 lg:max-w-sm text-xs text-amber-950 space-y-1.5">
+            <div class="font-semibold flex items-center gap-1.5">
+              <span>⚠️</span>
+              <span>Zaman Farkı (Δt) Okuma Kuralı</span>
+            </div>
+            <p class="leading-relaxed text-amber-900">
+              Katman A ile Katman B/C arasındaki ilişkiler yalnızca <span class="font-mono-code font-semibold">Δt = t(B/C) - t(A)</span> matematiksel gün farkı (<span class="font-mono-code">|Δt| ≤ 60</span>) üzerinden hesaplanmıştır. Pozitif değerler operasyonun yasal tarihten <em>sonra</em>, negatif değerler <em>önce</em> gerçekleştiğini gösterir; hiçbir nedensellik veya niyet yorumu içermez.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-5">
+          <a href="#bolum-kronoloji" class="group block bg-[#F9F8F6] hover:bg-stone-100/90 border border-[#E5E2DC] rounded-xl p-4 transition">
+            <div class="flex items-center justify-between text-xs font-medium text-stone-500">
+              <span>DOĞRULANMIŞ CSV KAYDI</span>
+              <span class="text-stone-400 group-hover:text-stone-700">İncele ▸</span>
+            </div>
+            <div class="mt-2 flex items-baseline gap-2">
+              <span class="text-3xl font-bold text-stone-900 font-mono-code">98</span>
+              <span class="text-xs text-stone-600">kesin takvim günü</span>
+            </div>
+            <div class="mt-2 flex flex-wrap gap-1.5 text-[11px] font-medium">
+              <span class="px-2 py-0.5 rounded bg-blue-100/80 text-blue-800">A: 59</span>
+              <span class="px-2 py-0.5 rounded bg-amber-100/80 text-amber-800">B: 21</span>
+              <span class="px-2 py-0.5 rounded bg-teal-100/80 text-[#1E3A5F]">C: 18</span>
+            </div>
+          </a>
+
+          <a href="#bolum-cakisma" onclick="applyOverlapPreset(60, 'ALL', 'ALL')" class="group block bg-[#F9F8F6] hover:bg-stone-100/90 border border-[#E5E2DC] rounded-xl p-4 transition">
+            <div class="flex items-center justify-between text-xs font-medium text-stone-500">
+              <span>0–60 GÜN ÇAKIŞMA ÇİFTİ</span>
+              <span class="text-stone-400 group-hover:text-stone-700">Filtrele ▸</span>
+            </div>
+            <div class="mt-2 flex items-baseline gap-2">
+              <span class="text-3xl font-bold text-indigo-700 font-mono-code">59</span>
+              <span class="text-xs text-stone-600">matematiksel eşleşme</span>
+            </div>
+            <div class="mt-2 flex flex-wrap gap-1.5 text-[11px] text-stone-600">
+              <span class="px-2 py-0.5 rounded bg-white border border-[#E2DFD7]">A–B: 31 çift</span>
+              <span class="px-2 py-0.5 rounded bg-white border border-[#E2DFD7]">A–C: 28 çift</span>
+            </div>
+          </a>
+
+          <a href="#bolum-cakisma" onclick="applyOverlapPreset(7, 'ALL', 'ALL')" class="group block bg-[#F9F8F6] hover:bg-stone-100/90 border border-[#E5E2DC] rounded-xl p-4 transition">
+            <div class="flex items-center justify-between text-xs font-medium text-stone-500">
+              <span>KRİTİK YAKINLIK (|Δt| ≤ 7G)</span>
+              <span class="text-indigo-600 font-semibold">Uygula ▸</span>
+            </div>
+            <div class="mt-2 flex items-baseline gap-2">
+              <span class="text-3xl font-bold text-stone-900 font-mono-code">11</span>
+              <span class="text-xs text-stone-600">haftalık pencere</span>
+            </div>
+            <div class="mt-2 flex flex-wrap gap-1.5 text-[11px] text-stone-600">
+              <span class="px-2 py-0.5 rounded bg-emerald-100/80 text-emerald-900 font-medium">2 adet Δt = 0 gün</span>
+              <span class="px-2 py-0.5 rounded bg-white border border-[#E2DFD7]">9 adet 1–7 gün</span>
+            </div>
+          </a>
+
+          <a href="#bolum-dogrulanamayan" class="group block bg-[#F9F8F6] hover:bg-stone-100/90 border border-[#E5E2DC] rounded-xl p-4 transition">
+            <div class="flex items-center justify-between text-xs font-medium text-stone-500">
+              <span>CSV DIŞI ARŞİV (KURAL 3)</span>
+              <span class="text-stone-400 group-hover:text-stone-700">Listele ▸</span>
+            </div>
+            <div class="mt-2 flex items-baseline gap-2">
+              <span class="text-3xl font-bold text-stone-700 font-mono-code">28</span>
+              <span class="text-xs text-stone-600">günü teyitsiz olay</span>
+            </div>
+            <div class="mt-2 text-[11px] text-stone-500 truncate">
+              Narkoçelik, Narkokapan, Orkinos-2, 2-3. Dalga...
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="bolum-makro" class="scroll-mt-20 space-y-6">
+      <div class="space-y-2">
+        <div class="text-xs font-semibold uppercase tracking-wider text-indigo-700">Bölüm 1 • Yapısal Sentez ve Dağılım</div>
+        <h2 class="text-xl sm:text-2xl font-bold text-stone-900">Makro Görünüm ve Katman Dinamikleri (2008–2027)</h2>
+        <p class="text-sm text-stone-600 max-w-4xl leading-relaxed">
+          Bu bölüm, 98 doğrulanmış kaydın yıllara ve katmanlara göre dağılımını, Varlık Barışı yasama döngülerinden kıymetli maden/taş sıkılaştırmasına (KMTS ve kotalar) geçişi ve özellikle 2023 sonrası yoğunlaşan büyük ölçekli mali/narkotik operasyonların hacimlerini özetler. Aşağıdaki katman kartlarına tıklayarak her katmanın metodolojik bulgularını inceleyebilirsiniz.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-white border border-[#E5E2DC] rounded-2xl p-5 shadow-sm flex flex-col justify-between">
+          <div class="mb-4">
+            <h3 class="text-base font-bold text-stone-900">Yıllara Göre Doğrulanmış Olay Yoğunluğu (Katman A, B, C)</h3>
+            <p class="text-xs text-stone-500 mt-0.5">
+              2008–2020 arası ağırlıklı olarak Katman A yasal eşiklerinden oluşurken, 2021 ve 2025–2026 dönemlerinde Katman B ve C operasyonları belirginleşmektedir.
+            </p>
+          </div>
+          <div class="chart-container-wide">
+            <canvas id="annualDistributionChart"></canvas>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-white border border-[#E5E2DC] rounded-2xl p-5 shadow-sm flex flex-col justify-between">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-base font-bold text-stone-900">Öne Çıkan Hacim ve El Koyma Büyüklükleri</h3>
+              <p class="text-xs text-stone-500 mt-0.5">Birincil kaynaklarda tutar veya ağırlığı açıklanan zirve kayıtlar</p>
+            </div>
+            <div class="inline-flex rounded-lg bg-stone-100 p-1 text-xs font-medium self-start">
+              <button type="button" id="btnMetricMoney" onclick="switchMagnitudeChart('money')" class="px-2.5 py-1 rounded-md bg-white text-stone-900 shadow-sm transition">
+                Milyar TL
+              </button>
+              <button type="button" id="btnMetricWeight" onclick="switchMagnitudeChart('weight')" class="px-2.5 py-1 rounded-md text-stone-600 hover:text-stone-900 transition">
+                Madde (kg)
+              </button>
+            </div>
+          </div>
+          <div class="chart-container">
+            <canvas id="magnitudeComparisonChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white border border-[#E5E2DC] rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-stone-100 pb-4">
+          <div>
+            <h3 class="text-base font-bold text-stone-900">Katman Bazlı Kaynak ve Metodoloji Özeti</h3>
+            <p class="text-xs text-stone-500">Detaylı veri noktalarını ve yasama/operasyon örüntülerini görüntülemek için bir katman seçin.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="selectLayerDetail('A')" id="tabLayerA" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-blue-700 text-white shadow-sm transition">
+              ⚖️ Katman A: Mevzuat &amp; Varlık Barışı (59)
+            </button>
+            <button type="button" onclick="selectLayerDetail('B')" id="tabLayerB" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-amber-50 hover:text-amber-900 transition">
+              🚢 Katman B: Narkotik &amp; Suç Geliri (21)
+            </button>
+            <button type="button" onclick="selectLayerDetail('C')" id="tabLayerC" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-[#f4f7fb] hover:text-teal-900 transition">
+              💳 Katman C: E-Para, Kripto &amp; Kapalıçarşı (18)
+            </button>
+          </div>
+        </div>
+        <div id="layerDetailPanel" class="text-sm text-stone-700 leading-relaxed"></div>
+      </div>
+    </section>
+
+    <section id="bolum-cakisma" class="scroll-mt-20 space-y-6">
+      <div class="space-y-2">
+        <div class="text-xs font-semibold uppercase tracking-wider text-indigo-700">Bölüm 2 • Lead / Lag Takvim Analizi</div>
+        <h2 class="text-xl sm:text-2xl font-bold text-stone-900">Katman A ile Katman B ve C Arasındaki 0–60 Günlük Zaman Çakışmaları</h2>
+        <p class="text-sm text-stone-600 max-w-4xl leading-relaxed">
+          Bu laboratuvar, kesin takvim günü doğrulanmış 98 kayıt arasından <span class="font-mono-code font-semibold">|Δt| = |t(B/C) - t(A)| ≤ 60</span> gün koşulunu sağlayan <strong>59 eşleşmeyi</strong> etkileşimli olarak incelemenizi sağlar. Sürgüyü veya katman/yön filtrelerini kullanarak 0 günlük tam eşzamanlı olayları (2 adet) veya 7 günlük dar penceredeki 11 kaydı izole edebilirsiniz.
+        </p>
+      </div>
+
+      <div class="bg-white border border-[#E5E2DC] rounded-2xl p-5 sm:p-6 shadow-sm space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end bg-[#F9F8F6] p-4 rounded-xl border border-[#E5E2DC]">
+          <div class="md:col-span-5 space-y-2">
+            <div class="flex items-center justify-between text-xs font-semibold text-stone-800">
+              <label for="deltaSlider">Maksimum Mutlak Gün Farkı (|Δt|):</label>
+              <span id="deltaSliderValue" class="font-mono-code px-2 py-0.5 rounded bg-indigo-100 text-indigo-900">≤ 60 Gün</span>
+            </div>
+            <input id="deltaSlider" type="range" min="0" max="60" value="60" class="w-full accent-indigo-700 cursor-pointer" />
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <button type="button" onclick="applyOverlapPreset(0, null, null)" class="text-[11px] px-2 py-0.5 rounded bg-white border border-stone-300 hover:border-indigo-500 text-stone-700">0 Gün (2)</button>
+              <button type="button" onclick="applyOverlapPreset(7, null, null)" class="text-[11px] px-2 py-0.5 rounded bg-white border border-stone-300 hover:border-indigo-500 text-stone-700">≤ 7 Gün (11)</button>
+              <button type="button" onclick="applyOverlapPreset(30, null, null)" class="text-[11px] px-2 py-0.5 rounded bg-white border border-stone-300 hover:border-indigo-500 text-stone-700">≤ 30 Gün (34)</button>
+              <button type="button" onclick="applyOverlapPreset(60, null, null)" class="text-[11px] px-2 py-0.5 rounded bg-white border border-stone-300 hover:border-indigo-500 text-stone-700">Tümü ≤ 60 Gün (59)</button>
+            </div>
+          </div>
+
+          <div class="md:col-span-4 space-y-1.5">
+            <label for="pairTypeFilter" class="block text-xs font-semibold text-stone-800">Karşılaştırma Katmanı:</label>
+            <select id="pairTypeFilter" class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-xs sm:text-sm text-stone-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="ALL">Tüm Çiftler (A–B ve A–C)</option>
+              <option value="B">Yalnızca A–B (Narkotik &amp; Suç Geliri)</option>
+              <option value="C">Yalnızca A–C (E-Para, Kripto &amp; Kapalıçarşı)</option>
+            </select>
+          </div>
+
+          <div class="md:col-span-3 space-y-1.5">
+            <label for="directionFilter" class="block text-xs font-semibold text-stone-800">Zaman Yönü (Δt İşareti):</label>
+            <select id="directionFilter" class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-xs sm:text-sm text-stone-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="ALL">Tüm Yönler (-60 .. +60)</option>
+              <option value="ZERO">Tam Eşzamanlı (Δt = 0)</option>
+              <option value="POS">Katman A Sonrası (Δt &gt; 0)</option>
+              <option value="NEG">Katman A Öncesi (Δt &lt; 0)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-stone-600 px-1">
+          <div id="overlapSummaryText" class="font-medium text-stone-800">
+            Gösterilen çakışma sayısı: 59 / 59 çift
+          </div>
+          <div class="flex items-center gap-4">
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-600 inline-block"></span> A–B Eşleşmesi</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-teal-700 inline-block"></span> A–C Eşleşmesi</span>
+          </div>
+        </div>
+
+        <div class="chart-container-wide">
+          <canvas id="overlapScatterChart"></canvas>
+        </div>
+
+        <div class="overflow-x-auto border border-[#E2DFD7] rounded-xl max-h-[460px] overflow-y-auto">
+          <table class="min-w-full divide-y divide-stone-200 text-xs sm:text-sm">
+            <thead class="bg-stone-100 sticky top-0 z-10 text-stone-700 font-semibold">
+              <tr>
+                <th scope="col" class="px-3 py-2.5 text-left w-12">#</th>
+                <th scope="col" class="px-3 py-2.5 text-left whitespace-nowrap">Katman A Tarihi</th>
+                <th scope="col" class="px-3 py-2.5 text-left">Katman A Düzenleme / Eşik</th>
+                <th scope="col" class="px-3 py-2.5 text-center w-20">Katman</th>
+                <th scope="col" class="px-3 py-2.5 text-left whitespace-nowrap">Katman B/C Tarihi</th>
+                <th scope="col" class="px-3 py-2.5 text-left">Katman B/C Operasyon / Yakalama</th>
+                <th scope="col" class="px-3 py-2.5 text-right whitespace-nowrap">Fark Δt</th>
+              </tr>
+            </thead>
+            <tbody id="overlapTableBody" class="divide-y divide-stone-100 bg-white"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="bolum-kronoloji" class="scroll-mt-20 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+        <div class="space-y-2">
+          <div class="text-xs font-semibold uppercase tracking-wider text-indigo-700">Bölüm 3 • Birincil Kaynak Veri Seti</div>
+          <h2 class="text-xl sm:text-2xl font-bold text-stone-900">Birleşik Kronolojik Veri Gezgini (98 Doğrulanmış Kayıt)</h2>
+          <p class="text-sm text-stone-600 max-w-3xl leading-relaxed">
+            Kesin takvim günü (<span class="font-mono-code">YYYY-AA-GG</span>) teyit edilmiş 98 kaydın tamamını katman, dönem veya anahtar kelimeye göre filtreleyebilirsiniz. Herhangi bir satıra tıklayarak birincil kaynak bağlantısını ve o kayda 60 gün mesafedeki diğer olayları inceleyebilirsiniz.
+          </p>
+        </div>
+        <button type="button" onclick="downloadFilteredCsv()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-xs sm:text-sm font-medium shadow-sm transition self-start md:self-auto">
+          <span>📥</span>
+          <span>Filtrelenen CSV İndir</span>
+        </button>
+      </div>
+
+      <div class="bg-white border border-[#E5E2DC] rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+          <div class="md:col-span-5">
+            <label for="chronoSearch" class="sr-only">Olay, Kanun No, Kurum veya Konum Ara</label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-3 flex items-center text-stone-400 text-sm">🔍</span>
+              <input id="chronoSearch" type="text" placeholder="Kanun no (7582, 5811), kurum (Papara, Mersin), konum ara..." class="w-full pl-9 pr-3 py-2 rounded-lg border border-stone-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+          </div>
+
+          <div class="md:col-span-4 flex flex-wrap items-center gap-1.5">
+            <button type="button" onclick="setChronoLayer('ALL')" id="btnLayerALL" class="px-3 py-2 rounded-lg text-xs font-semibold bg-stone-900 text-white transition">Tümü (98)</button>
+            <button type="button" onclick="setChronoLayer('A')" id="btnLayerA" class="px-3 py-2 rounded-lg text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-blue-50 transition">A (59)</button>
+            <button type="button" onclick="setChronoLayer('B')" id="btnLayerB" class="px-3 py-2 rounded-lg text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-amber-50 transition">B (21)</button>
+            <button type="button" onclick="setChronoLayer('C')" id="btnLayerC" class="px-3 py-2 rounded-lg text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-[#f4f7fb] transition">C (18)</button>
+          </div>
+
+          <div class="md:col-span-3">
+            <label for="chronoPeriod" class="sr-only">Dönem Seçimi</label>
+            <select id="chronoPeriod" class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-xs sm:text-sm text-stone-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="ALL">Tüm Dönemler (2008–2027)</option>
+              <option value="2008-2015">2008–2015 (İlk Varlık Barışları)</option>
+              <option value="2016-2020">2016–2020 (Yapılandırma &amp; Bataklık)</option>
+              <option value="2021-2024">2021–2024 (Liman Kokain &amp; KMTS)</option>
+              <option value="2025-2027">2025–2027 (E-Para, Kapalıçarşı &amp; 7582)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between text-xs text-stone-500 pt-1">
+          <span id="chronoCountText">Toplam 98 kayıt listeleniyor</span>
+          <span>Detay ve kaynak bağlantısı için satıra tıklayın</span>
+        </div>
+
+        <div class="overflow-x-auto border border-[#E2DFD7] rounded-xl max-h-[540px] overflow-y-auto">
+          <table class="min-w-full divide-y divide-stone-200 text-xs sm:text-sm">
+            <thead class="bg-stone-100 sticky top-0 z-10 text-stone-700 font-semibold">
+              <tr>
+                <th scope="col" class="px-3 py-2.5 text-left whitespace-nowrap">Tarih</th>
+                <th scope="col" class="px-3 py-2.5 text-center w-20">Katman</th>
+                <th scope="col" class="px-3 py-2.5 text-left">Olay / Düzenleme Adı</th>
+                <th scope="col" class="px-3 py-2.5 text-left">Konum</th>
+                <th scope="col" class="px-3 py-2.5 text-left">Ölçüt ve Değer</th>
+                <th scope="col" class="px-3 py-2.5 text-left">Kaynak Kurum</th>
+              </tr>
+            </thead>
+            <tbody id="chronoTableBody" class="divide-y divide-stone-100 bg-white"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="bolum-dogrulanamayan" class="scroll-mt-20 space-y-6">
+      <div class="space-y-2">
+        <div class="text-xs font-semibold uppercase tracking-wider text-amber-800">Bölüm 4 • Veri Hijyeni ve Kural 3 Kayıtları</div>
+        <h2 class="text-xl sm:text-2xl font-bold text-stone-900">Doğrulanamayanlar Listesi (Kesin Takvim Günü Teyit Edilemeyen 28 Kayıt)</h2>
+        <p class="text-sm text-stone-600 max-w-4xl leading-relaxed">
+          Metodolojik Kural 3 uyarınca; resmî kaynaklarda olayın varlığı, yılı, madde ağırlığı veya mali hacmi teyit edilmesine rağmen incelenen metinlerde kesin takvim günü (<span class="font-mono-code">YYYY-AA-GG</span>) yer almayan <strong>28 kayıt</strong> CSV veri setine dahil edilmeyerek şeffaflık amacıyla burada arşivlenmiştir. Ayrıca Katman A'da GİB/TBMM metinlerinde gün belirtilmeyen 11 alt tarihte meslek odası ve vergi sirküleri arşivleri tamamlayıcı kaynak olarak kullanılmıştır.
+        </p>
+      </div>
+
+      <div class="bg-white border border-[#E5E2DC] rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div class="relative flex-1 max-w-md">
+            <span class="absolute inset-y-0 left-3 flex items-center text-stone-400 text-sm">🔍</span>
+            <input id="unverifiedSearch" type="text" placeholder="Narkoçelik, Narkokapan, Orkinos-2, Sibergöz, Venüs..." class="w-full pl-9 pr-3 py-2 rounded-lg border border-stone-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-600" />
+          </div>
+          <div class="flex flex-wrap gap-1.5 text-xs font-semibold">
+            <button type="button" onclick="setUnverifiedLayer('ALL')" id="btnUnvALL" class="px-3 py-2 rounded-lg bg-stone-900 text-white transition">Tümü (28)</button>
+            <button type="button" onclick="setUnverifiedLayer('A')" id="btnUnvA" class="px-3 py-2 rounded-lg bg-stone-100 text-stone-700 transition">Katman A (2)</button>
+            <button type="button" onclick="setUnverifiedLayer('B')" id="btnUnvB" class="px-3 py-2 rounded-lg bg-stone-100 text-stone-700 transition">Katman B (22)</button>
+            <button type="button" onclick="setUnverifiedLayer('C')" id="btnUnvC" class="px-3 py-2 rounded-lg bg-stone-100 text-stone-700 transition">Katman C (4)</button>
+          </div>
+        </div>
+
+        <div id="unverifiedGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-[#E5E2DC] bg-white mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-stone-500">
+      <div>
+        <strong class="text-stone-700">Türkiye Adli Finans ve OSINT Kronolojisi (2008–2026)</strong> • Kasım 2026 veri kesiti esas alınmıştır.
+      </div>
+      <div>
+        Tüm tarih farkları matematiksel takvim günü hesabıdır; nedensellik veya hukuki hüküm tesis etmez.
+      </div>
+    </div>
+  </footer>
+
+  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-900/50 backdrop-blur-xs p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="bg-white border border-[#E2DFD7] rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-xl p-6 space-y-5">
+      <div class="flex items-start justify-between gap-4 border-b border-stone-100 pb-4">
+        <div class="space-y-1">
+          <div id="modalBadges" class="flex flex-wrap items-center gap-2 text-xs"></div>
+          <h3 id="modalTitle" class="text-lg font-bold text-stone-900 leading-snug"></h3>
+        </div>
+        <button type="button" onclick="closeModal()" class="w-8 h-8 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 flex items-center justify-center font-bold text-sm" aria-label="Kapat">
+          ✕
+        </button>
+      </div>
+      <div id="modalBody" class="space-y-4 text-sm text-stone-700"></div>
+      <div class="pt-3 border-t border-stone-100 flex items-center justify-between">
+        <a id="modalSourceLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-semibold transition">
+          <span>🔗</span>
+          <span>Birincil Kaynağa Git</span>
+        </a>
+        <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-semibold transition">
+          Kapat
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const verifiedRecords = [
+      { date: "2008-10-24", layer: "A", event_name: "5811 Sayılı Varlık Barışı Kanun Tasarısı TBMM Sunuşu (Esas 1/657)", location: "Ankara (TBMM)", amount_metric: "Kanun Tasarısı Sunuşu", amount_value: "Esas 1/657", source_org: "TBMM", source_url: "https://www.tbmm.gov.tr/Yasama/KanunTeklifi/f72877be-3fc4-037b-e050-007f01005610" },
+      { date: "2008-11-22", layer: "A", event_name: "5811 Sayılı Varlık Barışı Kanunu Resmî Gazete Yayımı (RG 27062)", location: "Türkiye", amount_metric: "Resmî Gazete Yayımı", amount_value: "RG Sayı 27062", source_org: "Gelir İdaresi Başkanlığı / Resmî Gazete", source_url: "https://gib.gov.tr/mevzuat/kanun/459" },
+      { date: "2009-03-02", layer: "A", event_name: "5811 Sayılı Varlık Barışı Kanunu İlk Dönem Başvuru Son Tarihi", location: "Türkiye", amount_metric: "Başvuru Son Tarihi", amount_value: "İlk Dönem Son Gün", source_org: "TBMM", source_url: "https://cdn.tbmm.gov.tr/KKBSPublicFile/D23/Y5/T7/WebOnergeMetni/c3e94ffe-d71f-4375-b4df-f41403f0acc9.pdf" },
+      { date: "2009-07-10", layer: "A", event_name: "5917 Sayılı Kanun ile 5811 Varlık Barışı Süre Uzatımı Resmî Gazete Yayımı", location: "Türkiye", amount_metric: "Resmî Gazete Yayımı", amount_value: "Kanun No 5917 (10/07/2009 Yürürlük)", source_org: "Resmî Gazete Tebliğ Arşivi (Lexpera)", source_url: "https://www.lexpera.com.tr/resmi-gazete/metin/5811-sayili-bazi-varliklarin-milli-ekonomiye-kazandirilmasi-hakkinda-kanuna-iliskin-genel-teblig-6" },
+      { date: "2009-09-30", layer: "A", event_name: "5811 Sayılı Varlık Barışı (5917 Değişikliği) İkinci Dönem İlk Başvuru Son Tarihi", location: "Türkiye", amount_metric: "Başvuru Son Tarihi", amount_value: "Uzatma Öncesi Son Gün", source_org: "Gelir İdaresi Başkanlığı", source_url: "https://gib.gov.tr/mevzuat/kanun/459/icgenelge/660" },
+      { date: "2009-12-31", layer: "A", event_name: "5811 Sayılı Varlık Barışı Nihai Başvuru Son Tarihi (2009/15456 BKK Uzatımı)", location: "Türkiye", amount_metric: "Başvuru Son Tarihi", amount_value: "Nihai Son Gün", source_org: "Gelir İdaresi Başkanlığı", source_url: "https://gib.gov.tr/mevzuat/kanun/459/icgenelge/660" },
+      { date: "2010-11-29", layer: "A", event_name: "6111 Sayılı Yapılandırma Kanunu Tasarısı TBMM Sunuşu (Esas 1/971)", location: "Ankara (TBMM)", amount_metric: "Kanun Tasarısı Sunuşu", amount_value: "Esas 1/971 (S.Sayısı 606)", source_org: "TBMM", source_url: "https://www.tbmm.gov.tr/Gundem/GelenKagitDetay/3a85792c-db25-4cac-5e6c-08db28699ab5" },
+      { date: "2011-01-21", layer: "A", event_name: "6111 Sayılı Kanun Plan ve Bütçe Komisyonu Raporu Teslimi (S.Sayısı 606)", location: "Ankara (TBMM)", amount_metric: "Komisyon Raporu", amount_value: "S.Sayısı 606", source_org: "TBMM", source_url: "https://www.tbmm.gov.tr/Yasama/KanunTeklifi/f72877be-2f63-037b-e050-007f01005610" },
+      { date: "2011-02-13", layer: "A", event_name: "6111 Sayılı Yapılandırma ve Matrah/Stok Affı Kanunu TBMM Kabulü", location: "Ankara (TBMM)", amount_metric: "Kanun Kabulü", amount_value: "Kanun No 6111", source_org: "Gelir İdaresi Başkanlığı / TBMM", source_url: "https://gib.gov.tr/mevzuat/kanun/463/teblig/11261" },
+      { date: "2011-04-30", layer: "A", event_name: "6111 Sayılı Kanun Başvuru Süresi Uzatımı 2011/1713 BKK Resmî Gazete Yayımı (RG 27920)", location: "Türkiye", amount_metric: "Resmî Gazete Yayımı", amount_value: "RG Sayı 27920", source_org: "Gelir İdaresi Başkanlığı", source_url: "https://gib.gov.tr/mevzuat/kanun/460/teblig/11792" },
+      { date: "2013-04-24", layer: "A", event_name: "6486 Sayılı Kanun Tasarısı (GVK Geçici 85 Varlık Barışı) TBMM Sunuşu (Esas 1/771)", location: "Ankara (TBMM)", amount_metric: "Kanun Tasarısı Sunuşu", amount_value: "Esas 1/771 (S.Sayısı 460)", source_org: "TBMM", source_url: "https://www.tbmm.gov.tr/Yasama/KanunTeklifi/f72877bf-1e25-037b-e050-007f01005610" },
+      { date: "2013-05-29", layer: "A", event_name: "6486 Sayılı Kanun (GVK Geçici 85 Varlık Barışı) Resmî Gazete Yayımı", location: "Türkiye", amount_metric: "Resmî Gazete Yayımı", amount_value: "Kanun No 6486 (GVK Geçici 85)", source_org: "Gelir İdaresi Başkanlığı", source_url: "https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv/onceki-dokumanlar/varlikbarisi2013.pdf" },
+      { date: "2013-07-31", layer: "A", event_name: "6486 Sayılı Kanun (GVK Geçici 85) Varlık Barışı İlk Başvuru Son Tarihi", location: "Türkiye", amount_metric: "Başvuru Son Tarihi", amount_value: "İlk Yasal Son Gün", source_org: "Gelir İdaresi Başkanlığı", source_url: "https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv/onceki-dokumanlar/varlikbarisi2013.pdf" },
+      { date: "2013-10-31", layer: "A", event_name: "6486 Sayılı Kanun (GVK Geçici 85) Varlık Barışı Nihai Başvuru Son Tarihi (2013/5174 BKK)", location: "Türkiye", amount_metric: "Başvuru Son Tarihi", amount_value: "Nihai Son Gün", source_org: "Gelir İdaresi Başkanlığı", source_url: "https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv/onceki-dokumanlar/varlikbarisi2013.pdf" },
+      { date: "2015-05-25", layer: "B", event_name: "Ambarlı Limanı Kokain Yakalaması Resmî Basın Açıklaması (110 kg)", location: "İstanbul (Ambarlı Limanı)", amount_metric: "Madde Miktarı ve Piyasa Değeri", amount_value: "110 kg Kokain / 35 Milyon TL", source_org: "Ticaret Bakanlığı Gümrük Muhafaza", source_url: "https://ticaret.gov.tr/haberler/ambarli-limaninda-35-milyon-tl-degerinde-rekor-kokain-yakalandi" },
+      { date: "2015-06-20", layer: "B", event_name: "Gürbulak Gümrük Kapısı Eroin Ham Maddesi Yakalaması (163.7 kg)", location: "Ağrı (Gürbulak Gümrük Kapısı)", amount_metric: "Madde Miktarı", amount_value: "163.689 kg Eroin Ham Maddesi (Değer Açıklanmadı)", source_org: "Ticaret Bakanlığı / Anadolu Ajansı", source_url: "https://www.aa.com.tr/tr/turkiye/gurbulakta-163-kilo-eroin-ham-maddesi-ele-gecirildi/34435" },
+      { date: "2016-07-12", layer: "A", event_name: "6736 Sayılı Yapılandırma ve Varlık Barışı Kanun Teklifi TBMM Sunuşu (Esas 2/1310)", location: "Ankara (TBMM)", amount_metric: "Kanun Teklifi Sunuşu", amount_value: "Esas 2/1310", source_org: "TBMM", source_url: "https://www.tbmm.gov.tr/Gundem/GelenKagitDetay/04a5911b-6fca-46dd-1c55-08db286b2e79" },
+      { date: "2016-08-19", layer: "A", event_name: "6736 Sayılı Yapılandırma ve Varlık Barışı Kanunu Resmî Gazete Yayımı", location: "Türkiye", amount_metric: "Resmî Gazete Yayımı", amount_value: "Kanun No 6736", source_org: "TBMM", source_url: "https://www.tbmm.gov.tr/Tutanaklar/TutanakGoster/1886" },
+      { date: "2016-11-25", layer: "A", event_name: "6736 Sayılı Kanun Yapılandırma Uzatılan Başvuru Son Tarihi (2016/9385 BKK)", location: "Türkiye", amount_metric: "Başvuru Son Tarihi", amount_value: "Yapılandırma Nihai Son Gün", source_org: "Gelir İdaresi Başkanlığı", source_url: "https://gib.gov.tr/mevzuat/kanun/442/icgenelge/564" },
+      { date: "2016-12-30", layer: "A", event_name: "6736 Sayılı Kanun Varlık Barışı Süre Uzatımı 2016/9608 BKK Resmî Gazete Yayımı (RG 29934)", location: "Türkiye", amount_metric: "Resmî Gazete Yayımı", amount_value: "RG Sayı 29934 (6 Ay Uzatma)", source_org: "Sakarya TSO (RG 29934 Kaydı)", source_url: "https://ticaret.satso.org.tr/haber/2018/varlik-barisinda-sureler-uzatildi-.aspx" },
+      { date: "2016-12-31", layer: "A", event_name: "6736 Sayılı Kanun (Md.7) Varlık Barışı İlk Yasal Başvuru Son Tarihi", location: "Türkiye", amount_metric: "Başvuru Son Tarihi", amount_value: "İlk Yasal Son Gün", source_org: "Sakarya SMMMO (GİB Tebliğ Metni)", source_url: "https://www.sakaryasmmmo.org.tr/Haber/bazi-alacaklarin-yeniden-yapilandirilmasina-dair-7020-sayili-kanun-genel-tebligi-seri-no%20-1-3875" },
+      { date: "2017-06-30", layer: "A", event_name: "6736 Sayılı Kanun (Md.7) Varlık Barışı Nihai Başvuru Son Tarihi (2016/9608 BKK)", location: "Türkiye", amount_metric: "Başvuru Son Tarihi", amount_value: "Nihai Son Gün", source_org: "KPMG Vergi Sirküleri (2016/9608 BKK Özeti)", source_url: "https://kpmgvergi.com/yayinlar/mali-bultenler/vergi/varlik-barisina-iliskin-sureler-30062017-tarihine-kadar-uzatildi/308" },
+      { date: "2017-08-07", layer: "B", event_name: "Mersin Limanı Muz Konteyneri Kokain Yakalaması (122.7 kg)", location: "Mersin (Mersin Limanı)", amount_metric: "Madde Miktarı ve Piyasa Değeri", amount_value: "122.685 kg Kokain / 24.537 Milyon TL", source_org: "Ticaret Bakanlığı Gümrük Muhafaza", source_url: "https://ticaret.gov.tr/yakalama-haberleri/gumruk-muhafaza-ekipleri%C2%A0mersin-limaninda-122-kilo-685-gram-kokain-ele-gecirdi" },
+      { date: "2018-04-30", layer: "A", event_name: "7143 Sayılı Yapılandırma ve Varlık Barışı Kanun Tasarısı TBMM ve Komisyon Sunuşu (Esas 1/944)", location: "Ankara (TBMM)", amount_metric: "Kanun Tasarısı Sunuşu", amount_value: "Esas 1/944 (S.Sayısı 557)", source_org: "TBMM", source_url: "https://www.tbmm.gov.tr/Yasama/KanunTeklifi/f72877c0-c5b0-037b-e050-007f01005610" },
+      { date: "2018-05-18", layer: "A", event_name: "7143 Sayılı Yapılandırma ve Varlık Barışı Kanunu Resmî Gazete Yayımı (RG 30425)", location: "Türkiye", amount_metric: "Resmî Gazete Yayımı", amount_value: "RG Sayı 30425", source_org: "Gelir İdaresi Başkanlığı", source_url: "https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv/fileadmin/kur_mali_beklentiler_raporlari/2018/2018_Kur_Mali_Beklentiler_Raporu.pdf" },
+      { date: "2018-11-30", layer: "A", event_name: "7143 Sayılı Kanun (Md.10/13) Varlık Barışı İlk Yasal Başvuru Son Tarihi", location: "Türkiye", amount_metric: "Başvuru Son Tarihi", amount_value: "İlk Yasal Son Gün", source_org: "CHP Bilgilendirme Raporu (7143 Süre Özeti)", source_url: "https://chp.org.tr/yayin/5-temmuz-2021-11-temmuz-2021-haftasi-chp-blglendrme-raporu/Open" },
+      { date: "2018-12-05", layer: "B", event_name: "Erzincan Uygulama Noktası Tır Eroin Yakalaması (1271 kg)", location: "Erzincan", amount_metric: "Madde Miktarı", amount_value: "1271 kg Eroin (Değer Açıklanmadı)", source_org: "EGM Narkotik / Anadolu Ajansı", source_url: "https://www.aa.com.tr/tr/turkiye/erzincanda-ele-gecirilen-eroinde-tarihi-rekor/1331134" },
+      { date: "2019-05-31", layer: "A", event_name: "7143 Sayılı Kanun (Md.10/13) Varlık Barışı Nihai Başvuru Son Tarihi (CK 405 Uzatımı)", location: "Türkiye", amount_metric: "Başvuru Son Tarihi", amount_value: "Nihai Son Gün", source_org: "Denet Vergi Sirküleri (7143 Md.10 Özeti)", source_url: "https://www.denet.com.tr/vergi/dosyalar/sirkuler/2019-sirk72.pdf" },
+      { date: "2019-07-08", layer: "A", event_name: "7186 Sayılı Kanun Teklifi (GVK Geçici 90 Varlık Barışı) TBMM Sunuşu (Esas 2/2019)", location: "Ankara (TBMM)", amount_metric: "Kanun Teklifi Sunuşu", amount_value: "Esas 2/2019 (S.Sayısı 101)", source_org: "TBMM", source_url: "https://www.tbmm.gov.tr/Yasama/KanunTeklifi/f72877c0-db0c-037b-e050-007f01005610" },
+      { date: "2019-07-19", layer: "A", event_name: "7186 Sayılı Kanun (GVK Geçici 90 Varlık Barışı) Resmî Gazete Yayımı (RG 30836 Mük.)", location: "Türkiye", amount_metric: "Resmî Gazete Yayımı", amount_value: "RG Sayı 30836 Mükerrer", source_org: "Gelir İdaresi Başkanlığı", source_url: "https://gib.gov.tr/mevzuat/kanun/445/ozelge/38323" },
+      { date: "2019-10-09", layer: "B", event_name: "Habur Gümrük Kapısı Eroin Yakalaması (105 kg)", location: "Şırnak (Habur Gümrük Kapısı)", amount_metric: "Madde Miktarı", amount_value: "105 kg Eroin (Değer Açıklanmadı)", source_org: "Ticaret Bakanlığı Gümrük Muhafaza", source_url: "https://ticaret.gov.tr/haberler/haburda-105-kilogram-uyusturucu-ele-gecirildi" },
+      { date: "2019-12-30", layer: "A", event_name: "7186 Sayılı Kanun Varlık Barışı Süre Uzatımı CK 1948 Resmî Gazete Yayımı (RG 30994)", location: "Türkiye", amount_metric: "Resmî Gazete Yayımı", amount_value: "RG Sayı 30994 (6 Ay Uzatma)", source_org: "Vizyon Grubu Sirküleri (CK 1948 / RG 30994 Kaydı)", source_url: "https://www.vizyongrubu.com/tr/sirkupdf/2020-23_4819.pdf" },
+      { date: "2019-12-31", layer: "A", event_name: "7186 Sayılı Kanun (GVK Geçici 90) Varlık Barışı İlk Yasal Başvuru Son Tarihi", location: "Türkiye", amount_metric: "Başvuru Son Tarihi", amount_value: "İlk Yasal Son Gün", source_org: "Vergide Gündem Sirküleri (7186 Süre Kaydı)", source_url: "https://www.vergidegundem.com/makaleler/43419" },
+      { date: "2020-06-30", layer: "A", event_name: "7186 Sayılı Kanun (GVK Geçici 90) Varlık Barışı Nihai Başvuru Son Tarihi (CK 1948)", location: "Türkiye", amount_metric: "Başvuru Son Tarihi", amount_value: "Nihai Son Gün", source_org: "Güreli Vergi Sirküleri (CK 1948 Özeti)", source_url: "https://www.gureli.com.tr/sirkuler/vergi-sirkuleri-117-varlik-barisindan-yararlanma-suresi-30-06-2020-tarihine-kadar-uzatilmistir/" },
+      { date: "2020-06-30", layer: "B", event_name: "Bataklık Operasyonu (11 İl Uyuşturucu ve Suç Gelirleri Operasyonu)", location: "İstanbul ve Ankara Merkezli (11 İl)", amount_metric: "El Konulan Mevduat/Nakit ve Taşınmaz", amount_value: "91 Milyon TL Mevduat ve Nakit/Ziynet + 281 Taşınmaz", source_org: "İçişleri Bakanlığı / EGM Narkotik", source_url: "https://www.icisleri.gov.tr/cumhuriyet-tarihinin-en-buyuk-uyusturucuya-bagli-suc-gelirleri-operasyonu-bataklik-operasyonu" },
+      { date: "2020-10-16", layer: "A", event_name: "7256 Sayılı Yapılandırma ve Varlık Barışı Kanun Teklifi TBMM Sunuşu (Esas 2/3147)", location: "Ankara (TBMM)", amount_metric: "Kanun Teklifi Sunuşu", amount_value: "Esas 2/3147 (S.Sayısı 239)", source_org: "TBMM", source_url: "https://www.tbmm.gov.tr/Yasama/KanunTeklifi/f72877c1-4ee9-037b-e050-007f01005610" },
+      { date: "2020-11-17", layer: "A", event_name: "7256 Sayılı Yapılandırma ve Varlık Barışı (GVK Geçici 93) Kanunu Resmî Gazete Yayımı", location: "Türkiye", amount_metric: "Resmî Gazete Yayımı", amount_value: "Kanun No 7256", source_org: "Gelir İdaresi Başkanlığı", source_url: "https://istanbul.gib.gov.tr/mevzuat/kanun/466" },
+      { date: "2021-05-15", layer: "B", event_name: "İskenderun Limanı Transit Konteyner Captagon Yakalaması (1072.6 kg)", location: "Hatay (İskenderun Limanı)", amount_metric: "Madde Miktarı", amount_value: "1072.6 kg (6.2 Milyon Adet) Captagon (Değer Açıklanmadı)", source_org: "Ticaret Bakanlığı Gümrük Muhafaza / Anadolu Ajansı", source_url: "https://www.aa.com.tr/tr/turkiye/iskenderun-limaninda-ele-gecirilen-1072-6-kilogram-uyusturucu-hap-basina-gosterildi-/2244017" },
+      { date: "2021-05-21", layer: "A", event_name: "7326 Sayılı Yapılandırma ve Matrah Artırımı Kanun Teklifi TBMM Sunuşu (Esas 2/3622)", location: "Ankara (TBMM)", amount_metric: "Kanun Teklifi Sunuşu", amount_value: "Esas 2/3622", source_org: "TBMM", source_url: "https://www.tbmm.gov.tr/Yasama/KanunTeklifi/f72877c1-a033-037b-e050-007f01005610" },
+      { date: "2021-06-09", layer: "A", event_name: "7326 Sayılı Yapılandırma ve Matrah/Stok Affı Kanunu Resmî Gazete Yayımı (RG 31506)", location: "Türkiye", amount_metric: "Resmî Gazete Yayımı", amount_value: "RG Sayı 31506", source_org: "Gelir İdaresi Başkanlığı", source_url: "https://www.gib.gov.tr/mevzuat/kanun/467" },
+      { date: "2021-06-16", layer: "B", event_name: "Mersin Limanı Ekvador Muz Konteyneri Kokain Yakalaması - 1. Safha (1150 kg)", location: "Mersin (Mersin Limanı)", amount_metric: "Madde Miktarı ve İddianame Değeri", amount_value: "1150 kg Kokain (Toplam 1300 kg Dosyası: 63.878 Milyon USD)", source_org: "Ticaret Bakanlığı Gümrük Muhafaza / Anadolu Ajansı", source_url: "https://www.aa.com.tr/tr/turkiye/mersin-limaninda-1-ton-kokain-ele-gecirildi/2275507" },
+      { date: "2021-06-18", layer: "B", event_name: "Mersin Limanı Ekvador Muz Konteyneri Kokain Yakalaması - 2. Safha (+150 kg / Toplam 1300 kg)", location: "Mersin (Mersin Limanı)", amount_metric: "Madde Miktarı ve İddianame Değeri", amount_value: "150 kg Ek (Toplam 1300 kg Kokain / 63878000 USD)", source_org: "Ticaret Bakanlığı Gümrük Muhafaza / Anadolu Ajansı", source_url: "https://www.aa.com.tr/tr/turkiye/mersin-limanindaki-operasyonda-150-kilo-daha-kokain-ele-gecirildi-uyusturucu-miktari-1-ton-300-kilograma-cikti/2278081" },
+      { date: "2021-06-23", layer: "B", event_name: "Mersin Limanı Kokain Yakalaması (463 kg)", location: "Mersin (Mersin Limanı)", amount_metric: "Madde Miktarı", amount_value: "463 kg Kokain (Değer Açıklanmadı)", source_org: "Ticaret Bakanlığı Gümrük Muhafaza / Anadolu Ajansı", source_url: "https://www.aa.com.tr/tr/gundem/mersinde-bir-haftada-ele-gecirilen-kokain-miktari-1-ton-763-kilogrami-buldu/2282419" },
+      { date: "2021-06-30", layer: "A", event_name: "7256 Sayılı Kanun (GVK Geçici 93) Varlık Barışı İlk Başvuru Son Tarihi", location: "Türkiye", amount_metric: "Başvuru Son Tarihi", amount_value: "İlk Yasal Son Gün (CK 4196 Öncesi)", source_org: "MuhasebeTR Vergi Mevzuatı Kaydı", source_url: "https://www.muhasebetr.com/yazarlarimiz/cumhurcetin/065/" },
+      { date: "2021-07-17", layer: "B", event_name: "İzmir Aliağa Limanı Uyuşturucu Prekürsörü Kimyasal Madde Yakalaması (26160 kg)", location: "İzmir (Aliağa Limanı)", amount_metric: "Madde Miktarı", amount_value: "26160 kg Kimyasal Madde (Değer Açıklanmadı)", source_org: "Ticaret Bakanlığı / EGM / Anadolu Ajansı", source_url: "https://www.aa.com.tr/tr/gundem/izmire-cinden-getirilen-bir-konteynerde-uyusturucu-yapiminda-kullanilan-kimyasal-madde-ele-gecirildi/2307595" },
+      { date: "2021-08-27", layer: "A", event_name: "7326 Sayılı Kanun Başvuru Süresi Uzatımı CK 4420 Resmî Gazete Yayımı (RG 31581)", location: "Türkiye", amount_metric: "Resmî Gazete Yayımı", amount_value: "RG Sayı 31581 (1 Ay Uzatma)", source_org: "Gelir İdaresi Başkanlığı", source_url: "https://www.gib.gov.tr/duyuru-arsivi/guncel/820_vergi_daireleri_1_kasim_2021_pazartesi_gunu_saat_21%3A00_a_kadar_acik_bulundurulacaktir" },
+      { date: "2021-09-30", layer: "A", event_name: "7326 Sayılı Kanun Nihai Başvuru Son Tarihi (CK 4420 Uzatımı)", location: "Türkiye", amount_metric: "Başvuru Son Tarihi", amount_value: "Nihai Son Gün", source_org: "Gelir İdaresi Başkanlığı", source_url: "https://www.gib.gov.tr/duyuru-arsivi/guncel/835_vergi_daireleri_30_eylul_2021_persembe_gunu_saat_19%3A00_a_kadar_acik_bulundurulacaktir" },
+      { date: "2021-12-22", layer: "B", event_name: "Gürbulak Gümrük Kapısı Sıvı Metamfetamin Yakalaması (462.5 kg)", location: "Ağrı (Gürbulak Gümrük Kapısı)", amount_metric: "Madde Miktarı", amount_value: "462.5 kg Sıvı Metamfetamin (Değer Açıklanmadı)", source_org: "Ticaret Bakanlığı Gümrük Muhafaza / Anadolu Ajansı", source_url: "https://www.aa.com.tr/tr/gundem/gurbulak-gumruk-kapisinda-rekor-miktarda-uyusturucu-ele-gecirildi/2454150" },
+      { date: "2021-12-31", layer: "A", event_name: "7256 Sayılı Kanun Varlık Barışı CK 5058 Süre Uzatımı Resmî Gazete Yayımı (RG 31706 6.Mük.)", location: "Türkiye", amount_metric: "Resmî Gazete Yayımı", amount_value: "RG Sayı 31706 6.Mükerrer", source_org: "MuhasebeTR (CK 5058 / RG 31706 Kaydı)", source_url: "https://www.muhasebetr.com/yazarlarimiz/cumhurcetin/065/" },
+      { date: "2022-04-16", layer: "B", event_name: "Mersin Limanı Muz Konteyneri Kokain Yakalaması (258 kg)", location: "Mersin (Mersin Limanı)", amount_metric: "Madde Miktarı", amount_value: "258 kg Kokain (Değer Açıklanmadı)", source_org: "İçişleri Bakanlığı / Jandarma / Anadolu Ajansı", source_url: "https://www.aa.com.tr/tr/gundem/bakan-soylu-mersin-limaninda-258-kilogram-kokain-yakalandi/2565139" },
+      { date: "2022-06-28", layer: "A", event_name: "7417 Sayılı Kanun Teklifi (KVK Geçici 15 Varlık Barışı) TBMM Sunuşu (S.Sayısı 346)", location: "Ankara (TBMM)", amount_metric: "Kanun Teklifi Sunuşu", amount_value: "S.Sayısı 346", source_org: "Anadolu Ajansı / TBMM", source_url: "https://www.aa.com.tr/tr/gundem/ek-gosterge-ve-ogrenci-affi-duzenlemesini-de-iceren-teklif-tbmm-baskanligina-sunuldu-/2625006" },
+      { date: "2022-06-30", layer: "A", event_name: "7256 Sayılı Kanun (GVK Geçici 93) Varlık Barışı Nihai Başvuru Son Tarihi (CK 5058)", location: "Türkiye", amount_metric: "Başvuru Son Tarihi", amount_value: "Nihai Son Gün", source_org: "Denet Vergi Sirküleri (CK 5058 Özeti)", source_url: "https://www.denet.com.tr/vergi/dosyalar/sirkuler/SIRK2022-006.pdf" },
+      { date: "2022-07-05", layer: "A", event_name: "7417 Sayılı Kanun (KVK Geçici 15 Varlık Barışı) Resmî Gazete Yayımı (RG 31887)", location: "Türkiye", amount_metric: "Resmî Gazete Yayımı", amount_value: "RG Sayı 31887", source_org: "Gelir İdaresi Başkanlığı", source_url: "https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv/fileadmin/kur_mali_beklentiler_raporlari/2022/2022_Kur_Mali_Beklentiler_Raporu.pdf" },
+      { date: "2023-01-27", layer: "A", event_name: "7440 Sayılı Yapılandırma Kanun Teklifi TBMM Sunuşu (S.Sayısı 404)", location: "Ankara (TBMM)", amount_metric: "Kanun Teklifi Sunuşu", amount_value: "S.Sayısı 404", source_org: "Anadolu Ajansı / TBMM", source_url: "https://www.aa.com.tr/tr/politika/kamuya-olan-borclarin-yapilandirilmasini-da-iceren-kanun-teklifi-tbmm-baskanligina-sunuldu/2799336" },
+      { date: "2023-02-23", layer: "A", event_name: "Kıymetli Maden Takip Sistemi (KMTS) Tebliği (No: 2023/1) Resmî Gazete Yayımı (RG 32113)", location: "Türkiye", amount_metric: "Resmî Gazete Yayımı", amount_value: "RG Sayı 32113", source_org: "Darphane / Resmî Gazete", source_url: "https://www.resmigazete.gov.tr/eskiler/2023/02/20230223-24.htm" },
+      { date: "2023-03-12", layer: "A", event_name: "7440 Sayılı Yapılandırma ve Matrah/Stok Affı Kanunu Resmî Gazete Yayımı", location: "Türkiye", amount_metric: "Resmî Gazete Yayımı", amount_value: "Kanun No 7440", source_org: "Gelir İdaresi Başkanlığı", source_url: "https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv/onceki-dokumanlar/7440_beyan_edilmemis_kazanc_brosur.pdf" },
+      { date: "2023-03-31", layer: "A", event_name: "7417 Sayılı Kanun (KVK Geçici 15) Varlık Barışı Nihai Başvuru Son Tarihi", location: "Türkiye", amount_metric: "Başvuru Son Tarihi", amount_value: "Nihai Son Gün (%3 Dilimi)", source_org: "Verginet Sirküleri (7417 KVK Geçici 15 Özeti)", source_url: "https://www.verginet.net/dtt/11/Vergi-Sirkuleri-2022-86.aspx" },
+      { date: "2023-07-03", layer: "A", event_name: "7440 Sayılı Kanun Nihai Başvuru Son Tarihi (CK 7300 ve Resmî Tatil Uzatımı)", location: "Türkiye", amount_metric: "Başvuru Son Tarihi", amount_value: "Nihai Son Gün", source_org: "Gelir İdaresi Başkanlığı", source_url: "https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv/onceki-dokumanlar/7440_Matrah_Rehberi.pdf" },
+      { date: "2023-08-07", layer: "A", event_name: "İşlenmemiş Altın İthalatı Aylık Kota Uygulaması Yürürlük Başlangıcı", location: "Türkiye", amount_metric: "Kota Uygulaması", amount_value: "Aylık İşlenmemiş Altın İthalat Kotası", source_org: "Hazine ve Maliye Bakanlığı / Borsa İstanbul", source_url: "https://borsaistanbul.com/files/duyuru-42589-TR.pdf" },
+      { date: "2023-11-01", layer: "A", event_name: "KMTS Taslak Usul ve Esaslarında Öngörülen İlk Tam Devreye Alma Son Tarihi", location: "Türkiye", amount_metric: "Kayıt Uyum Son Tarihi", amount_value: "Rafineri Kayıt Tamamlama", source_org: "Hazine ve Maliye Bakanlığı", source_url: "https://ms.hmb.gov.tr/uploads/sites/7/2023/06/KMTS-USUL-ESASLAR-TASLAK.pdf" },
+      { date: "2023-11-01", layer: "C", event_name: "Dilan ve Engin Polat Kara Para Aklama ve Yasa Dışı Bahis Soruşturması Operasyonu", location: "İstanbul Merkezli (6 İl)", amount_metric: "El Koyma ve Gözaltı", amount_value: "14 Gözaltı ve Şirket/Varlık El Koyma (Tutar Açıklanmadı)", source_org: "İstanbul Anadolu C. Başsavcılığı / MASAK / Anadolu Ajansı", source_url: "https://www.aa.com.tr/tr/gundem/dilan-polat-ve-esi-engin-polat-gozaltina-alindi/3039568" },
+      { date: "2023-11-02", layer: "B", event_name: "Kafes Operasyonu (Comanchero Uluslararası Uyuşturucu ve Kara Para Örgütü)", location: "İstanbul", amount_metric: "El Konulan Mal Varlığı", amount_value: "4.5 Milyar TL (55 Şüpheli Mal Varlığı)", source_org: "İçişleri Bakanlığı / MASAK / Anadolu Ajansı", source_url: "https://www.aa.com.tr/tr/gundem/istanbuldaki-kafes-operasyonunda-comanchero-suc-orgutu-cokertildi/3040859" },
+      { date: "2023-12-01", layer: "C", event_name: "Polat Soruşturması Bağlantılı 14 Sosyal Medya Fenomeni Mal Varlığı El Koyma İşlemi", location: "İstanbul", amount_metric: "El Koyma Tedbiri", amount_value: "14 Şüpheli Mal Varlığına El Koyma (Tutar Açıklanmadı)", source_org: "İstanbul Anadolu C. Başsavcılığı / MASAK / Anadolu Ajansı", source_url: "https://www.aa.com.tr/tr/gundem/14-sosyal-medya-fenomeninin-mal-varligi-degerlerine-el-konuldu/3070664" },
+      { date: "2024-03-27", layer: "A", event_name: "Yetkilendirilmiş Kuyum İşletmeleri İçin İki Kamu Bankasına Altın İthalat Kotası Tahsisi", location: "Ankara / Türkiye", amount_metric: "Kota Tahsisi", amount_value: "2 Kamu Bankası Yetkilendirmesi", source_org: "Hazine ve Maliye Bakanlığı / Anadolu Ajansı", source_url: "https://www.aa.com.tr/tr/ekonomi/hazine-ve-maliye-bakanligi-altin-alimi-icin-2-bankaya-yetki-verdi/3176601" },
+      { date: "2024-03-28", layer: "B", event_name: "Habur Gümrük Kapısı Tır Eroin Yakalaması (850 kg)", location: "Şırnak (Habur Gümrük Kapısı)", amount_metric: "Madde Miktarı", amount_value: "850 kg Eroin (Değer Açıklanmadı)", source_org: "Ticaret Bakanlığı Gümrük Muhafaza / Anadolu Ajansı", source_url: "https://www.aa.com.tr/tr/gundem/habur-gumruk-kapisinda-bir-tirda-850-kilogram-eroin-ele-gecirildi/3177623" },
+      { date: "2025-02-04", layer: "C", event_name: "Kapalıçarşı Kara Para ve Dolandırıcılık Operasyonu - 1. Dalga (8 Ana / 93 Paravan Şirket)", location: "İstanbul (Kapalıçarşı) Merkezli (12 İl)", amount_metric: "Tespit Edilen İşlem Hacmi", amount_value: "9 Milyar TL", source_org: "İstanbul C. Başsavcılığı / MASAK / Anadolu Ajansı", source_url: "https://www.aa.com.tr/tr/gundem/istanbul-merkezli-12-ildeki-kara-para-ve-dolandiricilik-operasyonunda-37-gozalti/3470954" },
+      { date: "2025-03-14", layer: "C", event_name: "Payfix Ödeme Kuruluşu - PozitifBank - İninal ve Aypara Yasa Dışı Bahis / Kara Para Operasyonu", location: "İstanbul", amount_metric: "El Konulan Varlık ve Kripto Transfer Hacmi", amount_value: "6.9 Milyar TL El Koyma / 4.223 Milyar TL Kripto Transferi (+700 Bin USD)", source_org: "İstanbul C. Başsavcılığı / MASAK / Anadolu Ajansı", source_url: "https://www.aa.com.tr/tr/gundem/istanbulda-yasa-disi-bahis-operasyonu/3509244" },
+      { date: "2025-04-15", layer: "B", event_name: "Orkinos-Bulut Uluslararası Uyuşturucu ve Suç Gelirleri Operasyonu", location: "İstanbul Merkezli (Uluslararası Ortak)", amount_metric: "El Konulan Mal Varlığı ve Sorumlu Madde", amount_value: "13 Milyar TL Mal Varlığı / 21251 kg Uyuşturucu Sorumluluğu", source_org: "İçişleri Bakanlığı / MASAK / EGM", source_url: "https://www.icisleri.gov.tr/orkinos-bulut-operasyonlari-ile-ust-duzey-organize-suc-orgutu-uyesi-234-sahis-yakalandi" },
+      { date: "2025-05-27", layer: "C", event_name: "Papara Elektronik Para AŞ Yasa Dışı Bahis Operasyonu ve TMSF Kayyum Ataması", location: "İstanbul", amount_metric: "İddianame Bahis Hacmi ve Kayyum", amount_value: "12 Milyar TL Bahis Hacmi / 10 Şirkete El Koyma ve Kayyum", source_org: "İstanbul C. Başsavcılığı / TCMB / MASAK / Anadolu Ajansı", source_url: "https://www.aa.com.tr/tr/gundem/papara-elektronik-para-asye-yonelik-yasa-disi-bahis-operasyonunda-13-zanli-gozaltina-alindi/3580389" },
+      { date: "2025-06-16", layer: "A", event_name: "7555 Sayılı Kanun Teklifi (Kıymetli Maden ve Taş Düzenleme Yetkisi - Esas 2/3160) TBMM Sunuşu", location: "Ankara (TBMM)", amount_metric: "Kanun Teklifi Sunuşu", amount_value: "Esas 2/3160 (S.Sayısı 216)", source_org: "TBMM", source_url: "https://www.tbmm.gov.tr/Yasama/KanunTeklifi/5a14c1d6-1b51-4d39-91a5-019778a4aa23" },
+      { date: "2025-07-24", layer: "A", event_name: "7555 Sayılı Türk Parasının Kıymetini Koruma Hakkında Kanun Değişikliği Resmî Gazete Yayımı", location: "Türkiye", amount_metric: "Resmî Gazete Yayımı", amount_value: "Kanun No 7555", source_org: "Gelir İdaresi Başkanlığı", source_url: "https://kocaeli.gib.gov.tr/mevzuat/kanun/437" },
+      { date: "2025-10-11", layer: "C", event_name: "Papara Elektronik Para AŞ Yasa Dışı Bahis İddianamesi Düzenlenmesi (25 Şüpheli)", location: "İstanbul", amount_metric: "Tespit Edilen Bahis İşlem Hacmi", amount_value: "12 Milyar TL (26012 Hesap / 5 Kripto Cüzdan)", source_org: "İstanbul C. Başsavcılığı / Anadolu Ajansı", source_url: "https://www.aa.com.tr/tr/gundem/paparaya-yonelik-yasa-disi-bahis-sorusturmasinda-25-supheli-hakkinda-iddianame-hazirlandi/3714549" },
+      { date: "2025-10-14", layer: "B", event_name: "Ambarlı Limanı Transit Konteyner ve İspanya Ortak Kokain Yakalaması (1700 kg)", location: "İstanbul (Ambarlı Limanı) / İspanya", amount_metric: "Madde Miktarı", amount_value: "1700 kg Kokain (Değer Açıklanmadı)", source_org: "Ticaret Bakanlığı Gümrük Muhafaza / Anadolu Ajansı", source_url: "https://www.aa.com.tr/tr/gundem/gumruk-muhafaza-ekipleri-ve-ispanya-polisinden-ortak-uyusturucu-operasyonu/3716453" },
+      { date: "2025-10-31", layer: "C", event_name: "Ozan Elektronik Para AŞ ve Aveon Global Suç Gelirlerini Aklama / POS Tefeciliği Operasyonu", location: "İstanbul", amount_metric: "El Konulan Mal Varlığı", amount_value: "0.402 Milyar TL (402 Milyon TL: 7 Şirket - Taşınmaz ve Araçlar)", source_org: "İstanbul C. Başsavcılığı / MASAK / Anadolu Ajansı", source_url: "https://www.aa.com.tr/tr/gundem/istanbulda-suc-gelirlerinin-aklanmasi-ve-pos-tefeciligi-sorusturmasinda-10-zanliya-gozalti-karari/3731375" },
+      { date: "2025-10-31", layer: "C", event_name: "TCMB Tarafından Papara Elektronik Para AŞ Faaliyet İzninin İptali (RG 33063)", location: "İstanbul / Ankara", amount_metric: "Düzenleyici Yaptırım", amount_value: "Faaliyet İzni İptali (RG Sayı 33063)", source_org: "TCMB / Resmî Gazete / Anadolu Ajansı", source_url: "https://www.aa.com.tr/tr/ekonomi/tcmb-paparanin-faaliyet-iznini-iptal-etti/3731392" },
+      { date: "2025-11-07", layer: "C", event_name: "Ozan Elektronik Para AŞ ve Aveon Global Soruşturması Ek Operasyonu (11 Gözaltı Kararı)", location: "İstanbul", amount_metric: "Gözaltı Kararı", amount_value: "11 Şüpheli (Tutar Açıklanmadı)", source_org: "İstanbul C. Başsavcılığı / Anadolu Ajansı", source_url: "https://www.aa.com.tr/tr/gundem/istanbulda-suc-gelirlerinin-aklanmasi-ve-pos-tefeciligi-sorusturmasinda-11-zanliya-gozalti-karari/3737301" },
+      { date: "2025-11-11", layer: "C", event_name: "Kapalıçarşı Döviz İstasyonları Kara Para Soruşturması - 4. Dalga Operasyon (76 Gözaltı)", location: "İstanbul (Kapalıçarşı)", amount_metric: "El Konulan Mal Varlığı", amount_value: "0.335 Milyar TL (335 Milyon TL: 31 Araç ve 74 Taşınmaz)", source_org: "İstanbul C. Başsavcılığı / MASAK / Anadolu Ajansı", source_url: "https://www.aa.com.tr/tr/gundem/kapalicarsidaki-doviz-istasyonlari-uzerinden-para-aklandigi-iddiasiyla-yurutulen-sorusturmada-4-operasyon/3740484" },
+      { date: "2025-11-14", layer: "B", event_name: "Kocaeli Derince Limanı Skunk Yakalaması (1508 kg)", location: "Kocaeli (Derince Limanı)", amount_metric: "Madde Miktarı", amount_value: "1508 kg Skunk (Değer Açıklanmadı)", source_org: "İçişleri Bakanlığı / Anadolu Ajansı", source_url: "https://www.aa.com.tr/tr/gundem/derince-limaninda-1-ton-508-kilogram-uyusturucu-ele-gecirildi-5-supheli-yakalandi/3743559" },
+      { date: "2025-11-18", layer: "C", event_name: "Mersin Merkezli 9 İlde Kripto-Hawala ve Yasa Dışı Bahis Operasyonu (40 Gözaltı)", location: "Mersin Merkezli (9 İl)", amount_metric: "Yurt Dışı Kripto-Hawala Transfer Hacmi", amount_value: "3.7 Milyar TL", source_org: "Mersin C. Başsavcılığı / MASAK / Anadolu Ajansı", source_url: "https://www.aa.com.tr/tr/gundem/mersin-merkezli-yasa-disi-bahis-operasyonunda-4u-hakem-40-supheli-yakalandi/3747047" },
+      { date: "2025-12-05", layer: "C", event_name: "PAYCO Elektronik Para ve Ödeme Hizmetleri AŞ Kara Para Aklama Operasyonu", location: "İstanbul Merkezli (4 İl)", amount_metric: "El Koyma Tedbiri", amount_value: "PAYCO AŞ ve 11 Şüpheli Mal Varlığına El Koyma (Hacim Açıklanmadı)", source_org: "İstanbul C. Başsavcılığı / TCMB / MASAK / Anadolu Ajansı", source_url: "https://www.aa.com.tr/tr/gundem/payco-elektronik-para-ve-odeme-hizmetleri-asye-yonelik-sorusturmada-11-zanli-yakalandi/3762709" },
+      { date: "2025-12-06", layer: "B", event_name: "Gürbulak Gümrük Sahası Metamfetamin Yakalaması (394 kg)", location: "Ağrı (Gürbulak Gümrük Kapısı)", amount_metric: "Madde Miktarı", amount_value: "394 kg Metamfetamin (Değer Açıklanmadı)", source_org: "Ticaret Bakanlığı Gümrük Muhafaza / Anadolu Ajansı", source_url: "https://www.aa.com.tr/tr/gundem/gurbulak-gumruk-sahasinda-394-kilogram-metamfetamin-cinsi-uyusturucu-madde-ele-gecirildi/3763595" },
+      { date: "2026-01-02", layer: "A", event_name: "İşlenmemiş Altın İthalatı Kotası ve Rezerv Kota Yeni Uygulama Esasları Duyurusu", location: "İstanbul / Türkiye", amount_metric: "Aylık Aracı Kuruluş ve Rezerv Kota", amount_value: "50 kg Aracı Kuruluş / 295 kg Rezerv Kota (İhracatçı 25 kg)", source_org: "Hazine ve Maliye Bakanlığı / Borsa İstanbul", source_url: "https://borsaistanbul.com/files/duyuru-42589-TR.pdf" },
+      { date: "2026-01-06", layer: "C", event_name: "Kapalıçarşı Kara Para Aklama Soruşturması - 5. Dalga Operasyon (15 İl / 68 Gözaltı)", location: "İstanbul (Kapalıçarşı) Merkezli (15 İl)", amount_metric: "Gözaltı ve Tutuklama", amount_value: "68 Gözaltı / 44 Tutuklama (Birincil Kaynakta Tutar Açıklanmadı)", source_org: "İstanbul C. Başsavcılığı / MASAK / Anadolu Ajansı", source_url: "https://www.aa.com.tr/tr/gundem/istanbulda-malvarligi-degerlerinin-aklanmasina-yonelik-kapalicarsi-sorusturmasinda-68-supheli-gozaltina-alindi/3790899" },
+      { date: "2026-01-16", layer: "A", event_name: "Kıymetli Maden Takip Sistemi (KMTS) Hazine ve Maliye Bakanlığı Resmî Basın Duyurusu", location: "Ankara", amount_metric: "Resmî Duyuru", amount_value: "Darphane Rafineri Ürün İzleme Sistemi", source_org: "Hazine ve Maliye Bakanlığı / Anadolu Ajansı", source_url: "https://www.aa.com.tr/tr/ekonomi/hazine-ve-maliye-bakanligi-kara-propaganda-niteligi-tasiyan-haberlere-itibar-edilmemelidir/3801222" },
+      { date: "2026-01-21", layer: "C", event_name: "TCMB Tarafından Papara Faaliyet İzni İptal Kararının Kaldırılması (RG 33144)", location: "İstanbul / Ankara", amount_metric: "Düzenleyici İşlem", amount_value: "Faaliyet İzni İptalinin Kaldırılması (RG Sayı 33144)", source_org: "TCMB / Resmî Gazete / Anadolu Ajansı", source_url: "https://m.aa.com.tr/tr/ekonomi/paparanin-faaliyet-izninin-iptaline-iliskin-karar-kaldirildi/3805977" },
+      { date: "2026-01-30", layer: "C", event_name: "Veysel Şahin Yasa Dışı Bahis ve Kripto Varlık Dondurma / El Koyma İşlemi", location: "İstanbul", amount_metric: "Dondurulan Kripto Varlık", amount_value: "460 Milyon EUR Kripto Varlık Dondurma + Resen Mal Varlığı El Koyma", source_org: "İstanbul C. Başsavcılığı / MASAK / Anadolu Ajansı", source_url: "https://www.aa.com.tr/tr/gundem/yasa-disi-bahis-sorusturmasinda-veysel-sahinin-mal-varligina-el-konuldu/3815308" },
+      { date: "2026-03-02", layer: "A", event_name: "7577 Sayılı Kanun Teklifi (Kıymetli Taşlara %20 ÖTV - Esas 2/3560 / S.Sayısı 259) TBMM Sunuşu", location: "Ankara (TBMM)", amount_metric: "ÖTV Oranı", amount_value: "%20 ÖTV (Esas 2/3560)", source_org: "TBMM", source_url: "https://www.tbmm.gov.tr/milletvekili/KanunTeklifiUyeIlkImzaSahibiTeklifleri?ortakDonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=eb104d1d-97cf-482e-8195-01886bb7abb2" },
+      { date: "2026-04-17", layer: "A", event_name: "7577 Sayılı Kanun (Kıymetli Taşlar ÖTV ve KDV Düzenlemesi) Resmî Gazete Yayımı (RG 33227)", location: "Türkiye", amount_metric: "Resmî Gazete Yayımı", amount_value: "RG Sayı 33227 (%20 ÖTV)", source_org: "Gelir İdaresi Başkanlığı", source_url: "https://www.gib.gov.tr/duyuru-arsivi/guncel/17776_ozel_tuketim_vergisi_ii_sayili_liste_uygulama_genel_tebliginde_degisiklik_yapilmasina_dair_teblig_seri_no:_17_resmi_gazetede_yayimlandi" },
+      { date: "2026-05-05", layer: "A", event_name: "7582 Sayılı Kanun Teklifi (8. Varlık Barışı KVK Geçici 19 - Esas 2/3669) TBMM Sunuşu", location: "Ankara (TBMM)", amount_metric: "Kanun Teklifi Sunuşu", amount_value: "Esas 2/3669 (S.Sayısı 270)", source_org: "TBMM", source_url: "https://cdn.tbmm.gov.tr/TbmmWeb/Tutanak/28/4/90/Basilmis/d00e956a-0aef-486a-84db-5443a1f277ff.pdf" },
+      { date: "2026-06-02", layer: "C", event_name: "İstanbul ve Nevşehir Merkezli Yasa Dışı Bahis ve Kripto Cüzdan Transfer Operasyonu", location: "İstanbul ve Nevşehir Merkezli", amount_metric: "Gözaltı Kararı", amount_value: "221 Şüpheli (Net Milyar TL Rakamı Açıklanmadı)", source_org: "Adalet Bakanlığı / Başsavcılık / Anadolu Ajansı", source_url: "https://www.aa.com.tr/tr/gundem/istanbul-ve-nevsehir-merkezli-yasa-disi-bahis-sorusturmalarinda-221-gozalti-karari/3953716" },
+      { date: "2026-06-04", layer: "A", event_name: "7582 Sayılı Kanun (KVK Geçici 19 Varlık Barışı ve 20 Yıl İstisna) Resmî Gazete Yayımı (RG 33270)", location: "Türkiye", amount_metric: "Resmî Gazete Yayımı", amount_value: "RG Sayı 33270", source_org: "Gelir İdaresi Başkanlığı / TBMM", source_url: "https://cdn.tbmm.gov.tr/KKBSPublicFile/D28/Y4/T7/WebOnergeMetni/82816944-aaa1-44b4-bdfb-0f8bc565b2e7.pdf" },
+      { date: "2026-06-22", layer: "B", event_name: "Mersin Limanı Konteyner Sentetik/Tıbbi Uyuşturucu İlaç Yakalaması (>12000 kg)", location: "Mersin (Mersin Limanı)", amount_metric: "Madde Miktarı ve Piyasa Değeri", amount_value: ">12000 kg Tramadol ve Pregabalin / 7.06 Milyar TL", source_org: "Ticaret Bakanlığı Gümrük Muhafaza", source_url: "https://muhafaza.ticaret.gov.tr/haberler/mersin-limaninda-dev-operasyonlar" },
+      { date: "2026-07-10", layer: "C", event_name: "Kapalıçarşı ve Venüs Döviz Kara Para Aklama Ana İddianamesi (504 Şüpheli / 369 Paravan Şirket)", location: "İstanbul (Kapalıçarşı)", amount_metric: "Örneklenen 10 Paravan Şirket Girişi", amount_value: "2.881 Milyar TL (10 Örnek Şirket Girişi - Toplam 369 Paravan Şirket)", source_org: "İstanbul C. Başsavcılığı / MASAK / Anadolu Ajansı", source_url: "https://www.aa.com.tr/tr/gundem/mal-varligi-degerlerinin-aklanmasina-yonelik-kapalicarsi-sorusturmasinda-504-supheliye-iddianame/3994003" },
+      { date: "2026-07-29", layer: "A", event_name: "KMTS Tebliğ Değişikliği ve Kıymetli Maden Dijital Aktarım Esasları Resmî Gazete Yayımı", location: "Türkiye", amount_metric: "Uyum Süresi", amount_value: "1 Ay İçinde Darphane Kayıt Başvurusu", source_org: "Hazine ve Maliye Bakanlığı / Anadolu Ajansı", source_url: "https://www.aa.com.tr/tr/ekonomi/kiymetli-madenlerin-dijital-ortama-aktarilmasi-ve-borsada-islem-gormesine-iliskin-esaslar-duzenlendi/4012178" },
+      { date: "2026-08-12", layer: "A", event_name: "KMTS Uygulamasına İlişkin Güncel Usul ve Esaslar Yayımı", location: "Türkiye", amount_metric: "Uygulama Düzenlemesi", amount_value: "Rafineri ve Tüzel Kişi Stok Kaydı", source_org: "Hazine ve Maliye Bakanlığı / Darphane", source_url: "https://ms.hmb.gov.tr/uploads/sites/7/2026/08/Kiymetli-Maden-Takip-Sistemi-Uygulamasina-Iliskin-Usul-ve-Esaslar-ad90115bcf7a9f2c.pdf" },
+      { date: "2026-08-25", layer: "C", event_name: "Dinamikpay Elektronik Para ve Ödeme Hizmetleri AŞ Yasa Dışı Bahis Gelirlerini Aklama Operasyonu", location: "İstanbul", amount_metric: "Tespit Edilen Para Transfer Hacmi", amount_value: "17.9 Milyar TL (Şirkete El Koyma ve 13 Gözaltı)", source_org: "İstanbul C. Başsavcılığı / MASAK / Anadolu Ajansı", source_url: "https://www.aa.com.tr/tr/gundem/istanbulda-yasa-disi-bahis-gelirlerini-aklama-operasyonunda-13-supheli-gozaltina-alindi/4036488" },
+      { date: "2026-09-13", layer: "B", event_name: "Mersin Limanı CSPC PISCES Gemisi Kokain Yakalaması (350 kg)", location: "Mersin (Mersin Limanı)", amount_metric: "Madde Miktarı ve Piyasa Değeri", amount_value: "350 kg Kokain / 1.5 Milyar TL", source_org: "Adalet Bakanlığı / Başsavcılık / Anadolu Ajansı", source_url: "https://m.aa.com.tr/tr/gundem/adalet-bakani-gurlekten-uyusturucu-operasyonlarina-iliskin-aciklama/4055878" },
+      { date: "2027-07-31", layer: "A", event_name: "7582 Sayılı Kanun (KVK Geçici 19) Varlık Barışı Yasal Bildirim Son Tarihi", location: "Türkiye", amount_metric: "Başvuru Son Tarihi", amount_value: "Nihai Son Gün (Bildirim Sonrası 2 Ay Getirme Süresi)", source_org: "TBMM", source_url: "https://cdn.tbmm.gov.tr/KKBSPublicFile/D28/Y4/T2/DosyaKomisyonRaporunuVerdi/692fc2fe-0488-44ed-91ea-11281d82e387.pdf" }
+    ];
+
+    const unverifiedRecords = [
+      { id: 1, layer: "A", period: "Şubat–Mayıs 2011", title: "6111 Sayılı Kanun Resmî Gazete Yayım Günü ve Nihai Başvuru Son Günü", detail: "Mükerrer 27857 sayılı RG yayımı ve 2011/1713 sayılı BKK (2011-04-30 RG 27920) ile uzatılan başvuru süresi", missing: "Mükerrer 27857 sayılı RG yayım günü ve uzatma sonrası son başvuru takvim günü erişilen GİB metinlerinde yer almıyor", source: "GİB", url: "https://gib.gov.tr/mevzuat/kanun/460/teblig/11794" },
+      { id: 2, layer: "A", period: "Ağustos 2016 – Mayıs 2023", title: "6736, 7143 ve 7256 Vergi Yapılandırma İlk Başvuru Son Günleri ile CK 405 / CK 4196 / CK 7300 Yayım Günleri", detail: "7143 Varlık Barışı 6 ay uzatma (CK 405), 7256 Varlık Barışı 1. uzatma (CK 4196), 7440 1 ay uzatma (CK 7300)", missing: "Kararnamelerin Resmî Gazete yayım takvim günleri ve borç yapılandırma ilk başvuru son günleri erişilen kayıtlarda yer almıyor", source: "GİB / AA", url: "https://www.aa.com.tr/tr/ekonomi/varlik-barisinda-sure-uzatimi/1243153" },
+      { id: 3, layer: "B", period: "2017", title: "Uluslararası Sularda 'Commander Tide' Gemisi Eroin Operasyonu", detail: "40 çuvalda 1 ton 71 kg (1.071 kg) eroin, 9 mürettebat yakalama", missing: "Aralık 2018 tarihli haberde yalnızca 'geçen yıl' (2017) ibaresi mevcut; kesin ay ve gün belirtilmemiş", source: "EGM Narkotik / AA", url: "https://www.aa.com.tr/tr/turkiye/erzincanda-ele-gecirilen-eroinde-tarihi-rekor/1331134" },
+      { id: 4, layer: "B", period: "2017 ve öncesi", title: "Gürbulak Gümrük Kapısı Eroin Yakalaması", detail: "103 kg eroin", missing: "Ticaret Bakanlığı bülteninde yan haber başlığı olarak geçmekte, kesin takvim günü yer almamakta", source: "Ticaret Bakanlığı", url: "https://ticaret.gov.tr/yakalama-haberleri/gumruk-muhafaza-ekipleri%C2%A0mersin-limaninda-122-kilo-685-gram-kokain-ele-gecirdi" },
+      { id: 5, layer: "B", period: "~2019", title: "Erzurum Tır Eroin Yakalaması", detail: "Çuvallar arasına gizlenmiş 1 ton 535 kg (1.535 kg) eroin, 4 gözaltı", missing: "Erişilen AA kaydında kesin yakalama günü yer almıyor", source: "AA", url: "https://www.aa.com.tr/tr/turkiye/erzurumda-ele-gecirilen-1-ton-535-kilogram-eroine-iliskin-4-gozalti/1376196" },
+      { id: 6, layer: "B", period: "~2019", title: "Mersin Limanı Muz Konteyneri Kokain Yakalaması", detail: "530 paket halinde 615 kg kokain", missing: "Erişilen AA kaydında kesin yakalama günü yer almıyor", source: "AA", url: "https://www.aa.com.tr/tr/turkiye/mersinde-615-kilogram-kokain-ele-gecirildi/1384191" },
+      { id: 7, layer: "B", period: "~2020", title: "Hakkari Esendere Gümrük Kapısı Eroin Yakalaması", detail: "İran'dan giriş yapan tırda 142 kg eroin", missing: "Erişilen AA kaydında kesin yakalama günü yer almıyor", source: "AA", url: "https://www.aa.com.tr/tr/turkiye/esendere-gumruk-kapisinda-142-kilogram-eroin-ele-gecirildi/1861259" },
+      { id: 8, layer: "B", period: "2020", title: "Kocaeli Limanı Konteyner Kokain Yakalaması", detail: "Konteyner içinde 540 kg kokain, 3 gözaltı", missing: "2020 yılı olduğu Bakanlık açıklamasıyla teyitli; kesin ay ve gün erişilen metinde yer almıyor", source: "Ticaret Bakanlığı / AA", url: "https://ticaret.gov.tr/haberler/gumruk-muhafaza-ekiplerinden-kocaelide-yarim-tonu-asan-uyusturucu-yakalamasi" },
+      { id: 9, layer: "B", period: "~2020", title: "İstanbul Ambarlı Limanı Gemi/Konteyner Kokain Yakalaması", detail: "Kolombiya çıkışlı 119 ton 260 kg gübre yüklü konteynerde 228,438 kg kokain", missing: "Erişilen AA kaydında kesin yakalama günü yer almıyor", source: "AA", url: "https://www.aa.com.tr/tr/turkiye/istanbulda-bir-gemide-228-kilo-438-gram-kokain-ele-gecirildi/1997451" },
+      { id: 10, layer: "B", period: "~2020", title: "Mersin Uluslararası Limanı Kokain Yakalaması", detail: "220 kg kokain", missing: "Erişilen AA kaydında kesin yakalama günü yer almıyor", source: "AA", url: "https://www.aa.com.tr/tr/turkiye/mersin-uluslararasi-limaninda-220-kilogram-kokain-ele-gecirildi/2013250" },
+      { id: 11, layer: "B", period: "Ocak–Mayıs 2021", title: "Gürbulak Gümrük Kapısı Eroin ve Likit Eroin Yakalamaları", detail: "Farklı tarihlerde 808 kg eroin ve 462 kg likit eroin", missing: "2021 yılının ilk 5 ayında gerçekleştiği teyitli; kesin takvim günleri yer almıyor", source: "Ticaret Bakanlığı / AA", url: "https://ticaret.gov.tr/haberler/gumruk-muhafazadan-gurbulakta-rekor-eroin-yakalamasi" },
+      { id: 12, layer: "B", period: "~2022", title: "Gürbulak Sınır Kapısı Metamfetamin Yakalamaları", detail: "1 ton 18 kg (1.018 kg) metamfetamin", missing: "Dosya haberinde kesin tekil yakalama günü belirtilmemiş", source: "AA", url: "https://www.aa.com.tr/tr/gundem/gurbulakta-dunyanin-en-tehlikeli-uyusturucularindan-metamfetamine-gecit-verilmiyor/2533556" },
+      { id: 13, layer: "B", period: "~2022", title: "İstanbul ve Hakkari Esendere Gümrük Operasyonları", detail: "742 kg metamfetamin ve 2 milyon adet captagon", missing: "Erişilen AA kaydında kesin yakalama günü yer almıyor", source: "AA", url: "https://www.aa.com.tr/tr/ekonomi/bakan-mus-istanbulda-2-milyon-adet-captagon-742-kilogram-metamfetamin-ele-gecirildi/2609390" },
+      { id: 14, layer: "B", period: "~2022", title: "Tekirdağ Limanı Ticari Gemi Kokain Yakalaması", detail: "Ticari gemide 242 kg kokain", missing: "Erişilen AA kaydında kesin yakalama günü yer almıyor", source: "AA", url: "https://www.aa.com.tr/tr/gundem/icisleri-bakani-soylu-tekirdag-limaninda-242-kilogram-kokain-ele-gecirildigini-duyurdu/2649980" },
+      { id: 15, layer: "B", period: "~2022", title: "İstanbul Ambarlı Limanı Captagon Yakalaması", detail: "2 ton 91 kg (2.091 kg / 12,3 milyon adet) captagon", missing: "Erişilen Bakanlık duyurusunda kesin yakalama günü yer almıyor", source: "Ticaret Bakanlığı", url: "https://muhafaza.ticaret.gov.tr/haberler/kacakcilikla-mucadele/istanbul-ambarli-limaninda-2-ton-91-kilogram-agirliginda-12-3-milyon-adet-captagon-ele-gecirildi" },
+      { id: 16, layer: "B", period: "~2022", title: "Hakkari Esendere Gümrük Kapısı Eroin Yakalaması", detail: "Bir araçta 513 kg (512 kg) eroin", missing: "Erişilen AA kayıtlarında kesin yakalama günü yer almıyor", source: "AA", url: "https://www.aa.com.tr/tr/gundem/hakkari-esendere-gumruk-kapisinda-513-kilogram-eroin-ele-gecirildi/2681752" },
+      { id: 17, layer: "B", period: "~2023", title: "Habur Gümrük Kapısı Metamfetamin ve Sıvı Metamfetamin Yakalamaları (3 Ayrı Operasyon)", detail: "Tır yakıt tankında 245 kg metamfetamin; bir tırda 216,6 kg sıvı metamfetamin; bir tırda 202 kg sıvı metamfetamin", missing: "Erişilen Bakanlık ve AA metinlerinde kesin takvim günleri yer almıyor", source: "Ticaret Bakanlığı / AA", url: "https://ticaret.gov.tr/haberler/habur-gumruk-kapisinda-245-kilogram-uyusturucu-ele-gecirildi" },
+      { id: 18, layer: "B", period: "~2023", title: "Mersin Limanı Narkogüç Operasyonu Kokain Yakalaması", detail: "610 kg kokain, 3 gözaltı", missing: "Erişilen AA kaydında kesin yakalama günü yer almıyor", source: "AA", url: "https://www.aa.com.tr/tr/gundem/mersin-limaninda-610-kilogram-kokain-ele-gecirildi/3034136" },
+      { id: 19, layer: "B", period: "2024", title: "Narkoçelik Serisi Büyük Yakalamaları (Narkoçelik-1, 5, 17, 18, 29, 30, 41, 44)", detail: "Narkoçelik-1: 1.068 kg; Narkoçelik-5 (İstanbul): 4.604 kg metamfetamin; Narkoçelik-17: 1.023 kg; Narkoçelik-18: 1.057 kg; Narkoçelik-29 (17 il): 1.331 kg; Narkoçelik-30: 1.549 kg; Narkoçelik-41: 967 kg; Narkoçelik-44: 3.515 kg metamfetamin", missing: "İçişleri Bakanlığı ve AA özetlerinde kesin takvim günleri yer almıyor", source: "İçişleri Bakanlığı / AA", url: "https://www.icisleri.gov.tr/narkocelik-44-operasyonunda-3-ton-515-kg-uyusturucu-ele-gecirildi" },
+      { id: 20, layer: "B", period: "~2024", title: "Gürbulak ve Esendere Sınır Kapıları Metamfetamin Yakalamaları", detail: "Gürbulak'ta talk pudrası ve bitki köklerine gizlenmiş 4,5 ton (4.500 kg) metamfetamin; Esendere'de 284 kg metamfetamin hidroklorür", missing: "Erişilen AA kayıtlarında kesin takvim günleri yer almıyor", source: "AA", url: "https://www.aa.com.tr/tr/gundem/gurbulak-sinir-kapisinda-talk-pudrasi-ve-bitki-koklerine-gizlenmis-4-5-ton-uyusturucu-ele-gecirildi/3382661" },
+      { id: 21, layer: "B", period: "2024–2025", title: "Narkokapan Serisi Operasyonları (Narkokapan-3, 7, 8, 9)", detail: "Narkokapan-3 (76 il, 10 günlük): 2.006 kg madde + 2,889 milyon hap; Narkokapan-7: 1.275 kg; Narkokapan-8: 145 kg; Narkokapan-9 (77 il, 2 haftalık): 1.050 kg madde + 13,835 milyon hap", missing: "Çoklu gün süren operasyonlar olup kesin bitiş/duyuru günleri erişilen kayıtlarda yer almıyor (2026-05-20 Narkokapan Van operasyonunda ise ağırlık açıklanmadı)", source: "İçişleri Bakanlığı", url: "https://www.icisleri.gov.tr/narkokapan-9-operasyonlarinda-1-ton-50-kg-uyusturucu-madde-ile-13-milyon-835-bin-786-adet-uyusturucu-hap-ele-gecirildi" },
+      { id: 22, layer: "B", period: "2025", title: "Gürbulak Gümrük Kapısı Likit ve Kristal Metamfetamin Rekor Yakalamaları", detail: "Tek seferde 1 ton 869 / 1 ton 870 kg metamfetamin ve ayrı operasyonda 764 kg likit metamfetamin", missing: "2025 yılı olduğu Bakanlık özetiyle teyitli; kesin takvim günleri yer almıyor", source: "AA", url: "https://www.aa.com.tr/tr/gundem/gumruk-muhafaza-ekiplerinden-gurbulakta-tarihi-uyusturucu-operasyonu/3587402" },
+      { id: 23, layer: "B", period: "~Kasım 2025", title: "Orkinos Bulut-2 Uluslararası Uyuşturucu ve Hawala Operasyonu (22 İl)", detail: "138 yakalama; 18 ton 129 kg uyuşturucu sorumluluğu; MASAK tespitiyle 647 taşınmaz, 186 araç, 1 holding, 113 şirket ve 1 gemi dahil 15 milyar TL mal varlığı el koyma; döviz büroları ve kuyumcular üzerinden hawala", missing: "İçişleri Bakanlığı ve AA metinlerinde kesin takvim günü yer almıyor", source: "İçişleri Bakanlığı / AA", url: "https://www.icisleri.gov.tr/orkinos-bulut-2-operasyonu-gerceklestirildi" },
+      { id: 24, layer: "B", period: "~2026", title: "Ambarlı Limanı, Kapıkule ve Gürbulak Üçlü Gümrük Operasyonu", detail: "Ambarlı Limanı'nda 3.350 kg balık ununa emdirilmiş 127 kg kokain dahil üç operasyonda toplam 484 kg uyuşturucu; toplam değer 828 milyon 272 bin TL", missing: "Ticaret Bakanlığı haber metninde kesin takvim günü yer almıyor", source: "Ticaret Bakanlığı", url: "https://ticaret.gov.tr/haberler/ticaret-bakanligi-gumrukler-muhafaza-ekiplerinden-zehir-sevkiyatina-gecit-yok-ambarli-limani-kapikule-ve-gurbulakta-duzenlenen-uc-ayri-operasyonda-toplam-828-milyon-272-bin-tl-degerinde-484-kilo-uyusturucu-madde-ele-gecirildi" },
+      { id: 25, layer: "C", period: "~2023–2024", title: "Antalya Kafes-24 (Çukur Çetesi) Hawala ve Kripto Soğuk Cüzdan Operasyonu", detail: "43 gözaltı; 85 tapu, 680 senet ve kripto para soğuk cüzdanları ele geçirildi", missing: "İçişleri Bakanlığı ve AA kayıtlarında kesin operasyon günü yer almıyor", source: "İçişleri Bakanlığı / AA", url: "https://www.aa.com.tr/tr/gundem/antalyadaki-cukur-cetesine-yonelik-kafes-24-operasyonunda-43-supheli-gozaltina-alindi/3092215" },
+      { id: 26, layer: "C", period: "2024", title: "Sibergöz-46 Yasa Dışı Bahis Operasyonu (31 İl)", detail: "275 şüpheli yakalama; MASAK ve güvenlik birimlerince yaklaşık 7 milyar TL haksız kazanç tespiti", missing: "2024 yılı içinde yapıldığı teyitli; kesin takvim günü yer almıyor", source: "AA", url: "https://www.aa.com.tr/tr/gundem/sibergoz-46-operasyonunda-275-supheli-yakalandi/3258585" },
+      { id: 27, layer: "C", period: "2025", title: "Kapalıçarşı Kara Para Soruşturması 2. ve 3. Dalga Operasyonları (Venüs Döviz ve Angun Döviz Ağı)", detail: "Başsavcılığın 4. dalga duyurusunda önceden 3 operasyon yapıldığı teyitli; bir operasyonda 36 gözaltı, ikincil haberlerde 229 paravan şirket üzerinden Venüs Döviz'e ~5,6 milyar TL, Angun Döviz'e ~1 milyar TL aktarım belirtiliyor", missing: "Birincil kaynaklarda 2. ve 3. dalgaların kesin takvim günleri belirtilmemiştir", source: "AA", url: "https://www.aa.com.tr/tr/gundem/istanbul-merkezli-dolandiricilik-ve-kara-para-aklama-operasyonunda-36-supheli-yakalandi/3542748" },
+      { id: 28, layer: "C", period: "2025–2026", title: "Ozan E-Para İlk Operasyonu (85 Gözaltı), Paybull ve PAPEL E-Para Operasyonları ile TCMB Lisans İptalleri", detail: "Ozan E-Para ilk operasyonda 85 gözaltı; Paybull AŞ'de 25 gözaltı; PAPEL AŞ'de 37 gözaltı, 15 tutuklama, TMSF kayyum ve 44 şüpheli iddianamesi; TCMB iptal listesinde 17 kuruluş", missing: "TCMB iptal tablosunda ve ilgili AA operasyon özetlerinde bu işlemlerin kesin takvim günleri yer almıyor", source: "TCMB / AA", url: "https://www.tcmb.gov.tr/wps/wcm/connect/tr/tcmb+tr/main+menu/temel+faaliyetler/odeme+hizmetleri/elektronik+para+kuruluslari" }
+    ];
+
+    const layerNarratives = {
+      A: {
+        badge: "Katman A • 59 Doğrulanmış Kayıt",
+        colorClass: "text-blue-800 bg-blue-50 border-blue-200",
+        title: "Vergi Yapılandırması, 8 Varlık Barışı Kanunu ve Kıymetli Maden/Taş Düzenlemeleri",
+        paragraphs: [
+          "2008–2026 döneminde TBMM'den geçen <strong>8 Varlık Barışı düzenlemesi</strong> (5811 [ve 5917 uzatımı], 6486, 6736, 7143, 7186, 7256, 7417 ve 7582 sayılı kanunlar) ile müstakil vergi/matrah/stok yapılandırma kanunları (6111, 7326 ve 7440) yasama kayıtları ve GİB yayınlarıyla teyit edilmiştir. Örneğin 2023-01-27 tarihinde sunulan 7440 sayılı Kanun 521 milyar TL'lik yapılandırılabilir alacak havuzunu kapsamış, 2 milyon 92 bin başvuru ve 166 milyar TL tahsilat kaydedilmiştir.",
+          "7143 sayılı Kanun'un yayımı (2018-05-18) ile 7417 sayılı Kanun'un sona erdiği 2023-03-31 tarihi arasında Cumhurbaşkanı Kararlarıyla yapılan 6'şar aylık uzatmalar neticesinde Varlık Barışı mekanizması yalnızca üç kısa aralıkta (49 gün, 140 gün ve 5 gün) kapalı kalmıştır. GİB ve TBMM metinlerinde gün belirtilmeyen 11 alt tarihte meslek odası (Sakarya TSO, Sakarya SMMMO) ve vergi sirküleri arşivleri tamamlayıcı kaynak olarak kullanılmıştır.",
+          "31 Mart 2023 ile 4 Haziran 2026 arasındaki yaklaşık 38 aylık Varlık Barışı boşluğunda kıymetli maden/taş düzenlemeleri yoğunlaşmıştır: KMTS Tebliği (2023-02-23), aylık işlenmemiş altın ithalat kotası (2023-08-07), 7555 sayılı Kanun (2025-07-24), Borsa İstanbul aracı kuruluş 50 kg / rezerv 295 kg kota esasları (2026-01-02), 7577 sayılı Kanun ile kıymetli taşlara %20 ÖTV (2026-04-17), 7582 sayılı Kanun ile 2027-07-31 vadeli 8. Varlık Barışı (2026-06-04) ve KMTS dijital aktarım/stok kaydı zorunlulukları (2026-07-29 ve 2026-08-12)."
+        ]
+      },
+      B: {
+        badge: "Katman B • 21 Doğrulanmış Kayıt",
+        colorClass: "text-amber-900 bg-amber-50 border-amber-200",
+        title: "Büyük Ölçekli Narkotik / Prekürsör Yakalamaları ve Suç Geliri Operasyonları",
+        paragraphs: [
+          "Kesin takvim günü teyit edilen 21 kayıtta deniz limanları ve kara sınır kapılarındaki rekor sevkiyatlar öne çıkmaktadır. Mersin Limanı'nda 2017-08-07 (122,7 kg kokain), 2021-06-16 ve 2021-06-18 (iki safhada toplam 1.300 kg kokain; iddianame değeri 63,878 milyon USD), 2021-06-23 (463 kg kokain), 2022-04-16 (258 kg kokain), 2026-06-22 (7,06 milyar TL değerinde >12.000 kg tramadol ve pregabalin) ve 2026-09-13 (1,5 milyar TL değerinde 350 kg kokain) yakalamaları kayda geçmiştir.",
+          "Diğer deniz ve kara noktalarında İstanbul Ambarlı Limanı (2015-05-25'te 110 kg ve 2025-10-14'te İspanya ortak operasyonuyla 1.700 kg kokain), İskenderun Limanı (2021-05-15'te 1.072,6 kg / 6,2 milyon adet captagon), İzmir Aliağa Limanı (2021-07-17'de 26.160 kg prekürsör kimyasal), Kocaeli Derince Limanı (2025-11-14'te 1.508 kg skunk), Erzincan (2018-12-05'te 1.271 kg eroin), Habur (2019-10-09'da 105 kg ve 2024-03-28'de gümrük rekoru 850 kg eroin) ve Gürbulak (163,7 kg eroin ham maddesi, 462,5 kg sıvı metamfetamin ve 394 kg metamfetamin) doğrulanmıştır.",
+          "Suç gelirlerine yönelik narkotik operasyonlarında ise 2020-06-30 tarihli Bataklık Operasyonu (91 milyon TL mevduat/nakit/ziynet ve 281 taşınmaz; iddianamede 120 milyon EUR hawala/kurye trafiği), 2023-11-02 tarihli Kafes/Comanchero Operasyonu (4,5 milyar TL mal varlığı) ve 2025-04-15 tarihli Orkinos-Bulut Operasyonu (13 milyar TL mal varlığı ve 21.251 kg uyuşturucu sorumluluğu) yer almaktadır."
+        ]
+      },
+      C: {
+        badge: "Katman C • 18 Doğrulanmış Kayıt",
+        colorClass: "text-teal-900 bg-[#f4f7fb] border-[#d6e2f0]",
+        title: "Yasa Dışı Bahis, Elektronik Para Kuruluşları, Kripto-Hawala ve Kapalıçarşı Ağı",
+        paragraphs: [
+          "Elektronik para ve ödeme kuruluşlarına yönelik soruşturmalarda 2025-03-14 tarihli Payfix / PozitifBank / İninal / Aypara operasyonu (kripto platformlarına 4,223 milyar TL aktarım ve 6,9 milyar TL mal varlığı el koyma), 2025-05-27 ve 2025-10-11 tarihli Papara operasyonu ve iddianamesi (12 milyar TL bahis hacmi, 26.012 hesap, 5 kripto cüzdan; 2025-10-31 faaliyet izni iptali ve 2026-01-21 iptal kararının kaldırılması), Ozan E-Para / Aveon Global operasyonları (402 milyon TL el koyma), PAYCO E-Para el koyma operasyonu (2025-12-05) ve Dinamikpay operasyonu (2026-08-25; 17,9 milyar TL para transfer hacmi) doğrulanmıştır.",
+          "Kapalıçarşı döviz istasyonları ve paravan şirket ağlarında 2025-02-04 tarihli 1. Dalga (8 ana / 93 paravan şirket üzerinden 9 milyar TL işlem hacmi), 2025-11-11 tarihli 4. Dalga (335 milyon TL değerinde 31 araç ve 74 taşınmaz), 2026-01-06 tarihli 5. Dalga (15 ilde 68 gözaltı / 44 tutuklama) ve 2026-07-10 tarihli Kapalıçarşı / Venüs Döviz ana iddianamesi (504 şüpheli ve 369 paravan şirket; dökümü verilen ilk 10 şirkette 2,881 milyar TL giriş) öne çıkmaktadır.",
+          "Ayrıca 2023-11-01 ve 2023-12-01 Polat ve 14 fenomen mal varlığı el koyma işlemleri, 2025-11-18 Mersin merkezli 9 ilde kripto-hawala operasyonu (3,7 milyar TL yurt dışı aktarım), 2026-01-30 Veysel Şahin soruşturması (460 milyon EUR kripto varlık dondurma) ve 2026-06-02 İstanbul/Nevşehir bahis-kripto operasyonu (221 gözaltı kararı) veri setinde yer almaktadır."
+        ]
+      }
+    };
+
+    function parseUtcDate(dateStr) {
+      const parts = dateStr.split("-").map(Number);
+      return Date.UTC(parts[0], parts[1] - 1, parts[2]);
+    }
+
+    function computeOverlaps() {
+      const layerA = verifiedRecords.filter(r => r.layer === "A");
+      const layerBC = verifiedRecords.filter(r => r.layer === "B" || r.layer === "C");
+      const pairs = [];
+      const msPerDay = 86400000;
+
+      layerA.forEach((a, idxA) => {
+        const tA = parseUtcDate(a.date);
+        layerBC.forEach((bc, idxBC) => {
+          const tBC = parseUtcDate(bc.date);
+          const diffDays = Math.round((tBC - tA) / msPerDay);
+          if (Math.abs(diffDays) <= 60) {
+            pairs.push({
+              aDate: a.date,
+              aName: a.event_name,
+              aRecord: a,
+              bcLayer: bc.layer,
+              bcDate: bc.date,
+              bcName: bc.event_name,
+              bcRecord: bc,
+              delta: diffDays,
+              absDelta: Math.abs(diffDays)
+            });
+          }
+        });
+      });
+
+      pairs.sort((x, y) => {
+        if (x.aDate !== y.aDate) return x.aDate.localeCompare(y.aDate);
+        if (x.bcDate !== y.bcDate) return x.bcDate.localeCompare(y.bcDate);
+        return x.bcLayer.localeCompare(y.bcLayer);
+      });
+
+      return pairs.map((item, i) => ({ ...item, rank: i + 1 }));
+    }
+
+    const overlapPairs = computeOverlaps();
+
+    function wrapLabel(str, maxLen = 16) {
+      if (str.length <= maxLen) return str;
+      const words = str.split(" ");
+      const lines = [];
+      let current = "";
+      words.forEach(w => {
+        if ((current + " " + w).trim().length <= maxLen) {
+          current = (current + " " + w).trim();
+        } else {
+          if (current) lines.push(current);
+          current = w;
+        }
+      });
+      if (current) lines.push(current);
+      return lines;
+    }
+
+    let annualChartInstance = null;
+    let magnitudeChartInstance = null;
+    let scatterChartInstance = null;
+
+    function initAnnualChart() {
+      const years = Array.from(new Set(verifiedRecords.map(r => r.date.slice(0, 4)))).sort();
+      const countA = years.map(y => verifiedRecords.filter(r => r.date.startsWith(y) && r.layer === "A").length);
+      const countB = years.map(y => verifiedRecords.filter(r => r.date.startsWith(y) && r.layer === "B").length);
+      const countC = years.map(y => verifiedRecords.filter(r => r.date.startsWith(y) && r.layer === "C").length);
+
+      const ctx = document.getElementById("annualDistributionChart").getContext("2d");
+      annualChartInstance = new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels: years,
+          datasets: [
+            {
+              label: "Katman A (Mevzuat & Varlık Barışı)",
+              data: countA,
+              backgroundColor: "#1D4ED8",
+              borderRadius: 3
+            },
+            {
+              label: "Katman B (Narkotik & Suç Geliri)",
+              data: countB,
+              backgroundColor: "#B45309",
+              borderRadius: 3
+            },
+            {
+              label: "Katman C (E-Para, Kripto & Kapalıçarşı)",
+              data: countC,
+              backgroundColor: "#1E3A5F",
+              borderRadius: 3
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: "bottom",
+              labels: {
+                boxWidth: 12,
+                font: { size: 11, family: "Inter" }
+              }
+            },
+            tooltip: {
+              mode: "index",
+              intersect: false,
+              callbacks: {
+                footer: items => {
+                  const total = items.reduce((acc, it) => acc + it.parsed.y, 0);
+                  return "Yıl Toplamı: " + total + " kayıt";
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              stacked: true,
+              grid: { display: false },
+              ticks: { font: { size: 11, family: "JetBrains Mono" } }
+            },
+            y: {
+              stacked: true,
+              beginAtZero: true,
+              ticks: { stepSize: 2, font: { size: 11 } },
+              grid: { color: "#F1EFEA" }
+            }
+          }
+        }
+      });
+    }
+
+    function switchMagnitudeChart(mode) {
+      const btnMoney = document.getElementById("btnMetricMoney");
+      const btnWeight = document.getElementById("btnMetricWeight");
+
+      if (mode === "money") {
+        btnMoney.className = "px-2.5 py-1 rounded-md bg-white text-stone-900 shadow-sm transition";
+        btnWeight.className = "px-2.5 py-1 rounded-md text-stone-600 hover:text-stone-900 transition";
+      } else {
+        btnWeight.className = "px-2.5 py-1 rounded-md bg-white text-stone-900 shadow-sm transition";
+        btnMoney.className = "px-2.5 py-1 rounded-md text-stone-600 hover:text-stone-900 transition";
+      }
+
+      const moneyData = {
+        labels: [
+          wrapLabel("Dinamikpay E-Para Transfer Hacmi (2026)"),
+          wrapLabel("Orkinos-Bulut Mal Varlığı El Koyma (2025)"),
+          wrapLabel("Papara İddianame Bahis Hacmi (2025)"),
+          wrapLabel("Kapalıçarşı 1. Dalga İşlem Hacmi (2025)"),
+          wrapLabel("Mersin Limanı İlaç Değeri (2026)"),
+          wrapLabel("Payfix / PozitifBank El Koyma (2025)"),
+          wrapLabel("Kafes / Comanchero El Koyma (2023)"),
+          wrapLabel("Mersin Kripto-Hawala Aktarımı (2025)")
+        ],
+        values: [17.9, 13.0, 12.0, 9.0, 7.06, 6.9, 4.5, 3.7],
+        colors: ["#1E3A5F", "#B45309", "#1E3A5F", "#1E3A5F", "#B45309", "#1E3A5F", "#B45309", "#1E3A5F"],
+        unit: " Milyar TL"
+      };
+
+      const weightData = {
+        labels: [
+          wrapLabel("İzmir Aliağa Prekürsör Kimyasal (2021)"),
+          wrapLabel("Mersin Limanı Tramadol/Pregabalin (2026)"),
+          wrapLabel("Ambarlı-İspanya Ortak Kokain (2025)"),
+          wrapLabel("Kocaeli Derince Limanı Skunk (2025)"),
+          wrapLabel("Mersin Ekvador Muz Kokain 2 Safha (2021)"),
+          wrapLabel("Erzincan Tır Eroin Yakalaması (2018)"),
+          wrapLabel("İskenderun Limanı Captagon (2021)"),
+          wrapLabel("Habur Gümrük Tır Eroin (2024)")
+        ],
+        values: [26160, 12000, 1700, 1508, 1300, 1271, 1072.6, 850],
+        colors: ["#B45309", "#B45309", "#B45309", "#B45309", "#B45309", "#B45309", "#B45309", "#B45309"],
+        unit: " kg"
+      };
+
+      const active = mode === "money" ? moneyData : weightData;
+
+      if (magnitudeChartInstance) {
+        magnitudeChartInstance.destroy();
+      }
+
+      const ctx = document.getElementById("magnitudeComparisonChart").getContext("2d");
+      magnitudeChartInstance = new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels: active.labels,
+          datasets: [
+            {
+              label: mode === "money" ? "Açıklanan Mali Hacim / El Koyma (Milyar TL)" : "Yakalanan Madde Ağırlığı (kg)",
+              data: active.values,
+              backgroundColor: active.colors,
+              borderRadius: 4
+            }
+          ]
+        },
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                title: items => items[0].label.replace(/,/g, " "),
+                label: ctx => ctx.parsed.x.toLocaleString("tr-TR") + active.unit
+              }
+            }
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              grid: { color: "#F1EFEA" },
+              ticks: { font: { size: 10, family: "JetBrains Mono" } }
+            },
+            y: {
+              grid: { display: false },
+              ticks: { font: { size: 10, family: "Inter" } }
+            }
+          }
+        }
+      });
+    }
+
+    function selectLayerDetail(layer) {
+      const tabs = {
+        A: document.getElementById("tabLayerA"),
+        B: document.getElementById("tabLayerB"),
+        C: document.getElementById("tabLayerC")
+      };
+      const activeStyles = {
+        A: "px-3.5 py-2 rounded-lg text-xs font-semibold bg-blue-700 text-white shadow-sm transition",
+        B: "px-3.5 py-2 rounded-lg text-xs font-semibold bg-amber-700 text-white shadow-sm transition",
+        C: "px-3.5 py-2 rounded-lg text-xs font-semibold bg-teal-700 text-white shadow-sm transition"
+      };
+      Object.keys(tabs).forEach(k => {
+        tabs[k].className = k === layer
+          ? activeStyles[k]
+          : "px-3.5 py-2 rounded-lg text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 transition";
+      });
+
+      const info = layerNarratives[layer];
+      const panel = document.getElementById("layerDetailPanel");
+      panel.innerHTML = `
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-md border text-xs font-semibold ${info.colorClass}">${info.badge}</span>
+            <h4 class="font-bold text-stone-900 text-base">${info.title}</h4>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
+            ${info.paragraphs.map(p => `<div class="bg-[#F9F8F6] border border-[#E2DFD7]/80 rounded-xl p-3.5 text-xs sm:text-sm text-stone-700 leading-relaxed">${p}</div>`).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function getFilteredOverlaps() {
+      const maxAbs = Number(document.getElementById("deltaSlider").value);
+      const pairType = document.getElementById("pairTypeFilter").value;
+      const direction = document.getElementById("directionFilter").value;
+
+      return overlapPairs.filter(p => {
+        if (p.absDelta > maxAbs) return false;
+        if (pairType !== "ALL" && p.bcLayer !== pairType) return false;
+        if (direction === "ZERO" && p.delta !== 0) return false;
+        if (direction === "POS" && p.delta <= 0) return false;
+        if (direction === "NEG" && p.delta >= 0) return false;
+        return true;
+      });
+    }
+
+    function renderOverlapView() {
+      const maxAbs = Number(document.getElementById("deltaSlider").value);
+      document.getElementById("deltaSliderValue").textContent = maxAbs === 0 ? "0 Gün (Tam Eşzamanlı)" : `≤ ${maxAbs} Gün`;
+
+      const filtered = getFilteredOverlaps();
+      const countAB = filtered.filter(x => x.bcLayer === "B").length;
+      const countAC = filtered.filter(x => x.bcLayer === "C").length;
+      document.getElementById("overlapSummaryText").textContent =
+        `Gösterilen çakışma sayısı: ${filtered.length} / 59 çift (A–B: ${countAB}, A–C: ${countAC})`;
+
+      const tbody = document.getElementById("overlapTableBody");
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="px-4 py-8 text-center text-stone-500 text-sm">Seçilen filtrelere uygun zaman çakışması bulunamadı.</td></tr>`;
+      } else {
+        tbody.innerHTML = filtered.map(p => {
+          const deltaBadge = p.delta === 0
+            ? `<span class="font-mono-code font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-900">0 gün</span>`
+            : p.delta > 0
+              ? `<span class="font-mono-code font-semibold px-2 py-0.5 rounded bg-indigo-50 text-indigo-800">+${p.delta} gün</span>`
+              : `<span class="font-mono-code font-semibold px-2 py-0.5 rounded bg-stone-100 text-stone-800">${p.delta} gün</span>`;
+
+          const layerBadge = p.bcLayer === "B"
+            ? `<span class="px-2 py-0.5 rounded text-xs font-semibold bg-amber-100 text-amber-900">A–B</span>`
+            : `<span class="px-2 py-0.5 rounded text-xs font-semibold bg-teal-100 text-teal-900">A–C</span>`;
+
+          return `
+            <tr class="hover:bg-stone-50 transition cursor-pointer" onclick="openOverlapModal(${p.rank})">
+              <td class="px-3 py-2.5 font-mono-code text-xs text-stone-400">${p.rank}</td>
+              <td class="px-3 py-2.5 font-mono-code text-xs font-medium text-blue-800 whitespace-nowrap">${p.aDate}</td>
+              <td class="px-3 py-2.5 text-xs text-stone-800 max-w-xs">${p.aName}</td>
+              <td class="px-3 py-2.5 text-center">${layerBadge}</td>
+              <td class="px-3 py-2.5 font-mono-code text-xs font-medium text-stone-800 whitespace-nowrap">${p.bcDate}</td>
+              <td class="px-3 py-2.5 text-xs text-stone-800 max-w-xs">${p.bcName}</td>
+              <td class="px-3 py-2.5 text-right whitespace-nowrap">${deltaBadge}</td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      updateOverlapScatter(filtered);
+    }
+
+    function updateOverlapScatter(filtered) {
+      const pointsB = filtered
+        .filter(p => p.bcLayer === "B")
+        .map(p => ({
+          x: new Date(p.aDate + "T00:00:00Z").getTime(),
+          y: p.delta,
+          pair: p
+        }));
+
+      const pointsC = filtered
+        .filter(p => p.bcLayer === "C")
+        .map(p => ({
+          x: new Date(p.aDate + "T00:00:00Z").getTime(),
+          y: p.delta,
+          pair: p
+        }));
+
+      if (scatterChartInstance) {
+        scatterChartInstance.destroy();
+      }
+
+      const ctx = document.getElementById("overlapScatterChart").getContext("2d");
+      scatterChartInstance = new Chart(ctx, {
+        type: "scatter",
+        data: {
+          datasets: [
+            {
+              label: "A–B Çakışması (Narkotik & Suç Geliri)",
+              data: pointsB,
+              backgroundColor: "rgba(180, 83, 9, 0.82)",
+              borderColor: "#78350F",
+              borderWidth: 1,
+              pointRadius: 5.5,
+              pointHoverRadius: 8
+            },
+            {
+              label: "A–C Çakışması (E-Para, Kripto & Kapalıçarşı)",
+              data: pointsC,
+              backgroundColor: "rgba(15, 118, 110, 0.82)",
+              borderColor: "#134E4A",
+              borderWidth: 1,
+              pointRadius: 5.5,
+              pointHoverRadius: 8
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          onClick: (e, elements) => {
+            if (elements && elements.length > 0) {
+              const el = elements[0];
+              const ds = scatterChartInstance.data.datasets[el.datasetIndex];
+              const item = ds.data[el.index];
+              if (item && item.pair) {
+                openOverlapModal(item.pair.rank);
+              }
+            }
+          },
+          plugins: {
+            legend: {
+              position: "bottom",
+              labels: { boxWidth: 12, font: { size: 11, family: "Inter" } }
+            },
+            tooltip: {
+              callbacks: {
+                title: items => {
+                  const p = items[0].raw.pair;
+                  const sign = p.delta > 0 ? "+" : "";
+                  return `Δt = ${sign}${p.delta} gün (${p.aDate} → ${p.bcDate})`;
+                },
+                label: ctx => {
+                  const p = ctx.raw.pair;
+                  return [
+                    "Katman A: " + p.aName.slice(0, 65) + (p.aName.length > 65 ? "..." : ""),
+                    "Katman " + p.bcLayer + ": " + p.bcName.slice(0, 65) + (p.bcName.length > 65 ? "..." : "")
+                  ];
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              type: "linear",
+              min: Date.UTC(2017, 0, 1),
+              max: Date.UTC(2026, 11, 31),
+              ticks: {
+                stepSize: 365.25 * 86400000,
+                callback: val => new Date(val).getUTCFullYear(),
+                font: { size: 11, family: "JetBrains Mono" }
+              },
+              grid: { color: "#F1EFEA" },
+              title: {
+                display: true,
+                text: "Katman A Referans Yılı (2017–2026)",
+                font: { size: 11 }
+              }
+            },
+            y: {
+              min: -65,
+              max: 65,
+              ticks: {
+                stepSize: 15,
+                callback: val => (val > 0 ? "+" + val : val) + "g",
+                font: { size: 11, family: "JetBrains Mono" }
+              },
+              grid: {
+                color: ctx => (ctx.tick.value === 0 ? "#4338CA" : "#F1EFEA"),
+                lineWidth: ctx => (ctx.tick.value === 0 ? 1.5 : 1)
+              },
+              title: {
+                display: true,
+                text: "Takvim Günü Farkı Δt = t(B/C) - t(A)",
+                font: { size: 11 }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function applyOverlapPreset(maxDays, pairType, direction) {
+      document.getElementById("deltaSlider").value = maxDays;
+      if (pairType !== null) document.getElementById("pairTypeFilter").value = pairType;
+      if (direction !== null) document.getElementById("directionFilter").value = direction;
+      renderOverlapView();
+    }
+
+    let currentChronoLayer = "ALL";
+
+    function setChronoLayer(layer) {
+      currentChronoLayer = layer;
+      const ids = { ALL: "btnLayerALL", A: "btnLayerA", B: "btnLayerB", C: "btnLayerC" };
+      const colors = {
+        ALL: "bg-stone-900 text-white",
+        A: "bg-blue-700 text-white",
+        B: "bg-amber-700 text-white",
+        C: "bg-teal-700 text-white"
+      };
+      Object.keys(ids).forEach(k => {
+        const btn = document.getElementById(ids[k]);
+        btn.className = k === layer
+          ? `px-3 py-2 rounded-lg text-xs font-semibold ${colors[k]} transition`
+          : "px-3 py-2 rounded-lg text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 transition";
+      });
+      renderChronoTable();
+    }
+
+    function getFilteredChronoRecords() {
+      const q = document.getElementById("chronoSearch").value.trim().toLowerCase();
+      const period = document.getElementById("chronoPeriod").value;
+
+      return verifiedRecords.filter(r => {
+        if (currentChronoLayer !== "ALL" && r.layer !== currentChronoLayer) return false;
+        const yr = Number(r.date.slice(0, 4));
+        if (period === "2008-2015" && (yr < 2008 || yr > 2015)) return false;
+        if (period === "2016-2020" && (yr < 2016 || yr > 2020)) return false;
+        if (period === "2021-2024" && (yr < 2021 || yr > 2024)) return false;
+        if (period === "2025-2027" && (yr < 2025 || yr > 2027)) return false;
+
+        if (q) {
+          const hay = `${r.date} ${r.event_name} ${r.location} ${r.amount_metric} ${r.amount_value} ${r.source_org}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderChronoTable() {
+      const list = getFilteredChronoRecords();
+      document.getElementById("chronoCountText").textContent = `Toplam ${list.length} / 98 kayıt listeleniyor`;
+
+      const tbody = document.getElementById("chronoTableBody");
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="px-4 py-8 text-center text-stone-500 text-sm">Arama ölçütlerinize uygun kayıt bulunamadı.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map(r => {
+        const globalIdx = verifiedRecords.indexOf(r);
+        const badgeStyle = r.layer === "A"
+          ? "bg-blue-100 text-blue-800"
+          : r.layer === "B"
+            ? "bg-amber-100 text-amber-900"
+            : "bg-teal-100 text-teal-900";
+
+        return `
+          <tr class="hover:bg-stone-50 transition cursor-pointer" onclick="openRecordModal(${globalIdx})">
+            <td class="px-3 py-2.5 font-mono-code text-xs font-semibold text-stone-800 whitespace-nowrap">${r.date}</td>
+            <td class="px-3 py-2.5 text-center">
+              <span class="px-2 py-0.5 rounded text-xs font-bold ${badgeStyle}">Katman ${r.layer}</span>
+            </td>
+            <td class="px-3 py-2.5 text-xs font-medium text-stone-900 max-w-md">${r.event_name}</td>
+            <td class="px-3 py-2.5 text-xs text-stone-600 whitespace-nowrap">${r.location}</td>
+            <td class="px-3 py-2.5 text-xs text-stone-700">
+              <div class="font-medium text-stone-900">${r.amount_value}</div>
+              <div class="text-[11px] text-stone-500">${r.amount_metric}</div>
+            </td>
+            <td class="px-3 py-2.5 text-xs text-stone-600">${r.source_org}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function downloadFilteredCsv() {
+      const rows = getFilteredChronoRecords();
+      const header = "date,layer,event_name,location,amount_metric,amount_value,source_org,source_url";
+      const escapeCsv = val => `"${String(val).replace(/"/g, '""')}"`;
+      const lines = rows.map(r =>
+        [r.date, r.layer, r.event_name, r.location, r.amount_metric, r.amount_value, r.source_org, r.source_url]
+          .map(escapeCsv)
+          .join(",")
+      );
+      const csvContent = "\uFEFF" + [header, ...lines].join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.setAttribute("download", `turkiye_adli_finans_osint_${rows.length}_kayit.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+
+    let currentUnverifiedLayer = "ALL";
+
+    function setUnverifiedLayer(layer) {
+      currentUnverifiedLayer = layer;
+      const ids = { ALL: "btnUnvALL", A: "btnUnvA", B: "btnUnvB", C: "btnUnvC" };
+      Object.keys(ids).forEach(k => {
+        const btn = document.getElementById(ids[k]);
+        btn.className = k === layer
+          ? "px-3 py-2 rounded-lg bg-stone-900 text-white transition"
+          : "px-3 py-2 rounded-lg bg-stone-100 text-stone-700 hover:bg-stone-200 transition";
+      });
+      renderUnverifiedGrid();
+    }
+
+    function renderUnverifiedGrid() {
+      const q = document.getElementById("unverifiedSearch").value.trim().toLowerCase();
+      const filtered = unverifiedRecords.filter(u => {
+        if (currentUnverifiedLayer !== "ALL" && u.layer !== currentUnverifiedLayer) return false;
+        if (q) {
+          const hay = `${u.period} ${u.title} ${u.detail} ${u.missing} ${u.source}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const grid = document.getElementById("unverifiedGrid");
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full py-8 text-center text-stone-500 text-sm">Aramanızla eşleşen doğrulanamayan kayıt bulunamadı.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(u => {
+        const badgeStyle = u.layer === "A"
+          ? "bg-blue-100 text-blue-800"
+          : u.layer === "B"
+            ? "bg-amber-100 text-amber-900"
+            : "bg-teal-100 text-teal-900";
+
+        return `
+          <article class="bg-[#F9F8F6] border border-[#E2DFD7] rounded-xl p-4 flex flex-col justify-between space-y-3">
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="font-mono-code text-xs text-stone-400">#${u.id}</span>
+                  <span class="px-2 py-0.5 rounded text-xs font-bold ${badgeStyle}">Katman ${u.layer}</span>
+                  <span class="font-mono-code text-xs font-medium text-stone-600">${u.period}</span>
+                </div>
+                <span class="text-[11px] font-medium text-stone-500">${u.source}</span>
+              </div>
+              <h3 class="text-sm font-bold text-stone-900 leading-snug">${u.title}</h3>
+              <p class="text-xs text-stone-700 leading-relaxed">
+                <strong class="text-stone-900">Teyitli Detay:</strong> ${u.detail}
+              </p>
+              <div class="bg-amber-50/90 border border-amber-200/80 rounded-lg p-2.5 text-[11px] text-amber-950 leading-relaxed">
+                <strong>Eksik Tarih Unsuru:</strong> ${u.missing}
+              </div>
+            </div>
+            <div class="pt-1 flex justify-end">
+              <a href="${u.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold text-indigo-700 hover:text-indigo-900">
+                <span>🔗</span>
+                <span>Referans Kaynağı Aç</span>
+              </a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function openRecordModal(idx) {
+      const r = verifiedRecords[idx];
+      if (!r) return;
+
+      const badgeStyle = r.layer === "A"
+        ? "bg-blue-100 text-blue-800"
+        : r.layer === "B"
+          ? "bg-amber-100 text-amber-900"
+          : "bg-teal-100 text-teal-900";
+
+      document.getElementById("modalBadges").innerHTML = `
+        <span class="px-2.5 py-0.5 rounded font-bold ${badgeStyle}">Katman ${r.layer}</span>
+        <span class="font-mono-code px-2.5 py-0.5 rounded bg-stone-100 text-stone-800 font-semibold">${r.date}</span>
+        <span class="px-2.5 py-0.5 rounded bg-stone-100 text-stone-600">${r.location}</span>
+      `;
+      document.getElementById("modalTitle").textContent = r.event_name;
+
+      const relatedOverlaps = overlapPairs.filter(p => p.aRecord === r || p.bcRecord === r);
+      const overlapHtml = relatedOverlaps.length > 0
+        ? `
+          <div class="space-y-2 pt-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">
+              Bu Kayda ±60 Gün Mesafedeki Zaman Çakışmaları (${relatedOverlaps.length} Eşleşme)
+            </div>
+            <div class="space-y-1.5 max-h-48 overflow-y-auto pr-1">
+              ${relatedOverlaps.map(p => {
+                const other = p.aRecord === r ? p.bcRecord : p.aRecord;
+                const sign = p.delta > 0 ? "+" : "";
+                return `
+                  <div class="bg-[#F9F8F6] border border-[#E2DFD7] rounded-lg p-2.5 text-xs flex items-start justify-between gap-3">
+                    <div>
+                      <div class="font-semibold text-stone-900">${other.event_name}</div>
+                      <div class="text-stone-500 font-mono-code mt-0.5">${other.date} • Katman ${other.layer}</div>
+                    </div>
+                    <span class="font-mono-code font-bold px-2 py-0.5 rounded bg-indigo-100 text-indigo-900 whitespace-nowrap">
+                      Δt = ${sign}${p.delta}g
+                    </span>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `
+        : `<div class="text-xs text-stone-500 bg-stone-50 rounded-lg p-3">Bu kayıt için ±60 günlük pencerede karşı katman çakışması bulunmamaktadır.</div>`;
+
+      document.getElementById("modalBody").innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-[#F9F8F6] p-3.5 rounded-xl border border-[#E2DFD7] text-xs">
+          <div>
+            <span class="text-stone-500 block">Ölçüt Türü</span>
+            <span class="font-semibold text-stone-900">${r.amount_metric}</span>
+          </div>
+          <div>
+            <span class="text-stone-500 block">Açıklanan Değer / Hacim</span>
+            <span class="font-semibold text-stone-900">${r.amount_value}</span>
+          </div>
+          <div class="sm:col-span-2">
+            <span class="text-stone-500 block">Birincil / Doğrulayıcı Kaynak Kurum</span>
+            <span class="font-semibold text-stone-900">${r.source_org}</span>
+          </div>
+        </div>
+        ${overlapHtml}
+      `;
+
+      document.getElementById("modalSourceLink").href = r.source_url;
+      const modal = document.getElementById("detailModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function openOverlapModal(rank) {
+      const p = overlapPairs.find(x => x.rank === rank);
+      if (!p) return;
+
+      const sign = p.delta > 0 ? "+" : "";
+      document.getElementById("modalBadges").innerHTML = `
+        <span class="px-2.5 py-0.5 rounded font-bold bg-indigo-100 text-indigo-900">Çakışma #${p.rank}</span>
+        <span class="font-mono-code px-2.5 py-0.5 rounded bg-stone-900 text-white font-semibold">Δt = ${sign}${p.delta} Gün</span>
+        <span class="px-2.5 py-0.5 rounded bg-stone-100 text-stone-700">Katman A ↔ Katman ${p.bcLayer}</span>
+      `;
+      document.getElementById("modalTitle").textContent = `${p.aDate} ile ${p.bcDate} Arasındaki Matematiksel Takvim Yakınlığı`;
+
+      document.getElementById("modalBody").innerHTML = `
+        <div class="space-y-3 text-xs">
+          <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-3.5 space-y-1">
+            <div class="font-bold text-blue-900">Katman A Kaydı (${p.aDate})</div>
+            <div class="text-sm font-semibold text-stone-900">${p.aName}</div>
+            <div class="text-stone-600">${p.aRecord.amount_value} • ${p.aRecord.source_org}</div>
+            <div class="pt-1">
+              <a href="${p.aRecord.source_url}" target="_blank" rel="noopener noreferrer" class="text-blue-700 underline font-semibold">Katman A Kaynağını Aç ↗</a>
+            </div>
+          </div>
+
+          <div class="bg-stone-50 border border-[#E2DFD7] rounded-xl p-3.5 space-y-1">
+            <div class="font-bold text-stone-800">Katman ${p.bcLayer} Kaydı (${p.bcDate})</div>
+            <div class="text-sm font-semibold text-stone-900">${p.bcName}</div>
+            <div class="text-stone-600">${p.bcRecord.amount_value} • ${p.bcRecord.source_org}</div>
+            <div class="pt-1">
+              <a href="${p.bcRecord.source_url}" target="_blank" rel="noopener noreferrer" class="text-[#8B1E3F] underline font-semibold">Katman ${p.bcLayer} Kaynağını Aç ↗</a>
+            </div>
+          </div>
+
+          <p class="text-[11px] text-stone-500 leading-relaxed">
+            Not: Tarih farkı Δt = t(Katman ${p.bcLayer}) - t(Katman A) formülüyle hesaplanmıştır. Pozitif değer operasyon/yakalama tarihinin yasal tarihten sonra, negatif değer önce gerçekleştiğini gösterir.
+          </p>
+        </div>
+      `;
+
+      document.getElementById("modalSourceLink").href = p.bcRecord.source_url;
+      const modal = document.getElementById("detailModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeModal() {
+      const modal = document.getElementById("detailModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    document.getElementById("detailModal").addEventListener("click", e => {
+      if (e.target.id === "detailModal") closeModal();
+    });
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") closeModal();
+    });
+
+    document.getElementById("deltaSlider").addEventListener("input", renderOverlapView);
+    document.getElementById("pairTypeFilter").addEventListener("change", renderOverlapView);
+    document.getElementById("directionFilter").addEventListener("change", renderOverlapView);
+
+    document.getElementById("chronoSearch").addEventListener("input", renderChronoTable);
+    document.getElementById("chronoPeriod").addEventListener("change", renderChronoTable);
+
+    document.getElementById("unverifiedSearch").addEventListener("input", renderUnverifiedGrid);
+
+    document.addEventListener("DOMContentLoaded", () => {
+      initAnnualChart();
+      switchMagnitudeChart("money");
+      selectLayerDetail("A");
+      renderOverlapView();
+      renderChronoTable();
+      renderUnverifiedGrid();
+    });
+  </script>
+</body>
+</html>
