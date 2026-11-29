@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asimetrik Finansal Savaş ve Yargısal Mühendislik Raporu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 330px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 370px;
+            }
+        }
+        .tab-btn.active {
+            border-bottom-color: #991b1b;
+            color: #991b1b;
+            font-weight: 700;
+        }
+        .filter-btn.active {
+            background-color: #991b1b;
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased leading-relaxed">
+
+<!-- Chosen Palette: Warm Executive Slate & Muted Crimson Accent -->
+<!-- Application Structure Plan: Bu interaktif SPA web uygulaması, Küresel Güney ve gelişmekte olan 9 kilit ekonomide gerçekleştirilen asimetrik finansal savaş yöntemlerini adli kanıtlar ve makroekonomik veriler ışığında sunmak üzere tasarlanmıştır. Uygulama yapısı raporun klasik düzenini yenilikçi bir tematik mimariye dönüştürür: 1) Üst Karar Destek Gösterge Paneli (Özet metrikler ve hızlı filtreler), 2) Detaylı Ülke ve Vaka İnceleme Modülü (Hindistan, Brezilya, Arjantin vb. için adli kanıt kartları ve türev işlem analizleri), 3) Finansal Etki Karşılaştırma Matrisi (Filtrelenebilir ve sıralanabilir adli veri tablosu), 4) Dinamik Chart.js Görselleştirme Alanı (Sermaye erimeleri, istihdam kayıpları ve kur şokları grafikleri), 5) 3 Aşamalı Asimetrik Saldırı Doktrini ve Çok Kutuplu Savunma Kalkanları İnteraktif Akış Şeması (HTML/CSS tabanlı görsel adım inceleyici). Kullanıcılar filtreler ve sekme yönlendirmeleriyle verileri derinlemesine keşfedebilir. -->
+<!-- Visualization & Content Choices: 1. Piyasa Değeri ve Ekonomik Kayıplar -> Karşılaştırmalı Çubuk Grafik (Chart.js Bar) -> Ülke bazlı finansal hasarları görselleştirme -> Responsive canvas. 2. Adani Raporu Kazanç/Kayıp Dağılımı -> Donut Grafik (Chart.js Doughnut) -> Short-seller konsorsiyumunun haksız kazancı ve silinen değeri oransal gösterme -> Interactive legend hover. 3. Piyasa ve Kur Şokları -> Yatay Çubuk Grafik (Chart.js Horizontal Bar) -> Merval çöküşü, Pezo sıçraması ve Süveyş gelir kaybı şiddeti. 4. Brezilya Lava Jato Tahribatı -> Karma Grafik (Chart.js Bar/Line) -> GSYİH daralması ve istihdam kaybı ilişkisi. 5. Saldırı ve Savunma Doktrini -> HTML/CSS Adım Kartları ve İnteraktif JS İşlem Akışı -> Adım adım lawfare ve spekülasyon mekanizmasını açıklama. SVG ve Mermaid JS tamamen reddedilmiş, sadece Tailwind HTML/CSS ve Chart.js kullanılmıştır. -->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <header class="bg-[#1E3A5F] text-white border-b border-slate-800 sticky top-0 z-50 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div>
+                <div class="flex items-center gap-2">
+                    <span class="bg-red-800 text-red-100 text-xs px-2.5 py-0.5 rounded uppercase tracking-wider font-semibold">Adli Kanıt Analizi</span>
+                    <span class="text-slate-400 text-xs">9 Yükselen Ekonomi</span>
+                </div>
+                <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-100 mt-1">
+                    ASİMETRİK FİNANSAL SAVAŞ VE YARGI MÜHENDİSLİĞİ
+                </h1>
+                <p class="text-xs sm:text-sm text-slate-400">
+                    Küresel Güney Ekonomilerine Yönelik Spekülatif Taarruzlar, Lawfare ve Borç Tuzakları
+                </p>
+            </div>
+            <nav class="flex flex-wrap gap-2 text-xs sm:text-sm">
+                <a href="#summary-section" class="px-3 py-1.5 rounded hover:bg-slate-800 text-slate-300 hover:text-white transition">Genel Bakış</a>
+                <a href="#cases-section" class="px-3 py-1.5 rounded hover:bg-slate-800 text-slate-300 hover:text-white transition">Vakalar</a>
+                <a href="#matrix-section" class="px-3 py-1.5 rounded hover:bg-slate-800 text-slate-300 hover:text-white transition">Adli Matris</a>
+                <a href="#charts-section" class="px-3 py-1.5 rounded hover:bg-slate-800 text-slate-300 hover:text-white transition">Grafikler</a>
+                <a href="#defense-section" class="px-3 py-1.5 rounded hover:bg-slate-800 text-slate-300 hover:text-white transition">Savunma Hatları</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+
+        <section id="summary-section" class="space-y-6">
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                <h2 class="text-2xl font-bold text-[#121417] mb-3 border-l-4 border-red-700 pl-3">
+                    Yönetici Özeti ve Finansal Savaş Doktrini
+                </h2>
+                <p class="text-slate-600 mb-6 leading-relaxed">
+                    Küresel Güney’in yükselen ekonomileri, uluslararası finansal mimarinin rezerv para ayrıcalıkları ve sınır ötesi yargı yetkisiyle donatılmış asimetrik yapısından kaynaklanan yapısal operasyonlara maruz kalmaktadır. Geleneksel jeopolitik baskı araçlarının yerini alan çağdaş ekonomik savaş yöntemleri; açığa satışçı (short-seller) fonların organize enformasyon taarruzları, ikili adli yardımlaşma mekanizmalarının baypas edilerek ulusal sanayi devlerinin adli süreçlerle felç edilmesi (lawfare), çok uluslu yatırım bankalarının tezgah üstü (OTC) piyasalardaki kur kartelleri ve çok taraflı finansal denetim kuruluşlarının (FATF, DTÖ, IMF) yapısal uyum şartlılıkları üzerinden icra edilmektedir. Bu gösterge paneli, incelenen 9 kilit ülkedeki adli kanıtları ve makroekonomik tahribatları somutlaştırmaktadır.
+                </p>
+
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+                    <div class="bg-slate-50 p-4 rounded-lg border border-slate-200 text-center">
+                        <div class="text-xs font-medium text-slate-500 uppercase">Hindistan Hisse Erimesi</div>
+                        <div class="text-xl font-extrabold text-red-700 mt-1">$150 Milyar</div>
+                        <div class="text-xs text-slate-500 mt-1">Adani Group (Short-Seller)</div>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-lg border border-slate-200 text-center">
+                        <div class="text-xs font-medium text-slate-500 uppercase">Brezilya İstihdam Kaybı</div>
+                        <div class="text-xl font-extrabold text-red-700 mt-1">4.4 Milyon</div>
+                        <div class="text-xs text-slate-500 mt-1">Lava Jato Lawfare Şoku</div>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-lg border border-slate-200 text-center">
+                        <div class="text-xs font-medium text-slate-500 uppercase">Arjantin Borsa Çöküşü</div>
+                        <div class="text-xl font-extrabold text-red-700 mt-1">%48 Tek Gün</div>
+                        <div class="text-xs text-slate-500 mt-1">Merval Endeksi (12 Ağu 2019)</div>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-lg border border-slate-200 text-center">
+                        <div class="text-xs font-medium text-slate-500 uppercase">Mısır Süveyş Gelir Kaybı</div>
+                        <div class="text-xl font-extrabold text-red-700 mt-1 font-mono">%60+ Düşüş</div>
+                        <div class="text-xs text-slate-500 mt-1">Kızıldeniz Güvenlik Krizi</div>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-lg border border-slate-200 text-center">
+                        <div class="text-xs font-medium text-slate-500 uppercase">Güney Afrika Kartel Cezası</div>
+                        <div class="text-xl font-extrabold text-red-700 mt-1">42.7M ZAR</div>
+                        <div class="text-xs text-slate-500 mt-1">StanChart İtiraf Uzlaşması</div>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-lg border border-slate-200 text-center">
+                        <div class="text-xs font-medium text-slate-500 uppercase">Meksika Carry Trade Şoku</div>
+                        <div class="text-xl font-extrabold text-red-700 mt-1 font-mono">%5 Erime</div>
+                        <div class="text-xs text-slate-500 mt-1">Yen Unwind & Yargı Reformu</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="cases-section" class="space-y-6">
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h2 class="text-2xl font-bold text-[#121417] border-l-4 border-red-700 pl-3">
+                            Ülke Bazlı Adli Vaka İnceleme Modülü
+                        </h2>
+                        <p class="text-sm text-slate-500 mt-1">
+                            İncelemek istediğiniz müdahale türüne veya ülkeye göre vakaları filtreleyebilirsiniz.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 text-xs" id="filter-buttons">
+                        <button onclick="filterCases('all')" class="filter-btn active px-3 py-1.5 rounded-full border border-slate-300 hover:bg-slate-100 font-semibold transition">Tümü (9 Ülke)</button>
+                        <button onclick="filterCases('short')" class="filter-btn px-3 py-1.5 rounded-full border border-slate-300 hover:bg-slate-100 font-semibold transition">Short-Seller</button>
+                        <button onclick="filterCases('lawfare')" class="filter-btn px-3 py-1.5 rounded-full border border-slate-300 hover:bg-slate-100 font-semibold transition">Lawfare / Yargı</button>
+                        <button onclick="filterCases('vulture')" class="filter-btn px-3 py-1.5 rounded-full border border-slate-300 hover:bg-slate-100 font-semibold transition">Akbaba Fon & Borç</button>
+                        <button onclick="filterCases('fx')" class="filter-btn px-3 py-1.5 rounded-full border border-slate-300 hover:bg-slate-100 font-semibold transition">Kur & Kartel</button>
+                        <button onclick="filterCases('trade')" class="filter-btn px-3 py-1.5 rounded-full border border-slate-300 hover:bg-slate-100 font-semibold transition">FATF, DTÖ & IMF</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="cases-grid">
+
+                    <div class="case-card bg-slate-50 rounded-xl p-5 border border-slate-200 flex flex-col justify-between" data-category="short">
+                        <div>
+                            <div class="flex justify-between items-start mb-3">
+                                <span class="text-xs font-bold text-red-800 bg-red-100 px-2.5 py-1 rounded">Hindistan</span>
+                                <span class="text-xs font-semibold text-slate-500">Short-Seller Saldırısı</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-[#121417] mb-2">Adani Group vs Hindenburg & Kingdon Capital</h3>
+                            <p class="text-xs text-slate-600 mb-4 leading-relaxed">
+                                24 Ocak 2023’te yayımlanan raporla 150 milyar dolarlık piyasa değeri silinmiştir. SEBI soruşturması, Hindenburg’un taslak raporu 2 ay önce Kingdon Capital’e sızdırdığını ve Mauritius tescilli KIOF fonu üzerinden 43M$ transferle 850.000 hisselik açığa satış yapıldığını belgelemiştir.
+                            </p>
+                        </div>
+                        <div class="border-t border-slate-200 pt-3 space-y-1 text-xs">
+                            <div class="flex justify-between"><span class="text-slate-500">Adli Delil:</span> <span class="font-semibold text-slate-800">SEBI 46 Sayfalık İdari Tebligat</span></div>
+                            <div class="flex justify-between"><span class="text-slate-500">Haksız Kazanç:</span> <span class="font-semibold text-red-700">22.11M$ Net Kâr (4.1M$ Hindenburg'a)</span></div>
+                            <div class="flex justify-between"><span class="text-slate-500">Stratejik Etki:</span> <span class="font-semibold text-slate-800">2.5B$ FPO İptali & Altyapı Dondurma</span></div>
+                        </div>
+                    </div>
+
+                    <div class="case-card bg-slate-50 rounded-xl p-5 border border-slate-200 flex flex-col justify-between" data-category="lawfare">
+                        <div>
+                            <div class="flex justify-between items-start mb-3">
+                                <span class="text-xs font-bold text-blue-800 bg-blue-100 px-2.5 py-1 rounded">Brezilya</span>
+                                <span class="text-xs font-semibold text-slate-500">Adli Lawfare Mühendisliği</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-[#121417] mb-2">Lava Jato & Sanayi Tasfiyesi Operasyonu</h3>
+                            <p class="text-xs text-slate-600 mb-4 leading-relaxed">
+                                Curitiba Federal Mahkemesi Yargıcı Sérgio Moro ve ABD DOJ işbirliğiyle Petrobras ve Odebrecht felç edilmiştir. Vaza Jato sızıntıları MLAT anlaşmasının baypas edilip dijital verilerin ABD makamlarına kanunsuz aktarıldığını kanıtlamıştır.
+                            </p>
+                        </div>
+                        <div class="border-t border-slate-200 pt-3 space-y-1 text-xs">
+                            <div class="flex justify-between"><span class="text-slate-500">Adli Delil:</span> <span class="font-semibold text-slate-800">Intercept Sızıntısı & STF İhlal Kararı</span></div>
+                            <div class="flex justify-between"><span class="text-slate-500">Makro Hasar:</span> <span class="font-semibold text-red-700">4.4M İstihdam Kaybı / %3.6 GSYİH Erimesi</span></div>
+                            <div class="flex justify-between"><span class="text-slate-500">Ceza/İflas:</span> <span class="font-semibold text-slate-800">Odebrecht 3.5B$ Ceza ve İflas Başvurusu</span></div>
+                        </div>
+                    </div>
+
+                    <div class="case-card bg-slate-50 rounded-xl p-5 border border-slate-200 flex flex-col justify-between" data-category="vulture">
+                        <div>
+                            <div class="flex justify-between items-start mb-3">
+                                <span class="text-xs font-bold text-purple-800 bg-purple-100 px-2.5 py-1 rounded">Arjantin</span>
+                                <span class="text-xs font-semibold text-slate-500">Akbaba Fon & Banka Hücumu</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-[#121417] mb-2">NML Capital (Elliott) & Corralito 2.0 Panikleri</h3>
+                            <p class="text-xs text-slate-600 mb-4 leading-relaxed">
+                                NY Yargıcı Griesa, Pari Passu klozunu radikal yorumlayarak Arjantin'i 2014'te teknik temerrüde itmiştir. 2016'da Macri iktidarı akbaba fonlara 2.4B$ ödemiştir. 2021'de dijital dezenformasyonla 3 günde 400M$ mevduat kaçışı tetiklenmiştir.
+                            </p>
+                        </div>
+                        <div class="border-t border-slate-200 pt-3 space-y-1 text-xs">
+                            <div class="flex justify-between"><span class="text-slate-500">Adli Delil:</span> <span class="font-semibold text-slate-800">NY Federal Mahkemesi İhtiyati Tedbiri</span></div>
+                            <div class="flex justify-between"><span class="text-slate-500">Transfer Katı:</span> <span class="font-semibold text-red-700">Maliyetin 10-15 Katı Nakit Teslimiyeti</span></div>
+                            <div class="flex justify-between"><span class="text-slate-500">Borsa Şoku:</span> <span class="font-semibold text-slate-800">Merval Tek Günde Dolar Bazlı %48 Düşüş</span></div>
+                        </div>
+                    </div>
+
+                    <div class="case-card bg-slate-50 rounded-xl p-5 border border-slate-200 flex flex-col justify-between" data-category="trade">
+                        <div>
+                            <div class="flex justify-between items-start mb-3">
+                                <span class="text-xs font-bold text-amber-800 bg-amber-100 px-2.5 py-1 rounded">BAE</span>
+                                <span class="text-xs font-semibold text-slate-500">FATF Gri Liste Baskısı</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-[#121417] mb-2">Çok Taraflı Denetim Rejimi & Finansal Tecrit</h3>
+                            <p class="text-xs text-slate-600 mb-4 leading-relaxed">
+                                Rusya yaptırımlarına katılmayarak Küresel Güney sermayesine sığınak olan BAE, Mart 2022'de FATF Gri Listesine alınmıştır. Ülke 15 maddelik eylem planı, 925M AED varlık el koyması ve 45 MLAT anlaşmasıyla Şubat 2024'te listeden çıkmıştır.
+                            </p>
+                        </div>
+                        <div class="border-t border-slate-200 pt-3 space-y-1 text-xs">
+                            <div class="flex justify-between"><span class="text-slate-500">Adli Delil:</span> <span class="font-semibold text-slate-800">FATF Karar Bildirisi (2022-2024)</span></div>
+                            <div class="flex justify-between"><span class="text-slate-500">Finansal Maliyet:</span> <span class="font-semibold text-red-700">Muhabir Bankacılık Derin İnceleme Yükü</span></div>
+                            <div class="flex justify-between"><span class="text-slate-500">Karşı Hamle:</span> <span class="font-semibold text-slate-800">Özel Finansal Suç Mahkemeleri Kurulması</span></div>
+                        </div>
+                    </div>
+
+                    <div class="case-card bg-slate-50 rounded-xl p-5 border border-slate-200 flex flex-col justify-between" data-category="fx">
+                        <div>
+                            <div class="flex justify-between items-start mb-3">
+                                <span class="text-xs font-bold text-emerald-800 bg-emerald-100 px-2.5 py-1 rounded">Suudi Arabistan</span>
+                                <span class="text-xs font-semibold text-slate-500">Kâğıt Petrol Spekülasyonu</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-[#121417] mb-2">NYMEX/ICE Vadeli Piyasa Kısa Pozisyon Saldırısı</h3>
+                            <p class="text-xs text-slate-600 mb-4 leading-relaxed">
+                                CTA algoritmaları ve Wall Street hedge fonları, Suudi Arabistan'ın 80-85$ bütçe başabaş noktasını kırmak için kâğıt petrol kontratlarında aşırı açığa satış yapmıştır. Enerji Bakanı Prens Abdülaziz "ouching" uyarısıyla OPEC+ üzerinden sürpriz kesintiler yapmıştır.
+                            </p>
+                        </div>
+                        <div class="border-t border-slate-200 pt-3 space-y-1 text-xs">
+                            <div class="flex justify-between"><span class="text-slate-500">Adli Delil:</span> <span class="font-semibold text-slate-800">CFTC Net Kısa Pozisyon Raporları</span></div>
+                            <div class="flex justify-between"><span class="text-slate-500">Hedef Varlık:</span> <span class="font-semibold text-red-700">Suudi Aramco Değerlemesi & 2030 Vizyonu</span></div>
+                            <div class="flex justify-between"><span class="text-slate-500">Savunma Kalkanı:</span> <span class="font-semibold text-slate-800">OPEC+ 1.6M Varil Sürpriz Kesinti (Short Squeeze)</span></div>
+                        </div>
+                    </div>
+
+                    <div class="case-card bg-slate-50 rounded-xl p-5 border border-slate-200 flex flex-col justify-between" data-category="trade">
+                        <div>
+                            <div class="flex justify-between items-start mb-3">
+                                <span class="text-xs font-bold text-cyan-800 bg-cyan-100 px-2.5 py-1 rounded">Mısır</span>
+                                <span class="text-xs font-semibold text-slate-500">Dış Şok & IMF Pazarlığı</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-[#121417] mb-2">Süveyş Kanalı Gelir Çöküşü & Ras El-Hekma Anlaşması</h3>
+                            <p class="text-xs text-slate-600 mb-4 leading-relaxed">
+                                Kızıldeniz krizinde Süveyş Kanalı gelirlerinin %60+ düşmesi (6-7B$ kayıp), karaborsada doları 70 EGP'ye fırlatmıştır. Mısır, IMF dayatması karşısında BAE egemen fonu ADQ ile 35B$'lık Ras El-Hekma anlaşmasını imzalayarak kuru 50 EGP'de dengeledi.
+                            </p>
+                        </div>
+                        <div class="border-t border-slate-200 pt-3 space-y-1 text-xs">
+                            <div class="flex justify-between"><span class="text-slate-500">Adli Delil:</span> <span class="font-semibold text-slate-800">Süveyş Kanalı Otoritesi Resmi Bilançoları</span></div>
+                            <div class="flex justify-between"><span class="text-slate-500">Döviz Kaybı:</span> <span class="font-semibold text-red-700">Yıllık 6-7 Milyar Dolar Gelir Erimesi</span></div>
+                            <div class="flex justify-between"><span class="text-slate-500">Varlık Transferi:</span> <span class="font-semibold text-slate-800">35B$ İkili Bölgesel Likidite Destek Anlaşması</span></div>
+                        </div>
+                    </div>
+
+                    <div class="case-card bg-slate-50 rounded-xl p-5 border border-slate-200 flex flex-col justify-between" data-category="fx">
+                        <div>
+                            <div class="flex justify-between items-start mb-3">
+                                <span class="text-xs font-bold text-indigo-800 bg-indigo-100 px-2.5 py-1 rounded">Güney Afrika</span>
+                                <span class="text-xs font-semibold text-slate-500">Banka Karteli Kur Manipülasyonu</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-[#121417] mb-2">"Old Gits" Chat Odaları & ZAR Manipülasyonu</h3>
+                            <p class="text-xs text-slate-600 mb-4 leading-relaxed">
+                                Rekabet Komisyonu soruşturmasında 28 küresel bankanın (StanChart, Barclays, Citi, JPM) "Old Gits" adlı sohbet odalarında USD/ZAR spreadlerini yapay genişlettiği ve 16:00 WMR Fix kurunu manipüle ettiği kanıtlanmıştır.
+                            </p>
+                        </div>
+                        <div class="border-t border-slate-200 pt-3 space-y-1 text-xs">
+                            <div class="flex justify-between"><span class="text-slate-500">Adli Delil:</span> <span class="font-semibold text-slate-800">StanChart 42.7M ZAR Suç Kabul Uzlaşması</span></div>
+                            <div class="flex justify-between"><span class="text-slate-500">İşlem Hacmi:</span> <span class="font-semibold text-red-700">Günlük ~1 Trilyon Rand Manipülasyonu</span></div>
+                            <div class="flex justify-between"><span class="text-slate-500">Ekonomik Hasar:</span> <span class="font-semibold text-slate-800">Şişirilmiş İthal Enerji & Yapısal Sermaye Kaçışı</span></div>
+                        </div>
+                    </div>
+
+                    <div class="case-card bg-slate-50 rounded-xl p-5 border border-slate-200 flex flex-col justify-between" data-category="fx">
+                        <div>
+                            <div class="flex justify-between items-start mb-3">
+                                <span class="text-xs font-bold text-orange-800 bg-orange-100 px-2.5 py-1 rounded">Meksika</span>
+                                <span class="text-xs font-semibold text-slate-500">Carry Trade Unwind & Yatırım Grevi</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-[#121417] mb-2">Anayasal Yargı Reformuna Piyasa Şantajı</h3>
+                            <p class="text-xs text-slate-600 mb-4 leading-relaxed">
+                                Yargıçların halk oyuyla seçilmesini öngören reforma karşı Wall Street ve derecelendirme kuruluşları yatırımları %16 dondurmuştur. 5 Ağustos 2024'te Japonya'nın faiz artırımıyla Yen Carry Trade tasfiye olmuş, Pezo %5 eriyerek 20.16'ya fırlamıştır.
+                            </p>
+                        </div>
+                        <div class="border-t border-slate-200 pt-3 space-y-1 text-xs">
+                            <div class="flex justify-between"><span class="text-slate-500">Adli Delil:</span> <span class="font-semibold text-slate-800">Banxico Raporları & BoJ Unwind Kayıtları</span></div>
+                            <div class="flex justify-between"><span class="text-slate-500">Kur Sıçraması:</span> <span class="font-semibold text-red-700">Tek Gecede %5 Erime (20.16 USD/MXN)</span></div>
+                            <div class="flex justify-between"><span class="text-slate-500">Yatırım Grevi:</span> <span class="font-semibold text-slate-800">Özel Sektör Harcamalarında %16 Ani Geri Çekilme</span></div>
+                        </div>
+                    </div>
+
+                    <div class="case-card bg-slate-50 rounded-xl p-5 border border-slate-200 flex flex-col justify-between" data-category="trade">
+                        <div>
+                            <div class="flex justify-between items-start mb-3">
+                                <span class="text-xs font-bold text-emerald-800 bg-emerald-100 px-2.5 py-1 rounded">Endonezya</span>
+                                <span class="text-xs font-semibold text-slate-500">DTÖ Davası & IMF Presi</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-[#121417] mb-2">Nikel Hilirisasi Stratejisi & Boşluğa Temyiz</h3>
+                            <p class="text-xs text-slate-600 mb-4 leading-relaxed">
+                                AB'nin ham nikel ihracat yasağına karşı açtığı DTÖ davasında (DS592) haksız bulunan Cakarta, ABD'nin yargıç atamalarını veto etmesiyle kilitlenen DTÖ Temyiz Organı'na başvurarak ("boşluğa temyiz") yasağı sürdürmüş ve IMF 2023 Madde IV baskılarını reddetmiştir.
+                            </p>
+                        </div>
+                        <div class="border-t border-slate-200 pt-3 space-y-1 text-xs">
+                            <div class="flex justify-between"><span class="text-slate-500">Adli Delil:</span> <span class="font-semibold text-slate-800">DTÖ DS592 Dosyası & IMF Madde IV Raporu</span></div>
+                            <div class="flex justify-between"><span class="text-slate-500">Hukuki Hamle:</span> <span class="font-semibold text-emerald-700">Temyiz Organı Paralizisinden Yararlanma</span></div>
+                            <div class="flex justify-between"><span class="text-slate-500">Kazanım:</span> <span class="font-semibold text-slate-800">On Milyarlarca Dolarlık Yerel Ergitme (Smelter) Yatırımı</span></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="matrix-section" class="space-y-6">
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                    <div>
+                        <h2 class="text-2xl font-bold text-[#121417] border-l-4 border-red-700 pl-3">
+                            Adli Karşılaştırma ve Müdahale Matrisi
+                        </h2>
+                        <p class="text-sm text-slate-500 mt-1">
+                            9 Yükselen ekonomideki adli kanıtların, aktörlerin ve sonuçların karşılaştırmalı dökümü.
+                        </p>
+                    </div>
+                    <div class="w-full sm:w-auto">
+                        <input type="text" id="matrix-search" onkeyup="searchMatrix()" placeholder="Tabloda ara (ülke, aktör, delil)..." class="w-full sm:w-64 px-3 py-2 border border-slate-300 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-red-800">
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs text-slate-700 border-collapse" id="matrix-table">
+                        <thead class="bg-[#1E3A5F] text-slate-200 uppercase font-semibold">
+                            <tr>
+                                <th class="p-3 border-b border-slate-700">Hedef Ülke</th>
+                                <th class="p-3 border-b border-slate-700">Müdahale Mekanizması</th>
+                                <th class="p-3 border-b border-slate-700">Aktörler</th>
+                                <th class="p-3 border-b border-slate-700">Adli Delil / Yasal Çerçeve</th>
+                                <th class="p-3 border-b border-slate-700">Piyasa / Kur Etkisi</th>
+                                <th class="p-3 border-b border-slate-700">Stratejik Sonuç</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200">
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3 font-bold text-[#121417]">Hindistan</td>
+                                <td class="p-3">Organize Short-Seller Saldırısı</td>
+                                <td class="p-3">Hindenburg Research, Kingdon Capital, Kotak Mahindra</td>
+                                <td class="p-3">SEBI 46 Sayfalık Tebligatı, Mauritius KIOF fon transferleri</td>
+                                <td class="p-3 text-red-700 font-semibold">150 Milyar $ piyasa değeri erimesi</td>
+                                <td class="p-3">2.5B$ FPO iptali, mega liman ve altyapı projelerinin duraksaması</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3 font-bold text-[#121417]">Brezilya</td>
+                                <td class="p-3">Yargısal Lawfare & Sınır Ötesi Müdahale</td>
+                                <td class="p-3">Sergio Moro, Deltan Dallagnol, ABD DOJ, FBI</td>
+                                <td class="p-3">Vaza Jato Telegram sızıntıları, STF Tarafsızlık İptali, DIEESE Analizi</td>
+                                <td class="p-3 text-red-700 font-semibold">B3 borsa çöküşü, Petrobras hisse erimesi</td>
+                                <td class="p-3">4.4M istihdam kaybı, %3.6 GSYİH daralması, Odebrecht iflası</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3 font-bold text-[#121417]">Arjantin</td>
+                                <td class="p-3">Akbaba Fon İcrası & Dijital Banka Hücumu</td>
+                                <td class="p-3">Elliott Management (NML Capital), Yargıç Thomas Griesa</td>
+                                <td class="p-3">NY Mahkemesi Pari Passu Tedbiri, BNY Mellon hesap blokajı</td>
+                                <td class="p-3 text-red-700 font-semibold">Merval tek günde %48 çöküş, 400M$ mevduat kaçışı</td>
+                                <td class="p-3">2014 teknik temerrüdü, 2016'da akbaba fonlara 2.4B$ nakit teslimiyeti</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3 font-bold text-[#121417]">BAE</td>
+                                <td class="p-3">Çok Taraflı Finansal Gri Listeleme</td>
+                                <td class="p-3">Mali Eylem Görev Gücü (FATF), Batılı Muhabir Bankalar</td>
+                                <td class="p-3">FATF Mart 2022 Karar Bildirisi (Şubat 2024 Çıkış)</td>
+                                <td class="p-3 text-red-700 font-semibold">Sınır ötesi borçlanma spread artışı</td>
+                                <td class="p-3">Derinlemesine inceleme baskısı, 15 maddelik eylem planı reformu</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3 font-bold text-[#121417]">Suudi Arabistan</td>
+                                <td class="p-3">Vadeli Piyasada Kâğıt Petrol Baskısı</td>
+                                <td class="p-3">NYMEX/ICE Emtia Fonları, Wall Street Spekülatörleri</td>
+                                <td class="p-3">CFTC Net Kısa Pozisyon Raporları, Prens Abdülaziz İhtarları</td>
+                                <td class="p-3 text-red-700 font-semibold">Ham petrol vadeli fiyatında yapay baskı</td>
+                                <td class="p-3">Aramco değerleme baskısı, OPEC+ üzerinden sürpriz kesinti savunması</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3 font-bold text-[#121417]">Mısır</td>
+                                <td class="p-3">Dış Ticaret Şoku & Karaborsa Kur Arbitrajı</td>
+                                <td class="p-3">IMF Heyeti, Uluslararası Döviz Arbitrajcıları</td>
+                                <td class="p-3">Süveyş Kanalı Bilanço Raporları, IMF 2024 İnceleme Protokolü</td>
+                                <td class="p-3 text-red-700 font-semibold">Paralel kurun 70 EGP/USD seviyesine fırlaması</td>
+                                <td class="p-3">Süveyş'te 6-7B$ kayıp, Ras El-Hekma'nın 35B$'a BAE'ye devri</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3 font-bold text-[#121417]">Güney Afrika</td>
+                                <td class="p-3">Banka Karteli Kur Sabitleme</td>
+                                <td class="p-3">28 Uluslararası Banka (Standard Chartered, Citi, Barclays)</td>
+                                <td class="p-3">Rekabet Komisyonu Kararı, StanChart İtiraf Uzlaşması</td>
+                                <td class="p-3 text-red-700 font-semibold">USD/ZAR paritesinde WMR Fix manipülasyonu</td>
+                                <td class="p-3">İthal enflasyon tırmanması, kalıcı sermaye kaçışı</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3 font-bold text-[#121417]">Meksika</td>
+                                <td class="p-3">Carry Trade Unwind & Yatırım Grevi</td>
+                                <td class="p-3">Wall Street Analistleri, Fitch Ratings, BoJ Traderları</td>
+                                <td class="p-3">Banxico Para Politikası Raporları, BoJ 5 Ağustos Kayıtları</td>
+                                <td class="p-3 text-red-700 font-semibold">Pezo tek gecede %5 eriyerek 20.16'ya sıçradı</td>
+                                <td class="p-3">Yatırımlarda %16 duraksama, yargı reformuna finansal müdahale</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3 font-bold text-[#121417]">Endonezya</td>
+                                <td class="p-3">Çok Taraflı Ticaret Davası & IMF Presi</td>
+                                <td class="p-3">Avrupa Komisyonu, DTÖ Paneli, IMF Heyeti</td>
+                                <td class="p-3">DTÖ DS592 Anlaşmazlık Dosyası, IMF 2023 Madde IV Raporu</td>
+                                <td class="p-3 text-slate-700 font-semibold">İkili ticaret gerilimleri</td>
+                                <td class="p-3 text-emerald-700 font-bold">Temyiz Organı felcinden yararlanıp ihracat yasağını koruma</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="charts-section" class="space-y-6">
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                <h2 class="text-2xl font-bold text-[#121417] mb-2 border-l-4 border-red-700 pl-3">
+                    Analitik Grafik ve Finansal Etki Paneli
+                </h2>
+                <p class="text-sm text-slate-500 mb-6">
+                    Aşağıdaki grafikler kaynak rapordaki adli veriler ve makroekonomik hasar boyutları temel alınarak oluşturulmuştur.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <h3 class="text-sm font-bold text-slate-800 mb-3 text-center">
+                            Doğrudan Piyasa Değeri ve Bilanço Tahribatı (Milyar USD)
+                        </h3>
+                        <div class="chart-container">
+                            <canvas id="chartDirectLoss"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <h3 class="text-sm font-bold text-slate-800 mb-3 text-center">
+                            Brezilya Lava Jato Makroekonomik Erimeleri
+                        </h3>
+                        <div class="chart-container">
+                            <canvas id="chartLavaJato"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <h3 class="text-sm font-bold text-slate-800 mb-3 text-center">
+                            Hindistan Adani - Short Seller Finansal Dağılımı (Milyar $)
+                        </h3>
+                        <div class="chart-container">
+                            <canvas id="chartAdaniBreakdown"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <h3 class="text-sm font-bold text-slate-800 mb-3 text-center">
+                            Piyasa ve Kur Şoklarının Şiddet Oranları (%)
+                        </h3>
+                        <div class="chart-container">
+                            <canvas id="chartMarketShocks"></canvas>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="defense-section" class="space-y-6">
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                <h2 class="text-2xl font-bold text-[#121417] mb-3 border-l-4 border-red-700 pl-3">
+                    3 Aşamalı Asimetrik Saldırı Doktrini ve Çok Kutuplu Savunma Hatları
+                </h2>
+                <p class="text-slate-600 mb-6 leading-relaxed text-sm">
+                    İncelenen 9 yükselen piyasa ekonomisinin maruz kaldığı operasyonlar, Küresel Güney'e yönelik finansal savaş doktrininin üç aşamalı bir şablon üzerinden yürütüldüğünü somutlaştırmaktadır. Buna karşın gelişmekte olan ülkeler yeni nesil adli ve fiziki savunma kalkanları geliştirmektedir.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="bg-red-50 p-5 rounded-xl border border-red-200">
+                        <div class="text-xs font-bold text-red-800 uppercase mb-1">Aşama 1</div>
+                        <h3 class="text-base font-bold text-[#121417] mb-2">Enformasyon & Spekülasyon Taarruzu</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Açığa satışçı raporları, kâğıt petrol kontratları, "Old Gits" benzeri banka sohbet odaları veya dijital banka hücumu fısıltılarıyla borsa ve dövizde yapay oynaklık yaratılır.
+                        </p>
+                    </div>
+
+                    <div class="bg-amber-50 p-5 rounded-xl border border-amber-200">
+                        <div class="text-xs font-bold text-amber-800 uppercase mb-1">Aşama 2</div>
+                        <h3 class="text-base font-bold text-[#121417] mb-2">Yargısal Kuşatma (Lawfare)</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            New York mahkemelerinin ihtiyati tedbir kararları (*pari passu*) veya MLAT baypas edilerek yerel adli mekanizmaların araçsallaştırılmasıyla stratejik sanayi devleri felç edilir.
+                        </p>
+                    </div>
+
+                    <div class="bg-slate-100 p-5 rounded-xl border border-slate-300">
+                        <div class="text-xs font-bold text-slate-700 uppercase mb-1">Aşama 3</div>
+                        <h3 class="text-base font-bold text-[#121417] mb-2">Kurumsal Uyum Dayatması</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            IMF, FATF veya DTÖ gibi çok taraflı yapılar üzerinden borç dilimleri karşılığında hammadde ihracat yasağını kaldırma ve kamu varlıklarını özelleştirme şartı getirilir.
+                        </p>
+                    </div>
+                </div>
+
+                <h3 class="text-lg font-bold text-[#121417] mb-4">Geliştirilen Çok Kutuplu Asimetrik Savunma Kalkanları</h3>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-slate-50 p-4 rounded-lg border border-slate-200">
+                        <div class="text-sm font-bold text-[#121417] mb-1">🔍 Adli Piyasa Denetimi</div>
+                        <div class="text-xs font-semibold text-red-800 mb-2">Hindistan SEBI Modeli</div>
+                        <p class="text-xs text-slate-600">
+                            Offshore fonlama ve açığa satışçı sızıntılarını tespit eden adli tebligatlar yayımlayarak manipülasyon ağlarını küresel kamuoyuna ifşa etmek.
+                        </p>
+                    </div>
+
+                    <div class="bg-slate-50 p-4 rounded-lg border border-slate-200">
+                        <div class="text-sm font-bold text-[#121417] mb-1">⚖️ "Boşluğa Temyiz" Stratejisi</div>
+                        <div class="text-xs font-semibold text-emerald-800 mb-2">Endonezya DTÖ Modeli</div>
+                        <p class="text-xs text-slate-600">
+                            Batı'nın işlevsizleştirdiği DTÖ Temyiz Organı tıkanıklığını kullanarak hammadde ihracat yasağını hukuken yürürlükte tutmak ve katma değerli sanayileşmek.
+                        </p>
+                    </div>
+
+                    <div class="bg-slate-50 p-4 rounded-lg border border-slate-200">
+                        <div class="text-sm font-bold text-[#121417] mb-1">🛢️ Fiziki Arz Sıkıştırması</div>
+                        <div class="text-xs font-semibold text-amber-800 mb-2">Suudi Arabistan OPEC+ Modeli</div>
+                        <p class="text-xs text-slate-600">
+                            Türev piyasadaki "kâğıt petrol" açığa satışçılarına karşı fiziki petrol arzında sürpriz kesintiler yaparak spekülatörleri kâra geçmeden sıkıştırmak (short squeeze).
+                        </p>
+                    </div>
+
+                    <div class="bg-slate-50 p-4 rounded-lg border border-slate-200">
+                        <div class="text-sm font-bold text-[#121417] mb-1">🤝 İkili Likidite Mekanizması</div>
+                        <div class="text-xs font-semibold text-blue-800 mb-2">BAE - Mısır Modeli</div>
+                        <p class="text-xs text-slate-600">
+                            IMF vesayetine ve ağır kemer sıkma şartlılıklarına girmeden bölgesel egemen fon yatırımlarıyla (Ras El-Hekma) doğrudan döviz likiditesi sağlamak.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-[#1E3A5F] text-slate-400 border-t border-slate-800 py-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 text-center text-xs space-y-2">
+            <p>Adli Kanıtlar ve Makroekonomik Veriler Işığında Hazırlanmış Asimetrik Finansal Savaş Analiz Platformu.</p>
+            <p class="text-slate-600">Veri kaynakları: SEBI Tebligatları, Intercept Vaza Jato Sızıntıları, DIEESE Raporları, Rekabet Komisyonu Kararları, DTÖ DS592 Dosyası.</p>
+        </div>
+    </footer>
+
+    <script>
+        function filterCases(category) {
+            const cards = document.querySelectorAll('.case-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function searchMatrix() {
+            const input = document.getElementById('matrix-search');
+            const filter = input.value.toLowerCase();
+            const table = document.getElementById('matrix-table');
+            const trs = table.getElementsByTagName('tr');
+
+            for (let i = 1; i < trs.length; i++) {
+                let textContent = trs[i].textContent.toLowerCase();
+                if (textContent.indexOf(filter) > -1) {
+                    trs[i].style.display = '';
+                } else {
+                    trs[i].style.display = 'none';
+                }
+            }
+        }
+
+        function truncateLabel(label) {
+            if (label.length > 16) {
+                return label.substring(0, 16) + '...';
+            }
+            return label;
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            const ctx1 = document.getElementById('chartDirectLoss').getContext('2d');
+            new Chart(ctx1, {
+                type: 'bar',
+                data: {
+                    labels: ['Hindistan Adani Erimesi', 'BAE Varlık El Koyma', 'Ras El-Hekma Anlaşması', 'Arjantin Akbaba Fon'],
+                    datasets: [{
+                        label: 'Finansal Büyüklük (Milyar USD)',
+                        data: [150, 0.25, 35, 2.4],
+                        backgroundColor: ['#b91c1c', '#047857', '#0284c7', '#7c3aed'],
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.raw + ' Milyar USD';
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            ticks: {
+                                callback: function(value, index) {
+                                    return truncateLabel(this.getLabelForValue(value));
+                                }
+                            }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            title: { display: true, text: 'Milyar $' }
+                        }
+                    }
+                }
+            });
+
+            const ctx2 = document.getElementById('chartLavaJato').getContext('2d');
+            new Chart(ctx2, {
+                type: 'bar',
+                data: {
+                    labels: ['İstihdam Kaybı (Yüz Bin)', 'GSYİH Daralması (%)', 'Petrobras Yatırım Kesintisi (Milyar R$)', 'Odebrecht Uzlaşma Cezası (100M$)'],
+                    datasets: [{
+                        label: 'DIEESE Etki Göstergeleri',
+                        data: [44, 3.6, 172.2, 35],
+                        backgroundColor: ['#991b1b', '#d97706', '#1e3a8a', '#475569'],
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        x: {
+                            ticks: {
+                                callback: function(value, index) {
+                                    return truncateLabel(this.getLabelForValue(value));
+                                }
+                            }
+                        },
+                        y: { beginAtZero: true }
+                    }
+                }
+            });
+
+            const ctx3 = document.getElementById('chartAdaniBreakdown').getContext('2d');
+            new Chart(ctx3, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Piyasa Değeri Erimesi', 'İptal Edilen FPO', 'Short Kazancı (Net)', 'MSCI/ETF Ek Kazanç'],
+                    datasets: [{
+                        data: [150, 2.5, 0.022, 0.009],
+                        backgroundColor: ['#b91c1c', '#f97316', '#047857', '#0284c7']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom' },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.label + ': ' + context.raw + ' Milyar $';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            const ctx4 = document.getElementById('chartMarketShocks').getContext('2d');
+            new Chart(ctx4, {
+                type: 'bar',
+                indexAxis: 'y',
+                data: {
+                    labels: ['Arjantin Merval Tek Gün Çöküşü (%)', 'Mısır Süveyş Gelir Düşüşü (%)', 'Meksika Pezo Ani Erimesi (%)', 'Meksika Yatırım Duraksaması (%)'],
+                    datasets: [{
+                        label: 'Şok Oranı (%)',
+                        data: [48, 60, 5, 16],
+                        backgroundColor: ['#991b1b', '#c2410c', '#b45309', '#475569'],
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return '%' + context.raw;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: { beginAtZero: true, max: 70 }
+                    }
+                }
+            });
+
+        });
+    </script>
+</body>
+</html>

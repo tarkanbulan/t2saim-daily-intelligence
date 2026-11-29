@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Küresel Jeofinansal Harp Mimarisi ve FININT Portalı</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#020617',
+                        },
+                        amber: {
+                            600: '#d97706',
+                            700: '#b45309',
+                        },
+                        crimson: {
+                            700: '#b91c1c',
+                            800: '#991b1b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px;
+            max-height: 380px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 360px;
+            }
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased leading-relaxed">
+
+    <!-- Chosen Palette: Warm Slate & Financial Intelligence Dark Navy/Amber Accent (Light Gray background `#f8f9fa`, Navy `#0f172a`, Crimson `#991b1b`, Amber `#d97706`). -->
+    <!-- Application Structure Plan:
+        1. Executive Header & FININT Command Center: High-level overview, key metrics, and navigation anchor bar.
+        2. Master Matrix & Interactive Filter: Filterable database table for quick access to cases, legal tools, target sectors, and official court documents.
+        3. Visual Analytics & Transmission Channels: Dynamic Chart.js visualizations showing corporate fine magnitudes and market/liquidity shock mechanics.
+        4. Deep-Dive Case Autopsies (Interactive Tabs):
+           - Vector 1: Yargısal Silahlandırma (FCPA & DOJ - Alstom, Siemens, BNP Paribas)
+           - Vector 2: Devlet Destekli Kompromat Ağları (Epstein, Barclays/Staley, Deutsche Bank, JPM)
+           - Vector 3: Takas, Saklama ve Rezerv Silahlandırması (SWIFT, Euroclear, Lloyd's, HFT Collapse)
+           - Vector 4: Çin Asimetrik Harp Doktrini ("San Zhan", AFSL, Gallium/Germanium, SOX Index)
+        5. Process Mechanics & Transmission Diagrams: CSS-based interactive flow charts depicting market liquidity extraction and hostage lawfare pipelines.
+        6. Official Legal Evidence Repository: Searchable index of actual court cases and regulation IDs.
+    -->
+    <!-- Visualization & Content Choices:
+        - Matrix Table -> Interactive JS filter & search.
+        - Fine Magnitudes -> Chart.js Horizontal Bar Chart (Canvas).
+        - Market Liquidity Drop / Commodity Shock -> Chart.js Line / Multi-axis Chart (Canvas).
+        - Process Flow -> CSS Flex/Grid interactive flow steps (NO SVG / NO Mermaid).
+        - Case File Tabs -> Dynamic Vanilla JS DOM visibility toggles.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <!-- TOP NAVIGATION BAR -->
+    <header class="bg-navy-900 text-white sticky top-0 z-50 shadow-md border-b border-slate-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <span class="bg-amber-600 text-white font-black px-2.5 py-1 rounded text-xs tracking-wider">FININT</span>
+                <h1 class="font-bold text-base sm:text-lg tracking-tight text-slate-100">
+                    Küresel Jeofinansal Harp Mimarisi <span class="hidden md:inline text-xs text-slate-400 font-normal">| Adli İnceleme ve Bilişsel Harp Analizi</span>
+                </h1>
+            </div>
+            <nav class="hidden lg:flex space-x-6 text-sm font-medium">
+                <a href="#matrix-section" class="hover:text-amber-500 transition-colors">Vaka Matrisi</a>
+                <a href="#autopsy-section" class="hover:text-amber-500 transition-colors">Vaka Otopsileri</a>
+                <a href="#analytics-section" class="hover:text-amber-500 transition-colors">Piyasa Grafikleri</a>
+                <a href="#flow-section" class="hover:text-amber-500 transition-colors">İletim Mekanizmaları</a>
+                <a href="#evidence-section" class="hover:text-amber-500 transition-colors">Adli Kanıtlar</a>
+            </nav>
+            <div class="text-xs bg-navy-800 text-slate-300 px-3 py-1.5 rounded border border-slate-700">
+                <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 mr-1.5 animate-pulse"></span>
+                Gizli FININT Veri Tabanı
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+
+        <!-- EXECUTIVE SUMMARY & METRIC DASHBOARD -->
+        <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 sm:p-8">
+            <div class="border-b border-slate-100 pb-5 mb-6">
+                <div class="flex items-center justify-between flex-wrap gap-4">
+                    <div>
+                        <span class="text-xs font-semibold text-amber-700 uppercase tracking-widest bg-amber-50 px-2.5 py-1 rounded">Yönetici Özeti</span>
+                        <h2 class="text-2xl font-bold text-navy-900 mt-2">Jeofinansal Harp, Yargısal Silahlandırma ve Kompromat Operasyonları</h2>
+                    </div>
+                    <span class="text-xs text-slate-500 bg-slate-100 px-3 py-1.5 rounded">Rapor Dili: Türkçe | Doktrin Kapsamı: ABD, AB/G7, UK, Çin, İsrail</span>
+                </div>
+                <p class="text-slate-600 mt-3 text-sm sm:text-base leading-relaxed">
+                    Bu etkileşimli finansal istihbarat portalı; modern jeoekonomik çatışma alanında devletlerin konvansiyonel askeri angajman yerine sınır ötesi yargı yetkisini (extraterritorial lawfare), elit şantaj ağlarını (kompromat), SWIFT/dolar takas ambargolarını ve kritik hammadde ihracat kısıtlamalarını nasıl birer jeopolitik silah olarak kullandığını resmi adli deliller, mahkeme kararları ve borsa mikro yapısı verileriyle ortaya koymaktadır.
+                </p>
+            </div>
+
+            <!-- KEY METRICS CARDS -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="bg-slate-50 p-4 rounded-lg border border-slate-200">
+                    <div class="text-xs text-slate-500 uppercase tracking-wider font-semibold">Tescilli Kurumsal Cezalar</div>
+                    <div class="text-xl sm:text-2xl font-extrabold text-crimson-800 mt-1">$12,85+ Milyar</div>
+                    <div class="text-xs text-slate-600 mt-1">FCPA, IEEPA ve AML cezaları (BNP, Siemens, Alstom, JPM)</div>
+                </div>
+                <div class="bg-slate-50 p-4 rounded-lg border border-slate-200">
+                    <div class="text-xs text-slate-500 uppercase tracking-wider font-semibold">Dondurulan Egemen Rezerv</div>
+                    <div class="text-xl sm:text-2xl font-extrabold text-navy-900 mt-1">$300 Milyar</div>
+                    <div class="text-xs text-slate-600 mt-1">~190M€ Euroclear bünyesinde bloke Rusya CBR rezervi</div>
+                </div>
+                <div class="bg-slate-50 p-4 rounded-lg border border-slate-200">
+                    <div class="text-xs text-slate-500 uppercase tracking-wider font-semibold">Hammadde Arz Tekeli</div>
+                    <div class="text-xl sm:text-2xl font-extrabold text-amber-700 mt-1">%90+ Galyum</div>
+                    <div class="text-xs text-slate-600 mt-1">Çin MOFCOM 2023-23 Tebliği ile çip hammaddesi kısıtlaması</div>
+                </div>
+                <div class="bg-slate-50 p-4 rounded-lg border border-slate-200">
+                    <div class="text-xs text-slate-500 uppercase tracking-wider font-semibold">İncelemeye Alınan Aktör</div>
+                    <div class="text-xl sm:text-2xl font-extrabold text-slate-800 mt-1">5 Ana Güç Odağı</div>
+                    <div class="text-xs text-slate-600 mt-1">ABD, AB/G7, Birleşik Krallık, Çin, İsrail İstihbarat Ağları</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 1: MASTER MATRIX & INTERACTIVE FILTER TABLE -->
+        <section id="matrix-section" class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 sm:p-8">
+            <div class="mb-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-semibold text-navy-800 uppercase tracking-widest bg-slate-100 px-2.5 py-1 rounded">Vektör Matrisi</span>
+                        <h3 class="text-xl font-bold text-navy-900 mt-1">Karşılaştırmalı Jeofinansal Harp ve Adli Delil Matrisi</h3>
+                    </div>
+                    <!-- Search & Filter Controls -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <input type="text" id="searchInput" placeholder="Şirket, dava veya belge ara..." 
+                               class="bg-slate-50 border border-slate-300 text-xs sm:text-sm rounded-lg px-3 py-2 w-full sm:w-64 focus:outline-none focus:ring-2 focus:ring-navy-800">
+                        <select id="countryFilter" class="bg-slate-50 border border-slate-300 text-xs sm:text-sm rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-navy-800">
+                            <option value="ALL">Tüm Ülkeler</option>
+                            <option value="ABD">ABD</option>
+                            <option value="AB/G7/UK">AB / G7 / Birleşik Krallık</option>
+                            <option value="İstihbarat Ağları">ABD / İsrail / UK (İstihbarat)</option>
+                            <option value="Çin">Çin</option>
+                        </select>
+                    </div>
+                </div>
+                <p class="text-xs text-slate-500 mt-2">Aşağıdaki tablo, raporda incelenen ana aktörlerin hukuki mekanizmalarını, hedef sektörlerini, piyasa iletim kanallarını ve resmi mahkeme kanıtlarını filtrelemenize olanak tanır.</p>
+            </div>
+
+            <!-- TABLE CONTAINER -->
+            <div class="overflow-x-auto custom-scrollbar border border-slate-200 rounded-lg">
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                    <thead class="bg-navy-900 text-white font-semibold uppercase tracking-wider">
+                        <tr>
+                            <th class="p-3.5 border-b border-slate-700 min-w-[100px]">Ülke / Aktör</th>
+                            <th class="p-3.5 border-b border-slate-700 min-w-[180px]">Hukuki / İstihbari Silah</th>
+                            <th class="p-3.5 border-b border-slate-700 min-w-[180px]">Hedef Sektör / Şirket</th>
+                            <th class="p-3.5 border-b border-slate-700 min-w-[200px]">Borsa / Piyasa İletim Kanalı</th>
+                            <th class="p-3.5 border-b border-slate-700 min-w-[220px]">Resmi Kanıt / Dava Belgesi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="matrixTableBody" class="divide-y divide-slate-200 bg-white">
+                        <!-- Dynamic content via JS -->
+                    </tbody>
+                </table>
+            </div>
+            <div id="noResults" class="hidden text-center py-6 text-slate-500 text-sm">
+                Arama kriterlerine uygun vaka kaydı bulunamadı.
+            </div>
+        </section>
+
+        <!-- SECTION 2: DYNAMIC CASE AUTOPSIES (THEMATIC TABS) -->
+        <section id="autopsy-section" class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 sm:p-8">
+            <div class="mb-6">
+                <span class="text-xs font-semibold text-crimson-800 uppercase tracking-widest bg-crimson-50 px-2.5 py-1 rounded">Detaylı İnceleme</span>
+                <h3 class="text-xl font-bold text-navy-900 mt-1">Jeofinansal Harp Vaka Otopsileri ve Stratejik Analiz</h3>
+                <p class="text-xs text-slate-500 mt-1">İlgili sektöre veya vaka dosyasına tıklayarak yargısal silahlandırma, kompromat operasyonları, SWIFT dondurmaları ve hammadde şantajı mekanizmalarının detaylarını inceleyin.</p>
+            </div>
+
+            <!-- TABS HEADER -->
+            <div class="flex flex-wrap border-b border-slate-200 gap-2 mb-6">
+                <button onclick="switchTab('tab-alstom')" id="btn-tab-alstom" class="tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-navy-900 text-navy-900 focus:outline-none transition-all">
+                    Alstom & Pierucci (FCPA / Rehin Lawfare)
+                </button>
+                <button onclick="switchTab('tab-siemens')" id="btn-tab-siemens" class="tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 focus:outline-none transition-all">
+                    Siemens AG (Uyum & İstihbarat)
+                </button>
+                <button onclick="switchTab('tab-bnp')" id="btn-tab-bnp" class="tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 focus:outline-none transition-all">
+                    BNP Paribas (Dolar Takas İptali)
+                </button>
+                <button onclick="switchTab('tab-kompromat')" id="btn-tab-kompromat" class="tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 focus:outline-none transition-all">
+                    Kompromat Ağları & Bankacılık
+                </button>
+                <button onclick="switchTab('tab-swift')" id="btn-tab-swift" class="tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 focus:outline-none transition-all">
+                    SWIFT & Euroclear Rezerv Ambargosu
+                </button>
+                <button onclick="switchTab('tab-sanzhan')" id="btn-tab-sanzhan" class="tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 focus:outline-none transition-all">
+                    Çin "San Zhan" & Maden Kısıtlamaları
+                </button>
+            </div>
+
+            <!-- TAB CONTENTS -->
+            <div id="tab-content-area" class="text-sm text-slate-700 leading-relaxed">
+
+                <!-- TAB 1: ALSTOM -->
+                <div id="tab-alstom" class="tab-pane block space-y-4">
+                    <div class="bg-slate-50 border-l-4 border-amber-600 p-4 rounded-r">
+                        <h4 class="font-bold text-navy-900 text-base">Alstom S.A. ve Frédéric Pierucci Vakası: Ekonomik Rehine Diplomasisi ve Fransız Nükleer Egemenliği</h4>
+                        <p class="text-xs text-slate-500 mt-0.5">Dava Ref: <span class="font-mono bg-slate-200 px-1.5 py-0.5 rounded">U.S. v. Pierucci (3:12-cr-00238-JBA)</span> & <span class="font-mono bg-slate-200 px-1.5 py-0.5 rounded">U.S. v. Alstom S.A. (3:14-cr-00246-JBA)</span></p>
+                    </div>
+                    <p>
+                        Fransız ağır sanayi ve enerji devi Alstom'un enerji biriminin Amerikan rakibi General Electric (GE) tarafından devralınması, modern adli literatürde devlet destekli "ekonomik rehine diplomasisi" ve kurumsal mülkiyet gasbının en somut örneğidir.
+                    </p>
+                    <div class="grid md:grid-cols-2 gap-4 my-3">
+                        <div class="bg-white p-4 rounded border border-slate-200 shadow-sm">
+                            <span class="font-bold text-navy-900 text-xs uppercase tracking-wider block mb-1">Operasyonel Hamle: Tutuklama</span>
+                            <p class="text-xs text-slate-600">
+                                Alstom Kazan Grubu Kıdemli Bşk. Yrd. Frédéric Pierucci, 14 Nisan 2013'te JFK Havalimanı'nda FBI tarafından gözaltına alındı. Endonezya Tarahan ihalesinde FCPA ihlaliyle itham edildi. Kefaleti reddedilerek tecrit altında tutuldu ve CEO Patrick Kron aleyhine itirafçı olmaya zorlandı.
+                            </p>
+                        </div>
+                        <div class="bg-white p-4 rounded border border-slate-200 shadow-sm">
+                            <span class="font-bold text-navy-900 text-xs uppercase tracking-wider block mb-1">Stratejik Sonuç: Türbin Satışı</span>
+                            <p class="text-xs text-slate-600">
+                                Hapis tehdidi ve hisse değeri baskısı altındaki Alstom yönetimi, Fransız nükleer denizaltılarında kullanılan "Arabelle" türbinleri birimini 12,35 milyar Euro'ya GE'ye sattı. Satış onaylandıktan hemen sonra 22 Aralık 2014'te Alstom $772,3M ceza ödeyerek dosyayı kapattı.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="p-3 bg-amber-50 rounded border border-amber-200 text-xs text-amber-900">
+                        <strong>Emsal İçtihat Notu:</strong> ABD 2. Temyiz Mahkemesi (<em>United States v. Hoskins, 902 F.3d 69, 2d Cir. 2018</em>), FCPA'in sınır ötesi yetkisini teknik olarak sınırlasa da; bu karar Alstom'un nükleer ve enerji kabiliyetleri GE'ye devredildikten yıllar sonra alınmıştır.
+                    </div>
+                </div>
+
+                <!-- TAB 2: SIEMENS -->
+                <div id="tab-siemens" class="tab-pane hidden space-y-4">
+                    <div class="bg-slate-50 border-l-4 border-navy-800 p-4 rounded-r">
+                        <h4 class="font-bold text-navy-900 text-base">Siemens AG: Zorunlu Uyum ve Kurumsal İstihbaratın Amerikanlaştırılması</h4>
+                        <p class="text-xs text-slate-500 mt-0.5">Dava Ref: <span class="font-mono bg-slate-200 px-1.5 py-0.5 rounded">U.S. v. Siemens AG (1:08-cr-00367-RJL)</span> & <span class="font-mono bg-slate-200 px-1.5 py-0.5 rounded">SEC v. Siemens AG (1:08-cv-02167)</span></p>
+                    </div>
+                    <p>
+                        Alman sanayi devi Siemens AG'ye yönelik DOJ ve SEC operasyonu, FCPA mekanizmasının bir şirketin kurumsal yönetim kültürünü ve ticari otonomisini baştan aşağı yeniden yapılandırmak için nasıl kullanıldığını ortaya koymaktadır.
+                    </p>
+                    <ul class="list-disc pl-5 space-y-2 text-xs sm:text-sm text-slate-700">
+                        <li><strong>1,6 Milyar Dolar Rekor Cezalar:</strong> Siemens, ABD Adalet Bakanlığı'na $450M, SEC'e $350M haksız kazanç iadesi ve Münih Savcılığı'na $569M+$290M idari ceza ödemiştir.</li>
+                        <li><strong>Bağımsız Uyum Denetçisi (Compliance Monitor):</strong> Siemens, 4 yıl boyunca şirketin tüm iç operasyonel bilgi akışını, müşteri portföylerini ve ihale tekliflerini denetleme yetkisine sahip bir Amerikan uyum denetçisine tabi kılınmıştır.</li>
+                        <li><strong>Piyasa İletimi:</strong> Şirketin finansman ve tahvil ihraç primleri Wall Street derecelendirme kuruluşlarının ve New York Menkul Kıymetler Borsası'nın (NYSE) doğrudan denetim zeminine oturtulmuştur.</li>
+                    </ul>
+                </div>
+
+                <!-- TAB 3: BNP PARIBAS -->
+                <div id="tab-bnp" class="tab-pane hidden space-y-4">
+                    <div class="bg-slate-50 border-l-4 border-crimson-800 p-4 rounded-r">
+                        <h4 class="font-bold text-navy-900 text-base">BNP Paribas: Dolar Takas Sisteminin İptali ve CHIPS Mecrası</h4>
+                        <p class="text-xs text-slate-500 mt-0.5">Dava Ref: <span class="font-mono bg-slate-200 px-1.5 py-0.5 rounded">U.S. v. BNP Paribas S.A. (1:14-cr-00460-LGS)</span> & <span class="font-mono bg-slate-200 px-1.5 py-0.5 rounded">NYDFS Consent Order (2014)</span></p>
+                    </div>
+                    <p>
+                        Fransız bankacılık devi BNP Paribas aleyhine yürütülen yaptırım ihlali soruşturması, ABD'nin ulusal ceza hukukunu küresel rezerv para birimi olan Amerikan Doları'nın takas sistemine (clearinghouse) bağlayarak egemen bir cezalandırma aracına dönüştürdüğünü kanıtlamıştır.
+                    </p>
+                    <div class="grid sm:grid-cols-2 gap-4 text-xs">
+                        <div class="p-3 bg-red-50 rounded border border-red-200">
+                            <span class="font-bold text-red-900 block mb-1">Cezai ve Finansal Yaptırım</span>
+                            8,97 Milyar Amerikan Doları tutarında adli para cezası ve müsadere (forfeiture). Sudan, İran ve Küba bağlantılı emtia fonlarında IEEPA / TWEA ihlali gerekçesi.
+                        </div>
+                        <div class="p-3 bg-slate-100 rounded border border-slate-300">
+                            <span class="font-bold text-[#121417] block mb-1">Dolar Takas İptali (Clearing Suspension)</span>
+                            NYDFS tarafından bankanın New York şubesi üzerinden petrol ve gaz emtia ticareti finansmanına yönelik USD takas işlemleri 1 Ocak 2015'ten itibaren 1 tam yıl süreyle askıya alınmıştır.
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-600">
+                        İşlem mesajlarındaki (SWIFT MT103/MT202) kimlik verilerini silerek ("stripping") Manhattan'daki CHIPS (Clearing House Interbank Payments System) üzerinden geçiren bankanın takas yetkisinin dondurulması, küresel ticarette fonlama yapmasını fiilen felç etmiştir.
+                    </p>
+                </div>
+
+                <!-- TAB 4: KOMPROMAT -->
+                <div id="tab-kompromat" class="tab-pane hidden space-y-4">
+                    <div class="bg-slate-50 border-l-4 border-amber-600 p-4 rounded-r">
+                        <h4 class="font-bold text-navy-900 text-base">Devlet Destekli Elit Şantaj Ağları (Kompromat) ve Wall Street Karar Felci</h4>
+                        <p class="text-xs text-slate-500 mt-0.5">Adli Belgeler: <span class="font-mono bg-slate-200 px-1.5 py-0.5 rounded">NYDFS DB Order (2020)</span> | <span class="font-mono bg-slate-200 px-1.5 py-0.5 rounded">FCA Final Notice Jes Staley (2023/2025)</span></p>
+                    </div>
+                    <p>
+                        Jeffrey Epstein ve bağlantılı uluslararası şantaj ağları; Wall Street, City of London ve özel portföy yönetim kademelerindeki tepe yöneticileri hedef alarak kurumsal denetim ve sermaye allokasyonu kararlarını perde arkasından manipüle etmiştir.
+                    </p>
+                    <div class="space-y-3 text-xs">
+                        <div class="p-3 bg-white rounded border border-slate-200 shadow-sm">
+                            <strong class="text-navy-900">Deutsche Bank AG ($150M NYDFS Cezası - Temmuz 2020):</strong> Epstein'ın 2008 çocuk istismarı mahkûmiyetine rağmen şüpheli nakit çekimlerinin ve işlemlerinin (SAR) bilinçli olarak üst yönetim tarafından denetim dışı bırakıldığı tescillendi.
+                        </div>
+                        <div class="p-3 bg-white rounded border border-slate-200 shadow-sm">
+                            <strong class="text-navy-900">JPMorgan Chase Sorumluluğu ($365M Toplam Uzlaşma - 2023):</strong> US Virgin Islands ve mağdur davalarında bankanın özel bankacılık yönetiminin Epstein'ın offshore nakit akışlarını ve insan ticareti ağını koruduğu belgelendi.
+                        </div>
+                        <div class="p-3 bg-white rounded border border-slate-200 shadow-sm">
+                            <strong class="text-navy-900">Jes Staley & Barclays CEO İhracı (FCA / Upper Tribunal 2023/2025):</strong> Barclays CEO'su Jes Staley, Epstein ile 1.200'den fazla e-posta iletişimi tespit edildikten sonra İngiltere FCA tarafından £1.1M para cezasına çarptırılmış, sektörden süresiz men edilmiş ve £17.8M ertelenmiş ikramiyeleri dondurulmuştur.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 5: SWIFT & EUROCLEAR -->
+                <div id="tab-swift" class="tab-pane hidden space-y-4">
+                    <div class="bg-slate-50 border-l-4 border-navy-800 p-4 rounded-r">
+                        <h4 class="font-bold text-navy-900 text-base">Takas, Saklama ve Rezerv Silahlandırması: SWIFT, Euroclear ve Borsa Şokları</h4>
+                        <p class="text-xs text-slate-500 mt-0.5">Mevzuat: <span class="font-mono bg-slate-200 px-1.5 py-0.5 rounded">AB Reg. (EU) 2022/345</span> | <span class="font-mono bg-slate-200 px-1.5 py-0.5 rounded">The Russia (Sanctions) UK Reg. 2022</span></p>
+                    </div>
+                    <p>
+                        Geleneksel savaş teorisinde ikmal hatlarının imhası hangi fonksiyonu görüyorsa, çağdaş jeoekonomik harpte küresel takas (clearing), saklama (custody) ve finansal mesajlaşma ağlarının silahlandırılması da aynı fonksiyonu görmektedir.
+                    </p>
+                    <div class="grid md:grid-cols-3 gap-3 text-xs">
+                        <div class="p-3 bg-slate-100 rounded border border-slate-200">
+                            <span class="font-bold text-navy-900 block mb-1">SWIFT Dekuplajı</span>
+                            VTB, VEB, Sovcombank dahil ana bankalar sistemden çıkarıldı. Dijital mutabakat imkansızlaştırılarak dış ticaret işlemleri haftalar süren manuel doğrulamalara mahkum edildi.
+                        </div>
+                        <div class="p-3 bg-slate-100 rounded border border-slate-200">
+                            <span class="font-bold text-navy-900 block mb-1">Euroclear Rezerv Blokesi</span>
+                            Belçika merkezli ICSD Euroclear'da Rusya Merkez Bankası'nın ~190 Milyar Euro rezervi donduruldu. Oluşan faiz gelirleri Ukrayna finansmanına aktarılarak egemen dokunulmazlık ilkesi aşındırıldı.
+                        </div>
+                        <div class="p-3 bg-slate-100 rounded border border-slate-200">
+                            <span class="font-bold text-navy-900 block mb-1">Lloyd's & P&I Sigorta Ambargosu</span>
+                            Tavan fiyat ($60/bbl) üzerinde satılan petrol için denizcilik ve kargo sigortası yasaklandı; Rusya'yı gölge tanker filosu ve RNRC reasürans altyapısı kurmaya zorladı.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 6: SAN ZHAN -->
+                <div id="tab-sanzhan" class="tab-pane hidden space-y-4">
+                    <div class="bg-slate-50 border-l-4 border-amber-600 p-4 rounded-r">
+                        <h4 class="font-bold text-navy-900 text-base">Çin Halk Cumhuriyeti: "San Zhan" Doktrini ve Asimetrik Maden Şantajı</h4>
+                        <p class="text-xs text-slate-500 mt-0.5">Resmi Tebliğ: <span class="font-mono bg-slate-200 px-1.5 py-0.5 rounded">MOFCOM & GAC 2023 Yılı 23 No'lu Tebliği</span> | <span class="font-mono bg-slate-200 px-1.5 py-0.5 rounded">AFSL (Haziran 2021)</span></p>
+                    </div>
+                    <p>
+                        Pekin yönetimi; Batı'nın EAR ve Entity List kısıtlamalarına karşı <strong>"Üç Harp" (San Zhan - 三战)</strong> doktrini (Hukuk Harbi, Kamuoyu Harbi, Bilişsel Harp) ve hammadde ihracat kısıtlamalarıyla mukabele etmektedir.
+                    </p>
+                    <div class="grid md:grid-cols-2 gap-4 text-xs">
+                        <div class="p-3 bg-amber-50 rounded border border-amber-200">
+                            <span class="font-bold text-amber-900 block mb-1">Hammadde İhracat Kısıtlaması (3 Temmuz 2023)</span>
+                            Küresel arzının %90'ını kontrol ettiği **Galyum** (GaN, GaAs) ve %60'ını kontrol ettiği **Germanyum** ihracatını lisans şartına bağladı. Askeri radar (AESA), 5G ve gece görüş sistemleri üretim zincirlerini hedef aldı.
+                        </div>
+                        <div class="p-3 bg-slate-100 rounded border border-slate-300">
+                            <span class="font-bold text-[#121417] block mb-1">Borsa Yansıması: SOX Endeksi Düşüşü</span>
+                            Girdi maliyetlerinin yükselmesi ve tedarik riski nedeniyle Wolfspeed, Coherent, Qorvo, Skyworks gibi bileşik çip üreticileri negatif ayrıştı; Philadelphia Yarı İletken Endeksi (SOX) değerleme şoku yaşadı.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 3: VISUAL ANALYTICS & MARKET TRANSMISSION CHARTS -->
+        <section id="analytics-section" class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 sm:p-8">
+            <div class="mb-6">
+                <span class="text-xs font-semibold text-navy-800 uppercase tracking-widest bg-slate-100 px-2.5 py-1 rounded">Görsel Analiz</span>
+                <h3 class="text-xl font-bold text-navy-900 mt-1">Kurumsal Cezalar ve Piyasa Şoku İletim Grafikleri</h3>
+                <p class="text-xs text-slate-500 mt-1">Aşağıdaki grafikler tescillenen adli cezaların büyüklüğünü ve SWIFT/maden ambargolarının borsa endeksleri ile varlık fiyatları üzerindeki tahribatını göstermektedir.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-8 items-center">
+                <!-- CHART 1: CORPORATE FINES COMPARISON -->
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <h4 class="text-sm font-bold text-navy-900 mb-1 text-center">Yargısal Silahlandırma Kapsamında Kesilen Rekor Cezalar ($ Milyon)</h4>
+                    <p class="text-xs text-slate-500 text-center mb-4">DOJ, SEC, NYDFS ve Avrupa Otoriteleri Tarafından Kesilen Adli / İdari Para Cezaları</p>
+                    <div class="chart-container">
+                        <canvas id="finesChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- CHART 2: MARKET SHOCK SIMULATOR -->
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <div class="flex items-center justify-between mb-2">
+                        <h4 class="text-sm font-bold text-navy-900">Piyasa İletim Şoku Veri Görselleştirme</h4>
+                        <div class="space-x-1">
+                            <button onclick="updateMarketChart('adr')" id="btn-adr" class="px-2.5 py-1 text-xs font-semibold rounded bg-navy-900 text-white">Sberbank ADR</button>
+                            <button onclick="updateMarketChart('sox')" id="btn-sox" class="px-2.5 py-1 text-xs font-semibold rounded bg-slate-200 text-slate-700">SOX & Galyum</button>
+                        </div>
+                    </div>
+                    <p id="chartDescription" class="text-xs text-slate-500 mb-4">2-3 Mart 2022 SWIFT ve yaptırım şoku sonrası Londra LSE'deki Sberbank ADR fiyatı ($15.00 -> $0.05 çöküşü).</p>
+                    <div class="chart-container">
+                        <canvas id="marketChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: PROCESS MECHANICS & TRANSMISSION DIAGRAMS -->
+        <section id="flow-section" class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 sm:p-8">
+            <div class="mb-6">
+                <span class="text-xs font-semibold text-amber-700 uppercase tracking-widest bg-amber-50 px-2.5 py-1 rounded">İletim Mekanizmaları</span>
+                <h3 class="text-xl font-bold text-navy-900 mt-1">Borsa Mikro Yapısı ve HFT Likidite Çekilme Adımları</h3>
+                <p class="text-xs text-slate-500 mt-1">Uluslararası yaptırımların borsa emir defterlerini boşaltması ve fiyat boşlukları (air pockets) oluşturmasının adımsal akış şeması.</p>
+            </div>
+
+            <!-- CSS FLEX / GRID FLOW PIPELINE (NO SVG / NO MERMAID) -->
+            <div class="grid md:grid-cols-4 gap-4 relative">
+                <!-- STEP 1 -->
+                <div class="bg-slate-50 border border-slate-200 p-4 rounded-lg relative flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="w-6 h-6 rounded-full bg-navy-900 text-white text-xs font-bold flex items-center justify-center">1</span>
+                        <span class="text-[10px] font-bold text-crimson-800 bg-crimson-50 px-2 py-0.5 rounded uppercase">Regülatif Ambargo</span>
+                    </div>
+                    <h5 class="font-bold text-navy-900 text-xs sm:text-sm mb-1">Karşı Taraf Risk İlanı</h5>
+                    <p class="text-xs text-slate-600">
+                        Saklama bankaları menkul kıymeti "uzlaşılamaz varlık" ilan eder. Algoritmik sistemlerde Karşı Taraf Takas Riski sınırı aşılır.
+                    </p>
+                    <div class="mt-3 pt-2 border-t border-slate-200 text-[11px] text-slate-500 italic">Tetikleyici: SWIFT / Euroclear Kilidi</div>
+                </div>
+
+                <!-- STEP 2 -->
+                <div class="bg-slate-50 border border-slate-200 p-4 rounded-lg relative flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="w-6 h-6 rounded-full bg-navy-900 text-white text-xs font-bold flex items-center justify-center">2</span>
+                        <span class="text-[10px] font-bold text-amber-800 bg-amber-50 px-2 py-0.5 rounded uppercase">HFT Algoritmaları</span>
+                    </div>
+                    <h5 class="font-bold text-navy-900 text-xs sm:text-sm mb-1">Likidite Çekilmesi (Liquidity Withdrawal)</h5>
+                    <p class="text-xs text-slate-600">
+                        Piyasa yapıcı HFT algoritmaları milisaniyeler içinde emir defterindeki limit alış emirlerini geri çeker. Depth of book sıfırlanır.
+                    </p>
+                    <div class="mt-3 pt-2 border-t border-slate-200 text-[11px] text-slate-500 italic">Sonuç: Bid-Ask Spread Patlaması</div>
+                </div>
+
+                <!-- STEP 3 -->
+                <div class="bg-slate-50 border border-slate-200 p-4 rounded-lg relative flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="w-6 h-6 rounded-full bg-navy-900 text-white text-xs font-bold flex items-center justify-center">3</span>
+                        <span class="text-[10px] font-bold text-slate-800 bg-slate-200 px-2 py-0.5 rounded uppercase">CCP Teminat Şoku</span>
+                    </div>
+                    <h5 class="font-bold text-navy-900 text-xs sm:text-sm mb-1">Değişken Teminat Çağrısı (Variation Margin)</h5>
+                    <p class="text-xs text-slate-600">
+                        Takas Odaları (CCP - LCH, CME) gün içi olağanüstü teminat talep eder. Likidite bulamayan fonlar varlıklarını zararına tasfiye eder.
+                    </p>
+                    <div class="mt-3 pt-2 border-t border-slate-200 text-[11px] text-slate-500 italic">Örnek: LME Nikel Short Squeeze</div>
+                </div>
+
+                <!-- STEP 4 -->
+                <div class="bg-slate-50 border border-slate-200 p-4 rounded-lg relative flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="w-6 h-6 rounded-full bg-navy-900 text-white text-xs font-bold flex items-center justify-center">4</span>
+                        <span class="text-[10px] font-bold text-red-700 bg-red-100 px-2 py-0.5 rounded uppercase">Piyasa Felci</span>
+                    </div>
+                    <h5 class="font-bold text-navy-900 text-xs sm:text-sm mb-1">Kotasyon Durdurma & Çöküş</h5>
+                    <p class="text-xs text-slate-600">
+                        Fiyat oluşumunun imkansızlaşmasıyla borsalar kotasyonu askıya alır (LSE 28 Rus şirketi, MOEX 1 ay kapalı kaldı).
+                    </p>
+                    <div class="mt-3 pt-2 border-t border-slate-200 text-[11px] text-slate-500 italic">Varlık Değeri: %99 Kayıp</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: OFFICIAL EVIDENCE REPOSITORY -->
+        <section id="evidence-section" class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 sm:p-8">
+            <div class="mb-6">
+                <span class="text-xs font-semibold text-navy-800 uppercase tracking-widest bg-slate-100 px-2.5 py-1 rounded">Kütüphane</span>
+                <h3 class="text-xl font-bold text-navy-900 mt-1">Resmi Kanıt Belge Deposu ve Mahkeme Celpleri Indexi</h3>
+                <p class="text-xs text-slate-500 mt-1">Raporda atıfta bulunulan tüm adli dava dosyaları, regülasyon numaraları ve resmi tebliğlerin kataloğu.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-4 text-xs">
+                <div class="p-3 bg-slate-50 rounded border border-slate-200 space-y-1">
+                    <span class="font-bold text-navy-900 block">ABD Federal Mahkeme Kararları & Dava Dosyaları</span>
+                    <ul class="list-disc pl-4 space-y-1 text-slate-600 font-mono">
+                        <li>U.S. v. Pierucci, No. 3:12-cr-00238-JBA (D. Conn. 2013)</li>
+                        <li>U.S. v. Alstom S.A., No. 3:14-cr-00246-JBA (D. Conn. 2014)</li>
+                        <li>U.S. v. Hoskins, 902 F.3d 69 (2d Cir. 2018)</li>
+                        <li>U.S. v. Siemens AG, No. 1:08-cr-00367-RJL (D.D.C. 2008)</li>
+                        <li>SEC v. Siemens AG, No. 1:08-cv-02167 (D.D.C. 2008)</li>
+                        <li>U.S. v. BNP Paribas S.A., No. 1:14-cr-00460-LGS (S.D.N.Y. 2014)</li>
+                    </ul>
+                </div>
+
+                <div class="p-3 bg-slate-50 rounded border border-slate-200 space-y-1">
+                    <span class="font-bold text-navy-900 block">İdari Kararlar, Regülasyonlar ve Tebliğler</span>
+                    <ul class="list-disc pl-4 space-y-1 text-slate-600 font-mono">
+                        <li>NYDFS Deutsche Bank Consent Order (Temmuz 2020)</li>
+                        <li>UK FCA Final Notice / Upper Tribunal Jes Staley Kararı (2023/2025)</li>
+                        <li>AB Konsey Regülasyonu (EU) No 2022/345 & 2022/328</li>
+                        <li>UK The Russia (Sanctions) Regulations 2022</li>
+                        <li>ÇHC MOFCOM & GAC 2023 Yılı 23 No'lu Tebliği (Galyum/Germanyum)</li>
+                        <li>ÇHC Anti-Foreign Sanctions Law (AFSL - Haziran 2021)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-navy-950 text-slate-400 py-8 border-t border-slate-800 text-xs">
+        <div class="max-w-7xl mx-auto px-4 text-center space-y-2">
+            <p class="font-semibold text-slate-300">Küresel Jeofinansal Harp Mimarisi FININT Analiz Portalı</p>
+            <p>Tüm hakları saklıdır. Veriler tescilli resmi mahkeme kararları ve borsaların kamuya açık adli adli raporlarından derlenmiştir.</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC & DATA STORAGE -->
+    <script>
+        // MASTER DATA MATRIX FOR INTERACTIVE TABLE
+        const caseData = [
+            {
+                country: "ABD",
+                weapon: "FCPA (15 U.S.C. § 78dd-1), DOJ Hostage Lawfare",
+                target: "Alstom S.A. (Fransız Nükleer / Enerji)",
+                channel: "M&A Manipülasyonu (GE Satın Alımı), Euronext Baskılama",
+                evidence: "U.S. v. Pierucci (No. 3:12-cr-00238); U.S. v. Alstom (No. 3:14-cr-00246)",
+                category: "ABD"
+            },
+            {
+                country: "ABD",
+                weapon: "FCPA (§§ 78m(b)(2)), SEC & DOJ Müşterek Yargılama",
+                target: "Siemens AG (Alman Üretim & Telekom)",
+                channel: "NYSE & DAX Tahvil İhraç Primi, Zorunlu Uyum Monitorü",
+                evidence: "U.S. v. Siemens AG (No. 1:08-cr-00367); SEC v. Siemens AG (1:08-cv-02167)",
+                category: "ABD"
+            },
+            {
+                country: "ABD",
+                weapon: "IEEPA (50 U.S.C. § 1705), TWEA, Dolar Takas Ambargosu",
+                target: "BNP Paribas S.A. (Fransız Bankacılık)",
+                channel: "CHIPS / Fedwire İptali, Eurostoxx Banka Rasyosu",
+                evidence: "U.S. v. BNP Paribas (No. 1:14-cr-00460); NYDFS Consent Order (2014)",
+                category: "ABD"
+            },
+            {
+                country: "ABD / İsrail / UK",
+                weapon: "İstihbari Kompromat Ağı, Offshore Paravanlar",
+                target: "JPMorgan, Deutsche Bank, Barclays (Özel Bankacılık)",
+                channel: "Kurumsal Yönetim Felci, CEO İhracı, Portföy Transferi",
+                evidence: "NYDFS Deutsche Bank Order (2020); FCA Jes Staley Notice (2023/2025)",
+                category: "İstihbarat Ağları"
+            },
+            {
+                country: "AB / G7 / UK",
+                weapon: "SWIFT Dekuplajı, Euroclear Rezerv Dondurma, Lloyd's P&I",
+                target: "Rusya Egemen Rezervleri (CBR), Enerji İhracatı",
+                channel: "HFT Likidite Çekilmesi, ADR Çöküşü, CCP Margin Şoku",
+                evidence: "AB Reg. (EU) 2022/345; (EU) 2022/328; UK Russia Sanctions 2022",
+                category: "AB/G7/UK"
+            },
+            {
+                country: "Çin",
+                weapon: "San Zhan (Hukuk/Kamuoyu/Bilişsel), AFSL, Maden Kotaları",
+                target: "Batı Çip / Radar Sektörü (Galyum / Germanyum)",
+                channel: "SOX Yarı İletken Endeksi Baskısı, Girdi Enflasyonu",
+                evidence: "ÇHC MOFCOM & GAC 2023 Yılı 23 No'lu Tebliği; AFSL (2021)",
+                category: "Çin"
+            }
+        ];
+
+        // RENDER TABLE FUNCTION
+        function renderTable(data) {
+            const tbody = document.getElementById('matrixTableBody');
+            const noRes = document.getElementById('noResults');
+            tbody.innerHTML = '';
+
+            if(data.length === 0) {
+                noRes.classList.remove('hidden');
+                return;
+            } else {
+                noRes.classList.add('hidden');
+            }
+
+            data.forEach((row, idx) => {
+                const tr = document.createElement('tr');
+                tr.className = idx % 2 === 0 ? 'bg-white hover:bg-slate-50 transition-colors' : 'bg-slate-50/50 hover:bg-slate-100 transition-colors';
+                
+                tr.innerHTML = `
+                    <td class="p-3.5 font-bold text-navy-900 border-b border-slate-200">
+                        <span class="inline-block px-2 py-0.5 rounded text-[11px] font-semibold ${getCountryBadge(row.country)}">
+                            ${row.country}
+                        </span>
+                    </td>
+                    <td class="p-3.5 text-slate-700 border-b border-slate-200 font-medium">${row.weapon}</td>
+                    <td class="p-3.5 text-slate-800 border-b border-slate-200 font-semibold">${row.target}</td>
+                    <td class="p-3.5 text-slate-600 border-b border-slate-200">${row.channel}</td>
+                    <td class="p-3.5 border-b border-slate-200">
+                        <span class="font-mono text-[11px] text-navy-800 bg-slate-100 px-2 py-1 rounded border border-slate-200 block">
+                            ${row.evidence}
+                        </span>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function getCountryBadge(country) {
+            if(country.includes('ABD')) return 'bg-blue-100 text-blue-900 border border-blue-200';
+            if(country.includes('AB')) return 'bg-indigo-100 text-indigo-900 border border-indigo-200';
+            if(country.includes('Çin')) return 'bg-red-100 text-red-900 border border-red-200';
+            return 'bg-amber-100 text-amber-900 border border-amber-200';
+        }
+
+        // FILTER & SEARCH LOGIC
+        function filterData() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const countryVal = document.getElementById('countryFilter').value;
+
+            const filtered = caseData.filter(item => {
+                const matchesSearch = item.country.toLowerCase().includes(searchTerm) ||
+                                      item.weapon.toLowerCase().includes(searchTerm) ||
+                                      item.target.toLowerCase().includes(searchTerm) ||
+                                      item.channel.toLowerCase().includes(searchTerm) ||
+                                      item.evidence.toLowerCase().includes(searchTerm);
+                
+                const matchesCountry = (countryVal === 'ALL') || (item.category === countryVal);
+
+                return matchesSearch && matchesCountry;
+            });
+
+            renderTable(filtered);
+        }
+
+        document.getElementById('searchInput').addEventListener('input', filterData);
+        document.getElementById('countryFilter').addEventListener('change', filterData);
+
+        // TAB SWITCHER LOGIC
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-pane').forEach(el => {
+                el.classList.add('hidden');
+                el.classList.remove('block');
+            });
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('border-navy-900', 'text-navy-900');
+                btn.classList.add('border-transparent', 'text-slate-500');
+            });
+
+            document.getElementById(tabId).classList.remove('hidden');
+            document.getElementById(tabId).classList.add('block');
+
+            const activeBtn = document.getElementById('btn-' + tabId);
+            activeBtn.classList.add('border-navy-900', 'text-navy-900');
+            activeBtn.classList.remove('border-transparent', 'text-slate-500');
+        }
+
+        // CHART.JS INITIALIZATIONS
+        let finesChart, marketChart;
+
+        function initCharts() {
+            // Chart 1: Fines Comparison
+            const ctxFines = document.getElementById('finesChart').getContext('2d');
+            finesChart = new Chart(ctxFines, {
+                type: 'bar',
+                data: {
+                    labels: [
+                        'BNP Paribas (DOJ/NYDFS)', 
+                        'Siemens AG (DOJ/SEC/Münih)', 
+                        'Alstom S.A. (DOJ FCPA)', 
+                        'JPMorgan (Epstein Settlements)', 
+                        'Deutsche Bank (NYDFS Epstein)'
+                    ],
+                    datasets: [{
+                        label: 'Adli / İdari Para Cezası ($ Milyon)',
+                        data: [8970, 1600, 772, 365, 150],
+                        backgroundColor: [
+                            'rgba(185, 28, 28, 0.85)',
+                            'rgba(15, 23, 42, 0.85)',
+                            'rgba(217, 119, 6, 0.85)',
+                            'rgba(100, 116, 139, 0.85)',
+                            'rgba(148, 163, 184, 0.85)'
+                        ],
+                        borderColor: [
+                            '#b91c1c',
+                            '#0f172a',
+                            '#d97706',
+                            '#64748b',
+                            '#94a3b8'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return ' Ceza Tutarı: $' + context.raw + ' Milyon';
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: { color: '#e2e8f0' },
+                            ticks: { callback: value => '$' + value + 'M' }
+                        },
+                        y: {
+                            ticks: {
+                                font: { size: 11 },
+                                callback: function(value) {
+                                    const label = this.getLabelForValue(value);
+                                    return label.length > 18 ? label.substr(0, 18) + '...' : label;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Chart 2: Market Transmission Shock
+            const ctxMarket = document.getElementById('marketChart').getContext('2d');
+            marketChart = new Chart(ctxMarket, {
+                type: 'line',
+                data: getAdrChartData(),
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } },
+                        tooltip: { mode: 'index', intersect: false }
+                    },
+                    scales: {
+                        x: { grid: { color: '#e2e8f0' } },
+                        y: { 
+                            grid: { color: '#e2e8f0' },
+                            ticks: { callback: val => '$' + val } 
+                        }
+                    }
+                }
+            });
+        }
+
+        function getAdrChartData() {
+            return {
+                labels: ['15 Şubat', '20 Şubat', '24 Şubat (Savaş)', '28 Şubat (SWIFT)', '2 Mart', '3 Mart (LSE Durdurma)'],
+                datasets: [{
+                    label: 'Sberbank ADR Fiyatı (LSE - USD)',
+                    data: [14.80, 13.50, 4.50, 1.20, 0.20, 0.05],
+                    borderColor: '#b91c1c',
+                    backgroundColor: 'rgba(185, 28, 28, 0.1)',
+                    fill: true,
+                    tension: 0.2,
+                    pointRadius: 4
+                }]
+            };
+        }
+
+        function getSoxChartData() {
+            return {
+                labels: ['1 Haziran 2023', '15 Haziran', '3 Temmuz (Tebliğ)', '15 Temmuz', '1 Ağustos (Yürürlük)', '15 Ağustos'],
+                datasets: [
+                    {
+                        label: 'Galyum Spot Fiyat Endeksi (Çin İhracat Kısıtlaması)',
+                        data: [100, 102, 128, 145, 160, 172],
+                        borderColor: '#d97706',
+                        backgroundColor: 'transparent',
+                        yAxisID: 'y1',
+                        tension: 0.2
+                    },
+                    {
+                        label: 'Philadelphia Yarı İletken Endeksi (SOX Reaksiyonu)',
+                        data: [100, 104, 98, 95, 92, 89],
+                        borderColor: '#0f172a',
+                        backgroundColor: 'transparent',
+                        yAxisID: 'y',
+                        tension: 0.2
+                    }
+                ]
+            };
+        }
+
+        function updateMarketChart(type) {
+            const btnAdr = document.getElementById('btn-adr');
+            const btnSox = document.getElementById('btn-sox');
+            const desc = document.getElementById('chartDescription');
+
+            if(type === 'adr') {
+                btnAdr.className = 'px-2.5 py-1 text-xs font-semibold rounded bg-navy-900 text-white';
+                btnSox.className = 'px-2.5 py-1 text-xs font-semibold rounded bg-slate-200 text-slate-700';
+                desc.textContent = '2-3 Mart 2022 SWIFT ve yaptırım şoku sonrası Londra LSE\'deki Sberbank ADR fiyatı ($15.00 -> $0.05 çöküşü).';
+                
+                marketChart.data = getAdrChartData();
+                marketChart.options.scales.y1 = { display: false };
+            } else {
+                btnSox.className = 'px-2.5 py-1 text-xs font-semibold rounded bg-navy-900 text-white';
+                btnAdr.className = 'px-2.5 py-1 text-xs font-semibold rounded bg-slate-200 text-slate-700';
+                desc.textContent = '3 Temmuz 2023 Çin MOFCOM 23 No\'lu Tebliği sonrası Galyum hammadde fiyat sıçraması ve SOX çip endeksi baskısı (Index Base: 100).';
+                
+                marketChart.data = getSoxChartData();
+                marketChart.options.scales.y1 = {
+                    position: 'right',
+                    grid: { drawOnChartArea: false },
+                    ticks: { callback: val => val + ' pt' }
+                };
+            }
+            marketChart.update();
+        }
+
+        // INITIAL ON LOAD
+        window.addEventListener('DOMContentLoaded', () => {
+            renderTable(caseData);
+            initCharts();
+        });
+    </script>
+</body>
+</html>

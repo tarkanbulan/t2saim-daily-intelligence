@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katar Kriz Kronolojisi ve Makroekonomik Dayanıklılık Portalı (1971–2026)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        qatar: {
+                            50: '#fdf2f4',
+                            100: '#fbe6e9',
+                            200: '#f7cfd6',
+                            600: '#8A1538', // Signature Qatar Maroon
+                            700: '#720e2d',
+                            800: '#5a0a22',
+                            900: '#430617',
+                        },
+                        sand: {
+                            50: '#FAF8F5',
+                            100: '#F4EFE6',
+                            200: '#E6DCCB',
+                            300: '#D5C4A8',
+                            800: '#4A4235',
+                            900: '#2C261E'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Embedded CSS for Chart Container specifications */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 380px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F4EFE6;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #8A1538;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #720e2d;
+        }
+    </style>
+</head>
+<body class="bg-sand-50 text-slate-800 font-sans antialiased selection:bg-qatar-600 selection:text-white">
+
+<!-- Chosen Palette: Qatar Maroon & Warm Neutral - Deep Maroon (#8A1538), Warm Sand/Beige (#FAF8F5, #F4EFE6), Slate Dark (#1E3A5F), Accent Emerald & Gold -->
+
+<!-- Application Structure Plan: 
+  Designed as an interactive executive report SPA with 5 core functional modules:
+  1. Executive Dashboard (Hero & Key Metrics): Interactive KPIs showing total crises, LNG capacity target, SWF buffer, peg status, and crisis severity distribution chart.
+  2. Chronological Matrix & Filterable Timeline: Searchable, filterable matrix of all 24 events with detailed slide-over/modal drawer for deep-dive analysis.
+  3. Transmission Mechanisms Simulator: Dynamic tabbed tool explaining Currency Peg, Hydrocarbon Cycles, and Logistics/Geopolitics with interactive line/bar charts.
+  4. Structural De-risking & LNG Anchor: Visualizing banking sector reforms (non-resident deposit reductions) and LNG expansion trajectory to 142 MTPA.
+  5. 2026–2030 Strategic Risk Radar: Projections, structural risks (NDS3, Strait of Hormuz bottleneck, global LNG glut), and resilience buffers.
+-->
+
+<!-- Visualization & Content Choices:
+  1. Severity & Event Type Breakdown -> Donut Chart (Chart.js / Canvas) -> Quick overview of historic shock composition.
+  2. Historic Oil Price vs Fiscal Balance -> Dual Bar/Line Chart (Chart.js / Canvas) -> Demonstrates transmission of hydrocarbon shocks to state budget.
+  3. Banking External Deposit Ratio Shift -> Horizontal Stacked/Bar Chart (Chart.js) -> Visualizes de-risking post-2017 blockade.
+  4. Event Filtering & Deep Dive -> Vanilla JS dynamic DOM manipulation + HTML Table & Cards -> Instant exploration without page reload.
+  5. All graphics strictly use Chart.js Canvas or HTML/Tailwind CSS components. NO SVG OR MERMAID USED.
+-->
+
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <!-- TOP NAVIGATION BAR -->
+    <header class="sticky top-0 z-40 bg-sand-50/90 backdrop-blur-md border-b border-sand-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-lg bg-qatar-600 text-white flex items-center justify-center font-display font-bold text-xl shadow-md">
+                        QA
+                    </div>
+                    <div>
+                        <h1 class="font-display font-bold text-[#121417] text-base sm:text-lg leading-tight">
+                            Katar Kriz Kronolojisi <span class="text-qatar-600"> (1971–2026)</span>
+                        </h1>
+                        <p class="text-xs text-slate-500 hidden sm:block">Makroekonomik Dayanıklılık & Jeopolitik Şok Portalı</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Nav Links -->
+                <nav class="hidden md:flex space-x-1 lg:space-x-2 text-xs lg:text-sm font-semibold text-slate-600">
+                    <a href="#overview" class="px-3 py-2 rounded-md hover:text-qatar-600 hover:bg-sand-100 transition">Genel Bakış</a>
+                    <a href="#chronology" class="px-3 py-2 rounded-md hover:text-qatar-600 hover:bg-sand-100 transition">Kriz Matrisi</a>
+                    <a href="#transmission" class="px-3 py-2 rounded-md hover:text-qatar-600 hover:bg-sand-100 transition">İletim Mekanizmaları</a>
+                    <a href="#structural" class="px-3 py-2 rounded-md hover:text-qatar-600 hover:bg-sand-100 transition">Yapısal Dönüşüm</a>
+                    <a href="#projections" class="px-3 py-2 rounded-md hover:text-qatar-600 hover:bg-sand-100 transition">2026–2030 Riskler</a>
+                </nav>
+
+                <div class="flex items-center space-x-2">
+                    <a href="#chronology" class="bg-qatar-600 hover:bg-qatar-700 text-white px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium shadow-sm transition">
+                        Veri İncele
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+
+        <!-- SECTION 1: EXECUTIVE DASHBOARD & OVERVIEW -->
+        <section id="overview" class="space-y-6">
+            <!-- Intro Card -->
+            <div class="bg-gradient-to-r from-qatar-900 via-qatar-800 to-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
+                <div class="relative z-10 space-y-4 max-w-3xl">
+                    <div class="inline-flex items-center space-x-2 bg-qatar-600/50 border border-qatar-500/30 px-3 py-1 rounded-full text-xs font-semibold text-sand-100">
+                        <span>🏛️ Stratejik Araştırma Raporu</span>
+                        <span>•</span>
+                        <span>1971–2026 Dönemi</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-4xl font-display font-bold tracking-tight text-white">
+                        Şoklardan Yapısal Dönüşüme: Katar'ın Makroekonomik Dayanıklılık Haritası
+                    </h2>
+                    <p class="text-sand-200 text-sm sm:text-base leading-relaxed">
+                        Katar Devleti'nin 1971 bağımsızlığından günümüze uzanan süreçte maruz kaldığı 24 majör jeopolitik, finansal, emtia ve rejim krizinin ampirik analizi. Sabit kur rejimi (1 USD = 3.64 QAR), LNG arz hakimiyeti ve egemen varlık tamponlarının kriz yönetimindeki rolünü interaktif olarak keşfedin.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Introductory Paragraph for Overview Section -->
+            <div class="bg-white p-5 rounded-xl border border-sand-200 shadow-sm text-sm text-slate-600 leading-relaxed">
+                <strong class="text-[#121417] font-semibold">Bölüm Amacı & Kullanım Rehberi:</strong> Bu genel bakış paneli, araştırmada yer alan 24 kriz olayının temel makroekonomik parametrelerini ve şiddet dağılımlarını bir bakışta sunmaktadır. Aşağıdaki KPI kartları ve grafikler vasıtasıyla, ülkenin finansal savunma kalkanı olan egemen varlık fonu (QIA) büyüklüğünü, sabit kur çıpasını ve kriz tipolojilerini inceleyebilirsiniz.
+            </div>
+
+            <!-- KPI Metric Cards Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="bg-white p-5 rounded-xl border border-sand-200 shadow-sm hover:border-qatar-600/40 transition">
+                    <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Analiz Edilen Kriz Sayısı</div>
+                    <div class="text-2xl sm:text-3xl font-display font-bold text-qatar-600">24 Olay</div>
+                    <div class="text-xs text-slate-500 mt-1">1971 – 2026 Dönemi</div>
+                </div>
+
+                <div class="bg-white p-5 rounded-xl border border-sand-200 shadow-sm hover:border-qatar-600/40 transition">
+                    <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Sabit Kur Çıpası</div>
+                    <div class="text-2xl sm:text-3xl font-display font-bold text-[#121417]">3.64 QAR</div>
+                    <div class="text-xs text-emerald-600 font-medium mt-1">1 USD Sabit Kuru (2001 Resmi)</div>
+                </div>
+
+                <div class="bg-white p-5 rounded-xl border border-sand-200 shadow-sm hover:border-qatar-600/40 transition">
+                    <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">QIA Egemen Varlık Stoku</div>
+                    <div class="text-2xl sm:text-3xl font-display font-bold text-[#121417]">&gt; $500 Mr</div>
+                    <div class="text-xs text-slate-500 mt-1">Kritik Dış Tampon Kalkanı</div>
+                </div>
+
+                <div class="bg-white p-5 rounded-xl border border-sand-200 shadow-sm hover:border-qatar-600/40 transition">
+                    <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Hedef LNG Kapasitesi</div>
+                    <div class="text-2xl sm:text-3xl font-display font-bold text-qatar-600">142 MTPA</div>
+                    <div class="text-xs text-slate-500 mt-1">Kuzey Sahası Genişlemesi</div>
+                </div>
+            </div>
+
+            <!-- Visual Charts Row -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Chart 1: Crisis Severity Distribution -->
+                <div class="bg-white p-6 rounded-xl border border-sand-200 shadow-sm space-y-4">
+                    <div>
+                        <h3 class="text-lg font-bold text-[#121417] font-display">Kriz Türleri ve Şiddet Dağılımı</h3>
+                        <p class="text-xs text-slate-500">1971–2026 arasındaki 24 krizin kategorilere göre kırılımı</p>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="severityChart"></canvas>
+                    </div>
+                    <p class="text-xs text-slate-500 bg-sand-50 p-3 rounded-lg border border-sand-200">
+                        <strong>Önemli Çıkarım:</strong> Krizlerin %50'sinden fazlasını Jeopolitik ve Finansal/Emtia şokları oluşturmakta; hidrokarbon fiyatlarındaki ani dalgalanmalar doğrudan bütçe dengesini etkilemektedir.
+                    </p>
+                </div>
+
+                <!-- Chart 2: Historical Brent vs Fiscal Impact -->
+                <div class="bg-white p-6 rounded-xl border border-sand-200 shadow-sm space-y-4">
+                    <div>
+                        <h3 class="text-lg font-bold text-[#121417] font-display">Tarihi Petrol Fiyatı & Bütçe Dengesi İlişkisi</h3>
+                        <p class="text-xs text-slate-500">Önemli şok dönemlerindeki Brent ($/v) ve Bütçe Dengesi (% GSYH)</p>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="fiscalChart"></canvas>
+                    </div>
+                    <p class="text-xs text-slate-500 bg-sand-50 p-3 rounded-lg border border-sand-200">
+                        <strong>Önemli Çıkarım:</strong> 2014-2016 emtia çöküşünde bütçe açığı -%9.2'ye gerilerken, 2022 Rusya gaz krizi sonrası rekor %14.2 bütçe fazlası verilmiştir.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: CHRONOLOGY & INTERACTIVE DATA MATRIX -->
+        <section id="chronology" class="space-y-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-sand-200 pb-4">
+                <div>
+                    <h2 class="text-2xl font-bold font-display text-[#121417]">Katar Kriz Kronolojisi Saf Veri Matrisi</h2>
+                    <p class="text-xs sm:text-sm text-slate-500">1971–2026 yılları arasında gerçekleşen 24 kriz olayının detaylı filtreleme ve arama paneli</p>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <span class="text-xs text-slate-500 font-medium">Görünüm:</span>
+                    <button id="viewTableBtn" onclick="switchView('table')" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-qatar-600 text-white shadow-sm">Tablo</button>
+                    <button id="viewCardsBtn" onclick="switchView('cards')" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-sand-300 text-slate-700 hover:bg-sand-100">Kartlar</button>
+                </div>
+            </div>
+
+            <!-- Introductory Paragraph for Chronology Section -->
+            <div class="bg-white p-5 rounded-xl border border-sand-200 shadow-sm text-sm text-slate-600 leading-relaxed">
+                <strong class="text-[#121417] font-semibold">Bölüm Amacı & Kullanım Rehberi:</strong> Bu bölüm, raporda incelenen tüm krizleri kronolojik sırayla listeler. Arama çubuğunu ve filtre düğmelerini kullanarak kriz türüne (Jeopolitik, Finansal, Emtia, Askeri/Sınır, Politik, Enerji) veya şiddet seviyesine (Kritik, Yüksek, Orta, Düşük, Pozitif Şok) göre daraltma yapabilirsiniz. Herhangi bir olaya tıklayarak faiz, emtia ve bütçe metriklerinin detaylı analizini açabilirsiniz.
+            </div>
+
+            <!-- Filter Controls -->
+            <div class="bg-white p-4 rounded-xl border border-sand-200 shadow-sm space-y-3">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+                    <!-- Search Input -->
+                    <div class="md:col-span-4">
+                        <label class="block text-xs font-semibold text-slate-500 mb-1">Arama</label>
+                        <input type="text" id="searchInput" oninput="applyFilters()" placeholder="Kriz adı, ID, olay veya kaynak ara..." class="w-full bg-sand-50 border border-sand-300 rounded-lg px-3 py-2 text-xs focus:ring-2 focus:ring-qatar-600 focus:outline-none">
+                    </div>
+
+                    <!-- Filter Type -->
+                    <div class="md:col-span-4">
+                        <label class="block text-xs font-semibold text-slate-500 mb-1">Kriz Türü</label>
+                        <select id="typeFilter" onchange="applyFilters()" class="w-full bg-sand-50 border border-sand-300 rounded-lg px-3 py-2 text-xs focus:ring-2 focus:ring-qatar-600 focus:outline-none">
+                            <option value="ALL">Tümü (Tüm Kategoriler)</option>
+                            <option value="Jeopolitik">Jeopolitik</option>
+                            <option value="Finansal">Finansal</option>
+                            <option value="Emtia">Emtia</option>
+                            <option value="Askeri">Askeri / Sınır</option>
+                            <option value="Politik">Politik / Rejim</option>
+                            <option value="Enerji">Enerji / Strateji</option>
+                        </select>
+                    </div>
+
+                    <!-- Filter Severity -->
+                    <div class="md:col-span-4">
+                        <label class="block text-xs font-semibold text-slate-500 mb-1">Kriz Şiddeti</label>
+                        <select id="severityFilter" onchange="applyFilters()" class="w-full bg-sand-50 border border-sand-300 rounded-lg px-3 py-2 text-xs focus:ring-2 focus:ring-qatar-600 focus:outline-none">
+                            <option value="ALL">Tümü (Tüm Şiddetler)</option>
+                            <option value="Kritik">Kritik</option>
+                            <option value="Yüksek">Yüksek</option>
+                            <option value="Orta">Orta</option>
+                            <option value="Düşük">Düşük</option>
+                            <option value="Pozitif Şok">Pozitif Şok</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="flex justify-between items-center text-xs text-slate-500 pt-1">
+                    <span>Listelenen Kriz Sayısı: <strong id="eventCount" class="text-qatar-600 font-bold">24</strong> / 24</span>
+                    <button onclick="resetFilters()" class="text-qatar-600 hover:underline font-medium">Filtreleri Sıfırla</button>
+                </div>
+            </div>
+
+            <!-- TABLE VIEW -->
+            <div id="tableViewContainer" class="bg-white rounded-xl border border-sand-200 shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead>
+                            <tr class="bg-sand-100 text-slate-700 font-semibold border-b border-sand-200">
+                                <th class="p-3">#</th>
+                                <th class="p-3">EVENT_ID</th>
+                                <th class="p-3">Tarih (Başlangıç/Zirve/Bitiş)</th>
+                                <th class="p-3">Kriz Türü</th>
+                                <th class="p-3">Şiddet</th>
+                                <th class="p-3">LNG / Petrol</th>
+                                <th class="p-3">Faiz</th>
+                                <th class="p-3">Ek Metrikler (Borsa / Bütçe / CDS)</th>
+                                <th class="p-3 text-right">Detay</th>
+                            </tr>
+                        </thead>
+                        <tbody id="matrixTableBody" class="divide-y divide-sand-200">
+                            <!-- Dynamic Content Rendered via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- CARDS VIEW (Hidden by default) -->
+            <div id="cardsViewContainer" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Dynamic Content Rendered via JS -->
+            </div>
+        </section>
+
+        <!-- SECTION 3: TRANSMISSION MECHANISMS EXPLORER -->
+        <section id="transmission" class="space-y-6">
+            <div class="border-b border-sand-200 pb-4">
+                <h2 class="text-2xl font-bold font-display text-[#121417]">İletim Mekanizmaları ve Çapraz Korelasyon Analizi</h2>
+                <p class="text-xs sm:text-sm text-slate-500">Dışsal şokların Katar ekonomisine, bankacılık likiditesine ve bütçeye yayılma kanalları</p>
+            </div>
+
+            <!-- Introductory Paragraph for Transmission Section -->
+            <div class="bg-white p-5 rounded-xl border border-sand-200 shadow-sm text-sm text-slate-600 leading-relaxed">
+                <strong class="text-[#121417] font-semibold">Bölüm Amacı & Kullanım Rehberi:</strong> Katar ekonomisinde geleneksel devalüasyon kanalı sabit kur nedeniyle kapalı olduğundan, dış şoklar doğrudan bankacılık likiditesi, bütçe dengesi ve lojistik hatlar üzerinden iletilir. Aşağıdaki sekme butonlarını tıklayarak 3 ana iletim kanalını (Sabit Kur, Hidrokarbon Döngüsü ve Lojistik Kırılganlıklar) detaylı simülasyon ve verilerle inceleyebilirsiniz.
+            </div>
+
+            <!-- Interactive Mechanism Tabs -->
+            <div class="bg-white rounded-xl border border-sand-200 shadow-sm overflow-hidden">
+                <div class="flex border-b border-sand-200 bg-sand-100/50">
+                    <button onclick="showMechTab('peg')" id="tabBtn-peg" class="flex-1 py-3 px-4 text-xs sm:text-sm font-bold text-center border-b-2 border-qatar-600 text-qatar-600 bg-white">
+                        3.1 Sabit Kur (QAR 3.64) & Para Politikası
+                    </button>
+                    <button onclick="showMechTab('oil')" id="tabBtn-oil" class="flex-1 py-3 px-4 text-xs sm:text-sm font-bold text-center border-b-2 border-transparent text-slate-500 hover:text-slate-800">
+                        3.2 Hidrokarbon Döngüsü & Bütçe
+                    </button>
+                    <button onclick="showMechTab('logistics')" id="tabBtn-logistics" class="flex-1 py-3 px-4 text-xs sm:text-sm font-bold text-center border-b-2 border-transparent text-slate-500 hover:text-slate-800">
+                        3.3 Jeopolitik & Lojistik Darboğazlar
+                    </button>
+                </div>
+
+                <div class="p-6">
+                    <!-- Tab 1 Content: Currency Peg -->
+                    <div id="mechTab-peg" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                            <div class="space-y-3 text-sm text-slate-700">
+                                <h3 class="text-lg font-bold text-[#121417] font-display">Mundell-Fleming "İmkânsız Üçleme" Mekanizması</h3>
+                                <p>
+                                    Katar Merkez Bankası (QCB), parasal çerçevesini <strong>1 USD = 3.64 QAR</strong> sabit kur çıpasına bağlamıştır. Sermaye hareketlerinin serbest olduğu bu sistemde bağımsız para politikası uygulanamaz ve QCB faiz oranları ABD Federal Rezerv kararlarını birebir takip eder.
+                                </p>
+                                <div class="bg-sand-100 p-4 rounded-lg space-y-2 text-xs border border-sand-200">
+                                    <div class="font-bold text-[#121417]">Şok İletim Zinciri:</div>
+                                    <div class="flex items-center space-x-2 text-slate-600">
+                                        <span class="bg-qatar-600 text-white px-2 py-0.5 rounded font-mono text-[10px]">1</span>
+                                        <span>Dışsal Jeopolitik / Emtia Şoku baş gösterir.</span>
+                                    </div>
+                                    <div class="flex items-center space-x-2 text-slate-600">
+                                        <span class="bg-qatar-600 text-white px-2 py-0.5 rounded font-mono text-[10px]">2</span>
+                                        <span>Yabancı mevduat çıkışı (Non-resident deposits) yaşanır.</span>
+                                    </div>
+                                    <div class="flex items-center space-x-2 text-slate-600">
+                                        <span class="bg-qatar-600 text-white px-2 py-0.5 rounded font-mono text-[10px]">3</span>
+                                        <span>QIBOR bankalararası faizler aniden fırlatılır.</span>
+                                    </div>
+                                    <div class="flex items-center space-x-2 text-slate-600">
+                                        <span class="bg-qatar-600 text-white px-2 py-0.5 rounded font-mono text-[10px]">4</span>
+                                        <span>QCB & QIA bilanço likidite enjeksiyonu ile kuru ve bankaları destekler.</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-sand-50 p-4 rounded-xl border border-sand-200">
+                                <div class="text-xs font-bold text-slate-700 mb-2 text-center">2017 Ablukası Yabancı Mevduat Çıkışı ve Likidite Enjeksiyonu</div>
+                                <div class="chart-container">
+                                    <canvas id="liquidityChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab 2 Content: Hydrocarbon Cycles -->
+                    <div id="mechTab-oil" class="hidden space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                            <div class="space-y-3 text-sm text-slate-700">
+                                <h3 class="text-lg font-bold text-[#121417] font-display">Petrol Endeksli LNG Kontratları ve Gecikme Etkisi</h3>
+                                <p>
+                                    Katar kamu gelirlerinin %75-85'i doğrudan petrol ve doğal gaz ihracatından gelir. Küresel LNG satış sözleşmeleri geleneksel olarak Brent petrole endekslidir (Slope to Brent %11-%14).
+                                </p>
+                                <ul class="list-disc list-inside text-xs space-y-1.5 text-slate-600">
+                                    <li><strong>3–6 Ay Gecikme (Lag Effect):</strong> Petrol fiyatındaki düşüş LNG birim fiyatına 3-6 ay sonra yansır.</li>
+                                    <li><strong>2014–2016 Emtia Çöküşü:</strong> Brent $115 → $28/v düştü; 2016 bütçe açığı -%9.2 oldu. Konsolidasyonlar ve dış borçlanma ile altyapı yatırımları korundu.</li>
+                                    <li><strong>2022 Avrupa Gaz Krizi:</strong> TTF €310/MWh zirvesiyle bütçe fazlası +%14.2'ye fırladı.</li>
+                                </ul>
+                            </div>
+                            <div class="bg-sand-50 p-4 rounded-xl border border-sand-200">
+                                <div class="text-xs font-bold text-slate-700 mb-2 text-center">LNG Satış Sözleşmesi Fiyat Gecikme Modeli</div>
+                                <div class="chart-container">
+                                    <canvas id="lagChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab 3 Content: Logistics -->
+                    <div id="mechTab-logistics" class="hidden space-y-6">
+                        <div class="space-y-4">
+                            <h3 class="text-lg font-bold text-[#121417] font-display">Jeopolitik Darboğazlar ve Tedarik Zinciri Esnekliği</h3>
+                            <p class="text-sm text-slate-700">
+                                Katar Yarımadası'nın tek kara sınırı Suudi Arabistan (Salwa kapısı) ile olup, tüm LNG deniz ihracatı Basra Körfezi ve Hürmüz Boğazı'na bağımlıdır.
+                            </p>
+                            
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+                                <div class="p-4 bg-sand-50 rounded-lg border border-sand-200 space-y-2">
+                                    <div class="font-bold text-qatar-600 text-sm">2017 Dörtlü Abluka</div>
+                                    <p class="text-slate-600">Kara ve hava yolları kapandı. 48 saatte Türkiye ve İran üzerinden hava köprüleri, Umman ve Hamad Limanı üzerinden deniz hatları kuruldu.</p>
+                                </div>
+                                <div class="p-4 bg-sand-50 rounded-lg border border-sand-200 space-y-2">
+                                    <div class="font-bold text-qatar-600 text-sm">2023–24 Kızıldeniz Krizi</div>
+                                    <p class="text-slate-600">Husi saldırıları nedeniyle Avrupa LNG kargoları Süveyş'i terk edip Ümit Burnu'na yöneldi (+10-14 gün ek seyir süresi).</p>
+                                </div>
+                                <div class="p-4 bg-sand-50 rounded-lg border border-sand-200 space-y-2">
+                                    <div class="font-bold text-qatar-600 text-sm">2024–26 Hürmüz Riski</div>
+                                    <p class="text-slate-600">İran-İsrail tırmanması Hürmüz Boğazı'nı tehdit ediyor. Ras Laffan tesislerinin bypass boru hattı bulunmuyor.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: STRUCTURAL DE-RISKING & LNG ANCHOR -->
+        <section id="structural" class="space-y-6">
+            <div class="border-b border-sand-200 pb-4">
+                <h2 class="text-2xl font-bold font-display text-[#121417]">İkinci ve Üçüncü Dereceden Yapısal Çıkarımlar</h2>
+                <p class="text-xs sm:text-sm text-slate-500">Bankacılık reformları, gaz diplomasisi ve ulusal güvenlik kalkanı olarak LNG</p>
+            </div>
+
+            <!-- Introductory Paragraph for Structural Section -->
+            <div class="bg-white p-5 rounded-xl border border-sand-200 shadow-sm text-sm text-slate-600 leading-relaxed">
+                <strong class="text-[#121417] font-semibold">Bölüm Amacı & Kullanım Rehberi:</strong> Yaşanan krizler Katar'ın makroekonomik regülasyonlarında kalıcı dönüşümler yaratmıştır. Aşağıdaki görselleştirme ve analiz kartları, 2017 ablukası sonrasında bankacılık sisteminde uygulanan yabancı kaynak kısıtlamalarını ve enerji diplomasisinin ülkeye sağladığı jeopolitik dokunulmazlığı incelemektedir.
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Banking Sector Regulation Chart -->
+                <div class="bg-white p-6 rounded-xl border border-sand-200 shadow-sm space-y-4">
+                    <div>
+                        <h3 class="text-lg font-bold text-[#121417] font-display">4.1 Bankacılık Dış Yükümlülük Düzeltmesi</h3>
+                        <p class="text-xs text-slate-500">Yerleşik olmayan mevduat oranının kademeli olarak düşürülmesi (2017–2024)</p>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="bankingChart"></canvas>
+                    </div>
+                    <p class="text-xs text-slate-600 bg-sand-50 p-3 rounded-lg border border-sand-200">
+                        QCB makroihtiyati kararlarıyla yabancı mevduat oranı %35'ten %15'in altına düşürülmüş, Sermaye Yeterlilik Rasyosu (CAR) %19-20 seviyesine yükseltilerek sistem dışı şoklara karşı izole edilmiştir.
+                    </p>
+                </div>
+
+                <!-- Strategic LNG Security Anchor -->
+                <div class="bg-white p-6 rounded-xl border border-sand-200 shadow-sm space-y-4">
+                    <div>
+                        <h3 class="text-lg font-bold text-[#121417] font-display">4.2 Gaz Diplomasisi & Güvenlik Çapası</h3>
+                        <p class="text-xs text-slate-500">LNG'nin bir gelir kaynağından öte ulusal güvenlik mimarisine dönüşümü</p>
+                    </div>
+
+                    <div class="space-y-3 text-xs">
+                        <div class="p-3 bg-sand-50 rounded-lg border border-sand-200 flex items-start space-x-3">
+                            <span class="text-xl">🚢</span>
+                            <div>
+                                <strong class="text-[#121417] block font-semibold">Kuzey Sahası Genişlemesi (NFE / NFS / NFW)</strong>
+                                <span class="text-slate-600">LNG kapasitesinin 77 MTPA'dan 142 MTPA'ya çıkarılması. AB ve Asya'nın Katar gazına yapısal bağımlılığı artmakta ve diplomatik dokunulmazlık sağlamaktadır.</span>
+                            </div>
+                        </div>
+
+                        <div class="p-3 bg-sand-50 rounded-lg border border-sand-200 flex items-start space-x-3">
+                            <span class="text-xl">🕊️</span>
+                            <div>
+                                <strong class="text-[#121417] block font-semibold">Küresel Arabuluculuk Rolü</strong>
+                                <span class="text-slate-600">Hamas, Taliban, ABD-İran eksenindeki krizlerde arabuluculuk masası olması, ülkeye küresel diplomaside vazgeçilmez bir alan açmaktadır.</span>
+                            </div>
+                        </div>
+
+                        <div class="p-3 bg-sand-50 rounded-lg border border-sand-200 flex items-start space-x-3">
+                            <span class="text-xl">🛡️</span>
+                            <div>
+                                <strong class="text-[#121417] block font-semibold">El-Udeyd Üssü & Askeri Şemsiye</strong>
+                                <span class="text-slate-600">ABD CENTCOM karargâhının finanse edilmesi, Körfez içi askeri müdahale ve doğrudan işgal risklerine karşı nihai güvenlik garantisidir.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: STRATEGIC RISK PROJECTIONS (2026–2030) -->
+        <section id="projections" class="space-y-6">
+            <div class="border-b border-sand-200 pb-4">
+                <h2 class="text-2xl font-bold font-display text-[#121417]">5. Sonuç ve Stratejik Risk Projeksiyonu (2026–2030)</h2>
+                <p class="text-xs sm:text-sm text-slate-500">Önümüzdeki dönemde Katar ekonomisini bekleyen temel makroekonomik ve jeopolitik risk parametreleri</p>
+            </div>
+
+            <!-- Introductory Paragraph for Projections Section -->
+            <div class="bg-white p-5 rounded-xl border border-sand-200 shadow-sm text-sm text-slate-600 leading-relaxed">
+                <strong class="text-[#121417] font-semibold">Bölüm Amacı & Kullanım Rehberi:</strong> Bu son bölümde, Katar'ın 2026–2030 dönemindeki orta vadeli büyüme modeli, karşı karşıya olduğu temel kırılganlıklar ve şoklara karşı mevcut koruyucu tamponları (Low extraction cost, SWF büyüklüğü) özetlenmektedir.
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Risk Card 1 -->
+                <div class="bg-white p-5 rounded-xl border-t-4 border-t-amber-500 border-x border-b border-sand-200 shadow-sm space-y-3">
+                    <div class="text-xs font-bold text-amber-600 uppercase tracking-wider">Yapısal Dönüşüm Sınavı</div>
+                    <h3 class="font-bold text-[#121417] font-display">Post-2022 İnşaat Döngüsü Sonu</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        FIFA 2022 Dünya Kupası ile tamamlanan $220 milyarlık dev altyapı hamlesi sonrasında inşaat odaklı büyüme modeli sona ermiştir. NDS3 (Üçüncü Ulusal Kalkınma Stratejisi) kapsamında bilgi ekonomisine geçiş zorunluluğu bulunmaktadır.
+                    </p>
+                </div>
+
+                <!-- Risk Card 2 -->
+                <div class="bg-white p-5 rounded-xl border-t-4 border-t-qatar-600 border-x border-b border-sand-200 shadow-sm space-y-3">
+                    <div class="text-xs font-bold text-qatar-600 uppercase tracking-wider">Jeopolitik Darboğaz Riski</div>
+                    <h3 class="font-bold text-[#121417] font-display">Hürmüz Boğazı Bağımlılığı</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Bölgesel çatışmaların Hürmüz Boğazı deniz seyrüseferini felce uğratması durumunda Ras Laffan tesisleri için alternatif bir tahliye koridoru bulunmamaktadır. Bu durum CDS primlerini hassas kılmaktadır.
+                    </p>
+                </div>
+
+                <!-- Risk Card 3 -->
+                <div class="bg-white p-5 rounded-xl border-t-4 border-t-blue-600 border-x border-b border-sand-200 shadow-sm space-y-3">
+                    <div class="text-xs font-bold text-blue-600 uppercase tracking-wider">Emtia Arz Doygunluğu</div>
+                    <h3 class="font-bold text-[#121417] font-display">Küresel LNG Kapasite Dalgası</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        2026 sonrasında ABD ve Katar genişlemeleriyle devreye girecek devasa küresel LNG kapasitesi, gaz spot fiyatlarını uzun vadeli marjinal maliyet seviyelerine çekme riski taşımaktadır.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Resilience Buffers Summary Banner -->
+            <div class="bg-sand-100 rounded-xl p-6 border border-sand-200 space-y-4">
+                <h3 class="text-base font-bold text-[#121417] font-display">Katar'ın Şoklara Karşı Makroekonomik Koruma Tamponları</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+                    <div class="bg-white p-4 rounded-lg border border-sand-200">
+                        <div class="font-bold text-qatar-600 text-sm mb-1">$1.5 – $2.0 / MMBtu</div>
+                        <div class="text-slate-700">Dünyanın en düşük LNG birim çıkarma maliyeti sayesinde düşük gaz fiyatlarında dahi kârlılık korunur.</div>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg border border-sand-200">
+                        <div class="font-bold text-qatar-600 text-sm mb-1">&gt; $500 Milyar SWF</div>
+                        <div class="text-slate-700">QIA küresel varlık stoku ve düşük kamu borcu (%40'ın altı) maliye politikasında devasa hareket alanı sağlar.</div>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg border border-sand-200">
+                        <div class="font-bold text-qatar-600 text-sm mb-1">Katı Makroihtiyati Çerçeve</div>
+                        <div class="text-slate-700">Temizlenmiş banka bilançoları, düşük NPL (%1.5-2) ve yüksek CAR (%20) finansal istikrarı teminat altına alır.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- EVENT DETAIL MODAL DRAWER -->
+    <div id="eventModal" class="fixed inset-0 z-50 hidden bg-[#1E3A5F]/60 backdrop-blur-sm flex justify-end transition-opacity">
+        <div class="w-full max-w-xl bg-white h-full overflow-y-auto p-6 sm:p-8 space-y-6 shadow-2xl relative">
+            <button onclick="closeModal()" class="absolute top-5 right-5 text-slate-400 hover:text-slate-700 p-2 text-xl font-bold">✕</button>
+            
+            <div class="space-y-2">
+                <span id="modalEventId" class="inline-block bg-qatar-100 text-qatar-700 text-xs font-mono font-bold px-2.5 py-1 rounded">QA-0000-XXX</span>
+                <h3 id="modalTitle" class="text-xl sm:text-2xl font-bold font-display text-[#121417]">Kriz Başlığı</h3>
+                <div class="flex items-center space-x-2 text-xs text-slate-500">
+                    <span id="modalDates">00.00.0000 - 00.00.0000</span>
+                    <span>•</span>
+                    <span id="modalCategory" class="font-semibold text-slate-700">Kategori</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 bg-sand-50 p-4 rounded-xl border border-sand-200 text-xs">
+                <div>
+                    <span class="text-slate-500 block">Kriz Şiddeti</span>
+                    <strong id="modalSeverity" class="text-[#121417] text-sm">Kritik</strong>
+                </div>
+                <div>
+                    <span class="text-slate-500 block">Dönem Faiz Oranı</span>
+                    <strong id="modalInterest" class="text-[#121417] text-sm">%0.00</strong>
+                </div>
+                <div class="col-span-2">
+                    <span class="text-slate-500 block">Petrol / LNG Fiyat Seviyesi</span>
+                    <strong id="modalEnergy" class="text-[#121417] text-sm">Petrol: $0 / LNG: $0</strong>
+                </div>
+            </div>
+
+            <div class="space-y-3">
+                <h4 class="text-sm font-bold text-[#121417] border-b border-sand-200 pb-1">Ek Metrikler & Makro Etkiler</h4>
+                <p id="modalMetrics" class="text-xs text-slate-700 leading-relaxed bg-sand-50/50 p-3 rounded-lg border border-sand-200">
+                    Borsa, Bütçe ve CDS metrik detayları...
+                </p>
+            </div>
+
+            <div class="space-y-3">
+                <h4 class="text-sm font-bold text-[#121417] border-b border-sand-200 pb-1">Akademik / Resmi Kaynaklar</h4>
+                <p id="modalSource" class="text-xs text-slate-500 font-mono bg-sand-100 p-2.5 rounded border border-sand-200">
+                    IMF, QCB, World Bank
+                </p>
+            </div>
+
+            <div class="pt-4 border-t border-sand-200">
+                <button onclick="closeModal()" class="w-full bg-[#1E3A5F] hover:bg-slate-800 text-white font-semibold py-2.5 rounded-xl text-xs transition">
+                    Pencereyi Kapat
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#1E3A5F] text-sand-200 py-8 border-t border-slate-800 mt-16 text-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div>
+                <strong class="text-white font-display text-sm">Katar Kriz Kronolojisi Araştırması (1971–2026)</strong>
+                <p class="text-slate-400 mt-1">Sadece veri ve analitik bilgilendirme amaçlı hazırlanan interaktif rapordur.</p>
+            </div>
+            <div class="text-slate-400 text-right">
+                <span>Kaynaklar: IMF, QCB, QIA, QatarEnergy, World Bank, ICG, MEED</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC & DATA STORAGE -->
+    <script>
+        // CRITERIA DATA BASE - 24 Major Qatar Crises (1971-2026)
+        const crisisData = [
+            {
+                id: "QA-1971-IND",
+                code: "QA-1971-IND",
+                title: "Bağımsızlık & Federasyon Dağılması",
+                onset: "03.09.1971",
+                peak: "15.09.1971",
+                end: "31.12.1971",
+                category: "Jeopolitik",
+                severity: "Orta",
+                energy: "Petrol: $3.60/v",
+                interest: "%5.50 (Fed Ref)",
+                metrics: "QAR/USD 3.64 fiili çıpalanma süreci; 9'lu emirlik federasyonunun dağılması.",
+                source: "IMF, Tarih Arşivi"
+            },
+            {
+                id: "QA-1973-EMB",
+                code: "QA-1973-EMB",
+                title: "OPEC Petrol Ambargosu",
+                onset: "17.10.1973",
+                peak: "15.01.1974",
+                end: "18.03.1974",
+                category: "Emtia",
+                severity: "Yüksek",
+                energy: "Petrol: $3.00 → $12.00/v",
+                interest: "%7.50 (Fed Ref)",
+                metrics: "Mali gelirler %300 arttı; GSYH büyümesi nominal %85 sıçradı.",
+                source: "EIA, OPEC"
+            },
+            {
+                id: "QA-1979-REV",
+                code: "QA-1979-REV",
+                title: "İran Devrimi & 2. Petrol Şoku",
+                onset: "11.02.1979",
+                peak: "15.11.1979",
+                end: "22.09.1980",
+                category: "Jeopolitik",
+                severity: "Yüksek",
+                energy: "Petrol: $14.00 → $39.50/v",
+                interest: "%11.50 (Fed Ref)",
+                metrics: "Bütçe fazlası GSYH'nin %28'ine ulaştı; enflasyon %14.2'ye fırladı.",
+                source: "IMF, World Bank"
+            },
+            {
+                id: "QA-1982-REC",
+                code: "QA-1982-REC",
+                title: "1982-86 Dış Borç & Emtia Resesyonu",
+                onset: "01.03.1982",
+                peak: "15.07.1986",
+                end: "31.12.1986",
+                category: "Emtia",
+                severity: "Kritik",
+                energy: "Petrol: $34.00 → $9.80/v",
+                interest: "%6.00 (QMA)",
+                metrics: "Kümülatif reel GSYH -%16 daralma; bütçe açığı GSYH'nin -%12'si.",
+                source: "QMA, BP Review"
+            },
+            {
+                id: "QA-1986-DIB",
+                code: "QA-1986-DIB",
+                title: "Fasht al-Dibal Sınır Çatışması",
+                onset: "26.04.1986",
+                peak: "05.05.1986",
+                end: "15.06.1986",
+                category: "Askeri",
+                severity: "Orta",
+                energy: "Petrol: $12.00/v",
+                interest: "%6.50 (QMA)",
+                metrics: "Fasht al-Dibal helikopter operasyonu; askeri bütçede %22 artış.",
+                source: "GCC Arşivi, ICG"
+            },
+            {
+                id: "QA-1990-GFC",
+                code: "QA-1990-GFC",
+                title: "Körfez Savaşı & Khafji Muharebesi",
+                onset: "02.08.1990",
+                peak: "17.01.1991",
+                end: "28.02.1991",
+                category: "Askeri",
+                severity: "Kritik",
+                energy: "Petrol: $16.00 → $41.00/v",
+                interest: "%7.50 (QMA)",
+                metrics: "Khafji Muharebesi'ne katılım; bankacılık mevduat çıkışı %14.",
+                source: "IMF, QCB"
+            },
+            {
+                id: "QA-1992-BOD",
+                code: "QA-1992-BOD",
+                title: "Al-Khofous Sınır Çatışması",
+                onset: "30.09.1992",
+                peak: "02.10.1992",
+                end: "20.12.1992",
+                category: "Askeri",
+                severity: "Orta",
+                energy: "Petrol: $20.20/v",
+                interest: "%5.00 (QCB)",
+                metrics: "Al-Khofous sınır karakolu çatışması (3 ölü); ikili güvenlik anlaşması askıya alındı.",
+                source: "ICG, Reuters"
+            },
+            {
+                id: "QA-1995-COU",
+                code: "QA-1995-COU",
+                title: "Şeyh Hamad Kansız Darbesi",
+                onset: "27.06.1995",
+                peak: "30.06.1995",
+                end: "31.12.1995",
+                category: "Politik",
+                severity: "Yüksek",
+                energy: "Petrol: $17.50/v",
+                interest: "%5.50 (QCB)",
+                metrics: "Şeyh Hamad kansız darbesi; eski Emir'in 3-12 milyar $'lık fon davası.",
+                source: "CRS, MEED"
+            },
+            {
+                id: "QA-1996-CCO",
+                code: "QA-1996-CCO",
+                title: "Ebu Ali Karşı Darbe Girişimi",
+                onset: "14.02.1996",
+                peak: "16.02.1996",
+                end: "30.06.1996",
+                category: "Politik",
+                severity: "Kritik",
+                energy: "Petrol: $18.80/v",
+                interest: "%5.75 (QCB)",
+                metrics: "Ebu Ali Operasyonu (karşı darbe engellendi); Al Jazeera'nın kuruluşu.",
+                source: "CRS, ICG"
+            },
+            {
+                id: "QA-1997-AFC",
+                code: "QA-1997-AFC",
+                title: "Asya Finansal Krizi & LNG Borç Riski",
+                onset: "02.07.1997",
+                peak: "15.12.1998",
+                end: "01.03.1999",
+                category: "Finansal",
+                severity: "Yüksek",
+                energy: "Petrol: $9.50/v; LNG: $2.2/MMBtu",
+                interest: "%5.00 (QCB)",
+                metrics: "Kamu borcu/GSYH %78'e sıçradı; Ras Laffan LNG borç servisi riski.",
+                source: "IMF, QCB, Qatargas"
+            },
+            {
+                id: "QA-2001-ICJ",
+                code: "QA-2001-ICJ",
+                title: "UAD Zubarah Sınır Kararı",
+                onset: "16.03.2001",
+                peak: "16.03.2001",
+                end: "30.04.2001",
+                category: "Jeopolitik",
+                severity: "Düşük",
+                energy: "Petrol: $25.50/v",
+                interest: "%4.50 (QCB)",
+                metrics: "UAD Zubarah kararında Katar lehine hüküm; jeopolitik risk primi düştü.",
+                source: "ICJ Reports"
+            },
+            {
+                id: "QA-2003-IRQ",
+                code: "QA-2003-IRQ",
+                title: "Irak Savaşı & CENTCOM Üssü",
+                onset: "20.03.2003",
+                peak: "09.04.2003",
+                end: "01.05.2003",
+                category: "Jeopolitik",
+                severity: "Orta",
+                energy: "Petrol: $34.50/v",
+                interest: "%2.25 (QCB)",
+                metrics: "El-Udeyd Üssü ABD CENTCOM karargâhı oldu; savunma harcamaları %30 arttı.",
+                source: "US DoD, CRS"
+            },
+            {
+                id: "QA-2005-BOM",
+                code: "QA-2005-BOM",
+                title: "Doha Tiyatro İntihar Saldırısı",
+                onset: "19.03.2005",
+                peak: "19.03.2005",
+                end: "31.03.2005",
+                category: "Politik",
+                severity: "Düşük",
+                energy: "Petrol: $55.00/v",
+                interest: "%3.50 (QCB)",
+                metrics: "Doha Tiyatro İntihar Saldırısı (1 ölü, 12 yaralı); güvenlik taramaları artırıldı.",
+                source: "CRS, QNA"
+            },
+            {
+                id: "QA-2005-MOR",
+                code: "QA-2005-MOR",
+                title: "Kuzey Sahası Moratoryumu",
+                onset: "01.04.2005",
+                peak: "01.01.2010",
+                end: "03.04.2017",
+                category: "Enerji",
+                severity: "Orta",
+                energy: "Petrol: $53.00/v",
+                interest: "%4.00 (QCB)",
+                metrics: "Kuzey Sahası geliştirme moratoryumu; 77 milyon ton/yıl LNG tavanı kondu.",
+                source: "QatarEnergy, EIA"
+            },
+            {
+                id: "QA-2008-GFC",
+                code: "QA-2008-GFC",
+                title: "Küresel Finansal Kriz",
+                onset: "15.09.2008",
+                peak: "24.10.2008",
+                end: "30.06.2009",
+                category: "Finansal",
+                severity: "Kritik",
+                energy: "Petrol: $147 → $36/v; JKM: $15 → $4",
+                interest: "%4.50 (QCB)",
+                metrics: "QE Endeksi %42 düştü; QIA yerli bankaların %10-20 hissesini (5,3 milyar $) satın aldı.",
+                source: "IMF, QCB, QIA"
+            },
+            {
+                id: "QA-2011-ASP",
+                code: "QA-2011-ASP",
+                title: "Arap Baharı Bölgesel Müdahaleleri",
+                onset: "14.01.2011",
+                peak: "20.10.2011",
+                end: "31.12.2012",
+                category: "Jeopolitik",
+                severity: "Yüksek",
+                energy: "Petrol: $111.00/v; JKM: $16.5",
+                interest: "%4.50 (QCB Repo)",
+                metrics: "Libya, Suriye, Mısır dış müdahaleleri; dış askeri/mali yardım >$10 milyar.",
+                source: "ICG, SIPRI"
+            },
+            {
+                id: "QA-2014-AMB",
+                code: "QA-2014-AMB",
+                title: "2014 GCC Diplomatik Krizi",
+                onset: "05.03.2014",
+                peak: "15.04.2014",
+                end: "16.11.2014",
+                category: "Jeopolitik",
+                severity: "Orta",
+                energy: "Petrol: $108.00/v",
+                interest: "%4.50 (QCB Repo)",
+                metrics: "Suudi/BAE/Bahreyn büyükelçilerini çekti; QE borsası %3,2 dalgalandı; Riyad Anlaşması.",
+                source: "GCC, Reuters"
+            },
+            {
+                id: "QA-2014-OIL",
+                code: "QA-2014-OIL",
+                title: "2014-16 Emtia / Petrol Çöküşü",
+                onset: "15.06.2014",
+                peak: "20.01.2016",
+                end: "31.12.2016",
+                category: "Emtia",
+                severity: "Yüksek",
+                energy: "Petrol: $115 → $27.8/v",
+                interest: "%4.50 (QCB Repo)",
+                metrics: "2016 Bütçe açığı GSYH'nin -%9,2'si; kamu kurumlarında ve QP'de birleşmeler.",
+                source: "IMF, QCB, MoF"
+            },
+            {
+                id: "QA-2017-BLK",
+                code: "QA-2017-BLK",
+                title: "2017-21 Dörtlü Ambargo / Abluka",
+                onset: "05.06.2017",
+                peak: "15.07.2017",
+                end: "05.01.2021",
+                category: "Jeopolitik",
+                severity: "Kritik",
+                energy: "Petrol: $49.00/v; LNG: $5.8/MMBtu",
+                interest: "%2.25 (QCB Repo)",
+                metrics: "Yabancı mevduat çıkışı $30 mlr; QIA/QCB $40 mlr likidite enjekte etti; CDS 135 bps.",
+                source: "QCB, IMF, Al Jazeera"
+            },
+            {
+                id: "QA-2020-COV",
+                code: "QA-2020-COV",
+                title: "COVID-19 & İkili Emtia Şoku",
+                onset: "11.03.2020",
+                peak: "22.04.2020",
+                end: "31.12.2020",
+                category: "Emtia",
+                severity: "Kritik",
+                energy: "Petrol: $19.30/v; JKM: $1.85/MMBtu",
+                interest: "%1.00 (QCB Repo)",
+                metrics: "Reel GSYH -%3.6; bütçe açığı -%2.1; 75 milyar QAR likidite ve özel sektör paketi.",
+                source: "IMF, QCB, MoF"
+            },
+            {
+                id: "QA-2022-RUS",
+                code: "QA-2022-RUS",
+                title: "Rusya-Ukrayna Savaşı Pozitif Gaz Şoku",
+                onset: "24.02.2022",
+                peak: "26.08.2022",
+                end: "31.12.2022",
+                category: "Enerji",
+                severity: "Pozitif Şok",
+                energy: "Petrol: $139/v; TTF: €310/MWh",
+                interest: "%4.50 (QCB Repo)",
+                metrics: "Bütçe fazlası GSYH'nin +%14,2'si; cari fazla GSYH'nin %26,7'si; NFE/NFS yatırımları.",
+                source: "IMF, QatarEnergy"
+            },
+            {
+                id: "QA-2022-WCC",
+                code: "QA-2022-WCC",
+                title: "Dünya Kupası Sonrası Normalleşme",
+                onset: "20.11.2022",
+                peak: "18.12.2022",
+                end: "31.12.2023",
+                category: "Finansal",
+                severity: "Orta",
+                energy: "Petrol: $85.00/v; JKM: $28/MMBtu",
+                interest: "%5.50 (QCB Repo)",
+                metrics: "$220 mlr altyapı inşaat döngüsü sonu; GSYH büyümesi %4,2'den %1,5'e normalize oldu.",
+                source: "IMF, MoF, BTI"
+            },
+            {
+                id: "QA-2023-RSX",
+                code: "QA-2023-RSX",
+                title: "Kızıldeniz LNG Lojistik Krizi",
+                onset: "07.10.2023",
+                peak: "15.01.2024",
+                end: "31.12.2024",
+                category: "Jeopolitik",
+                severity: "Yüksek",
+                energy: "Petrol: $84.00/v; TTF: €42/MWh",
+                interest: "%6.00 (QCB Repo)",
+                metrics: "Kızıldeniz LNG transitleri durduruldu (Ümit Burnu rotası +12 gün); esir arabuluculuğu.",
+                source: "QatarEnergy, IMF"
+            },
+            {
+                id: "QA-2024-HOR",
+                code: "QA-2024-HOR",
+                title: "Hürmüz Boğazı Riski & NFW Genişlemesi",
+                onset: "13.04.2024",
+                peak: "01.10.2024",
+                end: "15.03.2026",
+                category: "Jeopolitik",
+                severity: "Kritik",
+                energy: "Petrol: $78-92/v; JKM: $12-14/MMBtu",
+                interest: "%5.75 (QCB Repo)",
+                metrics: "Hürmüz Boğazı kriz primleri; NFW genişlemesi (142 mtpa hedefi); bankacılık regülasyonu.",
+                source: "QCB, IMF, MEES"
+            }
+        ];
+
+        let currentView = 'table';
+
+        // DOM Loaded Event Listener
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCharts();
+            renderMatrix(crisisData);
+        });
+
+        // VIEW SWITCHER LOGIC
+        function switchView(view) {
+            currentView = view;
+            const tableView = document.getElementById('tableViewContainer');
+            const cardsView = document.getElementById('cardsViewContainer');
+            const tableBtn = document.getElementById('viewTableBtn');
+            const cardsBtn = document.getElementById('viewCardsBtn');
+
+            if (view === 'table') {
+                tableView.classList.remove('hidden');
+                cardsView.classList.add('hidden');
+                tableBtn.className = "px-3 py-1.5 text-xs font-semibold rounded-lg bg-qatar-600 text-white shadow-sm";
+                cardsBtn.className = "px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-sand-300 text-slate-700 hover:bg-sand-100";
+            } else {
+                tableView.classList.add('hidden');
+                cardsView.classList.remove('hidden');
+                cardsBtn.className = "px-3 py-1.5 text-xs font-semibold rounded-lg bg-qatar-600 text-white shadow-sm";
+                tableBtn.className = "px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-sand-300 text-slate-700 hover:bg-sand-100";
+            }
+        }
+
+        // FILTER & SEARCH LOGIC
+        function applyFilters() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const typeVal = document.getElementById('typeFilter').value;
+            const severityVal = document.getElementById('severityFilter').value;
+
+            const filtered = crisisData.filter(item => {
+                const matchesSearch = item.title.toLowerCase().includes(query) || 
+                                      item.code.toLowerCase().includes(query) ||
+                                      item.metrics.toLowerCase().includes(query) ||
+                                      item.source.toLowerCase().includes(query);
+                
+                const matchesType = (typeVal === 'ALL') || item.category.includes(typeVal);
+                const matchesSeverity = (severityVal === 'ALL') || (item.severity === severityVal);
+
+                return matchesSearch && matchesType && matchesSeverity;
+            });
+
+            document.getElementById('eventCount').innerText = filtered.length;
+            renderMatrix(filtered);
+        }
+
+        function resetFilters() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('typeFilter').value = 'ALL';
+            document.getElementById('severityFilter').value = 'ALL';
+            applyFilters();
+        }
+
+        // RENDER DATA MATRIX & CARDS
+        function renderMatrix(data) {
+            const tbody = document.getElementById('matrixTableBody');
+            const cardsContainer = document.getElementById('cardsViewContainer');
+
+            tbody.innerHTML = '';
+            cardsContainer.innerHTML = '';
+
+            if (data.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="9" class="p-6 text-center text-slate-500 italic">Aranan kriterlere uygun kriz kaydı bulunamadı.</td></tr>`;
+                cardsContainer.innerHTML = `<div class="col-span-full p-6 text-center text-slate-500 italic">Aranan kriterlere uygun kriz kaydı bulunamadı.</div>`;
+                return;
+            }
+
+            data.forEach((item, index) => {
+                // Table Row Element
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-sand-50 transition border-b border-sand-100 cursor-pointer";
+                tr.onclick = () => openModal(item.id);
+
+                let severityBadge = getSeverityBadge(item.severity);
+
+                tr.innerHTML = `
+                    <td class="p-3 font-mono font-medium text-slate-500">${index + 1}</td>
+                    <td class="p-3 font-mono font-bold text-qatar-700">${item.code}</td>
+                    <td class="p-3">
+                        <div class="font-semibold text-[#121417]">${item.title}</div>
+                        <div class="text-[10px] text-slate-500">${item.onset} - ${item.end}</div>
+                    </td>
+                    <td class="p-3"><span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-sand-200 text-slate-800">${item.category}</span></td>
+                    <td class="p-3">${severityBadge}</td>
+                    <td class="p-3 font-mono text-[11px] text-slate-700">${item.energy}</td>
+                    <td class="p-3 font-mono text-[11px] text-slate-700">${item.interest}</td>
+                    <td class="p-3 text-slate-600 max-w-xs truncate" title="${item.metrics}">${item.metrics}</td>
+                    <td class="p-3 text-right">
+                        <button onclick="event.stopPropagation(); openModal('${item.id}')" class="text-qatar-600 hover:text-qatar-800 font-bold text-xs">
+                            İncele →
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+
+                // Card Element
+                const card = document.createElement('div');
+                card.className = "bg-white p-5 rounded-xl border border-sand-200 shadow-sm hover:border-qatar-600/40 transition space-y-3 cursor-pointer";
+                card.onclick = () => openModal(item.id);
+
+                card.innerHTML = `
+                    <div class="flex justify-between items-start">
+                        <span class="font-mono text-xs font-bold text-qatar-700 bg-qatar-50 px-2 py-0.5 rounded border border-qatar-200">${item.code}</span>
+                        ${severityBadge}
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-[#121417] font-display text-sm">${item.title}</h4>
+                        <p class="text-[11px] text-slate-500 mt-0.5">${item.onset} – ${item.end}</p>
+                    </div>
+                    <div class="bg-sand-50 p-2.5 rounded text-[11px] space-y-1 font-mono text-slate-700 border border-sand-200">
+                        <div><strong>Emtia:</strong> ${item.energy}</div>
+                        <div><strong>Faiz:</strong> ${item.interest}</div>
+                    </div>
+                    <p class="text-xs text-slate-600 line-clamp-2">${item.metrics}</p>
+                    <div class="pt-2 border-t border-sand-100 flex justify-between items-center text-[11px]">
+                        <span class="text-slate-400 font-mono">${item.source}</span>
+                        <span class="text-qatar-600 font-bold">Detay Gör →</span>
+                    </div>
+                `;
+                cardsContainer.appendChild(card);
+            });
+        }
+
+        function getSeverityBadge(severity) {
+            switch(severity) {
+                case 'Kritik':
+                    return `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-800 border border-rose-300">Kritik</span>`;
+                case 'Yüksek':
+                    return `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-orange-100 text-orange-800 border border-orange-300">Yüksek</span>`;
+                case 'Orta':
+                    return `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-300">Orta</span>`;
+                case 'Düşük':
+                    return `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-700 border border-slate-300">Düşük</span>`;
+                case 'Pozitif Şok':
+                    return `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">Pozitif Şok</span>`;
+                default:
+                    return `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-sand-200 text-slate-700">${severity}</span>`;
+            }
+        }
+
+        // MODAL OPEN / CLOSE
+        function openModal(id) {
+            const event = crisisData.find(e => e.id === id);
+            if (!event) return;
+
+            document.getElementById('modalEventId').innerText = event.code;
+            document.getElementById('modalTitle').innerText = event.title;
+            document.getElementById('modalDates').innerText = `${event.onset} — ${event.end} (Zirve: ${event.peak})`;
+            document.getElementById('modalCategory').innerText = `Kategori: ${event.category}`;
+            document.getElementById('modalSeverity').innerHTML = getSeverityBadge(event.severity);
+            document.getElementById('modalInterest').innerText = event.interest;
+            document.getElementById('modalEnergy').innerText = event.energy;
+            document.getElementById('modalMetrics').innerText = event.metrics;
+            document.getElementById('modalSource').innerText = event.source;
+
+            document.getElementById('eventModal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('eventModal').classList.add('hidden');
+        }
+
+        // TRANSMISSION TAB SWITCHER
+        function showMechTab(tab) {
+            const tabs = ['peg', 'oil', 'logistics'];
+            tabs.forEach(t => {
+                const el = document.getElementById(`mechTab-${t}`);
+                const btn = document.getElementById(`tabBtn-${t}`);
+                if (t === tab) {
+                    el.classList.remove('hidden');
+                    btn.className = "flex-1 py-3 px-4 text-xs sm:text-sm font-bold text-center border-b-2 border-qatar-600 text-qatar-600 bg-white";
+                } else {
+                    el.classList.add('hidden');
+                    btn.className = "flex-1 py-3 px-4 text-xs sm:text-sm font-bold text-center border-b-2 border-transparent text-slate-500 hover:text-slate-800";
+                }
+            });
+        }
+
+        // CHART RENDERINGS (Chart.js / Canvas)
+        function renderCharts() {
+            // Chart 1: Severity Distribution
+            const ctx1 = document.getElementById('severityChart').getContext('2d');
+            new Chart(ctx1, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Kritik Şoklar', 'Yüksek Şiddet', 'Orta Şiddet', 'Düşük / Sınır', 'Pozitif Gaz Şoku'],
+                    datasets: [{
+                        data: [7, 6, 7, 3, 1],
+                        backgroundColor: [
+                            '#8A1538', // Qatar Crimson
+                            '#ea580c', // Orange
+                            '#f59e0b', // Amber
+                            '#64748b', // Slate
+                            '#10b981'  // Emerald
+                        ],
+                        borderWidth: 2,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 10 } } }
+                    }
+                }
+            });
+
+            // Chart 2: Fiscal Balance & Brent Oil History
+            const ctx2 = document.getElementById('fiscalChart').getContext('2d');
+            new Chart(ctx2, {
+                type: 'bar',
+                data: {
+                    labels: ['1973 OPEC', '1982 Resesyon', '1997 Asya K.', '2008 GFC', '2016 Emtia Ç.', '2020 COVID', '2022 Rusya Ş.'],
+                    datasets: [
+                        {
+                            label: 'Bütçe Dengesi (% GSYH)',
+                            data: [35, -12, -8.5, 9.2, -9.2, -2.1, 14.2],
+                            backgroundColor: function(context) {
+                                const val = context.dataset.data[context.dataIndex];
+                                return val >= 0 ? 'rgba(16, 185, 129, 0.8)' : 'rgba(225, 29, 72, 0.8)';
+                            },
+                            yAxisID: 'y'
+                        },
+                        {
+                            label: 'Brent Petrol ($/v)',
+                            data: [12, 34, 9.5, 147, 27.8, 19.3, 139],
+                            type: 'line',
+                            borderColor: '#8A1538',
+                            borderWidth: 2,
+                            fill: false,
+                            yAxisID: 'y1'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            type: 'linear',
+                            position: 'left',
+                            title: { display: true, text: 'Bütçe Dengesi (%)', font: { size: 10 } }
+                        },
+                        y1: {
+                            type: 'linear',
+                            position: 'right',
+                            grid: { drawOnChartArea: false },
+                            title: { display: true, text: 'Brent Petrol ($)', font: { size: 10 } }
+                        }
+                    },
+                    plugins: {
+                        legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } }
+                    }
+                }
+            });
+
+            // Chart 3: Liquidity Injection (2017 Blockade Simulator)
+            const ctx3 = document.getElementById('liquidityChart').getContext('2d');
+            new Chart(ctx3, {
+                type: 'line',
+                data: {
+                    labels: ['Oca 17', 'Haz 17 (Abluka)', 'Eyl 17', 'Ara 17', 'Haz 18', 'Ara 18'],
+                    datasets: [
+                        {
+                            label: 'Yabancı Mevduat Stok ($ Mr)',
+                            data: [52, 41, 28, 22, 24, 29],
+                            borderColor: '#e11d48',
+                            backgroundColor: 'rgba(225, 29, 72, 0.1)',
+                            fill: true,
+                            tension: 0.3
+                        },
+                        {
+                            label: 'QCB & QIA Likidite Desteği ($ Mr)',
+                            data: [0, 12, 28, 40, 38, 35],
+                            borderColor: '#8A1538',
+                            borderDash: [5, 5],
+                            fill: false
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } }
+                    }
+                }
+            });
+
+            // Chart 4: Oil Contract Lag
+            const ctx4 = document.getElementById('lagChart').getContext('2d');
+            new Chart(ctx4, {
+                type: 'line',
+                data: {
+                    labels: ['T0 (Şok)', 'T+1 Ay', 'T+2 Ay', 'T+3 Ay (Gecikme)', 'T+6 Ay (Tam Etki)'],
+                    datasets: [
+                        {
+                            label: 'Anlık Brent Petrol Fiyatı',
+                            data: [100, 60, 55, 50, 52],
+                            borderColor: '#2563eb',
+                            borderWidth: 2
+                        },
+                        {
+                            label: 'LNG Uzun Vadeli Kontrat Fiyatı',
+                            data: [100, 98, 92, 70, 54],
+                            borderColor: '#8A1538',
+                            borderWidth: 2.5
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } }
+                    }
+                }
+            });
+
+            // Chart 5: Banking Non-Resident Deposit De-risking
+            const ctx5 = document.getElementById('bankingChart').getContext('2d');
+            new Chart(ctx5, {
+                type: 'bar',
+                data: {
+                    labels: ['2017 (Abluka Öncesi)', '2019 (Abluka Süreci)', '2021 (Regülasyon Başlangıcı)', '2024 (Mevcut Seviye)'],
+                    datasets: [
+                        {
+                            label: 'Yerleşik Olmayan Mevduat Oranı (%)',
+                            data: [35, 28, 21, 14.2],
+                            backgroundColor: '#8A1538'
+                        },
+                        {
+                            label: 'Sermaye Yeterlilik Rasyosu CAR (%)',
+                            data: [15.5, 16.8, 18.2, 19.8],
+                            backgroundColor: '#10b981'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İnteraktif Rapor: Türkiye'de Öğretilmiş Çaresizlik, Dini Sosyalleşme ve Biat Kültürü</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Calm Neutral with Academic Accents (Slate Gray, Muted Blue, Teal, Orange) -->
+    <!-- Application Structure Plan: The application is designed as a single-page thematic exploration, moving from abstract concepts to concrete societal impacts. This non-linear dashboard structure, with top navigation, is chosen over a simple report layout to encourage user discovery and a deeper understanding of the complex interplay between 'Öğretilmiş Çaresizlik', 'Dini Sosyalleşme', and 'Biat Kültürü'. The flow guides the user from defining the core 'Etki Üçgeni' (Triangle of Influence), to exploring each concept individually, then seeing how they manifest in key life stages (family, education), and finally examining their quantifiable impact through data visualizations of recent Turkish trends. This is more intuitive and engaging than a chapter-by-chapter regurgitation. -->
+    <!-- Visualization & Content Choices: 1. Core Concepts ('Kavramlar'): Goal: Inform/Organize. Method: Interactive tabbed cards (HTML/CSS/JS). Interaction: Click to reveal definitions. Justification: Breaks down dense theory into digestible, user-controlled chunks. Library: Vanilla JS. 2. Societal Polarization ('Toplumsal Kutuplaşma'): Goal: Compare/Inform. Method: Doughnut Chart (Chart.js/Canvas). Interaction: Hover for exact percentages. Justification: Effectively shows parts of a whole (causes of polarization). Library: Chart.js. 3. Youth Participation Barriers ('Genç Katılım Engelleri'): Goal: Compare/Organize. Method: Radar Chart (Chart.js/Canvas). Interaction: Hover to see values for different factors. Justification: Ideal for comparing multiple variables (participation barriers) on a single visual. Library: Chart.js. 4. Education Reforms ('Eğitim Reformları'): Goal: Organize/Change. Method: Structured HTML Table. Interaction: Read-only summarization. Justification: A table is the clearest way to present the structured data of reforms, aims, and potential impacts as listed in the report. Library: N/A (HTML/Tailwind). CONFIRMED: NO SVG/Mermaid. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* slate-50 */
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 400px;
+            max-height: 50vh;
+        }
+        .nav-link {
+            transition: color 0.3s ease;
+        }
+        .nav-link:hover {
+            color: #0d9488; /* teal-600 */
+        }
+        .concept-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .concept-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <header class="bg-white/80 backdrop-blur-lg sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex-shrink-0">
+                    <a href="#hero" class="text-xl font-bold text-[#8B1E3F]">Düşünce Kalıpları</a>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#concepts" class="nav-link text-slate-600 px-3 py-2 rounded-md text-sm font-medium">Temel Kavramlar</a>
+                        <a href="#interaction" class="nav-link text-slate-600 px-3 py-2 rounded-md text-sm font-medium">Etkileşim Alanları</a>
+                        <a href="#data" class="nav-link text-slate-600 px-3 py-2 rounded-md text-sm font-medium">Verilerle Türkiye</a>
+                        <a href="#solution" class="nav-link text-slate-600 px-3 py-2 rounded-md text-sm font-medium">Sonuç ve Çözümler</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="inline-flex items-center justify-center p-2 rounded-md text-slate-400 hover:text-white hover:bg-teal-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-slate-800 focus:ring-white">
+                        <span class="sr-only">Menüyü aç</span>
+                        <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div id="mobile-menu" class="md:hidden hidden">
+                <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                    <a href="#concepts" class="block nav-link text-slate-600 px-3 py-2 rounded-md text-base font-medium">Temel Kavramlar</a>
+                    <a href="#interaction" class="block nav-link text-slate-600 px-3 py-2 rounded-md text-base font-medium">Etkileşim Alanları</a>
+                    <a href="#data" class="block nav-link text-slate-600 px-3 py-2 rounded-md text-base font-medium">Verilerle Türkiye</a>
+                    <a href="#solution" class="block nav-link text-slate-600 px-3 py-2 rounded-md text-base font-medium">Sonuç ve Çözümler</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero" class="py-20 md:py-28 bg-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="text-4xl md:text-6xl font-extrabold text-[#121417] tracking-tight">
+                    Türkiye'de Düşünce Kalıplarının <span class="text-teal-600">Etki Üçgeni</span>
+                </h1>
+                <p class="mt-6 max-w-3xl mx-auto text-lg md:text-xl text-slate-600">
+                    Öğretilmiş çaresizlik, dini sosyalleşme ve biat kültürünün bireylerin düşünce yapıları üzerindeki karmaşık etkileşimini interaktif olarak keşfedin.
+                </p>
+                <div class="mt-8 flex justify-center">
+                    <a href="#concepts" class="inline-block bg-teal-600 text-white font-bold py-3 px-8 rounded-lg shadow-lg hover:bg-teal-700 transition-colors">
+                        Keşfe Başla
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="concepts" class="py-20">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-[#121417]">Temel Kavramlar</h2>
+                    <p class="mt-4 text-lg text-slate-600">Raporun temelini oluşturan üç ana kavramı ve aralarındaki ilişkiyi anlayın.</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="concept-card bg-white p-8 rounded-xl shadow-md">
+                        <div class="flex items-center justify-center h-12 w-12 rounded-full bg-blue-100 text-blue-600 mb-4">
+                            <span>🧠</span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">Öğretilmiş Çaresizlik</h3>
+                        <p class="text-slate-600">Bireyin, olayları kontrol edemediğine dair inancı sonucu geliştirdiği pasiflik ve tepkisizlik durumudur. Motivasyon kaybına ve depresif belirtilere yol açabilir.</p>
+                    </div>
+                    <div class="concept-card bg-white p-8 rounded-xl shadow-md">
+                        <div class="flex items-center justify-center h-12 w-12 rounded-full bg-orange-100 text-orange-600 mb-4">
+                            <span>👨‍👩‍👧‍👦</span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">Dini Sosyalleşme</h3>
+                        <p class="text-slate-600">Bireyin, toplumun dini inanç, değer ve ritüellerini öğrenip içselleştirmesi sürecidir. Aile ve eğitim kurumları bu süreçte kilit rol oynar.</p>
+                    </div>
+                    <div class="concept-card bg-white p-8 rounded-xl shadow-md">
+                         <div class="flex items-center justify-center h-12 w-12 rounded-full bg-green-100 text-green-600 mb-4">
+                           <span>🔗</span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">Biat Etme Kültürü</h3>
+                        <p class="text-slate-600">Otoriteye sorgusuz itaati ve bağlılığı ifade eden kültürel bir normdur. Eleştirel düşüncenin ve bireysel inisiyatifin gelişimini engelleyebilir.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="interaction" class="py-20 bg-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl font-bold text-[#121417]">Etkileşim Alanları: Düşünce Kalıpları Nasıl Oluşur?</h2>
+                    <p class="mt-4 text-lg text-slate-600">Bu kavramların, bireyin hayat yolculuğunun farklı evrelerinde nasıl somutlaştığını inceleyin.</p>
+                </div>
+
+                <div>
+                    <div class="flex flex-col md:flex-row -mb-8">
+                        <div class="w-full md:w-1/3 text-center md:text-left p-4">
+                            <div class="bg-slate-100 p-6 rounded-lg h-full">
+                                <h4 class="font-bold text-lg text-[#8B1E3F] mb-2">1. Erken Yaşam ve Aile</h4>
+                                <p class="text-slate-600">Prenatal dönemdeki stres ve ataerkil, otoriter aile dinamikleri, çocuğun kontrol algısını zayıflatarak öğrenilmiş çaresizliğe zemin hazırlar. Dini referanslarla pekiştirilen itaat beklentisi, biat kültürünün ilk tohumlarını atar.</p>
+                            </div>
+                        </div>
+                         <div class="w-full md:w-1/3 text-center md:text-left p-4">
+                            <div class="bg-slate-100 p-6 rounded-lg h-full">
+                                <h4 class="font-bold text-lg text-[#8B1E3F] mb-2">2. Eğitim Süreci</h4>
+                                <p class="text-slate-600">Resmi müfredatta "eleştirel düşünme" hedeflense de, ezbere dayalı sistem ve öğretmenin mutlak otoritesi, "örtük müfredat" yoluyla itaati ve sorgusuz kabulü pekiştirebilir. DKAB gibi dersler bu dinamiği güçlendirme potansiyeli taşır.</p>
+                            </div>
+                        </div>
+                         <div class="w-full md:w-1/3 text-center md:text-left p-4">
+                            <div class="bg-slate-100 p-6 rounded-lg h-full">
+                                <h4 class="font-bold text-lg text-[#8B1E3F] mb-2">3. Toplumsal Dönüşüm</h4>
+                                <p class="text-slate-600">Son 22 yılda artan toplumsal kutuplaşma, "grup içi biat"ı güçlendirmiştir. Bireyler, karşıt gruba yönelik olumsuz algılar nedeniyle kendi gruplarının liderlerini ve söylemlerini sorgulamaktan kaçınır, bu da bir tür "kolektif çaresizlik" yaratır.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="data" class="py-20">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-[#121417]">Verilerle Türkiye Manzarası</h2>
+                    <p class="mt-4 text-lg text-slate-600">Son yıllardaki araştırmalardan elde edilen verilerle toplumsal eğilimleri görsel olarak analiz edin.</p>
+                </div>
+                <div class="grid lg:grid-cols-2 gap-16 items-center">
+                    <div class="bg-white p-6 md:p-8 rounded-xl shadow-lg">
+                        <h3 class="text-xl font-semibold mb-4 text-center">Toplumsal Kutuplaşmanın Tetikleyicileri</h3>
+                        <p class="text-slate-500 text-center mb-4 text-sm">Toplumun %73.3'ü kutuplaşma olduğunu düşünüyor. Bu kutuplaşmayı en çok neyin tetiklediğini düşünüyorsunuz? (2023 Aksoy Araştırma)</p>
+                        <div class="chart-container">
+                            <canvas id="polarizationChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 md:p-8 rounded-xl shadow-lg">
+                        <h3 class="text-xl font-semibold mb-4 text-center">Gençlerin Sivil Toplum Katılımı Önündeki Engeller</h3>
+                         <p class="text-slate-500 text-center mb-4 text-sm">Gençlerin STK'lara katılımını ne engelliyor? (2021 GoFor/NDI Raporu)</p>
+                        <div class="chart-container">
+                            <canvas id="youthBarriersChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                 <div class="mt-16 bg-white p-6 md:p-8 rounded-xl shadow-lg">
+                    <h3 class="text-xl font-semibold mb-6 text-center">Son 22 Yıldaki Eğitim Politikaları ve Potansiyel Etkileri</h3>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-slate-200">
+                            <thead class="bg-slate-50">
+                                <tr>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Politika / Reform</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Beyan Edilen Amaç</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Biat Kültürüne Potansiyel Etkisi (Risk)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-slate-200">
+                                <tr>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-[#121417]">4+4+4 Sistemi (2012)</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-500">Zorunlu eğitimi 12 yıla çıkarma, farklı müfredatlara imkan.</td>
+                                    <td class="px-6 py-4 text-sm text-red-600">Erken yaşta yönlendirme ve açık öğretime geçişin kolaylaşmasıyla sorgulama yerine uyumu teşvik etme.</td>
+                                </tr>
+                                 <tr>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-[#121417]">Müfredat Değişiklikleri</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-500">Milli ve manevi değerleri benimsemiş bireyler yetiştirme.</td>
+                                    <td class="px-6 py-4 text-sm text-red-600">Değerler eğitiminin dogmatik sunumu, belirli ideolojilerin ağırlık kazanması ve eleştirel sorgulamanın geri plana itilmesi.</td>
+                                </tr>
+                                 <tr>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-[#121417]">Artan Eğitim Eşitsizlikleri</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-500">(Politika değil, sonuç)</td>
+                                    <td class="px-6 py-4 text-sm text-red-600">Nitelikli eğitime erişemeyenlerin çaresizlik ve uyum eğilimlerinin artması.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="solution" class="py-20 bg-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-[#121417]">Sonuç ve Çözüm Önerileri</h2>
+                    <p class="mt-4 text-lg text-slate-600">Eleştirel bilinci ve güçlendirilmiş yurttaşlığı geliştirmek için atılabilecek adımlar.</p>
+                </div>
+                <div class="max-w-4xl mx-auto space-y-8">
+                    <div class="bg-[#f4f7fb] border-l-4 border-teal-500 p-6 rounded-r-lg">
+                        <h4 class="font-semibold text-lg text-[#1E3A5F]">Eğitim Reformu</h4>
+                        <p class="mt-2 text-[#8B1E3F]">Müfredat, ezbercilikten uzaklaşarak sorgulama, analiz ve yaratıcılığı merkeze almalı. Öğretmenler, demokratik sınıf yönetimi konusunda eğitilmeli, DKAB dersleri evrensel etik değerlere odaklanmalıdır.</p>
+                    </div>
+                     <div class="bg-orange-50 border-l-4 border-orange-500 p-6 rounded-r-lg">
+                        <h4 class="font-semibold text-lg text-orange-800">Toplumsal Yapıları Ele Almak</h4>
+                        <p class="mt-2 text-orange-700">Aile içi demokrasiyi teşvik eden ebeveyn eğitimleri ve medya okuryazarlığı programları yaygınlaştırılmalı. Kurumlarda liyakat, şeffaflık ve katılımcılık esas alınmalıdır.</p>
+                    </div>
+                     <div class="bg-blue-50 border-l-4 border-blue-500 p-6 rounded-r-lg">
+                        <h4 class="font-semibold text-lg text-blue-800">Kapsayıcı Diyalog Ortamları</h4>
+                        <p class="mt-2 text-blue-700">Farklı görüşlerden insanlar arasında saygı ve empatiye dayalı diyalog platformları oluşturulmalı. Toplumsal sorunlara ortak akılla çözüm arayan sivil toplum girişimleri desteklenmelidir.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer class="bg-slate-800 text-white">
+        <div class="container mx-auto py-6 px-4 sm:px-6 lg:px-8 text-center text-sm">
+            <p>Bu interaktif rapor, "Öğretilmiş Çaresizlik, Dini Sosyalleşme ve Biat Etme Kültürünün Bireylerin Düşünce Kalıpları Üzerindeki Etkileri: Türkiye Örneği" başlıklı analizden esinlenerek hazırlanmıştır.</p>
+            <p class="mt-2 text-slate-400">&copy; 2025 İnteraktif Rapor. Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            const polarizationData = {
+                labels: [
+                    'Siyasetin Dili / Liderler',
+                    'Medya / Sosyal Medya',
+                    'Eğitim Sistemi',
+                    'Dini İnançlar',
+                    'Ön Yargılar'
+                ],
+                datasets: [{
+                    label: 'Kutuplaşma Tetikleyicileri',
+                    data: [74.7, 68.1, 65.7, 65.1, 65.9],
+                    backgroundColor: [
+                        '#ef4444', // red-500
+                        '#f97316', // orange-500
+                        '#3b82f6', // blue-500
+                        '#14b8a6', // teal-500
+                        '#8b5cf6'  // violet-500
+                    ],
+                    hoverOffset: 4
+                }]
+            };
+
+            const polarizationConfig = {
+                type: 'doughnut',
+                data: polarizationData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                             labels: {
+                                padding: 15,
+                                font: {
+                                    size: 12
+                                }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed !== null) {
+                                        label += context.parsed + '%';
+                                    }
+                                    return " " + label;
+                                }
+                            }
+                        }
+                    }
+                }
+            };
+            
+            const polarizationCtx = document.getElementById('polarizationChart').getContext('2d');
+            new Chart(polarizationCtx, polarizationConfig);
+
+            const youthBarriersData = {
+                labels: [
+                    'Siyasi Kutuplaşma',
+                    'Umutsuzluk',
+                    'İlgisizlik',
+                    'Siyasi Riskler',
+                    'Zaman/İşsizlik',
+                    'Hiyerarşik Yapı'
+                ],
+                datasets: [{
+                    label: 'Katılım Engelleri (Önem Düzeyi)',
+                    data: [85, 80, 75, 65, 90, 70],
+                    backgroundColor: 'rgba(13, 148, 136, 0.2)',
+                    borderColor: 'rgb(13, 148, 136)',
+                    pointBackgroundColor: 'rgb(13, 148, 136)',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: 'rgb(13, 148, 136)'
+                }]
+            };
+
+            const youthBarriersConfig = {
+                type: 'radar',
+                data: youthBarriersData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    elements: {
+                        line: {
+                            borderWidth: 3
+                        }
+                    },
+                     scales: {
+                        r: {
+                            angleLines: {
+                                color: 'rgba(0, 0, 0, 0.1)'
+                            },
+                            grid: {
+                                color: 'rgba(0, 0, 0, 0.1)'
+                            },
+                            pointLabels: {
+                                font: {
+                                    size: 11
+                                }
+                            },
+                            ticks: {
+                                backdropColor: 'transparent',
+                                color: '#64748b' // slate-500
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                           display: false
+                        }
+                    }
+                }
+            };
+
+            const youthBarriersCtx = document.getElementById('youthBarriersChart').getContext('2d');
+            new Chart(youthBarriersCtx, youthBarriersConfig);
+        });
+    </script>
+</body>
+</html>

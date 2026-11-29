@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kripto Piyasası ve Jeopolitik Risk Analiz Portalı</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Custom Chart Container Styles -->
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 680px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px;
+            max-height: 400px;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 360px;
+            }
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+
+    <!-- Chosen Palette: Warm Neutral & Financial Slate (Slate, Amber, Indigo, Emerald, Rose) -->
+    <!-- Application Structure Plan:
+         1. Hero Header & Quick Stats Bar: Key findings overview (BTC/M2 Elasticity, Petrol Lead-Lag, Tail Risk Regime, Current Signal).
+         2. Section 1: Overview & Dynamic KPI (Kripto Jeopolitik Endeksi) Calculator: Interactive sliders allowing users to simulate macro/geo Z-scores and instantly calculate the combined KPI signal (>+2.0 Sigma, etc.) with strategy guidance.
+         3. Section 2: Comprehensive 16-Variable Correlation & Lag Matrix: Searchable & filterable interactive table detailing all 16 indicators, target metrics, direction, lag window, mechanisms, and evidence ratings.
+         4. Section 3: Visual Shock & Correlation Analytics (Chart.js): 
+            - Quantile-on-Quantile (QQR) Regime Behavior (Normal vs Tail Risk).
+            - Crude Oil vs BTC Lead-Lag Cross-Correlation (Lag -5 to +5 days).
+            - Intra-Crypto Lead-Lag Dynamics (BTC vs ETH/BNB/SOL response delays in seconds).
+            - M2 Liquidity vs BTC Price Elasticity (2.65x multiplier).
+         5. Section 4: Black Swan Scenario Simulator: Dynamic switcher between Scenario 1 (Hormuz + FED Shock) and Scenario 2 (GPS Spoofing + OFAC Ban) with interactive step breakdown and multi-asset price trajectory visualization.
+         6. Section 5: Türkiye Focus & Shadow Economy Flow Dynamics: Visual interactive step-by-step money laundering/flight process (Placement -> Layering via TRC-20 -> Integration), CDS vs USDT/TRY premium metrics, and MASAK report data.
+         7. Section 6: Verity Matrix & Econometric Methodology: Credibility breakdown (G, V, ?) and mathematical model descriptions (QQR, VECM, GARCH-MIDAS, SVAR).
+    -->
+    <!-- Visualization & Content Choices:
+         - KPI Calculator -> Interactive Sliders & JS Real-time Matrix Math -> Immediate User Feedback -> Dynamic Signal Badges.
+         - Correlation Table -> HTML Data Grid + JS Filtering & Search -> Fast Exploration -> Tabular Clarity.
+         - QQR Chart -> Chart.js Grouped Bar Chart -> Clear Regime Contrast -> Dynamic Tooltips.
+         - Petrol Lead-Lag Chart -> Chart.js Line Chart with Highlighted Peak -> Visualizes 2-Day Delay Window.
+         - Intra-Crypto Lag -> Chart.js Horizontal Bar Chart -> Visualizes Second-by-Second BTC Dominance.
+         - Money Laundering Diagram -> HTML/CSS Styled Node Cards & Arrows (NO SVG) -> Structured Flow Concept.
+         - Scenario Simulator -> Button Tabs + Interactive Chart + Action Plan -> Experiential Learning.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+</head>
+<body class="bg-slate-50 text-[#121417] antialiased selection:bg-indigo-500 selection:text-white">
+
+    <!-- TOP NAVIGATION HEADER -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand Logo & Title -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center text-white font-bold text-xl shadow-md">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <div>
+                        <span class="text-lg font-bold text-[#121417] tracking-tight block leading-tight">KRİPTO & JEOPOLİTİK</span>
+                        <span class="text-xs text-indigo-600 font-semibold tracking-wide uppercase">Risk & Korelasyon Portalı</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex space-x-1 lg:space-x-2 text-sm font-medium text-slate-600">
+                    <a href="#kpi-section" class="px-3 py-2 rounded-lg hover:text-indigo-600 hover:bg-slate-100 transition">KPİ Simülatörü</a>
+                    <a href="#matrix-section" class="px-3 py-2 rounded-lg hover:text-indigo-600 hover:bg-slate-100 transition">Korelasyon Matrisi</a>
+                    <a href="#charts-section" class="px-3 py-2 rounded-lg hover:text-indigo-600 hover:bg-slate-100 transition">Şok Analizleri</a>
+                    <a href="#scenarios-section" class="px-3 py-2 rounded-lg hover:text-indigo-600 hover:bg-slate-100 transition">Kara Kuğu Senaryoları</a>
+                    <a href="#turkey-section" class="px-3 py-2 rounded-lg hover:text-indigo-600 hover:bg-slate-100 transition">Türkiye & Gölge Ekonomi</a>
+                    <a href="#verity-section" class="px-3 py-2 rounded-lg hover:text-indigo-600 hover:bg-slate-100 transition">Verity Matrisi</a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 pt-2 pb-4 space-y-1">
+            <a href="#kpi-section" class="block px-3 py-2 rounded-md text-slate-700 hover:bg-slate-100 font-medium">KPİ Simülatörü</a>
+            <a href="#matrix-section" class="block px-3 py-2 rounded-md text-slate-700 hover:bg-slate-100 font-medium">Korelasyon Matrisi</a>
+            <a href="#charts-section" class="block px-3 py-2 rounded-md text-slate-700 hover:bg-slate-100 font-medium">Şok Analizleri</a>
+            <a href="#scenarios-section" class="block px-3 py-2 rounded-md text-slate-700 hover:bg-slate-100 font-medium">Kara Kuğu Senaryoları</a>
+            <a href="#turkey-section" class="block px-3 py-2 rounded-md text-slate-700 hover:bg-slate-100 font-medium">Türkiye & Gölge Ekonomi</a>
+            <a href="#verity-section" class="block px-3 py-2 rounded-md text-slate-700 hover:bg-slate-100 font-medium">Verity Matrisi</a>
+        </div>
+    </header>
+
+    <!-- QUICK HIGHLIGHT STATS BAR -->
+    <section class="bg-indigo-950 text-white border-b border-indigo-900 py-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                <div class="border-r border-indigo-800/60 pr-2">
+                    <div class="text-xs text-indigo-300 font-medium uppercase tracking-wider">M2 Likidite Esnekliği</div>
+                    <div class="text-xl md:text-2xl font-extrabold text-emerald-400 mt-1">%1 M2 $\rightarrow$ %2.65 BTC</div>
+                    <div class="text-[11px] text-slate-400 mt-0.5">VECM Kointegrasyon Modeli</div>
+                </div>
+                <div class="border-r border-indigo-800/60 pr-2">
+                    <div class="text-xs text-indigo-300 font-medium uppercase tracking-wider">Petrol - BTC Lag (Gecikme)</div>
+                    <div class="text-xl md:text-2xl font-extrabold text-amber-400 mt-1">+2 İşlem Günü</div>
+                    <div class="text-[11px] text-slate-400 mt-0.5">Zirve Korelasyon: 0.1527</div>
+                </div>
+                <div class="border-r border-indigo-800/60 pr-2">
+                    <div class="text-xs text-indigo-300 font-medium uppercase tracking-wider">BTC / Altcoin Tepki Süresi</div>
+                    <div class="text-xl md:text-2xl font-extrabold text-cyan-400 mt-1">16 - 118 Saniye</div>
+                    <div class="text-[11px] text-slate-400 mt-0.5">BTC Piyasaya Öncülük Eder</div>
+                </div>
+                <div>
+                    <div class="text-xs text-indigo-300 font-medium uppercase tracking-wider">Aşırı Risk Rejimi (QQR)</div>
+                    <div class="text-xl md:text-2xl font-extrabold text-rose-400 mt-1">Koşullu Güvenli Liman</div>
+                    <div class="text-[11px] text-slate-400 mt-0.5">Kuyruk Riskinde Altın Davranışı</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+
+        <!-- SECTION 1: OVERVIEW & INTERACTIVE KPI CALCULATOR -->
+        <section id="kpi-section" class="scroll-mt-20">
+            <!-- Section Introductory Paragraph -->
+            <div class="bg-white rounded-2xl p-6 md:p-8 border border-slate-200 shadow-sm mb-8">
+                <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-4">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-700">
+                            <i class="fa-solid fa-sliders"></i> İnteraktif Model
+                        </span>
+                        <h1 class="text-2xl md:text-3xl font-extrabold text-[#121417] mt-2">Kripto Jeopolitik Endeksi (KPİ) ve Risk Rejimi Simülatörü</h1>
+                    </div>
+                    <div class="text-sm text-slate-500 bg-slate-50 p-3 rounded-xl border border-slate-200 max-w-sm">
+                        <i class="fa-solid fa-info-circle text-indigo-600 mr-1"></i> 
+                        Bu bölüm, araştırmada türetilen ampirik ekonometrik normalizasyon formülünü kullanarak 6 temel değişkenin kümülatif Z-Skorunu hesaplamanıza olanak tanır.
+                    </div>
+                </div>
+                <p class="text-slate-600 leading-relaxed text-sm md:text-base">
+                    Kripto para piyasaları tekil bir jeopolitik olaya doğrusal tepki vermez; küresel makro likidite, enerji arz şokları, siber yaptırımlar ve navlun indekslerinin bileşik filtresinden geçer. Aşağıdaki simülatör, Caldara-Iacoviello GPR, FED M2 likiditesi, Hürmüz/Petrol şokları, GPS karıştırma verileri, BDI ve OFAC kararlarından oluşan 6 temel göstergenin standartlaştırılmış Z-skorlarını ağırlıklandırarak piyasa rejimi (Kuvvetli SAT, Pozisyon Azalt, Bekle, Kademeli AL, Kuvvetli AL) sinyalini anlık olarak üretir.
+                </p>
+            </div>
+
+            <!-- KPI Calculator Layout Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Sliders Panel (8 cols) -->
+                <div class="lg:col-span-7 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-6">
+                    <h2 class="text-lg font-bold text-[#121417] border-b border-slate-100 pb-3 flex items-center justify-between">
+                        <span><i class="fa-solid fa-gears text-indigo-600 mr-2"></i> Girdi Değişkenleri (Z-Skorları)</span>
+                        <button id="reset-sliders-btn" class="text-xs font-semibold text-slate-500 hover:text-indigo-600 transition">
+                            <i class="fa-solid fa-rotate-left mr-1"></i> Sıfırla
+                        </button>
+                    </h2>
+
+                    <!-- Slider 1: Likidite Sıkılaşması (FED/M2) -->
+                    <div>
+                        <div class="flex justify-between text-sm mb-1">
+                            <label class="font-semibold text-slate-800">1. Likidite Sıkılaşması (FED/M2) <span class="text-xs text-indigo-600">(Ağırlık: %35, Lag: 0 Gün)</span></label>
+                            <span id="val-m2" class="font-bold text-indigo-600 font-mono">0.0 σ</span>
+                        </div>
+                        <input type="range" id="slider-m2" min="-3" max="3" step="0.1" value="0" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600">
+                        <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                            <span>-3.0 (Aşırı Genişleme/Bolluk)</span>
+                            <span>0.0 (Nötr)</span>
+                            <span>+3.0 (Sert Sıkılaşma/Daralma)</span>
+                        </div>
+                    </div>
+
+                    <!-- Slider 2: GPR Endeksi -->
+                    <div>
+                        <div class="flex justify-between text-sm mb-1">
+                            <label class="font-semibold text-slate-800">2. Jeopolitik Risk Endeksi (GPR) <span class="text-xs text-indigo-600">(Ağırlık: %25, Lag: 0-2 Gün)</span></label>
+                            <span id="val-gpr" class="font-bold text-indigo-600 font-mono">0.0 σ</span>
+                        </div>
+                        <input type="range" id="slider-gpr" min="-3" max="3" step="0.1" value="0" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600">
+                        <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                            <span>-3.0 (Tam Barış & Huzur)</span>
+                            <span>0.0 (Tarihsel Ortalama)</span>
+                            <span>+3.0 (Aşırı Kuyruk Riski/Savaş)</span>
+                        </div>
+                    </div>
+
+                    <!-- Slider 3: Enerji / Petrol Şoku -->
+                    <div>
+                        <div class="flex justify-between text-sm mb-1">
+                            <label class="font-semibold text-slate-800">3. Boğazlar & Petrol Arz Şoku <span class="text-xs text-indigo-600">(Ağırlık: %15, Lag: -2 Gün Öncü)</span></label>
+                            <span id="val-oil" class="font-bold text-indigo-600 font-mono">0.0 σ</span>
+                        </div>
+                        <input type="range" id="slider-oil" min="-3" max="3" step="0.1" value="0" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600">
+                        <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                            <span>-3.0 (Ucuz Enerji/Çöküş)</span>
+                            <span>0.0 (Normal Akış)</span>
+                            <span>+3.0 (Hürmüz Kesintisi/Şok)</span>
+                        </div>
+                    </div>
+
+                    <!-- Slider 4: GPS & Uçuş Erken Uyarı -->
+                    <div>
+                        <div class="flex justify-between text-sm mb-1">
+                            <label class="font-semibold text-slate-800">4. GPS Karıştırma & Askeri Uçuş <span class="text-xs text-indigo-600">(Ağırlık: %10, Lag: -5 Gün Öncü)</span></label>
+                            <span id="val-gps" class="font-bold text-indigo-600 font-mono">0.0 σ</span>
+                        </div>
+                        <input type="range" id="slider-gps" min="-3" max="3" step="0.1" value="0" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600">
+                        <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                            <span>-3.0 (Sıfır Sinyal Karıştırma)</span>
+                            <span>0.0 (Normal Oynaklık)</span>
+                            <span>+3.0 (Kitlesel Körleşme/%500 Artış)</span>
+                        </div>
+                    </div>
+
+                    <!-- Slider 5: Navlun / BDI -->
+                    <div>
+                        <div class="flex justify-between text-sm mb-1">
+                            <label class="font-semibold text-slate-800">5. Küresel Navlun Endeksi (BDI) <span class="text-xs text-indigo-600">(Ağırlık: %10, Resesyon Göstergesi)</span></label>
+                            <span id="val-bdi" class="font-bold text-indigo-600 font-mono">0.0 σ</span>
+                        </div>
+                        <input type="range" id="slider-bdi" min="-3" max="3" step="0.1" value="0" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600">
+                        <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                            <span>-3.0 (Ticaret Durması/Resesyon)</span>
+                            <span>0.0 (Dengeli Ticaret)</span>
+                            <span>+3.0 (Canlı Küresel Ticaret)</span>
+                        </div>
+                    </div>
+
+                    <!-- Slider 6: Siber Tehdit & Yaptırım -->
+                    <div>
+                        <div class="flex justify-between text-sm mb-1">
+                            <label class="font-semibold text-slate-800">6. OFAC Yaptırımları & Siber Baskı <span class="text-xs text-indigo-600">(Ağırlık: %5, Lag: 0 Gün Anlık)</span></label>
+                            <span id="val-ofac" class="font-bold text-indigo-600 font-mono">0.0 σ</span>
+                        </div>
+                        <input type="range" id="slider-ofac" min="-3" max="3" step="0.1" value="0" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600">
+                        <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                            <span>-3.0 (Regülatör Gevşemesi)</span>
+                            <span>0.0 (Olağan Akış)</span>
+                            <span>+3.0 (Tornado Cash Benzeri Yasak)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Output Display Panel (5 cols) -->
+                <div class="lg:col-span-5 flex flex-col justify-between space-y-6">
+                    <!-- Calculated Score Box -->
+                    <div id="kpi-result-card" class="bg-white rounded-2xl p-6 border-2 border-slate-200 shadow-sm transition-all duration-300">
+                        <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Hesaplanan KPİ Z-Skoru</div>
+                        <div class="flex items-baseline space-x-3">
+                            <span id="kpi-score-display" class="text-4xl md:text-5xl font-black text-[#121417] font-mono">0.00</span>
+                            <span id="kpi-sigma-unit" class="text-lg font-bold text-slate-400">σ (Standart Sapma)</span>
+                        </div>
+
+                        <!-- Dynamic Signal Badge -->
+                        <div class="mt-4 pt-4 border-t border-slate-100">
+                            <div class="text-xs text-slate-500 mb-1 font-medium">Algoritmik Piyasa Sinyali:</div>
+                            <div id="kpi-signal-badge" class="inline-flex items-center px-4 py-2 rounded-xl text-base font-extrabold bg-slate-100 text-slate-800">
+                                <i class="fa-solid fa-circle-notch fa-spin mr-2 text-sm"></i> BEKLE / TREND TAKİBİ
+                            </div>
+                        </div>
+
+                        <!-- Strategy Guidance Text -->
+                        <div class="mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200">
+                            <div class="text-xs font-bold uppercase text-slate-700 mb-1 flex items-center">
+                                <i class="fa-solid fa-shield-halved text-indigo-600 mr-1.5"></i> Strateji & Portföy Rejimi
+                            </div>
+                            <p id="kpi-strategy-desc" class="text-xs text-slate-600 leading-relaxed">
+                                Değişkenler nötr bantta (-1.0σ ile +1.0σ). Piyasa jeopolitik şoklardan ziyade kripto paraların içsel arz-talep dinamikleri ve teknik göstergeleri ile hareket etmektedir.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Formula Explanation Card -->
+                    <div class="bg-indigo-900 text-white rounded-2xl p-6 shadow-md">
+                        <div class="text-xs font-semibold text-indigo-300 uppercase tracking-wider mb-2">
+                            <i class="fa-solid fa-square-root-variable mr-1"></i> Ampirik Matematiksel Model
+                        </div>
+                        <div class="font-mono text-xs bg-indigo-950 p-3 rounded-xl border border-indigo-800/80 text-indigo-200 overflow-x-auto">
+                            KPİ(t) = 0.35·Z_M2 + 0.25·Z_GPR + 0.15·Z_OIL(t-2) + 0.10·Z_GPS(t-5) + 0.10·Z_BDI + 0.05·Z_OFAC
+                        </div>
+                        <p class="text-xs text-indigo-200/80 mt-3 leading-relaxed">
+                            Formül, farklı birimlerdeki 6 veri setini Z-skorları ile standartlaştırır. Lider-gecikme (lead-lag) ilişkilerine göre zaman kaydırması uygulanmıştır.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: COMPREHENSIVE 16-VARIABLE CORRELATION MATRIX -->
+        <section id="matrix-section" class="scroll-mt-20">
+            <!-- Section Introductory Paragraph -->
+            <div class="bg-white rounded-2xl p-6 md:p-8 border border-slate-200 shadow-sm mb-6">
+                <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-3">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">
+                            <i class="fa-solid fa-table-cells"></i> Ekonometrik Matris
+                        </span>
+                        <h2 class="text-2xl font-extrabold text-[#121417] mt-2">16 Jeopolitik & Ekonomik Veri Seti Korelasyon Tablosu</h2>
+                    </div>
+                    <!-- Search & Filter Controls -->
+                    <div class="w-full md:w-auto flex flex-col sm:flex-row gap-2">
+                        <div class="relative">
+                            <i class="fa-solid fa-search absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                            <input type="text" id="matrix-search" placeholder="Veri seti veya mekanizma ara..." class="pl-8 pr-3 py-2 text-xs border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 w-full sm:w-64">
+                        </div>
+                        <select id="matrix-filter-cat" class="px-3 py-2 text-xs border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white">
+                            <option value="ALL">Tüm Kategoriler</option>
+                            <option value="Makro">Makro Likidite & Ticaret</option>
+                            <option value="Çatışma">Çatışma & Askeri</option>
+                            <option value="Enerji">Enerji & Lojistik</option>
+                            <option value="Siber">Siber & Yaptırımlar</option>
+                            <option value="Lokal">Lokal & Afetler</option>
+                        </select>
+                    </div>
+                </div>
+                <p class="text-slate-600 text-sm leading-relaxed">
+                    Aşağıdaki interaktif tablo, raporda incelenen 16 farklı veri setinin (FED M2, GPR, Hürmüz Petrolü, OpenSanctions, GPS Karıştırma, BDI, CDS vb.) hedef kripto metrikleriyle olan matematiksel etki yönünü, gecikme (lag) sürelerini, aktarım kanallarını ve literatür kanıt derecelerini (Verity) detaylandırmaktadır.
+                </p>
+            </div>
+
+            <!-- Table Card Container -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs border-collapse">
+                        <thead>
+                            <tr class="bg-slate-100/80 text-slate-700 font-bold border-b border-slate-200">
+                                <th class="p-3.5">Veri Seti (Kaynak)</th>
+                                <th class="p-3.5">Hedef Metrik</th>
+                                <th class="p-3.5">Etki Yönü & Korelasyon</th>
+                                <th class="p-3.5">Gecikme (Lag)</th>
+                                <th class="p-3.5">Etki Mekanizması & Nedensellik</th>
+                                <th class="p-3.5 text-center">Kanıt (Verity)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="matrix-tbody" class="divide-y divide-slate-100 text-slate-800">
+                            <!-- JS Will Render Rows Here -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="p-3 bg-slate-50 border-t border-slate-200 text-slate-500 text-[11px] flex justify-between items-center">
+                    <span>Toplam <strong id="matrix-count">16</strong> veri seti listelendi.</span>
+                    <span class="flex items-center gap-3">
+                        <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> G: Güvenilir</span>
+                        <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-500"></span> V: Varyasyon</span>
+                        <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-500"></span> ?: Spekülatif</span>
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: VISUAL SHOCK & CORRELATION ANALYTICS (CHART.JS) -->
+        <section id="charts-section" class="scroll-mt-20 space-y-8">
+            <!-- Section Introductory Paragraph -->
+            <div class="bg-white rounded-2xl p-6 md:p-8 border border-slate-200 shadow-sm">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-cyan-100 text-cyan-800">
+                    <i class="fa-solid fa-chart-pie"></i> Ekonometrik Görselleştirme
+                </span>
+                <h2 class="text-2xl font-extrabold text-[#121417] mt-2">Makro, Jeopolitik ve İçsel Şok Analiz Grafikleri</h2>
+                <p class="text-slate-600 text-sm leading-relaxed mt-2">
+                    Bu bölümde, raporda elde edilen Quantile-on-Quantile (QQR) doğrusal olmayan rejim kırılmaları, Petrol-BTC çapraz korelasyon gecikme süreleri, Bitcoin'in altcoin piyasasına saniyeler düzeyinde liderliği ve M2 para arzı duyarlılığı Canvas grafik teknolojisi ile interaktif olarak sunulmaktadır.
+                </p>
+            </div>
+
+            <!-- Charts Grid 1: QQR Regime & Petrol Lead-Lag -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Chart Card 1: QQR Risk Regime -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="font-bold text-[#121417] text-base">Quantile-on-Quantile (QQR) Risk Rejimleri</h3>
+                            <span class="text-[11px] px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-medium">GPR vs BTC/Altcoin</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mb-4">
+                            Sıradan gerilimlerde (Düşük/Orta Risk) BTC negatif koreledir (Risk-Off). Aşırı kuyruk riskinde ise "Safe-Haven" özelliğine geçer. Altcoinler her senaryoda savunmasızdır.
+                        </p>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="qqrChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Chart Card 2: Petrol Lead-Lag -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="font-bold text-[#121417] text-base">Petrol - BTC Çapraz Korelasyon (Lead-Lag)</h3>
+                            <span class="text-[11px] px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-medium">Lag -5 ila +5 Gün</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mb-4">
+                            Petrol piyasası şoka T=0'da tepki verirken, BTC fiyatlaması makro algoritmaların devreye girmesiyle tam 2 işlem günü (Lag-2) gecikmeyle tepki vermektedir.
+                        </p>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="petrolLagChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Grid 2: Intra-Crypto Lag & M2 Elasticity -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Chart Card 3: Intra-Crypto Response Lag -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="font-bold text-[#121417] text-base">Kripto İçi Tepki Süreleri (BTC Öncülüğü)</h3>
+                            <span class="text-[11px] px-2 py-0.5 rounded bg-cyan-100 text-cyan-800 font-medium">Ortalama 57 Saniye</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mb-4">
+                            Şok anında fiyat hareketi ilk olarak BTC'de oluşur. Altcoinler (ETH, BNB, SOL, XRP) bu hareketi 16-118 saniye arasında değişen asimetrik gecikmeyle takip eder.
+                        </p>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="intraCryptoChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Chart Card 4: M2 Elasticity Scatter -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="font-bold text-[#121417] text-base">ABD M2 Para Arzı vs Bitcoin Duyarlılığı</h3>
+                            <span class="text-[11px] px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-medium">Esneklik: %2.65</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mb-4">
+                            Log-log VECM modeli sonuçları: M2 arzındaki %1'lik genişleme Bitcoin fiyatında %2.65 oranında kaldıraclandırılmış bir yükselişi tetikler.
+                        </p>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="m2ElasticityChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: BLACK SWAN SCENARIO SIMULATOR -->
+        <section id="scenarios-section" class="scroll-mt-20">
+            <!-- Section Introductory Paragraph -->
+            <div class="bg-white rounded-2xl p-6 md:p-8 border border-slate-200 shadow-sm mb-8">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-rose-100 text-rose-800">
+                    <i class="fa-solid fa-triangle-exclamation"></i> Stres Testi & Strateji
+                </span>
+                <h2 class="text-2xl font-extrabold text-[#121417] mt-2">Kara Kuğu Kriz Senaryoları Simülatörü</h2>
+                <p class="text-slate-600 text-sm leading-relaxed mt-2">
+                    Birden fazla jeopolitik ve makroekonomik değişkenin eşzamanlı olarak kırıldığı aşırı uç durumları (Tail Events) simüle edin. Aşağıdaki sekmeleri kullanarak iki temel Kara Kuğu kriz senaryosunu inceleyebilir, varlık sınıflarının tepki patikalarını grafikten takip edebilirsiniz.
+                </p>
+            </div>
+
+            <!-- Scenario Selection Tabs -->
+            <div class="flex flex-col sm:flex-row gap-4 mb-6">
+                <button id="btn-scenario-1" class="scenario-tab-btn flex-1 p-4 rounded-2xl border-2 border-indigo-600 bg-indigo-50/50 text-left transition text-indigo-900">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="font-extrabold text-sm"><i class="fa-solid fa-oil-well text-amber-600 mr-2"></i> Senaryo 1: Enflasyonist Tedarik Çöküşü</span>
+                        <span class="text-xs font-bold px-2 py-0.5 rounded bg-amber-200 text-amber-900">Hürmüz + FED</span>
+                    </div>
+                    <p class="text-xs text-slate-600">Hürmüz Boğazı ablukası, Brent Petrol $140, FED sürpriz faiz artışı ve marjin çağrıları.</p>
+                </button>
+                <button id="btn-scenario-2" class="scenario-tab-btn flex-1 p-4 rounded-2xl border-2 border-slate-200 bg-white text-left transition text-slate-700 hover:border-slate-300">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="font-extrabold text-sm"><i class="fa-solid fa-satellite-dish text-rose-600 mr-2"></i> Senaryo 2: Bölgesel Körleşme & Yaptırım</span>
+                        <span class="text-xs font-bold px-2 py-0.5 rounded bg-rose-200 text-rose-900">GPS + OFAC</span>
+                    </div>
+                    <p class="text-xs text-slate-600">Kitlesel GPS karıştırma, majör DeFi/Stablecoin karalistesı, BTC'ye kaçış (Flight to Quality).</p>
+                </button>
+            </div>
+
+            <!-- Active Scenario Content Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Interactive Steps Panel (5 cols) -->
+                <div class="lg:col-span-5 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <h3 id="scenario-title" class="font-extrabold text-lg text-[#121417] mb-3">Enflasyonist Tedarik Çöküşü (Hürmüz + FED)</h3>
+                        <div id="scenario-steps-container" class="space-y-4 text-xs">
+                            <!-- JS Will Render Interactive Step Cards Here -->
+                        </div>
+                    </div>
+                    <div id="scenario-action-box" class="mt-6 p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900">
+                        <div class="font-bold text-xs uppercase mb-1 flex items-center">
+                            <i class="fa-solid fa-lightbulb text-amber-600 mr-1.5"></i> Algoritmik Korunma Aksiyonu
+                        </div>
+                        <p id="scenario-action-text" class="text-xs text-amber-800 leading-relaxed">
+                            Petrol şokundan sonraki 48 saatlik pencerede tüm altcoin long pozisyonlarını kapat. Nakit (USDT) veya spot BTC'ye geç.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Dynamic Scenario Trajectory Chart (7 cols) -->
+                <div class="lg:col-span-7 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="font-bold text-[#121417] text-base">Senaryo Varlık Fiyat & Volatilite Simülasyonu</h3>
+                            <span class="text-[11px] px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-medium">Zaman: T0 - T+10 Gün</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mb-4">
+                            Şok anında petrol, Bitcoin, altcoinler ve USDT/TRY paritesinin 10 günlük tahmini göreceli değişim eğrisi.
+                        </p>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="scenarioChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: TÜRKİYE FOCUS & SHADOW ECONOMY DYNAMICS -->
+        <section id="turkey-section" class="scroll-mt-20">
+            <!-- Section Introductory Paragraph -->
+            <div class="bg-white rounded-2xl p-6 md:p-8 border border-slate-200 shadow-sm mb-8">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-rose-100 text-rose-800">
+                    <i class="fa-solid fa-flag"></i> Lokal Dinamikler & MASAK Verileri
+                </span>
+                <h2 class="text-2xl font-extrabold text-[#121417] mt-2">Türkiye Özel Analizi: Risk Primleri, CDS ve Gölge Ekonomi Dynamics</h2>
+                <p class="text-slate-600 text-sm leading-relaxed mt-2">
+                    Türkiye kripto piyasası küresel FED veya GPR şoklarının yanı sıra yüksek enflasyon, CDS risk primleri ve kayıt dışı ekonominin (yasadışı bahis/narko-dolar) akış mekanizmaları ile biçimlenmektedir. Deprem gibi fiziksel afetlerde veya CDS sıçramalarında USDT/TRY spot fiyattan primlenmektedir.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- HTML/CSS Flowchart Diagram (7 cols) -->
+                <div class="lg:col-span-7 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+                    <h3 class="font-extrabold text-base text-[#121417] mb-2 flex items-center">
+                        <i class="fa-solid fa-diagram-project text-indigo-600 mr-2"></i> Yasadışı Fonların Kripto Aklama & Transfer Mekanizması
+                    </h3>
+                    <p class="text-xs text-slate-500 mb-6">
+                        MASAK raporları ve emniyet operasyonel verilerine göre yasadışı bahis ve nakit akışlarının TRC-20 ağında USDT'ye dönüştürülme adımları.
+                    </p>
+
+                    <!-- Flow Diagram Grid (No SVG used) -->
+                    <div class="space-y-4">
+                        <!-- Step 1 -->
+                        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 flex items-start space-x-3">
+                            <div class="w-8 h-8 rounded-full bg-amber-500 text-white flex items-center justify-center font-bold text-sm shrink-0">1</div>
+                            <div>
+                                <h4 class="font-bold text-xs text-[#121417] uppercase">Yerleştirme (Placement)</h4>
+                                <p class="text-xs text-slate-600 mt-0.5">
+                                    Yasadışı bahis nakit gelirleri "Kiralık Hesaplar" (Mule Accounts) ve P2P eşler arası pazarlar kullanılarak yerel bankacılık ve dijital sistemlere aktarılır.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Connector Arrow -->
+                        <div class="text-center text-slate-400 text-sm">
+                            <i class="fa-solid fa-arrow-down"></i>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="p-4 rounded-xl border-2 border-indigo-500 bg-indigo-50/40 flex items-start space-x-3">
+                            <div class="w-8 h-8 rounded-full bg-indigo-600 text-white flex items-center justify-center font-bold text-sm shrink-0">2</div>
+                            <div>
+                                <h4 class="font-bold text-xs text-indigo-900 uppercase flex items-center">
+                                    Katmanlama (Layering) <span class="ml-2 text-[10px] bg-indigo-200 text-indigo-800 px-2 py-0.5 rounded">TRC-20 USDT Omurgası</span>
+                                </h4>
+                                <p class="text-xs text-slate-700 mt-0.5">
+                                    Düşük transfer ücretleri ve hızı nedeniyle fonlar TRON ağında USDT'ye dönüştürülür. Smurfing (parçalama) ve mixer protokolleri ile iz kapatılır.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Connector Arrow -->
+                        <div class="text-center text-slate-400 text-sm">
+                            <i class="fa-solid fa-arrow-down"></i>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 flex items-start space-x-3">
+                            <div class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-sm shrink-0">3</div>
+                            <div>
+                                <h4 class="font-bold text-xs text-[#121417] uppercase">Entegrasyon (Integration)</h4>
+                                <p class="text-xs text-slate-600 mt-0.5">
+                                    Aklanan USDT'ler yerel borsalar veya fiziksel döviz/kripto büroları üzerinden nakde çevrilerek gayrimenkul ve ticari şirket ortaklıklarına aktarılır.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Türkiye Micro-Stats & MASAK Card (5 cols) -->
+                <div class="lg:col-span-5 space-y-6">
+                    <!-- MASAK Stats Box -->
+                    <div class="bg-[#1E3A5F] text-white rounded-2xl p-6 shadow-md border border-slate-800">
+                        <div class="text-xs font-bold uppercase tracking-wider text-rose-400 mb-3 flex items-center">
+                            <i class="fa-solid fa-building-columns mr-2"></i> MASAK Operasyonel Bulguları
+                        </div>
+                        <div class="space-y-4">
+                            <div>
+                                <div class="text-2xl font-black text-amber-400 font-mono">76.3 Milyar TL</div>
+                                <div class="text-xs text-slate-300">Yasadışı Bahis Kripto İşlem Ağı (Tespit Edilen)</div>
+                            </div>
+                            <div class="pt-3 border-t border-slate-800">
+                                <div class="text-2xl font-black text-rose-400 font-mono">55 Milyar TL</div>
+                                <div class="text-xs text-slate-300">Narko-Dolar Kripto Aklama Hacmi</div>
+                            </div>
+                        </div>
+                        <p class="text-[11px] text-slate-400 mt-4 leading-relaxed">
+                            Türkiye'deki yüksek enflasyon ve devalüasyon beklentileri, bireysel tasarrufçunun Stablecoin talebi ile gölge ekonominin aklama trafiğini aynı kanalda birleştirmektedir.
+                        </p>
+                    </div>
+
+                    <!-- CDS & Local Premium Dynamic -->
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+                        <h4 class="font-bold text-sm text-[#121417] mb-2 flex items-center">
+                            <i class="fa-solid fa-chart-line text-rose-600 mr-2"></i> CDS Primi vs USDT/TRY Arbitrajı
+                        </h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Türkiye CDS primi yükseldiğinde lokal borsalardaki USDT/TRY paritesi küresel spot kura kıyasla <strong>%1.5 ile %4.0 arasında "Korku Primi"</strong> kazanmaktadır. 2023 depreminde bankacılık erişimi kısıtlandığında lokal prim 7 gün boyunca pozitif kalmıştır.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 6: METHODOLOGY & VERITY (CREDIBILITY) MATRIX -->
+        <section id="verity-section" class="scroll-mt-20">
+            <!-- Section Introductory Paragraph -->
+            <div class="bg-white rounded-2xl p-6 md:p-8 border border-slate-200 shadow-sm mb-6">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">
+                    <i class="fa-solid fa-graduation-cap"></i> Metodoloji & Güvenilirlik
+                </span>
+                <h2 class="text-2xl font-extrabold text-[#121417] mt-2">Verity Matrisi ve Ekonometrik Model Detayları</h2>
+                <p class="text-slate-600 text-sm leading-relaxed mt-2">
+                    Raporda yer alan iddialar ve bulgular üç farklı kanıt sınıfında kategorize edilmiştir: Akademik literatür ve kurumsal veri kaynaklı (G), ampirik türetilmiş ekonometrik varyasyonlar (V) ve zincir üstü şeffaflığı sınırlı olan spekülatif çıkarımlar (?).
+                </p>
+            </div>
+
+            <!-- Verity Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Card 1: G Class -->
+                <div class="bg-white rounded-2xl p-6 border border-emerald-200 shadow-sm">
+                    <div class="flex items-center space-x-2 mb-3">
+                        <span class="w-7 h-7 rounded-full bg-emerald-500 text-white flex items-center justify-center font-bold text-xs">G</span>
+                        <h3 class="font-bold text-[#121417] text-sm">Güvenilir Kurumsal / Literatür</h3>
+                    </div>
+                    <ul class="text-xs text-slate-600 space-y-2 list-disc list-inside">
+                        <li>M2 Büyümesi BTC Esnekliği (%2.65, VECM)</li>
+                        <li>FED 1bp Sıkılaşma Anlık Etkisi (-%0.25)</li>
+                        <li>Petrol Şoku 2 Günlük Lag (Cross-Corr 0.1527)</li>
+                        <li>Caldara-Iacoviello GPR Tail-Risk Güvenli Limanı</li>
+                        <li>OFAC Tornado Cash Akıllı Kontrat Çöküşü</li>
+                    </ul>
+                </div>
+
+                <!-- Card 2: V Class -->
+                <div class="bg-white rounded-2xl p-6 border border-amber-200 shadow-sm">
+                    <div class="flex items-center space-x-2 mb-3">
+                        <span class="w-7 h-7 rounded-full bg-amber-500 text-white flex items-center justify-center font-bold text-xs">V</span>
+                        <h3 class="font-bold text-[#121417] text-sm">Model Çıkarımı / Varyasyon</h3>
+                    </div>
+                    <ul class="text-xs text-slate-600 space-y-2 list-disc list-inside">
+                        <li>Kripto Jeopolitik Endeksi (KPİ) Ağırlık Kat sayıları</li>
+                        <li>KPİ Sinyal Eşik Değerleri (&gt;+2.0σ SAT)</li>
+                        <li>Bölgesel Körleşme Senaryo Fiyat Patikaları</li>
+                        <li>İnsani Kriz / UNHCR Genel Piyasa Korelasyonu</li>
+                    </ul>
+                </div>
+
+                <!-- Card 3: ? Class -->
+                <div class="bg-white rounded-2xl p-6 border border-rose-200 shadow-sm">
+                    <div class="flex items-center space-x-2 mb-3">
+                        <span class="w-7 h-7 rounded-full bg-rose-500 text-white flex items-center justify-center font-bold text-xs">?</span>
+                        <h3 class="font-bold text-[#121417] text-sm">Spekülatif / Şeffaf Olmayan Veri</h3>
+                    </div>
+                    <ul class="text-xs text-slate-600 space-y-2 list-disc list-inside">
+                        <li>Yeraltı Parasının Türkiye Kripto Hacmindeki Kesin % Payı</li>
+                        <li>Siyasi Protesto Haberlerinin Saatlik BTC Algoritma Tepkisi</li>
+                        <li>Askeri Uçuş Anomalilerinin Anlık Al-Sat Sinyal Başarısı</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#1E3A5F] text-slate-400 text-xs py-8 border-t border-slate-800 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div>
+                <span class="font-bold text-white text-sm">Kripto & Jeopolitik Veri Araştırması</span>
+                <p class="text-slate-500 mt-0.5">Quantile-on-Quantile (QQR), VECM, GARCH-MIDAS ve SVAR Ampirik Analiz Raporu</p>
+            </div>
+            <div class="text-slate-500 text-center md:text-right">
+                <p>© 2026 Kripto Makro-Finans Araştırma Grubu. Tüm hakları saklıdır.</p>
+                <p class="mt-0.5 text-[11px]">Yatırım tavsiyesi değildir. Yalnızca ekonometrik veri görselleştirme amaçlıdır.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC AND CHART CONFIGURATION -->
+    <script>
+        // Global Data Array for 16 Data Sets
+        const correlationData = [
+            { id: 1, name: "Makro Likidite (FED / M2)", cat: "Makro", metric: "BTC / ETH Fiyatı", dir: "Çok Güçlü Pozitif", dirColor: "emerald", lag: "0-30 Gün", desc: "M2 %1 artış BTC'ye %2.65 yansır. FED faiz şokları likiditeyi anında çeker.", verity: "G" },
+            { id: 2, name: "Boğazlar ve Enerji (Petrol)", cat: "Enerji", metric: "BTC Fiyatı", dir: "Kısa Vadeli Negatif", dirColor: "amber", lag: "2 Gün (Petrol Öncü)", desc: "Arz şokları enflasyon beklentisini yükseltir, faiz artışı baskısıyla likiditeyi çeker.", verity: "G" },
+            { id: 3, name: "Çatışma (ACLED / GPR)", cat: "Çatışma", metric: "BTC Volatilite / Fiyat", dir: "Asimetrik (Çift Yönlü)", dirColor: "indigo", lag: "0-2 Gün", desc: "Normal gerilimde Risk-Off satış, aşırı tail-risk dönemlerinde Safe-Haven alış.", verity: "G" },
+            { id: 4, name: "Yaptırım (OpenSanctions/OFAC)", cat: "Siber", metric: "DeFi / Altcoin Hacmi", dir: "Güçlü Negatif", dirColor: "rose", lag: "0 Gün (Anlık)", desc: "Akıllı kontrat ve cüzdan karalisteleri ağ aktivitesini felç eder (örn. Tornado Cash).", verity: "G" },
+            { id: 5, name: "GPS Karıştırma (Spoofing)", cat: "Çatışma", metric: "BTC Volatilite", dir: "Pozitif", dirColor: "rose", lag: "1-5 Gün", desc: "AIS körleşmesi askeri operasyon öncüsüdür, piyasada belirsizliği tırmandırır.", verity: "G" },
+            { id: 6, name: "Nakliye (Baltic Dry Index)", cat: "Enerji", metric: "BTC Uzun Vadeli Volatilite", dir: "Güçlü Pozitif", dirColor: "emerald", lag: "Aylar", desc: "Küresel ticaret hızlandığında döngüsel (pro-cyclical) olarak kriptoya fon girer.", verity: "G" },
+            { id: 7, name: "Ülke Riski / Makro (CDS)", cat: "Lokal", metric: "TRY/USDT Primi", dir: "Çok Güçlü Pozitif", dirColor: "emerald", lag: "0 Gün (Eşzamanlı)", desc: "CDS arttıkça kur riskinden kaçış için USDT talebi sıçrar, spot kura prim takar.", verity: "G" },
+            { id: 8, name: "Deprem (USGS Afet Verisi)", cat: "Lokal", metric: "Yerel Kripto Primi", dir: "Pozitif", dirColor: "amber", lag: "1-7 Gün", desc: "Fiziksel altyapı ve nakit akışı felç olunca merkeziyetsiz USDT transferi sıçrar.", verity: "G" },
+            { id: 9, name: "Ticaret (WTO Tarifeleri)", cat: "Makro", metric: "BTC Fiyatı", dir: "Pozitif", dirColor: "emerald", lag: "Aylar", desc: "Gümrük savaşları küresel büyümeyi yavaşlatır, yatırım risk iştahını uzun vadeli düşürür.", verity: "G" },
+            { id: 10, name: "Askeri Uçuşlar (OpenSky)", cat: "Çatışma", metric: "BTC Fiyatı", dir: "Negatif", dirColor: "rose", lag: "0-1 Gün", desc: "Uçuş anomalileri ve üs hareketliliği sıcak çatışma habercisidir, riskten kaçış başlatır.", verity: "G" },
+            { id: 11, name: "Siber Tehditler (abuseipdb)", cat: "Siber", metric: "Spesifik Token Fiyatı", dir: "Negatif", dirColor: "rose", lag: "0 Gün (Anlık)", desc: "Köprü (bridge) ve DEX hack'leri hedeflenen token ve ağda anlık çöküş yaratır.", verity: "G" },
+            { id: 12, name: "Kripto İçsel Verisi (BtcTurk)", cat: "Lokal", metric: "Altcoin Fiyatları", dir: "Pozitif", dirColor: "emerald", lag: "16-118 Saniye", desc: "BTC piyasada fiyat oluşumunu yönlendirir (lead), altcoinler gecikmeyle takip eder.", verity: "G" },
+            { id: 13, name: "Emtia (Altın)", cat: "Makro", metric: "BTC Fiyatı", dir: "Pozitif", dirColor: "emerald", lag: "Eşzamanlı", desc: "Küresel belirsizlik (EPU) durumunda altın ve BTC benzer yönlü tepki verir.", verity: "G" },
+            { id: 14, name: "Protesto (GDELT)", cat: "Lokal", metric: "TRY/USDT Hacmi", dir: "Pozitif", dirColor: "amber", lag: "0-3 Gün", desc: "Yerel çalkantı kur oynaklığı beklentisi yaratır, Stablecoin kaçışını tetikler.", verity: "G" },
+            { id: 15, name: "İnsani Krizler (UNHCR)", cat: "Lokal", metric: "Genel Kripto Piyasa", dir: "Belirsiz / Zayıf", dirColor: "slate", lag: "Tespitsiz", desc: "Mülteci hareketlerinin doğrudan ve ölçülebilir makro-finansal kripto korelasyonu zayıftır.", verity: "V" },
+            { id: 16, name: "Petrol/Gaz Akış Debisi", cat: "Enerji", metric: "BTC Fiyatı", dir: "Karmaşık", dirColor: "amber", lag: "2 Gün (Petrol Öncü)", desc: "Boru hattı kesintileri anında enerji pazarını vurur, likidite kanalıyla 2 gün sürer.", verity: "G" }
+        ];
+
+        // Label Truncation Utility for Chart.js
+        function wrapLabel(str, maxLen = 16) {
+            if (!str) return '';
+            if (typeof str !== 'string') return str;
+            if (str.length <= maxLen) return str;
+            const words = str.split(' ');
+            const lines = [];
+            let current = '';
+            words.forEach(w => {
+                if ((current + ' ' + w).trim().length > maxLen) {
+                    if (current) lines.push(current);
+                    current = w;
+                } else {
+                    current = current ? current + ' ' + w : w;
+                }
+            });
+            if (current) lines.push(current);
+            return lines;
+        }
+
+        // --- DOM INITIALIZATION & EVENT LISTENERS ---
+        document.addEventListener('DOMContentLoaded', () => {
+            initMobileMenu();
+            initKpiCalculator();
+            renderCorrelationMatrix();
+            initCharts();
+            initScenarioSimulator();
+        });
+
+        // Mobile Menu Toggle
+        function initMobileMenu() {
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+            btn.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+            });
+        }
+
+        // --- KPI CALCULATOR LOGIC ---
+        function initKpiCalculator() {
+            const sliders = {
+                m2: document.getElementById('slider-m2'),
+                gpr: document.getElementById('slider-gpr'),
+                oil: document.getElementById('slider-oil'),
+                gps: document.getElementById('slider-gps'),
+                bdi: document.getElementById('slider-bdi'),
+                ofac: document.getElementById('slider-ofac')
+            };
+
+            const displays = {
+                m2: document.getElementById('val-m2'),
+                gpr: document.getElementById('val-gpr'),
+                oil: document.getElementById('val-oil'),
+                gps: document.getElementById('val-gps'),
+                bdi: document.getElementById('val-bdi'),
+                ofac: document.getElementById('val-ofac')
+            };
+
+            const kpiScoreDisplay = document.getElementById('kpi-score-display');
+            const kpiSignalBadge = document.getElementById('kpi-signal-badge');
+            const kpiStrategyDesc = document.getElementById('kpi-strategy-desc');
+            const resetBtn = document.getElementById('reset-sliders-btn');
+
+            function updateKpi() {
+                const zM2 = parseFloat(sliders.m2.value);
+                const zGpr = parseFloat(sliders.gpr.value);
+                const zOil = parseFloat(sliders.oil.value);
+                const zGps = parseFloat(sliders.gps.value);
+                const zBdi = parseFloat(sliders.bdi.value);
+                const zOfac = parseFloat(sliders.ofac.value);
+
+                // Update text badges next to sliders
+                displays.m2.textContent = `${zM2 >= 0 ? '+' : ''}${zM2.toFixed(1)} σ`;
+                displays.gpr.textContent = `${zGpr >= 0 ? '+' : ''}${zGpr.toFixed(1)} σ`;
+                displays.oil.textContent = `${zOil >= 0 ? '+' : ''}${zOil.toFixed(1)} σ`;
+                displays.gps.textContent = `${zGps >= 0 ? '+' : ''}${zGps.toFixed(1)} σ`;
+                displays.bdi.textContent = `${zBdi >= 0 ? '+' : ''}${zBdi.toFixed(1)} σ`;
+                displays.ofac.textContent = `${zOfac >= 0 ? '+' : ''}${zOfac.toFixed(1)} σ`;
+
+                // Formula: KPİ = 0.35*M2 + 0.25*GPR + 0.15*OIL + 0.10*GPS - 0.10*BDI + 0.05*OFAC
+                // Note: BDI is inverted (High BDI means good trade / lower risk stress)
+                const kpiScore = (0.35 * zM2) + (0.25 * zGpr) + (0.15 * zOil) + (0.10 * zGps) - (0.10 * zBdi) + (0.05 * zOfac);
+
+                kpiScoreDisplay.textContent = `${kpiScore >= 0 ? '+' : ''}${kpiScore.toFixed(2)}`;
+
+                // Signal Classification
+                if (kpiScore > 2.0) {
+                    kpiSignalBadge.className = "inline-flex items-center px-4 py-2 rounded-xl text-base font-extrabold bg-rose-600 text-white shadow-md";
+                    kpiSignalBadge.innerHTML = `<i class="fa-solid fa-triangle-exclamation mr-2"></i> KUVVETLİ SAT (Risk-Off)`;
+                    kpiStrategyDesc.textContent = "Aşırı Stres & Likidite Çöküşü (>+2.0σ). Sistemik panik hakim. Nakde (USDT) geç veya fiat para çöküşü riski varsa yalnızca spot Bitcoin tut. Tüm altcoin pozisyonlarını kapat.";
+                } else if (kpiScore >= 1.0) {
+                    kpiSignalBadge.className = "inline-flex items-center px-4 py-2 rounded-xl text-base font-extrabold bg-amber-500 text-white shadow-sm";
+                    kpiSignalBadge.innerHTML = `<i class="fa-solid fa-arrow-trend-down mr-2"></i> POZİSYON AZALT`;
+                    kpiStrategyDesc.textContent = "Yükselen Enflasyon/Savaş Stresi (+1.0σ ile +2.0σ). Risk iştahı kapanıyor. Ethereum ve yüksek betalı altcoin pozisyonlarını küçült, kaldıraçlı likidite havuzlarını daralt.";
+                } else if (kpiScore >= -1.0) {
+                    kpiSignalBadge.className = "inline-flex items-center px-4 py-2 rounded-xl text-base font-extrabold bg-slate-200 text-slate-800";
+                    kpiSignalBadge.innerHTML = `<i class="fa-solid fa-minus mr-2"></i> BEKLE / TREND TAKİBİ`;
+                    kpiStrategyDesc.textContent = "Olağan Oynaklık Bandı (-1.0σ ile +1.0σ). Makro ve jeopolitik veri nötr. Piyasayı kripto paraların kendi içsel arz-talep ve ağ dinamikleri yönlendirir.";
+                } else if (kpiScore >= -2.0) {
+                    kpiSignalBadge.className = "inline-flex items-center px-4 py-2 rounded-xl text-base font-extrabold bg-emerald-500 text-white shadow-sm";
+                    kpiSignalBadge.innerHTML = `<i class="fa-solid fa-arrow-trend-up mr-2"></i> KADEMELİ AL (Risk-On)`;
+                    kpiStrategyDesc.textContent = "Makro Gevşeme & İstikrar (-1.0σ ile -2.0σ). FED güvercinleşiyor, para arzı genişliyor. Sepeti altcoinler ve akıllı kontrat platformları lehine kademeli büyüt.";
+                } else {
+                    kpiSignalBadge.className = "inline-flex items-center px-4 py-2 rounded-xl text-base font-extrabold bg-emerald-700 text-white shadow-md";
+                    kpiSignalBadge.innerHTML = `<i class="fa-solid fa-rocket mr-2"></i> KUVVETLİ AL`;
+                    kpiStrategyDesc.textContent = "Aşırı Likidite Genişlemesi (<-2.0σ). Tam Risk-On rejimi. Küresel ticaret (BDI) zirvede, M2 büyüyor. Kripto varlıklarda agresif büyüme ve kaldıraçlı boğa bölgesi.";
+                }
+            }
+
+            Object.values(sliders).forEach(slider => {
+                slider.addEventListener('input', updateKpi);
+            });
+
+            resetBtn.addEventListener('click', () => {
+                Object.values(sliders).forEach(slider => { slider.value = 0; });
+                updateKpi();
+            });
+
+            updateKpi();
+        }
+
+        // --- CORRELATION MATRIX TABLE LOGIC ---
+        function renderCorrelationMatrix() {
+            const tbody = document.getElementById('matrix-tbody');
+            const searchInput = document.getElementById('matrix-search');
+            const filterCat = document.getElementById('matrix-filter-cat');
+            const countDisplay = document.getElementById('matrix-count');
+
+            function filterAndRender() {
+                const searchVal = searchInput.value.toLowerCase();
+                const catVal = filterCat.value;
+
+                const filtered = correlationData.filter(item => {
+                    const matchCat = (catVal === 'ALL') || (item.cat === catVal);
+                    const matchSearch = item.name.toLowerCase().includes(searchVal) ||
+                                        item.metric.toLowerCase().includes(searchVal) ||
+                                        item.desc.toLowerCase().includes(searchVal);
+                    return matchCat && matchSearch;
+                });
+
+                tbody.innerHTML = '';
+                filtered.forEach(item => {
+                    const tr = document.createElement('tr');
+                    tr.className = "hover:bg-slate-50 transition";
+
+                    let badgeColor = "bg-slate-100 text-slate-700";
+                    if (item.dirColor === "emerald") badgeColor = "bg-emerald-100 text-emerald-800 font-bold";
+                    if (item.dirColor === "amber") badgeColor = "bg-amber-100 text-amber-800 font-bold";
+                    if (item.dirColor === "rose") badgeColor = "bg-rose-100 text-rose-800 font-bold";
+                    if (item.dirColor === "indigo") badgeColor = "bg-indigo-100 text-indigo-800 font-bold";
+
+                    let verityBadge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">G</span>`;
+                    if (item.verity === "V") verityBadge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">V</span>`;
+                    if (item.verity === "?") verityBadge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800">?</span>`;
+
+                    tr.innerHTML = `
+                        <td class="p-3.5 font-bold text-[#121417]">${item.name}</td>
+                        <td class="p-3.5 font-semibold text-slate-700">${item.metric}</td>
+                        <td class="p-3.5"><span class="px-2.5 py-1 rounded-lg text-[11px] ${badgeColor}">${item.dir}</span></td>
+                        <td class="p-3.5 font-mono text-slate-600 font-medium">${item.lag}</td>
+                        <td class="p-3.5 text-slate-600 max-w-xs leading-normal">${item.desc}</td>
+                        <td class="p-3.5 text-center">${verityBadge}</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+
+                countDisplay.textContent = filtered.length;
+            }
+
+            searchInput.addEventListener('input', filterAndRender);
+            filterCat.addEventListener('change', filterAndRender);
+            filterAndRender();
+        }
+
+        // --- CHART.JS VISUALIZATIONS ---
+        function initCharts() {
+            // Chart 1: QQR Risk Regime
+            const ctxQqr = document.getElementById('qqrChart').getContext('2d');
+            new Chart(ctxQqr, {
+                type: 'bar',
+                data: {
+                    labels: ['Sıradan Gerilim (Düşük Risk)', 'Orta Seviye Risk', 'Aşırı Savaş / Tail Risk'].map(l => wrapLabel(l)),
+                    datasets: [
+                        {
+                            label: 'Bitcoin Korelasyonu',
+                            data: [-0.35, -0.15, 0.62],
+                            backgroundColor: ['#f43f5e', '#fbbf24', '#10b981'],
+                            borderWidth: 1,
+                            borderRadius: 6
+                        },
+                        {
+                            label: 'Altcoin Korelasyonu (ETH/BNB)',
+                            data: [-0.55, -0.48, -0.30],
+                            backgroundColor: ['#94a3b8', '#64748b', '#475569'],
+                            borderWidth: 1,
+                            borderRadius: 6
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } },
+                        tooltip: {
+                            callbacks: {
+                                label: (ctx) => `${ctx.dataset.label}: ${ctx.raw > 0 ? '+' : ''}${ctx.raw}`
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            min: -0.8,
+                            max: 0.8,
+                            grid: { color: '#f1f5f9' },
+                            title: { display: true, text: 'Korelasyon Katsayısı (r)', font: { size: 11 } }
+                        },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+
+            // Chart 2: Petrol Lead-Lag
+            const ctxPetrol = document.getElementById('petrolLagChart').getContext('2d');
+            new Chart(ctxPetrol, {
+                type: 'line',
+                data: {
+                    labels: ['Lag -5g', 'Lag -4g', 'Lag -3g', 'Lag -2g (Zirve)', 'Lag -1g', 'Eşzamanlı (0)', 'Lag +1g', 'Lag +2g'],
+                    datasets: [{
+                        label: 'Petrol Şoku - BTC Çapraz Korelasyon',
+                        data: [0.02, 0.05, 0.09, 0.1527, 0.11, 0.04, -0.02, -0.05],
+                        borderColor: '#d97706',
+                        backgroundColor: 'rgba(217, 119, 6, 0.15)',
+                        fill: true,
+                        tension: 0.35,
+                        pointRadius: [4, 4, 4, 8, 4, 4, 4, 4],
+                        pointBackgroundColor: ['#d97706', '#d97706', '#d97706', '#dc2626', '#d97706', '#d97706', '#d97706', '#d97706']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: (ctx) => `Çapraz Korelasyon: ${ctx.raw}`
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            grid: { color: '#f1f5f9' },
+                            title: { display: true, text: 'Çapraz Korelasyon Score', font: { size: 11 } }
+                        },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+
+            // Chart 3: Intra-Crypto Response Lag
+            const ctxIntra = document.getElementById('intraCryptoChart').getContext('2d');
+            new Chart(ctxIntra, {
+                type: 'bar',
+                data: {
+                    labels: ['Ethereum (ETH)', 'Binance Coin (BNB)', 'Solana (SOL)', 'XRP', 'Yerel TR-Borsaları'].map(l => wrapLabel(l)),
+                    datasets: [{
+                        label: 'BTC Hareketi Sonrası Gecikme (Saniye)',
+                        data: [16, 42, 57, 84, 118],
+                        backgroundColor: '#06b6d4',
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: (ctx) => `Tepki Gecikmesi: ${ctx.raw} Saniye`
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: { color: '#f1f5f9' },
+                            title: { display: true, text: 'Gecikme Süresi (Saniye)', font: { size: 11 } }
+                        },
+                        y: { grid: { display: false } }
+                    }
+                }
+            });
+
+            // Chart 4: M2 Elasticity Scatter/Line
+            const ctxM2 = document.getElementById('m2ElasticityChart').getContext('2d');
+            new Chart(ctxM2, {
+                type: 'line',
+                data: {
+                    labels: ['-%3 M2', '-%2 M2', '-%1 M2', 'Nötr M2', '+%1 M2', '+%2 M2', '+%3 M2'],
+                    datasets: [
+                        {
+                            label: 'BTC Fiyat Tepkisi (%2.65 Katsayı)',
+                            data: [-7.95, -5.30, -2.65, 0, 2.65, 5.30, 7.95],
+                            borderColor: '#10b981',
+                            borderWidth: 3,
+                            pointRadius: 5,
+                            pointBackgroundColor: '#10b981'
+                        },
+                        {
+                            label: 'Geleneksel Hisse (S&P 500)',
+                            data: [-3.0, -2.0, -1.0, 0, 1.0, 2.0, 3.0],
+                            borderColor: '#94a3b8',
+                            borderDash: [5, 5],
+                            pointRadius: 3
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } }
+                    },
+                    scales: {
+                        y: {
+                            grid: { color: '#f1f5f9' },
+                            title: { display: true, text: 'Fiyat Değişimi (%)', font: { size: 11 } }
+                        },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+        }
+
+        // --- BLACK SWAN SCENARIO SIMULATOR LOGIC ---
+        function initScenarioSimulator() {
+            const btn1 = document.getElementById('btn-scenario-1');
+            const btn2 = document.getElementById('btn-scenario-2');
+            const scenarioTitle = document.getElementById('scenario-title');
+            const stepsContainer = document.getElementById('scenario-steps-container');
+            const actionText = document.getElementById('scenario-action-text');
+
+            const ctxScenario = document.getElementById('scenarioChart').getContext('2d');
+            let scenarioChart = new Chart(ctxScenario, {
+                type: 'line',
+                data: { labels: [], datasets: [] },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } } },
+                    scales: {
+                        y: { grid: { color: '#f1f5f9' }, title: { display: true, text: 'Göreceli Endeks (T0 = 100)', font: { size: 11 } } },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+
+            const scenario1Data = {
+                title: "Enflasyonist Tedarik Çöküşü (Hürmüz + FED)",
+                action: "Petrol şokundan sonraki 48 saatlik (Lag-2) pencerede tüm kaldıraçlı altcoin long pozisyonlarını kapat. Nakit (USDT) veya spot Bitcoin'e geç.",
+                steps: [
+                    { title: "T0: Hürmüz Boğazı Ablukası", desc: "21M varil/gün petrol akışı kesilir. Brent petrol $140 seviyesine sıçrar.", color: "bg-amber-500" },
+                    { title: "T+1 Gün: Navlun & ÜFE Sıçraması", desc: "BDI endeksi çöker, navlun sigortaları %400 artar. Stagflasyon korkusu yayılır.", color: "bg-amber-600" },
+                    { title: "T+2 Gün: BTC Piyasa Tepkisi (Lag-2)", desc: "FED faiz indirimi beklentileri rafa kalkar. BTC'de 2 günlük gecikmeli marjin tasfiyeleri başlar (-%22).", color: "bg-rose-600" },
+                    { title: "T+5 Gün: Altcoin Yıkımı", desc: "Likidite kurur. Sermaye altcoinlerden çıkarak BTC dominansını yükseltir.", color: "bg-slate-700" }
+                ],
+                chartLabels: ['T0', 'T+1g', 'T+2g', 'T+3g', 'T+5g', 'T+7g', 'T+10g'],
+                chartDatasets: [
+                    { label: 'Brent Petrol', data: [100, 140, 145, 142, 138, 135, 130], borderColor: '#d97706', tension: 0.2 },
+                    { label: 'Bitcoin (BTC)', data: [100, 99, 82, 78, 80, 83, 85], borderColor: '#4f46e5', tension: 0.2 },
+                    { label: 'Altcoinler (ETH/SOL)', data: [100, 97, 71, 62, 58, 55, 53], borderColor: '#e11d48', tension: 0.2 },
+                    { label: 'USDT/TRY Primi', data: [100, 102, 106, 108, 107, 105, 104], borderColor: '#059669', tension: 0.2 }
+                ]
+            };
+
+            const scenario2Data = {
+                title: "Bölgesel Körleşme & Yaptırım Balyozu (GPS + OFAC)",
+                action: "DeFi protokolleri ve altcoinlerden derhal çıkış yap. Sansüre dirençli ve merkeziyetsiz birincil varlık (Spot BTC) haricindeki tüm bakiyeleri soğuk cüzdana çek.",
+                steps: [
+                    { title: "T0: Doğu Akdeniz & Körfez GPS Spoofing", desc: "978,000 sinyal karıştırma olayı. AIS deniz radar sistemleri körleşir.", color: "bg-indigo-500" },
+                    { title: "T+1 Gün: Askeri Uçuş Anomalileri", desc: "OpenSky verilerinde %500 uçuş anomalisi. GPR endeksi aşırı risk seviyesine tırmanır.", color: "bg-rose-500" },
+                    { title: "T+2 Gün: OFAC Karaliste Açıklaması", desc: "Krizdeki devletlerin kullandığı iddiasıyla majör DeFi protokolü ve cüzdanlar karalanır.", color: "bg-rose-700" },
+                    { title: "T+5 Gün: Flight to Quality (BTC'ye Kaçış)", desc: "DeFi TVL %45 çöker. Kurumsal sermaye altcoinleri satıp BTC'ye sığınır (Safe-Haven).", color: "bg-emerald-600" }
+                ],
+                chartLabels: ['T0', 'T+1g', 'T+2g', 'T+3g', 'T+5g', 'T+7g', 'T+10g'],
+                chartDatasets: [
+                    { label: 'GPR Risk Endeksi', data: [100, 160, 210, 230, 200, 180, 160], borderColor: '#e11d48', tension: 0.2 },
+                    { label: 'Bitcoin (BTC)', data: [100, 96, 94, 105, 118, 122, 125], borderColor: '#4f46e5', tension: 0.2 },
+                    { label: 'DeFi TVL / Altcoinler', data: [100, 94, 65, 52, 48, 45, 42], borderColor: '#64748b', tension: 0.2 },
+                    { label: 'BTC Dominansı', data: [100, 102, 112, 120, 128, 130, 132], borderColor: '#059669', tension: 0.2 }
+                ]
+            };
+
+            function loadScenario(data) {
+                scenarioTitle.textContent = data.title;
+                actionText.textContent = data.action;
+
+                stepsContainer.innerHTML = '';
+                data.steps.forEach(step => {
+                    const div = document.createElement('div');
+                    div.className = "flex items-start space-x-3 p-3 rounded-xl bg-slate-50 border border-slate-200";
+                    div.innerHTML = `
+                        <div class="w-2.5 h-2.5 rounded-full ${step.color} mt-1 shrink-0"></div>
+                        <div>
+                            <div class="font-bold text-[#121417] text-xs">${step.title}</div>
+                            <div class="text-[11px] text-slate-600 leading-snug mt-0.5">${step.desc}</div>
+                        </div>
+                    `;
+                    stepsContainer.appendChild(div);
+                });
+
+                scenarioChart.data.labels = data.chartLabels;
+                scenarioChart.data.datasets = data.chartDatasets;
+                scenarioChart.update();
+            }
+
+            btn1.addEventListener('click', () => {
+                btn1.className = "scenario-tab-btn flex-1 p-4 rounded-2xl border-2 border-indigo-600 bg-indigo-50/50 text-left transition text-indigo-900 shadow-sm";
+                btn2.className = "scenario-tab-btn flex-1 p-4 rounded-2xl border-2 border-slate-200 bg-white text-left transition text-slate-700 hover:border-slate-300";
+                loadScenario(scenario1Data);
+            });
+
+            btn2.addEventListener('click', () => {
+                btn2.className = "scenario-tab-btn flex-1 p-4 rounded-2xl border-2 border-rose-600 bg-rose-50/50 text-left transition text-rose-900 shadow-sm";
+                btn1.className = "scenario-tab-btn flex-1 p-4 rounded-2xl border-2 border-slate-200 bg-white text-left transition text-slate-700 hover:border-slate-300";
+                loadScenario(scenario2Data);
+            });
+
+            // Initial load
+            loadScenario(scenario1Data);
+        }
+    </script>
+</body>
+</html>

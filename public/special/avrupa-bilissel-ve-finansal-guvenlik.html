@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avrupa Kıtası ve Doğu Kanadı Bilişsel & Finansal Harp Adli Denetim Portalı</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#020617',
+                        },
+                        amber: {
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            700: '#b45309',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 340px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 380px;
+            }
+        }
+        .tab-btn.active {
+            border-bottom-color: #d97706;
+            color: #d97706;
+            font-weight: 700;
+        }
+        .country-card.active-country {
+            ring-width: 2px;
+            ring-color: #d97706;
+            border-color: #d97706;
+            background-color: #fef3c7;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+<!-- Chosen Palette: Slate & Amber Sovereign Defense -->
+<!-- Application Structure Plan: 
+     The application is designed as an interactive sovereign defense analytical cockpit rather than a static document copy. 
+     Structure:
+     1. Header & Dynamic Country Filter: Allows deep-diving by target nation (TR, DE, FR, UA, PL, NL) across all views.
+     2. Navigation Bar: Tabbed interaction split into 6 analytical modules:
+        - Executive Dashboard & Threat Matrix (Macro visual overview with radar capability comparisons & threat vector distributions)
+        - Institutional & Doctrine Map (Side-by-side legal authority & strategic doctrine breakdown)
+        - Financial Defense & CDS Lab (Interactive market shock simulator + regulatory mechanisms detail)
+        - Critical Infrastructure & Deep-Tech (Supply chain & energy defense analysis)
+        - Historical Case Explorer (Filterable case study timeline from 2000 to 2024)
+        - Forensic Audit & Vulnerabilities (Comparative risk matrix & strategic recommendations)
+     3. Interactive Simulation Tool: Users can simulate a financial/cognitive attack on a nation and toggle regulatory countermeasures (Swap limits, Circuit breakers, VIGINUM debunking, NBP intervention) to see resilience impact in real-time.
+     Why this structure? It enables policy analysts, intelligence scholars, and financial risk managers to digest complex hybrid threat vectors both macroscopically and microscopically across all 6 examined nations.
+-->
+<!-- Visualization & Content Choices:
+     - Radar Chart (Chart.js): Visualizes capability balance across 5 metrics (Institutional Architecture, Financial Defense, Tech Sovereignty, Reaction Speed, Cognitive Doctrine Integration). Justification: Allows quick cross-nation benchmarking.
+     - Stacked Bar Chart (Chart.js): Maps primary threat vectors per target nation (CDS speculation, media cloning, grid sabotage, IP theft).
+     - Horizontal Bar Chart (Chart.js): Reaction & Mitigating Speeds for historic crisis incidents.
+     - Interactive Countermeasure Simulator: HTML/JS state engine calculating resilience scores based on active policy levers.
+     - Filterable Data Grids & Modals: HTML/CSS with Tailwind for detailed agency matrix & vulnerability breakdown.
+     - NO SVG graphics used. NO Mermaid JS used. 
+-->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <!-- Top Announcement / System Status Bar -->
+    <div class="bg-[#1E3A5F] text-slate-300 text-xs py-2 px-4 flex justify-between items-center border-b border-slate-800">
+        <div class="flex items-center space-x-2">
+            <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span class="font-semibold tracking-wider uppercase text-amber-500">Hibrit Savunma & Adli Denetim Portalı</span>
+            <span class="hidden sm:inline text-slate-500">|</span>
+            <span class="hidden sm:inline">Avrupa & Doğu Kanadı 6 Ülke Analizi</span>
+        </div>
+        <div class="text-slate-400">
+            <span>Gizlilik Derecesi: Açık Kaynak Adli Raporu</span>
+        </div>
+    </div>
+
+    <!-- Header & Hero Section -->
+    <header class="bg-[#1E3A5F] text-white shadow-xl border-b border-amber-600/30">
+        <div class="max-w-7xl mx-auto px-4 py-6 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <div>
+                <div class="flex items-center space-x-3">
+                    <span class="text-3xl">🛡️</span>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+                        Avrupa Bilişsel ve Finansal Harp <span class="text-amber-500">Adli Denetim Raporu</span>
+                    </h1>
+                </div>
+                <p class="mt-2 text-sm text-slate-400 max-w-3xl">
+                    Siber uzay, bilişsel alan ve finansal piyasaların kesişimindeki hibrit tehdit mimarisi: Türkiye, Almanya, Fransa, Ukrayna, Polonya ve Hollanda'nın kurumsal, doktrinel ve piyasa savunma kapasiteleri.
+                </p>
+            </div>
+            <!-- Dynamic Country Selector -->
+            <div class="bg-slate-800/90 p-3 rounded-xl border border-slate-700 w-full md:w-auto">
+                <span class="text-xs font-semibold text-slate-400 block mb-2 uppercase tracking-wider">Ülke Odak Süzgeci:</span>
+                <div class="flex flex-wrap gap-1.5" id="countryFilters">
+                    <button onclick="setCountryFilter('ALL')" class="country-btn bg-amber-600 text-white text-xs px-3 py-1.5 rounded-lg font-medium shadow transition hover:bg-amber-500" data-country="ALL">Tümü (6 Ülke)</button>
+                    <button onclick="setCountryFilter('TR')" class="country-btn bg-slate-700 text-slate-300 text-xs px-2.5 py-1.5 rounded-lg font-medium transition hover:bg-slate-600" data-country="TR">🇹🇷 Türkiye</button>
+                    <button onclick="setCountryFilter('DE')" class="country-btn bg-slate-700 text-slate-300 text-xs px-2.5 py-1.5 rounded-lg font-medium transition hover:bg-slate-600" data-country="DE">🇩🇪 Almanya</button>
+                    <button onclick="setCountryFilter('FR')" class="country-btn bg-slate-700 text-slate-300 text-xs px-2.5 py-1.5 rounded-lg font-medium transition hover:bg-slate-600" data-country="FR">🇫🇷 Fransa</button>
+                    <button onclick="setCountryFilter('UA')" class="country-btn bg-slate-700 text-slate-300 text-xs px-2.5 py-1.5 rounded-lg font-medium transition hover:bg-slate-600" data-country="UA">🇺🇦 Ukrayna</button>
+                    <button onclick="setCountryFilter('PL')" class="country-btn bg-slate-700 text-slate-300 text-xs px-2.5 py-1.5 rounded-lg font-medium transition hover:bg-slate-600" data-country="PL">🇵🇱 Polonya</button>
+                    <button onclick="setCountryFilter('NL')" class="country-btn bg-slate-700 text-slate-300 text-xs px-2.5 py-1.5 rounded-lg font-medium transition hover:bg-slate-600" data-country="NL">🇳🇱 Hollanda</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Navigation Tabs -->
+        <div class="bg-slate-950 border-t border-slate-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <nav class="flex space-x-2 sm:space-x-8 overflow-x-auto py-2 scrollbar-none" id="mainNav">
+                    <button onclick="switchTab('dashboard')" id="tab-dashboard" class="tab-btn active text-slate-300 hover:text-white px-3 py-2 text-sm font-medium border-b-2 border-transparent transition whitespace-nowrap">
+                        📊 Genel Makro Tablo
+                    </button>
+                    <button onclick="switchTab('institutions')" id="tab-institutions" class="tab-btn text-slate-300 hover:text-white px-3 py-2 text-sm font-medium border-b-2 border-transparent transition whitespace-nowrap">
+                        🏛️ Kurumsal Mimari & Doktrinler
+                    </button>
+                    <button onclick="switchTab('finance')" id="tab-finance" class="tab-btn text-slate-300 hover:text-white px-3 py-2 text-sm font-medium border-b-2 border-transparent transition whitespace-nowrap">
+                        💸 Finansal Piyasa Savunması & Simülatör
+                    </button>
+                    <button onclick="switchTab('infrastructure')" id="tab-infrastructure" class="tab-btn text-slate-300 hover:text-white px-3 py-2 text-sm font-medium border-b-2 border-transparent transition whitespace-nowrap">
+                        ⚡ Kritik Altyapı & Derin Teknoloji
+                    </button>
+                    <button onclick="switchTab('cases')" id="tab-cases" class="tab-btn text-slate-300 hover:text-white px-3 py-2 text-sm font-medium border-b-2 border-transparent transition whitespace-nowrap">
+                        📜 Tarihsel Kriz Emsalleri
+                    </button>
+                    <button onclick="switchTab('audit')" id="tab-audit" class="tab-btn text-slate-300 hover:text-white px-3 py-2 text-sm font-medium border-b-2 border-transparent transition whitespace-nowrap">
+                        🛡️ Adli Değerlendirme & Açıklar
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Active Filter Indicator Banner -->
+    <div id="filterBanner" class="bg-amber-500/10 border-b border-amber-500/20 px-4 py-2 hidden">
+        <div class="max-w-7xl mx-auto flex justify-between items-center text-xs text-amber-800 font-medium">
+            <span>Aktif Süzgeç: <strong id="activeFilterName">Tüm Ülkeler</strong> gösteriliyor. Veriler bu seçime göre dinamik olarak güncellenmektedir.</span>
+            <button onclick="setCountryFilter('ALL')" class="underline hover:text-amber-900">Süzgeci Sıfırla</button>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- ================= SECTION 1: DASHBOARD ================= -->
+        <section id="sec-dashboard" class="space-y-8">
+            <!-- Intro Paragraph -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <h2 class="text-xl font-bold text-[#121417] mb-2 flex items-center gap-2">
+                    <span>📊</span> Stratejik Özet ve Ulusal Güvenlik Görünümü
+                </h2>
+                <p class="text-slate-600 leading-relaxed text-sm">
+                    Bu genel bakış modülü, incelenen altı ülkenin hibrit harp (bilişsel manipülasyon, algoritmik piyasa spekülasyonu, kritik altyapı sızmaları) alanındaki göreceli savunma olgunluğunu ve maruz kaldıkları tehdit vektörlerinin dağılımını karşılaştırmalı olarak sunar. Aşağıdaki grafik ve özet kartları, devletlerin yasal yetki genişliğinden teknik istihbarat kapasitelerine kadar uzanan 5 ana parametre üzerinden adli skorlamasını içermektedir.
+                </p>
+            </div>
+
+            <!-- Metric Cards Overview -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 border-l-4 border-l-amber-500">
+                    <div class="text-xs text-slate-500 font-semibold uppercase">Analiz Edilen Aktörler</div>
+                    <div class="text-2xl font-black text-[#121417] mt-1">6 Egemen Devlet</div>
+                    <div class="text-xs text-slate-500 mt-1">TR, DE, FR, UA, PL, NL</div>
+                </div>
+                <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 border-l-4 border-l-blue-500">
+                    <div class="text-xs text-slate-500 font-semibold uppercase">İncelenen Kurumsal Yapı</div>
+                    <div class="text-2xl font-black text-[#121417] mt-1">24 Özel Otorite</div>
+                    <div class="text-xs text-slate-500 mt-1">Siber, İstihbarat, Finans & Medya</div>
+                </div>
+                <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 border-l-4 border-l-emerald-500">
+                    <div class="text-xs text-slate-500 font-semibold uppercase">Birincil Tehdit Odakları</div>
+                    <div class="text-2xl font-black text-[#121417] mt-1">CDS & Klon Medya</div>
+                    <div class="text-xs text-slate-500 mt-1">Algoritmik & Sentetik Operasyonlar</div>
+                </div>
+                <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 border-l-4 border-l-purple-500">
+                    <div class="text-xs text-slate-500 font-semibold uppercase">Tarihsel Kriz Kaydı</div>
+                    <div class="text-2xl font-black text-[#121417] mt-1">6 Büyük Olay</div>
+                    <div class="text-xs text-slate-500 mt-1">2000-2024 Adli Olay İncelemesi</div>
+                </div>
+            </div>
+
+            <!-- Charts Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Chart 1: Capability Radar -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                    <div class="mb-4">
+                        <h3 class="text-lg font-bold text-[#121417] flex items-center gap-2">
+                            <span>🎯</span> Bilişsel & Siber Savunma Olgunluk Karşılaştırması
+                        </h3>
+                        <p class="text-xs text-slate-500 mt-1">
+                            Ülkelerin 5 stratejik eksende gösterdiği adli kapasite skoru (1-100 ölçeği).
+                        </p>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="capabilityRadarChart"></canvas>
+                    </div>
+                    <div class="mt-4 text-xs text-slate-500 bg-slate-50 p-3 rounded-lg border border-slate-100">
+                        <strong>💡 Not:</strong> Türkiye finansal müdahale hızında, Almanya teknik standartlarda, Fransa bilişsel doktrinde, Ukrayna canlı harp tecrübesinde, Hollanda ise derin teknoloji istihbaratında ön plana çıkmaktadır.
+                    </div>
+                </div>
+
+                <!-- Chart 2: Threat Vector Breakdown -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                    <div class="mb-4">
+                        <h3 class="text-lg font-bold text-[#121417] flex items-center gap-2">
+                            <span>⚠️</span> Tehdit Vektörü Dağılımı (Ülke Bazlı Risk Ağırlığı)
+                        </h3>
+                        <p class="text-xs text-slate-500 mt-1">
+                            Hasım aktörlerin ilgili ülkelerde en sık başvurduğu manipülasyon ve sabotaj kanalları.
+                        </p>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="threatDistributionChart"></canvas>
+                    </div>
+                    <div class="mt-4 text-xs text-slate-500 bg-slate-50 p-3 rounded-lg border border-slate-100">
+                        <strong>💡 Not:</strong> Türkiye ve Fransa sermaye/CDS odaklı baskılara hassasken; Hollanda fikri mülkiyet ve sanayi casusluğu riski taşımaktadır.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dynamic Country Summary Snapshot Grid -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <h3 class="text-lg font-bold text-[#121417] mb-4 flex items-center gap-2">
+                    <span>🌍</span> Ülke Bazlı Bilişsel Güvenlik ve Piyasa Savunma Özetleri
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="countrySummaryCards">
+                    <!-- TR Card -->
+                    <div class="country-card bg-slate-50 p-4 rounded-xl border border-slate-200 transition" data-country="TR">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-bold text-[#121417] flex items-center gap-2"><span class="text-xl">🇹🇷</span> TÜRKİYE</span>
+                            <span class="text-xs px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold">Bilişsel Vatan</span>
+                        </div>
+                        <p class="text-xs text-slate-600 mb-3">
+                            Merkezi karar alma, Bilişsel Vatan doktrini, DMM dezenformasyon deşifre yeteneği ve BDDK/BIST offshore swap kısıtlamaları.
+                        </p>
+                        <div class="text-[11px] text-slate-500 space-y-1 border-t border-slate-200 pt-2">
+                            <div><strong>Askeri / Siber:</strong> TSK Siber Savunma Komutanlığı</div>
+                            <div><strong>İstihbarat / Bilişsel:</strong> MİT (Bilişsel Savunma & İKK)</div>
+                            <div><strong>Finans Düzenleyici:</strong> BDDK / Borsa İstanbul (Piyasa Gözetim)</div>
+                        </div>
+                    </div>
+
+                    <!-- DE Card -->
+                    <div class="country-card bg-slate-50 p-4 rounded-xl border border-slate-200 transition" data-country="DE">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-bold text-[#121417] flex items-center gap-2"><span class="text-xl">🇩🇪</span> ALMANYA</span>
+                            <span class="text-xs px-2 py-0.5 rounded bg-blue-100 text-blue-800 font-semibold">Zeitenwende</span>
+                        </div>
+                        <p class="text-xs text-slate-600 mb-3">
+                            BSI teknik standartları, Bundeswehr CIR siber komutanlığı, DAX tedarik zinciri ve KRITIS altyapı savunması.
+                        </p>
+                        <div class="text-[11px] text-slate-500 space-y-1 border-t border-slate-200 pt-2">
+                            <div><strong>Askeri / Siber:</strong> Bundeswehr CIR</div>
+                            <div><strong>İstihbarat / Bilişsel:</strong> BND (TA Direktörlüğü) / BSI</div>
+                            <div><strong>Finans Düzenleyici:</strong> BaFin / Deutsche Bundesbank</div>
+                        </div>
+                    </div>
+
+                    <!-- FR Card -->
+                    <div class="country-card bg-slate-50 p-4 rounded-xl border border-slate-200 transition" data-country="FR">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-bold text-[#121417] flex items-center gap-2"><span class="text-xl">🇫🇷</span> FRANSA</span>
+                            <span class="text-xs px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 font-semibold">Stratejik Özerklik</span>
+                        </div>
+                        <p class="text-xs text-slate-600 mb-3">
+                            VIGINUM ile yabancı dijital müdahaleleri deşifre etme, COMCYBER L2I nüfuz mücadelesi doktrini, CAC 40 ve OAT savunması.
+                        </p>
+                        <div class="text-[11px] text-slate-500 space-y-1 border-t border-slate-200 pt-2">
+                            <div><strong>Askeri / Siber:</strong> COMCYBER (LID, LIO, L2I)</div>
+                            <div><strong>İstihbarat / Bilişsel:</strong> VIGINUM (SGDSN) / DGSE</div>
+                            <div><strong>Finans Düzenleyici:</strong> AMF / TRACFIN / Banque de France</div>
+                        </div>
+                    </div>
+
+                    <!-- UA Card -->
+                    <div class="country-card bg-slate-50 p-4 rounded-xl border border-slate-200 transition" data-country="UA">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-bold text-[#121417] flex items-center gap-2"><span class="text-xl">🇺🇦</span> UKRAYNA</span>
+                            <span class="text-xs px-2 py-0.5 rounded bg-yellow-100 text-yellow-800 font-semibold">Asimetrik Direniş</span>
+                        </div>
+                        <p class="text-xs text-slate-600 mb-3">
+                            Topyekûn asimetrik direniş, SBU ve GUR siber operasyonları, Ukrayna BT Ordusu sivil katılımı, Rus varlıklarına karşı taarruz.
+                        </p>
+                        <div class="text-[11px] text-slate-500 space-y-1 border-t border-slate-200 pt-2">
+                            <div><strong>Askeri / Siber:</strong> Ukrayna BT Ordusu / USK Siber Kuvvetleri</div>
+                            <div><strong>İstihbarat / Bilişsel:</strong> SBU (DKIB) / GUR</div>
+                            <div><strong>Finans Düzenleyici:</strong> Ukrayna Ulusal Bankası (NBU)</div>
+                        </div>
+                    </div>
+
+                    <!-- PL Card -->
+                    <div class="country-card bg-slate-50 p-4 rounded-xl border border-slate-200 transition" data-country="PL">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-bold text-[#121417] flex items-center gap-2"><span class="text-xl">🇵🇱</span> POLONYA</span>
+                            <span class="text-xs px-2 py-0.5 rounded bg-red-100 text-red-800 font-semibold">Doğu Kanadı Siperi</span>
+                        </div>
+                        <p class="text-xs text-slate-600 mb-3">
+                            NATO Doğu Kanadı bilişsel siperi, DKWOC askeri siber gücü, ABW ve CSIRT NASK ile anlık dezenformasyon imhası (PAP olayı).
+                        </p>
+                        <div class="text-[11px] text-slate-500 space-y-1 border-t border-slate-200 pt-2">
+                            <div><strong>Askeri / Siber:</strong> DKWOC (Siber Savunma Kuvvetleri)</div>
+                            <div><strong>İstihbarat / Bilişsel:</strong> ABW (CSIRT GOV) / NASK</div>
+                            <div><strong>Finans Düzenleyici:</strong> KNF (CSIRT KNF) / NBP</div>
+                        </div>
+                    </div>
+
+                    <!-- NL Card -->
+                    <div class="country-card bg-slate-50 p-4 rounded-xl border border-slate-200 transition" data-country="NL">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-bold text-[#121417] flex items-center gap-2"><span class="text-xl">🇳🇱</span> HOLLANDA</span>
+                            <span class="text-xs px-2 py-0.5 rounded bg-orange-100 text-orange-800 font-semibold">Derin Teknoloji</span>
+                        </div>
+                        <p class="text-xs text-slate-600 mb-3">
+                            ASML yarı iletken ekosistemi ve TTF doğalgaz borsa koruması, AIVD/MIVD JSCU birleşik teknik istihbaratı.
+                        </p>
+                        <div class="text-[11px] text-slate-500 space-y-1 border-t border-slate-200 pt-2">
+                            <div><strong>Askeri / Siber:</strong> DCC (Defensie Cyber Commando)</div>
+                            <div><strong>İstihbarat / Bilişsel:</strong> JSCU (AIVD & MIVD Müşterek Birimi)</div>
+                            <div><strong>Finans Düzenleyici:</strong> AFM / DNB / ACER (TTF Denetimi)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 2: INSTITUTIONS & DOCTRINES ================= -->
+        <section id="sec-institutions" class="space-y-8 hidden">
+            <!-- Section Intro -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <h2 class="text-xl font-bold text-[#121417] mb-2 flex items-center gap-2">
+                    <span>🏛️</span> Kurumsal Mimari, Yasal Yetkiler ve Doktrinel Çerçeveler
+                </h2>
+                <p class="text-slate-600 leading-relaxed text-sm">
+                    Bu bölümde, altı devletin hibrit harp tehditlerine karşı oluşturduğu kurumsal yapı, yasal yetki dağılımı ve benimsediği stratejik savunma doktrinleri ayrıntılı olarak incelenmektedir. İncelenen her ülke, anayasal geleneklerine, jeopolitik konumuna ve kırılganlık alanlarına göre özgün bir yetki paylaşımı geliştirmiştir.
+                </p>
+            </div>
+
+            <!-- Interactive Doctrine Comparison Table -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 overflow-x-auto">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-base font-bold text-[#121417]">📑 Stratejik Doktrinler ve Bilişsel Egemenlik Matrisi</h3>
+                    <span class="text-xs text-slate-500">Rapordan Doğrudan Derlenmiştir</span>
+                </div>
+                <table class="w-full text-left text-xs text-slate-700 border-collapse min-w-[700px]">
+                    <thead>
+                        <tr class="bg-[#1E3A5F] text-white">
+                            <th class="p-3 rounded-tl-lg">Ülke</th>
+                            <th class="p-3">Temel Stratejik Doktrin</th>
+                            <th class="p-3">Bilişsel / Siber Alan Tanımı</th>
+                            <th class="p-3">Harekât Çerçevesi / Mevzuat</th>
+                            <th class="p-3 rounded-tr-lg">Hedef Tehdit Vektörü</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200" id="doctrineTableBody">
+                        <tr class="hover:bg-slate-50 transition" data-country="TR">
+                            <td class="p-3 font-bold text-[#121417] flex items-center gap-1.5"><span class="text-base">🇹🇷</span> Türkiye</td>
+                            <td class="p-3 font-medium text-amber-700">Bilişsel Vatan / Bütünleşik Savunma</td>
+                            <td class="p-3">Zihinsel alan, karar alma süreçleri, finansal psikoloji</td>
+                            <td class="p-3">Milli Güvenlik Siyaset Belgesi / CB Kararnameleri</td>
+                            <td class="p-3 text-red-700 font-medium">Algoritmik döviz spekülasyonu, bot ağları, kur paniği</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 transition" data-country="DE">
+                            <td class="p-3 font-bold text-[#121417] flex items-center gap-1.5"><span class="text-base">🇩🇪</span> Almanya</td>
+                            <td class="p-3 font-medium text-blue-700">Zeitenwende / Stratejik Dayanıklılık</td>
+                            <td class="p-3">Demokratik kurumlar, KRITIS altyapısı, sanayi supply chain</td>
+                            <td class="p-3">Nationale Sicherheitsstrategie / BSI Yasası</td>
+                            <td class="p-3 text-red-700 font-medium">Medya klonlama (Doppelgänger), şebeke manipülasyonu</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 transition" data-country="FR">
+                            <td class="p-3 font-bold text-[#121417] flex items-center gap-1.5"><span class="text-base">🇫🇷</span> Fransa</td>
+                            <td class="p-3 font-medium text-indigo-700">Stratejik Özerklik & Bilişsel Egemenlik</td>
+                            <td class="p-3">Siber uzayın bilgi katmanı, kamusal münazara alanı</td>
+                            <td class="p-3">RNS 2022 (6. Fonksiyon: Nüfuz) / L2I Doktrini</td>
+                            <td class="p-3 text-red-700 font-medium">Yabancı dijital müdahale (Portal Kombat), banka reytingi</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 transition" data-country="UA">
+                            <td class="p-3 font-bold text-[#121417] flex items-center gap-1.5"><span class="text-base">🇺🇦</span> Ukrayna</td>
+                            <td class="p-3 font-medium text-yellow-700">Topyekûn Asimetrik Bilişsel Direniş</td>
+                            <td class="p-3">Toplumsal direnç, müttefik koalisyonu, hasım cephe gerisi</td>
+                            <td class="p-3">Ulusal Güvenlik Kararları / Savaş Hali Mevzuatı</td>
+                            <td class="p-3 text-red-700 font-medium">Askeri demoralizasyon, panik operasyonları, izolasyon</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 transition" data-country="PL">
+                            <td class="p-3 font-bold text-[#121417] flex items-center gap-1.5"><span class="text-base">🇵🇱</span> Polonya</td>
+                            <td class="p-3 font-medium text-red-700">NATO Doğu Kanadı Bilişsel İleri Siperi</td>
+                            <td class="p-3">Sınır bölgesi, haber ajansları, sermaye piyasaları</td>
+                            <td class="p-3">Polonya Siber Güvenlik Stratejisi</td>
+                            <td class="p-3 text-red-700 font-medium">Sahte askeri seferberlik bültenleri, Złoty manipülasyonu</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 transition" data-country="NL">
+                            <td class="p-3 font-bold text-[#121417] flex items-center gap-1.5"><span class="text-base">🇳🇱</span> Hollanda</td>
+                            <td class="p-3 font-medium text-orange-700">Derin Teknoloji Egemenliği & Ekonomik Savunma</td>
+                            <td class="p-3">Yarı iletken AR-GE ekosistemi, AMS-IX, TTF platformu</td>
+                            <td class="p-3">Ulusal Güvenlik Stratejisi / Wiv 2017 & Geçici Siber Yasa</td>
+                            <td class="p-3 text-red-700 font-medium">ASML fikri mülkiyet hırsızlığı, TTF doğalgaz spekülasyonu</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Comprehensive Institutional Architecture Matrix -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <h3 class="text-base font-bold text-[#121417] mb-4">🏢 Ülkelere Göre Kurumsal Görev Dağılım Matrisi</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="institutionalDetailCards">
+                    <!-- TR Detail -->
+                    <div class="border border-slate-200 rounded-xl p-4 bg-slate-50" data-country="TR">
+                        <div class="flex items-center justify-between border-b border-slate-200 pb-2 mb-3">
+                            <h4 class="font-bold text-[#121417] text-sm">🇹🇷 TÜRKİYE KURUMSAL MİMARİSİ</h4>
+                            <span class="text-xs text-amber-600 font-semibold">Dikey & Merkezi Koordinasyon</span>
+                        </div>
+                        <ul class="text-xs space-y-2 text-slate-700">
+                            <li><strong class="text-[#121417]">MİT (Bilişsel Güvenlik ve İKK):</strong> Hasım devletlerin karar alma mekanizmalarını ve toplumsal algısını hedef alan örtülü operasyonlarını bertaraf eder.</li>
+                            <li><strong class="text-[#121417]">TSK Siber Savunma Komutanlığı:</strong> Ağların fiziki ve mantıksal katmanlarının harp zamanı güvenliğini sağlar.</li>
+                            <li><strong class="text-[#121417]">İletişim Başkanlığı (DMM):</strong> Dezenformasyonla Mücadele Merkezi vasıtasıyla stratejik pre-bunking ve debunking icra eder.</li>
+                            <li><strong class="text-[#121417]">BDDK & BIST Piyasa Gözetimi:</strong> Algoritmik swap/türev kısıtlamaları ve anlık adli mali takip yürütür.</li>
+                        </ul>
+                    </div>
+
+                    <!-- DE Detail -->
+                    <div class="border border-slate-200 rounded-xl p-4 bg-slate-50" data-country="DE">
+                        <div class="flex items-center justify-between border-b border-slate-200 pb-2 mb-3">
+                            <h4 class="font-bold text-[#121417] text-sm">🇩🇪 ALMANYA KURUMSAL MİMARİSİ</h4>
+                            <span class="text-xs text-blue-600 font-semibold">Uzmanlaşmış Federal Yapı</span>
+                        </div>
+                        <ul class="text-xs space-y-2 text-slate-700">
+                            <li><strong class="text-[#121417]">BSI:</strong> Sivil devlet ağlarının ve KRITIS altyapı sağlayıcılarının teknik standartlarını belirler ve korur.</li>
+                            <li><strong class="text-[#121417]">BND (TA Direktörlüğü):</strong> Yabancı kaynaklı SIGINT ve siber casusluk tehditlerinin stratejik atfını yapar.</li>
+                            <li><strong class="text-[#121417]">Bundeswehr CIR:</strong> 2017'de kurulan bağımsız siber, elektronik harp ve psikolojik harekât komutanlığı.</li>
+                            <li><strong class="text-[#121417]">BaFin & Bundesbank:</strong> Piyasa manipülasyonlarını ve bankacılık siber dayanıklılığını izler.</li>
+                        </ul>
+                    </div>
+
+                    <!-- FR Detail -->
+                    <div class="border border-slate-200 rounded-xl p-4 bg-slate-50" data-country="FR">
+                        <div class="flex items-center justify-between border-b border-slate-200 pb-2 mb-3">
+                            <h4 class="font-bold text-[#121417] text-sm">🇫🇷 FRANSA KURUMSAL MİMARİSİ</h4>
+                            <span class="text-xs text-indigo-600 font-semibold">SGDSN Çatısı Altında Entegrasyon</span>
+                        </div>
+                        <ul class="text-xs space-y-2 text-slate-700">
+                            <li><strong class="text-[#121417]">VIGINUM (SGDSN):</strong> Yabancı dijital müdahaleleri açık kaynak istihbaratıyla tespit ve deşifre eden adli analiz servisi.</li>
+                            <li><strong class="text-[#121417]">COMCYBER:</strong> Savunma (LID), taarruz (LIO) ve etki/bilişsel mücadeleyi (L2I) tek komutada birleştirir.</li>
+                            <li><strong class="text-[#121417]">DGSE (DAA):</strong> Küresel sinyal istihbaratı ve ileri düzey teknik siber kabiliyetleri yürütür.</li>
+                            <li><strong class="text-[#121417]">AMF & TRACFIN:</strong> CAC 40 bankaları ve OAT tahvillerindeki şüpheli algoritmik hareketleri denetler.</li>
+                        </ul>
+                    </div>
+
+                    <!-- UA Detail -->
+                    <div class="border border-slate-200 rounded-xl p-4 bg-slate-50" data-country="UA">
+                        <div class="flex items-center justify-between border-b border-slate-200 pb-2 mb-3">
+                            <h4 class="font-bold text-[#121417] text-sm">🇺🇦 UKRAYNA KURUMSAL MİMARİSİ</h4>
+                            <span class="text-xs text-yellow-600 font-semibold">Topyekûn Seferberlik & Sivil Katılım</span>
+                        </div>
+                        <ul class="text-xs space-y-2 text-slate-700">
+                            <li><strong class="text-[#121417]">SBU (DKIB Siber Birimi):</strong> Hasım sabotaj ağlarını çökertir, bot çiftliklerini imha eder ve altyapıyı korur.</li>
+                            <li><strong class="text-[#121417]">GUR (Askeri İstihbarat):</strong> Taarruzi siber operasyonlar ve enformasyon-psikolojik harekâtları (IPSO) yürütür.</li>
+                            <li><strong class="text-[#121417]">Ukrayna BT Ordusu:</strong> Yüz binlerce sivil bilişim uzmanını harekete geçiren hibrit taarruz gücü.</li>
+                            <li><strong class="text-[#121417]">NBU (Ulusal Banka):</strong> Sabit kur, sermaye kontrolleri ve Rus finansal altyapısına (Mir/MOEX) karşı önlemler.</li>
+                        </ul>
+                    </div>
+
+                    <!-- PL Detail -->
+                    <div class="border border-slate-200 rounded-xl p-4 bg-slate-50" data-country="PL">
+                        <div class="flex items-center justify-between border-b border-slate-200 pb-2 mb-3">
+                            <h4 class="font-bold text-[#121417] text-sm">🇵🇱 POLONYA KURUMSAL MİMARİSİ</h4>
+                            <span class="text-xs text-red-600 font-semibold">NATO İleri Karakolu Hazırlığı</span>
+                        </div>
+                        <ul class="text-xs space-y-2 text-slate-700">
+                            <li><strong class="text-[#121417]">DKWOC (Siber Savunma Kuvvetleri):</strong> Askeri bilgi sistemlerinin operasyonel ve kriptografik güvenliğini sağlar.</li>
+                            <li><strong class="text-[#121417]">ABW (CSIRT GOV):</strong> Kamu kurumlarına yönelik siber tehditleri bertaraf eder, casusluğu soruşturur.</li>
+                            <li><strong class="text-[#121417]">NASK (CSIRT NASK):</strong> Sivil internet izleme, dezenformasyon analizi ve kritik altyapı gözetimi.</li>
+                            <li><strong class="text-[#121417]">KNF (CSIRT KNF) & NBP:</strong> Borsa emir defteri gözetimi ve doğrudan döviz piyasası müdahaleleri.</li>
+                        </ul>
+                    </div>
+
+                    <!-- NL Detail -->
+                    <div class="border border-slate-200 rounded-xl p-4 bg-slate-50" data-country="NL">
+                        <div class="flex items-center justify-between border-b border-slate-200 pb-2 mb-3">
+                            <h4 class="font-bold text-[#121417] text-sm">🇳🇱 HOLLANDA KURUMSAL MİMARİSİ</h4>
+                            <span class="text-xs text-orange-600 font-semibold">Müşterek İstihbarat & Derin Teknoloji</span>
+                        </div>
+                        <ul class="text-xs space-y-2 text-slate-700">
+                            <li><strong class="text-[#121417]">JSCU (AIVD & MIVD):</strong> Müşterek Sigint Siber Birimi; AMS-IX ve kritik AR-GE'yi yabancı casusluktan korur.</li>
+                            <li><strong class="text-[#121417]">DCC (Defensie Cyber Commando):</strong> Askeri siber harekât kapasitesi yürütür.</li>
+                            <li><strong class="text-[#121417]">NCSC-NL (NCTV):</strong> Sivil ve kamu siber kriz yönetimi ve uyarı altyapısı.</li>
+                            <li><strong class="text-[#121417]">AFM & DNB & ACER:</strong> TTF doğalgaz borsasında REMIT kapsamında bilgi manipülasyonu denetimi.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 3: FINANCIAL DEFENSE & SIMULATOR ================= -->
+        <section id="sec-finance" class="space-y-8 hidden">
+            <!-- Section Intro -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <h2 class="text-xl font-bold text-[#121417] mb-2 flex items-center gap-2">
+                    <span>💸</span> Finansal Piyasa Savunması ve Algoritmik Savaş Mekanizmaları
+                </h2>
+                <p class="text-slate-600 leading-relaxed text-sm">
+                    Finansal piyasalar, hedef ülkenin para birimini çökertmek, egemen borç faizlerini sıçratmak veya mevduat paniği oluşturmak amacıyla hibrit taarruz alanına dönüştürülmektedir. Bu modül; CDS spekülasyonları, offshore swap kısıtlamaları, kısa pozisyon yasakları ve merkez bankası sterilizasyon müdahalelerini ele almakta, aynı zamanda **Etkileşimli Finansal Karşı Hamle Simülatörü** sunmaktadır.
+                </p>
+            </div>
+
+            <!-- Financial Defense Summary Matrix -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 overflow-x-auto">
+                <h3 class="text-base font-bold text-[#121417] mb-4">📊 Ülkelere Göre Finansal Savunma & Düzenleyici Müdahale Araçları</h3>
+                <table class="w-full text-left text-xs text-slate-700 border-collapse min-w-[650px]">
+                    <thead>
+                        <tr class="bg-[#1E3A5F] text-white">
+                            <th class="p-3 rounded-tl-lg">Ülke</th>
+                            <th class="p-3">Savunulan Varlık / Piyasa</th>
+                            <th class="p-3">Hasım Manipülasyon Yöntemi</th>
+                            <th class="p-3">Düzenleyici Müdahale Aracı</th>
+                            <th class="p-3 rounded-tr-lg">İlgili Kurumlar</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200">
+                        <tr class="hover:bg-slate-50 transition" data-country="TR">
+                            <td class="p-3 font-bold text-[#121417]">🇹🇷 Türkiye</td>
+                            <td class="p-3 font-medium">TL, BIST 100, Egemen CDS</td>
+                            <td class="p-3 text-red-600">Offshore TL açığa satışı, türev CDS baskısı, mevduat paniği söylentisi</td>
+                            <td class="p-3">Offshore swap sınırları, EBDKS devre kesici, yukarı adım kuralı</td>
+                            <td class="p-3 font-medium">BDDK, TCMB, BIST Piyasa Gözetimi</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 transition" data-country="FR">
+                            <td class="p-3 font-bold text-[#121417]">🇫🇷 Fransa</td>
+                            <td class="p-3 font-medium">CAC 40 Bankaları, OAT Tahvilleri</td>
+                            <td class="p-3 text-red-600">Kredi notu düşürme iddiaları, OAT-Bund spread açma hamlesi</td>
+                            <td class="p-3">AMF kısa pozisyon yasakları, TRACFIN şüpheli nakit takibi, VIGINUM delilleme</td>
+                            <td class="p-3 font-medium">AMF, SGDSN, TRACFIN, Banque de France</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 transition" data-country="PL">
+                            <td class="p-3 font-bold text-[#121417]">🇵🇱 Polonya</td>
+                            <td class="p-3 font-medium">Polonya Złotysi (PLN), GPW Borsası</td>
+                            <td class="p-3 text-red-600">Sınır gerilimi iddialarıyla döviz kaçışı ve algoritmik satış dalgası</td>
+                            <td class="p-3">CSIRT KNF siber gözetimi, NBP doğrudan spot/vadeli döviz sterilizasyonu</td>
+                            <td class="p-3 font-medium">KNF (CSIRT KNF), NBP, GPW Denetimi</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 transition" data-country="UA">
+                            <td class="p-3 font-bold text-[#121417]">🇺🇦 Ukrayna</td>
+                            <td class="p-3 font-medium">Grivna (UAH), Banka Rezervleri</td>
+                            <td class="p-3 text-red-600">Banka hücumu (run), ödeme sistemlerinin çökertilmesi</td>
+                            <td class="p-3">Sabit kur, sermaye çıkış kontrolleri, Rus Mir/MOEX altyapısına siber taarruz</td>
+                            <td class="p-3 font-medium">NBU, SBU (DKIB), Ukrayna BT Ordusu</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- INTERACTIVE SIMULATOR WIDGET -->
+            <div class="bg-[#1E3A5F] text-white p-6 rounded-2xl shadow-lg border border-amber-500/30">
+                <div class="border-b border-slate-800 pb-4 mb-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+                    <div>
+                        <span class="bg-amber-500/20 text-amber-400 text-xs px-2.5 py-1 rounded font-bold uppercase tracking-wider">Etkileşimli Araç</span>
+                        <h3 class="text-xl font-extrabold text-white mt-1">🧪 Algoritmik Piyasa Saldırısı & Karşı Hamle Simülatörü</h3>
+                    </div>
+                    <div class="text-xs text-slate-400">
+                        Piyasa Saldırısı Karşısında Dayanıklılık Skorunu Test Edin
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Column 1: Attack Controls -->
+                    <div class="bg-slate-800/80 p-4 rounded-xl border border-slate-700 space-y-4">
+                        <h4 class="text-sm font-bold text-amber-400 uppercase tracking-wide">1. Saldırı Senaryosu Parametreleri</h4>
+                        
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">Hedef Ülke Seçin:</label>
+                            <select id="simCountry" onchange="runSimulation()" class="w-full bg-[#1E3A5F] border border-slate-700 rounded-lg p-2 text-xs text-white focus:ring-1 focus:ring-amber-500">
+                                <option value="TR">🇹🇷 Türkiye (CDS & Döviz Saldırısı)</option>
+                                <option value="FR">🇫🇷 Fransa (OAT Tahvil Spread & CAC40 Şoku)</option>
+                                <option value="PL">🇵🇱 Polonya (Złoty Kaçışı & Sınır Paniği)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">Hasım Saldırı Şiddeti (Bot & HFT Oranı):</label>
+                            <input type="range" id="simAttackIntensity" min="10" max="100" value="65" oninput="runSimulation()" class="w-full accent-amber-500">
+                            <div class="flex justify-between text-[11px] text-slate-400">
+                                <span>Düşük Spesifik</span>
+                                <span id="simIntensityVal" class="text-amber-400 font-bold">65% (Şiddetli)</span>
+                                <span>Topyekûn Yıpratma</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">Klon Medya & Söylenti Yayılımı:</label>
+                            <select id="simRumorLevel" onchange="runSimulation()" class="w-full bg-[#1E3A5F] border border-slate-700 rounded-lg p-2 text-xs text-white">
+                                <option value="low">Sadece Sosyal Medya Botları</option>
+                                <option value="med" selected>Klon Haber Siteleri (Doppelgänger Tipi)</option>
+                                <option value="high">Resmi Ajans Sızması (PAP Tipi)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Column 2: Defense Controls -->
+                    <div class="bg-slate-800/80 p-4 rounded-xl border border-slate-700 space-y-3">
+                        <h4 class="text-sm font-bold text-emerald-400 uppercase tracking-wide">2. Karşı Tedbirleri Devreye Sok</h4>
+                        
+                        <label class="flex items-center space-x-3 bg-[#1E3A5F]/60 p-2.5 rounded-lg border border-slate-700 cursor-pointer">
+                            <input type="checkbox" id="simSwapCheck" onchange="runSimulation()" checked class="rounded accent-emerald-500 h-4 w-4">
+                            <span class="text-xs text-slate-200">Offshore Swap / Sermaye Kısıtlaması</span>
+                        </label>
+
+                        <label class="flex items-center space-x-3 bg-[#1E3A5F]/60 p-2.5 rounded-lg border border-slate-700 cursor-pointer">
+                            <input type="checkbox" id="simCircuitCheck" onchange="runSimulation()" checked class="rounded accent-emerald-500 h-4 w-4">
+                            <span class="text-xs text-slate-200">Endekse Bağlı Devre Kesici (EBDKS)</span>
+                        </label>
+
+                        <label class="flex items-center space-x-3 bg-[#1E3A5F]/60 p-2.5 rounded-lg border border-slate-700 cursor-pointer">
+                            <input type="checkbox" id="simPrebunkCheck" onchange="runSimulation()" checked class="rounded accent-emerald-500 h-4 w-4">
+                            <span class="text-xs text-slate-200">Stratejik İletişim / Hızlı İfşa (DMM/VIGINUM)</span>
+                        </label>
+
+                        <label class="flex items-center space-x-3 bg-[#1E3A5F]/60 p-2.5 rounded-lg border border-slate-700 cursor-pointer">
+                            <input type="checkbox" id="simSterilCheck" onchange="runSimulation()" class="rounded accent-emerald-500 h-4 w-4">
+                            <span class="text-xs text-slate-200">Merkez Bankası Doğrudan Döviz Sterilizasyonu</span>
+                        </label>
+                    </div>
+
+                    <!-- Column 3: Output Dashboard -->
+                    <div class="bg-slate-950 p-5 rounded-xl border border-slate-800 flex flex-col justify-between">
+                        <div>
+                            <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wide mb-2">3. Piyasa Dayanıklılık Analizi</h4>
+                            
+                            <div class="text-center my-4">
+                                <div id="simResilienceScore" class="text-4xl font-black text-amber-500">68 / 100</div>
+                                <div id="simStatusBadge" class="text-xs font-bold mt-1 inline-block px-3 py-1 rounded-full bg-amber-500/20 text-amber-300">
+                                    Kontrollü Piyasa Dalgalanması
+                                </div>
+                            </div>
+
+                            <div class="space-y-2 text-xs border-t border-slate-800 pt-3 text-slate-300">
+                                <div class="flex justify-between">
+                                    <span>Tahmini Oynaklık Etkisi:</span>
+                                    <strong id="simVolatVal" class="text-rose-400">+14% Oynaklık</strong>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Toplumsal Panik Riski:</span>
+                                    <strong id="simPanicVal" class="text-amber-400">Orta Seviye</strong>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Piyasa Likidite Derinliği:</span>
+                                    <strong id="simLiqVal" class="text-emerald-400">Korundu</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="simVerdictText" class="mt-4 text-[11px] text-slate-400 bg-[#1E3A5F] p-2.5 rounded border border-slate-800 italic">
+                            Swap kısıtlamaları ve hızlı bilgilendirme sayesinde spekülatif pozisyon kapatmaya zorlandı.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 4: INFRASTRUCTURE & DEEP TECH ================= -->
+        <section id="sec-infrastructure" class="space-y-8 hidden">
+            <!-- Section Intro -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <h2 class="text-xl font-bold text-[#121417] mb-2 flex items-center gap-2">
+                    <span>⚡</span> Kritik Altyapı, Derin Teknoloji ve Tedarik Zinciri Bilişsel Savunması
+                </h2>
+                <p class="text-slate-600 leading-relaxed text-sm">
+                    Endüstriyel kontrol sistemleri (SCADA), yarı iletken imalat ekosistemleri ve enerji boru hatları, fiziksel sabotajlar ile manipülatif bilgi operasyonlarının eşzamanlı kullanıldığı hibrit hedeflerdir. Özellikle Almanya (DAX sanayii & elektrik şebekesi) ve Hollanda (ASML mikroçip litografisi & TTF gaz borsası) bu alanda kritik sorumluluk taşımaktadır.
+                </p>
+            </div>
+
+            <!-- Deep Tech & Infrastructure Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- ASML Card -->
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 border-t-4 border-t-orange-500" data-country="NL">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-bold text-orange-600 uppercase tracking-wide">🇳🇱 HOLLANDA DERİN TEKNOLOJİ</span>
+                        <span class="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded">Mikroçip Tekeli</span>
+                    </div>
+                    <h3 class="font-bold text-[#121417] text-base mb-2">ASML Fotolitografi Ekosistemi</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                        Gelişmiş EUV ve DUV litografi makineleri imalatçısı ASML, küresel çip tedarik zincirinin darboğaz noktasıdır. Yabancı istihbarat servislerinin fikri mülkiyet hırsızlığı ve ihracat kısıtlamalarına dair manipülatif söylenti hedefindedir.
+                    </p>
+                    <div class="bg-slate-50 p-3 rounded-lg border border-slate-100 text-xs space-y-1">
+                        <div><strong>Koruma Yetkilisi:</strong> AIVD / MIVD (JSCU)</div>
+                        <div><strong>Savunma Yöntemi:</strong> İleri SIGINT kalkanı, tedarikçi adli taraması</div>
+                    </div>
+                </div>
+
+                <!-- TTF Gas Hub Card -->
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 border-t-4 border-t-orange-500" data-country="NL">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-bold text-orange-600 uppercase tracking-wide">🇳🇱 HOLLANDA ENERJİ BORSASI</span>
+                        <span class="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded">ICE Endex TTF</span>
+                    </div>
+                    <h3 class="font-bold text-[#121417] text-base mb-2">Title Transfer Facility (TTF)</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                        Avrupa toptan doğalgaz fiyat referansı olan TTF, boru hattı arızası iddiaları veya sanal arz kesintisi söylentileriyle türev vadeli kontratlarda manipülatif fiyat sıçramalarına açık bir alandır.
+                    </p>
+                    <div class="bg-slate-50 p-3 rounded-lg border border-slate-100 text-xs space-y-1">
+                        <div><strong>Koruma Yetkilisi:</strong> AFM & ACER (REMIT Mevzuatı)</div>
+                        <div><strong>Savunma Yöntemi:</strong> Vadeli işlem defteri anomali takibi</div>
+                    </div>
+                </div>
+
+                <!-- German TSO Power Grid Card -->
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 border-t-4 border-t-blue-500" data-country="DE">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-bold text-blue-600 uppercase tracking-wide">🇩🇪 ALMANYA KRİTİK ALTYAPI</span>
+                        <span class="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded">Elektrik Şebekesi (TSO)</span>
+                    </div>
+                    <h3 class="font-bold text-[#121417] text-base mb-2">TSO Elektrik İletim Omurgası</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                        Amprion, TenneT, 50Hertz ve TransnetBW tarafından işletilen iletim şebekesi, Sandworm ve APT28 gibi aktörlerin SCADA sızma girişimleri ile eş zamanlı kitlesel elektrik kesintisi (blackout) panik operasyonlarının hedefidir.
+                    </p>
+                    <div class="bg-slate-50 p-3 rounded-lg border border-slate-100 text-xs space-y-1">
+                        <div><strong>Koruma Yetkilisi:</strong> BSI & Bundesnetzagentur</div>
+                        <div><strong>Savunma Yöntemi:</strong> KRITIS siber savunma standartları</div>
+                    </div>
+                </div>
+
+                <!-- DAX Supply Chain Card -->
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 border-t-4 border-t-blue-500" data-country="DE">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-bold text-blue-600 uppercase tracking-wide">🇩🇪 ALMANYA SANAYİ GÜVENCESİ</span>
+                        <span class="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded">DAX Kimya & Otomotiv</span>
+                    </div>
+                    <h3 class="font-bold text-[#121417] text-base mb-2">DAX Endüstriyel Tedarik Zincirleri</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                        BASF, Siemens ve BMW gibi sanayi devlerinin hammadde tedarikinde kriz yaşandığına ilişkin dezenformasyon hamleleri ve endüstriyel patent hırsızlığı girişimleri BND TA ve BSI İttifakı ile engellenir.
+                    </p>
+                    <div class="bg-slate-50 p-3 rounded-lg border border-slate-100 text-xs space-y-1">
+                        <div><strong>Koruma Yetkilisi:</strong> Allianz für Cyber-Sicherheit / BND</div>
+                        <div><strong>Savunma Yöntemi:</strong> Endüstriyel doğrulama ağları</div>
+                    </div>
+                </div>
+
+                <!-- EDF Nuclear Grid Card -->
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 border-t-4 border-t-indigo-500" data-country="FR">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-bold text-indigo-600 uppercase tracking-wide">🇫🇷 FRANSA ENERJİ GÜVENLİĞİ</span>
+                        <span class="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded">Nükleer Güç Altyapısı</span>
+                    </div>
+                    <h3 class="font-bold text-[#121417] text-base mb-2">EDF Nükleer Santral Altyapısı</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                        EDF tarafından işletilen nükleer reaktörlere ilişkin asılsız radyasyon sızıntısı veya soğutma kriz dezenformasyonları toplumsal infial üretmeyi amaçlar.
+                    </p>
+                    <div class="bg-slate-50 p-3 rounded-lg border border-slate-100 text-xs space-y-1">
+                        <div><strong>Koruma Yetkilisi:</strong> VIGINUM & ASN (Nükleer Güvenlik)</div>
+                        <div><strong>Savunma Yöntemi:</strong> Anlık açık kaynak adli doğrulama</div>
+                    </div>
+                </div>
+
+                <!-- Ukrainian Power Grid Card -->
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 border-t-4 border-t-yellow-500" data-country="UA">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-bold text-yellow-600 uppercase tracking-wide">🇺🇦 UKRAYNA HARP SAHASI ALTYAPISI</span>
+                        <span class="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded">Ukrenergo Şebekesi</span>
+                    </div>
+                    <h3 class="font-bold text-[#121417] text-base mb-2">Ukrenergo Enerji İletim Hatları</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                        Füze taarruzlarıyla eşzamanlı icra edilen Industroyer2 gibi siber zararlılarla şebekeyi tamamen çökertme ve halkta demoralizasyon yaratma operasyonları.
+                    </p>
+                    <div class="bg-slate-50 p-3 rounded-lg border border-slate-100 text-xs space-y-1">
+                        <div><strong>Koruma Yetkilisi:</strong> SBU DKIB & Ukrayna BT Ordusu</div>
+                        <div><strong>Savunma Yöntemi:</strong> Fiziksel-siber hibrit müdahale ekipleri</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 5: HISTORICAL CASE STUDIES ================= -->
+        <section id="sec-cases" class="space-y-8 hidden">
+            <!-- Section Intro -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <h2 class="text-xl font-bold text-[#121417] mb-2 flex items-center gap-2">
+                    <span>📜</span> Tarihsel Kriz Emsalleri ve Hibrit Tehdit Mukabelesi
+                </h2>
+                <p class="text-slate-600 leading-relaxed text-sm">
+                    Bu bölüm, son 25 yılda incelenen altı ülkede meydana gelen 6 ana adli kriz emsalini incelemektedir. Kasım 2000 likidite şokundan 2024 Polonya PAP resmi ajans sızmasına kadar yaşanan vakalar, devletlerin kurumsal reflekslerini ve reaksiyon sürelerini nasıl şekillendirdiğini göstermektedir.
+                </p>
+            </div>
+
+            <!-- Reaction Time Comparison Chart -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <div class="mb-4">
+                    <h3 class="text-base font-bold text-[#121417]">⏱️ Tarihsel Olaylarda Devlet Reaksiyon Süresi Karşılaştırması</h3>
+                    <p class="text-xs text-slate-500 mt-1">Hasım operasyonun başlaması ile devletin resmi müdahale/yalanlama süresi (dakika/saat cinsinden).</p>
+                </div>
+                <div class="chart-container">
+                    <canvas id="reactionTimeChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Timeline Card Container -->
+            <div class="space-y-4" id="historicalCasesContainer">
+                <!-- Case 1: TR 2000/2021 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 border-l-8 border-l-amber-500" data-country="TR">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-3">
+                        <div>
+                            <span class="text-xs bg-amber-100 text-amber-800 font-bold px-2.5 py-0.5 rounded">🇹🇷 TÜRKİYE</span>
+                            <h3 class="text-lg font-bold text-[#121417] mt-1">Kasım 2000 Likidite Şoku & 2021 KKM Döviz Dalgalanması Operasyonu</h3>
+                        </div>
+                        <span class="text-xs font-mono font-bold text-slate-400 bg-slate-100 px-3 py-1 rounded-full">Yıl: 2000 / 2021</span>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                        2000 krizinde yabancı sermaye çıkışı ve gecelik faiz sıçramaları tecrübesi, BDDK'nın bağımsız kurul olarak kurulmasını sağladı. Aralık 2021'de ise döviz mevduatına kısıtlama geleceğine dair organize söylenti dalgasına karşı Kur Korumalı Mevduat (KKM) ve swap sınırlamalarıyla hızlı mali müdahale icra edildi.
+                    </p>
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-700">
+                        <div><strong>Hasım Yöntemi:</strong> Organize offshore TL açığa satışı, mevduat paniği</div>
+                        <div><strong>Adli Müdahale:</strong> BDDK swap kısıtlamaları & SPK adli incelemesi</div>
+                    </div>
+                </div>
+
+                <!-- Case 2: Doppelgänger -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 border-l-8 border-l-blue-500" data-country="DE">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-3">
+                        <div>
+                            <span class="text-xs bg-blue-100 text-blue-800 font-bold px-2.5 py-0.5 rounded">🇩🇪 ALMANYA & 🇫🇷 FRANSA</span>
+                            <h3 class="text-lg font-bold text-[#121417] mt-1">Doppelgänger (RRN) Klon Medya ve Bakanlık Manipülasyon Kampanyası</h3>
+                        </div>
+                        <span class="text-xs font-mono font-bold text-slate-400 bg-slate-100 px-3 py-1 rounded-full">Yıl: 2022-2024</span>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                        Le Monde, Le Figaro, Der Spiegel ve Bild gibi önde gelen gazete siteleri ile Fransız Dışişleri Bakanlığı sitelerinin birebir taklit edilerek sahte haberlerin bot ağlarıyla dolaşıma sokulması harekâtı. VIGINUM ve BSI adli raporlarıyla ifşa edildi.
+                    </p>
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-700">
+                        <div><strong>Hasım Yöntemi:</strong> Domain klonlama, sentetik kamuoyu, otomatik botlar</div>
+                        <div><strong>Adli Müdahale:</strong> VIGINUM teknik analizi, AB yaptırım kararları</div>
+                    </div>
+                </div>
+
+                <!-- Case 3: Portal Kombat -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 border-l-8 border-l-indigo-500" data-country="FR">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-3">
+                        <div>
+                            <span class="text-xs bg-indigo-100 text-indigo-800 font-bold px-2.5 py-0.5 rounded">🇫🇷 FRANSA & 🇵🇱 POLONYA</span>
+                            <h3 class="text-lg font-bold text-[#121417] mt-1">Portal Kombat: 193 Sahte Haber Portalından Oluşan Dijital Ağı</h3>
+                        </div>
+                        <span class="text-xs font-mono font-bold text-slate-400 bg-slate-100 px-3 py-1 rounded-full">Yıl: 2024</span>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                        Şubat 2024'te VIGINUM tarafından ortaya çıkarılan, Kırım merkezli bilişim şirketleriyle bağlantılı 193 yerelleştirilmiş haber sitesinden oluşan dijital nüfuz ağı. Fransız ve Polonya kamuoyunu hedef alan koordineli içerik pompalaması deşifre edildi.
+                    </p>
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-700">
+                        <div><strong>Hasım Yöntemi:</strong> Eşgüdümlü dijital dezenformasyon portalları</div>
+                        <div><strong>Adli Müdahale:</strong> SGDSN/VIGINUM teknik deşifre bülteni</div>
+                    </div>
+                </div>
+
+                <!-- Case 4: PAP Polish Agency -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 border-l-8 border-l-red-500" data-country="PL">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-3">
+                        <div>
+                            <span class="text-xs bg-red-100 text-red-800 font-bold px-2.5 py-0.5 rounded">🇵🇱 POLONYA</span>
+                            <h3 class="text-lg font-bold text-[#121417] mt-1">PAP Resmi Haber Ajansı Sızması ve Sahte Seferberlik Bülteni</h3>
+                        </div>
+                        <span class="text-xs font-mono font-bold text-slate-400 bg-slate-100 px-3 py-1 rounded-full">Yıl: 2024 (31 Mayıs)</span>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                        Polska Agencja Prasowa (PAP) içerik yönetim sistemine sızılarak "Ukrayna'ya 200 bin Polonya askeri gönderiliyor" haberinin servis edilmesi. Polonya makamları (ABW & NASK) haberi 2 dakika içinde sistemden kaldırıp Başbakan Donald Tusk düzeyinde yalanlayarak piyasa paniğini önledi.
+                    </p>
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-700">
+                        <div><strong>Hasım Yöntemi:</strong> CMS zararlı yazılım sızması, askeri panik haberi</div>
+                        <div><strong>Adli Müdahale:</strong> 2 dakikada yayından kaldırma, ABW adli sunucu incelemesi</div>
+                    </div>
+                </div>
+
+                <!-- Case 5: OPCW Breach -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 border-l-8 border-l-orange-500" data-country="NL">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-3">
+                        <div>
+                            <span class="text-xs bg-orange-100 text-orange-800 font-bold px-2.5 py-0.5 rounded">🇳🇱 HOLLANDA</span>
+                            <h3 class="text-lg font-bold text-[#121417] mt-1">OPCW Lahey Genel Merkezine Yönelik Fiziki-Siber Sızma Girişimi</h3>
+                        </div>
+                        <span class="text-xs font-mono font-bold text-slate-400 bg-slate-100 px-3 py-1 rounded-full">Yıl: 2018</span>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                        Kimyasal Silahların Yasaklanması Örgütü (OPCW) Wi-Fi ağlarını dinlemek üzere araç içi özel teknik ekipmanla Lahey'e gelen yabancı askeri istihbarat ajanlarının AIVD ve MIVD tarafından suçüstü yakalanması.
+                    </p>
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-700">
+                        <div><strong>Hasım Yöntemi:</strong> Araç içi Wi-Fi dinleme, fiziki siber casusluk</div>
+                        <div><strong>Adli Müdahale:</strong> MIVD suçüstü müdahalesi, diplomatik sınır dışı</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 6: FORENSIC AUDIT & VULNERABILITIES ================= -->
+        <section id="sec-audit" class="space-y-8 hidden">
+            <!-- Section Intro -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <h2 class="text-xl font-bold text-[#121417] mb-2 flex items-center gap-2">
+                    <span>🛡️</span> Karşılaştırmalı Adli Değerlendirme ve Güvenlik Açıkları
+                </h2>
+                <p class="text-slate-600 leading-relaxed text-sm">
+                    Bu adli değerlendirme bölümü, altı ülkenin siber, bilişsel ve finansal savunma yapılarındaki temel güvenlik açıklarını, operasyonel üstünlüklerini ve bağımlılık risklerini ortaya koymaktadır. Her ülkenin kurumsal refleksi, anayasal kısıtları ve jeopolitik kırılganlıklarıyla doğrudan ilişkilidir.
+                </p>
+            </div>
+
+            <!-- Detailed Audit & Vulnerability Matrix Table -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 overflow-x-auto">
+                <h3 class="text-base font-bold text-[#121417] mb-4">⚖️ Ulusal Bilişsel ve Finansal Savunma Açıkları Matrisi</h3>
+                <table class="w-full text-left text-xs text-slate-700 border-collapse min-w-[700px]">
+                    <thead>
+                        <tr class="bg-[#1E3A5F] text-white">
+                            <th class="p-3 rounded-tl-lg">Ülke</th>
+                            <th class="p-3">Birincil Güvenlik Açığı</th>
+                            <th class="p-3">Temel Operasyonel Üstünlük</th>
+                            <th class="p-3 rounded-tr-lg">Kritik Bağımlılık Riski</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200">
+                        <tr class="hover:bg-slate-50 transition" data-country="TR">
+                            <td class="p-3 font-bold text-[#121417] flex items-center gap-1.5"><span class="text-base">🇹🇷</span> Türkiye</td>
+                            <td class="p-3 text-red-700 font-medium">Piyasa kısıtlamalarının uluslararası sermaye girişini ve likidite derinliğini sınırlaması</td>
+                            <td class="p-3 text-emerald-700 font-medium">Kriz anlarında süratli regülatif ve finansal karşı müdahale yeteneği</td>
+                            <td class="p-3">Dış finansman ihtiyacı ve rezerv yönetimi dinamikleri</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 transition" data-country="DE">
+                            <td class="p-3 font-bold text-[#121417] flex items-center gap-1.5"><span class="text-base">🇩🇪</span> Almanya</td>
+                            <td class="p-3 text-red-700 font-medium">Federal bürokratik onay süreçleri ve katı kişisel veri koruma kısıtları</td>
+                            <td class="p-3 text-emerald-700 font-medium">İleri endüstriyel güvenlik kültürü ve BSI teknik mühendislik standartları</td>
+                            <td class="p-3">Enerji tedarik altyapısı ve küresel ticaret koridorları</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 transition" data-country="FR">
+                            <td class="p-3 font-bold text-[#121417] flex items-center gap-1.5"><span class="text-base">🇫🇷</span> Fransa</td>
+                            <td class="p-3 text-red-700 font-medium">Yüksek kamu borcu seviyesinin egemen tahvil piyasasını spekülasyona açık bırakması</td>
+                            <td class="p-3 text-emerald-700 font-medium">Bilişsel alanı (L2I/VIGINUM) resmi savunma doktrinine entegre etme yetkinliği</td>
+                            <td class="p-3">Avrupa ortak borçlanma kuralları ve Euro bölgesi mali dengeleri</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 transition" data-country="UA">
+                            <td class="p-3 font-bold text-[#121417] flex items-center gap-1.5"><span class="text-base">🇺🇦</span> Ukrayna</td>
+                            <td class="p-3 text-red-700 font-medium">Enerji ve haberleşme altyapısının sürekli fiziksel tahribata maruz kalması</td>
+                            <td class="p-3 text-emerald-700 font-medium">Canlı harp sahası tecrübesi ve sivil-asker ortak siber seferberliği</td>
+                            <td class="p-3">Dış askeri/mali yardımlar, özel ticari uydu sağlayıcıları</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 transition" data-country="PL">
+                            <td class="p-3 font-bold text-[#121417] flex items-center gap-1.5"><span class="text-base">🇵🇱</span> Polonya</td>
+                            <td class="p-3 text-red-700 font-medium">İç siyasi kutuplaşmanın bilgi operasyonlarına hassas alanlar üretmesi</td>
+                            <td class="p-3 text-emerald-700 font-medium">Sınır hattında yüksek hazırlık seviyesi ve hızlı kriz reaksiyonu (DKWOC/ABW)</td>
+                            <td class="p-3">NATO müttefiklerinin caydırıcılık desteği ve sınır güvenliği</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 transition" data-country="NL">
+                            <td class="p-3 font-bold text-[#121417] flex items-center gap-1.5"><span class="text-base">🇳🇱</span> Hollanda</td>
+                            <td class="p-3 text-red-700 font-medium">Derin teknoloji ihracatında uluslararası jeopolitik baskılara maruz kalma</td>
+                            <td class="p-3 text-emerald-700 font-medium">ASML yarı iletken tekeli ve JSCU derin teknik istihbarat kabiliyeti</td>
+                            <td class="p-3">Çok uluslu tedarik zinciri parçaları ve ikili diplomatik dengeler</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Strategic Recommendations & Conclusion Card -->
+            <div class="bg-[#1E3A5F] text-white p-6 rounded-2xl shadow-lg border border-amber-500/30">
+                <h3 class="text-lg font-bold text-amber-500 mb-3 flex items-center gap-2">
+                    <span>📌</span> Sonuç ve Stratejik Öngörüler (Adli Rapor Senteti)
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-300 leading-relaxed">
+                    <div class="bg-slate-800/80 p-4 rounded-xl border border-slate-700">
+                        <strong class="text-white block mb-1">1. Finans-Siber Veri Korelasyonu:</strong> Sosyal medyadaki bot hareketleri ile borsa/CDS emir defterlerini anlık korele eden algoritmik erken uyarı sistemlerinin kurulması şarttır.
+                    </div>
+                    <div class="bg-slate-800/80 p-4 rounded-xl border border-slate-700">
+                        <strong class="text-white block mb-1">2. Uluslararası Klon Medya Mücadelesi:</strong> Doppelgänger ve Portal Kombat örneklerindeki gibi yüzlerce sahte domain içeren yapılara karşı altyapı sağlayıcıları seviyesinde ortak AB-NATO teknik engellemesi zorunludur.
+                    </div>
+                    <div class="bg-slate-800/80 p-4 rounded-xl border border-slate-700">
+                        <strong class="text-white block mb-1">3. Derin Teknoloji & Enerji Koruma:</strong> ASML ve TTF gibi stratejik varlıklar özel sektör sorumluluğundan çıkarılıp doğrudan devlet istihbarat erken uyarı kalkanına bağlanmalıdır.
+                    </div>
+                    <div class="bg-slate-800/80 p-4 rounded-xl border border-slate-700">
+                        <strong class="text-white block mb-1">4. İlk 2 Dakika Kriz İletişimi:</strong> Polonya PAP olayında teyit edildiği üzere, siber sabotaj kaynaklı dezenformasyonun yayılmasını önlemede ilk dakikalardaki şeffaf yalanlama piyasa paniğini önlemektedir.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-slate-500 text-xs py-6 border-t border-slate-900 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div>
+                <span class="font-bold text-slate-400">Avrupa Bilişsel ve Finansal Harp Adli Denetim Portalı</span> &copy; 2026
+            </div>
+            <div class="flex space-x-4">
+                <span>Rapor Veri Kaynağı: 6 Ülke Hibrit Savunma Raporı</span>
+                <span>•</span>
+                <span>Sivil-Asker Entegre Analiz</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC & CHART INITIALIZATION -->
+    <script>
+        // State Variables
+        let activeTab = 'dashboard';
+        let currentCountryFilter = 'ALL';
+        let capabilityRadarChartInstance = null;
+        let threatDistributionChartInstance = null;
+        let reactionTimeChartInstance = null;
+
+        // On DOM Load
+        document.addEventListener('DOMContentLoaded', () => {
+            initCapabilityRadarChart();
+            initThreatDistributionChart();
+            initReactionTimeChart();
+            runSimulation();
+        });
+
+        // Tab Switching Logic
+        function switchTab(tabId) {
+            activeTab = tabId;
+            
+            // Hide all sections
+            const sections = ['dashboard', 'institutions', 'finance', 'infrastructure', 'cases', 'audit'];
+            sections.forEach(sec => {
+                const el = document.getElementById(`sec-${sec}`);
+                if (el) el.classList.add('hidden');
+            });
+
+            // Show selected section
+            const activeSec = document.getElementById(`sec-${tabId}`);
+            if (activeSec) activeSec.classList.remove('hidden');
+
+            // Update Tab Styling
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            const activeBtn = document.getElementById(`tab-${tabId}`);
+            if (activeBtn) activeBtn.classList.add('active');
+
+            // Re-render charts if container dimensions changed
+            if (tabId === 'dashboard') {
+                if (capabilityRadarChartInstance) capabilityRadarChartInstance.resize();
+                if (threatDistributionChartInstance) threatDistributionChartInstance.resize();
+            } else if (tabId === 'cases') {
+                if (reactionTimeChartInstance) reactionTimeChartInstance.resize();
+            }
+        }
+
+        // Country Filter Logic
+        function setCountryFilter(countryCode) {
+            currentCountryFilter = countryCode;
+
+            // Update filter buttons UI
+            document.querySelectorAll('.country-btn').forEach(btn => {
+                if (btn.getAttribute('data-country') === countryCode) {
+                    btn.className = "country-btn bg-amber-600 text-white text-xs px-3 py-1.5 rounded-lg font-medium shadow transition";
+                } else {
+                    btn.className = "country-btn bg-slate-700 text-slate-300 text-xs px-2.5 py-1.5 rounded-lg font-medium transition hover:bg-slate-600";
+                }
+            });
+
+            // Update filter banner
+            const banner = document.getElementById('filterBanner');
+            const bannerText = document.getElementById('activeFilterName');
+            const countryNames = {
+                'ALL': 'Tüm Ülkeler (6 Ülke)',
+                'TR': '🇹🇷 Türkiye',
+                'DE': '🇩🇪 Almanya',
+                'FR': '🇫🇷 Fransa',
+                'UA': '🇺🇦 Ukrayna',
+                'PL': '🇵🇱 Polonya',
+                'NL': '🇳🇱 Hollanda'
+            };
+
+            if (countryCode === 'ALL') {
+                banner.classList.add('hidden');
+            } else {
+                banner.classList.remove('hidden');
+                bannerText.innerText = countryNames[countryCode] || countryCode;
+            }
+
+            // Filter DOM elements with data-country attributes
+            const filterableElements = document.querySelectorAll('[data-country]');
+            filterableElements.forEach(el => {
+                const itemCountry = el.getAttribute('data-country');
+                if (el.tagName === 'BUTTON') return; // Skip filter buttons themselves
+
+                if (countryCode === 'ALL' || itemCountry === countryCode || itemCountry.includes(countryCode)) {
+                    el.classList.remove('hidden');
+                    if (el.classList.contains('country-card')) {
+                        if (countryCode !== 'ALL' && itemCountry === countryCode) {
+                            el.classList.add('active-country');
+                        } else {
+                            el.classList.remove('active-country');
+                        }
+                    }
+                } else {
+                    el.classList.add('hidden');
+                    if (el.classList.contains('country-card')) {
+                        el.classList.remove('active-country');
+                    }
+                }
+            });
+
+            // Update charts based on filter
+            updateChartsForFilter(countryCode);
+        }
+
+        // Chart 1: Capability Radar Chart Initialization
+        function initCapabilityRadarChart() {
+            const ctx = document.getElementById('capabilityRadarChart').getContext('2d');
+            
+            const data = {
+                labels: [
+                    'Kurumsal Yetki Entegrasyonu',
+                    'Finansal Müdahale Hızı',
+                    'Derin Teknoloji Egemenliği',
+                    'Kriz Reaksiyon Süresi',
+                    'Bilişsel Doktrin Olgunluğu'
+                ],
+                datasets: [
+                    {
+                        label: '🇹🇷 Türkiye',
+                        data: [90, 95, 70, 85, 90],
+                        borderColor: '#d97706',
+                        backgroundColor: 'rgba(217, 119, 6, 0.15)',
+                        borderWidth: 2
+                    },
+                    {
+                        label: '🇩🇪 Almanya',
+                        data: [75, 70, 90, 65, 75],
+                        borderColor: '#2563eb',
+                        backgroundColor: 'rgba(37, 99, 235, 0.15)',
+                        borderWidth: 2
+                    },
+                    {
+                        label: '🇫🇷 Fransa',
+                        data: [85, 80, 85, 80, 95],
+                        borderColor: '#4f46e5',
+                        backgroundColor: 'rgba(79, 70, 229, 0.15)',
+                        borderWidth: 2
+                    },
+                    {
+                        label: '🇺🇦 Ukrayna',
+                        data: [80, 75, 65, 95, 90],
+                        borderColor: '#eab308',
+                        backgroundColor: 'rgba(234, 179, 8, 0.15)',
+                        borderWidth: 2
+                    },
+                    {
+                        label: '🇵🇱 Polonya',
+                        data: [85, 75, 70, 90, 80],
+                        borderColor: '#dc2626',
+                        backgroundColor: 'rgba(220, 38, 38, 0.15)',
+                        borderWidth: 2
+                    },
+                    {
+                        label: '🇳🇱 Hollanda',
+                        data: [80, 85, 95, 85, 75],
+                        borderColor: '#ea580c',
+                        backgroundColor: 'rgba(234, 88, 12, 0.15)',
+                        borderWidth: 2
+                    }
+                ]
+            };
+
+            capabilityRadarChartInstance = new Chart(ctx, {
+                type: 'radar',
+                data: data,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            min: 50,
+                            max: 100,
+                            ticks: { stepSize: 10, display: false },
+                            pointLabels: {
+                                font: { size: 10, weight: '600' }
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { boxWidth: 12, font: { size: 11 } }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Chart 2: Threat Distribution Chart Initialization
+        function initThreatDistributionChart() {
+            const ctx = document.getElementById('threatDistributionChart').getContext('2d');
+            
+            threatDistributionChartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['🇹🇷 TR', '🇩🇪 DE', '🇫🇷 FR', '🇺🇦 UA', '🇵🇱 PL', '🇳🇱 NL'],
+                    datasets: [
+                        {
+                            label: 'Algoritmik CDS & Döviz Spekülasyonu',
+                            data: [40, 15, 25, 20, 25, 15],
+                            backgroundColor: '#d97706'
+                        },
+                        {
+                            label: 'Klon Medya & Bilişsel Dezenformasyon',
+                            data: [30, 45, 45, 35, 45, 20],
+                            backgroundColor: '#2563eb'
+                        },
+                        {
+                            label: 'Kritik Altyapı & Şebeke Sabotajı',
+                            data: [15, 25, 15, 35, 20, 15],
+                            backgroundColor: '#dc2626'
+                        },
+                        {
+                            label: 'Derin Teknoloji & IP Casusluğu',
+                            data: [15, 15, 15, 10, 10, 50],
+                            backgroundColor: '#ea580c'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: { stacked: true },
+                        y: { stacked: true, max: 100, title: { display: true, text: 'Tehdit Ağırlığı (%)' } }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { boxWidth: 10, font: { size: 10 } }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Chart 3: Reaction Time Chart Initialization
+        function initReactionTimeChart() {
+            const ctx = document.getElementById('reactionTimeChart').getContext('2d');
+
+            reactionTimeChartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: [
+                        'Polonya PAP Sızması (2024)',
+                        'Türkiye Döviz Dalgası (2021)',
+                        'OPCW Sızma Müdahalesi (2018)',
+                        'Portal Kombat Deşifresi (2024)',
+                        'Doppelgänger İfşası (2022)'
+                    ],
+                    datasets: [{
+                        label: 'Müdahale Süresi (Dakika Cinsinden Logaritmik)',
+                        data: [2, 120, 45, 1440, 2880], // Minutes
+                        backgroundColor: [
+                            '#dc2626',
+                            '#d97706',
+                            '#ea580c',
+                            '#4f46e5',
+                            '#2563eb'
+                        ]
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            type: 'logarithmic',
+                            title: { display: true, text: 'Müdahale/Yalanlama Süresi (Dakika - Logaritmik Ölçek)' }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+        }
+
+        // Update charts on filter selection
+        function updateChartsForFilter(countryCode) {
+            if (!capabilityRadarChartInstance) return;
+
+            const countryIndexMap = { 'TR': 0, 'DE': 1, 'FR': 2, 'UA': 3, 'PL': 4, 'NL': 5 };
+
+            capabilityRadarChartInstance.data.datasets.forEach((ds, idx) => {
+                if (countryCode === 'ALL') {
+                    ds.hidden = false;
+                } else {
+                    ds.hidden = (idx !== countryIndexMap[countryCode]);
+                }
+            });
+            capabilityRadarChartInstance.update();
+        }
+
+        // INTERACTIVE FINANCIAL COUNTERMEASURE SIMULATOR LOGIC
+        function runSimulation() {
+            const country = document.getElementById('simCountry').value;
+            const attackIntensity = parseInt(document.getElementById('simAttackIntensity').value);
+            const rumorLevel = document.getElementById('simRumorLevel').value;
+
+            const hasSwap = document.getElementById('simSwapCheck').checked;
+            const hasCircuit = document.getElementById('simCircuitCheck').checked;
+            const hasPrebunk = document.getElementById('simPrebunkCheck').checked;
+            const hasSteril = document.getElementById('simSterilCheck').checked;
+
+            // Update Intensity Label
+            document.getElementById('simIntensityVal').innerText = `${attackIntensity}% (${attackIntensity > 75 ? 'Topyekûn' : attackIntensity > 45 ? 'Şiddetli' : 'Düşük'})`;
+
+            // Calculate Base Threat Impact Score
+            let rumorMultiplier = (rumorLevel === 'high') ? 1.4 : (rumorLevel === 'med') ? 1.2 : 1.0;
+            let rawThreat = attackIntensity * rumorMultiplier;
+
+            // Calculate Defense Point Mitigations
+            let defensePoints = 0;
+            if (hasSwap) defensePoints += 25;
+            if (hasCircuit) defensePoints += 20;
+            if (hasPrebunk) defensePoints += 25;
+            if (hasSteril) defensePoints += 20;
+
+            // Net Resilience Score (0 to 100)
+            let resilienceScore = Math.min(100, Math.max(10), Math.round(100 - (rawThreat * 0.6) + (defensePoints * 0.5)));
+
+            // Update UI Score & Badges
+            const scoreEl = document.getElementById('simResilienceScore');
+            const badgeEl = document.getElementById('simStatusBadge');
+            const volatEl = document.getElementById('simVolatVal');
+            const panicEl = document.getElementById('simPanicVal');
+            const liqEl = document.getElementById('simLiqVal');
+            const verdictEl = document.getElementById('simVerdictText');
+
+            scoreEl.innerText = `${resilienceScore} / 100`;
+
+            if (resilienceScore >= 75) {
+                scoreEl.className = "text-4xl font-black text-emerald-400";
+                badgeEl.className = "text-xs font-bold mt-1 inline-block px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300";
+                badgeEl.innerText = "Yüksek Piyasa Dayanıklılığı";
+                volatEl.innerText = "+3% (Minimal)";
+                volatEl.className = "text-emerald-400";
+                panicEl.innerText = "Düşük / Engellendi";
+                panicEl.className = "text-emerald-400";
+                liqEl.innerText = "Tam Koruma";
+                verdictEl.innerText = "Alınan regülatif tedbirler ve hızlı kamuoyu bilgilendirmesi sayesinde spekülatif pozisyonlar etkisiz kılındı.";
+            } else if (resilienceScore >= 50) {
+                scoreEl.className = "text-4xl font-black text-amber-400";
+                badgeEl.className = "text-xs font-bold mt-1 inline-block px-3 py-1 rounded-full bg-amber-500/20 text-amber-300";
+                badgeEl.innerText = "Kontrollü Dalgalanma";
+                volatEl.innerText = "+14% (Orta)";
+                volatEl.className = "text-amber-400";
+                panicEl.innerText = "Sınırlı Çalkantı";
+                panicEl.className = "text-amber-400";
+                liqEl.innerText = "Kısmen Kısıtlandı";
+                verdictEl.innerText = "Devre kesiciler ve swap kısıtlamaları paniği frenledi ancak bilgi operasyonu piyasada geçici oynaklık yarattı.";
+            } else {
+                scoreEl.className = "text-4xl font-black text-rose-500";
+                badgeEl.className = "text-xs font-bold mt-1 inline-block px-3 py-1 rounded-full bg-rose-500/20 text-rose-300";
+                badgeEl.innerText = "Yüksek Finansal Türbülans Riski";
+                volatEl.innerText = "+38% (Kritik)";
+                volatEl.className = "text-rose-400";
+                panicEl.innerText = "Yüksek Mevduat Paniği";
+                panicEl.className = "text-rose-400";
+                liqEl.innerText = "Ciddi Sıkılaşma";
+                verdictEl.innerText = "UYARI: Savunma mekanizmaları yetersiz kaldı! Algoritmik satışlar ve klon medya panik dalgasına yol açtı.";
+            }
+        }
+    </script>
+</body>
+</html>

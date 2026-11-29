@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kriz Yönetiminin Nöroekonomik Anatomisi</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            bg: '#fbf9f5',
+                            card: '#ffffff',
+                            slate: '#2c3e50',
+                            slateLight: '#4a607a',
+                            amber: '#d97706',
+                            amberLight: '#fef3c7',
+                            teal: '#0d9488',
+                            tealLight: '#ccfbf1',
+                            rose: '#e11d48',
+                            roseLight: '#ffe4e6',
+                            neutralDark: '#1e293b',
+                            neutralMuted: '#64748b',
+                            neutralBorder: '#e2e8f0'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px;
+            max-height: 380px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 360px;
+            }
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<!-- Chosen Palette: Warm Neutral Harmony (Warm Sand #fbf9f5, Deep Slate #2c3e50, Muted Amber #d97706, Soft Teal #0d9488) -->
+<!-- Application Structure Plan:
+     1. Sticky Navigation Bar: Tab/Section navigation with active state highlights.
+     2. Hero / Header Section: High-impact introduction & key KPI indicators (Amigdala vs dlPFC outcomes).
+     3. Section 1: Nörobiyolojik Teorik Çerçeve (Interactive cards for HPA axis, Prospect Theory loss aversion, 3 evolutionary reactions: Freeze, Flight, Fight/Gamble).
+     4. Section 2: 29 Ülke Kriz Matrisi (Searchable, filterable by decision category [dlPFC, Amigdala, Karma], region/era, with detailed expansion modal/drawer).
+     5. Section 3: Ekonometrik Karşılaştırma & Grafikler (Interactive Chart.js visualisations comparing fiscal costs, recovery times, output losses between Amigdala vs dlPFC responses).
+     6. Section 4: Karşı-Sezgisel Liderlik Vakaları (Tabbed Deep-Dive exploration: Schacht, Zhu Rongji, Iceland 2008, Derviş, Singh, Keating).
+     7. Section 5: Kurumsal Prefrontal Tasarım & Sonuç (Key systemic architecture recommendations: PCA, Stress Tests, Resolution Regimes).
+-->
+<!-- Visualization & Content Choices:
+     - Goal: Present complex neurological & macroeconomic report interactively without SVG or Mermaid.
+     - Matrix: Searchable HTML table with responsive pills for categories.
+     - Analytics: Chart.js Bar & Doughnut charts dynamically depicting macroeconomic divergence.
+     - Case Studies: Tabbed interactive reader with highlight key takeaways.
+-->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+<body class="bg-brand-bg text-brand-neutralDark font-sans antialiased min-h-screen flex flex-col selection:bg-brand-amberLight selection:text-brand-amber">
+
+    <!-- Sticky Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-brand-neutralBorder shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center space-x-3">
+                    <span class="bg-brand-slate text-white p-2 rounded-lg font-bold text-xs tracking-wider">NEURO-ECON</span>
+                    <span class="font-bold text-base sm:text-lg text-brand-slate tracking-tight">Kriz Yönetiminin Nöroekonomik Anatomisi</span>
+                </div>
+                <nav class="hidden md:flex space-x-1 lg:space-x-4 text-xs lg:text-sm font-medium text-brand-neutralMuted">
+                    <a href="#teori" class="px-3 py-2 rounded-md hover:text-brand-slate hover:bg-slate-100 transition">Teorik Çerçeve</a>
+                    <a href="#matris" class="px-3 py-2 rounded-md hover:text-brand-slate hover:bg-slate-100 transition">29 Ülke Matrisi</a>
+                    <a href="#ekonometri" class="px-3 py-2 rounded-md hover:text-brand-slate hover:bg-slate-100 transition">Karşılaştırmalı Analiz</a>
+                    <a href="#vakalar" class="px-3 py-2 rounded-md hover:text-brand-slate hover:bg-slate-100 transition">Liderlik Vakaları</a>
+                    <a href="#kurumsal" class="px-3 py-2 rounded-md hover:text-brand-slate hover:bg-slate-100 transition">Kurumsal Tasarım</a>
+                </nav>
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="p-2 rounded-md text-slate-600 hover:bg-slate-100 focus:outline-none">
+                        &#9776;
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-brand-neutralBorder bg-white px-4 pt-2 pb-4 space-y-1">
+            <a href="#teori" class="block px-3 py-2 rounded-md text-sm font-medium text-slate-700 hover:bg-slate-100">Teorik Çerçeve</a>
+            <a href="#matris" class="block px-3 py-2 rounded-md text-sm font-medium text-slate-700 hover:bg-slate-100">29 Ülke Matrisi</a>
+            <a href="#ekonometri" class="block px-3 py-2 rounded-md text-sm font-medium text-slate-700 hover:bg-slate-100">Karşılaştırmalı Analiz</a>
+            <a href="#vakalar" class="block px-3 py-2 rounded-md text-sm font-medium text-slate-700 hover:bg-slate-100">Liderlik Vakaları</a>
+            <a href="#kurumsal" class="block px-3 py-2 rounded-md text-sm font-medium text-slate-700 hover:bg-slate-100">Kurumsal Tasarım</a>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+
+        <!-- Hero Section -->
+        <section class="bg-white rounded-2xl p-6 sm:p-10 border border-brand-neutralBorder shadow-sm relative overflow-hidden">
+            <div class="max-w-3xl space-y-4">
+                <span class="inline-block bg-brand-amberLight text-brand-amber text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">
+                    Nöroekonomik Araştırma Raporu
+                </span>
+                <h1 class="text-2xl sm:text-4xl font-extrabold text-brand-slate leading-tight">
+                    29 Ülkenin Krizler Tarihi, Politika Tercihleri ve Amigdala Dinamiklerinden Ayrışan Kararlar
+                </h1>
+                <p class="text-sm sm:text-base text-brand-neutralMuted leading-relaxed">
+                    Sistemik iflas tehdidi ve panik ortamında karar alıcıların sergilediği tutumlar; korku, kaçınma ve tehdit algısını yöneten <strong>amigdala aktivasyonu</strong> ile uzun vadeli planlama ve rasyonel kayıp kabullenimini sağlayan <strong>dorsolateral prefrontal korteks (dlPFC)</strong> dinamikleri arasındaki çatışmayla biçimlenir.
+                </p>
+            </div>
+
+            <!-- Summary KPI Dashboard -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8 pt-8 border-t border-brand-neutralBorder">
+                <div class="bg-brand-bg p-4 rounded-xl border border-slate-200">
+                    <p class="text-xs text-brand-neutralMuted font-medium">Mali Çözüm Maliyeti (GSYH %)</p>
+                    <div class="flex items-baseline space-x-2 mt-1">
+                        <span class="text-xl font-bold text-brand-teal">%6.8</span>
+                        <span class="text-xs text-brand-neutralMuted">dlPFC vs</span>
+                        <span class="text-xl font-bold text-brand-rose">%13.2</span>
+                        <span class="text-xs text-brand-neutralMuted">Amigdala</span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 mt-1">Regülatif erteleme maliyeti 2 katına çıkarır.</p>
+                </div>
+
+                <div class="bg-brand-bg p-4 rounded-xl border border-slate-200">
+                    <p class="text-xs text-brand-neutralMuted font-medium">Ortalama Toparlanma Süresi</p>
+                    <div class="flex items-baseline space-x-2 mt-1">
+                        <span class="text-xl font-bold text-brand-teal">2.1 Yıl</span>
+                        <span class="text-xs text-brand-neutralMuted">vs</span>
+                        <span class="text-xl font-bold text-brand-rose">5.4 Yıl</span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 mt-1">Soğukkanlı cerrahi müdahale toparlanmayı hızlandırır.</p>
+                </div>
+
+                <div class="bg-brand-bg p-4 rounded-xl border border-slate-200">
+                    <p class="text-xs text-brand-neutralMuted font-medium">Kümülatif Çıktı Kaybı</p>
+                    <div class="flex items-baseline space-x-2 mt-1">
+                        <span class="text-xl font-bold text-brand-teal">%12</span>
+                        <span class="text-xs text-brand-neutralMuted">vs</span>
+                        <span class="text-xl font-bold text-brand-rose">%32</span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 mt-1">Amigdala felci kronik kayba yol açar.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: Nörobiyolojik Teorik Çerçeve -->
+        <section id="teori" class="space-y-6">
+            <div class="border-l-4 border-brand-amber pl-4">
+                <h2 class="text-xl sm:text-2xl font-bold text-brand-slate">1. Kriz Karar Alma Mekanizmalarının Nörobiyolojik Temelleri</h2>
+                <p class="text-xs sm:text-sm text-brand-neutralMuted mt-1">
+                    Bu bölümde, finansal şoklar anında beyinde tetiklenen HPA aksı, kortizol deşarjı ve amigdala kaçırması ("amygdala hijack") süreçlerinin ekonomi politikalarına yansıması incelenmektedir.
+                </p>
+            </div>
+
+            <!-- Neuro-cards grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="bg-white rounded-xl p-6 border border-brand-neutralBorder shadow-sm space-y-3">
+                    <div class="w-10 h-10 rounded-lg bg-rose-100 text-brand-rose font-bold flex items-center justify-center text-lg">
+                        &lambda;
+                    </div>
+                    <h3 class="font-bold text-slate-800">Kayıptan Kaçınma (&lambda; Parametresi)</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Prospect Theory çerçevesinde kayıptan kaçınma katsayısı doğrudan amigdala uyarımıyla ilişkilidir. Amigdala aktivasyonu yükseldiğinde kayıplar kazançlara oranla 2 ila 2.5 kat daha travmatik algılanır. Bu durum yöneticilerde zararı gizleme ve erteleme dürtüsü doğurur.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white rounded-xl p-6 border border-brand-neutralBorder shadow-sm space-y-3">
+                    <div class="w-10 h-10 rounded-lg bg-amber-100 text-brand-amber font-bold flex items-center justify-center text-lg">
+                        HPA
+                    </div>
+                    <h3 class="font-bold text-slate-800">Amigdala Kaçırması & HPA Aksı</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Sistemik şok esnasında dolaşıma salınan kortizol ve noradrenalin, prefrontal korteksin soyut analitik kapasitesini bastırır. Subkortikal tehdit merkezi amigdala yönetimi ele geçirir; rasyonel beklentiler yerini ilkel evrimsel tepkilere bırakır.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white rounded-xl p-6 border border-brand-neutralBorder shadow-sm space-y-3">
+                    <div class="w-10 h-10 rounded-lg bg-teal-100 text-brand-teal font-bold flex items-center justify-center text-lg">
+                        dlPFC
+                    </div>
+                    <h3 class="font-bold text-slate-800">Prefrontal Soğukkanlılık</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Dorsolateral prefrontal korteks (dlPFC) aktivasyonu; kısa vadeli paniği baskılayarak batık varlıkları hızla zarara yazmayı, cezalandırıcı faizle sadece solvent kurumlara likidite sağlamayı (Bagehot Prensibi) ve popülist olmayan acı reçeteleri uygulamayı sağlar.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Evolutionary Reactions Explorer -->
+            <div class="bg-white rounded-xl p-6 border border-brand-neutralBorder shadow-sm space-y-4">
+                <h3 class="text-base font-bold text-brand-slate">Amigdala Hâkimiyetindeki İktisat İdaresinin 3 Evrimsel Tepkisi</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                    <div class="p-4 rounded-lg bg-slate-50 border border-slate-200">
+                        <span class="inline-block px-2 py-0.5 rounded bg-slate-200 text-slate-800 font-bold mb-2">1. Donma (Freeze)</span>
+                        <h4 class="font-semibold text-slate-800 mb-1">Regülatif Erteleme (Forbearance)</h4>
+                        <p class="text-slate-600">Bankaların batık kredilerini ve sermaye kayıplarını itiraf etmekten kaçınarak sorunları geleceğe öteleme ve zombi bankalar yaratma tutumu.</p>
+                    </div>
+
+                    <div class="p-4 rounded-lg bg-slate-50 border border-slate-200">
+                        <span class="inline-block px-2 py-0.5 rounded bg-blue-100 text-blue-800 font-bold mb-2">2. Kaçış (Flight)</span>
+                        <h4 class="font-semibold text-slate-800 mb-1">Kredi Çöküşü (Credit Crunch)</h4>
+                        <p class="text-slate-600">Panik kaynaklı aşırı riskten kaçınma refleksiyle likiditeyi istifleme, harcamaları dondurma ve deflasyonist spirali hızlandırma.</p>
+                    </div>
+
+                    <div class="p-4 rounded-lg bg-slate-50 border border-slate-200">
+                        <span class="inline-block px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-bold mb-2">3. Savaş/Kumar (Fight)</span>
+                        <h4 class="font-semibold text-slate-800 mb-1">Diriliş İçin Kumar (Gamble)</h4>
+                        <p class="text-slate-600">Rezervler tükenene kadar gerçekçi olmayan kuru savunma veya insolvent kuruluşlara teminatsız kamu fonu akıtarak riski katlama.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: 29 Ülkenin Krizler Matrisi -->
+        <section id="matris" class="space-y-6">
+            <div class="border-l-4 border-brand-teal pl-4">
+                <h2 class="text-xl sm:text-2xl font-bold text-brand-slate">2. 29 Ülkenin Kronolojik Finansal Krizler Matrisi</h2>
+                <p class="text-xs sm:text-sm text-brand-neutralMuted mt-1">
+                    Tarihteki 29 ülkenin kriz dönemi politika tercihlerini ve bunların nöroekonomik sınıflandırmasını inceleyin. Arama kutusunu ve filtre düğmelerini kullanarak spesifik vakalara ulaşabilirsiniz.
+                </p>
+            </div>
+
+            <!-- Search and Controls -->
+            <div class="bg-white p-4 rounded-xl border border-brand-neutralBorder shadow-sm flex flex-col md:flex-row gap-4 items-center justify-between">
+                <div class="w-full md:w-1/3">
+                    <input type="text" id="matrix-search" placeholder="Ülke, kriz adı veya lider ara..." class="w-full text-xs sm:text-sm px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-teal">
+                </div>
+                <div class="flex flex-wrap gap-2 w-full md:w-auto text-xs">
+                    <button class="filter-btn active px-3 py-1.5 rounded-lg font-medium border border-slate-300 bg-brand-slate text-white" data-filter="all">Tümü (29)</button>
+                    <button class="filter-btn px-3 py-1.5 rounded-lg font-medium border border-slate-300 bg-white text-slate-700 hover:bg-slate-50" data-filter="dlPFC">dlPFC Ağır (Soğukkanlı)</button>
+                    <button class="filter-btn px-3 py-1.5 rounded-lg font-medium border border-slate-300 bg-white text-slate-700 hover:bg-slate-50" data-filter="Amigdala">Amigdala Ağır (Panik/Erteleme)</button>
+                    <button class="filter-btn px-3 py-1.5 rounded-lg font-medium border border-slate-300 bg-white text-slate-700 hover:bg-slate-50" data-filter="Karma">Karma / Evrilen</button>
+                </div>
+            </div>
+
+            <!-- Table Container -->
+            <div class="bg-white rounded-xl border border-brand-neutralBorder shadow-sm overflow-hidden">
+                <div class="overflow-x-auto custom-scrollbar">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-700 font-bold border-b border-slate-200 uppercase tracking-wider text-[11px]">
+                                <th class="p-3.5">Ülke & Kriz</th>
+                                <th class="p-3.5">Başlıca Karar Alıcılar</th>
+                                <th class="p-3.5">Uygulanan Politika Mimarisi</th>
+                                <th class="p-3.5">Nöroekonomik Karakterizasyon</th>
+                            </tr>
+                        </thead>
+                        <tbody id="matrix-body" class="divide-y divide-slate-200">
+                            <!-- JS Will Populate Rows Dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Karşılaştırmalı Ekonometrik & Politika Analizi -->
+        <section id="ekonometri" class="space-y-6">
+            <div class="border-l-4 border-brand-rose pl-4">
+                <h2 class="text-xl sm:text-2xl font-bold text-brand-slate">3. Karşılaştırmalı Dinamikler ve Ekonometrik Çıkarımlar</h2>
+                <p class="text-xs sm:text-sm text-brand-neutralMuted mt-1">
+                    IMF veritabanı (1970–2025) ışığında amigdala güdümlü erteleme politikaları ile prefrontal cerrahi müdahalelerin makroekonomik performans karşılaştırması.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Chart 1: Fiscal Cost & Recovery Time -->
+                <div class="bg-white p-5 rounded-xl border border-brand-neutralBorder shadow-sm flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-sm font-bold text-slate-800 mb-1">Maliye Yükü ve Toparlanma Süresi Karşılaştırması</h3>
+                        <p class="text-xs text-slate-500 mb-4">Amigdala ertelemesi maliye yükünü 2 katına çıkarırken toparlanma süresini 2.5 kat uzatır.</p>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="macroChart1"></canvas>
+                    </div>
+                </div>
+
+                <!-- Chart 2: Output Loss & Debt Expansion -->
+                <div class="bg-white p-5 rounded-xl border border-brand-neutralBorder shadow-sm flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-sm font-bold text-slate-800 mb-1">Kümülatif Çıktı Kaybı ve Borç Artışı</h3>
+                        <p class="text-xs text-slate-500 mb-4">Amigdala felcine uğrayan ekonomilerde üretken kapasite kaybı devasa boyutlara ulaşır.</p>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="macroChart2"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comparison Table Block -->
+            <div class="bg-white rounded-xl border border-brand-neutralBorder shadow-sm p-6 space-y-4">
+                <h3 class="text-base font-bold text-slate-800">Nörobiyolojik Profile Göre Politika Parametreleri Matrisi</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-xs text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                                <th class="p-3 font-bold">Boyut / Politika Parametresi</th>
+                                <th class="p-3 font-bold text-rose-700 bg-rose-50/50">Amigdala Güdümlü Kriz Yönetimi</th>
+                                <th class="p-3 font-bold text-[#8B1E3F] bg-[#f4f7fb]/50">dlPFC Güdümlü Kriz Yönetimi</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200">
+                            <tr>
+                                <td class="p-3 font-semibold text-slate-700">Nörobiyolojik Yönetim Profili</td>
+                                <td class="p-3 text-slate-600 bg-rose-50/20">Akut HPA aksı aktivasyonu, yüksek kortizol ve noradrenalin, bilişsel miyopi</td>
+                                <td class="p-3 text-slate-600 bg-[#f4f7fb]/20">Güçlü ventromedial ve dlPFC regülasyonu, yürütücü işlev hâkimiyeti</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold text-slate-700">Kayıptan Kaçınma (&lambda;)</td>
+                                <td class="p-3 text-slate-600 bg-rose-50/20">&lambda; &gt; 2,5; Zararları muhasebeleştirmekten panik halinde kaçınma</td>
+                                <td class="p-3 text-slate-600 bg-[#f4f7fb]/20">&lambda; &to; 1,0; Kayıpların soğukkanlılıkla kabullenilip bilançodan silinmesi</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold text-slate-700">Takipteki Alacaklar (NPL)</td>
+                                <td class="p-3 text-slate-600 bg-rose-50/20">Kredileri temdit etme (evergreening), esnek muhasebe, sorunları gizleme</td>
+                                <td class="p-3 text-slate-600 bg-[#f4f7fb]/20">Şeffaf stres testleri, katı karşılık ayrımı ve batıkları Kötü Bankaya (AMC) devretme</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold text-slate-700">Hissedar ve Alacaklı Sorumluluğu</td>
+                                <td class="p-3 text-slate-600 bg-rose-50/20">Batık sermayedarları kurtarma (bailout), ahlaki tehlike (moral hazard) yaratma</td>
+                                <td class="p-3 text-slate-600 bg-[#f4f7fb]/20">Hissedarların ve tahvillerin silinmesi (bail-in), sermaye cezalandırması</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold text-slate-700">Likidite Tahsisi</td>
+                                <td class="p-3 text-slate-600 bg-rose-50/20">Panikle muslukları tamamen kapatma veya teminatsız limitsiz kamu fonu akıtma</td>
+                                <td class="p-3 text-slate-600 bg-[#f4f7fb]/20">Bagehot Prensibi: Yalnızca solvent kurumlara, cezalandırıcı faiz ve sağlam teminatla likidite</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Karşı-Sezgisel Liderlik Vakaları -->
+        <section id="vakalar" class="space-y-6">
+            <div class="border-l-4 border-brand-amber pl-4">
+                <h2 class="text-xl sm:text-2xl font-bold text-brand-slate">4. Amigdala Matematiğinden Radikal Ayrışma: Karşı-Sezgisel Liderlik Vakaları</h2>
+                <p class="text-xs sm:text-sm text-brand-neutralMuted mt-1">
+                    Biyolojik korku ve siyasi kaygıları bastırarak tarihin seyrini değiştiren 6 ikonik karar alıcının nöroekonomik incelemesi.
+                </p>
+            </div>
+
+            <!-- Case Tabs -->
+            <div class="bg-white rounded-xl border border-brand-neutralBorder shadow-sm overflow-hidden">
+                <div class="flex flex-wrap border-b border-slate-200 bg-slate-50 text-xs font-semibold" id="case-tabs">
+                    <button class="case-tab-btn active px-4 py-3 border-b-2 border-brand-amber text-brand-amber bg-white" data-case="schacht">1923 Almanya (Schacht)</button>
+                    <button class="case-tab-btn px-4 py-3 border-b-2 border-transparent text-slate-600 hover:text-[#121417]" data-case="zhu">1997 Çin (Zhu Rongji)</button>
+                    <button class="case-tab-btn px-4 py-3 border-b-2 border-transparent text-slate-600 hover:text-[#121417]" data-case="iceland">2008 İzlanda (Haarde)</button>
+                    <button class="case-tab-btn px-4 py-3 border-b-2 border-transparent text-slate-600 hover:text-[#121417]" data-case="dervis">2001 Türkiye (Derviş)</button>
+                    <button class="case-tab-btn px-4 py-3 border-b-2 border-transparent text-slate-600 hover:text-[#121417]" data-case="singh">1991 Hindistan (Singh)</button>
+                    <button class="case-tab-btn px-4 py-3 border-b-2 border-transparent text-slate-600 hover:text-[#121417]" data-case="keating">1990 Avustralya (Keating)</button>
+                </div>
+
+                <div class="p-6 text-xs sm:text-sm text-slate-700 leading-relaxed min-h-[220px]" id="case-content">
+                    <!-- Dynamic Case Details Loaded Here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Kurumsal Prefrontal Tasarım & Sonuç -->
+        <section id="kurumsal" class="space-y-6">
+            <div class="border-l-4 border-brand-slate pl-4">
+                <h2 class="text-xl sm:text-2xl font-bold text-brand-slate">5. Sonuç ve Kurumsal Prefrontal Tasarım</h2>
+                <p class="text-xs sm:text-sm text-brand-neutralMuted mt-1">
+                    Geleceğin finansal istikrarı, kriz masasında oturacak bireylerin anlık psikolojik dayanıklılığına bel bağlamak yerine, amigdala kaçırmasını engelleyecek kurumsal düzenekleri inşa etmeyi gerektirir.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-xl border border-brand-neutralBorder shadow-sm space-y-3">
+                    <h3 class="font-bold text-slate-800 text-sm sm:text-base">Finansal Sistemin Prefrontal Korteksi</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Kriz anlarında siyasi baskı ve amigdala paniği rasyonel karar almayı engeller. Bu nedenle otomatik devreye giren kurumsal mekanizmalar ("prefrontal regülasyon") hayati önem taşır:
+                    </p>
+                    <ul class="text-xs text-slate-600 space-y-2 list-disc pl-4">
+                        <li><strong>Erken Müdahale Rejimleri (Prompt Corrective Action):</strong> Sermaye rasyosu düşen bankalara siyasi takdir hakkı bırakmaksızın otomatik müdahale.</li>
+                        <li><strong>Bağımsız Stres Testleri:</strong> Bilançolardaki gizli batıkları kamuoyuna şeffaflıkla ifşa eden bağımsız denetimler.</li>
+                        <li><strong>Çözümleme Mekanizmaları (Resolution Regimes):</strong> Hissedar ve tahvil sahiplerini zarara ortak eden (bail-in) yasal altyapılar.</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl border border-brand-neutralBorder shadow-sm space-y-3">
+                    <h3 class="font-bold text-slate-800 text-sm sm:text-base">Önemli Çıkarım</h3>
+                    <div class="p-4 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 text-xs leading-relaxed">
+                        "Finansal krizlerin nihai maliyeti krizin başlangıç büyüklüğünden ziyade, karar alıcıların kriz esnasında sergiledikleri biyolojik tepkilerin niteliğiyle belirlenir. Amigdala matematiğine boyun eğmeyen, yani popülist linç riskini göze alan liderler kalıcı makroekonomik istikrarı kurabilmiştir."
+                    </div>
+                    <p class="text-xs text-slate-500 italic">
+                        Kaynak: "Kriz Yönetiminin Nöroekonomik Anatomisi" Raporu (2026).
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-brand-neutralBorder py-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 text-center text-xs text-brand-neutralMuted space-y-1">
+            <p><strong>Kriz Yönetiminin Nöroekonomik Anatomisi</strong> &mdash; 29 Ülke Veritabanı ve Karşılaştırmalı Analiz</p>
+            <p>Tek Sayfa Etkileşimli Web Uygulaması (SPA)</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // Data Store: 29 Countries Crisis Matrix
+        const crisisData = [
+            { id: 1, country: "ABD", year: "1907", name: "1907 Bankacılık Paniği", decisionMaker: "J. P. Morgan, G. Cortelyou", policy: "Hazine desteğiyle özel konsorsiyum kuruldu; solvent kurumlara likidite sağlanırken Knickerbocker Trust iflasa bırakıldı.", type: "dlPFC", typeText: "dlPFC Karşı-Sezgisel" },
+            { id: 2, country: "ABD", year: "1929–1933", name: "Büyük Buhran", decisionMaker: "H. Hoover, A. Mellon, F. D. Roosevelt", policy: "Fed likiditeyi daralttı, Mellon tasfiyeciliği önerdi. 1933'te Roosevelt Bankacılık Tatili ilan ederek sistemi yapılandırdı.", type: "Karma", typeText: "1929-32 Amigdala Donması -> 1933 dlPFC Güven İnşası" },
+            { id: 3, country: "ABD", year: "2007–2008", name: "Küresel Finans Krizi", decisionMaker: "B. Bernanke, H. Paulson, T. Geithner", policy: "Lehman battı, AIG kurtarıldı; TARP programıyla bankalara sermaye enjekte edildi, SCAP stres testleriyle şeffaflık sağlandı.", type: "dlPFC", typeText: "dlPFC Karşı-Sezgisel (Stres Testi Şeffaflığı)" },
+            { id: 4, country: "Birleşik Krallık", year: "1866", name: "Overend, Gurney & Co.", decisionMaker: "B. Greene (BoE), W. Gladstone", policy: "BoE devi kurtarmayı reddetti; Bagehot prensibini uygulayarak solvent piyasaya cezalandırıcı faizle rekor likidite verdi.", type: "dlPFC", typeText: "dlPFC Karşı-Sezgisel (Bagehot Prensibi)" },
+            { id: 5, country: "Birleşik Krallık", year: "2007–2008", name: "2007–08 Bankacılık Krizi", decisionMaker: "M. King, A. Darling, G. Brown", policy: "Northern Rock kamulaştırıldı; RBS ve Lloyds'a £500M sermaye desteği verildi, QE başlatıldı.", type: "Karma", typeText: "Tereddüt Sonrası dlPFC Cerrahi Müdahalesi" },
+            { id: 6, country: "Almanya", year: "1923", name: "Weimar Hiperenflasyonu", decisionMaker: "G. Stresemann, H. Schacht", policy: "Papiermark imha edildi, Rentenmark çıkarıldı; Reichsbank hükümete ve spekülatörlere kredi açmayı kanunla kesti.", type: "dlPFC", typeText: "Uç Düzey dlPFC (Anti-Amigdala Parasal Disiplin)" },
+            { id: 7, country: "Almanya", year: "1931", name: "1931 Bankacılık Krizi", decisionMaker: "H. Brüning, H. Luther", policy: "Danatbank çöktü; hükümet altın standardını korumak için deflasyonist bütçe kesintilerini derinleştirdi.", type: "Amigdala", typeText: "Amigdala Kaçışı ve Felci" },
+            { id: 8, country: "Japonya", year: "1990'lar", name: "Balon Çöküşü / Kayıp 10 Yıl", decisionMaker: "Y. Mieno, R. Hashimoto", policy: "Batık krediler gizlendi, Jusen şirketleri tasfiye edilmedi; regülatif erteleme zombi bankalar doğurdu.", type: "Amigdala", typeText: "Arketipik Amigdala Donması (Regulatory Forbearance)" },
+            { id: 9, country: "Fransa", year: "1720", name: "Mississippi Balonu", decisionMaker: "John Law, Philippe d’Orléans", policy: "Kağıt para ve hisse ihracı bağlandı; çöküş başlayınca madeni para tutmak yasaklandı, Law kaçtı.", type: "Amigdala", typeText: "Amigdala Saldırganlığı (Despotik Yasaklar)" },
+            { id: 10, country: "Fransa", year: "1930'lar", name: "Büyük Buhran", decisionMaker: "P. Laval, Banque de France", policy: "Laval kararnameleriyle kamu harcamalarında %10 kesintiye gidildi; frankı devalüe etmeme inadı ekonomiyi komaya soktu.", type: "Amigdala", typeText: "Amigdala İnadı ve Donması" },
+            { id: 11, country: "İtalya", year: "1992", name: "1992 Lir Krizi", decisionMaker: "G. Amato, C. A. Ciampi", policy: "Lir EMS'den çekildi; Amato bir gecede mevduatlardan %0,6 vergi kesti ve kamu harcamalarını budadı.", type: "dlPFC", typeText: "dlPFC Cerrahisi (Gece Yarısı Reformu)" },
+            { id: 12, country: "İtalya", year: "2011–2012", name: "Borç Krizi", decisionMaker: "Mario Monti (Başbakan)", policy: "Berlusconi yerine kurulan teknokrat kabine 'Salva Italia' reformunu geçirdi, bütçe dengesini sağladı.", type: "dlPFC", typeText: "dlPFC Rasyonalitesi (Teknokratik Disiplin)" },
+            { id: 13, country: "İsviçre", year: "2008", name: "UBS Krizi", decisionMaker: "J. Roth (SNB), H. Merz", policy: "UBS'in $60M toksik varlığı SNB StabFund aracına devredildi; devlet tahville sermaye koydu.", type: "dlPFC", typeText: "dlPFC Mühendisliği" },
+            { id: 14, country: "İsviçre", year: "2023", name: "Credit Suisse Çöküşü", decisionMaker: "T. Jordan (SNB), K. Keller-Sutter", policy: "Credit Suisse UBS ile birleştirildi; $17M AT1 tahvilleri hissedarlardan önce sıfırlandı.", type: "dlPFC", typeText: "Yüksek dlPFC Pragmatizmi (AT1 Silinmesi)" },
+            { id: 15, country: "İsveç", year: "1991–1994", name: "İsveç Bankacılık Krizi", decisionMaker: "B. Lundgren, A. Wibble", policy: "Mevduat garantisi verildi ama batık hissedarlar sıfırlandı; Nordbanken kamulaştırıldı, Securum kötü bankası kuruldu.", type: "dlPFC", typeText: "Model dlPFC Çözümü (İsveç Modeli)" },
+            { id: 16, country: "İzlanda", year: "2008", name: "2008 Bankacılık Çöküşü", decisionMaker: "G. Haarde, D. Oddsson", policy: "Acil Durum Yasası çıkarıldı; 3 büyük bankanın dış borçları batırıldı, yerel mevduat korundu.", type: "dlPFC", typeText: "Radikal Anti-Amigdala (Dış Borç Reddi)" },
+            { id: 17, country: "İrlanda", year: "2008–2010", name: "2008 Bankacılık Krizi", decisionMaker: "B. Cowen, B. Lenihan", policy: "Tüm yerel bankaların borçlarına koşulsuz garanti verildi; özel borçlar devleti batırdı, troyka çağrıldı.", type: "Amigdala", typeText: "Amigdala Hatası (Panik Garanti Genişlemesi)" },
+            { id: 18, country: "İspanya", year: "1977–1985", name: "1977 Bankacılık Krizi", decisionMaker: "L. Á. Rojo, Banco de España", policy: "Demokratikleşme sürecinde 58 banka sarsıldı; Mevduat Garanti Fonu ve kamulaştırmayla çöküş önlendi.", type: "dlPFC", typeText: "dlPFC Kurumsal İnşası" },
+            { id: 19, country: "İspanya", year: "2008–2012", name: "Cajas Krizi", decisionMaker: "J. L. Zapatero, M. Rajoy, L. de Guindos", policy: "Kredi sandıkları çöktü, Bankia kamulaştırıldı; SAREB kötü bankası kuruldu, ESM'den destek alındı.", type: "Karma", typeText: "Gecikmiş dlPFC Kararlılığı (SAREB Bad Bank)" },
+            { id: 20, country: "Yunanistan", year: "2009–2015", name: "Borç Krizi", decisionMaker: "Y. Papandreu, E. Venizelos", policy: "Bütçe açığı itiraf edildi; kemer sıkma ve 2012 PSI ile %53 borç saç tıraşı yapıldı.", type: "Karma", typeText: "Amigdala İnkârı -> Dış Dayatmalı dlPFC" },
+            { id: 21, country: "Hollanda", year: "1637", name: "Lale Çılgınlığı", decisionMaker: "Eyaletler Genel Meclisi", policy: "Spekülatif sözleşmeler kumar sayılarak donduruldu; alıcılara %3.5 fesih bedeli tanındı.", type: "dlPFC", typeText: "dlPFC Hukuki Regülasyonu" },
+            { id: 22, country: "Hollanda", year: "2008", name: "Fortis & ABN Amro Krizi", decisionMaker: "W. Bos, N. Wellink", policy: "Fortis Hollanda ve ABN Amro aktifleri €16.8M ile millileştirildi; ING'ye sermaye sağlandı.", type: "dlPFC", typeText: "dlPFC Hızlı Reaksiyonu" },
+            { id: 23, country: "Avusturya", year: "1873", name: "Gründerkrach", decisionMaker: "Maliye Yetkilileri", policy: "Borsa çöktüğünde hükümet batıklara kefil olmadı; tasfiyeye izin verilerek altın standardına geçildi.", type: "dlPFC", typeText: "dlPFC Tasfiyeciliği" },
+            { id: 24, country: "Avusturya", year: "1931", name: "Creditanstalt Çöküşü", decisionMaker: "O. Ender, A. Spitzmüller", policy: "En büyük banka battı; hükümet borçları üstlendi, bütçe tükendi, kriz Almanya'ya sıçradı.", type: "Amigdala", typeText: "Amigdala Çaresizliği (Boyut Korkusu)" },
+            { id: 25, country: "Rusya", year: "1998", name: "GKO / Ruble Krizi", decisionMaker: "S. Kiriyenko, V. Geraşçenko", policy: "Ruble dalgalanmaya bırakıldı, GKO iç borçları moratoryuma uğratıldı; ödemeler 90 gün donduruldu.", type: "dlPFC", typeText: "dlPFC Karşı-Sezgisel (Temerrüt Kararlılığı)" },
+            { id: 26, country: "Türkiye", year: "1994", name: "1994 Döviz Krizi", decisionMaker: "T. Çiller, Y. Törüner", policy: "Faizler yapay düşürülmeye çalışıldı; TL çöktü. 5 Nisan kararlarıyla faiz artırıldı, mevduata %100 garanti verildi.", type: "Amigdala", typeText: "Amigdala İnadı ve Panik Tavizi" },
+            { id: 27, country: "Türkiye", year: "2001", name: "2001 Bankacılık Krizi", decisionMaker: "K. Derviş, S. Serdengeçti", policy: "Dalgalı kura geçildi, TCMB bağımsızlaştırıldı; kamu görev zararları kapatıldı, 25 batık banka TMSF'ye devredildi.", type: "dlPFC", typeText: "Model dlPFC Müdahalesi (Güçlü Ekonomiye Geçiş)" },
+            { id: 28, country: "Güney Kore", year: "1997", name: "Chaebol Krizi", decisionMaker: "Kim Dae-jung, Lee Kyung-shik", policy: "Daewoo batışına izin verildi; IMF programı uygulandı, KAMCO ile NPL'ler temizlendi; halk altın topladı.", type: "dlPFC", typeText: "dlPFC Kurumsal Dönüşümü" },
+            { id: 29, country: "Çin", year: "1997–1999", name: "Sistemik NPL Krizi", decisionMaker: "Zhu Rongji (Başbakan)", policy: "Yuan devalüe edilmedi; 4 kamu bankasının $170M batığı 4 yeni AMC'ye devredildi, 40M KİT çalışanı işten çıkarıldı.", type: "dlPFC", typeText: "Zirve dlPFC Mühendisliği ('100 Tabut' Kararlılığı)" }
+        ];
+
+        // Case Studies Data
+        const caseStudies = {
+            schacht: {
+                title: "1923 Almanya: Hjalmar Schacht ve Rentenmark Mucizesi",
+                badge: "Anti-Amigdala Parasal Disiplin",
+                content: "Hiperenflasyonun para birimini imha ettiği noktada hükümetlerin ilkel eğilimi daha fazla para basmak ve fiyatları zorla yasaklamaktır. Schacht, Reichsbank’ın başına geçtiğinde Almanya'nın altın rezervi bulunmadığı gerçeğiyle yüzleşerek, mülkiyeti arazi ve sanayiye ipotekli Rentenmark'ı çıkardı. Radikal adım ise spekülatörlerin iskonto pencerelerini bir gecede tamamen kapatmasıydı. Sanayicilerin 'üretim duracak' feryatlarına aldırmayan Schacht, para arzını dondurdu ve spekülatörleri tuttukları dövizleri satmaya zorlayarak fiyat istikrarını birkaç haftada sağladı."
+            },
+            zhu: {
+                title: "1997 Çin: Zhu Rongji ve '100 Tabut' Kararlılığı",
+                badge: "Zirve dlPFC Mühendisliği",
+                content: "Asya krizinde Çin bankalarının batık kredi oranı %30-40 seviyesindeydi. Geleneksel amigdala refleksi Yuan'ı devalüe etmek ve batıkları saklamaktı. Başbakan Zhu Rongji, Yuan'ı sabit tutarak bölgeye çıpa sundu; yurt içinde ise 40 milyon kamu çalışanının işine son verip verimsiz KİT'leri kapattı. 1.4 trilyon Yuan tutarındaki toksik aktifi cerrahi müdahaleyle 4 yeni Varlık Yönetim Şirketine (AMC: Cinda, Huarong, Great Wall, Orient) devrederek bankaları uluslararası standartlara kavuşturdu."
+            },
+            iceland: {
+                title: "2008 İzlanda: Dış Borçları Batırma ve Ring-Fencing",
+                badge: "Radikal Anti-Amigdala",
+                content: "Bilanço büyüklüğü milli gelirin 10 katını aşan 3 dev bankanın çöküşü karşısında İrlanda tüm borçları üstlenip batarken, İzlanda tam tersi rota çizdi. Acil Durum Yasası ile bankaların devasa dış borçları ve yabancı mevduatları (Icesave) iflas masasında tasfiyeye bırakıldı. İngiltere ve Hollanda'nın diplomatik tehditlerine boyun eğmeyerek sadece yerel operasyonları korudular ve sermaye kontrolleriyle iç ekonomiyi dış finansal tsunamiden izole ettiler."
+            },
+            dervis: {
+                title: "2001 Türkiye: Kemal Derviş ve Görev Zararlarının Neşterlenmesi",
+                badge: "Model dlPFC Reformu",
+                content: "Gecelik faizlerin %7000'e çıktığı krizde, Ziraat ve Halkbank'ın birikmiş görev zararları Hazinece ihraç edilen senetlerle tek kalemde kapatıldı. BDDK eliyle sermayesi çöken 25 batık banka TMSF'ye devredildi, sahiplerinin mal varlıklarına el konuldu ve özel bankacılık sektörü bağımsız denetim raporlarıyla zorunlu sermaye artırımına tabi tutuldu. Siyasi maliyet üstlenilerek uzun vadeli makrofinansal bağışıklık inşa edildi."
+            },
+            singh: {
+                title: "1991 Hindistan: Manmohan Singh ve Altın Rehin Operasyonu",
+                badge: "Tarihi dlPFC Liderliği",
+                content: "Döviz rezervi sadece 3 haftalık ithalatı karşılayacak seviyeye indiğinde, geleneksel siyasi akıl dışa kapanmayı tartışırken Maliye Bakanı Manmohan Singh 47 ton ulusal altını uçaklarla İngiltere ve İsviçre kasalarına rehin göndererek $600M acil kredi sağladı. Bu soğukkanlılık, rupinin devalüasyonu ve onyıllardır sanayiyi boğan 'Licence Raj' bürokrasisinin lağvedilmesiyle birleştirilerek modern Hindistan'ın temeli atıldı."
+            },
+            keating: {
+                title: "1990 Avustralya: Paul Keating ve 'Yaşanması Gereken Resesyon'",
+                badge: "Uç Düzey Prefrontal Soğukkanlılık",
+                content: "Varlık balonlarını ve cari açığı dizginlemek amacıyla nakit faizlerini %17.5 düzeyine tırmandıran Hazine Bakanı Paul Keating, işsizliğin çift hanelere çıkacağını bilmesine rağmen geri adım atmadı. Kamuoyuna bunu 'Avustralya'nın yaşamak zorunda olduğu resesyon' olarak duyurdu. Seçim kaybetme dehşetiyle gevşek politikaya sarılma yönündeki ilkel amigdala kaçışını reddeden bu tutum, Avustralya'nın sonraki 30 yıllık kesintisiz büyüme patikasını açtı."
+            }
+        };
+
+        // DOM Elements
+        const matrixBody = document.getElementById('matrix-body');
+        const searchInput = document.getElementById('matrix-search');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const caseTabs = document.querySelectorAll('.case-tab-btn');
+        const caseContent = document.getElementById('case-content');
+
+        // Render Matrix Table
+        function renderMatrix(data) {
+            matrixBody.innerHTML = '';
+            if (data.length === 0) {
+                matrixBody.innerHTML = `<tr><td colspan="4" class="p-6 text-center text-slate-500">Arama kriterlerine uygun kriz kaydı bulunamadı.</td></tr>`;
+                return;
+            }
+
+            data.forEach(item => {
+                let badgeClass = "bg-slate-100 text-slate-700";
+                if (item.type === "dlPFC") badgeClass = "bg-teal-100 text-[#1E3A5F] border border-[#d6e2f0]";
+                else if (item.type === "Amigdala") badgeClass = "bg-rose-100 text-rose-800 border border-rose-200";
+                else if (item.type === "Karma") badgeClass = "bg-amber-100 text-amber-800 border border-amber-200";
+
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-50 transition border-b border-slate-100";
+                tr.innerHTML = `
+                    <td class="p-3.5 font-bold text-slate-800">
+                        <div>${item.country} <span class="font-normal text-slate-500">(${item.year})</span></div>
+                        <div class="text-[11px] text-brand-slate font-medium mt-0.5">${item.name}</div>
+                    </td>
+                    <td class="p-3.5 text-slate-600">${item.decisionMaker}</td>
+                    <td class="p-3.5 text-slate-600 leading-relaxed">${item.policy}</td>
+                    <td class="p-3.5">
+                        <span class="inline-block px-2.5 py-1 rounded-md text-[11px] font-semibold ${badgeClass}">
+                            ${item.typeText}
+                        </span>
+                    </td>
+                `;
+                matrixBody.appendChild(tr);
+            });
+        }
+
+        // Filter and Search Logic
+        let currentFilter = 'all';
+        function filterData() {
+            const query = searchInput.value.toLowerCase().trim();
+            const filtered = crisisData.filter(item => {
+                const matchesFilter = currentFilter === 'all' || item.type === currentFilter;
+                const matchesSearch = item.country.toLowerCase().includes(query) ||
+                                      item.name.toLowerCase().includes(query) ||
+                                      item.decisionMaker.toLowerCase().includes(query) ||
+                                      item.policy.toLowerCase().includes(query);
+                return matchesFilter && matchesSearch;
+            });
+            renderMatrix(filtered);
+        }
+
+        // Event Listeners for Matrix Filters
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-brand-slate', 'text-white', 'active');
+                    b.classList.add('bg-white', 'text-slate-700');
+                });
+                btn.classList.add('bg-brand-slate', 'text-white', 'active');
+                btn.classList.remove('bg-white', 'text-slate-700');
+                currentFilter = btn.getAttribute('data-filter');
+                filterData();
+            });
+        });
+
+        searchInput.addEventListener('input', filterData);
+
+        // Case Studies Tab Switcher
+        function renderCase(caseKey) {
+            const caseData = caseStudies[caseKey];
+            if (!caseData) return;
+            caseContent.innerHTML = `
+                <div class="space-y-3">
+                    <div class="flex items-center space-x-2">
+                        <span class="bg-brand-amberLight text-brand-amber text-xs font-bold px-2.5 py-1 rounded">
+                            ${caseData.badge}
+                        </span>
+                        <h3 class="text-base sm:text-lg font-bold text-slate-800">${caseData.title}</h3>
+                    </div>
+                    <p class="text-slate-700 leading-relaxed text-xs sm:text-sm bg-slate-50 p-4 rounded-lg border border-slate-200">
+                        ${caseData.content}
+                    </p>
+                </div>
+            `;
+        }
+
+        caseTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                caseTabs.forEach(t => {
+                    t.classList.remove('border-brand-amber', 'text-brand-amber', 'bg-white');
+                    t.classList.add('border-transparent', 'text-slate-600');
+                });
+                tab.classList.add('border-brand-amber', 'text-brand-amber', 'bg-white');
+                tab.classList.remove('border-transparent', 'text-slate-600');
+                renderCase(tab.getAttribute('data-case'));
+            });
+        });
+
+        // Mobile Menu Toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Initialize Charts with Chart.js
+        function initCharts() {
+            // Chart 1: Fiscal Cost & Recovery Time
+            const ctx1 = document.getElementById('macroChart1').getContext('2d');
+            new Chart(ctx1, {
+                type: 'bar',
+                data: {
+                    labels: ['Maliye Çözüm Yükü (GSYH %)', 'Toparlanma Süresi (Yıl)'],
+                    datasets: [
+                        {
+                            label: 'dlPFC Güdümlü (Soğukkanlı)',
+                            data: [6.8, 2.1],
+                            backgroundColor: '#0d9488',
+                            borderRadius: 6
+                        },
+                        {
+                            label: 'Amigdala Güdümlü (Erteleme/Panik)',
+                            data: [13.2, 5.4],
+                            backgroundColor: '#e11d48',
+                            borderRadius: 6
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let unit = context.dataIndex === 0 ? '%' : ' Yıl';
+                                    return context.dataset.label + ': ' + context.parsed.y + unit;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: { beginAtZero: true, grid: { color: '#f1f5f9' } },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+
+            // Chart 2: Output Loss & Debt Expansion
+            const ctx2 = document.getElementById('macroChart2').getContext('2d');
+            new Chart(ctx2, {
+                type: 'bar',
+                data: {
+                    labels: ['Kümülatif Çıktı Kaybı (%)', 'Kamu Borç Artışı (GSYH %)'],
+                    datasets: [
+                        {
+                            label: 'dlPFC Güdümlü (Soğukkanlı)',
+                            data: [12, 8.5],
+                            backgroundColor: '#2c3e50',
+                            borderRadius: 6
+                        },
+                        {
+                            label: 'Amigdala Güdümlü (Erteleme/Panik)',
+                            data: [32, 22.4],
+                            backgroundColor: '#d97706',
+                            borderRadius: 6
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.dataset.label + ': %' + context.parsed.y;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: { beginAtZero: true, grid: { color: '#f1f5f9' } },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+        }
+
+        // On DOM Loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            renderMatrix(crisisData);
+            renderCase('schacht');
+            initCharts();
+        });
+    </script>
+</body>
+</html>

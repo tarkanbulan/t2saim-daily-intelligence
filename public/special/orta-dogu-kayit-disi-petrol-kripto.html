@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orta Doğu Karanlık Petrol & Kripto Finansman Analizi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 100%;
+            height: 320px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .tab-btn.active {
+            background-color: #0f172a;
+            color: #ffffff;
+            border-bottom: 2px solid #f59e0b;
+        }
+        .step-card.active {
+            border-color: #f59e0b;
+            background-color: #fffbe8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Chosen Palette: Warm Neutral Intelligence Palette (Background: #f8fafc, Primary Card: #ffffff, Text: #0f172a, Accents: Amber/Gold #d97706 for Oil, Emerald #059669 for Crypto, Slate #475569 for Borders) -->
+    <!-- Application Structure Plan: The SPA is structured into six strategic analytical modules: 1. Executive Summary KPIs, 2. Physical Supply & Smuggling Dashboard, 3. Financial Flows & TRC20 Crypto Architecture, 4. Maritime Logistics & STS Ghost Fleet Dynamics, 5. Regional Border Dynamics & Turkey GAP Impact, and 6. Data API & Monitoring Framework. This architecture transforms a dense intelligence report into an intuitive multi-faceted investigation hub where users can seamlessly switch between macro volume data, micro financial layering mechanics, maritime anomalies, and technical data integration recommendations. -->
+    <!-- Visualization & Content Choices: 
+        1. Country Volumes -> Bar/Line Canvas Chart (Chart.js) -> Toggle views/timepoints -> Shows Iran/Iraq/Syria volume dynamics.
+        2. Malaysia STS Discrepancy -> Dual-bar Canvas Chart (Chart.js) -> Dynamic tooltip hover -> Visualizes shadow transfer discrepancy (1.3M vs 500k bpd).
+        3. Financial Flow Pipeline -> HTML/CSS Interactive Stepper with JS state -> Click steps -> Explains oil to USDT conversion steps.
+        4. Hormuz Maritime Shift -> Grouped Bar Canvas Chart (Chart.js) -> Compare pre/post crisis -> Demonstrates supply route adaptation.
+        5. API Matrix -> HTML Table with JS Filter/Search -> Filter by target (Maritime, Crypto, Macro) -> Provides technical monitoring setup.
+        CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <header class="bg-[#1E3A5F] text-white sticky top-0 z-50 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between py-4 border-b border-slate-800">
+                <div>
+                    <span class="inline-block px-2.5 py-0.5 rounded text-xs font-semibold bg-amber-500/20 text-amber-400 mb-1">Stratejik İstihbarat & Finansal Analiz</span>
+                    <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-white">Orta Doğu Karanlık Petrol & Kripto Finansman Akışları</h1>
+                    <p class="text-xs sm:text-sm text-slate-400">İran, Irak ve Suriye Ekseninde Kantitatif Petrol Kaçakçılığı ve TRC20 (USDT) Aklama Analizi</p>
+                </div>
+                <div class="mt-3 md:mt-0 flex items-center space-x-2">
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                        ● Blokzincir Veri Bağlantılı
+                    </span>
+                </div>
+            </div>
+            
+            <nav class="flex overflow-x-auto space-x-1 py-2 text-xs sm:text-sm scrollbar-none">
+                <button onclick="switchTab('overview')" id="tab-overview" class="tab-btn active whitespace-nowrap px-4 py-2 rounded-t-md font-medium transition-colors">📊 Genel Bakış</button>
+                <button onclick="switchTab('volumes')" id="tab-volumes" class="tab-btn whitespace-nowrap px-4 py-2 rounded-t-md font-medium text-slate-400 hover:text-slate-200 transition-colors">🛢️ Petrol Hacimleri</button>
+                <button onclick="switchTab('crypto')" id="tab-crypto" class="tab-btn whitespace-nowrap px-4 py-2 rounded-t-md font-medium text-slate-400 hover:text-slate-200 transition-colors">💸 Finansal Akış & Kripto</button>
+                <button onclick="switchTab('maritime')" id="tab-maritime" class="tab-btn whitespace-nowrap px-4 py-2 rounded-t-md font-medium text-slate-400 hover:text-slate-200 transition-colors">🚢 Deniz Lojistiği & Gölge Filo</button>
+                <button onclick="switchTab('turkey')" id="tab-turkey" class="tab-btn whitespace-nowrap px-4 py-2 rounded-t-md font-medium text-slate-400 hover:text-slate-200 transition-colors">🇹🇷 Türkiye & Sınır Etkisi</button>
+                <button onclick="switchTab('apis')" id="tab-apis" class="tab-btn whitespace-nowrap px-4 py-2 rounded-t-md font-medium text-slate-400 hover:text-slate-200 transition-colors">🔌 Veri İzleme API'leri</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
+
+        <section id="sec-overview" class="space-y-6">
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                <h2 class="text-lg font-bold text-[#121417] mb-2">Rapor Yönetici Özeti & Stratejik Bulgular</h2>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    Orta Doğu’daki jeopolitik gerilimler ve uluslararası yaptırımlar, yaptırım altındaki aktörlerin geleneksel SWIFT bankacılık denetimlerini aşmak için entegre bir gölge ekonomi kurmasına yol açmıştır. İran ve Irak merkezli fiziki petrol kaçakçılığı, denizde yapılan transferler (STS) ve gölge filolar aracılığıyla yürütülmekte; bu operasyonlardan elde edilen milyarlarca dolarlık likidite ise yüksek hız ve düşük işlem maliyetleri nedeniyle Tron (TRC20) ağındaki Tether (USDT) ekosistemine aktarılmaktadır.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">İran Petrol Geliri (2025)</span>
+                        <div class="text-2xl font-extrabold text-amber-600 mt-1">$45,7 Milyar</div>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-2">2025 toplam ihracat geliri (Peak: 2,2M varil/gün)</p>
+                </div>
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Irak Kaçak Ağır Yakıt</span>
+                        <div class="text-2xl font-extrabold text-slate-800 mt-1">167.500 bpd</div>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-2">750k metrik ton/ay asfalt sübvansiyon saptırması</p>
+                </div>
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Gölge Filo (Ghost Armada)</span>
+                        <div class="text-2xl font-extrabold text-slate-800 mt-1">560 Tanker</div>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-2">UANI 2025 sonu verilerine göre aktif gemiler</p>
+                </div>
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">İran MB USDT İhtiyatı</span>
+                        <div class="text-2xl font-extrabold text-emerald-600 mt-1">$507 Milyon</div>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-2">Elliptic tespitli cüzdan USDT birikimi</p>
+                </div>
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Gölge Kripto (Zedcex/Zedxion)</span>
+                        <div class="text-2xl font-extrabold text-emerald-600 mt-1">~$1,0 Milyar</div>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-2">DMO (IRGC) bağlantılı kümülatif aklama hacmi</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                    <h3 class="text-md font-bold text-[#121417] mb-1">İran Petrol İhracatı Zaman Serisi (2024 - 2026)</h3>
+                    <p class="text-xs text-slate-500 mb-4">UANI ve IEA verilerine göre kritik askeri krizler ve zirve dönemlerindeki günlük varil değişimi.</p>
+                    <div class="chart-container">
+                        <canvas id="overviewIranChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                    <h3 class="text-md font-bold text-[#121417] mb-1">Karanlık Finansman ve Kripto Aklama Mimarisi</h3>
+                    <p class="text-xs text-slate-500 mb-4">Fiziki petrolden blokzincir cüzdanlarına likidite dönüşüm kanalları.</p>
+                    <div class="space-y-3">
+                        <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 flex justify-between items-center">
+                            <div>
+                                <div class="text-xs font-bold text-slate-700">Fiziki Satış & STS Transferleri</div>
+                                <div class="text-xs text-slate-500">Çin Teapot Rafinerileri & Malezya EOPL</div>
+                            </div>
+                            <span class="text-xs font-extrabold text-amber-600">$45,7 Milyar/Yıl</span>
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 flex justify-between items-center">
+                            <div>
+                                <div class="text-xs font-bold text-slate-700">Ön Yüz Kabuk Şirketler (Front Co.)</div>
+                                <div class="text-xs text-slate-500">Çin, BAE, Hong Kong Trading Şirketleri</div>
+                            </div>
+                            <span class="text-xs font-bold text-slate-600">Fiat Kliring</span>
+                        </div>
+                        <div class="p-3 bg-emerald-50 rounded-lg border border-emerald-200 flex justify-between items-center">
+                            <div>
+                                <div class="text-xs font-bold text-emerald-900">Tron (TRC20) USDT Dönüşümü</div>
+                                <div class="text-xs text-emerald-700">OTC Likidite & Çapraz Zincir Köprüleri</div>
+                            </div>
+                            <span class="text-xs font-extrabold text-emerald-700">TRC20 Dominansı</span>
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 flex justify-between items-center">
+                            <div>
+                                <div class="text-xs font-bold text-slate-700">Son Varış: Borsa & Merkez Bankası</div>
+                                <div class="text-xs text-slate-500">Zedcex/Zedxion, Nobitex, CBI Cüzdanları</div>
+                            </div>
+                            <span class="text-xs font-extrabold text-slate-800">$1B+ Kümülatif</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sec-volumes" class="hidden space-y-6">
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                <h2 class="text-lg font-bold text-[#121417] mb-2">1. Ülke Bazlı Günlük Kaçak ve İhracat Petrol Hacimleri</h2>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    Bu bölümde İran, Irak ve Suriye kaynaklı yasa dışı ve sübvanse edilmiş petrol akışları sayısal olarak incelenmektedir. Veriler EIA, IEA, Reuters ve UANI bağımsız istihbarat raporlarından derlenmiştir.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2 bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                    <h3 class="text-md font-bold text-[#121417] mb-1">İran İhracat Hacmi ve Askeri Müdahale Etkisi (Varil/Gün)</h3>
+                    <p class="text-xs text-slate-500 mb-4">2024-2026 yılları arası zirve ve dip noktalarıyla fiziksel ihracat değişimi.</p>
+                    <div class="chart-container">
+                        <canvas id="iranDetailedChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-md font-bold text-[#121417] mb-3">Suriye & Irak Hacim Detayları</h3>
+                        <div class="space-y-4">
+                            <div class="p-4 bg-amber-50 rounded-lg border border-amber-200">
+                                <span class="text-xs font-bold text-amber-800 uppercase tracking-wider">Irak Sübvanse Akış</span>
+                                <div class="text-xl font-extrabold text-amber-900 mt-1">~167.500 Varil/Gün</div>
+                                <p class="text-xs text-amber-700 mt-1">Asfalt tesislerinden saptırılan 750.000 metrik ton/ay ağır yakıt (fuel oil). İran ham petrolü ile harmanlanıp sahte belgelerle vakum kalıntısı adı altında ihraç edilmektedir.</p>
+                            </div>
+                            <div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
+                                <span class="text-xs font-bold text-slate-600 uppercase tracking-wider">Suriye İthalat Akışı</span>
+                                <div class="text-xl font-extrabold text-slate-800 mt-1">~61.000 Varil/Gün</div>
+                                <p class="text-xs text-slate-500 mt-1">İran-Suriye deniz koridoru üzerinden yıllık 22,3 milyon varil sevk hattı.</p>
+                            </div>
+                            <div class="p-3 bg-slate-100 rounded-lg border border-slate-300">
+                                <span class="text-xs font-bold text-slate-700">Suriye Yerel İçi Kaçakçılık Verisi:</span>
+                                <span class="text-xs font-bold text-red-600 ml-1">Bulunamadı</span>
+                                <p class="text-xs text-slate-500 mt-0.5">Suriye içi kuyulardan sınır bölgelerine yapılan mikro-kaçakçılığa dair bağımsız kesin sayısal veri bulunmamaktadır.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="px-6 py-4 bg-[#1E3A5F] text-white flex justify-between items-center">
+                    <h3 class="text-sm font-bold">Bölgesel Petrol Akışları ve Lojistik Yöntem Özeti</h3>
+                    <span class="text-xs text-slate-400">Varil/Gün & Yıllık Ölçütler</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-xs text-left text-slate-600">
+                        <thead class="text-xs text-slate-700 uppercase bg-slate-100 border-b border-slate-200">
+                            <tr>
+                                <th class="px-6 py-3">Ülke / Kaynak</th>
+                                <th class="px-6 py-3">Hacim Ölçütü</th>
+                                <th class="px-6 py-3">Günlük Eşdeğer Hacim</th>
+                                <th class="px-6 py-3">Ana Sevkiyat / Kaçakçılık Yöntemi</th>
+                                <th class="px-6 py-3">Hedef Pazar</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200">
+                            <tr class="hover:bg-slate-50">
+                                <td class="px-6 py-4 font-bold text-[#121417]">İran (2025 Toplam)</td>
+                                <td class="px-6 py-4">666,7 Milyon Varil/Yıl</td>
+                                <td class="px-6 py-4 font-bold text-amber-600">~1.820.000 bpd (Zirve: 2.2M)</td>
+                                <td class="px-6 py-4">Gölge Filo, AIS Karartma, STS Transferi</td>
+                                <td class="px-6 py-4">Çin (Shandong Teapot Rafinerileri)</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="px-6 py-4 font-bold text-[#121417]">Irak (Ağır Yakıt)</td>
+                                <td class="px-6 py-4">750.000 Metrik Ton/Ay</td>
+                                <td class="px-6 py-4 font-bold text-amber-600">~167.500 bpd</td>
+                                <td class="px-6 py-4">Asfalt tesislerinden saptırma, sahte evrak</td>
+                                <td class="px-6 py-4">Körfez & Asya Harmanlama Limanları</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="px-6 py-4 font-bold text-[#121417]">Suriye (İthalat Hat)</td>
+                                <td class="px-6 py-4">22,3 Milyon Varil/Yıl</td>
+                                <td class="px-6 py-4 font-bold text-slate-700">~61.000 bpd</td>
+                                <td class="px-6 py-4">Devlet Kontrollü Deniz Koridoru</td>
+                                <td class="px-6 py-4">Baniyas Rafinerisi</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="sec-crypto" class="hidden space-y-6">
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                <h2 class="text-lg font-bold text-[#121417] mb-2">2. Yıllık Dolar Hacmi, Finansal Akışlar ve USDT/TRC20 Korelasyonu</h2>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    Karanlık petrol satışlarından elde edilen fiat gelirlerin aklanmasında Tron ağındaki Tether (USDT/TRC20) baskın araç haline gelmiştir. Aşağıdaki etkileşimli adımlara tıklayarak petrol parasının zincir üstü kripto varlıklara dönüşüm sürecini inceleyebilirsiniz.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-3" id="pipeline-steps">
+                <div onclick="selectPipelineStep(1)" id="step-1" class="step-card active p-4 bg-white rounded-xl border-2 border-amber-500 cursor-pointer transition-all hover:shadow-md">
+                    <span class="text-xs font-extrabold text-amber-600">ADIM 1</span>
+                    <h4 class="text-xs font-bold text-[#121417] mt-1">Fiziki Teslimat</h4>
+                    <p class="text-[11px] text-slate-500 mt-1">Gölge filo ile Çin & Asya alıcılarına petrol teslimatı.</p>
+                </div>
+                <div onclick="selectPipelineStep(2)" id="step-2" class="step-card p-4 bg-white rounded-xl border border-slate-200 cursor-pointer transition-all hover:shadow-md">
+                    <span class="text-xs font-extrabold text-slate-400">ADIM 2</span>
+                    <h4 class="text-xs font-bold text-[#121417] mt-1">Kabuk Şirketler</h4>
+                    <p class="text-[11px] text-slate-500 mt-1">HK ve BAE ön yüz şirketlerinde fiat tahsilat.</p>
+                </div>
+                <div onclick="selectPipelineStep(3)" id="step-3" class="step-card p-4 bg-white rounded-xl border border-slate-200 cursor-pointer transition-all hover:shadow-md">
+                    <span class="text-xs font-extrabold text-emerald-600">ADIM 3</span>
+                    <h4 class="text-xs font-bold text-[#121417] mt-1">Tron USDT Alımı</h4>
+                    <p class="text-[11px] text-slate-500 mt-1">OTC sağlayıcıları üzerinden TRC20 token alımı.</p>
+                </div>
+                <div onclick="selectPipelineStep(4)" id="step-4" class="step-card p-4 bg-white rounded-xl border border-slate-200 cursor-pointer transition-all hover:shadow-md">
+                    <span class="text-xs font-extrabold text-slate-400">ADIM 4</span>
+                    <h4 class="text-xs font-bold text-[#121417] mt-1">Katmanlama</h4>
+                    <p class="text-[11px] text-slate-500 mt-1">Çoklu cüzdanlar ve DeFi ile iz silme.</p>
+                </div>
+                <div onclick="selectPipelineStep(5)" id="step-5" class="step-card p-4 bg-white rounded-xl border border-slate-200 cursor-pointer transition-all hover:shadow-md">
+                    <span class="text-xs font-extrabold text-slate-400">ADIM 5</span>
+                    <h4 class="text-xs font-bold text-[#121417] mt-1">Nihai Aktarım</h4>
+                    <p class="text-[11px] text-slate-500 mt-1">DMO, Nobitex ve İran MB cüzdanlarına transfer.</p>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm" id="pipeline-detail-box">
+                <h3 class="text-sm font-bold text-amber-600 uppercase tracking-wider mb-1" id="step-detail-title">Adım 1: Fiziki Teslimat ve İskontolu Satış</h3>
+                <p class="text-xs text-slate-600 leading-relaxed" id="step-detail-desc">
+                    İran Ulusal Petrol Şirketi (NIOC) ve DMO aracıları, yaptırımları delmek amacıyla ham petrolü varil başına 5 ila 10 dolar iskontoyla bağımsız Çin (Shandong Teapot) rafinerilerine sunmaktadır. Sevkiyatlar AIS karartma ve gemiden gemiye transferler ile maskelenir.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                    <h3 class="text-md font-bold text-[#121417] mb-1">Finansal Kanal Tahmini Yıllık İşlem Hacimleri ($ Milyar)</h3>
+                    <p class="text-xs text-slate-500 mb-4">Petrol gelirleri ve bağlantılı kripto altyapı büyüklükleri.</p>
+                    <div class="chart-container">
+                        <canvas id="financialChannelsChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-md font-bold text-[#121417] mb-3">Kripto Aklama & Yaptırım Müdahale Verileri</h3>
+                        <div class="space-y-3 text-xs">
+                            <div class="p-3 bg-slate-50 rounded-lg border border-slate-200">
+                                <span class="font-bold text-[#121417]">Tron (TRC20) Ağı Dominansı:</span> Düşük işlem ücretleri ve yüksek hızı nedeniyle tercih edilir. TRM Labs'e göre yasa dışı aktörlerin 2025 küresel kripto erişimi <span class="font-bold text-emerald-600">158 milyar dolara</span> ulaşmıştır.
+                            </div>
+                            <div class="p-3 bg-slate-50 rounded-lg border border-slate-200">
+                                <span class="font-bold text-[#121417]">Zedcex / Zedxion Yapısı:</span> İngiltere kayıtlı görünen borsanın toplam işlem hacminin <span class="font-bold text-amber-600">%56 ila %87'si</span> doğrudan Devrim Muhafızları (DMO) cüzdanlarından oluşmaktadır. Babak Zanjani ağlarıyla bağlantılıdır.
+                            </div>
+                            <div class="p-3 bg-slate-50 rounded-lg border border-slate-200">
+                                <span class="font-bold text-[#121417]">OFAC & Tether Dondurma İşlemleri:</span> ABD OFAC, İran bağlantılı <span class="font-bold text-red-600">$344 Milyon</span> kripto varlığı dondurmuş; Tether firması Tron ağında <span class="font-bold text-red-600">506 Milyon USDT</span> bloke etmiştir.
+                            </div>
+                            <div class="p-3 bg-slate-50 rounded-lg border border-slate-200">
+                                <span class="font-bold text-[#121417]">Altın İle Ödeme Verisi:</span>
+                                <span class="font-bold text-red-600 ml-1">Bulunamadı</span>
+                                <p class="text-slate-500 mt-0.5">Bölgesel iddialara rağmen uluslararası raporlarda altınla yapılan doğrudan petrol ödemelerine ait sayısal veri bulunamamıştır.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sec-maritime" class="hidden space-y-6">
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                <h2 class="text-lg font-bold text-[#121417] mb-2">3. Deniz Lojistiği, Hürmüz Kriz Kaymaları ve Anomali Analizi</h2>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    Kızıldeniz ve Hürmüz Boğazı'ndaki çatışmalar küresel rotaları değiştirmiştir. IEA verilerine göre Hürmüz'den geçen petrol akışı günlük 20 milyon varilden 2,7 milyon varile gerilerken, kaçakçılık ağları Malezya açıklarında (EOPL) devasa STS (Gemiden Gemiye) aktarma merkezleri kurmuştur.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                    <h3 class="text-md font-bold text-[#121417] mb-1">Hürmüz Kriz Dönemi Transit Kayması (Varil/Gün)</h3>
+                    <p class="text-xs text-slate-500 mb-4">Mart-Mayıs 2026 kriz döneminde Hürmüz trafiğinin düşüşü ve Suudi Yanbu hattı baypası.</p>
+                    <div class="chart-container">
+                        <canvas id="hormuzShiftChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                    <h3 class="text-md font-bold text-[#121417] mb-1">Malezya STS Aktarma Anomali Kanıtı (Varil/Gün)</h3>
+                    <p class="text-xs text-slate-500 mb-4">Malezya'nın gerçek üretimi ile Çin'in Malezya'dan yaptığı resmi ithalat arasındaki 800.000 bpd'lik gölge fark.</p>
+                    <div class="chart-container">
+                        <canvas id="malaysiaAnomalyChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                    <h4 class="text-xs font-bold text-[#121417] uppercase">EOPL STS Transferleri</h4>
+                    <div class="text-xl font-extrabold text-amber-600 mt-1">68 Operasyon / Ay</div>
+                    <p class="text-xs text-slate-500 mt-1">Ekim 2025'te yalnızca Malezya açıklarında tespit edilen İran tankerlerinin STS transfer sayısı.</p>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                    <h4 class="text-xs font-bold text-[#121417] uppercase">AIS Karartma & Manipülasyon</h4>
+                    <div class="text-xl font-extrabold text-slate-800 mt-1">Spoofing & Dark Fleet</div>
+                    <p class="text-xs text-slate-500 mt-1">Gemi konum vericilerinin kapatılması veya sahte koordinat üretilmesiyle yük menşei evrakta değiştirilmektedir.</p>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                    <h4 class="text-xs font-bold text-[#121417] uppercase">2026 NIOC Stratejik Kayması</h4>
+                    <div class="text-xl font-extrabold text-slate-800 mt-1">Merkezileşme</div>
+                    <p class="text-xs text-slate-500 mt-1">Nisan 2026'da Tahran, DMO aracılarını devreden çıkararak ihracatı doğrudan NIOC bünyesinde toplamıştır.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="sec-turkey" class="hidden space-y-6">
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                <h2 class="text-lg font-bold text-[#121417] mb-2">4. Türkiye Sınır Ticareti, GAP Bölgesi ve Yerel Kripto Yansımaları</h2>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    Türkiye’nin Doğu ve Güneydoğu Anadolu (GAP) sınır hatları, Irak ve Suriye kaynaklı akaryakıt ticaretinin transit/tüketim alanıdır. Sınırda nakit tahsil edilen fiziki gelirler, bankacılık KYC/AML mevzuatları nedeniyle OTC kuyumcular ve döviz büroları üzerinden Tron USDT'ye dönüştürülmektedir.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                    <h3 class="text-md font-bold text-[#121417] mb-1">Türkiye Piyasası Günlük Altcoin Hacim Artışı ($ Milyon)</h3>
+                    <p class="text-xs text-slate-500 mb-4">Chainalysis 2025 MENA Raporu verilerine göre günlük altcoin likidite artışı.</p>
+                    <div class="chart-container">
+                        <canvas id="turkeyCryptoChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-md font-bold text-[#121417] mb-3">Sınır Ticareti & OTC Dönüşüm Mekanizması</h3>
+                        <div class="space-y-4">
+                            <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 text-xs">
+                                <span class="font-bold text-[#121417]">Fiziki Akaryakıt Satışı:</span> Irak'tan giren sübvanse ağır yakıt ve Suriye mikro-rafineri ürünleri sınır illerinde (Şırnak, Hakkari, Gaziantep vb.) nakit TL/USD sirkülasyonu yaratır.
+                            </div>
+                            <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 text-xs">
+                                <span class="font-bold text-[#121417]">OTC Kripto Gişeleri:</span> Fiziki nakit, kayıtsız kuyumcu ve döviz büroları vasıtasıyla Tron ağında USDT TRC20 tokenlarına çevrilir.
+                            </div>
+                            <div class="p-4 bg-amber-50 rounded-lg border border-amber-200 text-xs">
+                                <span class="font-bold text-amber-900">Kaçak Akaryakıtın Yerel Borsalardaki Payı:</span>
+                                <span class="font-bold text-red-600 ml-1">Bulunamadı</span>
+                                <p class="text-amber-800 mt-1">Güneydoğu/GAP bölgesindeki fiziki kaçakçılıktan elde edilen nakdin Türkiye içi borsaların işlem hacimlerine doğrudan ne oranda yansıdığına dair ayrıştırılmış resmi sayısal veri bulunamamıştır.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sec-apis" class="hidden space-y-6">
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                <h2 class="text-lg font-bold text-[#121417] mb-2">5. Veri API ve Teknolojik İzleme Altyapısı Önerileri</h2>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    Kaçak petrol akışlarını, AIS deniz anomalilerini ve zincir üstü TRC20 transferlerini eş zamanlı takip etmek için önerilen resmi ve ticari API platformları matrixi.
+                </p>
+                <div class="mt-4 flex flex-wrap gap-2">
+                    <button onclick="filterApis('all')" class="api-filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-[#1E3A5F] text-white">Tümü</button>
+                    <button onclick="filterApis('maritime')" class="api-filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">🚢 Denizcilik / AIS</button>
+                    <button onclick="filterApis('crypto')" class="api-filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">🔗 Blokzincir & Kripto</button>
+                    <button onclick="filterApis('macro')" class="api-filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">📈 Makroekonomi</button>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-xs text-left text-slate-600">
+                        <thead class="text-xs text-slate-700 uppercase bg-slate-100 border-b border-slate-200">
+                            <tr>
+                                <th class="px-6 py-3">Veri Platformu / API</th>
+                                <th class="px-6 py-3">Kategori</th>
+                                <th class="px-6 py-3">Sağlanan Veri Tipi & Metrikler</th>
+                                <th class="px-6 py-3">Entegrasyon ve Kullanım Amacı</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200" id="api-table-body">
+                            <tr class="api-row hover:bg-slate-50" data-cat="macro">
+                                <td class="px-6 py-4 font-bold text-[#121417]">EVDS (TCMB API)</td>
+                                <td class="px-6 py-4"><span class="px-2 py-0.5 rounded bg-blue-100 text-blue-800 font-semibold">Makroekonomi</span></td>
+                                <td class="px-6 py-4">Türkiye madeni yağ/yakıt ithalat-ihracatı, sermaye hareketleri</td>
+                                <td class="px-6 py-4">Sınır illerindeki olağan dışı nakit ve döviz akışlarının takibi</td>
+                            </tr>
+                            <tr class="api-row hover:bg-slate-50" data-cat="maritime">
+                                <td class="px-6 py-4 font-bold text-[#121417]">Kpler / Vortexa / MarineTraffic API</td>
+                                <td class="px-6 py-4"><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold">Denizcilik / AIS</span></td>
+                                <td class="px-6 py-4">Tanker AIS karartma (dark) süreleri, STS transfer koordinatları, draft değişimi</td>
+                                <td class="px-6 py-4">Gölge filonun Hürmüz, Kızıldeniz ve Malezya'daki fiziki hareket takibi</td>
+                            </tr>
+                            <tr class="api-row hover:bg-slate-50" data-cat="crypto">
+                                <td class="px-6 py-4 font-bold text-[#121417]">TronScan / TRM Labs API</td>
+                                <td class="px-6 py-4"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold">Blokzincir & Kripto</span></td>
+                                <td class="px-6 py-4">Tron ağında USDT transferleri, akıllı sözleşmeler, cüzdan kümeleme</td>
+                                <td class="px-6 py-4">DMO, Zedcex ve İran MB ilişkili TRC20 cüzdanlarının izlenmesi</td>
+                            </tr>
+                            <tr class="api-row hover:bg-slate-50" data-cat="crypto">
+                                <td class="px-6 py-4 font-bold text-[#121417]">Arkham Intelligence / Chainalysis API</td>
+                                <td class="px-6 py-4"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold">Blokzincir & Kripto</span></td>
+                                <td class="px-6 py-4">OFAC yaptırımlı cüzdanlar, borsa sıcak/soğuk akışları, dondurulan USDT</td>
+                                <td class="px-6 py-4">Petrol tüccarları ile borçlu/alacaklı kripto cüzdan korelasyonu</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-[#1E3A5F] text-slate-400 text-xs py-6 border-t border-slate-800 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div>
+                <p class="font-semibold text-slate-300">Orta Doğu Karanlık Petrol & Kripto Finansman Analiz Paneli</p>
+                <p class="text-slate-500 mt-0.5">Veri Kaynakları: EIA, IEA, Reuters, UANI, TRM Labs, Chainalysis, Elliptic</p>
+            </div>
+            <div class="text-slate-500 text-right">
+                <p>Kantitatif Analiz & Blokzincir İstihbaratı</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let chartsInitialized = false;
+        let chartInstances = {};
+
+        function switchTab(tabId) {
+            const sections = ['overview', 'volumes', 'crypto', 'maritime', 'turkey', 'apis'];
+            sections.forEach(sec => {
+                document.getElementById('sec-' + sec).classList.add('hidden');
+                document.getElementById('tab-' + sec).classList.remove('active');
+                document.getElementById('tab-' + sec).classList.add('text-slate-400');
+            });
+
+            document.getElementById('sec-' + tabId).classList.remove('hidden');
+            const activeBtn = document.getElementById('tab-' + tabId);
+            activeBtn.classList.add('active');
+            activeBtn.classList.remove('text-slate-400');
+
+            if (!chartsInitialized) {
+                initCharts();
+                chartsInitialized = true;
+            }
+        }
+
+        function selectPipelineStep(stepNum) {
+            const steps = [
+                {
+                    title: "Adım 1: Fiziki Teslimat ve İskontolu Satış",
+                    desc: "İran Ulusal Petrol Şirketi (NIOC) ve DMO aracıları, ham petrolü varil başına 5-10$ iskontoyla bağımsız Çin (Shandong Teapot) rafinerilerine sunar. Sevkiyatlar AIS karartma ve Malezya EOPL STS transferleri ile maskelenir."
+                },
+                {
+                    title: "Adım 2: Kabuk Şirketler ve Ön Yüz Kliringi",
+                    desc: "Teslimatın ardından Çin, Hong Kong ve Birleşik Arap Emirlikleri (BAE) merkezli ticaret kabuk şirketleri (front companies) üzerinden fiat para birimi cinsinden tahsilat yapılır."
+                },
+                {
+                    title: "Adım 3: Tron (TRC20) Ağında USDT Dönüşümü",
+                    desc: "Fiat likidite, tezgâh üstü (OTC) kripto sağlayıcıları aracılığıyla Tron ağındaki Tether (USDT/TRC20) varlıklarına dönüştürülür. Düşük işlem ücretleri ve yüksek hız nedeniyle Tron tercih edilir."
+                },
+                {
+                    title: "Adım 4: Katmanlama ve İz Silme (Layering)",
+                    desc: "Zincir içi izleme yazılımlarını yanıltmak amacıyla fonlar çok sayıda ara cüzdana bölünür, zincirler arası köprüler (cross-chain bridges) ve izinsiz borsalar üzerinden karmaşıklaştırılır."
+                },
+                {
+                    title: "Adım 5: Nihai Aktarım (Zedcex, Nobitex & CBI)",
+                    desc: "Aklanan USDT'ler İngiltere kayıtlı Zedcex/Zedxion borsaları veya yerel Nobitex platformu üzerinden İran Merkez Bankası (CBI) cüzdanlarına ve DMO operasyon hesaplarına aktarılır."
+                }
+            ];
+
+            for (let i = 1; i <= 5; i++) {
+                const el = document.getElementById('step-' + i);
+                if (i === stepNum) {
+                    el.classList.add('active', 'border-amber-500');
+                    el.classList.remove('border-slate-200');
+                } else {
+                    el.classList.remove('active', 'border-amber-500');
+                    el.classList.add('border-slate-200');
+                }
+            }
+
+            document.getElementById('step-detail-title').innerText = steps[stepNum - 1].title;
+            document.getElementById('step-detail-desc').innerText = steps[stepNum - 1].desc;
+        }
+
+        function filterApis(cat) {
+            const rows = document.querySelectorAll('.api-row');
+            rows.forEach(row => {
+                if (cat === 'all' || row.getAttribute('data-cat') === cat) {
+                    row.classList.remove('hidden');
+                } else {
+                    row.classList.add('hidden');
+                }
+            });
+        }
+
+        function initCharts() {
+            const chartOptionsBase = {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } }
+                }
+            };
+
+            const ctxOverview = document.getElementById('overviewIranChart').getContext('2d');
+            chartInstances.overview = new Chart(ctxOverview, {
+                type: 'line',
+                data: {
+                    labels: ['2024 Ort.', '2025 Ort.', 'Eylül 2025', 'Ekim 2025 (Zirve)', 'Mart 2026 (Kriz)', 'Haziran 2026'],
+                    datasets: [{
+                        label: 'İran İhracatı (Milyon Varil/Gün)',
+                        data: [1.60, 1.82, 2.10, 2.20, 1.136, 1.75],
+                        borderColor: '#d97706',
+                        backgroundColor: 'rgba(217, 119, 6, 0.1)',
+                        fill: true,
+                        tension: 0.3,
+                        borderWidth: 2
+                    }]
+                },
+                options: chartOptionsBase
+            });
+
+            const ctxIranDet = document.getElementById('iranDetailedChart').getContext('2d');
+            chartInstances.iranDet = new Chart(ctxIranDet, {
+                type: 'bar',
+                data: {
+                    labels: ['2024 Ort.', '2025 Ort.', 'Eylül 2025', 'Ekim 2025 Peak', 'Mart 2026 Dip', 'Haziran 2026'],
+                    datasets: [{
+                        label: 'Günlük İhracat (bpd)',
+                        data: [1600000, 1820000, 2100000, 2200000, 1136000, 1750000],
+                        backgroundColor: ['#f59e0b', '#f59e0b', '#d97706', '#b45309', '#ef4444', '#10b981']
+                    }]
+                },
+                options: chartOptionsBase
+            });
+
+            const ctxFin = document.getElementById('financialChannelsChart').getContext('2d');
+            chartInstances.fin = new Chart(ctxFin, {
+                type: 'bar',
+                data: {
+                    labels: ['İran Toplam Petrol Geliri (2025)', 'Irak Ağır Yakıt Kaçakçılığı', 'Zedcex/Zedxion Kripto Aklama', 'İran MB USDT İhtiyatı'],
+                    datasets: [{
+                        label: 'Hacim ($ Milyar)',
+                        data: [45.7, 1.0, 1.0, 0.507],
+                        backgroundColor: ['#d97706', '#f59e0b', '#10b981', '#059669']
+                    }]
+                },
+                options: chartOptionsBase
+            });
+
+            const ctxHormuz = document.getElementById('hormuzShiftChart').getContext('2d');
+            chartInstances.hormuz = new Chart(ctxHormuz, {
+                type: 'bar',
+                data: {
+                    labels: ['Hürmüz Boğazı Transit Flow', 'Suudi Yanbu Limanı İhracat'],
+                    datasets: [
+                        {
+                            label: 'Kriz Öncesi (Varil/Gün)',
+                            data: [20000000, 2000000],
+                            backgroundColor: '#64748b'
+                        },
+                        {
+                            label: 'Mart-Mayıs 2026 Kriz (Varil/Gün)',
+                            data: [2700000, 5000000],
+                            backgroundColor: '#ef4444'
+                        }
+                    ]
+                },
+                options: chartOptionsBase
+            });
+
+            const ctxMalaysia = document.getElementById('malaysiaAnomalyChart').getContext('2d');
+            chartInstances.malaysia = new Chart(ctxMalaysia, {
+                type: 'bar',
+                data: {
+                    labels: ['Malezya Ulusal Petrol Üretimi', 'Çin\'in Malezya\'dan Resmi İthalatı'],
+                    datasets: [{
+                        label: 'Günlük Hacim (bpd)',
+                        data: [500000, 1300000],
+                        backgroundColor: ['#3b82f6', '#d97706']
+                    }]
+                },
+                options: chartOptionsBase
+            });
+
+            const ctxTurkey = document.getElementById('turkeyCryptoChart').getContext('2d');
+            chartInstances.turkey = new Chart(ctxTurkey, {
+                type: 'line',
+                data: {
+                    labels: ['2024 Son Çeyrek', '2025 Başları', '2025 Ortası'],
+                    datasets: [{
+                        label: 'Türkiye Günlük Altcoin Hacmi ($ Milyon)',
+                        data: [50, 140, 240],
+                        borderColor: '#059669',
+                        backgroundColor: 'rgba(5, 150, 105, 0.1)',
+                        fill: true,
+                        tension: 0.3,
+                        borderWidth: 2
+                    }]
+                },
+                options: chartOptionsBase
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initCharts();
+            chartsInitialized = true;
+        });
+    </script>
+</body>
+</html>

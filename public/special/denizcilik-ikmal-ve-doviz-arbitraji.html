@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adli Denetim: ABD Donanması Liman İkmal ve Döviz Arbitrajı</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            800: '#1e293b',
+                            900: '#0f172a',
+                        },
+                        amber: {
+                            600: '#d97706',
+                        },
+                        teal: {
+                            700: '#0f766e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 380px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-amber-100 selection:text-amber-900">
+
+    <!-- Chosen Palette: Navy Executive Financial - Deep Slate (#121417), Alabaster/Slate-50 (#F8FAFC), Muted Gold/Amber (#D97706), Steel Blue (#0284C7) -->
+
+    <!-- Application Structure Plan:
+        Bu interaktif adli denetim paneli, karmaşık sözleşme, ekonometri ve hukuk verilerini Türkçe olarak erişilebilir kılmak üzere tasarlanmıştır.
+        1. Sabit Gezinme Çubuğu ve Başlık: Analitik modüllere hızlı erişim.
+        2. Yönetici Özeti ve KPI Kartları: Finansal risk faktörleri ve tarihsel kayıp metrikleri.
+        3. Sözleşme Mimarisi (GDMA Öncesi vs GHMAC): Karşılaştırmalı sözleşme evrimi ve Hukuki İlliyet (Privity) Çıkmazı diyagramı.
+        4. Döviz Farkı ve Arbitraj Simülatörü: DoD FCF formulasyonunu içeren dinamik hesaplama ve gerçek senaryo simülasyonları (EUR, AED, PHP).
+        5. Ekonometrik CSG Olay Çalışması: Souda, Cebel Ali ve Subic liman ziyaretlerindeki döviz dalgalanması ve alım-satım marjı (spread) grafik analizi.
+        6. SOFA Mevzuat Uyum Matrisi: Ev sahibi ülke anlaşmaları, muafiyetler ve vergi bypass mekanizmaları.
+        7. Adli Denetim Sentezi ve İç Kontroller: FAR ve DoD FMR standartlarına uygun eylem önerileri.
+    -->
+
+    <!-- Visualization & Content Choices:
+        - Chart.js Çizgi ve Çubuk Grafiği: Uçak Gemisi Taarruz Grubu (CSG) liman ziyaretleri çevresindeki 31 günlük pencerede Alış-Satış Marjı (bps) ve Volatoliteyi gösterir. Canvas tabanlıdır, SVG kullanılmamıştır.
+        - İnteraktif Arbitraj Simülatörü: Yüklenicilerin bütçe kuru ile spot kur arasındaki farktan elde ettiği haksız kazancı hesaplar.
+        - Yapılandırılmış HTML/CSS Diyagramları: Mermaid JS yerine Tailwind grid ile Privity paradox görselleştirilmiştir.
+    -->
+
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-50 bg-[#1E3A5F] text-white shadow-lg border-b border-slate-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center space-x-3">
+                    <span class="text-2xl">⚓</span>
+                    <div>
+                        <h1 class="font-bold text-base sm:text-lg tracking-wide text-slate-100">ABD DONANMASI İKMAL VE DÖVİZ ADLİ DENETİMİ</h1>
+                        <p class="text-xs text-amber-500 font-mono">DOD FİNANSAL ADLİ DENETİM VE SÖZLEŞME ANALİZİ</p>
+                    </div>
+                </div>
+                <nav class="hidden lg:flex space-x-1 text-sm font-medium">
+                    <a href="#overview" class="px-3 py-2 rounded-md hover:bg-slate-800 hover:text-amber-400 transition">Genel Bakış</a>
+                    <a href="#architecture" class="px-3 py-2 rounded-md hover:bg-slate-800 hover:text-amber-400 transition">Sözleşme Mimarisi</a>
+                    <a href="#fx-arbitrage" class="px-3 py-2 rounded-md hover:bg-slate-800 hover:text-amber-400 transition">Döviz Arbitraj Modeli</a>
+                    <a href="#event-study" class="px-3 py-2 rounded-md hover:bg-slate-800 hover:text-amber-400 transition">CSG Olay Çalışması</a>
+                    <a href="#sofa-matrix" class="px-3 py-2 rounded-md hover:bg-slate-800 hover:text-amber-400 transition">SOFA Uyum Analizi</a>
+                    <a href="#controls" class="px-3 py-2 rounded-md hover:bg-slate-800 hover:text-amber-400 transition">İç Kontroller</a>
+                </nav>
+                <div class="lg:hidden">
+                    <button id="mobileMenuBtn" class="p-2 rounded-md text-slate-400 hover:text-white hover:bg-slate-800 focus:outline-none">
+                        <span class="text-xl">☰</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-slate-800 border-b border-slate-700 px-4 pt-2 pb-4 space-y-1 text-sm">
+            <a href="#overview" class="block px-3 py-2 rounded-md text-slate-200 hover:bg-slate-700">Genel Bakış</a>
+            <a href="#architecture" class="block px-3 py-2 rounded-md text-slate-200 hover:bg-slate-700">Sözleşme Mimarisi</a>
+            <a href="#fx-arbitrage" class="block px-3 py-2 rounded-md text-slate-200 hover:bg-slate-700">Döviz Arbitraj Modeli</a>
+            <a href="#event-study" class="block px-3 py-2 rounded-md text-slate-200 hover:bg-slate-700">CSG Olay Çalışması</a>
+            <a href="#sofa-matrix" class="block px-3 py-2 rounded-md text-slate-200 hover:bg-slate-700">SOFA Uyum Analizi</a>
+            <a href="#controls" class="block px-3 py-2 rounded-md text-slate-200 hover:bg-slate-700">İç Kontroller</a>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+
+        <!-- SECTION 1: EXECUTIVE OVERVIEW -->
+        <section id="overview" class="space-y-6">
+            <div class="border-l-4 border-amber-600 pl-4 py-1">
+                <h2 class="text-2xl sm:text-3xl font-bold text-[#121417]">Yönetici Özeti ve Adli İnceleme</h2>
+                <p class="text-sm text-slate-600 mt-1">NAVSUP liman ikmal sözleşmeleri, yabancı para kuru farkı kayıpları ve Kuvvetlerin Statüsü Anlaşması (SOFA) zafiyetlerinin denetim sentezi.</p>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 space-y-4">
+                <p class="text-slate-700 leading-relaxed text-sm sm:text-base">
+                    Bu interaktif analitik platform, Donanma İkmal Sistemleri Komutanlığı (NAVSUP) ve Savunma Lojistik Ajansı (DLA Energy) tarafından yürütülen deniz ikmal sözleşmelerindeki sistemik finansal zafiyetleri incelemektedir. Tarihsel yolsuzluk skandallarının —özellikle <strong>Glenn Defense Marine Asia (GDMA)</strong> komplosu ve <strong>Inchcape Shipping Services</strong> tazminat davalarının— ardından tedarik süreçleri Küresel İkmal Çoklu Ödül Sözleşmesi (GHMAC) ve HSPortal üzerinden Gemi Dışı Fatura Ödeme (OSBP) sistemi ile yeniden yapılandırılmıştır. Bununla birlikte adli muhasebe incelemeleri; DoD bütçe kuru uyuşmazlıkları, Uçak Gemisi Taarruz Grubu (CSG) ziyaretlerindeki piyasa manipülasyonları ve acentelik statüsünün reddedilmesi sebebiyle SOFA vergi muafiyetlerinin kaybedilmesi sonucu ciddi bir finansal sızıntının devam ettiğini göstermektedir.
+                </p>
+            </div>
+
+            <!-- KPI Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm hover:border-amber-500 transition">
+                    <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider">GDMA Yolsuzluk Eşiği</div>
+                    <div class="text-2xl sm:text-3xl font-bold text-[#121417] mt-2">$34.0M+</div>
+                    <p class="text-xs text-slate-600 mt-2">2016 reformu öncesinde hayali tarifeler ve şifreli yakıt marjları.</p>
+                </div>
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm hover:border-amber-500 transition">
+                    <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Yasal FCFD Tavanı</div>
+                    <div class="text-2xl sm:text-3xl font-bold text-[#121417] mt-2">$970.0M</div>
+                    <p class="text-xs text-slate-600 mt-2">10 U.S.C. § 2779 kapsamında bütçe kurlarını koruyan rezerv fonu.</p>
+                </div>
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm hover:border-amber-500 transition">
+                    <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Subic FX Perakende Marjı</div>
+                    <div class="text-2xl sm:text-3xl font-bold text-amber-600 mt-2">+210.8 bps</div>
+                    <p class="text-xs text-slate-600 mt-2">CSG ziyaretleri sırasında istatistiksel olarak anlamlı kur yayılımı ($p < 0.001$).</p>
+                </div>
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm hover:border-amber-500 transition">
+                    <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Egemen Muafiyet Açığı</div>
+                    <div class="text-2xl sm:text-3xl font-bold text-[#121417] mt-2">%100 Yansıtma</div>
+                    <p class="text-xs text-slate-600 mt-2">HSP'lerin yerel belediye vergilerini ödeyip Donanmaya fatura etmesi.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: CONTRACT ARCHITECTURE & POST-GDMA REFORMS -->
+        <section id="architecture" class="space-y-6">
+            <div class="border-l-4 border-slate-800 pl-4 py-1">
+                <h2 class="text-2xl sm:text-3xl font-bold text-[#121417]">Sözleşme Fiyatlandırma Mimarisi ve Hukuki İlliyet</h2>
+                <p class="text-sm text-slate-600 mt-1">GDMA öncesi gereksinim sözleşmeleri ile modern GHMAC IDIQ görev emri uygulamalarının karşılaştırmalı analizi.</p>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 space-y-4">
+                <p class="text-slate-700 leading-relaxed text-sm">
+                    Bu bölümde, GAO denetimleri ve ceza davalarının ardından Donanma ikmal tedariğinin yapısal evrimi incelenmektedir. Bölgesel tek kaynaklı sözleşmelerden rekabete dayalı GHMAC görev emirlerine geçiş, HSPortal üzerinden yönetilen Gemi Dışı Fatura Ödeme (OSBP) sistemini getirmiştir. Ancak kurumsal bir çelişki olan <strong>Sözleşmesel İlliyet (Privity) ile Liman Acenteliği Çıkmazı</strong>, yüklenicileri hukuken bağımsız yüklenici sayarken operasyonel olarak gölge acente gibi davranmaya zorlamakta ve yerel liman tarifelerini götürü sabit fiyat tekliflerinin içine gizlemektedir.
+                </p>
+            </div>
+
+            <!-- Pre vs Post GDMA Interactive Comparison Table -->
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="px-6 py-4 bg-[#1E3A5F] text-white font-semibold text-sm flex justify-between items-center">
+                    <span>İKMAL TEDARİK MEKANİZMALARININ EVRİMİ</span>
+                    <span class="text-xs text-amber-400 font-mono">FAR 16.505 & 31 U.S.C. § 3729</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-slate-200 text-sm">
+                        <thead class="bg-slate-100 font-semibold text-slate-700">
+                            <tr>
+                                <th class="px-4 py-3 text-left">Operasyonel Vektör</th>
+                                <th class="px-4 py-3 text-left">GDMA Öncesi Dönem (2016 Öncesi)</th>
+                                <th class="px-4 py-3 text-left">Modern GHMAC Dönemi (2016 Sonrası)</th>
+                                <th class="px-4 py-3 text-left">Adli Denetim Zafiyeti</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 text-slate-700 bg-white">
+                            <tr class="hover:bg-slate-50">
+                                <td class="px-4 py-3 font-semibold text-[#121417]">Sözleşme Yapısı</td>
+                                <td class="px-4 py-3">Tek yüklenicili bölgesel IDIQ gereksinim sözleşmeleri</td>
+                                <td class="px-4 py-3">Görev emri rekabetine dayalı Çoklu Ödül Sözleşmesi (MAC) IDIQ</td>
+                                <td class="px-4 py-3 text-amber-700">Oligopolcü yoğunlaşma; acil durum liman ziyaretlerinde fahiş fiyatlama.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="px-4 py-3 font-semibold text-[#121417]">Fiyatlandırma Modeli</td>
+                                <td class="px-4 py-3">Rekabetsiz maliyet aktarımlı hibrit sabit fiyat</td>
+                                <td class="px-4 py-3">Tarifeler dahil görev emri seviyesinde Götürü Sabit Fiyat (FFP)</td>
+                                <td class="px-4 py-3 text-amber-700">Yasal liman harçlarının kâr eklenmiş ticari kalemlere dönüştürülmesi.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="px-4 py-3 font-semibold text-[#121417]">Fatura Ödeme</td>
+                                <td class="px-4 py-3">Gemi Üstünde: İkmal Subayı tarafından nakit/çek ödemesi</td>
+                                <td class="px-4 py-3">Gemi Dışında: HSPortal ve FLC'ler üzerinden elektronik denetim</td>
+                                <td class="px-4 py-3 text-amber-700">Güverte operasyonel doğrulaması ile uzaktan masa başı denetim kopukluğu.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="px-4 py-3 font-semibold text-[#121417]">Yakıt İkmalı</td>
+                                <td class="px-4 py-3">HSP üzerinden maliyet artı kâr esasına göre ikmal</td>
+                                <td class="px-4 py-3">DLA Energy SEA Card® sözleşmeleri üzerinden doğrudan yürütme</td>
+                                <td class="px-4 py-3 text-amber-700">HSP'nin dolaylı yakıt koordinasyon ve sürrastarya (demurrage) ek giderleri.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="px-4 py-3 font-semibold text-[#121417]">Acentelik İlliyeti</td>
+                                <td class="px-4 py-3">Gemi acentesi olarak gayri resmi kabul</td>
+                                <td class="px-4 py-3">Katı FAR bağımsız yüklenici statüsü; acentelik kesin reddi</td>
+                                <td class="px-4 py-3 text-amber-700">Hukuki illiyet yokluğu sebebiyle liman otoriteleriyle gölge acentelik ilişkisi.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Structured HTML Diagram: Privity of Contract Paradox (No SVG) -->
+            <div class="bg-[#1E3A5F] text-white rounded-xl p-6 shadow-md space-y-4">
+                <h3 class="text-lg font-bold text-amber-400 flex items-center space-x-2">
+                    <span>⚖️</span>
+                    <span>Sözleşmesel İlliyet (Privity) ve Liman Acenteliği Paradoksu</span>
+                </h3>
+                <p class="text-xs text-slate-300"><em>MLS-Multinational Logistic Services v. United States</em> (CoFC No. 18-998C) davasında tespit edilen operasyonel tıkanıklık.</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 text-center text-xs">
+                    <!-- Step 1 -->
+                    <div class="bg-slate-800 p-4 rounded-lg border border-slate-700 flex flex-col justify-between space-y-3">
+                        <div class="font-bold text-slate-200 text-sm">1. NAVSUP Şartnamesi</div>
+                        <div class="p-2 bg-[#1E3A5F] rounded text-slate-300">
+                            Sözleşme maddesi, HSP'nin kesinlikle <strong>Bağımsız Yüklenici</strong> olduğunu ve ABD Donanmasını temsil yetkisinin (Acentelik) bulunmadığını belirtir.
+                        </div>
+                        <span class="inline-block px-2 py-1 bg-slate-700 text-slate-400 rounded">FAR Maddesi 52.212-4</span>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="bg-slate-800 p-4 rounded-lg border border-amber-500/50 flex flex-col justify-between space-y-3">
+                        <div class="font-bold text-amber-400 text-sm">2. Yabancı Liman Kanunları</div>
+                        <div class="p-2 bg-[#1E3A5F] rounded text-slate-300">
+                            Yabancı Liman Mevzuatları (Örn: DP World, SBMA), demirleme emirlerinin müteselsil sorumlu yetkili bir <strong>Genel Acente</strong> tarafından imzalanmasını şart koşar.
+                        </div>
+                        <span class="inline-block px-2 py-1 bg-amber-900/60 text-amber-300 rounded">Hukuki Operasyonel Tıkanma</span>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="bg-slate-800 p-4 rounded-lg border border-red-500/50 flex flex-col justify-between space-y-3">
+                        <div class="font-bold text-red-400 text-sm">3. Finansal Kayıp Sonucu</div>
+                        <div class="p-2 bg-[#1E3A5F] rounded text-slate-300">
+                            HSP özel ticari firma olarak imza atar, yerel KDV/vergileri öder ve bunları Donanmaya <strong>Götürü Sabit Fiyatlı Görev Emri</strong> kalemleri altında fatura eder.
+                        </div>
+                        <span class="inline-block px-2 py-1 bg-red-900/60 text-red-300 rounded">SOFA Vergi Muafiyeti Geçersiz</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: FX DISCREPANCY & ARBITRAGE CALCULATOR -->
+        <section id="fx-arbitrage" class="space-y-6">
+            <div class="border-l-4 border-amber-600 pl-4 py-1">
+                <h2 class="text-2xl sm:text-3xl font-bold text-[#121417]">Yabancı Para Dalgalanması (FCF) ve Arbitraj Simülatörü</h2>
+                <p class="text-sm text-slate-600 mt-1">10 U.S.C. § 2779 kapsamında DoD Muhasebe Bütçe Kuru ile ticari spot kurlar arasındaki ekonometrik fark hesabı.</p>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 space-y-4">
+                <p class="text-slate-700 leading-relaxed text-sm">
+                    Savunma Bakanlığı, kur riskini 970 milyon dolar ile sınırlandırılmış olan <strong>Savunma Yabancı Para Dalgalanmaları (FCFD)</strong> hesabı üzerinden yönetir. Sabit bütçe kurları ($E_{\text{bütçe}}$) uygulamadan 12 ila 18 ay önce sabitlenir. DoD'un türev araçlarla korunma (hedging) yapmama politikası sebebiyle yükleniciler, kötümser perakende kurlardan sunulan Ziyaret Öncesi Maliyet Tahminleri (PCE) ile ödeme tarihindeki bankalararası spot kurlar ($E_{\text{uygulama}}$) arasındaki zamansal gecikmeden yararlanarak arbitraj kârı elde etmektedir.
+                </p>
+                
+                <div class="p-4 bg-[#1E3A5F] text-slate-100 rounded-lg font-mono text-xs overflow-x-auto text-center">
+                    $$\Delta V_{\text{FCF}} = Q_{\text{FC}} \times \left( \frac{1}{E_{\text{bütçe}}} - \frac{1}{E_{\text{uygulama}}} \right)$$
+                </div>
+            </div>
+
+            <!-- Interactive FX Arbitrage Simulator -->
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 space-y-6">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-slate-200 pb-4 gap-4">
+                    <div>
+                        <h3 class="text-lg font-bold text-[#121417]">İnteraktif Döviz Bütçe Farkı ve Arbitraj Hesaplayıcı</h3>
+                        <p class="text-xs text-slate-500">Donanma O&M bütçe etkisini ve yüklenicilerin elde ettiği haksız kazancı simüle edin.</p>
+                    </div>
+                    <div class="flex space-x-2">
+                        <button onclick="loadPreset('EUR')" class="px-3 py-1 text-xs font-semibold bg-slate-100 hover:bg-slate-200 rounded text-slate-700 border border-slate-300">FY22 EUR (Souda)</button>
+                        <button onclick="loadPreset('AED')" class="px-3 py-1 text-xs font-semibold bg-slate-100 hover:bg-slate-200 rounded text-slate-700 border border-slate-300">FY23 AED (Cebel Ali)</button>
+                        <button onclick="loadPreset('PHP')" class="px-3 py-1 text-xs font-semibold bg-slate-100 hover:bg-slate-200 rounded text-slate-700 border border-slate-300">FY24 PHP (Subic)</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Controls -->
+                    <div class="space-y-4 md:col-span-1 bg-slate-50 p-4 rounded-lg border border-slate-200">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Yerel Para Birimi Harcaması ($Q_{\text{FC}}$)</label>
+                            <input type="number" id="inputQfc" value="25000000" class="w-full px-3 py-2 text-sm border border-slate-300 rounded focus:ring-amber-500 focus:border-amber-500">
+                            <span class="text-[10px] text-slate-500">Ödenen yerel para miktarı (Örn: Peso, Euro, Dirhem)</span>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">DoD Muhasebe Bütçe Kuru ($E_{\text{bütçe}}$)</label>
+                            <input type="number" step="0.0001" id="inputEbudget" value="52.5000" class="w-full px-3 py-2 text-sm border border-slate-300 rounded focus:ring-amber-500 focus:border-amber-500">
+                            <span class="text-[10px] text-slate-500">OUSD(C) tarafından sabitlenen kur (Yerel Para / USD)</span>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Uygulama Ticari Spot Kuru ($E_{\text{uygulama}}$)</label>
+                            <input type="number" step="0.0001" id="inputEexec" value="56.8500" class="w-full px-3 py-2 text-sm border border-slate-300 rounded focus:ring-amber-500 focus:border-amber-500">
+                            <span class="text-[10px] text-slate-500">Ödeme tarihindeki bankalararası spot kur (Yerel Para / USD)</span>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Yüklenici PCE Turist Spread Marjı (%)</label>
+                            <input type="range" min="0" max="8" step="0.5" id="inputMarkup" value="3.5" class="w-full accent-amber-600">
+                            <div class="flex justify-between text-[11px] text-slate-600 mt-1">
+                                <span>%0 (Bankalararası)</span>
+                                <span id="markupVal" class="font-bold text-amber-700">%3.5</span>
+                                <span>%8 (Kötümser)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Calculated Output Display -->
+                    <div class="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="bg-[#1E3A5F] text-white p-5 rounded-lg flex flex-col justify-between">
+                            <div>
+                                <span class="text-xs uppercase font-mono text-slate-400">DoD Bütçe Tahsisi (Yükümlülük)</span>
+                                <div id="displayBudgetObligation" class="text-2xl font-bold mt-1 text-slate-100">$476,190</div>
+                                <p class="text-xs text-slate-400 mt-2">Bütçe kuru kullanılarak Donanma O&M hesabına kaydedilen tutar.</p>
+                            </div>
+                            <div class="border-t border-slate-800 pt-3 mt-3">
+                                <span class="text-xs text-slate-400">Gerçekleşen Harcama:</span>
+                                <span id="displayActualOutlay" class="font-bold text-sm text-slate-200 float-right">$439,754</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-amber-50 border border-amber-200 p-5 rounded-lg flex flex-col justify-between">
+                            <div>
+                                <span class="text-xs uppercase font-mono text-amber-800 font-semibold">Net FCF Fark Kazancı / Kaybı</span>
+                                <div id="displayFcfVariance" class="text-2xl font-bold mt-1 text-amber-700">+$36,436</div>
+                                <p class="text-xs text-amber-800 mt-2">FCFD rezerv hesabına aktarılan bütçe fazlası (veya finanse edilen açık).</p>
+                            </div>
+                            <div class="border-t border-amber-200 pt-3 mt-3">
+                                <span class="text-xs text-amber-900 font-medium">Fark Yüzdesi:</span>
+                                <span id="displayVariancePct" class="font-bold text-sm text-amber-800 float-right">+%8.29</span>
+                            </div>
+                        </div>
+
+                        <div class="sm:col-span-2 bg-slate-100 border border-slate-200 p-5 rounded-lg space-y-3">
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm font-bold text-slate-800">Tahmini Yüklenici Arbitraj Kârı:</span>
+                                <span id="displayContractorRent" class="text-xl font-bold text-red-600">$15,391</span>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Yüklenici, Ziyaret Öncesi Maliyet Tahminlerini (PCE) yüksek perakende döviz kurlarından sabitleyip yerel alt yüklenicilere spot kurlardan ödeme yaparak götürü sabit fiyat kalemleri üzerinden denetlenmeyen ek kâr marjı elde etmektedir.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: ECONOMETRIC CSG EVENT STUDY -->
+        <section id="event-study" class="space-y-6">
+            <div class="border-l-4 border-slate-800 pl-4 py-1">
+                <h2 class="text-2xl sm:text-3xl font-bold text-[#121417]">Ekonometrik Olay Çalışması: Piyasa Mikro Yapısı</h2>
+                <p class="text-sm text-slate-600 mt-1">Uçak Gemisi Taarruz Grubu (CSG) varışının ($t=0$) ev sahibi ülke alış-satış farkı (bid-ask spread) ve GARCH volatilitesine etkisi.</p>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 space-y-4">
+                <p class="text-slate-700 leading-relaxed text-sm">
+                    Bir Uçak Gemisi Taarruz Grubu liman ziyareti, 4 ila 6 günlük bir sürede ($t \in [0, +4]$) yerel ticari ekosisteme <strong>4.5 milyon $ ile 10 milyon $</strong> arasında doğrudan sıcak para girdisi sağlar. 31 günlük operasyonel penceredeki ($t \in [-15, +15]$) regresyon analizleri, ev sahibi ülkenin kur rejimine bağlı olarak belirgin piyasa mikro yapı sapmalarını ortaya koymaktadır.
+                </p>
+            </div>
+
+            <!-- Hub Selector & Chart Container -->
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 space-y-6">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                    <div>
+                        <h3 class="text-lg font-bold text-[#121417]">Liman Ziyaretleri Etrafında Yerel Döviz Marj Sıçramaları</h3>
+                        <p class="text-xs text-slate-500">Bankalararası ve perakende alış-satış farklarını (baz puan) karşılaştırmak için liman merkezini değiştirin.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button id="btnSouda" onclick="updateEventStudyChart('souda')" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-[#1E3A5F] text-white shadow-sm">Souda Körfezi (EUR)</button>
+                        <button id="btnJebel" onclick="updateEventStudyChart('jebel')" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-300">Cebel Ali (AED)</button>
+                        <button id="btnSubic" onclick="updateEventStudyChart('subic')" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-300">Subic Körfezi (PHP)</button>
+                    </div>
+                </div>
+
+                <!-- Responsive Chart Wrapper adhering to rules -->
+                <div class="chart-container">
+                    <canvas id="eventStudyChart"></canvas>
+                </div>
+
+                <!-- Hub Econometric Summary Box -->
+                <div id="hubSummaryBox" class="bg-slate-50 border border-slate-200 rounded-lg p-4 space-y-2 text-xs sm:text-sm">
+                    <!-- Dynamically populated via JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: SOFA MATRIX & TREATY COMPLIANCE -->
+        <section id="sofa-matrix" class="space-y-6">
+            <div class="border-l-4 border-amber-600 pl-4 py-1">
+                <h2 class="text-2xl sm:text-3xl font-bold text-[#121417]">Kuvvetlerin Statüsü Anlaşması (SOFA) Uyum Analizi</h2>
+                <p class="text-sm text-slate-600 mt-1">Uluslararası antlaşma muafiyetleri ile ticari liman tarifelerinin yansıtılması arasındaki karşılaştırma.</p>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 space-y-4">
+                <p class="text-slate-700 leading-relaxed text-sm">
+                    Uluslararası kamu hukukuna göre egemen savaş gemileri yerel belediye vergilerinden, tonaj harçlarından ve gümrük vergilerinden muaftır; yalnızca doğrudan <em>"talep edilen ve alınan hizmetlerden"</em> sorumludur. Ancak NAVSUP sözleşmelerinin HSP'leri acente olmayan bağımsız yükleniciler olarak sınıflandırması nedeniyle, ev sahibi ülke liman işletmelerinin uyguladığı KDV, çevre harçları ve belediye vergileri HSP'ler tarafından ödenmekte ve sabit görev emri kalemleri içinde Donanmaya yansıtılmaktadır.
+                </p>
+            </div>
+
+            <!-- Treaty Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Souda Bay -->
+                <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-5 space-y-4 hover:border-slate-400 transition flex flex-col justify-between">
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs font-mono px-2 py-0.5 bg-slate-100 text-slate-700 rounded border border-slate-300">ALTINCI FİLO</span>
+                            <span class="text-xs font-bold text-slate-500">EUR / USD</span>
+                        </div>
+                        <h3 class="text-base font-bold text-[#121417]">Souda Körfezi, Girit (Yunanistan)</h3>
+                        <div class="text-xs text-slate-600 space-y-1">
+                            <p><strong>Antlaşma:</strong> NATO SOFA (1951); ABD-Yunanistan MDCA</p>
+                            <p><strong>Gümrük Standartı:</strong> NATO Form 302 Muafiyeti</p>
+                        </div>
+                        <p class="text-xs text-slate-700 border-t border-slate-100 pt-3">
+                            <strong>Antlaşma Maddesi:</strong> Madde XI/4, askeri güçleri iç tüketim vergileri ve liman harçlarından muaf tutar.
+                        </p>
+                    </div>
+                    <div class="bg-red-50 border border-red-200 p-3 rounded text-[11px] text-red-800 space-y-1 mt-4">
+                        <span class="font-bold">By-pass Yolu:</span> Yunan liman otoriteleri standart AB KDV'sini bağımsız HSP'lere yansıtır, HSP'ler de bunu Donanma görev emirlerine ekler.
+                    </div>
+                </div>
+
+                <!-- Jebel Ali -->
+                <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-5 space-y-4 hover:border-slate-400 transition flex flex-col justify-between">
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs font-mono px-2 py-0.5 bg-slate-100 text-slate-700 rounded border border-slate-300">BEŞİNCİ FİLO</span>
+                            <span class="text-xs font-bold text-slate-500">AED / USD</span>
+                        </div>
+                        <h3 class="text-base font-bold text-[#121417]">Cebel Ali, Dubai (BAE)</h3>
+                        <div class="text-xs text-slate-600 space-y-1">
+                            <p><strong>Antlaşma:</strong> ABD-BAE Savunma İşbirliği Anlaşması</p>
+                            <p><strong>Gümrük Standartı:</strong> DAO Diplomatik Muafiyet</p>
+                        </div>
+                        <p class="text-xs text-slate-700 border-t border-slate-100 pt-3">
+                            <strong>Antlaşma Maddesi:</strong> İkili DCA anlaşması liman ve demirleme ücretlerinden tam muafiyet sağlar.
+                        </p>
+                    </div>
+                    <div class="bg-red-50 border border-red-200 p-3 rounded text-[11px] text-red-800 space-y-1 mt-4">
+                        <span class="font-bold">By-pass Yolu:</span> DP World Ticari Tarifeleri, kanal tarama ve güvenlik maliyetlerini yüklenici faturalarına zorunlu kalem olarak ekler.
+                    </div>
+                </div>
+
+                <!-- Subic Bay -->
+                <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-5 space-y-4 hover:border-slate-400 transition flex flex-col justify-between">
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs font-mono px-2 py-0.5 bg-slate-100 text-slate-700 rounded border border-slate-300">YEDİNCİ FİLO</span>
+                            <span class="text-xs font-bold text-slate-500">PHP / USD</span>
+                        </div>
+                        <h3 class="text-base font-bold text-[#121417]">Subic Körfezi (Filipinler)</h3>
+                        <div class="text-xs text-slate-600 space-y-1">
+                            <p><strong>Antlaşma:</strong> ABD-Filipinler VFA (1998) & EDCA</p>
+                            <p><strong>Gümrük Standartı:</strong> VFA Madde VII Muafiyetleri</p>
+                        </div>
+                        <p class="text-xs text-slate-700 border-t border-slate-100 pt-3">
+                            <strong>Antlaşma Maddesi:</strong> Madde VIII seyrüsefer ve liman yanaşma ücretlerini açıkça kaldırır.
+                        </p>
+                    </div>
+                    <div class="bg-red-50 border border-red-200 p-3 rounded text-[11px] text-red-800 space-y-1 mt-4">
+                        <span class="font-bold">By-pass Yolu:</span> Subic Bay Liman Otoritesi (SBMA), belediye rıhtım ve tonaj vergilerini HSP'lerden tahsil eder, HSP'ler de bunu Donanmaya faturalandırır.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 6: FORENSIC AUDIT SYNTHESIS & INTERNAL CONTROLS -->
+        <section id="controls" class="space-y-6 mb-12">
+            <div class="border-l-4 border-slate-800 pl-4 py-1">
+                <h2 class="text-2xl sm:text-3xl font-bold text-[#121417]">Adli Denetim Sentezi ve İç Kontroller</h2>
+                <p class="text-sm text-slate-600 mt-1">FAR, DoD FMR ve İstatistiksel Kanıt Seviye-1 kanıt standartlarına uygun tavsiye edilen iç kontroller.</p>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 space-y-4">
+                <p class="text-slate-700 leading-relaxed text-sm">
+                    Sistemik finansal kayıpları ortadan kaldırmak için NAVSUP, DFAS ve Dışişleri Bakanlığı yapısal iç kontrolleri hayata geçirmelidir. Bu tedbirler; görev emri fiyatlandırmasını yeniden yapılandırarak, sınırlı kanuni acentelik yetkisi tanıyarak ve döviz işlemlerini güncelleyerek arbitraj fırsatlarını ortadan kaldırmayı hedefler.
+                </p>
+            </div>
+
+            <!-- Control Recommendations Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Control 1 -->
+                <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-3">
+                    <div class="flex justify-between items-start">
+                        <span class="text-xs font-bold px-2.5 py-1 bg-amber-100 text-amber-800 rounded-full">ÖNERİ 1</span>
+                        <span class="text-xs font-mono text-slate-500">FAR 16.301-1</span>
+                    </div>
+                    <h3 class="text-base font-bold text-[#121417]">Liman Tarifelerinin Sabit Fiyat Kapsamından Çıkarılması</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Tüm yerel liman harçları, römorkör ve kılavuzluk ücretleri götürü sabit fiyatlı görev emirlerinden çıkarılmalıdır. Bu kalemler <strong>kâr marjı içermeyen geçici maliyet iadeli (cost-reimbursement) CLIN</strong> kalemlerine dönüştürülmeli ve orijinal belediye makbuzları zorunlu kılınmalıdır.
+                    </p>
+                </div>
+
+                <!-- Control 2 -->
+                <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-3">
+                    <div class="flex justify-between items-start">
+                        <span class="text-xs font-bold px-2.5 py-1 bg-amber-100 text-amber-800 rounded-full">ÖNERİ 2</span>
+                        <span class="text-xs font-mono text-slate-500">FAR Acentelik Yetkisi</span>
+                    </div>
+                    <h3 class="text-base font-bold text-[#121417]">Sınırlı Kanuni Liman Acenteliği Statüsünün Tanınması</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        NAVSUP ihale yetkilileri, yüklenici HSP'lere sadece liman hizmetlerini bağlamak üzere <strong>sınırlı kanuni acentelik yetkisi</strong> vermelidir. Bu yetki, yerel makamlara karşı SOFA vergi muafiyetlerinin doğrudan ileri sürülebilmesini sağlayacaktır.
+                    </p>
+                </div>
+
+                <!-- Control 3 -->
+                <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-3">
+                    <div class="flex justify-between items-start">
+                        <span class="text-xs font-bold px-2.5 py-1 bg-amber-100 text-amber-800 rounded-full">ÖNERİ 3</span>
+                        <span class="text-xs font-mono text-slate-500">DoD FMR Cilt 11A</span>
+                    </div>
+                    <h3 class="text-base font-bold text-[#121417]">HSPortal Sisteminde Dinamik Bankalararası Kur Referansı</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        HSPortal yazılımı, yüklenicilerin PCE tahminlerinde sunduğu yüksek döviz kurlarını otomatik reddedecek şekilde güncellenmelidir. Ödeme tarihindeki bağımsız <strong>WM/Refinitiv Londra 16:00 spot kuru</strong> referans alınmalıdır.
+                    </p>
+                </div>
+
+                <!-- Control 4 -->
+                <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-3">
+                    <div class="flex justify-between items-start">
+                        <span class="text-xs font-bold px-2.5 py-1 bg-amber-100 text-amber-800 rounded-full">ÖNERİ 4</span>
+                        <span class="text-xs font-mono text-slate-500">31 U.S.C. § 3729</span>
+                    </div>
+                    <h3 class="text-base font-bold text-[#121417]">DAO Taahhüt Öncesi Vergi Muafiyet Protokolü</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        FLC ihale yetkilileri ile Savunma Ataşeliği (DAO) arasında liman ziyareti öncesi doğrulama zorunlu kılınmalıdır. DAO her ziyaret için onaylı bir <strong>Tarife Muafiyet Matrisi</strong> yayınlamalı; usulsüz ücret talepleri derhal Adalet Bakanlığına bildirilmelidir.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#1E3A5F] text-slate-400 py-6 border-t border-slate-800 text-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div>
+                <p class="font-bold text-slate-300">ABD Donanması İkmal ve Döviz Adli Denetim Platformu</p>
+                <p class="text-slate-500 mt-0.5">İstatistiksel Kanıt Seviye-1 Kanıt Standartları ve DoD FMR Esaslarına Göre Derlenmiştir.</p>
+            </div>
+            <div class="text-slate-500 font-mono">
+                GAO-18-477 | FAR 16.505 | 10 U.S.C. § 2779
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // --- MOBILE MENU TOGGLE ---
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        });
+
+        // --- SECTION 3: FX ARBITRAGE SIMULATOR LOGIC ---
+        const inputQfc = document.getElementById('inputQfc');
+        const inputEbudget = document.getElementById('inputEbudget');
+        const inputEexec = document.getElementById('inputEexec');
+        const inputMarkup = document.getElementById('inputMarkup');
+        const markupVal = document.getElementById('markupVal');
+
+        const displayBudgetObligation = document.getElementById('displayBudgetObligation');
+        const displayActualOutlay = document.getElementById('displayActualOutlay');
+        const displayFcfVariance = document.getElementById('displayFcfVariance');
+        const displayVariancePct = document.getElementById('displayVariancePct');
+        const displayContractorRent = document.getElementById('displayContractorRent');
+
+        function formatUSD(num) {
+            return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(num);
+        }
+
+        function calculateFX() {
+            const Qfc = parseFloat(inputQfc.value) || 0;
+            const Ebudget = parseFloat(inputEbudget.value) || 1;
+            const Eexec = parseFloat(inputEexec.value) || 1;
+            const markup = parseFloat(inputMarkup.value) || 0;
+
+            markupVal.textContent = '%' + markup.toFixed(1);
+
+            const budgetObligation = Qfc / Ebudget;
+            const actualOutlay = Qfc / Eexec;
+            const variance = budgetObligation - actualOutlay;
+            const variancePct = ((Eexec - Ebudget) / Ebudget) * 100;
+
+            const Epce = Eexec * (1 - (markup / 100));
+            const contractorClaimUsd = Qfc / Epce;
+            const contractorActualCostUsd = Qfc / Eexec;
+            const contractorRent = Math.max(0, contractorClaimUsd - contractorActualCostUsd);
+
+            displayBudgetObligation.textContent = formatUSD(budgetObligation);
+            displayActualOutlay.textContent = formatUSD(actualOutlay);
+
+            if (variance >= 0) {
+                displayFcfVariance.textContent = '+' + formatUSD(variance);
+                displayFcfVariance.className = 'text-2xl font-bold mt-1 text-emerald-600';
+                displayVariancePct.textContent = '+%' + variancePct.toFixed(2) + ' (USD Kazancı)';
+                displayVariancePct.className = 'font-bold text-sm text-emerald-700 float-right';
+            } else {
+                displayFcfVariance.textContent = formatUSD(variance);
+                displayFcfVariance.className = 'text-2xl font-bold mt-1 text-red-600';
+                displayVariancePct.textContent = '%' + variancePct.toFixed(2) + ' (USD Kaybı)';
+                displayVariancePct.className = 'font-bold text-sm text-red-700 float-right';
+            }
+
+            displayContractorRent.textContent = formatUSD(contractorRent);
+        }
+
+        [inputQfc, inputEbudget, inputEexec, inputMarkup].forEach(el => el.addEventListener('input', calculateFX));
+
+        function loadPreset(preset) {
+            if (preset === 'EUR') {
+                inputQfc.value = 8500000;
+                inputEbudget.value = 0.8452;
+                inputEexec.value = 0.9520;
+                inputMarkup.value = 2.5;
+            } else if (preset === 'AED') {
+                inputQfc.value = 18000000;
+                inputEbudget.value = 3.6725;
+                inputEexec.value = 3.6730;
+                inputMarkup.value = 2.0;
+            } else if (preset === 'PHP') {
+                inputQfc.value = 250000000;
+                inputEbudget.value = 52.5000;
+                inputEexec.value = 56.8500;
+                inputMarkup.value = 4.0;
+            }
+            calculateFX();
+        }
+
+        // --- SECTION 4: ECONOMETRIC EVENT STUDY CHART.JS LOGIC ---
+        const eventStudyData = {
+            souda: {
+                title: "Souda Körfezi, Yunanistan (EUR / USD) - Serbest Dalgalı Kur Rejimi",
+                labels: Array.from({length: 31}, (_, i) => `${i - 15}. Gün`),
+                spread: [12, 11, 13, 12, 12, 13, 12, 11, 12, 13, 14, 25, 110, 195, 188, 175, 140, 45, 15, 12, 13, 12, 11, 12, 13, 12, 11, 12, 13, 12, 11],
+                volatility: [0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.0012, 0.0012, 0.0012, 0.0012, 0.0011, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001],
+                summaryHTML: `
+                    <div class="font-bold text-[#121417] border-b border-slate-200 pb-1 mb-2">Ekonometrik Bulgular: Souda Körfezi (EUR / USD)</div>
+                    <p class="text-slate-700"><strong>Bankalararası Etki:</strong> Yüksek Euro Bölgesi likiditesi nedeniyle spot kur üzerindeki etki anlamsızdır ($\delta_1 = 0.0012, p = 0.872$).</p>
+                    <p class="text-slate-700"><strong>Perakende OTC Sapması:</strong> Liman ziyareti pencerelerinde ($t \in [0, +4]$) perakende nakit alış-satış marjlarında şiddetli genişleme yaşanmaktadır ($\Delta S_{\text{perakende}} = +185.40 \text{ bps}, p < 0.001$).</p>
+                    <p class="text-slate-700"><strong>Arbitraj Vektörü:</strong> HSP'ler, Chania bölgesindeki nakit darlığını gerekçe göstererek PCE oranlarını yüksek tutmakta, ancak ödemeleri Frankfurt bankalararası kanalları üzerinden $< 1 \text{ bps}$ marjla yapmaktadır.</p>
+                `
+            },
+            jebel: {
+                title: "Cebel Ali, BAE (AED / USD) - Sabit Kur Rejimi",
+                labels: Array.from({length: 31}, (_, i) => `${i - 15}. Gün`),
+                spread: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 5, 12, 15, 14, 12, 8, 4, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2],
+                volatility: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+                summaryHTML: `
+                    <div class="font-bold text-[#121417] border-b border-slate-200 pb-1 mb-2">Ekonometrik Bulgular: Cebel Ali (AED / USD)</div>
+                    <p class="text-slate-700"><strong>Bankalararası Etki:</strong> BAE Merkez Bankası sabitlemesi ($\text{AED } 3.6725 = \$1.00$) sebebiyle sıfır nominal spot oynaklık ($\sigma^2 \to 0$).</p>
+                    <p class="text-slate-700"><strong>İşletme Sermayesi Sürtünmesi:</strong> Teslimatsız Vadeli İşlemlerde (NDF) kısa vadeli likidite sıkışmaları görülür.</p>
+                    <p class="text-slate-700"><strong>Arbitraj Vektörü:</strong> Spot kur oynaklığından faydalanamayan HSP'ler, DP World tarifelerini ayrıştırarak faturalara %1.5–%3.0 arasında "Dirhem takas ek ücreti" eklemektedir.</p>
+                `
+            },
+            subic: {
+                title: "Subic Körfezi, Filipinler (PHP / USD) - Yönetilen Dalgalı Kur Rejimi",
+                labels: Array.from({length: 31}, (_, i) => `${i - 15}. Gün`),
+                spread: [22, 20, 24, 21, 23, 22, 25, 24, 22, 23, 35, 95, 185, 235, 220, 195, 150, 65, 30, 25, 22, 23, 21, 24, 22, 23, 21, 22, 24, 22, 21],
+                volatility: [0.008, 0.009, 0.008, 0.008, 0.009, 0.008, 0.008, 0.009, 0.008, 0.009, 0.015, 0.035, 0.048, 0.052, 0.049, 0.045, 0.032, 0.018, 0.011, 0.009, 0.008, 0.008, 0.009, 0.008, 0.008, 0.009, 0.008, 0.008, 0.009, 0.008, 0.008],
+                summaryHTML: `
+                    <div class="font-bold text-[#121417] border-b border-slate-200 pb-1 mb-2">Ekonometrik Bulgular: Subic Körfezi (PHP / USD)</div>
+                    <p class="text-slate-700"><strong>Gerçekleşen Volatilitenin Sıçraması:</strong> GARCH(1,1) volatilite katsayısı anlamlı şekilde artış gösterir ($\delta_1 = 0.0482, p < 0.01$).</p>
+                    <p class="text-slate-700"><strong>Alış-Satış Marjı Genişlemesi:</strong> Yerel ticari banka ve perakende marjları USD likiditesinin çekilmesiyle $+210.80 \text{ bps}$ ($p < 0.001$) sıçrar.</p>
+                    <p class="text-slate-700"><strong>Arbitraj Vektörü:</strong> HSP'ler bölgesel likidite sıkıntısını belge göstererek NAVSUP FLC Yokosuka'ya yüksek kurlu PCE sunmakta ve kârını sabitlemektedir.</p>
+                `
+            }
+        };
+
+        let eventChart = null;
+
+        function initChart() {
+            const ctx = document.getElementById('eventStudyChart').getContext('2d');
+            eventChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: eventStudyData.souda.labels,
+                    datasets: [
+                        {
+                            label: 'Yerel Perakende Alış-Satış Marjı (bps)',
+                            data: eventStudyData.souda.spread,
+                            borderColor: '#d97706',
+                            backgroundColor: 'rgba(217, 119, 6, 0.1)',
+                            borderWidth: 2,
+                            fill: true,
+                            tension: 0.3,
+                            yAxisID: 'y'
+                        },
+                        {
+                            label: 'GARCH Gerçekleşen Volatilite',
+                            data: eventStudyData.souda.volatility,
+                            borderColor: '#0f172a',
+                            borderWidth: 2,
+                            borderDash: [4, 4],
+                            fill: false,
+                            tension: 0.3,
+                            yAxisID: 'y1'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: {
+                        mode: 'index',
+                        intersect: false,
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                font: { size: 11, family: 'sans-serif' }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                title: (items) => `CSG Olay Penceresi: ${items[0].label}`,
+                                label: (context) => {
+                                    if (context.datasetIndex === 0) {
+                                        return ` Marj: ${context.parsed.y} bps`;
+                                    }
+                                    return ` GARCH Volatilitesi: ${context.parsed.y.toFixed(4)}`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: { display: false },
+                            ticks: { font: { size: 10 } }
+                        },
+                        y: {
+                            type: 'linear',
+                            display: true,
+                            position: 'left',
+                            title: { display: true, text: 'Alış-Satış Marjı (Baz Puan)', font: { size: 11 } },
+                            ticks: { font: { size: 10 } }
+                        },
+                        y1: {
+                            type: 'linear',
+                            display: true,
+                            position: 'right',
+                            grid: { drawOnChartArea: false },
+                            title: { display: true, text: 'Gerçekleşen Volatilite', font: { size: 11 } },
+                            ticks: { font: { size: 10 } }
+                        }
+                    }
+                }
+            });
+
+            document.getElementById('hubSummaryBox').innerHTML = eventStudyData.souda.summaryHTML;
+        }
+
+        function updateEventStudyChart(hubKey) {
+            const data = eventStudyData[hubKey];
+            if (!data || !eventChart) return;
+
+            ['btnSouda', 'btnJebel', 'btnSubic'].forEach(id => {
+                const btn = document.getElementById(id);
+                btn.className = "px-3 py-1.5 text-xs font-bold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-300";
+            });
+
+            if (hubKey === 'souda') document.getElementById('btnSouda').className = "px-3 py-1.5 text-xs font-bold rounded-lg bg-[#1E3A5F] text-white shadow-sm";
+            if (hubKey === 'jebel') document.getElementById('btnJebel').className = "px-3 py-1.5 text-xs font-bold rounded-lg bg-[#1E3A5F] text-white shadow-sm";
+            if (hubKey === 'subic') document.getElementById('btnSubic').className = "px-3 py-1.5 text-xs font-bold rounded-lg bg-[#1E3A5F] text-white shadow-sm";
+
+            eventChart.data.datasets[0].data = data.spread;
+            eventChart.data.datasets[1].data = data.volatility;
+            eventChart.update();
+
+            document.getElementById('hubSummaryBox').innerHTML = data.summaryHTML;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            calculateFX();
+            initChart();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jeofinansal Harp, Bilişsel Harekât ve Asimetrik Fayda Denetim Portalı</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* Chart Container Dimensions & Responsiveness */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 330px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 370px;
+            }
+        }
+        
+        /* Custom UI Styles */
+        .tab-btn.active {
+            border-bottom: 3px solid #2563eb;
+            color: #1e40af;
+            font-weight: 700;
+            background-color: #eff6ff;
+        }
+        
+        input[type=range] {
+            accent-color: #2563eb;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 6px;
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-[#121417] font-sans antialiased min-h-screen flex flex-col">
+
+<!-- Chosen Palette: Slate & Warm Amber with Emerald/Red Asymmetric Indicators (Slate 900, Blue 700, Emerald 600 for Gains, Red 600 for Losses) -->
+<!-- Application Structure Plan: The portal is built around 8 interactive tabs focused on answering 'WHO BENEFITS' (Kim Fayda Sağlıyor?). 1) Overview & Geofinancial Balance Sheet, 2) [NEW] Asymmetric Beneficiaries & Wealth Transfer Matrix (interactive perpetrator vs victim vs gain analysis), 3) Sovereign State Profiles & Gain Mechanisms, 4) Mathematical & Neuroeconomic Calculators (simulating attack payoffs), 5) Forensic Case Autopsies (with explicit 'Who Benefited' breakdowns), 6) Systemic Vulnerability Matrix & Defensive Shields, 7) Legal Evidence Inventory, 8) Strategic Policy Recommendations. -->
+<!-- Visualization & Content Choices: 1. Chart.js Bar Chart for Geopolitical Asymmetric Gains ($ Value & Market Share Transferred). 2. Chart.js Radar Chart for Decision Dynamics. 3. Chart.js Risk Bar Chart for Sovereign Vulnerability. 4. Interactive Beneficiary Matrix Selector & Live Asymmetric War Game Simulator (calculates exact winner/loser pay-offs based on attack parameters). 5. Dynamic Search/Filter tables for 21 States and 22 Legal Evidences. Confirming NO SVG elements and NO Mermaid JS used. All visuals rely on Tailwind, Canvas, and pure Vanilla JS. -->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <!-- Header Section -->
+    <header class="bg-[#1E3A5F] text-white border-b border-slate-800 sticky top-0 z-50 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div>
+                    <div class="flex items-center space-x-2">
+                        <span class="inline-block w-3 h-3 bg-emerald-500 rounded-full animate-pulse"></span>
+                        <span class="text-xs font-mono tracking-widest text-slate-400 uppercase">ASİMETRİK SERVET & GÜÇ TRANSFERİ DENETİM PORTALI</span>
+                    </div>
+                    <h1 class="text-xl md:text-2xl font-bold tracking-tight text-slate-100">Küresel Jeofinansal Harp, Bilişsel Harekât ve Kazananlar/Kaybedenler Analizi</h1>
+                </div>
+                <div class="flex items-center space-x-3 text-xs text-slate-300">
+                    <span class="bg-slate-800 px-3 py-1.5 rounded-md border border-slate-700">Gizlilik: <strong>STRATEJİK DÜZEY</strong></span>
+                    <span class="bg-blue-900/60 text-blue-200 px-3 py-1.5 rounded-md border border-blue-700/50">Odak: <strong>ASİMETRİK KAZANÇ</strong></span>
+                </div>
+            </div>
+            
+            <!-- Main Navigation Tabs -->
+            <nav class="flex space-x-1 overflow-x-auto mt-4 pt-2 border-t border-slate-800 custom-scrollbar text-sm">
+                <button onclick="switchTab('tab-overview')" id="btn-tab-overview" class="tab-btn active px-4 py-2 rounded-t-lg transition whitespace-nowrap">Genel Bakış & Denge</button>
+                <button onclick="switchTab('tab-beneficiaries')" id="btn-tab-beneficiaries" class="tab-btn px-4 py-2 rounded-t-lg transition whitespace-nowrap bg-amber-500/10 text-amber-300 border-amber-500/30">🎯 Kim Fayda Sağlıyor? (Servet Transferi)</button>
+                <button onclick="switchTab('tab-doctrines')" id="btn-tab-doctrines" class="tab-btn px-4 py-2 rounded-t-lg transition whitespace-nowrap">Aktörler & Doktrinler</button>
+                <button onclick="switchTab('tab-models')" id="btn-tab-models" class="tab-btn px-4 py-2 rounded-t-lg transition whitespace-nowrap">Simülatör & Hesaplayıcılar</button>
+                <button onclick="switchTab('tab-cases')" id="btn-tab-cases" class="tab-btn px-4 py-2 rounded-t-lg transition whitespace-nowrap">Adli Vaka Otopsileri</button>
+                <button onclick="switchTab('tab-risk')" id="btn-tab-risk" class="tab-btn px-4 py-2 rounded-t-lg transition whitespace-nowrap">Risk Skoru & Savunma</button>
+                <button onclick="switchTab('tab-legal')" id="btn-tab-legal" class="tab-btn px-4 py-2 rounded-t-lg transition whitespace-nowrap">Adli Deliller</button>
+                <button onclick="switchTab('tab-policy')" id="btn-tab-policy" class="tab-btn px-4 py-2 rounded-t-lg transition whitespace-nowrap">Stratejik Politikalar</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- ==================== TAB 1: GENEL BAKIŞ & KAZANAN/KAYBEDEN DENGESİ ==================== -->
+        <section id="tab-overview" class="space-y-6">
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                <h2 class="text-xl font-bold text-slate-800 mb-3 flex items-center gap-2">
+                    <span class="bg-blue-600 text-white w-7 h-7 rounded-lg flex items-center justify-center text-sm font-mono">01</span>
+                    Jeofinansal Harp ve Bilişsel Harekâtta Asimetrik Çıkar Dengesi
+                </h2>
+                <p class="text-slate-600 leading-relaxed text-sm md:text-base mb-4">
+                    Modern jeofinansal taarruzlar veya bilişsel dezenformasyon dalgaları rastgele oluşmaz. Her yaptırım kararı, adli yargı müdahalesi (lawfare), borsa manipülasyonu ve rezerv dondurma operasyonu **doğrudan bir aktörün milyarlarca dolarlık serveti veya stratejik pazar payını el koymasıyla** sonuçlanır. Bu portal, yürütülen harekâtlardan **net fayda sağlayan hegemonik güçler, hedge fonlar ve çok uluslu konsorsiyumlar** ile **kayba uğrayan hedef egemen devletlerin** bilançosunu interaktif biçimde ortaya koymaktadır.
+                </p>
+
+                <!-- 4 Top Executive Stat Cards with Benefit Metrics -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mt-6">
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <div class="text-xs font-bold text-slate-500 uppercase">Tahmin Edilen Transfer Servet</div>
+                        <div class="text-2xl font-bold text-emerald-600 mt-1">$248.5 Milyar</div>
+                        <div class="text-xs text-slate-600 mt-1">Lawfare, el koyma & short operasyonları</div>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <div class="text-xs font-bold text-slate-500 uppercase">En Büyük Faydalanıcı Sektör</div>
+                        <div class="text-2xl font-bold text-blue-700 mt-1">ABD Enerji / Savunma</div>
+                        <div class="text-xs text-slate-600 mt-1">Alstom & Avrupa pazar payı transferi</div>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <div class="text-xs font-bold text-slate-500 uppercase">En Ağır Kayba Uğrayan Sektör</div>
+                        <div class="text-2xl font-bold text-red-600 mt-1">AB & Gelişen Pazarlar</div>
+                        <div class="text-xs text-slate-600 mt-1">Sanayisizleşme, sermaye kaçışı</div>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <div class="text-xs font-bold text-slate-500 uppercase">Kriz Yönetimi Başarı Payı</div>
+                        <div class="text-2xl font-bold text-indigo-700 mt-1">dlPFC %85 vs Amigdala %25</div>
+                        <div class="text-xs text-slate-600 mt-1">Soğukkanlı kararın getirdiği koruma</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Key Asymmetric Vectors Overview -->
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                <h3 class="text-lg font-bold text-slate-800 mb-4">Beş Operasyonel Eksen: KİM KAZANIYOR, KİM KAYBEDİYOR?</h3>
+                <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+                    <div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
+                        <span class="text-xs font-bold text-blue-600 uppercase font-mono">01. Bilişsel Harp</span>
+                        <h4 class="font-bold text-[#121417] text-sm mt-1 mb-2">Piyasa Panik Yönetimi</h4>
+                        <div class="text-xs space-y-1.5 text-slate-600">
+                            <p class="text-emerald-700 font-medium"><strong>Kazanan:</strong> Açığa satış yapan hedge fonlar, algoritma devleri.</p>
+                            <p class="text-red-700 font-medium"><strong>Kaybeden:</strong> Yerli küçük yatırımcı, ulusal borsa endeksleri.</p>
+                        </div>
+                    </div>
+                    <div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
+                        <span class="text-xs font-bold text-indigo-600 uppercase font-mono">02. Yargısal Silahlandırma</span>
+                        <h4 class="font-bold text-[#121417] text-sm mt-1 mb-2">Lawfare & FCPA Tutuklama</h4>
+                        <div class="text-xs space-y-1.5 text-slate-600">
+                            <p class="text-emerald-700 font-medium"><strong>Kazanan:</strong> Rakip hegemon şirketler (örn. GE), ABD Hazinesi.</p>
+                            <p class="text-red-700 font-medium"><strong>Kaybeden:</strong> Hedef ülkenin stratejik sanayi devleri (Alstom, Siemens).</p>
+                        </div>
+                    </div>
+                    <div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
+                        <span class="text-xs font-bold text-amber-600 uppercase font-mono">03. Finansal Destabilizasyon</span>
+                        <h4 class="font-bold text-[#121417] text-sm mt-1 mb-2">CHIPS/SWIFT & Yaptırım</h4>
+                        <div class="text-xs space-y-1.5 text-slate-600">
+                            <p class="text-emerald-700 font-medium"><strong>Kazanan:</strong> Wall Street muhabir bankaları, ABD Doları likiditesi.</p>
+                            <p class="text-red-700 font-medium"><strong>Kaybeden:</strong> Gelişmekte olan ülke bankaları, ticari finansman.</p>
+                        </div>
+                    </div>
+                    <div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
+                        <span class="text-xs font-bold text-emerald-600 uppercase font-mono">04. Kritik Tedarik Darboğazı</span>
+                        <h4 class="font-bold text-[#121417] text-sm mt-1 mb-2">Litografi & Maden Kota</h4>
+                        <div class="text-xs space-y-1.5 text-slate-600">
+                            <p class="text-emerald-700 font-medium"><strong>Kazanan:</strong> Yerli monopol teknoloji sağlayıcıları (ASML, Çin madenleri).</p>
+                            <p class="text-red-700 font-medium"><strong>Kaybeden:</strong> İthalata bağımlı uç teknoloji üreticileri.</p>
+                        </div>
+                    </div>
+                    <div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
+                        <span class="text-xs font-bold text-red-600 uppercase font-mono">05. Nöroekonomik Felç</span>
+                        <h4 class="font-bold text-[#121417] text-sm mt-1 mb-2">Amigdala Karar Kaçırması</h4>
+                        <div class="text-xs space-y-1.5 text-slate-600">
+                            <p class="text-emerald-700 font-medium"><strong>Kazanan:</strong> Fırsatçı Akbaba Fonlar (Vulture Funds).</p>
+                            <p class="text-red-700 font-medium"><strong>Kaybeden:</strong> Karar vermekte geciken kamu maliyesi & Merkez Bankası.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 2: KİM FAYDA SAĞLIYOR? (SERVET TRANSFERİ MATRİSİ) ==================== -->
+        <section id="tab-beneficiaries" class="space-y-6 hidden">
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                <div class="border-b border-slate-200 pb-4 mb-4">
+                    <span class="bg-amber-100 text-amber-900 text-xs font-mono px-2.5 py-1 rounded font-bold uppercase">ÖZEL ANALİZ MODÜLÜ</span>
+                    <h2 class="text-xl font-bold text-slate-800 mt-2 flex items-center gap-2">
+                        <span class="bg-amber-600 text-white w-7 h-7 rounded-lg flex items-center justify-center text-sm font-mono">02</span>
+                        Jeofinansal ve Bilişsel Operasyonlarda Net Fayda & Servet Transferi Matrisi
+                    </h2>
+                    <p class="text-slate-600 text-xs md:text-base mt-1">
+                        Bu interaktif modül, raporda yer alan operasyon türlerini seçtiğinizde **kimin doğrudan nakit/hisse kaybettiğini**, **kimin bu kaynaktan stratejik pazar ve servet devşirdiğini** ayrıntılı olarak simüle eder.
+                    </p>
+                </div>
+
+                <!-- Attack Vector Interactive Switcher -->
+                <div class="mb-6">
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-2">İncelenecek Operasyonel Taarruz Vektörünü Seçiniz:</label>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2" id="beneficiary-vector-buttons">
+                        <!-- Populated dynamically by JS -->
+                    </div>
+                </div>
+
+                <!-- Interactive Beneficiary Breakdown Display Panel -->
+                <div id="beneficiary-display-panel" class="bg-slate-50 p-6 rounded-xl border border-slate-200">
+                    <!-- Dynamic Content Injected Here -->
+                </div>
+
+                <!-- Chart.js Visualization: Asymmetric Wealth Transfer Bar Chart -->
+                <div class="mt-8 border-t border-slate-200 pt-6">
+                    <h3 class="font-bold text-slate-800 mb-1">Vaka Bazlı Tahmini Servet ve Güç Transferi ($ Milyar / İndeks)</h3>
+                    <p class="text-xs text-slate-500 mb-4">Operasyonların sonucunda net kazanan tarafa aktarılan finansal büyüklük ve pazar payı kontrolü.</p>
+                    <div class="chart-container">
+                        <canvas id="asymmetricGainsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 3: EGEMEN DEVLETLER & KAZANÇ DOKTRİNLERİ ==================== -->
+        <section id="tab-doctrines" class="space-y-6 hidden">
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-800 flex items-center gap-2">
+                            <span class="bg-blue-600 text-white w-7 h-7 rounded-lg flex items-center justify-center text-sm font-mono">03</span>
+                            Egemen Devletler, Kurumsal Envanter ve Fayda Stratejileri
+                        </h2>
+                        <p class="text-xs text-slate-500 mt-1">21 egemen aktörün bilişsel-finansal harp aygıtları ve bunların ürettiği stratejik avantajlar.</p>
+                    </div>
+                    <!-- Controls -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <input type="text" id="state-search" oninput="filterStates()" placeholder="Ülke veya Kurum Ara..." class="px-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 w-48">
+                        <select id="state-bloc-filter" onchange="filterStates()" class="px-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white">
+                            <option value="ALL">Tüm Jeopolitik Bloklar</option>
+                            <option value="Hegemonik">Küresel Hegemonik & Taarruz Güçleri</option>
+                            <option value="Avrupa">Avrupa & Doğu Kanadı Siperleri</option>
+                            <option value="Amerika-Finans">Amerika, İskandinavya & Finans Merkezleri</option>
+                            <option value="Körfez-Güney">Küresel Güney, Körfez & Hint-Pasifik</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Table Container -->
+                <div class="overflow-x-auto custom-scrollbar border border-slate-200 rounded-lg">
+                    <table class="w-full text-left text-xs text-slate-700">
+                        <thead class="bg-slate-100 text-slate-800 uppercase font-mono border-b border-slate-200">
+                            <tr>
+                                <th class="p-3">Devlet / Blok</th>
+                                <th class="p-3">Siber & Bilişsel Güç</th>
+                                <th class="p-3">Finansal / Yargısal Otorite</th>
+                                <th class="p-3">Temel Doktrin</th>
+                                <th class="p-3 text-emerald-800">Devletin Elde Ettiği Stratejik Fayda</th>
+                            </tr>
+                        </thead>
+                        <tbody id="states-table-body" class="divide-y divide-slate-200">
+                            <!-- Populated dynamically via JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 4: SİMÜLATÖR & HESAPLAYICILAR ==================== -->
+        <section id="tab-models" class="space-y-6 hidden">
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                <h2 class="text-xl font-bold text-slate-800 mb-2 flex items-center gap-2">
+                    <span class="bg-blue-600 text-white w-7 h-7 rounded-lg flex items-center justify-center text-sm font-mono">04</span>
+                    Ekonofiziksel & Nöroekonomik Canlı Taarruz ve Fayda Simülatörü
+                </h2>
+                <p class="text-xs text-slate-500 mb-6">Parametreleri değiştirerek manipülasyonun derinliğini ve taarruz eden tarafın elde ettiği asimetrik kazancı canlı hesaplayın.</p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Model 1: Refleksif Kontrol Hesaplayıcı -->
+                    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+                            <h3 class="font-bold text-slate-800">1. Refleksif Kontrol Karar Manipülasyonu</h3>
+                            <span class="font-mono text-xs bg-blue-100 text-blue-800 px-2 py-0.5 rounded">A = &alpha;&middot;B + &beta;&middot;(1-B)</span>
+                        </div>
+                        <p class="text-xs text-slate-600">Hasım karar alıcının (balkanlaştırılmış kamuoyu veya merkez bankası) manipülatörün istediği kararı verme olasılığı.</p>
+                        
+                        <div class="space-y-3 text-xs">
+                            <div>
+                                <div class="flex justify-between font-medium mb-1">
+                                    <span>Hedefin İçsel Uzlaşma / Etik Eğilimi (&alpha;):</span>
+                                    <span id="val-alpha" class="font-mono text-blue-600 font-bold">0.80</span>
+                                </div>
+                                <input type="range" id="range-alpha" min="0" max="1" step="0.05" value="0.80" oninput="updateReflexiveModel()" class="w-full">
+                            </div>
+                            <div>
+                                <div class="flex justify-between font-medium mb-1">
+                                    <span>Enjekte Edilen Dezenformatif Uyarı (B):</span>
+                                    <span id="val-B" class="font-mono text-blue-600 font-bold">0.90</span>
+                                </div>
+                                <input type="range" id="range-B" min="0" max="1" step="0.05" value="0.90" oninput="updateReflexiveModel()" class="w-full">
+                            </div>
+                        </div>
+
+                        <div class="p-3 bg-white rounded-lg border border-slate-200 flex justify-between items-center">
+                            <div>
+                                <div class="text-xs text-slate-500">Hesaplanan Karar Kilitlenme Derecesi (A):</div>
+                                <div id="res-reflexive-A" class="text-xl font-bold text-blue-700 font-mono">0.74</div>
+                            </div>
+                            <div id="res-reflexive-status" class="text-xs px-2.5 py-1 rounded-md font-medium bg-red-100 text-red-800">
+                                Yüksek Teslimiyet
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Model 2: Glosten-Milgrom Kotasyon Aralığı -->
+                    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+                            <h3 class="font-bold text-slate-800">2. Borsa Kotasyon Aralığı Sıkışması</h3>
+                            <span class="font-mono text-xs bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">S = 2&middot;[&Pi;&middot;(&mu; - &mu;0)] + &zeta;</span>
+                        </div>
+                        <p class="text-xs text-slate-600">Short-seller fısıltısı sonrası piyasa yapıcının zarardan kaçmak için alım-satım spread'ini genişleterek likiditeyi buharlaştırması.</p>
+                        
+                        <div class="space-y-3 text-xs">
+                            <div>
+                                <div class="flex justify-between font-medium mb-1">
+                                    <span>İçeriden Bilgi / Manipülasyon Oranı (&Pi;):</span>
+                                    <span id="val-pi" class="font-mono text-indigo-600 font-bold">45%</span>
+                                </div>
+                                <input type="range" id="range-pi" min="0" max="1" step="0.05" value="0.45" oninput="updateGlostenModel()" class="w-full">
+                            </div>
+                            <div>
+                                <div class="flex justify-between font-medium mb-1">
+                                    <span>Bilgi Şok Sapma Miktarı (&mu; - &mu;0):</span>
+                                    <span id="val-mu" class="font-mono text-indigo-600 font-bold">$12.00</span>
+                                </div>
+                                <input type="range" id="range-mu" min="1" max="50" step="1" value="12" oninput="updateGlostenModel()" class="w-full">
+                            </div>
+                        </div>
+
+                        <div class="p-3 bg-white rounded-lg border border-slate-200 flex justify-between items-center">
+                            <div>
+                                <div class="text-xs text-slate-500">Hesaplanan Alım-Satım Makası (Spread):</div>
+                                <div id="res-glosten-spread" class="text-xl font-bold text-indigo-700 font-mono">$11.80</div>
+                            </div>
+                            <div id="res-glosten-status" class="text-xs px-2.5 py-1 rounded-md font-medium bg-amber-100 text-amber-800">
+                                Derinlik Buharlaşma Riski
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Model 3: Kyle'ın Lambdası ve Ani Çöküş -->
+                    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+                            <h3 class="font-bold text-slate-800">3. Albert Kyle Flash Crash & Fiyat Çöküşü</h3>
+                            <span class="font-mono text-xs bg-amber-100 text-amber-800 px-2 py-0.5 rounded">&Delta;P = &lambda; &middot; Q  (&lambda; = 1/V)</span>
+                        </div>
+                        <p class="text-xs text-slate-600">Emir defteri derinliği ($V$) daraldığında, küçük bir blok satışın ($Q$) tetiklediği borsa çöküşü ve short kârı.</p>
+                        
+                        <div class="space-y-3 text-xs">
+                            <div>
+                                <div class="flex justify-between font-medium mb-1">
+                                    <span>Borsa Tahtası Hacim Derinliği (V):</span>
+                                    <span id="val-volume" class="font-mono text-amber-600 font-bold">250 Birim</span>
+                                </div>
+                                <input type="range" id="range-volume" min="10" max="2000" step="10" value="250" oninput="updateKyleModel()" class="w-full">
+                            </div>
+                            <div>
+                                <div class="flex justify-between font-medium mb-1">
+                                    <span>Taarruz Edenin Blok Satış Hacmi (Q):</span>
+                                    <span id="val-order" class="font-mono text-amber-600 font-bold">500 Birim</span>
+                                </div>
+                                <input type="range" id="range-order" min="50" max="5000" step="50" value="500" oninput="updateKyleModel()" class="w-full">
+                            </div>
+                        </div>
+
+                        <div class="p-3 bg-white rounded-lg border border-slate-200 flex justify-between items-center">
+                            <div>
+                                <div class="text-xs text-slate-500">Hesaplanan Borsa Düşüşü (&Delta;P):</div>
+                                <div id="res-kyle-dp" class="text-xl font-bold text-amber-700 font-mono">-%2.00</div>
+                            </div>
+                            <div id="res-kyle-status" class="text-xs px-2.5 py-1 rounded-md font-medium bg-slate-200 text-slate-800">
+                                Sınırlı Oynaklık
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Model 4: Mobil Banka Hücumu Simsülatörü -->
+                    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+                            <h3 class="font-bold text-slate-800">4. Banka Hücumu & Mevduat Buharlaşması</h3>
+                            <span class="font-mono text-xs bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded">dD/dt = -&kappa;&middot;S&middot;(1-&theta;)&middot;D</span>
+                        </div>
+                        <p class="text-xs text-slate-600">Sosyal panik ($S$) anında kamu garantisinin ($\theta$) yetersiz kalması durumunda banka bilançosundan paranın dijital kaçışı.</p>
+                        
+                        <div class="space-y-3 text-xs">
+                            <div>
+                                <div class="flex justify-between font-medium mb-1">
+                                    <span>Sosyal Medya Bot Panik Skoru (S):</span>
+                                    <span id="val-panic" class="font-mono text-emerald-600 font-bold">8.5 / 10</span>
+                                </div>
+                                <input type="range" id="range-panic" min="1" max="10" step="0.5" value="8.5" oninput="updateBankRunModel()" class="w-full">
+                            </div>
+                            <div>
+                                <div class="flex justify-between font-medium mb-1">
+                                    <span>Kamu Garanti Tamponu (&theta;):</span>
+                                    <span id="val-theta" class="font-mono text-emerald-600 font-bold">20%</span>
+                                </div>
+                                <input type="range" id="range-theta" min="0" max="1" step="0.05" value="0.20" oninput="updateBankRunModel()" class="w-full">
+                            </div>
+                        </div>
+
+                        <div class="p-3 bg-white rounded-lg border border-slate-200 flex justify-between items-center">
+                            <div>
+                                <div class="text-xs text-slate-500">24 Saatlik Net Mevduat Kaybı:</div>
+                                <div id="res-bankrun-outflow" class="text-xl font-bold text-red-600 font-mono">%81.6 Kayıp</div>
+                            </div>
+                            <div id="res-bankrun-status" class="text-xs px-2.5 py-1 rounded-md font-medium bg-red-100 text-red-800">
+                                Akut İflas Riski
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Radar Chart Comparing Decision Dynamics -->
+                <div class="mt-8 border-t border-slate-200 pt-6">
+                    <h3 class="font-bold text-slate-800 mb-2">Biyolojik Karar Mekanizması Karşılaştırması (Radar Grafiği)</h3>
+                    <p class="text-xs text-slate-500 mb-4">Panik odaklı Amigdala kararları ile veri odaklı prefrontal korteks (dlPFC) kararlarının kurumsal bilançoya etkisi.</p>
+                    <div class="chart-container">
+                        <canvas id="neuroRadarChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 5: ADLİ VAKA OTOPSİLERİ (DETAYLI FAYDA ODAKLI) ==================== -->
+        <section id="tab-cases" class="space-y-6 hidden">
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                <h2 class="text-xl font-bold text-slate-800 mb-2 flex items-center gap-2">
+                    <span class="bg-blue-600 text-white w-7 h-7 rounded-lg flex items-center justify-center text-sm font-mono">05</span>
+                    Adli Vaka Otopsileri ve KAZANAN / KAYBEDEN Taraf Bilançosu
+                </h2>
+                <p class="text-xs text-slate-500 mb-6">Tarihteki 12 kritik vakanın adli incelemesi: Operasyon sonucunda nakit ve pazar kontrolü kimin eline geçti?</p>
+
+                <!-- Case Selector Buttons -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 mb-6" id="case-selector-grid">
+                    <!-- Dynamic case buttons injected by JavaScript -->
+                </div>
+
+                <!-- Case Detail Card with Explicit Beneficiary Section -->
+                <div id="case-detail-card" class="p-6 bg-slate-50 rounded-xl border border-slate-200 space-y-4">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 6: RİSK MATRİSİ & SAVUNMA ==================== -->
+        <section id="tab-risk" class="space-y-6 hidden">
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                <h2 class="text-xl font-bold text-slate-800 mb-2 flex items-center gap-2">
+                    <span class="bg-blue-600 text-white w-7 h-7 rounded-lg flex items-center justify-center text-sm font-mono">06</span>
+                    Sistemik Kırılganlık Derecelendirmesi ve Savunma Kalkanları
+                </h2>
+                <p class="text-xs text-slate-500 mb-6">16 egemen devletin finansal ve altyapısal olarak kırılganlık sıralaması ile geliştirdikleri makroihtiyati siperler.</p>
+
+                <!-- Risk Chart -->
+                <div class="mb-8">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="font-bold text-slate-800 text-sm">Ülkeler Sistemik Kırılganlık ve Potansiyel Hedef Skoru (1-10)</h3>
+                        <span class="text-xs text-slate-500 font-mono">10 = Azami Kırılganlık / Kolay Hedef</span>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="riskBarChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Macroprudential Shields Grid -->
+                <div class="border-t border-slate-200 pt-6">
+                    <h3 class="font-bold text-slate-800 mb-4">Uygulanan Birincil Makroihtiyati Savunma Kalkanları</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                        <div class="p-4 bg-blue-50/50 rounded-lg border border-blue-200">
+                            <div class="font-bold text-blue-900 mb-1">EBDKS & Swap Kısıtı (Türkiye)</div>
+                            <p class="text-slate-600">Offshore TL swap limitlerinin banka özkaynaklarının %1'ine çekilmesi ve spekülatif kısa pozisyonların sıkıştırılması.</p>
+                        </div>
+                        <div class="p-4 bg-indigo-50/50 rounded-lg border border-indigo-200">
+                            <div class="font-bold text-indigo-900 mb-1">BTP Valore Perakende Tahvil (İtalya)</div>
+                            <p class="text-slate-600">Kamu borcunu yabancı açgözlü fonlar yerine yerli hanehalkına devredilemez sadakat primiyle satma modeli.</p>
+                        </div>
+                        <div class="p-4 bg-emerald-50/50 rounded-lg border border-emerald-200">
+                            <div class="font-bold text-emerald-900 mb-1">MED 2.0 Otomatik Dondurma (Brezilya)</div>
+                            <p class="text-slate-600">Pix anlık ödeme sisteminde panik anında paravan hesap zincirlerini 1.2 saniyede bloke eden otomatik protokol.</p>
+                        </div>
+                        <div class="p-4 bg-amber-50/50 rounded-lg border border-amber-200">
+                            <div class="font-bold text-amber-900 mb-1">Fiziki Kıstırma & OPEC+ (Suudi Arabistan)</div>
+                            <p class="text-slate-600">Türev piyasalardaki açığa satışlara karşı fiziki petrol vanasını kapatıp short-squeeze tetikleme.</p>
+                        </div>
+                        <div class="p-4 bg-purple-50/50 rounded-lg border border-purple-200">
+                            <div class="font-bold text-purple-900 mb-1">PLB acil Likidite Rejimi (İsviçre)</div>
+                            <p class="text-slate-600">Sistemik banka hücumlarında federal bütçe garantili Kamusal Likidite Desteği'nin kanunlaştırılması.</p>
+                        </div>
+                        <div class="p-4 bg-red-50/50 rounded-lg border border-red-200">
+                            <div class="font-bold text-red-900 mb-1">Wet Vifo & Maden Kotaları (Hollanda / Çin)</div>
+                            <p class="text-slate-600">ASML çip litografisine devlet vetosu ve galyum/germanyum ihracatına lisans zorunluluğu kalkanı.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 7: ADLİ DELİL ENVANTERİ ==================== -->
+        <section id="tab-legal" class="space-y-6 hidden">
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-800 flex items-center gap-2">
+                            <span class="bg-blue-600 text-white w-7 h-7 rounded-lg flex items-center justify-center text-sm font-mono">07</span>
+                            Doğrulanabilir Adli Delil ve Birincil Mevzuat Envanteri
+                        </h2>
+                        <p class="text-xs text-slate-500 mt-1">Mahkeme kararları, federal ceza iddianameleri ve resmî gazete tebliğ kataloğu.</p>
+                    </div>
+                    <input type="text" id="legal-search" oninput="filterLegal()" placeholder="Mahkeme, Kanun veya Dosya No Ara..." class="px-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 w-64">
+                </div>
+
+                <div class="overflow-x-auto custom-scrollbar border border-slate-200 rounded-lg">
+                    <table class="w-full text-left text-xs text-slate-700">
+                        <thead class="bg-slate-100 text-slate-800 uppercase font-mono border-b border-slate-200">
+                            <tr>
+                                <th class="p-3">Yargı Makamı / Kurum</th>
+                                <th class="p-3">Resmî Belge / Dava Başlığı</th>
+                                <th class="p-3">Kayıt / Dava No</th>
+                                <th class="p-3">Yıl</th>
+                                <th class="p-3">Adli Kapsam & İspatlanan Vakıa</th>
+                            </tr>
+                        </thead>
+                        <tbody id="legal-table-body" class="divide-y divide-slate-200">
+                            <!-- Populated dynamically via JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 8: STRATEJİK POLİTİKA ÖNERİLERİ ==================== -->
+        <section id="tab-policy" class="space-y-6 hidden">
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                <h2 class="text-xl font-bold text-slate-800 mb-2 flex items-center gap-2">
+                    <span class="bg-blue-600 text-white w-7 h-7 rounded-lg flex items-center justify-center text-sm font-mono">08</span>
+                    Stratejik Politika Önerileri ve Entegre Savunma Mimarisi
+                </h2>
+                <p class="text-xs text-slate-500 mb-6">Servet transferini engellemek ve milli borsa/para otonomisini korumak için 5 temel kurumsal sütun.</p>
+
+                <div class="space-y-4">
+                    <div class="p-5 bg-slate-50 rounded-xl border-l-4 border-blue-600 border-y border-r border-slate-200">
+                        <h3 class="font-bold text-[#121417] text-sm mb-1">1. FININT & Bilişsel Erken Uyarı Entegrasyonu</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Bot ağlarındaki panik dezenformasyonunu borsa emir defteri derinliği ve CDS primleriyle eşzamanlı izleyen erken uyarı merkezleri kurulmalıdır. Dezenformasyon dalgası başladığı an borsa ekranlarına doğrulanmış resmî karşı bildirimler otomatik düşmelidir.
+                        </p>
+                    </div>
+                    <div class="p-5 bg-slate-50 rounded-xl border-l-4 border-indigo-600 border-y border-r border-slate-200">
+                        <h3 class="font-bold text-[#121417] text-sm mb-1">2. Sınır Ötesi Yargı Saldırılarına Karşı Engelleme Mevzuatı (Blocking Statutes)</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Yabancı mahkemelerin (örn. ABD DOJ/FCPA) ulusal şirketlere tek taraflı ceza kesmesini veya kayyum atamasını engelleyici hukuki kalkanlar kurulmalıdır. Şirket yöneticilerinin yabancı ülkelerde tutuklanma riskine karşı devlet güvenceli adli koruma verilmelidir.
+                        </p>
+                    </div>
+                    <div class="p-5 bg-slate-50 rounded-xl border-l-4 border-amber-600 border-y border-r border-slate-200">
+                        <h3 class="font-bold text-[#121417] text-sm mb-1">3. Çok Kutuplu Takas Mimarileri & CBDC Geçişi</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Rezervlerin New York muhabir bankacılığında dondurulma riskine karşı mBridge benzeri çok taraflı yerel para CBDC takas ağlarına geçilmeli, SWIFT/CHIPS bağımlılığı kademeli olarak azaltılmalıdır.
+                        </p>
+                    </div>
+                    <div class="p-5 bg-slate-50 rounded-xl border-l-4 border-emerald-600 border-y border-r border-slate-200">
+                        <h3 class="font-bold text-[#121417] text-sm mb-1">4. Otomatik Erken Düzeltme Rejimi (PCA)</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Kriz anında siyasilerin amigdala felci yaşamaması için, bankacılık rasyoları bozulduğunda siyasilerin onayına bakılmaksızın acil müdahaleyi zorunlu kılan bağımsız kurumsal kurallar mevzuata işlenmelidir.
+                        </p>
+                    </div>
+                    <div class="p-5 bg-slate-50 rounded-xl border-l-4 border-red-600 border-y border-r border-slate-200">
+                        <h3 class="font-bold text-[#121417] text-sm mb-1">5. Kritik Altyapı Düğümlerinin Fiziksel Tahkimi</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Denizaltı internet kablo iniş istasyonları tek bir kıyıya bağımlı kılınmayıp coğrafi olarak çeşitlendirilmeli, bu hatlar denizaltı sonar radarlarıyla kesintisiz koruma altına alınmalıdır.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#1E3A5F] text-slate-400 text-xs py-6 border-t border-slate-800 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div>
+                © 2026 Stratejik Denetim ve Asimetrik Jeofinans Başkanlığı. Tüm hakları saklıdır.
+            </div>
+            <div class="flex space-x-4">
+                <span class="hover:text-white transition cursor-pointer">Veri Doğrulama</span>
+                <span>•</span>
+                <span class="hover:text-white transition cursor-pointer">Adli Mevzuat Dizini</span>
+                <span>•</span>
+                <span class="hover:text-white transition cursor-pointer">Güvenlik Protokolü</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // Data Base: States Data with Explicit Beneficiary / Advantage Column
+        const statesData = [
+            { country: "ABD", bloc: "Hegemonik", cyber: "USCYBERCOM (JCWA Mimarisi)", intel: "DARPA, USASOC 8th POG", fin: "ABD Hazine Bakanlığı (OFAC), SEC", law: "PATRIOT Act Sec. 311, IEEPA, FCPA", benefit: "Küresel dolara bağımlılık, CHIPS takas kontrolü, FCPA cezalarından doğrudan nakit ve dev devralmaları (GE)." },
+            { country: "Rusya", bloc: "Hegemonik", cyber: "Rusya Genelkurmayı", intel: "GRU Birlik 54777, SVR MS, FSB TsIB", fin: "Rusya Merkez Bankası (CBR)", law: "Voennaya Mysl Doktrini, IPb", benefit: "Asimetrik bilgi harekâtlarıyla Batı borsa dengesini bozma, enerji akışını jeopolitik koz yapma." },
+            { country: "Çin", bloc: "Hegemonik", cyber: "PLA Siber Gücü", intel: "PLA Base 311, AMMS", fin: "ÇHC Ticaret Bakanlığı (MOFCOM), PBOC", law: "Akıllandırılmış Harp, San Zhan, AFSL", benefit: "Galyum/Germanyum maden monopolü ile Batı çip ve AESA radar sanayisini kilitleme gücü." },
+            { country: "Birleşik Krallık", bloc: "Hegemonik", cyber: "Ulusal Siber Güç (NCF)", intel: "77. Tugay, Dstl", fin: "İngiltere Merkez Bankası (BoE), FCA", law: "Integrated Action Doktrini, Sanctions Act", benefit: "Londra sigorta ve denizcilik takas ağları üzerinden yaptırım denetimi." },
+            { country: "İsrail", bloc: "Hegemonik", cyber: "İsrail Ulusal Siber Direktörlüğü", intel: "Birim 8200, Birim 504, Mossad", fin: "İsrail Merkez Bankası", law: "Önleyici Bilişsel Kesinti Doktrini", benefit: "Bölgesel hasımların finansal ağlarını ve komuta kontrol altyapılarını önleyici siber müdahaleyle felç etme." },
+            { country: "Türkiye", bloc: "Avrupa", cyber: "TSK Siber Savunma Komutanlığı", intel: "MİT Bilişsel Güvenlik Bşk., DMM", fin: "BDDK, SPK, Borsa İstanbul (BISTECH)", law: "MGSB, Bilişsel Vatan, EBDKS Esasları", benefit: "EBDKS swap kısıtıyla offshore spekülatif short pozisyonları sıkıştırıp milli parayı koruma." },
+            { country: "Almanya", bloc: "Avrupa", cyber: "Bundeswehr KdoCIR", intel: "ZOpKomBw, BND, BSI", fin: "BaFin, Deutsche Bundesbank", law: "RRGV (2024), OPLAN DEU, BSIG", benefit: "AB sanayi omurgasını koruma çabası (Siemens vakası sonrası tazmin mekanizmaları)." },
+            { country: "Fransa", bloc: "Avrupa", cyber: "COMCYBER", intel: "CIAE, DGSE, VIGINUM", fin: "AMF, TRACFIN, Banque de France", law: "L2I Doktrini, RNS 2022, LPM 2024", benefit: "VIGINUM ile yabancı dijital müdahaleleri adli deşifre etme (Doppelgänger tespiti)." },
+            { country: "Ukrayna", bloc: "Avrupa", cyber: "RNBO / NCSCC", intel: "SBU, GUR, IT Army of Ukraine", fin: "Ukrayna Ulusal Bankası (NBU)", law: "Sıkıyönetim Kanunu 2102-IX", benefit: "Batılı asimetrik finansal ve askerî yardımları konsolide etme." },
+            { country: "Polonya", bloc: "Avrupa", cyber: "DKWOC", intel: "CGDP, ABW, CSIRT NASK", fin: "CSIRT KNF, UKNF, NBP", law: "DD-3.10 Bilgi Harekâtı Doktrini", benefit: "Doğu kanadında siber ve bilgi harbi koruma siperi." },
+            { country: "Hollanda", bloc: "Avrupa", cyber: "Defensie Cyber Commando", intel: "JSCU (AIVD & MIVD), NCSC-NL", fin: "AFM, De Nederlandsche Bank", law: "Wet Vifo (2023), Defensie Cyber Strategie", benefit: "Wet Vifo kanunuyla ASML çip litografi teknolojisinin yabancı kontrolüne geçişini engelleme." },
+            { country: "Brezilya", bloc: "Amerika-Finans", cyber: "ComDCiber", intel: "1º B Op Psc, ABIN", fin: "Banco Central do Brasil (BCB)", law: "Resolução CMN 4.893, MED 2.0", benefit: "MED 2.0 ile Pix anlık ödeme sistemindeki dolandırıcılık/panik kaçışlarını 1 saniyede dondurma." },
+            { country: "Arjantin", bloc: "Amerika-Finans", cyber: "SIDE (AFC)", intel: "SIDE (SIA), DNIEM", fin: "BCRA, CNV", law: "DNU 614/2024, Ley 25.520", benefit: "Zayıf koruma nedeniyle akbaba fonların (NML Capital) %1600 haksız kazanç sağladığı hedef alan." },
+            { country: "Kanada", bloc: "Amerika-Finans", cyber: "CAFCYBERCOM", intel: "CSE (CCCS), CSIS", fin: "OSFI, Bank of Canada", law: "CSE Act, OSFI B-20 Direktifi", benefit: "Kritik maden ve finansal sistem düzenlemeleriyle Kuzey Amerika entegrasyonu." },
+            { country: "İsviçre", bloc: "Amerika-Finans", cyber: "BACS", intel: "Kommando Cyber, NDB", fin: "FINMA, Schweizerische Nationalbank", law: "BankG (PLB Rejimi), Notrecht", benefit: "Credit Suisse krizinde AT1 tahvillerini sıfırlayarak UBS'e ucuz devir sağlama yetkisi." },
+            { country: "İsveç", bloc: "Amerika-Finans", cyber: "Psikolojik Savunma Ajansı (MPF)", intel: "MUST, FRA, Säkerhetspolisen", fin: "Finansinspektionen, Riksbank", law: "Totalförsvar Doktrini, SFS 2021:936", benefit: "MPF ile halkı ve finansal piyasaları fısıltı gazetesi ve short dezenformasyonundan koruma." },
+            { country: "Suudi Arabistan", bloc: "Körfez-Güney", cyber: "Ulusal Siber Güvenlik Otoritesi", intel: "GIP, SITE", fin: "Sermaye Piyasası Kurulu (CMA)", law: "ECC-2:2024, Vizyon 2030", benefit: "Kâğıt petrol açığa satışlarına karşı fiziki kesintiyle spekülatörleri cezalandırma." },
+            { country: "BAE", bloc: "Körfez-Güney", cyber: "BAE Siber Güvenlik Konseyi", intel: "Sinyal İstihbarat Ajansı (SIA)", fin: "DFSA, VARA, BAE Merkez Bankası", law: "UAE IAS, mBridge Katılımı", benefit: "mBridge ile Dolar takasını baypas ederek bölgesel sermaye çekimi." },
+            { country: "Mısır", bloc: "Körfez-Güney", cyber: "Savunma Bilgi Sistemleri Dep.", intel: "Genel İstihbarat Servisi", fin: "Mısır Merkez Bankası (CBE)", law: "Olağanüstü Hal Güvenlik Mevzuatı", benefit: "Kriz anında döviz çıkışlarını sıkı idari kararlarla kısıtlama." },
+            { country: "Güney Afrika", bloc: "Körfez-Güney", cyber: "SANDF Siber Komutanlığı", intel: "Devlet Güvenlik Ajansı (SSA)", fin: "South African Reserve Bank", law: "Ulusal Siber Güvenlik Politikası", benefit: "BRICS kanallarıyla alternatif ticaret imkânı arayışı." },
+            { country: "İtalya", bloc: "Körfez-Güney", cyber: "ACN (Siber Güvenlik Ajansı)", intel: "DIS (AISE / AISI)", fin: "Bank of Italy, Hazine Bakanlığı", law: "Golden Power, DL 105/2019", benefit: "Golden Power kanunuyla stratejik şirketlerin yabancı fonlarca ucuz kapatılmasını engelleme." }
+        ];
+
+        // NEW: Detailed Beneficiary Vectors Data for Tab 2
+        const beneficiaryVectors = [
+            {
+                id: "lawfare",
+                title: "1. Yargısal Silahlandırma (Lawfare & FCPA Tutuklama)",
+                perpetrator: "ABD Adalet Bakanlığı (DOJ), SEC, Sınır Ötesi Mahkemeler",
+                victim: "Fransız Alstom, Alman Siemens, Brezilyalı Petrobras",
+                beneficiaries: "General Electric (GE), Amerikan Hukuk & Danışmanlık Şirketleri, ABD Hazinesi",
+                transferValue: "$15.4 Milyar Nakit Ceza + $17 Milyar Sanayi Varlığı Devri",
+                mechanism: "Rakip ülkenin sanayi devinin tepe yöneticileri ABD havaalanlarında tutuklanır (Frédéric Pierucci vakası). Ağır FCPA para cezaları kesilerek şirket iflasın eşiğine getirilir. Ardından Amerikan rakipleri (General Electric) şirketin stratejik birimlerini (örn. Nükleer türbinler) ucuz fiyata satın alır.",
+                geoImpact: "Fransa'nın nükleer santral bağımsızlığı General Electric'in insafına geçti."
+            },
+            {
+                id: "shortsell",
+                title: "2. Organize Açığa Satış & Algoritmik Fısıltı Operasyonu",
+                perpetrator: "Açığa Satış Yapan Hedge Fonlar (Short Sellers), Bot Ağları",
+                victim: "Hindistan Adani Group, İsveç SBB Gayrimenkul, Perakende Yatırımcılar",
+                beneficiaries: "Hindenburg Research, Kingdon Capital, Off-shore Fırsat Fonları",
+                transferValue: "$150 Milyar Borsa Değeri Buharlaşması / $22.11 Milyon Net Short Kârı",
+                mechanism: "Rapor yayımlanmadan saatler önce off-shore fonlar üzerinden devasa açığa satış pozisyonu açılır. Rapor yayımlandığı an bot hesaplar sosyal medyada panik dalgası yaratır. Algoritmalara bağlı stop-loss'lar tetiklenir, borsa çöker. Short fonlar dakikalar içinde milyonlarca dolar kârı cebine koyar.",
+                geoImpact: "Gelişmekte olan ülkelerin altyapı projeleri ve borsaları güvensiz ilan edilerek sermaye Batı merkezlerine kaçırılır."
+            },
+            {
+                id: "bankrun",
+                title: "3. Mobil Banka Hücumu & Tahvil Sıfırlaması (Bail-in)",
+                perpetrator: "Dijital Fısıltı Gazetesi, Sosyal Medya Botları, Düzenleyici Kurumlar",
+                victim: "Credit Suisse AT1 Tahvil Sahipleri (16 Milyar CHF), İsviçre Mükellefleri",
+                beneficiaries: "UBS Bankası, Birleşik Kıdemli Alacaklılar (Senior Creditors)",
+                transferValue: "$17 Milyar Tahvil Servetinin Tek Gecede Sıfırlanması",
+                mechanism: "Sosyal medyada bankanın batacağı şayiası yayılır. Dijital bankacılıkla 24 saatte milyarlarca dolar çekilir. Düzenleyici kurum (FINMA), acil durum kararnamesiyle 16 milyar CHF'lik AT1 tahvilini sıfırlar ve dev bankayı en büyük rakibi UBS'e kelepir fiyata sattırır.",
+                geoImpact: "İsviçre'nin tarafsız ve güvenli bankacılık imajı yıkıldı, finansal güç monolitik tek bir bankada (UBS) toplandı."
+            },
+            {
+                id: "sanctions",
+                title: "4. Dolar Takas Ağının (CHIPS/SWIFT) Kapatılması & Rezerv Dondurma",
+                perpetrator: "OFAC, ABD Hazine Bakanlığı, EU Council",
+                victim: "BNP Paribas, Rusya Merkez Bankası ($300B Rezerv), İran/Suriye Ticareti",
+                beneficiaries: "Wall Street Muhabir Bankaları, ABD Doları Likiditesi, Rakip Uluslararası Bankalar",
+                transferValue: "$300 Milyar Donmuş Rezerv + $8.97 Milyar BNP Cezası",
+                mechanism: "Dolar takas ağı (CHIPS/Fedwire) erişimi yaptırımlarla kesilir. Şirketler ve bankalar küresel emtia ticaretinden tasfiye edilir. Boşalan pazar payını yaptırım riski taşımayan Amerikan muhabir bankaları doldurur.",
+                geoImpact: "Avrupa bankalarının küresel emtia finansmanındaki hakimiyeti kırılarak Wall Street'e kaydırıldı."
+            },
+            {
+                id: "bottleneck",
+                title: "5. Kritik Altyapı & Maden İhracat Ambargoları",
+                perpetrator: "ABD BIS Ticaret Bürosu, ÇHC Ticaret Bakanlığı (MOFCOM)",
+                victim: "Çin Çip Üreticileri, Batılı Radar & Savunma Sanayisi",
+                beneficiaries: "ASML (Hollanda Monopolü), Çinli Nadir Toprak Element Üreticileri",
+                transferValue: "$100+ Milyar Stratejik Teknoloji ve Maden Pazar Kontrolü",
+                mechanism: "Çip üretiminde kullanılan ASML EUV litografi makinelerinin satışı veya çip yapımında şart olan Galyum/Germanyum ihracatı lisansa bağlanır. İthalatçı ülkelerin savunma ve teknoloji devleri üretim yapamaz hale gelir.",
+                geoImpact: "Serbest piyasa rafa kaldırıldı; teknoloji ve maden monopolleri devletlerin stratejik şantaj kozuna dönüştü."
+            }
+        ];
+
+        // Detailed Cases Data with Explicit BENEFICIARY fields
+        const casesData = [
+            { id: "alstom", name: "Alstom & Pierucci", title: "Fransız Enerji Devinin Yargısal Yolla Ele Geçirilmesi", tool: "JFK tutuklaması; FCPA 15 U.S.C. § 78dd-1", channel: "Euronext hisse baskısı; GE birleşme dayatması", victim: "Fransa Enerji Bağımsızlığı, Alstom Hissedarları", beneficiary: "General Electric (GE) & ABD Adalet Bakanlığı (772M$ Ceza)", damage: "772M$ adli ceza; Arabelle nükleer türbinlerinin GE'ye ucuz satışı." },
+            { id: "siemens", name: "Siemens AG", title: "Alman Sanayisine Amerikan Monitör Atanması", tool: "SEC & DOJ rüşvet davası; FCPA hükümleri", channel: "NYSE tescili; zorunlu Amerikan monitör denetimi", victim: "Alman Sanayi Otonomisi, Siemens", beneficiary: "Amerikan Hukuk Büroları & Uyum Monitörleri", damage: "1,6B$ küresel ceza; ticari sırların ABD monitörünce denetimi." },
+            { id: "bnp", name: "BNP Paribas", title: "Dolar Takas Ağının Kesilerek Felç Edilmesi", tool: "IEEPA/TWEA yaptırım ihlali; SWIFT veri silme", channel: "CHIPS ve Fedwire ABD Doları takasının 1 yıl kilitlenmesi", victim: "BNP Paribas, Avrupa Emtia Ticareti", beneficiary: "Wall Street Muhabir Bankaları (JPMorgan, Citi)", damage: "8,97B$ adli ceza; Avrupa'nın emtia finansmanı liderliğini kaybetmesi." },
+            { id: "epstein", name: "Epstein & Wall St.", title: "Şantaj Ağıyla Finans Karar Alıcılarının Rehine Alınması", tool: "Organize şantaj ağı (kompromat); SAR ihmali", channel: "Özel bankacılık hesapları; CEO görevden alma", victim: "Barclays, Deutsche Bank Yönetim Kurulları", beneficiary: "İstihbarat Güçleri, Şantaj Operatörleri", damage: "515M$ bankacılık cezası; CEO Jes Staley'nin tasfiyesi; karar felci." },
+            { id: "cs", name: "Credit Suisse AT1", title: "Sosyal Medya Banka Hücumu ve Tahvil Sıfırlaması", tool: "Sosyal medya panik botları; FINMA acil kararnamesi", victim: "16B CHF AT1 Tahvil Sahipleri, İsviçre Mükellefi", beneficiary: "UBS Bankası (Dev rakibini sembolik fiyata aldı)", damage: "17B$ tahvil serveti silindi; 1,6T$'lık devasa UBS monopolü doğdu." },
+            { id: "adani", name: "Adani & Hindenburg", title: "Açığa Satış Raporu Öncesi İçeriden Sızdırma", tool: "Short-seller raporu; Kingdon Capital sızdırması", channel: "Mauritius KIOF fonu üzerinden 850.000 açığa satış pozisyonu", victim: "Adani Group, Hindistan Perakende Yatırımcısı", beneficiary: "Hindenburg Research & Kingdon Capital ($22.11M Net Kâr)", damage: "150B$ borsa değeri eridi; 2,5B$ FPO iptal edildi." },
+            { id: "lavajato", name: "Lava Jato (Petrobras)", title: "Gayriresmî Yargı Temasıyla Ülke Sanayisinin Çökertilmesi", tool: "MLAT ihlali; yargıç-DOJ gizli bilgi transferi", channel: "B3 borsa çöküşü; şirket bilançolarında yatırım kesintisi", victim: "Brezilya GSYİH (-%3.6), 4.4M İşsiz", beneficiary: "Yabancı Petrol Devleri (Derin deniz petrol ruhsatları)", damage: "Petrobras ve Odebrecht çökertildi; ulusal tedarik zinciri yıkıldı." },
+            { id: "yencarry", name: "Yen Carry Trade 2024", title: "Algoritmik Teminat Çağrısıyla 1 Trilyon Dolar Buharlaşması", tool: "BoJ faiz artışı (%0,25); Yen değer kazancı", channel: "Algoritmik VaR teminat tamamlama ve marjin tasfiyesi", victim: "Kaldıraçlı Gelişen Piyasa Yatırımcıları", beneficiary: "Yüksek Frekanslı Algoritmik Likidite Toplayıcıları", damage: "Nikkei -%12.4; KOSPI -%8.8; 1T$ küresel değer kaybı." },
+            { id: "argentinavulture", name: "Arjantin Akbaba Fon", title: "New York Mahkemesinin Ülkeyi Teknik Temerrüde İtmesi", tool: "NML Capital davası; NY Mahkemesi Pari Passu tedbiri", channel: "BNY Mellon takas blokajı; Merval endeksi tek günde -%48", victim: "Arjantin Devleti, Halk Bütçesi", beneficiary: "NML Capital (Elliott Mgmt - %1600 Getiri)", damage: "2014 teknik temerrüdü; Akbaba fonlara 2,4B$ nakit haksız ödeme." },
+            { id: "chinamineral", name: "Çin Maden Ambargosu", title: "Kritik Maden Kotalarıyla Savunma Sanayisi Şoku", tool: "MOFCOM 2023/23 Tebliği; Galyum/Germanyum lisansı", channel: "Arz darboğazı; SOX yarı iletken endeksi şoku", victim: "Batılı AESA Radar & Çip Üreticileri", beneficiary: "Çin Devlet Maden İletim Monopolleri", damage: "Çip ve radar bileşen maliyetlerinde %300+ sıçrama." },
+            { id: "sbb", name: "İsveç Gayrimenkul (SBB)", title: "OTC Tahvil Donmasıyla Kamu Binalarının İpotek Edilmesi", tool: "Faiz artışı; Viceroy short raporu; OTC likidite donması", channel: "40B$ tahvil rollover duvarı; aracı kurum kotasyon çekilmesi", victim: "İsveç Kamusu, SBB Hissedarları", beneficiary: "Off-shore Distress (Stresli Varlık) Fonları", damage: "SBB hisselerinde %92 çöküş; karakol ve adliyelerin özel fonlara devri." },
+            { id: "asml", name: "Hollanda ASML Ambargosu", title: "Sınır Ötesi Baskıyla Litografi İhracat Yasağı", tool: "ABD BIS baskısı; DUV/EUV litografi ihracat yasağı", channel: "AEX endeksinde %20 tek hisse yoğunlaşması kırılganlığı", victim: "ASML Çin Gelirleri, Hollanda Ticari Otonomisi", beneficiary: "ABD Çip Üreticileri (Intel, Micron)", damage: "Çin pazar gelirlerinin kaybı; egemen ticaret politikası aşınması." }
+        ];
+
+        const riskData = [
+            { country: "Arjantin", score: 9.6, fault: "Negatif net döviz rezervi, akbaba fon davaları", bottleneck: "Nakit taşıma lojistiği, ödeme tıkanıklığı" },
+            { country: "Ukrayna", score: 9.2, fault: "Savaş harcamaları, dış mali yardıma bağımlılık", bottleneck: "Ukrenergo şebekesinde füze tahribatı" },
+            { country: "Mısır", score: 8.8, fault: "Kronik döviz açığı, kısa vadeli dış borç", bottleneck: "Süveyş Kanalı gelirlerinin %60+ erimesi" },
+            { country: "Brezilya", score: 8.0, fault: "Yüksek kamu borcu, Selic faiz yükü", bottleneck: "Veri trafiğinin %90'ının Fortaleza'da olması" },
+            { country: "İsveç", score: 7.8, fault: "CRE tahvil rollover duvarı, ipotekler", bottleneck: "Baltık Denizaltı kablolarında sabotaj riski" },
+            { country: "İtalya", score: 7.5, fault: "GSYİH'nin %135'ini aşan kamu borcu", bottleneck: "Akdeniz enerji boru hatları bağımlılığı" },
+            { country: "Güney Afrika", score: 7.4, fault: "Eskom elektrik şebekesinde sabotaj", bottleneck: "Ulusal şebeke çöküşü (black start) riski" },
+            { country: "Türkiye", score: 7.2, fault: "Dış borç rollover ihtiyacı, döviz talebi", bottleneck: "Kritik boğazlar ve transit koridorlar" },
+            { country: "İsviçre", score: 7.0, fault: "Monolitik UBS bilançosu (GSYİH x 2)", bottleneck: "Alpin veri merkezleri ve SIC takas sistemi" },
+            { country: "Kanada", score: 6.8, fault: "Hanehalkı borcu (%180), konut balonları", bottleneck: "Kritik maden nakil hatları eksikliği" },
+            { country: "Fransa", score: 6.6, fault: "Kamu borcunun GSYH'nin %110'u olması", bottleneck: "EDF nükleer reaktör soğutma suyu" },
+            { country: "Almanya", score: 6.4, fault: "Yüksek enerji maliyeti, Çin bağımlılığı", bottleneck: "TSO elektrik iletim omurgası (KRITIS)" },
+            { country: "Hollanda", score: 6.2, fault: "AEX'in tek şirkete (ASML) bağımlılığı", bottleneck: "AMS-IX ve Kuzey Denizi kablo kümelenmesi" },
+            { country: "Meksika", score: 6.0, fault: "Yargı reformuna karşı yabancı sermaye grevi", bottleneck: "ABD sınır geçiş terminalleri lojistiği" },
+            { country: "Suudi Arabistan", score: 5.5, fault: "Petrol gelirine bütçe bağımlılığı", bottleneck: "Aramco çıkarma ve işleme tesisleri" },
+            { country: "BAE", score: 5.0, fault: "Sermaye akışlarında ikincil yaptırım riski", bottleneck: "Offshore veri merkezleri ve havalimanları" }
+        ];
+
+        const legalData = [
+            { court: "ABD Federal Mahkemesi (D. Conn.)", title: "United States v. Frédéric Pierucci", docNo: "No. 3:12-cr-00238", year: 2013, scope: "Alstom yöneticisinin tutuklanması ve GE devralmasına zorlanması." },
+            { court: "ABD Federal Mahkemesi (D. Conn.)", title: "United States v. Alstom S.A.", docNo: "No. 3:14-cr-00246", year: 2014, scope: "Alstom'a 772,3M$ FCPA cezası ve enerji biriminin GE'ye satışı." },
+            { court: "ABD Temyiz Mahkemesi (2d Cir.)", title: "United States v. Lawrence Hoskins", docNo: "902 F.3d 69 (2018)", year: 2018, scope: "FCPA'in yabancı ülke vatandaşlarına sınır ötesi yargı yetkisi aşımı." },
+            { court: "ABD Federal Mahkemesi (D.D.C.)", title: "United States v. Siemens AG", docNo: "No. 1:08-cr-00367", year: 2008, scope: "Siemens'e 1,6B$ küresel ceza ve Amerikan bağımsız uyum monitörü." },
+            { court: "ABD Federal Mahkemesi (S.D.N.Y.)", title: "United States v. BNP Paribas S.A.", docNo: "No. 1:14-cr-00460", year: 2014, scope: "8,97B$ ceza ve CHIPS ABD Doları takas sisteminin 1 yıl askıya alınması." },
+            { court: "New York Finansal Hizmetler Dep.", title: "In the Matter of Deutsche Bank AG NY", docNo: "Consent Order 2020", year: 2020, scope: "Epstein hesaplarında AML denetim ihmali ve 150M$ idari ceza." },
+            { court: "BK Finansal Yürütme Otoritesi (FCA)", title: "Final Notice: Jes Staley (Barclays CEO)", docNo: "FCA Ref: JES01086", year: 2023, scope: "Barclays CEO'sunun Epstein ilişkisi sebebiyle ihracı ve 1,1M£ ceza." },
+            { court: "Avrupa Birliği Konseyi", title: "Council Regulation (EU) No 2022/345", docNo: "Official Journal L 63/1", year: 2022, scope: "Başlıca Rus bankalarının SWIFT finansal mesajlaşma ağından ihracı." },
+            { court: "Hindistan Menkul Kıymetler Kurulu", title: "Show Cause Notice to Hindenburg & Kingdon", docNo: "SEBI Enforcement", year: 2024, scope: "Adani raporunun sızdırılması, KIOF fon transferi ve 22,11M$ short kârı." },
+            { court: "Brezilya Yüksek Mahkemesi (STF)", title: "Habeas Corpus 164.493 Paraná (Lava Jato)", docNo: "Relator: Min. Mendes", year: 2021, scope: "Sérgio Moro'nun tarafsızlığını yitirdiği ve yabancı ajanlarla gizli işbirliği." },
+            { court: "ABD Federal Mahkemesi (S.D.N.Y.)", title: "NML Capital v. Republic of Argentina", docNo: "No. 08 Civ. 6978", year: 2014, scope: "Pari Passu klozunun işletilerek BNY Mellon takas ödemelerinin dondurulması." },
+            { court: "Çin Ticaret Bakanlığı (MOFCOM)", title: "Galyum ve Germanyum İhracat Kontrol Tebliği", docNo: "2023 Yılı No:23", year: 2023, scope: "Çip üretiminde kritik madenlerin ihracatının devlet iznine bağlanması." },
+            { court: "İsviçre Federal Konseyi & FINMA", title: "Credit Suisse Acil Durum Kararnamesi", docNo: "SR 952.0 Notrecht", year: 2023, scope: "16 milyar CHF nominal değerli Credit Suisse AT1 tahvilinin sıfırlanması." },
+            { court: "Fransa Savunma Bakanlığı", title: "Éléments publics de doctrine L2I", docNo: "Ministère des Armées", year: 2021, scope: "Bilişsel etki harekâtının resmî askerî doktrine dahil edilmesi." },
+            { court: "Fransa Başbakanlığı (VIGINUM)", title: "Campagne d'ingérence Doppelgänger", docNo: "SGDSN Raporu", year: 2023, scope: "Rus devlet bağlantılı sahte medya portallarının adli teknik deşifresi." },
+            { court: "Türkiye BDDK", title: "Yurtdışı Türev İşlemlere İlişkin Kurul Kararları", docNo: "Karar: 8989, 9530", year: 2020, scope: "TL swap işlemlerinin banka yasal özkaynaklarının %1'i ile sınırlandırılması." },
+            { court: "Almanya Federal Hükümeti", title: "Rahmenrichtlinien Gesamtverteidigung (RRGV)", docNo: "Kabinettsbeschluss 2024", year: 2024, scope: "Hibrit tehditlerin Anayasa Madde 115a seviyesinde Savunma Hali sayılması." },
+            { court: "Hollanda Parlamentosu", title: "Wet veiligheidstoets investeringen (Wet Vifo)", docNo: "Staatsblad 2023, 183", year: 2023, scope: "ASML ve kritik teknolojilere dönük yabancı yatırımları ulusal güvenlik vetosu." },
+            { court: "Kanada Federal Hükümeti", title: "Our North, Strong and Free Vision", docNo: "DND Politika Belgesi", year: 2024, scope: "CAFCYBERCOM'un kuruluşu ve siber-bilişsel harp yetkilerinin genişletilmesi." },
+            { court: "İsveç Hükümeti", title: "Förordning med instruktion för MPF", docNo: "SFS 2021:936", year: 2022, scope: "Yabancı bilgi manipülasyonuna (FIMI) karşı Psikolojik Savunma Ajansı kuruluşu." },
+            { court: "Brezilya Merkez Bankası (BCB)", title: "Resolução BCB nº 5.237 (MED 2.0)", docNo: "BCB Raporu", year: 2025, scope: "Pix ödeme ağında paravan hesapların saniyeler içinde dondurulması." },
+            { court: "Arjantin Devlet Başkanlığı", title: "Decreto de Necesidad y Urgencia (SIDE İhyası)", docNo: "DNU 614/2024", year: 2024, scope: "İstihbarat sisteminin ihyası ve Federal Siber Güvenlik Ajansı'nın (AFC) teşkili." }
+        ];
+
+        // Global Chart instances
+        let asymmetricGainsChartInstance = null;
+        let neuroRadarChartInstance = null;
+        let riskBarChartInstance = null;
+
+        // Initialize Application
+        document.addEventListener('DOMContentLoaded', () => {
+            renderBeneficiaryVectorButtons();
+            selectBeneficiaryVector("lawfare"); // Default selected vector
+            renderStatesTable(statesData);
+            renderCaseSelectors();
+            selectCase("alstom");
+            renderLegalTable(legalData);
+
+            // Initialize Charts
+            initAsymmetricGainsChart();
+            initNeuroRadarChart();
+            initRiskBarChart();
+
+            // Initial math calculations
+            updateReflexiveModel();
+            updateGlostenModel();
+            updateKyleModel();
+            updateBankRunModel();
+        });
+
+        // Tab Switcher
+        function switchTab(tabId) {
+            const tabs = ['tab-overview', 'tab-beneficiaries', 'tab-doctrines', 'tab-models', 'tab-cases', 'tab-risk', 'tab-legal', 'tab-policy'];
+            tabs.forEach(id => {
+                const sec = document.getElementById(id);
+                const btn = document.getElementById('btn-' + id);
+                if (id === tabId) {
+                    sec.classList.remove('hidden');
+                    btn.classList.add('active');
+                } else {
+                    sec.classList.add('hidden');
+                    btn.classList.remove('active');
+                }
+            });
+        }
+
+        // TAB 2: Beneficiary Interactive Logic
+        function renderBeneficiaryVectorButtons() {
+            const container = document.getElementById('beneficiary-vector-buttons');
+            container.innerHTML = '';
+            beneficiaryVectors.forEach(v => {
+                const btn = document.createElement('button');
+                btn.id = 'ben-btn-' + v.id;
+                btn.className = 'p-2 text-xs text-left rounded-lg border border-slate-300 bg-white hover:border-amber-500 transition font-medium text-slate-800';
+                btn.innerText = v.title.split(' ')[1] + ' ' + v.title.split(' ')[2];
+                btn.onclick = () => selectBeneficiaryVector(v.id);
+                container.appendChild(btn);
+            });
+        }
+
+        function selectBeneficiaryVector(vectorId) {
+            beneficiaryVectors.forEach(v => {
+                const btn = document.getElementById('ben-btn-' + v.id);
+                if (btn) {
+                    if (v.id === vectorId) {
+                        btn.className = 'p-2 text-xs text-left rounded-lg border-2 border-amber-600 bg-amber-50 font-bold text-amber-900 shadow-sm';
+                    } else {
+                        btn.className = 'p-2 text-xs text-left rounded-lg border border-slate-300 bg-white hover:border-amber-500 transition font-medium text-slate-800';
+                    }
+                }
+            });
+
+            const vector = beneficiaryVectors.find(v => v.id === vectorId);
+            if (!vector) return;
+
+            const panel = document.getElementById('beneficiary-display-panel');
+            panel.innerHTML = `
+                <div class="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-200 pb-3 gap-2">
+                    <h3 class="text-base font-bold text-[#121417]">${vector.title}</h3>
+                    <span class="text-xs font-mono bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full font-bold">Transfer Değeri: ${vector.transferValue}</span>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs mt-4">
+                    <div class="p-3 bg-red-50 rounded-lg border border-red-200">
+                        <div class="font-bold text-red-800 uppercase tracking-wider text-[10px] mb-1">🔴 Doğrudan Kayba Uğrayan (Hedef)</div>
+                        <p class="text-slate-800 font-semibold">${vector.victim}</p>
+                    </div>
+                    <div class="p-3 bg-emerald-50 rounded-lg border border-emerald-200">
+                        <div class="font-bold text-emerald-800 uppercase tracking-wider text-[10px] mb-1">🟢 Net Fayda Sağlayan (Kazananlar)</div>
+                        <p class="text-slate-800 font-bold">${vector.beneficiaries}</p>
+                    </div>
+                    <div class="p-3 bg-blue-50 rounded-lg border border-blue-200">
+                        <div class="font-bold text-blue-800 uppercase tracking-wider text-[10px] mb-1">⚖️ Taarruz / İcra Yargı Makamı</div>
+                        <p class="text-slate-800">${vector.perpetrator}</p>
+                    </div>
+                </div>
+
+                <div class="mt-4 p-4 bg-white rounded-lg border border-slate-200 text-xs text-slate-700 space-y-2">
+                    <h4 class="font-bold text-[#121417]">Servet & Pazar Payı Aktarım Mekanizması:</h4>
+                    <p class="leading-relaxed">${vector.mechanism}</p>
+                    <div class="pt-2 border-t border-slate-100 font-medium text-indigo-950">
+                        <strong>Jeopolitik Sonuç:</strong> ${vector.geoImpact}
+                    </div>
+                </div>
+            `;
+        }
+
+        // Initialize Asymmetric Gains Chart (Chart.js Bar Chart)
+        function initAsymmetricGainsChart() {
+            const ctx = document.getElementById('asymmetricGainsChart').getContext('2d');
+            asymmetricGainsChartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Alstom (GE Devri)', 'BNP Paribas (OFAC)', 'Adani (Short Kârı)', 'Credit Suisse (AT1)', 'Rusya Rezerv (Dondurma)', 'Siemens (Monitör)'],
+                    datasets: [
+                        {
+                            label: 'Hedef Ülkenin Net Kaybı ($ Milyar)',
+                            data: [32.4, 8.97, 150.0, 17.0, 300.0, 1.6],
+                            backgroundColor: 'rgba(239, 68, 68, 0.85)',
+                            borderColor: '#b91c1c',
+                            borderWidth: 1
+                        },
+                        {
+                            label: 'Taarruz Edenin Doğrudan Kazancı ($ Milyar)',
+                            data: [17.0, 8.97, 0.022, 16.0, 300.0, 1.6],
+                            backgroundColor: 'rgba(16, 185, 129, 0.85)',
+                            borderColor: '#047857',
+                            borderWidth: 1
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: { display: true, text: 'Finansal Büyüklük ($ Milyar)' }
+                        }
+                    },
+                    plugins: {
+                        legend: { position: 'bottom' }
+                    }
+                }
+            });
+        }
+
+        // Render States Table
+        function renderStatesTable(data) {
+            const tbody = document.getElementById('states-table-body');
+            tbody.innerHTML = '';
+            data.forEach(item => {
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-slate-50 transition';
+                tr.innerHTML = `
+                    <td class="p-3 font-bold text-[#121417] border-b border-slate-100">${item.country}</td>
+                    <td class="p-3 text-slate-600 border-b border-slate-100">${item.cyber}</td>
+                    <td class="p-3 text-slate-600 border-b border-slate-100">${item.fin}</td>
+                    <td class="p-3 font-mono text-slate-700 border-b border-slate-100">${item.law}</td>
+                    <td class="p-3 font-medium text-emerald-800 bg-emerald-50/30 border-b border-slate-100">${item.benefit}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function filterStates() {
+            const query = document.getElementById('state-search').value.toLowerCase();
+            const bloc = document.getElementById('state-bloc-filter').value;
+            const filtered = statesData.filter(item => {
+                const matchesSearch = item.country.toLowerCase().includes(query) || 
+                                      item.cyber.toLowerCase().includes(query) || 
+                                      item.fin.toLowerCase().includes(query) ||
+                                      item.law.toLowerCase().includes(query) ||
+                                      item.benefit.toLowerCase().includes(query);
+                const matchesBloc = (bloc === 'ALL') || (item.bloc === bloc);
+                return matchesSearch && matchesBloc;
+            });
+            renderStatesTable(filtered);
+        }
+
+        // Render Case Selectors & Logic
+        function renderCaseSelectors() {
+            const container = document.getElementById('case-selector-grid');
+            container.innerHTML = '';
+            casesData.forEach(c => {
+                const btn = document.createElement('button');
+                btn.id = 'case-btn-' + c.id;
+                btn.className = 'p-2.5 text-xs text-left rounded-lg border border-slate-200 bg-white hover:border-blue-500 hover:bg-blue-50/50 transition font-medium text-slate-800';
+                btn.innerText = c.name;
+                btn.onclick = () => selectCase(c.id);
+                container.appendChild(btn);
+            });
+        }
+
+        function selectCase(caseId) {
+            casesData.forEach(c => {
+                const btn = document.getElementById('case-btn-' + c.id);
+                if (btn) {
+                    if (c.id === caseId) {
+                        btn.className = 'p-2.5 text-xs text-left rounded-lg border-2 border-blue-600 bg-blue-50 font-bold text-blue-900 shadow-sm';
+                    } else {
+                        btn.className = 'p-2.5 text-xs text-left rounded-lg border border-slate-200 bg-white hover:border-blue-500 hover:bg-blue-50/50 transition font-medium text-slate-800';
+                    }
+                }
+            });
+
+            const caseObj = casesData.find(c => c.id === caseId);
+            if (!caseObj) return;
+
+            const detailDiv = document.getElementById('case-detail-card');
+            detailDiv.innerHTML = `
+                <div class="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-200 pb-3 gap-2">
+                    <div>
+                        <span class="text-xs font-mono bg-slate-200 text-slate-800 px-2 py-0.5 rounded uppercase">ADLİ DOSYA OTOPSİSİ</span>
+                        <h3 class="text-lg font-bold text-[#121417] mt-1">${caseObj.name}: ${caseObj.title}</h3>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs mt-3">
+                    <div class="p-3 bg-white rounded-lg border border-slate-200">
+                        <div class="font-bold text-blue-800 uppercase tracking-wider text-[10px] mb-1">Hukuki Taarruz Aygıtı</div>
+                        <p class="text-slate-700">${caseObj.tool}</p>
+                    </div>
+                    <div class="p-3 bg-red-50 rounded-lg border border-red-200">
+                        <div class="font-bold text-red-800 uppercase tracking-wider text-[10px] mb-1">🔴 Kayba Uğrayan Hedef</div>
+                        <p class="text-slate-800 font-medium">${caseObj.victim}</p>
+                    </div>
+                    <div class="p-3 bg-emerald-50 rounded-lg border border-emerald-200">
+                        <div class="font-bold text-emerald-800 uppercase tracking-wider text-[10px] mb-1">🟢 Net Fayda Sağlanan Aktör</div>
+                        <p class="text-slate-800 font-bold">${caseObj.beneficiary}</p>
+                    </div>
+                    <div class="p-3 bg-amber-50 rounded-lg border border-amber-200">
+                        <div class="font-bold text-amber-900 uppercase tracking-wider text-[10px] mb-1">Stratejik Tahribat</div>
+                        <p class="text-slate-800 font-semibold">${caseObj.damage}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Render Legal Table
+        function renderLegalTable(data) {
+            const tbody = document.getElementById('legal-table-body');
+            tbody.innerHTML = '';
+            data.forEach(item => {
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-slate-50 transition';
+                tr.innerHTML = `
+                    <td class="p-3 font-bold text-[#121417] border-b border-slate-100">${item.court}</td>
+                    <td class="p-3 text-blue-700 italic border-b border-slate-100">${item.title}</td>
+                    <td class="p-3 font-mono text-slate-600 border-b border-slate-100">${item.docNo}</td>
+                    <td class="p-3 font-mono text-slate-500 border-b border-slate-100">${item.year}</td>
+                    <td class="p-3 text-slate-700 border-b border-slate-100">${item.scope}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function filterLegal() {
+            const query = document.getElementById('legal-search').value.toLowerCase();
+            const filtered = legalData.filter(item => {
+                return item.court.toLowerCase().includes(query) || 
+                       item.title.toLowerCase().includes(query) || 
+                       item.docNo.toLowerCase().includes(query) ||
+                       item.scope.toLowerCase().includes(query);
+            });
+            renderLegalTable(filtered);
+        }
+
+        // Interactive Math Models Logic
+        function updateReflexiveModel() {
+            const alpha = parseFloat(document.getElementById('range-alpha').value);
+            const B = parseFloat(document.getElementById('range-B').value);
+            document.getElementById('val-alpha').innerText = alpha.toFixed(2);
+            document.getElementById('val-B').innerText = B.toFixed(2);
+
+            const beta = 1 - alpha;
+            const A = (alpha * B) + (beta * (1 - B));
+            
+            document.getElementById('res-reflexive-A').innerText = A.toFixed(2);
+
+            const statusEl = document.getElementById('res-reflexive-status');
+            if (A >= 0.65) {
+                statusEl.innerText = "Yüksek Teslimiyet / Karar Kilitlenmesi";
+                statusEl.className = "text-xs px-2.5 py-1 rounded-md font-medium bg-red-100 text-red-800";
+            } else if (A >= 0.45) {
+                statusEl.innerText = "Dengeli Karar Tereddüdü";
+                statusEl.className = "text-xs px-2.5 py-1 rounded-md font-medium bg-amber-100 text-amber-800";
+            } else {
+                statusEl.innerText = "Dirençli Prefrontal Karar";
+                statusEl.className = "text-xs px-2.5 py-1 rounded-md font-medium bg-emerald-100 text-emerald-800";
+            }
+        }
+
+        function updateGlostenModel() {
+            const pi = parseFloat(document.getElementById('range-pi').value);
+            const mu = parseFloat(document.getElementById('range-mu').value);
+            document.getElementById('val-pi').innerText = Math.round(pi * 100) + '%';
+            document.getElementById('val-mu').innerText = '$' + mu.toFixed(2);
+
+            const zeta = 1.0;
+            const spread = 2 * (pi * mu) + zeta;
+
+            document.getElementById('res-glosten-spread').innerText = '$' + spread.toFixed(2);
+
+            const statusEl = document.getElementById('res-glosten-status');
+            if (spread >= 25) {
+                statusEl.innerText = "Flash Crash / Kotasyon Buharlaşması";
+                statusEl.className = "text-xs px-2.5 py-1 rounded-md font-medium bg-red-100 text-red-800";
+            } else if (spread >= 10) {
+                statusEl.innerText = "Derinlik Buharlaşma Riski";
+                statusEl.className = "text-xs px-2.5 py-1 rounded-md font-medium bg-amber-100 text-amber-800";
+            } else {
+                statusEl.innerText = "Normal Piyasa Likiditesi";
+                statusEl.className = "text-xs px-2.5 py-1 rounded-md font-medium bg-emerald-100 text-emerald-800";
+            }
+        }
+
+        function updateKyleModel() {
+            const V = parseFloat(document.getElementById('range-volume').value);
+            const Q = parseFloat(document.getElementById('range-order').value);
+            document.getElementById('val-volume').innerText = V + ' Birim';
+            document.getElementById('val-order').innerText = Q + ' Birim';
+
+            const lambda = 1 / V;
+            const dP = (lambda * Q) * 0.1;
+
+            document.getElementById('res-kyle-dp').innerText = '-' + dP.toFixed(2) + '%';
+
+            const statusEl = document.getElementById('res-kyle-status');
+            if (dP >= 10) {
+                statusEl.innerText = "Borsa Çöküşü / Devre Kesici Kilitlenme";
+                statusEl.className = "text-xs px-2.5 py-1 rounded-md font-medium bg-red-100 text-red-800";
+            } else if (dP >= 4) {
+                statusEl.innerText = "Yüksek Oynaklık Şoku";
+                statusEl.className = "text-xs px-2.5 py-1 rounded-md font-medium bg-amber-100 text-amber-800";
+            } else {
+                statusEl.innerText = "Sınırlı Oynaklık";
+                statusEl.className = "text-xs px-2.5 py-1 rounded-md font-medium bg-slate-200 text-slate-800";
+            }
+        }
+
+        function updateBankRunModel() {
+            const S = parseFloat(document.getElementById('range-panic').value);
+            const theta = parseFloat(document.getElementById('range-theta').value);
+            document.getElementById('val-panic').innerText = S.toFixed(1) + ' / 10';
+            document.getElementById('val-theta').innerText = Math.round(theta * 100) + '%';
+
+            const kappa = 0.12;
+            const outflowPercent = Math.min(100, (kappa * S * (1 - theta) * 100));
+
+            document.getElementById('res-bankrun-outflow').innerText = '%' + outflowPercent.toFixed(1) + ' Kayıp';
+
+            const statusEl = document.getElementById('res-bankrun-status');
+            if (outflowPercent >= 60) {
+                statusEl.innerText = "Akut İflas / FINMA Müdahalesi";
+                statusEl.className = "text-xs px-2.5 py-1 rounded-md font-medium bg-red-100 text-red-800";
+            } else if (outflowPercent >= 30) {
+                statusEl.innerText = "Kritik Likidite Sıkışıklığı";
+                statusEl.className = "text-xs px-2.5 py-1 rounded-md font-medium bg-amber-100 text-amber-800";
+            } else {
+                statusEl.innerText = "Yönetilebilir Çıkış Akışı";
+                statusEl.className = "text-xs px-2.5 py-1 rounded-md font-medium bg-emerald-100 text-emerald-800";
+            }
+        }
+
+        // Initialize Neuro Radar Chart (Chart.js)
+        function initNeuroRadarChart() {
+            const ctx = document.getElementById('neuroRadarChart').getContext('2d');
+            neuroRadarChartInstance = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: [
+                        'Mali Çözüm Maliyeti (Ters)',
+                        'Toparlanma Hızı',
+                        'Sanayi Kapasitesi Koruma',
+                        'Kayıpları Silme Cesareti',
+                        'Ahlaki Tehlike Önleme'
+                    ],
+                    datasets: [
+                        {
+                            label: 'Amigdala Güdümlü Kriz Yönetimi (Panik)',
+                            data: [25, 30, 35, 20, 15],
+                            backgroundColor: 'rgba(239, 68, 68, 0.2)',
+                            borderColor: 'rgba(239, 68, 68, 1)',
+                            borderWidth: 2,
+                            pointBackgroundColor: 'rgba(239, 68, 68, 1)'
+                        },
+                        {
+                            label: 'dlPFC Güdümlü Kriz Yönetimi (Soğukkanlı)',
+                            data: [85, 90, 80, 95, 90],
+                            backgroundColor: 'rgba(16, 185, 129, 0.2)',
+                            borderColor: 'rgba(16, 185, 129, 1)',
+                            borderWidth: 2,
+                            pointBackgroundColor: 'rgba(16, 185, 129, 1)'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            min: 0,
+                            max: 100,
+                            ticks: { display: false }
+                        }
+                    },
+                    plugins: {
+                        legend: { position: 'bottom' }
+                    }
+                }
+            });
+        }
+
+        // Initialize Risk Horizontal Bar Chart (Chart.js)
+        function initRiskBarChart() {
+            const ctx = document.getElementById('riskBarChart').getContext('2d');
+            
+            const sortedRisk = [...riskData].sort((a, b) => b.score - a.score);
+            const labels = sortedRisk.map(r => r.country);
+            const scores = sortedRisk.map(r => r.score);
+
+            riskBarChartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Sistemik Kırılganlık Skoru (1-10)',
+                        data: scores,
+                        backgroundColor: scores.map(s => s >= 8.5 ? 'rgba(220, 38, 38, 0.85)' : (s >= 7.0 ? 'rgba(217, 119, 6, 0.85)' : 'rgba(37, 99, 235, 0.85)')),
+                        borderColor: scores.map(s => s >= 8.5 ? '#b91c1c' : (s >= 7.0 ? '#b45309' : '#1d4ed8')),
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            min: 0,
+                            max: 10,
+                            title: { display: true, text: 'Kırılganlık Skoru (10 = Azami Hassas / Kolay Hedef)' }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                afterBody: function(context) {
+                                    const index = context[0].dataIndex;
+                                    const item = sortedRisk[index];
+                                    return `Birincil Fay Hattı: ${item.fault}\nAltyapı Darboğazı: ${item.bottleneck}`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>

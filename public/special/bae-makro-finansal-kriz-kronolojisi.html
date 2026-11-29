@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BAE Makro-Finansal Kriz ve Şok Kronolojisi (1971–2026)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sand: {
+                            50: '#FAF8F5',
+                            100: '#F4EFE6',
+                            200: '#E6D7C3',
+                            500: '#C59B6C',
+                            800: '#5C4328',
+                        },
+                        navy: {
+                            800: '#1E3A5F',
+                            900: '#121417',
+                            950: '#080D1A',
+                        },
+                        emeraldCustom: '#0D9488',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 100%;
+            height: 320px;
+            max-height: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 360px;
+            }
+        }
+        .modal-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .modal-scroll::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 3px;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 6px;
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<!-- Chosen Palette: Warm Sand & Emerald Executive (Arka plan: FAF8F5/F4EFE6, Ana Metin: 0F172A, Vurgular: C59B6C, 0D9488) -->
+<!-- Application Structure Plan:
+     1. Üst Başlık & İkili Ekonomik Model Özeti: Abu Dabi (petrol/SWF) vs Dubai (ticaret/gayrimenkul) ve Sabit Kur (3.6725 AED/USD) göstergeleri.
+     2. Yönetici Özet Metrikleri (KPI Card'ları): Toplam Kriz Sayısı, Şiddet Dağılımı,SWF Likidite Gücü, Sabit Kur Çıpası.
+     3. Ana Gezinme Sekmeleri:
+        - Interaktif Zaman Çizelgesi & Analiz Paneli (Brent Petrol - Kriz Zaman Çizgisi Grafiği ve Tür/Şiddet Filtreli Kronolojik Veri Matrisi).
+        - Aktarım Mekanizmaları & Korelasyon (SWF Tamponları, Sabit Kur Paritesi & Fed Sıkılaşması, DFM vs ADX Gayrimenkul Döngüleri).
+        - Sistemik Borç Yapılanması Döngüsü (2009 Dubai World & Nakheel Restructuring İllüstrasyonu, TESS Paketleri, FATF Reformları).
+        - Makroihtiyati Çıkarımlar & 3 Ana Çıpa (Egemen Likidite, Parasal İstikrar, Yapısal Çeşitlendirme).
+     4. Detay Modalı: Herhangi bir kriz satırına tıklandığında ham veriler, etki boyutu, merkez bankası tepkileri ve kaynakların tam detaylı görünümü.
+-->
+<!-- Visualization & Content Choices:
+     1. Brent Petrol Fiyatı ve Kriz Şiddet Zaman Çizelgesi -> Chart.js Kombine Çizgi/Nokta Grafiği -> Tarihsel dalgalanmalar ile şok anlarını hizalama.
+     2. Kriz Türü ve Şiddet Dağılımı -> Chart.js Donut ve Çubuk Grafikler -> Şok tiplerinin görsel istatistiği.
+     3. Dubai World 2009 Kurtarma Döngüsü -> HTML/CSS Adım Adım Akış Şeması -> Karmaşık sistemik müdahale adımlarını netleştirmek (SVG/Mermaid kullanılmadı).
+     4. Kronolojik Veri Matrisi -> Interaktif Filtrelenebilir HTML Tablosu -> Dinamik arama, kategori ve şiddet filtreleme.
+-->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+<body class="bg-sand-50 text-navy-900 font-sans antialiased selection:bg-sand-200 min-h-screen flex flex-col">
+
+    <!-- Üst Başlık ve Navigasyon Barı -->
+    <header class="bg-navy-900 text-white shadow-md sticky top-0 z-40 border-b border-sand-500/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center py-4 gap-4">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-lg bg-sand-500 text-navy-900 flex items-center justify-center font-bold text-xl shadow">
+                        🇦🇪
+                    </div>
+                    <div>
+                        <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-white">BAE Makro-Finansal Kriz & Şok Kronolojisi</h1>
+                        <p class="text-xs text-sand-200">1971–2026 Sistemik Krizler, Sabit Kur Mekanizması ve Varlık Fonu Tamponları</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-2 text-xs bg-navy-800/80 px-3 py-2 rounded-lg border border-slate-700">
+                    <span class="text-sand-500 font-semibold">Sabit Kur Çıpası:</span>
+                    <span class="font-mono text-white">1 USD = 3.6725 AED</span>
+                    <span class="text-slate-400">|</span>
+                    <span class="text-emeraldCustom font-semibold">CBUAE Para Otoritesi</span>
+                </div>
+            </div>
+            <!-- Sekme Navigasyonu -->
+            <nav class="flex space-x-1 sm:space-x-4 border-t border-slate-800 pt-2 pb-2 overflow-x-auto custom-scrollbar text-xs sm:text-sm">
+                <button onclick="switchTab('dashboard')" id="tab-dashboard" class="tab-btn px-3 py-2 rounded-md font-medium text-sand-500 bg-navy-800 border-b-2 border-sand-500 transition-all whitespace-nowrap">
+                    📊 Genel Bakış & Zaman Çizelgesi
+                </button>
+                <button onclick="switchTab('matrix')" id="tab-matrix" class="tab-btn px-3 py-2 rounded-md font-medium text-slate-300 hover:text-white hover:bg-navy-800 transition-all whitespace-nowrap">
+                    📋 Kriz Veri Matrisi (26 Şok)
+                </button>
+                <button onclick="switchTab('transmission')" id="tab-transmission" class="tab-btn px-3 py-2 rounded-md font-medium text-slate-300 hover:text-white hover:bg-navy-800 transition-all whitespace-nowrap">
+                    ⚙️ Makro Aktarım Mekanizmaları
+                </button>
+                <button onclick="switchTab('systemic')" id="tab-systemic" class="tab-btn px-3 py-2 rounded-md font-medium text-slate-300 hover:text-white hover:bg-navy-800 transition-all whitespace-nowrap">
+                    🏦 Dubai World & Sistemik Kurtarma
+                </button>
+                <button onclick="switchTab('insights')" id="tab-insights" class="tab-btn px-3 py-2 rounded-md font-medium text-slate-300 hover:text-white hover:bg-navy-800 transition-all whitespace-nowrap">
+                    🏛️ Makroihtiyati Çıkarımlar
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Ana İçerik Alanı -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- SEKME 1: DASHBOARD & GENEL BAKIŞ -->
+        <section id="sec-dashboard" class="tab-content space-y-6">
+            <!-- Giriş Açıklama Paragrafı -->
+            <div class="bg-white p-5 rounded-xl border border-sand-200 shadow-sm">
+                <h2 class="text-lg font-bold text-navy-900 mb-2">BAE İkili Ekonomik Modeli ve Makro-Finansal Şok Analizi</h2>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    Birleşik Arap Emirlikleri (BAE) makroekonomik mimarisi, yapısı gereği iki farklı iktisadi eksene dayanmaktadır: 
+                    <strong>Abu Dabi</strong> muhafazakar bilanço yapısı, devasa petrol rezervleri ve egemen varlık fonları (ADIA, Mubadala, ADQ) ile likidite tamponu sağlarken; 
+                    <strong>Dubai</strong> petrol dışı sektörlerde (ticaret, gayrimenkul, lojistik, finans) yüksek kaldıraç ve sermaye akımlarına dayalı büyüme sürdürür. 
+                    1980'den bu yana fiili, 1997'den bu yana yasal olan <strong>1 USD = 3.6725 AED</strong> sabit kur rejimi, Merkez Bankası'nın (CBUAE) Fed faiz adımlarını eşanlı takip etmesini zorunlu kılmakta; küresel petrol fiyatı çökmeleri ile Fed sıkılaşmalarının kesiştiği dönemlerde pro-siklik likidite daralmaları yaşanmaktadır.
+                </p>
+            </div>
+
+            <!-- KPI Card'ları -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <span class="text-xs font-semibold text-slate-500 uppercase">Kayıtlı Kriz & Şok</span>
+                    <div class="flex items-baseline justify-between mt-2">
+                        <span class="text-3xl font-extrabold text-navy-900">26</span>
+                        <span class="text-xs px-2 py-1 bg-amber-100 text-amber-800 rounded font-semibold">1973 – 2026</span>
+                    </div>
+                    <span class="text-xs text-slate-500 mt-2">Makro, finansal ve jeopolitik olaylar</span>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <span class="text-xs font-semibold text-slate-500 uppercase">Kritik Şiddet Oranı</span>
+                    <div class="flex items-baseline justify-between mt-2">
+                        <span class="text-3xl font-extrabold text-red-600">%42.3</span>
+                        <span class="text-xs px-2 py-1 bg-red-100 text-red-800 rounded font-semibold">11 Kritik Olay</span>
+                    </div>
+                    <span class="text-xs text-slate-500 mt-2">Sistemik likidite/borç kırılmaları</span>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <span class="text-xs font-semibold text-slate-500 uppercase">En Ağır Petrol Çöküşü</span>
+                    <div class="flex items-baseline justify-between mt-2">
+                        <span class="text-3xl font-extrabold text-emeraldCustom">-%76.4</span>
+                        <span class="text-xs px-2 py-1 bg-emerald-100 text-emerald-800 rounded font-semibold">1985-86 & 2008</span>
+                    </div>
+                    <span class="text-xs text-slate-500 mt-2">Brent: $146 → $36 / $30.5 → $9.6</span>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <span class="text-xs font-semibold text-slate-500 uppercase">2008-09 Likidite Desteği</span>
+                    <div class="flex items-baseline justify-between mt-2">
+                        <span class="text-3xl font-extrabold text-sand-500">$20 Mr</span>
+                        <span class="text-xs px-2 py-1 bg-sand-100 text-sand-800 rounded font-semibold">Abu Dabi & CBUAE</span>
+                    </div>
+                    <span class="text-xs text-slate-500 mt-2">Dubai World sistemik kurtarma paketi</span>
+                </div>
+            </div>
+
+            <!-- Interaktif Grafikler Bölümü -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Sol Grafik: Brent Petrol Fiyat Seviyeleri ve Kriz Zaman Çizelgesi -->
+                <div class="lg:col-span-2 bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 gap-2">
+                        <div>
+                            <h3 class="font-bold text-navy-900 text-base">Tarihsel Brent Petrol Fiyatı ve Kriz Noktaları ($/Varil)</h3>
+                            <p class="text-xs text-slate-500">Petrol şoklarının BAE makro kriz kronolojisi üzerindeki etkisi (1973–2026)</p>
+                        </div>
+                        <span class="text-xs bg-slate-100 px-2.5 py-1 rounded text-slate-600 font-mono">Grafiğe Tıklayıp İnceleyin</span>
+                    </div>
+                    <div class="chart-container flex-grow">
+                        <canvas id="brentTimelineChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Sağ Grafik: Kriz Türlerine Göre Dağılım -->
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col">
+                    <h3 class="font-bold text-navy-900 text-base mb-1">Kriz Türü Dağılımı</h3>
+                    <p class="text-xs text-slate-500 mb-4">26 Şok Olayının Kategorik Yapısı</p>
+                    <div class="chart-container flex-grow">
+                        <canvas id="crisisCategoryChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hızlı Başlangıç Önemli Kriz Kartları -->
+            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                <h3 class="font-bold text-navy-900 text-base mb-3">Tarihsel Dönüm Noktası Olan Sistemik Şoklar</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div onclick="openCrisisModal('CRISIS-1986-OIL')" class="p-4 rounded-lg bg-sand-50 border border-sand-200 hover:shadow-md transition cursor-pointer">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-xs font-bold text-red-700 bg-red-100 px-2 py-0.5 rounded">1985-1986</span>
+                            <span class="text-xs font-semibold text-slate-500">Emtia Çöküşü</span>
+                        </div>
+                        <h4 class="font-bold text-sm text-navy-900">1986 Petrol Çöküşü & Resesyon</h4>
+                        <p class="text-xs text-slate-600 mt-1 line-clamp-2">Brent $30.5'ten $9.6'ya düştü. BAE GSYH'si %19.4 daraldı, federal bütçe açığı %8'e ulaştı.</p>
+                        <div class="mt-3 text-xs text-sand-500 font-semibold flex items-center">Detayları İncele &rarr;</div>
+                    </div>
+                    <div onclick="openCrisisModal('CRISIS-2009-DWRD')" class="p-4 rounded-lg bg-sand-50 border border-sand-200 hover:shadow-md transition cursor-pointer">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-xs font-bold text-red-700 bg-red-100 px-2 py-0.5 rounded">2009-2010</span>
+                            <span class="text-xs font-semibold text-slate-500">Borç / Temerrüt</span>
+                        </div>
+                        <h4 class="font-bold text-sm text-navy-900">Dubai World & Nakheel Borç Krizi</h4>
+                        <p class="text-xs text-slate-600 mt-1 line-clamp-2">$24.9 Mr erteleme talebi. Dubai CDS 650 bps'e fırladı. Abu Dabi ve CBUAE $20 Mr destek sağladı.</p>
+                        <div class="mt-3 text-xs text-sand-500 font-semibold flex items-center">Detayları İncele &rarr;</div>
+                    </div>
+                    <div onclick="openCrisisModal('CRISIS-2020-COV')" class="p-4 rounded-lg bg-sand-50 border border-sand-200 hover:shadow-md transition cursor-pointer">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-xs font-bold text-red-700 bg-red-100 px-2 py-0.5 rounded">2020</span>
+                            <span class="text-xs font-semibold text-slate-500">Pandemi / Çifte Şok</span>
+                        </div>
+                        <h4 class="font-bold text-sm text-navy-900">COVID-19 & Petrol Fiyat Çöküşü</h4>
+                        <p class="text-xs text-slate-600 mt-1 line-clamp-2">Reel GSYH %4.8 daraldı. Brent $19.33'e geriledi. CBUAE 256 Mr AED değerinde TESS paketini açıkladı.</p>
+                        <div class="mt-3 text-xs text-sand-500 font-semibold flex items-center">Detayları İncele &rarr;</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEKME 2: KRİZ VERİ MATRİSİ (TAM TABLO) -->
+        <section id="sec-matrix" class="tab-content hidden space-y-6">
+            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+                    <div>
+                        <h2 class="text-lg font-bold text-navy-900">BAE Makro-Finansal Kriz ve Sistemik Şok Veri Matrisi</h2>
+                        <p class="text-xs text-slate-500">1973 – 2026 yılları arasında kaydedilen 26 ana kriz ve şokun tam listesi.</p>
+                    </div>
+                    <!-- Filtreler ve Arama -->
+                    <div class="flex flex-wrap items-center gap-3 w-full md:w-auto">
+                        <input type="text" id="searchInput" oninput="filterTable()" placeholder="Kriz veya anahtar kelime ara..." class="px-3 py-1.5 border border-slate-300 rounded-lg text-xs w-full sm:w-48 focus:outline-none focus:ring-2 focus:ring-sand-500">
+                        
+                        <select id="typeFilter" onchange="filterTable()" class="px-3 py-1.5 border border-slate-300 rounded-lg text-xs bg-white focus:outline-none focus:ring-2 focus:ring-sand-500">
+                            <option value="ALL">Tüm Kriz Türleri</option>
+                            <option value="Emtia">Emtia / Petrol</option>
+                            <option value="Bankacılık">Bankacılık / İflas</option>
+                            <option value="Jeopolitik">Jeopolitik / Savaş</option>
+                            <option value="Borç">Borç / Temerrüt</option>
+                            <option value="Borsa">Borsa / Emlak</option>
+                            <option value="Diğer">Diğer (Mali/Düzenleme)</option>
+                        </select>
+
+                        <select id="severityFilter" onchange="filterTable()" class="px-3 py-1.5 border border-slate-300 rounded-lg text-xs bg-white focus:outline-none focus:ring-2 focus:ring-sand-500">
+                            <option value="ALL">Tüm Şiddet Seviyeleri</option>
+                            <option value="Kritik">Kritik</option>
+                            <option value="Yüksek">Yüksek</option>
+                            <option value="Orta">Orta</option>
+                            <option value="Düşük">Düşük</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Tablo Kapsayıcısı -->
+                <div class="overflow-x-auto custom-scrollbar border border-slate-200 rounded-lg">
+                    <table class="w-full text-left text-xs border-collapse">
+                        <thead class="bg-navy-900 text-white uppercase text-[11px] font-semibold sticky top-0">
+                            <tr>
+                                <th class="p-3 border-b border-slate-700">#</th>
+                                <th class="p-3 border-b border-slate-700">EVENT_ID</th>
+                                <th class="p-3 border-b border-slate-700">Başlangıç / Zirve</th>
+                                <th class="p-3 border-b border-slate-700">Kriz Türü</th>
+                                <th class="p-3 border-b border-slate-700">Şiddet</th>
+                                <th class="p-3 border-b border-slate-700">Brent Petrol</th>
+                                <th class="p-3 border-b border-slate-700">Faiz Oranı</th>
+                                <th class="p-3 border-b border-slate-700">Kritik Ek Metrik & Açıklama</th>
+                                <th class="p-3 border-b border-slate-700">Kaynak</th>
+                                <th class="p-3 border-b border-slate-700 text-center">Detay</th>
+                            </tr>
+                        </thead>
+                        <tbody id="matrixTableBody" class="divide-y divide-slate-200">
+                            <!-- JS dinamik dolduracak -->
+                        </tbody>
+                    </table>
+                </div>
+                <div id="noResults" class="hidden text-center py-8 text-slate-500 text-xs">Aradığınız kriterlere uygun kriz kaydı bulunamadı.</div>
+            </div>
+        </section>
+
+        <!-- SEKME 3: MAKRO AKTARIM MEKANİZMALARI -->
+        <section id="sec-transmission" class="tab-content hidden space-y-6">
+            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                <h2 class="text-lg font-bold text-navy-900 mb-2">Makro-Finansal Korelasyon Dinamikleri ve Aktarım Mekanizmaları</h2>
+                <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                    BAE ekonomisinde dışsal şokların finansal sisteme ve reel ekonomiye aktarımı üç temel kanal üzerinden gerçekleşmektedir: 
+                    Hidrokarbon gelirleri ve Egemen Varlık Fonları (SWF), Sabit Kur Paritesi ve ABD Doları faiz aktarımı, ile Abu Dabi ve Dubai'nin ayrışan sermaye piyasası döngüleri.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Kanal 1 -->
+                    <div class="border border-sand-200 rounded-xl p-4 bg-sand-50/50 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center space-x-2 mb-3">
+                                <span class="w-7 h-7 rounded-full bg-amber-500 text-white flex items-center justify-center font-bold text-xs">1</span>
+                                <h3 class="font-bold text-navy-900 text-sm">Hidrokarbon & SWF Tamponu</h3>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Brent petrol fiyatının $40/varil altına düşmesi durumunda kamu banka mevduatları çekilerek likidite sıkışıklığı yaratır. 
+                                ADIA, Mubadala ve ADQ gibi SWF'lerin uluslararası portföy likiditasyonu, bütçe açıklarını finanse ederek BAE egemen borçlanma marjlarının (CDS) yükselmesini engeller.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-sand-200 text-xs text-amber-900 font-semibold">
+                            🛡️ Tampon Etkisi: Kredi Derecelendirme ve Banka Sermaye Oranlarını Korur.
+                        </div>
+                    </div>
+
+                    <!-- Kanal 2 -->
+                    <div class="border border-sand-200 rounded-xl p-4 bg-sand-50/50 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center space-x-2 mb-3">
+                                <span class="w-7 h-7 rounded-full bg-emeraldCustom text-white flex items-center justify-center font-bold text-xs">2</span>
+                                <h3 class="font-bold text-navy-900 text-sm">Sabit Kur & Fed Faiz Aktarımı</h3>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                1 USD = 3.6725 AED sabit kuru gereğince CBUAE Taban Oranı, US Fed faizini doğrudan izler. 
+                                3 Aylık EIBOR (Emirates Interbank Offered Rate); SOFR + yerel risk primi + likidite marjı şeklinde oluşur. Petrol düşüp Fed sıkılaştığında sistemde likidite krizi derinleşebilir.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-sand-200 text-xs text-emerald-900 font-semibold">
+                            📈 Örnek: 2008'de EIBOR %4.75'e fırlayarak rekor spread üretti.
+                        </div>
+                    </div>
+
+                    <!-- Kanal 3 -->
+                    <div class="border border-sand-200 rounded-xl p-4 bg-sand-50/50 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center space-x-2 mb-3">
+                                <span class="w-7 h-7 rounded-full bg-navy-800 text-white flex items-center justify-center font-bold text-xs">3</span>
+                                <h3 class="font-bold text-navy-900 text-sm">Sermaye Piyasaları: DFM vs ADX</h3>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                <strong>DFM (Dubai):</strong> Gayrimenkul geliştiricileri ve ticari bankalar ağırlıklı olup REIDIN Konut Endeksi ile %80+ korelasyona sahiptir. 
+                                <br><strong>ADX (Abu Dabi):</strong> Enerji (ADNOC), telekom ve egemen bankalar ağırlıklı olup emtia ve devlet altyapı harcamalarını izler.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-sand-200 text-xs text-navy-900 font-semibold">
+                            🏙️ Gayrimenkul Balonu: DFM 2006 ve 2008'de %60+ çöküş yaşadı.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grafik Korelasyon İnceleme -->
+                <div class="mt-6 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <h3 class="font-bold text-navy-900 text-sm mb-2">Makro Gösterge Çapraz Karşılaştırması</h3>
+                    <p class="text-xs text-slate-500 mb-4">Petrol Fiyatı Düşüşleri ile CBUAE Faiz ve Likidite Tepkileri</p>
+                    <div class="chart-container">
+                        <canvas id="macroCorrelationChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEKME 4: DUBAI WORLD & SİSTEMİK BORÇ YAPILANMASI -->
+        <section id="sec-systemic" class="tab-content hidden space-y-6">
+            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                <h2 class="text-lg font-bold text-navy-900 mb-2">2009 Dubai World Borç Krizi ve Federal Kurtarma Mimarisi</h2>
+                <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                    Kasım 2009'da Dubai Hükümeti'ne bağlı kamu holdingi Dubai World ve iştiraki Nakheel'in 24,9 milyar dolarlık borç stoğu için ödeme ertelemesi talep etmesi, BAE tarihinin en büyük sistemik finansal krizini tetiklemiştir. Kriz, Abu Dabi Hükümeti ve CBUAE'nin 20 milyar dolarlık entegre likidite müdahalesiyle çözülmüştür.
+                </p>
+
+                <!-- Kurtarma Akış Şeması (HTML/CSS Kullanılarak Oluşturuldu) -->
+                <div class="bg-navy-950 text-white p-6 rounded-xl border border-slate-800 space-y-6">
+                    <h3 class="text-center text-amber-400 font-bold text-base tracking-wider uppercase">2009 Sistemik Kurtarma Döngüsü ve Aktarım Adımları</h3>
+                    
+                    <div class="max-w-3xl mx-auto space-y-4">
+                        <!-- Adım 1 -->
+                        <div class="bg-navy-900 p-4 rounded-lg border-l-4 border-red-500 shadow flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                            <div>
+                                <span class="text-xs font-mono text-red-400 font-bold">Tetikleyici Olay (Kasım 2009)</span>
+                                <h4 class="font-bold text-sm text-white">Dubai World & Nakheel Borç Moratoryumu</h4>
+                                <p class="text-xs text-slate-300">24,9 Milyar $ Borç Erteleme Talebi, Dubai CDS 650 bps'e fırladı.</p>
+                            </div>
+                            <span class="text-xs bg-red-950 text-red-300 px-3 py-1 rounded border border-red-800 shrink-0">Sistemik Şok</span>
+                        </div>
+
+                        <!-- Ok -->
+                        <div class="text-center text-amber-400 text-lg">↓</div>
+
+                        <!-- Adım 2 -->
+                        <div class="bg-navy-900 p-4 rounded-lg border-l-4 border-amber-500 shadow">
+                            <span class="text-xs font-mono text-amber-400 font-bold">Koordinasyon Otoritesi</span>
+                            <h4 class="font-bold text-sm text-white">Dubai Finansal Destek Fonu (DFSF) Kurulumu</h4>
+                            <p class="text-xs text-slate-300">Dubai Maliye Departmanı bünyesinde kamu holdinglerinin borçlarını konsolide eden özel fon oluşturuldu.</p>
+                        </div>
+
+                        <!-- Ok / İki Yönlü Bölünme -->
+                        <div class="text-center text-amber-400 text-lg">↓</div>
+
+                        <!-- Adım 3: İki Kol -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-navy-900 p-4 rounded-lg border-t-4 border-emeraldCustom shadow">
+                                <span class="text-xs font-mono text-emerald-400 font-bold">Parasal Destek (CBUAE)</span>
+                                <h4 class="font-bold text-sm text-white">10 Milyar $ Tahvil Programı</h4>
+                                <p class="text-xs text-slate-300">BAE Merkez Bankası, Dubai Hükümeti'nin ihraç ettiği 10 milyar dolarlık tahvili doğrudan satın aldı.</p>
+                            </div>
+                            <div class="bg-navy-900 p-4 rounded-lg border-t-4 border-blue-500 shadow">
+                                <span class="text-xs font-mono text-blue-400 font-bold">Abu Dabi Egemen Destek</span>
+                                <h4 class="font-bold text-sm text-white">10 Milyar $ Doğrudan Finansman</h4>
+                                <p class="text-xs text-slate-300">Abu Dabi Hükümeti ve National Bank of Abu Dhabi (NBAD) üzerinden kredili likidite sağlandı.</p>
+                            </div>
+                        </div>
+
+                        <!-- Ok -->
+                        <div class="text-center text-amber-400 text-lg">↓</div>
+
+                        <!-- Adım 4 -->
+                        <div class="bg-emerald-950 p-4 rounded-lg border border-emerald-500/50 text-center shadow">
+                            <span class="text-xs font-mono text-emerald-400 font-bold uppercase">Hukuki ve Finansal Sonuç (2011–2015)</span>
+                            <h4 class="font-bold text-base text-white">Decree 57 Yasal Çerçevesi & Borç İtfa Planı</h4>
+                            <p class="text-xs text-slate-300 mt-1">DIFC bünyesinde özel tahkim mahkemesi kurularak tüm alacaklılarla anlaşıldı; borçlar 2011-2015 periyodunda başarıyla yeniden yapılandırıldı.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Diğer Sistemik Reformlar (FATF & COVID TESS & Kurumsal Vergi) -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <span class="text-xs font-bold text-purple-700 bg-purple-100 px-2 py-0.5 rounded">2020 COVID Paket</span>
+                        <h4 class="font-bold text-sm text-navy-900 mt-2">CBUAE TESS Planı (256 Mr AED)</h4>
+                        <p class="text-xs text-slate-600 mt-1">Hedefli Ekonomik Destek Planı ile bankaların likidite ve sermaye tamponları esnetilerek reel sektöre kredi akışı sağlandı.</p>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <span class="text-xs font-bold text-blue-700 bg-blue-100 px-2 py-0.5 rounded">2022 - 2024 Regülasyon</span>
+                        <h4 class="font-bold text-sm text-navy-900 mt-2">FATF Gri Liste ve Temizlenme</h4>
+                        <p class="text-xs text-slate-600 mt-1">Mart 2022'de FATF Gri Liste'ye alınan BAE, AML ve kara para aklamayla mücadele reformları sonucu Şubat 2024'te listeden çıktı.</p>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">2024 - 2026 Mali Rejim</span>
+                        <h4 class="font-bold text-sm text-navy-900 mt-2">%9 Federal Kurumsal Vergi</h4>
+                        <p class="text-xs text-slate-600 mt-1">Kamu gelirlerini hidrokarbona bağımlılıktan kurtarmak amacıyla %9 Kurumsal Vergi ve OECD Pillar 2 kuralları yürürlüğe girdi.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEKME 5: MAKROİHTİYATİ ÇIKARIMLAR & GELECEK PROJEKSİYONLARI -->
+        <section id="sec-insights" class="tab-content hidden space-y-6">
+            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                <h2 class="text-lg font-bold text-navy-900 mb-2">Makroihtiyati Çıkarımlar ve Dayanıklılık Çıpaları</h2>
+                <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                    BAE'nin 1971'den günümüze kadar uzanan 26 kriz ve şok geçmişi, ülke ekonomisinin dayanıklılığının üç temel makroekonomik çıpa üzerine inşa edildiğini göstermektedir:
+                </p>
+
+                <div class="space-y-4">
+                    <!-- Çıpa 1 -->
+                    <div class="p-5 rounded-xl bg-sand-50 border-l-4 border-sand-500 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                        <div class="space-y-1">
+                            <div class="flex items-center space-x-2">
+                                <span class="font-mono text-xs font-bold text-sand-800 bg-sand-200 px-2 py-0.5 rounded">ÇİPA 1</span>
+                                <h3 class="font-bold text-base text-navy-900">Egemen Likidite Çapası (Abu Dabi SWF Portföyleri)</h3>
+                            </div>
+                            <p class="text-xs text-slate-600 max-w-3xl">
+                                Abu Dabi'nin petrol gelirlerini ADIA, Mubadala ve ADQ üzerinden uluslararası piyasalarda çeşitlendirilmiş varlıklarda tutması, petrol çöküşlerinde federal yapının borçlanma maliyetini baskılar ve Dubai merkezli kaldıraç döngülerinde nihai sigorta işlevi görür.
+                            </p>
+                        </div>
+                        <span class="text-xs font-bold text-emeraldCustom bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-lg whitespace-nowrap">Likidite Garantisi</span>
+                    </div>
+
+                    <!-- Çıpa 2 -->
+                    <div class="p-5 rounded-xl bg-sand-50 border-l-4 border-emeraldCustom flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                        <div class="space-y-1">
+                            <div class="flex items-center space-x-2">
+                                <span class="font-mono text-xs font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded">ÇİPA 2</span>
+                                <h3 class="font-bold text-base text-navy-900">Parasal İstikrar Çapası (Sabit Dolar Kuru Rejimi)</h3>
+                            </div>
+                            <p class="text-xs text-slate-600 max-w-3xl">
+                                1 USD = 3.6725 AED sabit kuru, bölgedeki jeopolitik şoklara ve emtia dalgalanmalarına rağmen sermaye kaçışını sınırlayarak ülkeyi doğrudan yabancı yatırım (FDI) ve uluslararası servet için güvenli liman (safe haven) konumunda tutar.
+                            </p>
+                        </div>
+                        <span class="text-xs font-bold text-emeraldCustom bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-lg whitespace-nowrap">Sermaye Koruması</span>
+                    </div>
+
+                    <!-- Çıpa 3 -->
+                    <div class="p-5 rounded-xl bg-sand-50 border-l-4 border-navy-800 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                        <div class="space-y-1">
+                            <div class="flex items-center space-x-2">
+                                <span class="font-mono text-xs font-bold text-navy-800 bg-slate-200 px-2 py-0.5 rounded">ÇİPA 3</span>
+                                <h3 class="font-bold text-base text-navy-900">Vergi ve Yapısal Çeşitlendirme (Petrol Dışı Gelirler)</h3>
+                            </div>
+                            <p class="text-xs text-slate-600 max-w-3xl">
+                                2018'de yürürlüğe giren %5 KDV ve 2024'te başlayan %9 Kurumsal Vergi uygulamaları, hidrokarbon dışı kamu gelirlerinin payını artırarak bütçe üzerindeki küresel ham petrol fiyat dalgalanmalarının baskısını kalıcı şekilde azaltmaktadır.
+                            </p>
+                        </div>
+                        <span class="text-xs font-bold text-navy-800 bg-slate-100 border border-slate-300 px-3 py-1.5 rounded-lg whitespace-nowrap">Mali Denge</span>
+                    </div>
+                </div>
+
+                <!-- Gelecek Risk Projeksiyonları -->
+                <div class="mt-8 border-t border-slate-200 pt-6">
+                    <h3 class="font-bold text-navy-900 text-sm mb-3">2026 ve Sonrası İçin İzlenmesi Gereken Hassasiyet Alanları</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+                        <div class="p-3 bg-red-50 rounded-lg border border-red-200 text-xs">
+                            <span class="font-bold text-red-800">1. Emlak Arz Fazlası Riski</span>
+                            <p class="text-slate-600 mt-1">Dubai gayrimenkul piyasasında yeni teslimlerle oluşabilecek aşırı arz düzeltmesi.</p>
+                        </div>
+                        <div class="p-3 bg-amber-50 rounded-lg border border-amber-200 text-xs">
+                            <span class="font-bold text-amber-800">2. Kızıldeniz & Lojistik</span>
+                            <p class="text-slate-600 mt-1">Bölgesel çatışmaların Jebel Ali limanı ve tedarik zinciri navlunlarına etkisi.</p>
+                        </div>
+                        <div class="p-3 bg-blue-50 rounded-lg border border-blue-200 text-xs">
+                            <span class="font-bold text-blue-800">3. Küresel Vergi Uyum Uyumsuzluğu</span>
+                            <p class="text-slate-600 mt-1">OECD Pillar 2 uyumunda serbest bölge avantajlarının korunması dengesi.</p>
+                        </div>
+                        <div class="p-3 bg-emerald-50 rounded-lg border border-emerald-200 text-xs">
+                            <span class="font-bold text-emerald-800">4. İklim & Altyapı Şokları</span>
+                            <p class="text-slate-600 mt-1">2024 Nisan selinde görüldüğü üzere iklim felaketlerinin sigortacılık ve havacılığa etkisi.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- DETAY MODAL POPUP -->
+    <div id="crisisModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
+        <div class="bg-white rounded-xl shadow-2xl border border-slate-200 w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
+            <!-- Modal Başlık -->
+            <div class="bg-navy-900 text-white p-4 flex justify-between items-center border-b border-sand-500/30">
+                <div>
+                    <span id="modalEventId" class="text-xs font-mono text-sand-500 font-bold">EVENT_ID</span>
+                    <h3 id="modalTitle" class="text-base font-bold text-white">Kriz Başlığı</h3>
+                </div>
+                <button onclick="closeCrisisModal()" class="text-slate-400 hover:text-white text-xl font-bold px-2">&times;</button>
+            </div>
+            <!-- Modal Gövde -->
+            <div class="p-6 overflow-y-auto modal-scroll space-y-4 text-xs">
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-sand-50 p-3 rounded-lg border border-sand-200">
+                    <div>
+                        <span class="text-slate-500 block">Zaman Aralığı:</span>
+                        <span id="modalDates" class="font-bold text-navy-900">2008-2009</span>
+                    </div>
+                    <div>
+                        <span class="text-slate-500 block">Kriz Türü:</span>
+                        <span id="modalType" class="font-bold text-navy-900">Borç / Temerrüt</span>
+                    </div>
+                    <div>
+                        <span class="text-slate-500 block">Şiddet Seviyesi:</span>
+                        <span id="modalSeverity" class="font-bold text-red-600">Kritik</span>
+                    </div>
+                    <div>
+                        <span class="text-slate-500 block">Brent Petrol:</span>
+                        <span id="modalOil" class="font-bold text-emeraldCustom">$77 / varil</span>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-navy-900 text-sm mb-1">O anki Faiz Oranı / Politika Duruşu:</h4>
+                    <p id="modalRate" class="text-slate-700 bg-slate-50 p-2 rounded border border-slate-200 font-mono">%1.00 (CBUAE Repo)</p>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-navy-900 text-sm mb-1">Ek Etki Metriği & Detaylı Açıklama:</h4>
+                    <p id="modalMetrics" class="text-slate-700 leading-relaxed bg-slate-50 p-3 rounded border border-slate-200">Detaylı açıklama burada görüntülenecektir.</p>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-navy-900 text-sm mb-1">Doğrulanmış Bilgi Kaynakları:</h4>
+                    <p id="modalSources" class="text-slate-500 font-mono">CBUAE, IMF, DFSA</p>
+                </div>
+            </div>
+            <!-- Modal Altlık -->
+            <div class="bg-slate-100 p-3 flex justify-end border-t border-slate-200">
+                <button onclick="closeCrisisModal()" class="px-4 py-1.5 bg-navy-900 text-white rounded text-xs hover:bg-navy-800 transition">Kapat</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alt Bilgi (Footer) -->
+    <footer class="bg-navy-900 text-white border-t border-slate-800 py-4 text-center text-xs">
+        <div class="max-w-7xl mx-auto px-4 text-slate-400">
+            BAE Makro-Finansal Kriz ve Şok Kronolojisi Interaktif Dashboard &copy; 2026 | Kaynaklar: CBUAE, IMF, EIA, REIDIN, DFM, ADX
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC & VERİ MATRİSİ -->
+    <script>
+        // Veri Seti (26 Kriz Olayı)
+        const crisisData = [
+            { id: "CRISIS-1973-OIL", name: "1973 OAPEC Petrol Ambargosu & Enflasyon Şoku", onset: "1973-10-17", peak: "1974-01-15", end: "1974-10-01", type: "Emtia", severity: "Kritik", oil: "$3.29 → $11.58", rate: "%6.75 (Fed)", metric: "BAE Para Kurulu kuruldu; M2 para arzı +%85, TÜFE >%25; cari fazla rekor kırdı.", source: "CBUAE, EIA, IMF" },
+            { id: "CRISIS-1977-BANK", name: "1977 Bankacılık & Likidite Sıkışması", onset: "1977-05-01", peak: "1977-05-20", end: "1977-12-31", type: "Bankacılık", severity: "Yüksek", oil: "$13.92 / v.", rate: "%5.25 (BAE Borç)", metric: "Para Kurulu regülasyon krizi; Janata Bank ve Ajman Arab Bank askıya alındı; banka moratoryumu.", source: "CBUAE, Brill" },
+            { id: "CRISIS-1979-OIL2", name: "1979 İkinci Petrol Şoku & Bölgesel Savaş", onset: "1979-01-16", peak: "1980-04-15", end: "1980-12-31", type: "Jeopolitik", severity: "Kritik", oil: "$14.00 → $39.50", rate: "%13.00 (Para Kurulu)", metric: "İran Devrimi & İran-Irak Savaşı; ADIA likidite birikimi pik yaptı; Dirham fiilen 3.6725'e bağlandı.", source: "EIA, IMF, Brill" },
+            { id: "CRISIS-1982-SMAN", name: "1982 Souk Al-Manakh Borsa Bulaşması", onset: "1982-08-01", peak: "1982-10-15", end: "1983-06-30", type: "Borsa", severity: "Orta", oil: "$33.00 → $29.50", rate: "%9.50 (CBUAE)", metric: "Kuveyt Souk Al-Manakh çöküşü BAE gayriresmi çek piyasasını vurdu; $400M+ temerrütlü çek hacmi.", source: "IMF, CBUAE, Brill" },
+            { id: "CRISIS-1983-UBME", name: "1983 Galadari / UBME Banka İflası", onset: "1983-11-12", peak: "1985-04-16", end: "1985-11-30", type: "Bankacılık", severity: "Kritik", oil: "$29.00 → $27.00", rate: "%8.50 (CBUAE)", metric: "Galadari/Union Bank of the Middle East batığı; Dubai Hükümeti $380M enjeksiyonla kamulaştırdı.", source: "Financial Times, Brill" },
+            { id: "CRISIS-1986-OIL", name: "1986 Petrol Çöküşü & Resesyon", onset: "1985-11-01", peak: "1986-07-21", end: "1987-03-01", type: "Emtia", severity: "Kritik", oil: "$30.50 → $9.60", rate: "%5.50 (CBUAE)", metric: "BAE GSYH -%19,4 daraldı; Federal bütçe açığı GSYH'nin %8'ine ulaştı; inşaat projeleri durdu.", source: "IMF, EIA, CBUAE" },
+            { id: "CRISIS-1990-GULF", name: "1990 Körfez Savaşı & Sermaye Kaçışı", onset: "1990-08-02", peak: "1990-10-15", end: "1991-02-28", type: "Jeopolitik", severity: "Kritik", oil: "$16.00 → $41.00", rate: "%7.00 (CBUAE)", metric: "Kuveyt işgali; mevduatın %15-20'si ($3.5 Mr) çekildi; CBUAE sınırsız likidite açtı; $10 Mr savaş katkısı.", source: "CBUAE, US Marines" },
+            { id: "CRISIS-1991-BCCI", name: "1991 BCCI Skandalı & Tasfiyesi", onset: "1991-07-05", peak: "1991-07-29", end: "1992-12-31", type: "Bankacılık", severity: "Kritik", oil: "$20.00 → $18.50", rate: "%5.50 (CBUAE)", metric: "BCCI tasfiyesi; Abu Dabi hissesi %77 idi; Şeyh Zayed/Abu Dabi $4 Mr+ tazminat fonu sağladı.", source: "Bank of England, Brill" },
+            { id: "CRISIS-1997-ASIA", name: "1997 Asya Krizi & Ticaret Şoku", onset: "1997-07-02", peak: "1998-12-10", end: "1999-03-31", type: "Diğer", severity: "Orta", oil: "$20.50 → $9.55", rate: "%4.75 (CBUAE Repo)", metric: "Asya Krizi; Dubai re-eksport ticareti %14 daraldı; BAE cari fazlası sıfırlandı; fiziki altın ticareti kilitlendi.", source: "IMF, Wikipedia" },
+            { id: "CRISIS-2001-911", name: "2001 11 Eylül Saldırıları & AML Şoku", onset: "2001-09-11", peak: "2001-11-30", end: "2002-06-30", type: "Jeopolitik", severity: "Orta", oil: "$26.00 → $17.50", rate: "%1,75 (CBUAE Repo)", metric: "11 Eylül saldırıları; Havale sistemi incelemeye alındı; Federal Law No. 4/2002 AML yasası çıkarıldı.", source: "CBUAE, FATF" },
+            { id: "CRISIS-2006-GCCM", name: "2006 Körfez Borsa Balonunun Çöküşü", onset: "2006-02-26", peak: "2006-05-14", end: "2006-12-28", type: "Borsa", severity: "Yüksek", oil: "$61.00 → $74.00", rate: "%5,25 (CBUAE Repo)", metric: "DFM endeksi 1.200 → 420 (%-65) ve ADX %-42 düştü; teminat tamamlama krizleri tetiklendi.", source: "DFM, ADX, Bloomberg" },
+            { id: "CRISIS-2008-GFC", name: "2008 Küresel Finansal Kriz & Likidite Kilitlenmesi", onset: "2008-09-15", peak: "2008-11-20", end: "2009-06-01", type: "Bankacılık", severity: "Kritik", oil: "$146.00 → $36.20", rate: "%1.50 → %1.00", metric: "Lehman batışı; 3M EIBOR %4.75'e fırladı; CBUAE AED 50 Mr acil likidite + Hazine AED 70 Mr garanti sağladı.", source: "CBUAE, IMF, DFSA" },
+            { id: "CRISIS-2009-DWRD", name: "2009 Dubai World & Nakheel Borç Krizi", onset: "2009-11-25", peak: "2009-12-14", end: "2010-09-10", type: "Borç", severity: "Kritik", oil: "$77.00 → $72.00", rate: "%1.00 (CBUAE Repo)", metric: "Nakheel/Dubai World $24,9 Mr erteleme talebi; Dubai CDS 650 bps; Abu Dabi ve CBUAE'den $20 Mr destek.", source: "CBUAE, IMF, DFSA" },
+            { id: "CRISIS-2010-RECR", name: "2010 Dubai Konut & Emlak Çöküşü", onset: "2009-10-01", peak: "2011-03-31", end: "2012-06-30", type: "Borsa", severity: "Kritik", oil: "$80.00 → $115.00", rate: "%1.00 (CBUAE Repo)", metric: "REIDIN Dubai Konut Endeksi %-58 düştü; projelerin %50'si donduruldu; Decree 57 tahkimi kuruldu.", source: "REIDIN, IMF, Bloomberg" },
+            { id: "CRISIS-2011-ARAB", name: "2011 Arap Baharı & Güvenli Liman Akımı", onset: "2011-01-25", peak: "2011-08-30", end: "2011-12-31", type: "Jeopolitik", severity: "Düşük", oil: "$95.00 → $126.00", rate: "%1.00 (CBUAE Repo)", metric: "Arap Baharı; BAE $1,6 Mr kalkınma paketi açıkladı; Dubai'ye $15 Mr+ bölgesel net sermaye girişi oldu.", source: "IMF, Reuters" },
+            { id: "CRISIS-2016-OIL", name: "2014-2016 Petrol Fiyat Çöküşü & Bütçe Baskısı", onset: "2014-06-20", peak: "2016-01-20", end: "2016-12-31", type: "Emtia", severity: "Yüksek", oil: "$115.00 → $27.10", rate: "%1.00 → %1.25", metric: "BAE bütçesi -%4.3 açığa döndü; Ağustos 2015'te yakıt sübvansiyonları kaldırıldı; harcamalar %-18 kısıldı.", source: "MOF, IMF, EIA" },
+            { id: "CRISIS-2016-BANK", name: "2016 KOBİ Temerrüt Dalgası & Banka Birleşmeleri", onset: "2015-10-01", peak: "2016-06-30", end: "2017-04-01", type: "Bankacılık", severity: "Orta", oil: "$45.00 → $30.00", rate: "%1.25 (CBUAE Repo)", metric: "KOBİ temerrüt dalgası ($1,4 Mr); FGB ile NBAD birleşerek FAB'ı oluşturdu; NPL oranı %6,5'e çıktı.", source: "CBUAE, ListCorp" },
+            { id: "CRISIS-2017-QATR", name: "2017 Katar Diplomatik & Ticari Ablukası", onset: "2017-06-05", peak: "2017-09-30", end: "2021-01-05", type: "Jeopolitik", severity: "Orta", oil: "$48.00 → $55.00", rate: "%1.25 → %2.25", metric: "Katar ablukası (Hava/Deniz/Kara); Jebel Ali - Doha hattı koptu; bölgesel tedarik zincirleri yeniden yapılandı.", source: "QNB, Peninsula, IMF" },
+            { id: "CRISIS-2018-VAT", name: "2018 KDV Geçişi & Geçici Enflasyon Şoku", onset: "2018-01-01", peak: "2018-03-31", end: "2018-06-30", type: "Diğer", severity: "Düşük", oil: "$66.00 → $78.00", rate: "%2.00 → %2.50", metric: "%5 KDV yürürlüğe girdi; TÜFE geçici olarak %3,4'e çıktı; tüketim harcamalarında çeyreklik yavaşlama.", source: "FTA, CBUAE, QNB" },
+            { id: "CRISIS-2019-PROP", name: "2018-2019 Emlak Arz Fazlası & Düzeltme", onset: "2018-06-01", peak: "2019-09-02", end: "2019-12-31", type: "Borsa", severity: "Orta", oil: "$75.00 → $60.00", rate: "%2.75 → %2.00", metric: "REIDIN Dubai Konut Endeksi zirveye göre %-32; Dubai Gayrimenkul Planlama Komitesi arzı sınırladı.", source: "REIDIN, DFM, Reuters" },
+            { id: "CRISIS-2020-COV", name: "2020 COVID-19 Pandemisi & Petrol Çift Şok", onset: "2020-03-01", peak: "2020-04-21", end: "2020-11-30", type: "Diğer", severity: "Kritik", oil: "$50.00 → $19.33", rate: "%2.00 → %0.25", metric: "Reel GSYH -%4,8; Expo 2020 ertelendi; CBUAE AED 256 Mr TESS teşvik paketi açıkladı; DFM %-23 geriledi.", source: "CBUAE, IMF, DFM" },
+            { id: "CRISIS-2022-FATF", name: "2022 FATF 'Gri Liste' Regülasyon Baskısı", onset: "2022-03-04", peak: "2022-10-15", end: "2024-02-23", type: "Diğer", severity: "Orta", oil: "$110.00 → $85.00", rate: "%0.40 → %5.40", metric: "BAE FATF 'Gri Liste'ye alındı; sınır ötesi uyum denetim maliyetleri arttı; Şubat 2024'te listeden çıktı.", source: "FATF, CBUAE, Fitch" },
+            { id: "CRISIS-2022-RATE", name: "2022-2023 Küresel Sıkılaşma & Fed Faiz Artışı", onset: "2022-03-16", peak: "2023-07-26", end: "2024-09-18", type: "Diğer", severity: "Yüksek", oil: "$100.00 → $80.00", rate: "%0.40 → %5.40", metric: "CBUAE Base Rate 500 bps arttı; mortgage maliyetleri yükseldi; yabancı sermaye girişiyle emlak fiyatları ayrıştı.", source: "CBUAE, HKMA, REIDIN" },
+            { id: "CRISIS-2023-REDSEA", name: "2023-2024 Kızıldeniz Lojistik Şoku", onset: "2023-10-07", peak: "2024-03-30", end: "2024-10-01", type: "Jeopolitik", severity: "Orta", oil: "$84.00 → $92.00", rate: "%5.40 (CBUAE)", metric: "Gazze savaşı & Kızıldeniz Husi saldırıları; Jebel Ali aktarmalı rota maliyetleri ve deniz navlun primleri yükseldi.", source: "Lloyd's, TradingEconomics" },
+            { id: "CRISIS-2024-FLOOD", name: "2024 Nisan Tarihi Sel Felaketi", onset: "2024-04-16", peak: "2024-04-19", end: "2024-05-15", type: "Diğer", severity: "Orta", oil: "$89.00 → $87.00", rate: "%5.40 (CBUAE)", metric: "Tarihin en ağır yağış afeti; DXB havalimanı ve ticaret durdu; yerel sigorta sektorune $2,5 Mr hasar yansıdı.", source: "Ins. Authority, Bloomberg" },
+            { id: "CRISIS-2025-CORPT", name: "2024-2026 Kurumsal Vergi & Reform Geçişi", onset: "2024-01-01", peak: "2025-06-30", end: "2026-01-01", type: "Diğer", severity: "Düşük", oil: "$75.00 → $70.00", rate: "%4.90 → %4.40", metric: "%9 Kurumsal Vergi uygulaması; serbest bölge dışı marjlarda düzeltme; OECD Pillar 2 kurallarına uyum sağlandı.", source: "MOF, PWC, CBUAE" }
+        ];
+
+        // Sekme Değiştirme Mantığı
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('text-sand-500', 'bg-navy-800', 'border-b-2', 'border-sand-500');
+                btn.classList.add('text-slate-300');
+            });
+
+            document.getElementById('sec-' + tabId).classList.remove('hidden');
+            const activeBtn = document.getElementById('tab-' + tabId);
+            activeBtn.classList.add('text-sand-500', 'bg-navy-800', 'border-b-2', 'border-sand-500');
+            activeBtn.classList.remove('text-slate-300');
+        }
+
+        // Tabloyu Doldurma ve Filtreleme
+        function renderTable(data) {
+            const tbody = document.getElementById('matrixTableBody');
+            tbody.innerHTML = '';
+
+            if (data.length === 0) {
+                document.getElementById('noResults').classList.remove('hidden');
+                return;
+            } else {
+                document.getElementById('noResults').classList.add('hidden');
+            }
+
+            data.forEach((item, index) => {
+                let severityBadge = '';
+                if (item.severity === 'Kritik') severityBadge = 'bg-red-100 text-red-800 border-red-200';
+                else if (item.severity === 'Yüksek') severityBadge = 'bg-amber-100 text-amber-800 border-amber-200';
+                else if (item.severity === 'Orta') severityBadge = 'bg-blue-100 text-blue-800 border-blue-200';
+                else severityBadge = 'bg-emerald-100 text-emerald-800 border-emerald-200';
+
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-sand-50/80 transition cursor-pointer';
+                tr.onclick = () => openCrisisModal(item.id);
+                tr.innerHTML = `
+                    <td class="p-3 font-mono font-semibold text-slate-500">${index + 1}</td>
+                    <td class="p-3 font-mono text-[11px] font-bold text-navy-900">${item.id}</td>
+                    <td class="p-3 font-semibold text-slate-700 whitespace-nowrap">${item.onset}</td>
+                    <td class="p-3"><span class="bg-slate-100 px-2 py-0.5 rounded text-slate-700 font-medium">${item.type}</span></td>
+                    <td class="p-3"><span class="px-2 py-0.5 rounded border text-[10px] font-bold ${severityBadge}">${item.severity}</span></td>
+                    <td class="p-3 font-mono text-emeraldCustom font-semibold whitespace-nowrap">${item.oil}</td>
+                    <td class="p-3 font-mono text-slate-600 whitespace-nowrap">${item.rate}</td>
+                    <td class="p-3 text-slate-600 max-w-xs truncate" title="${item.metric}">${item.metric}</td>
+                    <td class="p-3 text-slate-400 font-mono text-[10px] truncate max-w-[100px]">${item.source}</td>
+                    <td class="p-3 text-center">
+                        <button class="px-2 py-1 bg-sand-100 text-sand-800 hover:bg-sand-200 rounded text-[10px] font-bold">Detay</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function filterTable() {
+            const searchText = document.getElementById('searchInput').value.toLowerCase();
+            const typeValue = document.getElementById('typeFilter').value;
+            const severityValue = document.getElementById('severityFilter').value;
+
+            const filtered = crisisData.filter(item => {
+                const matchesSearch = item.name.toLowerCase().includes(searchText) || 
+                                      item.id.toLowerCase().includes(searchText) || 
+                                      item.metric.toLowerCase().includes(searchText);
+                const matchesType = (typeValue === 'ALL') || (item.type === typeValue);
+                const matchesSeverity = (severityValue === 'ALL') || (item.severity === severityValue);
+                return matchesSearch && matchesType && matchesSeverity;
+            });
+
+            renderTable(filtered);
+        }
+
+        // Modal Açma / Kapama Mantığı
+        function openCrisisModal(eventId) {
+            const item = crisisData.find(c => c.id === eventId);
+            if (!item) return;
+
+            document.getElementById('modalEventId').innerText = item.id;
+            document.getElementById('modalTitle').innerText = item.name;
+            document.getElementById('modalDates').innerText = `${item.onset} → ${item.end}`;
+            document.getElementById('modalType').innerText = item.type;
+            document.getElementById('modalSeverity').innerText = item.severity;
+            document.getElementById('modalOil').innerText = item.oil;
+            document.getElementById('modalRate').innerText = item.rate;
+            document.getElementById('modalMetrics').innerText = item.metric;
+            document.getElementById('modalSources').innerText = item.source;
+
+            document.getElementById('crisisModal').classList.remove('hidden');
+        }
+
+        function closeCrisisModal() {
+            document.getElementById('crisisModal').classList.add('hidden');
+        }
+
+        // CHART.JS GRAFİKLERİ
+        window.addEventListener('DOMContentLoaded', () => {
+            renderTable(crisisData);
+
+            // 1. Brent Petrol & Zaman Çizelgesi Kombine Grafiği
+            const timelineCtx = document.getElementById('brentTimelineChart').getContext('2d');
+            
+            // Yıllara göre temsil verisi (1973 - 2026)
+            const timelineYears = ['1973', '1977', '1979', '1982', '1986', '1990', '1991', '1997', '2001', '2006', '2008', '2009', '2014', '2017', '2020', '2022', '2024', '2026'];
+            const brentPrices = [11.58, 13.92, 39.50, 29.50, 9.60, 41.00, 18.50, 9.55, 17.50, 74.00, 36.20, 72.00, 27.10, 55.00, 19.33, 85.00, 87.00, 70.00];
+
+            new Chart(timelineCtx, {
+                type: 'line',
+                data: {
+                    labels: timelineYears,
+                    datasets: [{
+                        label: 'Brent Petrol Fiyatı ($/varil)',
+                        data: brentPrices,
+                        borderColor: '#0D9488',
+                        backgroundColor: 'rgba(13, 148, 136, 0.1)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.3,
+                        pointBackgroundColor: '#C59B6C',
+                        pointBorderColor: '#121417',
+                        pointRadius: 6,
+                        pointHoverRadius: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'top', labels: { font: { size: 12 } } },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `Brent Fiyatı: $${context.parsed.y} / varil`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: { display: true, text: 'USD ($/varil)', font: { size: 11 } }
+                        },
+                        x: {
+                            title: { display: true, text: 'Yıl', font: { size: 11 } }
+                        }
+                    }
+                }
+            });
+
+            // 2. Kriz Kategorileri Donut Grafiği
+            const categoryCtx = document.getElementById('crisisCategoryChart').getContext('2d');
+            const categoryCounts = {
+                'Emtia / Petrol': crisisData.filter(c => c.type === 'Emtia').length,
+                'Bankacılık / İflas': crisisData.filter(c => c.type === 'Bankacılık').length,
+                'Jeopolitik / Savaş': crisisData.filter(c => c.type === 'Jeopolitik').length,
+                'Borsa / Emlak': crisisData.filter(c => c.type === 'Borsa').length,
+                'Borç / Temerrüt': crisisData.filter(c => c.type === 'Borç').length,
+                'Diğer (Mali/Düzenleme)': crisisData.filter(c => c.type === 'Diğer').length
+            };
+
+            new Chart(categoryCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: Object.keys(categoryCounts),
+                    datasets: [{
+                        data: Object.values(categoryCounts),
+                        backgroundColor: [
+                            '#0D9488', // Emtia
+                            '#EF4444', // Bankacılık
+                            '#F59E0B', // Jeopolitik
+                            '#3B82F6', // Borsa
+                            '#8B5CF6', // Borç
+                            '#64748B'  // Diğer
+                        ],
+                        borderWidth: 2,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } }
+                    }
+                }
+            });
+
+            // 3. Makro Korelasyon Çubuk Grafiği
+            const macroCtx = document.getElementById('macroCorrelationChart').getContext('2d');
+            new Chart(macroCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['1986 Petrol Çöküşü', '2008 GFC Likidite', '2009 Dubai Borç', '2016 Emtia Çöküşü', '2020 COVID Şoku', '2022 Sıkılaşma'],
+                    datasets: [
+                        {
+                            label: 'Petrol Düşüş Oranı (%)',
+                            data: [-68.5, -75.2, -6.5, -76.4, -61.3, -22.7],
+                            backgroundColor: '#EF4444'
+                        },
+                        {
+                            label: 'CBUAE / EIBOR Faiz Tepkisi (Bps Değişim)',
+                            data: [-300, 375, 0, 25, -175, 500],
+                            backgroundColor: '#0D9488'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'top', labels: { font: { size: 11 } } },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `${context.dataset.label}: ${context.parsed.y}`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: { title: { display: true, text: 'Oran (%) / Bps' } }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

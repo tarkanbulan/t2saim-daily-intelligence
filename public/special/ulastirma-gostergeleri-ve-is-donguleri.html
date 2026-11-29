@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ulaştırma Göstergeleri ve İş Döngüleri | Makroekonomik Analiz Portalı</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        stone: {
+                            50: '#FAF9F6',
+                            100: '#F5F3EF',
+                            200: '#E6E2DA',
+                            300: '#D3CCC1',
+                            700: '#4A463D',
+                            800: '#33302B',
+                            900: '#1F1D19',
+                        },
+                        brand: {
+                            navy: '#1B2A4A',
+                            gold: '#C59B27',
+                            rust: '#A84325',
+                            sage: '#4A7C59',
+                            slate: '#475569',
+                            sky: '#0284C7'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        <!-- Chosen Palette: Warm Editorial Neutrals (Stone Background, Navy Primary, Gold/Rust Accents) -->
+        
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 680px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px;
+            max-height: 380px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 360px;
+            }
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F5F3EF;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D3CCC1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4A463D;
+        }
+
+        .tab-btn.active {
+            border-bottom-color: #C59B27;
+            color: #1B2A4A;
+            font-weight: 700;
+            background-color: #ffffff;
+        }
+
+        .shadow-subtle {
+            box-shadow: 0 4px 20px -2px rgba(27, 42, 74, 0.05);
+        }
+    </style>
+</head>
+
+<!-- Application Structure Plan:
+    1. Header & Hero: Kitap Künyesi, Araştırma Kökeni (BTS / Albany Projesi) ve Özet Metrik Kartları (Öncülük Süreleri, GSYH Payı, Hizmet Dönüşümü).
+    2. Tab Navigasyonu: 6 Tematik Ana Alan:
+       - Tab 1: Makro Mantık & Stok Çevrimi (Stage-of-Fabrication, Ghosh & Wolf Etkisi, GSYH Payları).
+       - Tab 2: TSI Metodolojisi & 8 Alt Gösterge (Fisher-Ideal Zincirleme, Mod Ağırlıkları, Filtrelenebilir Gösterge Kartları).
+       - Tab 3: İş Döngüleri & Öncülük Simülatörü (1980-2001 Resesyon Kronolojisi, Peak Lead -17 ay vs Trough Lead 0 ay, Etkileşimli Lag/Lead Simülatörü).
+       - Tab 4: Eşzamanlı (CCI) & Öncü (CLI) Modelleri (NBER, Stock-Watson, Kim-Nelson Markov Geçişleri, 7 Öncü Bileşen).
+       - Tab 5: NBER 5. Gösterge Tezi (Hizmet/Mal İstihdam Dönüşümü, Jobless Recovery Krizi, Brier/QPS Hata İyileştirme Hesaplayıcısı).
+       - Tab 6: Kısıtlar & Gelecek Ufku (4 Temel Veri Kısıtı, Öz-mal / HPTS Eksikliği, Telemetri & Nowcasting Ajandası).
+    3. Etkileşimli Araçlar:
+       - İnteraktif Öncülük/Gecikme Simülatörü (Stok Kararları vs Resesyon Başlangıcı).
+       - Brier Skor / QPS Hata Payı Düşüş Hesaplayıcısı.
+       - 8 Sub-indicator Detay Modalı / Explorer.
+       - Model Karşılaştırma Matrisi.
+    WHY THIS STRUCTURE: Kuru metin ve tablolar yerine makroekonomik mantıktan ekonometrik modellere, ardından politika önerilerine (NBER 5. Gösterge) uzanan mantıksal bir araştırma akışı sunulmuştur.
+-->
+
+<!-- Visualization & Content Choices:
+    - 1980 vs 2000 Katma Değer Payı Dönüşümü -> Grouped Bar Chart (Chart.js Canvas) -> Mod bazında yapısal kaymayı gösterme.
+    - Zirve ve Dip Öncülük Süreleri -> Dual Horizontal Bar Chart (Chart.js Canvas) -> -17 ay tepe öncülüğüne karşılık 0 ay dip eşzamanlılığını vurgulama.
+    - CLI 7 Öncü Gösterge Ağırlıkları -> Donut Chart (Chart.js Canvas) -> Ekipman sanayii ve stokların ağırlığını görselleştirme.
+    - Sektörel Büyüme Oranları Karşılaştırması (BEA vs BLS vs TSI) -> Bar Chart -> TSI'ın dengeli seküler patikasını kanıtlama.
+    - Hizmetler vs Mal Sektörü İstihdam Payı (1953-2002) -> Line / Area Chart -> NBER sisteminin neden güncellenmesi gerektiğini gösterme.
+    - Stage-of-Fabrication & Granger Aktarım Zinciri -> Tailwind CSS / HTML Flow Diagrams (NO SVG) -> Girdi stokları -> Yük -> Sanayi Üretimi akışını modelleme.
+-->
+
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+<body class="bg-stone-50 text-stone-800 font-sans antialiased selection:bg-brand-gold selection:text-white min-h-screen flex flex-col">
+
+    <!-- Top Announcement Header -->
+    <header class="bg-brand-navy text-white py-3 px-4 border-b border-brand-gold/30">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center text-xs md:text-sm gap-2">
+            <div class="flex items-center gap-2">
+                <span class="bg-brand-gold text-brand-navy font-bold px-2 py-0.5 rounded text-[11px] uppercase tracking-wider">Monografi Analizi</span>
+                <span class="font-semibold text-stone-200">Kajal Lahiri (2010) — Transportation Indicators and Business Cycles</span>
+            </div>
+            <div class="flex items-center gap-4 text-stone-300">
+                <span>Dizi: Contributions to Economic Analysis (Vol. 289)</span>
+                <span class="hidden sm:inline">|</span>
+                <span class="text-brand-gold font-mono">ISBN: 978-0-85724-147-4</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Navigation Bar -->
+    <nav class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E2DFD7] shadow-sm">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex items-center justify-between h-16">
+                <!-- Portal Logo / Title -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-lg bg-brand-navy text-brand-gold flex items-center justify-center font-bold text-xl shadow-inner">
+                        TSI
+                    </div>
+                    <div>
+                        <h1 class="font-bold text-stone-900 text-base md:text-lg leading-tight">Ulaştırma Göstergeleri & İş Döngüleri</h1>
+                        <p class="text-xs text-stone-500">Makroekonomik Dalgalanmaların Ölçümü ve Öngörülmesi</p>
+                    </div>
+                </div>
+
+                <!-- Künye Modal Trigger -->
+                <button onclick="toggleModal('kunye-modal')" class="text-xs font-semibold text-brand-navy hover:text-brand-gold border border-stone-300 hover:border-brand-gold px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 bg-stone-50">
+                    <span>📌</span> Kitap Künyesi & Kurumsal Arka Plan
+                </button>
+            </div>
+
+            <!-- Tab Navigation Links -->
+            <div class="flex overflow-x-auto no-scrollbar space-x-1 border-t border-stone-100 pt-1 -mb-px text-xs md:text-sm font-medium">
+                <button onclick="switchTab('tab-overview')" id="btn-tab-overview" class="tab-btn active px-4 py-3 border-b-2 border-transparent rounded-t-lg hover:text-brand-navy whitespace-nowrap transition-all">
+                    1. Makro Mantık & Stoklar
+                </button>
+                <button onclick="switchTab('tab-tsi')" id="btn-tab-tsi" class="tab-btn px-4 py-3 border-b-2 border-transparent rounded-t-lg hover:text-brand-navy whitespace-nowrap transition-all">
+                    2. TSI & 8 Alt Gösterge
+                </button>
+                <button onclick="switchTab('tab-cycles')" id="btn-tab-cycles" class="tab-btn px-4 py-3 border-b-2 border-transparent rounded-t-lg hover:text-brand-navy whitespace-nowrap transition-all">
+                    3. Resesyonlar & Öncülük
+                </button>
+                <button onclick="switchTab('tab-cci-cli')" id="btn-tab-cci-cli" class="tab-btn px-4 py-3 border-b-2 border-transparent rounded-t-lg hover:text-brand-navy whitespace-nowrap transition-all">
+                    4. Eşzamanlı (CCI) & Öncü (CLI)
+                </button>
+                <button onclick="switchTab('tab-nber')" id="btn-tab-nber" class="tab-btn px-4 py-3 border-b-2 border-transparent rounded-t-lg hover:text-brand-navy whitespace-nowrap transition-all">
+                    5. NBER 5. Gösterge Tezi
+                </button>
+                <button onclick="switchTab('tab-future')" id="btn-tab-future" class="tab-btn px-4 py-3 border-b-2 border-transparent rounded-t-lg hover:text-brand-navy whitespace-nowrap transition-all">
+                    6. Kısıtlar & Gelecek
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Key Metrics Ribbon -->
+    <section class="bg-stone-100 border-b border-[#E2DFD7] py-4 px-4">
+        <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+            <div class="bg-white p-3 rounded-xl border border-[#E2DFD7] shadow-subtle">
+                <span class="block text-xs uppercase tracking-wider text-stone-500 font-semibold">Resesyon Zirve Öncülüğü</span>
+                <span class="text-2xl md:text-3xl font-extrabold text-brand-rust font-mono">-17.0 <span class="text-sm font-normal text-stone-600">Ay</span></span>
+                <span class="block text-[11px] text-stone-500 mt-0.5">Stok boşaltma erken uyarısı</span>
+            </div>
+            <div class="bg-white p-3 rounded-xl border border-[#E2DFD7] shadow-subtle">
+                <span class="block text-xs uppercase tracking-wider text-stone-500 font-semibold">Resesyon Dip Öncülüğü</span>
+                <span class="text-2xl md:text-3xl font-extrabold text-brand-sage font-mono">0.0 <span class="text-sm font-normal text-stone-600">Ay</span></span>
+                <span class="block text-[11px] text-stone-500 mt-0.5">Kusursuz eşzamanlı toparlanma</span>
+            </div>
+            <div class="bg-white p-3 rounded-xl border border-[#E2DFD7] shadow-subtle">
+                <span class="block text-xs uppercase tracking-wider text-stone-500 font-semibold">Sektörel GSYH Etki Alanı</span>
+                <span class="text-2xl md:text-3xl font-extrabold text-brand-navy font-mono">%16.50</span>
+                <span class="block text-[11px] text-stone-500 mt-0.5">Doğrudan %3.09 + Dolaylı Talep</span>
+            </div>
+            <div class="bg-white p-3 rounded-xl border border-[#E2DFD7] shadow-subtle">
+                <span class="block text-xs uppercase tracking-wider text-stone-500 font-semibold">Yük Taşımacılığı Ağırlığı</span>
+                <span class="text-2xl md:text-3xl font-extrabold text-brand-gold font-mono">%61.1</span>
+                <span class="block text-[11px] text-stone-500 mt-0.5">Döngüsel hareketi sürükleyen güç</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content Dynamic Panels -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-8">
+
+        <!-- ========================================== -->
+        <!-- TAB 1: MAKRO MANTIK & STOK ÇEVRİMİ -->
+        <!-- ========================================== -->
+        <div id="tab-overview" class="tab-content space-y-8">
+            <!-- Introductory Banner -->
+            <div class="bg-white p-6 rounded-2xl border border-[#E2DFD7] shadow-subtle">
+                <div class="max-w-3xl">
+                    <span class="text-xs font-bold text-brand-gold uppercase tracking-widest">Bölüm I — Teorik Temeller</span>
+                    <h2 class="text-2xl font-bold text-stone-900 mt-1 mb-3">Ulaştırma Sektörü Neden İktisadi Döngülerin Merkez Üssüdür?</h2>
+                    <p class="text-stone-600 leading-relaxed text-sm">
+                        Ulaştırma sektörü, ekonominin fiziki dolaşım sistemidir. İmalat sanayiindeki hammadde ve yarı mamul stok yatırımları, makroekonomik dalgalanmaların en oynak bileşenidir. Firmalar nihai talepteki olası bir zayıflamayı hissettikleri anda ilk olarak girdi siparişlerini kısarlar. Bu karar, sanayi üretiminden ve resmi GSYH verilerinden aylar önce yük taşımacılığı hacimlerine yansır.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Two Column Analytical Section -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Visual Stage-of-Fabrication Model -->
+                <div class="bg-white p-6 rounded-2xl border border-[#E2DFD7] shadow-subtle flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-bold text-stone-900 text-base flex items-center gap-2">
+                                <span>⚙️</span> Üretim Aşamaları & Stok Çevrimi Mekanizması
+                            </h3>
+                            <span class="text-xs font-mono bg-stone-100 px-2 py-1 rounded text-stone-600">Blinder & Maccini (1991)</span>
+                        </div>
+                        <p class="text-xs text-stone-600 mb-6">
+                            İmalat sanayii stoklarının %65'i (varyansın %67'si) hammadde ve yarı mamul girdi stoklarından oluşur. Bu stoklar doğrudan fiziki yük taşımacılığına bağımlıdır.
+                        </p>
+
+                        <!-- Non-SVG HTML Process Diagram -->
+                        <div class="space-y-3 font-sans text-xs">
+                            <div class="p-3 bg-stone-50 border border-[#E2DFD7] rounded-xl flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-7 h-7 rounded-full bg-brand-navy text-white flex items-center justify-center font-bold">1</span>
+                                    <div>
+                                        <div class="font-bold text-stone-900">Beklenti Değişimi & Sipariş Revizyonu</div>
+                                        <div class="text-stone-500 text-[11px]">Firmalar nihai satış yavaşlamasını öngörür</div>
+                                    </div>
+                                </div>
+                                <span class="font-mono text-brand-rust font-semibold">T-17 Ay</span>
+                            </div>
+
+                            <div class="text-center text-stone-400 font-bold text-sm">▼</div>
+
+                            <div class="p-3 bg-amber-50 border border-amber-200 rounded-xl flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-7 h-7 rounded-full bg-brand-gold text-white flex items-center justify-center font-bold">2</span>
+                                    <div>
+                                        <div class="font-bold text-amber-900">Yük Taşımacılığı Hacminde Düşüş (Yük TSI)</div>
+                                        <div class="text-amber-700 text-[11px]">Hammadde ve ara malı nakliyesi hızla kesilir</div>
+                                    </div>
+                                </div>
+                                <span class="font-mono text-brand-rust font-semibold">Erken Ulaşım Sinyali</span>
+                            </div>
+
+                            <div class="text-center text-stone-400 font-bold text-sm">▼</div>
+
+                            <div class="p-3 bg-stone-50 border border-[#E2DFD7] rounded-xl flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-7 h-7 rounded-full bg-stone-700 text-white flex items-center justify-center font-bold">3</span>
+                                    <div>
+                                        <div class="font-bold text-stone-900">Sanayi Üretimi (IP) & Satışlarda Gerileme</div>
+                                        <div class="text-stone-500 text-[11px]">Fabrika çıkışları ve fabrika teslimatları yavaşlar</div>
+                                    </div>
+                                </div>
+                                <span class="font-mono text-stone-600 font-semibold">T-6 Ay</span>
+                            </div>
+
+                            <div class="text-center text-stone-400 font-bold text-sm">▼</div>
+
+                            <div class="p-3 bg-red-50 border border-red-200 rounded-xl flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-7 h-7 rounded-full bg-brand-rust text-white flex items-center justify-center font-bold">4</span>
+                                    <div>
+                                        <div class="font-bold text-red-900">Resmi NBER Resesyon İlanı / GSYH Daralması</div>
+                                        <div class="text-red-700 text-[11px]">Genel iktisadi faaliyet küçülür</div>
+                                    </div>
+                                </div>
+                                <span class="font-mono text-brand-rust font-bold">T = 0 Zirve</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-stone-100 text-xs text-stone-500 italic">
+                        * Ghosh ve Wolf (1997) araştırması, ulaştırma sektörünün eyaletler ve sektörler arası şok iletiminde "merkez üssü" olduğunu doğrulamaktadır.
+                    </div>
+                </div>
+
+                <!-- Economic Magnitude Breakdown -->
+                <div class="bg-white p-6 rounded-2xl border border-[#E2DFD7] shadow-subtle flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-bold text-stone-900 text-base flex items-center gap-2">
+                                <span>📊</span> Ulaştırma Sektörünün Makro Büyüklüğü
+                            </h3>
+                            <span class="text-xs bg-brand-navy/10 text-brand-navy font-bold px-2 py-0.5 rounded">GSYH Katkısı</span>
+                        </div>
+                        <p class="text-xs text-stone-600 mb-6">
+                            Ulaştırma yalnızca dar anlamda ücret karşılığı taşımacılıktan ibaret değildir. Girdi-çıktı bağlantıları ve nihai talep eklendiğinde devasa bir makro büyüklüğe ulaşır.
+                        </p>
+
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1">
+                                    <span>Dar Kapsamlı Ticari Taşımacılık (For-hire Katma Değer)</span>
+                                    <span class="font-mono font-bold text-brand-navy">%3.09</span>
+                                </div>
+                                <div class="w-full bg-stone-100 h-3 rounded-full overflow-hidden">
+                                    <div class="bg-brand-navy h-full rounded-full" style="width: 18.7%"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1">
+                                    <span>Geniş Kapsamlı Ulaştırma Güdümlü Nihai Talep & Girdi-Çıktı</span>
+                                    <span class="font-mono font-bold text-brand-gold">%16.50</span>
+                                </div>
+                                <div class="w-full bg-stone-100 h-3 rounded-full overflow-hidden">
+                                    <div class="bg-brand-gold h-full rounded-full" style="width: 100%"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1">
+                                    <span>Öz-Mal & Hanehalkı Taşımacılığı Dahil Toplam Büyüklük</span>
+                                    <span class="font-mono font-bold text-brand-sage">%11.00+ (GSYH)</span>
+                                </div>
+                                <div class="w-full bg-stone-100 h-3 rounded-full overflow-hidden">
+                                    <div class="bg-brand-sage h-full rounded-full" style="width: 66.6%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Historical Context Box -->
+                        <div class="mt-8 p-4 bg-stone-50 rounded-xl border border-[#E2DFD7]">
+                            <h4 class="font-bold text-xs text-stone-900 mb-1 flex items-center gap-1">
+                                <span>📜</span> Tarihsel Arka Plan ve NBER Geleneği
+                            </h4>
+                            <p class="text-xs text-stone-600 leading-relaxed">
+                                NBER kurucularından Mitchell & Burns (1938) ve Moore (1950), demiryolu vagon yüklemelerini en duyarlı 21 gösterge arasına koymuştu. Ancak 1950'lerde demiryollarının yapısal gerilemeye girmesi ve aylık veri toplanmasının durmasıyla ulaştırma 50 yıl boyunca ihmal edildi. 2004'te BTS tarafından yayımlanan TSI ile bu boşluk dolduruldu.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- TAB 2: TSI METODOLOJİSİ & 8 ALT GÖSTERGE -->
+        <!-- ========================================== -->
+        <div id="tab-tsi" class="tab-content hidden space-y-8">
+            <!-- Methodology Intro & Fisher Ideal Explanation -->
+            <div class="bg-white p-6 rounded-2xl border border-[#E2DFD7] shadow-subtle">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="lg:col-span-2">
+                        <span class="text-xs font-bold text-brand-gold uppercase tracking-widest">Bölüm II — Endeks Mimarisi</span>
+                        <h2 class="text-2xl font-bold text-stone-900 mt-1 mb-3">TSI Metodolojisi ve Fisher-İdeal Zincirleme Yapısı</h2>
+                        <p class="text-stone-600 text-sm leading-relaxed mb-4">
+                            TSI, NAICS 481-486 kapsamındaki ticari ulaştırma sektörünün aylık fiziki üretim hacmini ölçer. Sabit ağırlıklı Laspeyres veya Paasche endeksleri, zamanla üretimi artan ve nispi fiyatı düşen alt sektörlerin payını ayarlayamadığı için <strong>ikame yanlılığı (substitution bias)</strong> üretir.
+                        </p>
+                        <p class="text-stone-600 text-sm leading-relaxed">
+                            Bu yanlılığı gidermek amacıyla TSI, Laspeyres ve Paasche miktar endekslerinin geometrik ortalaması olan <strong>Fisher-İdeal Zincirleme Miktar Endeksi</strong> metodolojisiyle hesaplanır. Shadow fiyatlar olarak NIPA katma değer payları ve BLS Üretici Fiyat Endeksleri (PPI) kullanılır.
+                        </p>
+                    </div>
+
+                    <div class="bg-stone-50 p-4 rounded-xl border border-[#E2DFD7] flex flex-col justify-center font-mono text-xs space-y-3">
+                        <div class="text-stone-500 font-bold border-b border-[#E2DFD7] pb-1">📐 Fisher-İdeal Miktar Formülü</div>
+                        <div class="bg-white p-2 rounded border border-[#E2DFD7] text-center text-brand-navy font-bold">
+                            I_m / I_{m-1} = √( L_m × P_m )
+                        </div>
+                        <p class="text-[11px] text-stone-500 leading-tight">
+                            Aylık büyüme oranları kümülatif zincirleme çarpılarak baz yıl (1996=100) endeksi elde edilir.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Structural Weight Shift Chart & Explanations -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Chart Container -->
+                <div class="lg:col-span-7 bg-white p-6 rounded-2xl border border-[#E2DFD7] shadow-subtle">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h3 class="font-bold text-stone-900 text-base">Sektörel Katma Değer Paylarının Dönüşümü (1980 vs 2000)</h3>
+                            <p class="text-xs text-stone-500">20 Yıllık süreçte ulaştırma modlarının sektör içindeki ağırlık kayması (%)</p>
+                        </div>
+                        <span class="text-xs font-mono bg-stone-100 text-stone-700 px-2 py-1 rounded">NIPA Katma Değer</span>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="weightShiftChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Textual Breakdown of Structural Shift -->
+                <div class="lg:col-span-5 bg-white p-6 rounded-2xl border border-[#E2DFD7] shadow-subtle flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-bold text-stone-900 text-base mb-3 flex items-center gap-2">
+                            <span>🔄</span> Yapısal Dönüşümün Analizi
+                        </h3>
+                        <ul class="space-y-3 text-xs text-stone-600">
+                            <li class="p-2.5 bg-stone-50 rounded-lg border border-[#E2DFD7]">
+                                <strong class="text-brand-navy block mb-0.5">✈️ Havayolu Yolcu Patlaması:</strong>
+                                Katma değer payı 1980'de %18.8 iken 2000'de %33.0'a sıçramış, sektörün en hızlı büyüyen modu olmuştur.
+                            </li>
+                            <li class="p-2.5 bg-stone-50 rounded-lg border border-[#E2DFD7]">
+                                <strong class="text-brand-rust block mb-0.5">🚂 Demiryolu Yük Taşımacılığı Gerilemesi:</strong>
+                                Sektör içindeki payı %21.5'ten %8.1'e düşmüştür.
+                            </li>
+                            <li class="p-2.5 bg-stone-50 rounded-lg border border-[#E2DFD7]">
+                                <strong class="text-brand-sage block mb-0.5">🚛 Kamyon Taşımacılığı Liderliği:</strong>
+                                %40'ın üzerindeki payıyla dönemin tamamında en büyük yük bileşeni kalmıştır.
+                            </li>
+                            <li class="p-2.5 bg-stone-50 rounded-lg border border-[#E2DFD7]">
+                                <strong class="text-brand-gold block mb-0.5">📦 Toplam Yük vs Yolcu Dengesi:</strong>
+                                Toplam ulaştırmada yükün payı %72.3'ten %61.1'e daralmış, ABD ekonomisi görece daha az yük yoğun hale gelmiştir.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive 8 Sub-Indicators Explorer -->
+            <div class="bg-white p-6 rounded-2xl border border-[#E2DFD7] shadow-subtle">
+                <div class="flex flex-col md:flex-row md:items-center justify-between mb-6 gap-4">
+                    <div>
+                        <h3 class="font-bold text-stone-900 text-lg">TSI Sepetini Oluşturan 8 Bağımsız Gösterge</h3>
+                        <p class="text-xs text-stone-500">5 Yük ve 3 Yolcu serisinden oluşan aylık fiziki veri mimarisi</p>
+                    </div>
+
+                    <!-- Filter Buttons -->
+                    <div class="flex items-center gap-2 text-xs font-semibold">
+                        <button onclick="filterIndicators('all')" id="filter-all" class="px-3 py-1.5 rounded-lg bg-brand-navy text-white transition-all">Tümü (8)</button>
+                        <button onclick="filterIndicators('freight')" id="filter-freight" class="px-3 py-1.5 rounded-lg bg-stone-100 text-stone-700 hover:bg-stone-200 transition-all">Yük Serileri (5)</button>
+                        <button onclick="filterIndicators('passenger')" id="filter-passenger" class="px-3 py-1.5 rounded-lg bg-stone-100 text-stone-700 hover:bg-stone-200 transition-all">Yolcu Serileri (3)</button>
+                    </div>
+                </div>
+
+                <!-- Cards Grid -->
+                <div id="indicators-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- Cards via JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- TAB 3: RESESYONLAR & ÖNCÜLÜK SİMÜLATÖRÜ -->
+        <!-- ========================================== -->
+        <div id="tab-cycles" class="tab-content hidden space-y-8">
+            <div class="bg-white p-6 rounded-2xl border border-[#E2DFD7] shadow-subtle">
+                <div class="max-w-3xl">
+                    <span class="text-xs font-bold text-brand-gold uppercase tracking-widest">Bölüm III — Ampirik Kronoloji</span>
+                    <h2 class="text-2xl font-bold text-stone-900 mt-1 mb-3">İş Döngüleri ve Zamansal Asimetri Dinamikleri</h2>
+                    <p class="text-stone-600 text-sm leading-relaxed">
+                        Bry ve Boschan (BB) algoritması ile saptanan döngüsel dönüm noktaları, ulaştırma çıktısı ile makroekonomi arasında belirgin bir <strong>zamansal asimetri</strong> olduğunu ortaya koymaktadır. Zirve noktalarında ulaştırma resesyonu ortalama <strong>17 ay önceden</strong> başlarken, dip noktalarında <strong>0 ay gecikmeyle (tam eşzamanlı)</strong> toparlanmaktadır.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Horizontal Bar Chart: Lead/Lag Durations -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <div class="lg:col-span-7 bg-white p-6 rounded-2xl border border-[#E2DFD7] shadow-subtle">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h3 class="font-bold text-stone-900 text-base">TSI Resesyon Zirve ve Dip Öncülük Süreleri (Ay)</h3>
+                            <p class="text-xs text-stone-500">NBER Referans Tarihlerine Göre Öncülük (-) / Gecikme (+)</p>
+                        </div>
+                        <span class="text-xs font-mono bg-red-50 text-brand-rust px-2 py-1 rounded font-bold">Asimetrik Sinyal</span>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="leadLagChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Recession Chronology Table -->
+                <div class="lg:col-span-5 bg-white p-6 rounded-2xl border border-[#E2DFD7] shadow-subtle overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-bold text-stone-900 text-base mb-3 flex items-center gap-2">
+                            <span>📅</span> Resesyon Dönüm Noktaları Kronolojisi
+                        </h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-xs">
+                                <thead>
+                                    <tr class="bg-stone-100 text-stone-700 font-bold border-b border-[#E2DFD7]">
+                                        <th class="p-2">Resesyon</th>
+                                        <th class="p-2">NBER Zirve/Dip</th>
+                                        <th class="p-2">TSI Zirve/Dip</th>
+                                        <th class="p-2 text-right">Zirve Önc.</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-stone-100 font-mono text-[11px]">
+                                    <tr>
+                                        <td class="p-2 font-bold text-stone-800">1980</td>
+                                        <td class="p-2">Oca 80 / Tem 80</td>
+                                        <td class="p-2">Mar 79 / Tem 80</td>
+                                        <td class="p-2 text-right font-bold text-brand-rust">-10 ay</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2 font-bold text-stone-800">1981-82</td>
+                                        <td class="p-2">Tem 81 / Kas 82</td>
+                                        <td class="p-2">Şub 81 / Eki 82</td>
+                                        <td class="p-2 text-right font-bold text-brand-rust">-5 ay</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2 font-bold text-stone-800">1990-91</td>
+                                        <td class="p-2">Tem 90 / Mar 91</td>
+                                        <td class="p-2">Şub 88 / Mar 91</td>
+                                        <td class="p-2 text-right font-bold text-brand-rust">-29 ay</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2 font-bold text-stone-800">2001</td>
+                                        <td class="p-2">Mar 01 / Kas 01</td>
+                                        <td class="p-2">Kas 99 / Eyl 01</td>
+                                        <td class="p-2 text-right font-bold text-brand-rust">-16 ay</td>
+                                    </tr>
+                                    <tr class="bg-stone-50 font-sans font-bold">
+                                        <td class="p-2 text-stone-900" colspan="3">Ortalama Öncülük / Gecikme:</td>
+                                        <td class="p-2 text-right text-brand-rust text-xs font-mono font-extrabold">-17.0 ay</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 p-3 bg-amber-50 border border-amber-200 rounded-xl text-[11px] text-amber-900">
+                        💡 <strong>Büyüme Yavaşlamaları:</strong> TSI, 1984-85 ve 1994-95 dönemlerinde klasik resesyon olmasa da büyüme yavaşlamalarını (Growth Cycles) da tam zamanında önceden yakalamıştır.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Lead-Lag Time Simulator -->
+            <div class="bg-stone-900 text-white p-6 rounded-2xl shadow-xl">
+                <div class="max-w-3xl mb-6">
+                    <span class="text-xs font-mono text-brand-gold uppercase tracking-wider">İnteraktif Simülatör</span>
+                    <h3 class="text-xl font-bold text-white mt-1">Stok Kararları ve Resesyon Sinyali Zaman Simülatörü</h3>
+                    <p class="text-stone-400 text-xs mt-1">
+                        Aşağıdaki kaydırıcıyı (slider) hareket ettirerek firmaların sipariş kararından NBER resesyon ilanına kadar geçen sürede ulaştırma göstergelerinin nasıl tepki verdiğini gözlemleyin.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                    <!-- Slider Control -->
+                    <div class="md:col-span-5 bg-stone-800 p-4 rounded-xl border border-stone-700 space-y-4">
+                        <div class="flex justify-between items-center">
+                            <label for="time-slider" class="text-xs font-bold text-stone-300">Zaman Çizelgesi (Ay):</label>
+                            <span id="slider-month-label" class="font-mono text-sm font-bold text-brand-gold bg-stone-900 px-2 py-0.5 rounded">T-17 Ay (TSI Zirvesi)</span>
+                        </div>
+                        <input type="range" id="time-slider" min="-24" max="6" value="-17" step="1" oninput="updateSimulator(this.value)" class="w-full accent-brand-gold cursor-pointer">
+                        <div class="flex justify-between text-[10px] text-stone-400 font-mono">
+                            <span>T-24 (Erken)</span>
+                            <span>T=0 (NBER Zirvesi)</span>
+                            <span>T+6 (Resesyon İçi)</span>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Output Box -->
+                    <div class="md:col-span-7 bg-stone-800/80 p-5 rounded-xl border border-stone-700 min-h-[140px] flex flex-col justify-center">
+                        <div id="sim-status-badge" class="inline-block self-start text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-brand-rust text-white mb-2">
+                            ERKEN UYARI SAFHASI
+                        </div>
+                        <h4 id="sim-title" class="text-base font-bold text-white mb-1">TSI Zirve Noktası Düşüş Başlangıcı</h4>
+                        <p id="sim-desc" class="text-xs text-stone-300 leading-relaxed">
+                            Firmalar nihai talepteki olası yavaşlama beklentisiyle hammadde ve ara malı siparişlerini kısıtlarlar. Yük TSI düşüşe geçer. Genel makroekonomik veriler (GSYH, Sanayi Üretimi) henüz yüksek büyümeye devam etmektedir.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- TAB 4: EŞZAMANLI (CCI) & ÖNCÜ (CLI) -->
+        <!-- ========================================== -->
+        <div id="tab-cci-cli" class="tab-content hidden space-y-8">
+            <div class="bg-white p-6 rounded-2xl border border-[#E2DFD7] shadow-subtle">
+                <div class="max-w-3xl">
+                    <span class="text-xs font-bold text-brand-gold uppercase tracking-widest">Bölüm IV — Ekonometrik Modelleme</span>
+                    <h2 class="text-2xl font-bold text-stone-900 mt-1 mb-3">Ulaştırma Bileşik Eşzamanlı (CCI) ve Öncü (CLI) Endeksleri</h2>
+                    <p class="text-stone-600 text-sm leading-relaxed">
+                        Sektörün anlık durumunu ölçmek için fiziki çıktının (TSI) yanında bordro, kişisel tüketim (PCE) ve istihdamı içeren <strong>CCI</strong>; gelecekteki gidişatı öngörmek için ise 7 parametreli <strong>CLI</strong> endeksi geliştirilmiştir.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Econometric Model Comparison Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Model 1 -->
+                <div class="bg-white p-5 rounded-2xl border border-[#E2DFD7] shadow-subtle flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-brand-navy bg-stone-100 px-2 py-0.5 rounded">Model 1</span>
+                            <span class="text-[11px] font-mono text-stone-500">Parametrik Olmayan</span>
+                        </div>
+                        <h3 class="font-bold text-stone-900 text-base mb-2">NBER Standartlaştırması</h3>
+                        <p class="text-xs text-stone-600 leading-relaxed mb-4">
+                            Değişkenlerin simetrik aylık büyüme oranları, tarihsel oynaklıklarının tersiyle orantılı olarak ağırlıklandırılır.
+                        </p>
+                        <div class="space-y-1.5 font-mono text-[11px] bg-stone-50 p-3 rounded-lg border border-[#E2DFD7]">
+                            <div class="flex justify-between"><span>TSI Weight:</span><span class="font-bold text-brand-navy">0.108</span></div>
+                            <div class="flex justify-between"><span>Payrolls:</span><span class="font-bold text-brand-navy">0.175</span></div>
+                            <div class="flex justify-between"><span>PCE:</span><span class="font-bold text-brand-navy">0.106</span></div>
+                            <div class="flex justify-between"><span>Employment:</span><span class="font-bold text-brand-navy">0.611</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Model 2 -->
+                <div class="bg-white p-5 rounded-2xl border border-[#E2DFD7] shadow-subtle flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-brand-gold bg-amber-50 px-2 py-0.5 rounded">Model 2</span>
+                            <span class="text-[11px] font-mono text-stone-500">Stock & Watson (1991)</span>
+                        </div>
+                        <h3 class="font-bold text-stone-900 text-base mb-2">Dinamik Faktör Modeli</h3>
+                        <p class="text-xs text-stone-600 leading-relaxed mb-4">
+                            Serilerin ortak dinamikleri gözlenemeyen tek bir sektörel faktör (Kalman Filtresi) üzerinden durum-uzay kalıbında tahmin edilir.
+                        </p>
+                        <div class="space-y-1.5 font-mono text-[11px] bg-amber-50/50 p-3 rounded-lg border border-amber-200">
+                            <div class="flex justify-between"><span>AR(1) Parameter Φ1:</span><span class="font-bold text-brand-gold">0.775</span></div>
+                            <div class="flex justify-between"><span>AR(2) Parameter Φ2:</span><span class="font-bold text-brand-gold">0.107</span></div>
+                            <div class="flex justify-between"><span>TSI Load (γ1):</span><span class="font-bold text-brand-gold">0.171</span></div>
+                            <div class="flex justify-between"><span>PCE Load (γ3):</span><span class="font-bold text-brand-gold">1.485</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Model 3 -->
+                <div class="bg-white p-5 rounded-2xl border border-[#E2DFD7] shadow-subtle flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-brand-sage bg-emerald-50 px-2 py-0.5 rounded">Model 3</span>
+                            <span class="text-[11px] font-mono text-stone-500">Kim & Nelson (1998)</span>
+                        </div>
+                        <h3 class="font-bold text-stone-900 text-base mb-2">Markov Rejim Geçişli Model</h3>
+                        <p class="text-xs text-stone-600 leading-relaxed mb-4">
+                            Daralma ve genişleme rejimlerinin olasılıkları Bayesyen Gibbs örneklemesi ile belirlenir.
+                        </p>
+                        <div class="space-y-1.5 font-mono text-[11px] bg-emerald-50/50 p-3 rounded-lg border border-emerald-200">
+                            <div class="flex justify-between"><span>Resesyon Büyüme μ0:</span><span class="font-bold text-brand-rust">-1.822</span></div>
+                            <div class="flex justify-between"><span>Genişleme Büyüme:</span><span class="font-bold text-brand-sage">+0.385</span></div>
+                            <div class="flex justify-between"><span>Beklenen Daralma:</span><span class="font-bold text-stone-800">13.5 Ay</span></div>
+                            <div class="flex justify-between"><span>Beklenen Genişleme:</span><span class="font-bold text-stone-800">66.7 Ay</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CLI Section: 7 Lead Indicators & Donut Chart -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Donut Chart -->
+                <div class="lg:col-span-6 bg-white p-6 rounded-2xl border border-[#E2DFD7] shadow-subtle">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h3 class="font-bold text-stone-900 text-base">Ulaştırma Öncü Göstergeler Endeksi (CLI) Sepeti</h3>
+                            <p class="text-xs text-stone-500">22 Aday arasından Granger Nedensellik testleriyle seçilen 7 değişken</p>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="cliDonutChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Granger Causality Flowchart (HTML Based) -->
+                <div class="lg:col-span-6 bg-white p-6 rounded-2xl border border-[#E2DFD7] shadow-subtle flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-bold text-stone-900 text-base mb-3 flex items-center gap-2">
+                            <span>🔗</span> Granger Nedensellik ve Aktarım Zinciri
+                        </h3>
+                        <p class="text-xs text-stone-600 leading-relaxed mb-4">
+                            Ekonometrik Granger testleri, ulaştırma araçları üretimi (TE), ulaştırma çıktısı (TS) ve genel sanayi üretimi (IP) arasında hiyerarşik bir aktarım kanalı tespit etmiştir:
+                        </p>
+
+                        <!-- Non-SVG Flow Boxes -->
+                        <div class="space-y-3 font-sans text-xs">
+                            <div class="p-3 bg-stone-50 border border-stone-300 rounded-xl">
+                                <div class="font-bold text-brand-navy">1. Ulaştırma Ekipmanı Sanayii (TE-IP)</div>
+                                <div class="text-[11px] text-stone-500">Araç, uçak, vagon yatırımları taşıma kapasitesini belirler.</div>
+                            </div>
+
+                            <div class="text-center text-brand-gold font-bold text-xs">
+                                ▼ Granger-Nedensel (F = 5.458, p = 0.005)
+                            </div>
+
+                            <div class="p-3 bg-amber-50 border border-amber-300 rounded-xl">
+                                <div class="font-bold text-amber-900">2. Ulaştırma Hizmetleri Çıktısı (TS-Output / TSI)</div>
+                                <div class="text-[11px] text-amber-700">Yük hizmetleri imalat sanayiinin girdi akışını yönetir.</div>
+                            </div>
+
+                            <div class="text-center text-brand-gold font-bold text-xs">
+                                ▼ Granger-Nedensel (F = 1.940, p = 0.016)
+                            </div>
+
+                            <div class="p-3 bg-emerald-50 border border-emerald-300 rounded-xl">
+                                <div class="font-bold text-emerald-900">3. Genel Ekonomi Sanayi Üretimi (IP Total)</div>
+                                <div class="text-[11px] text-emerald-700">Nihai makroekonomik fiziki üretim gerçekleşir.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 text-[11px] text-stone-500 italic">
+                        * CLI, ulaştırma CCI zirvelerini ortalama 10 ay, dip noktalarını ise 6 ay önceden haber vermektedir.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- TAB 5: NBER 5. GÖSTERGE TEZİ -->
+        <!-- ========================================== -->
+        <div id="tab-nber" class="tab-content hidden space-y-8">
+            <div class="bg-white p-6 rounded-2xl border border-[#E2DFD7] shadow-subtle">
+                <div class="max-w-3xl">
+                    <span class="text-xs font-bold text-brand-gold uppercase tracking-widest">Bölüm V — Politika Önerisi</span>
+                    <h2 class="text-2xl font-bold text-stone-900 mt-1 mb-3">NBER Tarihleme Sistemine 5. Gösterge Olarak TSI'ın Eklenmesi</h2>
+                    <p class="text-stone-600 text-sm leading-relaxed">
+                        NBER İş Döngüsü Tarihleme Komitesi halihazırda 4 eşzamanlı gösterge kullanmaktadır: Tarım Dışı İstihdam (EMP), Sanayi Üretimi (IP), Reel Kişisel Gelir (INC) ve Ticaret Satışları (Sales). Ancak bu sistem hizmetler sektörünü temsil etmemektedir.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Goods vs Services Transformation Chart -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <div class="lg:col-span-7 bg-white p-6 rounded-2xl border border-[#E2DFD7] shadow-subtle">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h3 class="font-bold text-stone-900 text-base">ABD İstihdam Yapısının Dönüşümü (1953 - 2002)</h3>
+                            <p class="text-xs text-stone-500">Mal Üreten Sektörler vs Özel Hizmet Sektörleri Payı (%)</p>
+                        </div>
+                        <span class="text-xs font-mono bg-stone-100 text-stone-700 px-2 py-1 rounded">BLS Verileri</span>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="servicesShiftChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Jobless Recovery & Structural Rationale -->
+                <div class="lg:col-span-5 bg-white p-6 rounded-2xl border border-[#E2DFD7] shadow-subtle flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-bold text-stone-900 text-base mb-3 flex items-center gap-2">
+                            <span>💡</span> TSI'ın Eklenme Gerekçeleri
+                        </h3>
+
+                        <div class="space-y-3 text-xs text-stone-600">
+                            <div class="p-3 bg-stone-50 rounded-xl border border-[#E2DFD7]">
+                                <strong class="text-brand-navy block mb-1">1. "İstihdamsız Toparlanma" (Jobless Recovery) Sorunu:</strong>
+                                1990 ve 2001 resesyonlarından sonra istihdam (EMP) ekonomik dip noktasından sonra aylarca toparlanamayarak gecikmeli (lagging) bir göstergeye dönüşmüştür. TSI ise diplerdeki kusursuz eşzamanlılığı (0 ay) ile bu kopuşu telafi eder.
+                            </div>
+
+                            <div class="p-3 bg-stone-50 rounded-xl border border-[#E2DFD7]">
+                                <strong class="text-brand-gold block mb-1">2. Hizmet Sektörü Temsiliyeti:</strong>
+                                Mal üreten sektörlerin payı %39'dan %17'ye gerilerken hizmetlerin payı %66'ya sıçramıştır. Mevcut NBER 4'lü süreci hizmetleri doğrudan kapsamamaktadır.
+                            </div>
+
+                            <div class="p-3 bg-stone-50 rounded-xl border border-[#E2DFD7]">
+                                <strong class="text-brand-sage block mb-1">3. Büyük Ilımlılaşma (Great Moderation):</strong>
+                                Hizmetler sektörü resesyonlarda negatif büyümeye geçmeyerek tampon görevi üstlenmektedir. TSI bu tampon etkisini anlık kaydeder.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Brier Score / QPS Error Reduction Calculator -->
+            <div class="bg-white p-6 rounded-2xl border border-[#E2DFD7] shadow-subtle">
+                <div class="max-w-2xl mb-6">
+                    <h3 class="font-bold text-stone-900 text-lg">Resesyon Tahmin Hatası (QPS / Brier Skoru) İyileştirme Hesaplayıcısı</h3>
+                    <p class="text-xs text-stone-500">
+                        Stock-Watson ve Kim-Nelson modellerine TSI eklendiğinde Quadratic Probability Score (QPS) tahmin hata payının nasıl düştüğünü simüle edin.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+                    <div class="p-4 bg-red-50 border border-red-200 rounded-xl text-center">
+                        <span class="text-xs text-red-700 font-bold block mb-1">Mevcut 4 Göstergeli Sistem QPS</span>
+                        <span class="text-3xl font-extrabold text-brand-rust font-mono">0.142</span>
+                        <span class="text-[11px] text-red-600 block mt-1">Yüksek Belirsizlik / Hata</span>
+                    </div>
+
+                    <div class="text-center font-bold text-brand-gold text-lg">
+                        ➔ TSI Eklenmesi
+                    </div>
+
+                    <div class="p-4 bg-emerald-50 border border-emerald-200 rounded-xl text-center">
+                        <span class="text-xs text-emerald-700 font-bold block mb-1">TSI Dahil 5 Göstergeli Sistem QPS</span>
+                        <span class="text-3xl font-extrabold text-brand-sage font-mono">0.089</span>
+                        <span class="text-[11px] text-emerald-600 block mt-1">%37.3 Hata Payı Düşüşü!</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- TAB 6: KISITLAR & GELECEK -->
+        <!-- ========================================== -->
+        <div id="tab-future" class="tab-content hidden space-y-8">
+            <div class="bg-white p-6 rounded-2xl border border-[#E2DFD7] shadow-subtle">
+                <div class="max-w-3xl">
+                    <span class="text-xs font-bold text-brand-gold uppercase tracking-widest">Bölüm VI — Sınırlar & Gelecek Ajandası</span>
+                    <h2 class="text-2xl font-bold text-stone-900 mt-1 mb-3">Veri Kısıtları ve Gelecek Araştırma Ufku</h2>
+                    <p class="text-stone-600 text-sm leading-relaxed">
+                        Çalışmada ulaşılan ampirik başarının yanında, mevcut veri mimarisinden kaynaklanan 4 temel kısıt bulunmaktadır.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 4 Limitations Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white p-5 rounded-2xl border border-[#E2DFD7] shadow-subtle">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="w-8 h-8 rounded-lg bg-stone-100 text-brand-rust flex items-center justify-center font-bold text-sm">1</span>
+                        <h3 class="font-bold text-stone-900 text-sm">Sadece Ücretli (For-hire) Taşımacılık Kapsamı</h3>
+                    </div>
+                    <p class="text-xs text-stone-600 leading-relaxed">
+                        Endeks şirketlerin kendi filolarıyla yaptığı <strong>öz-mal taşımacılığı (in-house)</strong> ve hanehalkı seyahatlerini (HPTS) dışarıda bırakmaktadır. Oysa öz-mal taşımacılık ticari taşımacılığın %62'sine, HPTS ise 1.9 katına ulaşmaktadır.
+                    </p>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl border border-[#E2DFD7] shadow-subtle">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="w-8 h-8 rounded-lg bg-stone-100 text-brand-rust flex items-center justify-center font-bold text-sm">2</span>
+                        <h3 class="font-bold text-stone-900 text-sm">İmalat ve Altyapı İnşaatının Dışlanması</h3>
+                    </div>
+                    <p class="text-xs text-stone-600 leading-relaxed">
+                        TSI yalnızca taşıma hizmetini ölçer; uçak, gemi, vagon üretimi ile otoyol/liman altyapı inşaat yatırımlarını kapsamaz.
+                    </p>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl border border-[#E2DFD7] shadow-subtle">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="w-8 h-8 rounded-lg bg-stone-100 text-brand-rust flex items-center justify-center font-bold text-sm">3</span>
+                        <h3 class="font-bold text-stone-900 text-sm">Suyolu Kapsamının Dar Sınırları</h3>
+                    </div>
+                    <p class="text-xs text-stone-600 leading-relaxed">
+                        Suyolu verisi yalnızca 9 nehirdeki 11 iç savak trafiğini kapsamakta; Büyük Göller, kıyı kabotajı ve açık deniz konteyner ticareti dışarıda kalmaktadır.
+                    </p>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl border border-[#E2DFD7] shadow-subtle">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="w-8 h-8 rounded-lg bg-stone-100 text-brand-rust flex items-center justify-center font-bold text-sm">4</span>
+                        <h3 class="font-bold text-stone-900 text-sm">Yayınlanma Gecikmeleri ve Nowcasting</h3>
+                    </div>
+                    <p class="text-xs text-stone-600 leading-relaxed">
+                        Toplu taşıma (APTA) verilerinin 4 ay gecikmeyle gelmesi sebebiyle son ayların ekonometrik <i>nowcasting</i> modelleriyle tahmin edilmesi zorunludur.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Future Agenda Roadmap -->
+            <div class="bg-stone-900 text-white p-6 rounded-2xl shadow-xl">
+                <h3 class="text-lg font-bold text-brand-gold mb-4 flex items-center gap-2">
+                    <span>🚀</span> Gelecek Metodolojik İyileştirme Gündemi
+                </h3>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs">
+                    <div class="p-4 bg-stone-800 rounded-xl border border-stone-700">
+                        <div class="font-bold text-white mb-1">1. Ex-Ante Filtre Kuralları</div>
+                        <p class="text-stone-400 leading-relaxed">
+                            Geçici gürültüleri hakiki dönüş sinyallerinden ayırt edecek resmi filtre eşiklerinin (ör. 3 ay üst üste düşüş kuralı) geliştirilmesi.
+                        </p>
+                    </div>
+
+                    <div class="p-4 bg-stone-800 rounded-xl border border-stone-700">
+                        <div class="font-bold text-white mb-1">2. Deniz & Kıyı Verisi Entegrasyonu</div>
+                        <p class="text-stone-400 leading-relaxed">
+                            ABD Mühendisler Birliği ve Sayım Bürosu'nun kıyı ve açık deniz taşımacılığı aylık serilerinin endekse dahil edilmesi.
+                        </p>
+                    </div>
+
+                    <div class="p-4 bg-stone-800 rounded-xl border border-stone-700">
+                        <div class="font-bold text-white mb-1">3. Yüksek Frekanslı Telemetri & GPS</div>
+                        <p class="text-stone-400 leading-relaxed">
+                            Otoyol elektronik geçiş verileri, GPS tabanlı filo lojistiği ve otomatik araç tanıma ile öz-mal taşımacılığın TSI'a eklenmesi.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-[#E2DFD7] py-6 text-center text-xs text-stone-500 mt-12">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div>
+                <strong>Ulaştırma Göstergeleri ve İş Döngüleri Portalı</strong> — Kajal Lahiri Araştırma Analizi
+            </div>
+            <div class="text-stone-400 font-mono">
+                BTS / U.S. DOT & University at Albany (SUNY)
+            </div>
+        </div>
+    </footer>
+
+    <!-- Künye Modal -->
+    <div id="kunye-modal" class="fixed inset-0 bg-stone-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white max-w-2xl w-full rounded-2xl shadow-2xl overflow-hidden border border-[#E2DFD7]">
+            <div class="bg-brand-navy text-white p-5 flex justify-between items-center">
+                <h3 class="font-bold text-base">Monografi Künyesi ve Kurumsal Yapı</h3>
+                <button onclick="toggleModal('kunye-modal')" class="text-stone-300 hover:text-white font-bold text-lg">✕</button>
+            </div>
+            <div class="p-6 text-xs text-stone-700 space-y-3 font-sans">
+                <div class="grid grid-cols-3 p-2 bg-stone-50 rounded border border-[#E2DFD7]">
+                    <span class="font-bold text-stone-900">Kitap Adı:</span>
+                    <span class="col-span-2">Transportation Indicators and Business Cycles</span>
+                </div>
+                <div class="grid grid-cols-3 p-2 bg-stone-50 rounded border border-[#E2DFD7]">
+                    <span class="font-bold text-stone-900">Yazar:</span>
+                    <span class="col-span-2">Kajal Lahiri (University at Albany, SUNY)</span>
+                </div>
+                <div class="grid grid-cols-3 p-2 bg-stone-50 rounded border border-[#E2DFD7]">
+                    <span class="font-bold text-stone-900">Yayıncı / Yıl:</span>
+                    <span class="col-span-2">Emerald Group Publishing Limited, 2010</span>
+                </div>
+                <div class="grid grid-cols-3 p-2 bg-stone-50 rounded border border-[#E2DFD7]">
+                    <span class="font-bold text-stone-900">Dizi / Cilt:</span>
+                    <span class="col-span-2">Contributions to Economic Analysis, Volume 289</span>
+                </div>
+                <div class="grid grid-cols-3 p-2 bg-stone-50 rounded border border-[#E2DFD7]">
+                    <span class="font-bold text-stone-900">Destekçi Kurum:</span>
+                    <span class="col-span-2">Bureau of Transportation Statistics (BTS), U.S. DOT</span>
+                </div>
+                <div class="grid grid-cols-3 p-2 bg-stone-50 rounded border border-[#E2DFD7]">
+                    <span class="font-bold text-stone-900">İşbirlikçiler:</span>
+                    <span class="col-span-2">Herman Stekler (Danışman), Wenxiong Yao (Araştırmacı), Peg Young (BTS)</span>
+                </div>
+            </div>
+            <div class="bg-stone-100 p-4 text-right">
+                <button onclick="toggleModal('kunye-modal')" class="px-4 py-2 bg-brand-navy text-white rounded-lg text-xs font-bold hover:bg-stone-800 transition-all">Kapat</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic & Charting -->
+    <script>
+        // --- 8 Sub-Indicators Base Data ---
+        const subIndicators = [
+            { id: 1, name: "Havayolu Yolcu Milleri (Air RPM)", type: "passenger", unit: "Bin RPM", source: "BTS OAI Form 41", lead: "12 Ay Öncül", desc: "Sertifikalı havayollarının ücretli yolcu x mil verisi. X-12 ARIMA arındırmalı." },
+            { id: 2, name: "Demiryolu Yolcu Milleri (Rail RPM)", type: "passenger", unit: "Milyon RPM", source: "FRA Security Bulletin", lead: "Gecikmeli", desc: "Amtrak ve Alaska Demiryolları yolcu mili verisi." },
+            { id: 3, name: "Toplu Taşıma Yolcu Sayısı", type: "passenger", unit: "Bin Yolculuk", source: "APTA Raporları", lead: "Eşzamanlı", desc: "Şehir içi banliyö, hafif ve ağır raylı sistem ile otobüs binişleri." },
+            { id: 4, name: "Kamyon Tonaj Endeksi (TTI)", type: "freight", unit: "1996=100", source: "ATA Aylık Raporu", lead: "Yüksek Öncül", desc: "%40'ın üzerinde sektör ağırlığı. Ekonomik faaliyetle en yüksek eşanlı korelasyon." },
+            { id: 5, name: "Demiryolu Yük Ton Milleri (Rail RTMF)", type: "freight", unit: "Milyar RTMF", source: "AAR Trafik Verileri", lead: "Öncül", desc: "20 Sınıf I demiryolunun yük ton mili. Haftalık vagon verilerinden enterpole edilmiştir." },
+            { id: 6, name: "İç Suyolu Ticaret Tonajı (TICTI)", type: "freight", unit: "Milyon Kısa Ton", source: "USACE WCSC Merkezi", lead: "Erken Sinyal", desc: "9 nehirdeki 11 kritik savaktan geçen kömür, petrol, tahıl ve kimyasal tonajı." },
+            { id: 7, name: "Havayolu Yük Ton Milleri (Air RTMFM)", type: "freight", unit: "Bin Ton Mil", source: "BTS OAI Form 41", lead: "Çok Hassas", desc: "Yüksek değerli imalat ve acil ara malı sevkiyatlarının en duyarlı barometresidir." },
+            { id: 8, name: "Boru Hattı Enerji Hareketi (IEMP)", type: "freight", unit: "Milyon Ton", source: "EIA (US DOE)", lead: "Eşzamanlı", desc: "Petrol, Alaska üretimi ve doğal gaz akışının ısıl katsayılarla (Btu) eşdeğer tona çevrilmesi." }
+        ];
+
+        // --- Render Sub-indicators Cards ---
+        function renderIndicators(items) {
+            const container = document.getElementById('indicators-grid');
+            container.innerHTML = '';
+            items.forEach(item => {
+                const isFreight = item.type === 'freight';
+                const card = document.createElement('div');
+                card.className = "bg-stone-50 p-4 rounded-xl border border-[#E2DFD7] flex flex-col justify-between hover:shadow-md transition-all";
+                card.innerHTML = `
+                    <div>
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded ${isFreight ? 'bg-amber-100 text-amber-800' : 'bg-sky-100 text-sky-800'}">
+                                ${isFreight ? '📦 Yük Bileşeni' : '👥 Yolcu Bileşeni'}
+                            </span>
+                            <span class="text-[11px] font-mono text-stone-500">${item.unit}</span>
+                        </div>
+                        <h4 class="font-bold text-stone-900 text-xs mb-1">${item.name}</h4>
+                        <p class="text-[11px] text-stone-600 leading-snug mb-3">${item.desc}</p>
+                    </div>
+                    <div class="pt-2 border-t border-[#E2DFD7] flex justify-between items-center text-[10px] text-stone-500 font-mono">
+                        <span>Kaynak: ${item.source}</span>
+                        <span class="font-bold text-brand-navy">${item.lead}</span>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function filterIndicators(category) {
+            document.querySelectorAll('#filter-all, #filter-freight, #filter-passenger').forEach(btn => {
+                btn.className = "px-3 py-1.5 rounded-lg bg-stone-100 text-stone-700 hover:bg-stone-200 transition-all";
+            });
+            document.getElementById(`filter-${category}`).className = "px-3 py-1.5 rounded-lg bg-brand-navy text-white transition-all";
+
+            if (category === 'all') renderIndicators(subIndicators);
+            else renderIndicators(subIndicators.filter(i => i.type === category));
+        }
+
+        // --- Tab Switching Logic ---
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+
+            document.getElementById(tabId).classList.remove('hidden');
+            document.getElementById(`btn-${tabId}`).classList.add('active');
+
+            // Lazy Init Charts if needed
+            window.dispatchEvent(new Event('resize'));
+        }
+
+        // --- Modal Toggle ---
+        function toggleModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.toggle('hidden');
+        }
+
+        // --- Lead-Lag Simulator Logic ---
+        const simStates = {
+            "-24": { badge: "NORMAL BÜYÜME SAFHASI", title: "Ekonomi Trend Üstü Büyüyor", desc: "Firmalar stok biriktirmeye devam ediyor. Yük TSI ve yolcu talebi yüksek seyrediyor.", color: "bg-brand-sage" },
+            "-17": { badge: "ERKEN UYARI SAFHASI", title: "TSI Zirvesi & Yük Taşımacılığında Düşüş", desc: "Firmalar nihai satış yavaşlamasını öngörerek hammadde siparişlerini kısıyor. Yük TSI resesyonu 17 ay önceden haber veriyor!", color: "bg-brand-rust" },
+            "-10": { badge: "SEKTÖREL YAVAŞLAMA", title: "Lojistik & Taşıma Kapasitesi Daralıyor", desc: "Kamyon tonajı ve demiryolu ton milleri düşüyor. Ancak genel GSYH ve resmi istihdam verileri henüz olumlu görünmektedir.", color: "bg-brand-gold" },
+            "-6": { badge: "SANAYİ ÜRETİMİ DÜŞÜŞÜ", title: "İmalat Sanayii (IP) Tepesi", desc: "TSI'daki düşüşten 11 ay sonra Sanayi Üretimi Endeksi (IP) zirve yaparak gerilemeye başlıyor.", color: "bg-brand-rust" },
+            "0": { badge: "RESMİ RESESYON ZİRVESİ", title: "NBER Resesyon Başlangıcı İlan Ediliyor", desc: "Genel ekonomi resesyonuna girilir. TSI bu noktaya gelindiğinde zaten 17 aydır düşmektedir.", color: "bg-red-700" },
+            "3": { badge: "RESESYON İÇİ ÇÖKÜŞ", title: "Yolcu TSI & Gelir Şokları", desc: "Yolcu taşımacılığı düşen hanehalkı gelirleri nedeniyle dip yapıyor. Yük TSI ise dip seviyesine yaklaşmaktadır.", color: "bg-red-800" },
+            "6": { badge: "EŞZAMANLI TOPARLANMA", title: "TSI Dip Noktası & Kusursuz Eşzamanlılık", desc: "Resesyon bitiminde stokların eritilmesiyle yük taşımacılığı 0 ay gecikmeyle (tam eşzamanlı) hızla sıçrar!", color: "bg-brand-sage" }
+        };
+
+        function updateSimulator(val) {
+            const key = val.toString();
+            const state = simStates[key] || {
+                badge: "GEÇİŞ SAFHASI",
+                title: `T ${val > 0 ? '+' : ''}${val}. Ay Konjonktür Seyri`,
+                desc: `Ulaştırma göstergeleri stok ayarlama döngüsüne uygun olarak T${val} ayındaki trendini sürdürmektedir.`,
+                color: "bg-brand-navy"
+            };
+
+            document.getElementById('slider-month-label').innerText = `T${val >= 0 ? '+' : ''}${val} Ay`;
+            document.getElementById('sim-status-badge').innerText = state.badge;
+            document.getElementById('sim-status-badge').className = `inline-block self-start text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded text-white mb-2 ${state.color}`;
+            document.getElementById('sim-title').innerText = state.title;
+            document.getElementById('sim-desc').innerText = state.desc;
+        }
+
+        // --- Chart.js Visualizations Initialization ---
+        window.addEventListener('DOMContentLoaded', () => {
+            renderIndicators(subIndicators);
+
+            // Chart 1: Structural Weight Shift (1980 vs 2000)
+            const ctxWeight = document.getElementById('weightShiftChart').getContext('2d');
+            new Chart(ctxWeight, {
+                type: 'bar',
+                data: {
+                    labels: ['Havayolu Yolcu', 'Demiryolu Yük', 'Kamyon / Karayolu', 'Su Yolu', 'Toplu Taşıma / Boru'],
+                    datasets: [
+                        { label: '1980 Katma Değer Payı (%)', data: [18.8, 21.5, 41.2, 7.8, 10.7], backgroundColor: '#1B2A4A' },
+                        { label: '2000 Katma Değer Payı (%)', data: [33.0, 8.1, 42.5, 6.2, 10.2], backgroundColor: '#C59B27' }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } }
+                    },
+                    scales: {
+                        y: { title: { display: true, text: 'Katma Değer Payı (%)', font: { size: 11 } }, min: 0, max: 50 }
+                    }
+                }
+            });
+
+            // Chart 2: Lead/Lag Durations Horizontal Bar Chart
+            const ctxLead = document.getElementById('leadLagChart').getContext('2d');
+            new Chart(ctxLead, {
+                type: 'bar',
+                data: {
+                    labels: ['1980 Resesyonu', '1981-82 Resesyonu', '1990-91 Resesyonu', '2001 Resesyonu', 'Ortalama Sinyal'],
+                    datasets: [
+                        { label: 'Zirve Öncülüğü (Ay)', data: [-10, -5, -29, -16, -17], backgroundColor: '#A84325' },
+                        { label: 'Dip Öncülüğü / Gecikmesi (Ay)', data: [0, -1, 0, -2, -0.5], backgroundColor: '#4A7C59' }
+                    ]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } }
+                    },
+                    scales: {
+                        x: { title: { display: true, text: 'Öncülük (-) / Gecikme (+) Ay Süresi', font: { size: 11 } }, min: -32, max: 5 }
+                    }
+                }
+            });
+
+            // Chart 3: CLI 7 Lead Indicators Donut
+            const ctxCLI = document.getElementById('cliDonutChart').getContext('2d');
+            new Chart(ctxCLI, {
+                type: 'doughnut',
+                data: {
+                    labels: ['DJTA Hisseleri (0.098)', 'PMI Stok Bileşeni (0.091)', 'Ulaştırma Ekipman Sipariş (0.058)', 'Ulaştırma Ekipman Sevkiyat (0.140)', 'Ulaştırma Ekipman Sanayi Üretim (0.256)', 'Ekipman Reel Bordro (0.220)', 'Tüketici Güven CSI (0.137)'],
+                    datasets: [{
+                        data: [9.8, 9.1, 5.8, 14.0, 25.6, 22.0, 13.7],
+                        backgroundColor: ['#1B2A4A', '#C59B27', '#A84325', '#4A7C59', '#475569', '#0284C7', '#D3CCC1']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'right', labels: { boxWidth: 10, font: { size: 10 } } }
+                    }
+                }
+            });
+
+            // Chart 4: Goods vs Services Shift
+            const ctxServices = document.getElementById('servicesShiftChart').getContext('2d');
+            new Chart(ctxServices, {
+                type: 'line',
+                data: {
+                    labels: ['1953', '1963', '1973', '1983', '1993', '2002'],
+                    datasets: [
+                        { label: 'Mal Üreten Sektörler İstihdam Payı (%)', data: [39, 34, 30, 23, 19, 17], borderColor: '#A84325', backgroundColor: 'rgba(168, 67, 37, 0.1)', fill: true, tension: 0.3 },
+                        { label: 'Özel Hizmet Sektörleri Payı (%)', data: [47, 51, 55, 60, 64, 66], borderColor: '#1B2A4A', backgroundColor: 'rgba(27, 42, 74, 0.1)', fill: true, tension: 0.3 }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } }
+                    },
+                    scales: {
+                        y: { title: { display: true, text: 'Toplam İstihdam Payı (%)', font: { size: 11 } }, min: 10, max: 75 }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hürmüz & Kızıldeniz Ekonomi Politiği (2019–2026) Telemetri Paneli</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+        }
+        .font-mono-custom {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px;
+            max-height: 380px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 360px;
+            }
+        }
+        /* Custom scrollbar for clean visual appearance */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+<!-- Chosen Palette: Warm Neutral Slate & Amber/Gold Accent with Emerald Rents & Crimson Interceptions -->
+<!-- Application Structure Plan: 
+    Raporda sunulan derinlemesine ekonomi-politik analizi, 5 temel etkileşimli tematik modül ve 1 adli hipotez test matrisi olarak kurgulanmıştır:
+    1) Kuramsal Çerçeve & Diferansiyel Birikim ($DA_k$ ve Alfa Formül Simülatörleri)
+    2) Sigorta Telemetrisi & AWRP Hesaplayıcısı (Lloyd's JWC, Bileşik Rasyolar ve Gemi Sefer Maliyet Motoru)
+    3) Enerji & LNG Arbitraj Rantı (Henry Hub - TTF Spread & Cheniere Finansal Telemetrisi)
+    4) Sanayi Maliyet Transferi & Lojistik Şoklar (Drewry Navlun Endeksleri, Süveyş Düşüşü & Ton-Mil Analizi)
+    5) Silah-Dolar Koalisyonu & Asimetrik Muharebe (SIPRI Top 100, Sipariş Birikimleri & Mühimmat Takas Oranı Hesaplayıcısı)
+    6) Hipotez Test Sonuç Matrisi (H0 vs H1 Ampirik Doğrulama Telemetrisi)
+-->
+<!-- Visualization & Content Choices:
+    - Kuramsal Çerçeve: Interaktif Formül Simülatörü + Karşılaştırmalı Kartlar (H0 vs H1)
+    - Sigorta: Multi-Axis Line/Bar Chart (JWC AWRP % vs Lloyd's Bileşik Rasyo) + Dinamik Gemi Sefer Sigorta Hesaplayıcısı
+    - Enerji Arbitrajı: Interactive Line/Bar Chart (TTF vs Henry Hub Spread & Cheniere FAVÖK) + Arbitraj Marj Simülatörü
+    - Sanayi & Lojistik: Line Chart (Drewry WCI & Şanghay Navlunları) + Karşılaştırmalı Asimetrik Sanayi Kartları
+    - Savunma & Asimetri: Grouped Bar Chart (SIPRI Savunma Ciroları) + Horizontal Bar Chart (Mühimmat Maliyet Takas Oranı) + Interaktif Önleme Maliyet Simülatörü
+    - Hipotez Matrisi: Filtrelenebilir Ampirik Doğrulama Tablosu
+    - NO SVG graphics used. NO Mermaid JS used. HTML5 Canvas (Chart.js) and Tailwind UI components used throughout.
+-->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <!-- Header Navigation Bar -->
+    <header class="bg-[#1E3A5F] text-white border-b border-slate-800 sticky top-0 z-50 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center font-extrabold text-slate-950 text-xl shadow-inner">
+                        H
+                    </div>
+                    <div>
+                        <h1 class="font-bold text-base sm:text-lg leading-tight tracking-tight">Hürmüz & Kızıldeniz Ekonomi Politiği</h1>
+                        <p class="text-xs text-slate-400 font-medium">Çatışma Rantı, Diferansiyel Birikim & Asimetrik Aşınma Telemetrisi (2019–2026)</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation Tabs -->
+                <nav class="hidden lg:flex items-center space-x-1 text-xs font-semibold">
+                    <button onclick="switchTab('theory')" id="nav-theory" class="px-3 py-2 rounded-lg bg-slate-800 text-amber-400 transition">Kuramsal Çerçeve</button>
+                    <button onclick="switchTab('insurance')" id="nav-insurance" class="px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition">Sigorta & AWRP</button>
+                    <button onclick="switchTab('energy')" id="nav-energy" class="px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition">Enerji Arbitrajı</button>
+                    <button onclick="switchTab('logistics')" id="nav-logistics" class="px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition">Lojistik & Sanayi</button>
+                    <button onclick="switchTab('defense')" id="nav-defense" class="px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition">Silah-Dolar & Alfa</button>
+                    <button onclick="switchTab('matrix')" id="nav-matrix" class="px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition">Hipotez Matrisi</button>
+                </nav>
+            </div>
+
+            <!-- Mobile Scrollable Navigation -->
+            <div class="lg:hidden flex overflow-x-auto py-2.5 space-x-2 text-xs font-medium border-t border-slate-800 no-scrollbar">
+                <button onclick="switchTab('theory')" id="mob-theory" class="px-3 py-1.5 rounded-md bg-slate-800 text-amber-400 whitespace-nowrap">Kuramsal</button>
+                <button onclick="switchTab('insurance')" id="mob-insurance" class="px-3 py-1.5 rounded-md text-slate-300 whitespace-nowrap">Sigorta & AWRP</button>
+                <button onclick="switchTab('energy')" id="mob-energy" class="px-3 py-1.5 rounded-md text-slate-300 whitespace-nowrap">Enerji Arbitrajı</button>
+                <button onclick="switchTab('logistics')" id="mob-logistics" class="px-3 py-1.5 rounded-md text-slate-300 whitespace-nowrap">Lojistik & Sanayi</button>
+                <button onclick="switchTab('defense')" id="mob-defense" class="px-3 py-1.5 rounded-md text-slate-300 whitespace-nowrap">Silah-Dolar</button>
+                <button onclick="switchTab('matrix')" id="mob-matrix" class="px-3 py-1.5 rounded-md text-slate-300 whitespace-nowrap">Hipotez Matrisi</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
+
+        <!-- SECTION 1: THEORY & COMPETING HYPOTHESES -->
+        <section id="section-theory" class="tab-content space-y-6">
+            <!-- Hero Banner -->
+            <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 rounded-2xl p-6 sm:p-8 text-white shadow-xl border border-slate-800 relative overflow-hidden">
+                <div class="max-w-3xl space-y-3 relative z-10">
+                    <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-500/20 text-amber-400 border border-amber-500/30">
+                        Nitzan & Bichler Kuramsal Yaklaşımı
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Hürmüz ve Kızıldeniz Boğaz Krizlerinin Ekonomi Politiği</h2>
+                    <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
+                        Klasik iktisadın "simetrik kayıp" yaklaşımına karşı, Jonathan Nitzan ve Shimshon Bichler'in <strong>"Güç Olarak Sermaye" (Capital as Power)</strong> kuramı çerçevesinde; boğaz gerilimlerinin bir anormallik değil, savunma devleri, enerji üreticileri ve sigorta kartelleri lehine <strong>diferansiyel birikim</strong> ve <strong>çatışma rantı</strong> üreten rasyonel bir denge olduğunu inceleyin.
+                    </p>
+                </div>
+
+                <!-- KPI Metric Grid -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-8 pt-6 border-t border-slate-700/60 relative z-10">
+                    <div class="bg-slate-800/80 p-4 rounded-xl border border-slate-700/80 backdrop-blur">
+                        <div class="text-[11px] text-slate-400 font-semibold uppercase">Lloyd's Bileşik Rasyo</div>
+                        <div class="text-xl sm:text-2xl font-bold text-amber-400 mt-1">%84.0 – %87.9</div>
+                        <div class="text-[10px] text-slate-400 mt-1">Hasar Düşük, AWRP Kârı Rekor</div>
+                    </div>
+                    <div class="bg-slate-800/80 p-4 rounded-xl border border-slate-700/80 backdrop-blur">
+                        <div class="text-[11px] text-slate-400 font-semibold uppercase">US LNG Arbitraj Spread</div>
+                        <div class="text-xl sm:text-2xl font-bold text-emerald-400 mt-1">+$9.35 – $15.60</div>
+                        <div class="text-[10px] text-slate-400 mt-1">Henry Hub vs TTF ($/MMBtu)</div>
+                    </div>
+                    <div class="bg-slate-800/80 p-4 rounded-xl border border-slate-700/80 backdrop-blur">
+                        <div class="text-[11px] text-slate-400 font-semibold uppercase">SIPRI Top 100 Geliri</div>
+                        <div class="text-xl sm:text-2xl font-bold text-cyan-400 mt-1">679 Milyar $</div>
+                        <div class="text-[10px] text-slate-400 mt-1">2024 Tarihi Zirve (+%5.9 Reel)</div>
+                    </div>
+                    <div class="bg-slate-800/80 p-4 rounded-xl border border-slate-700/80 backdrop-blur">
+                        <div class="text-[11px] text-slate-400 font-semibold uppercase">Savunma Önleme Asimetrisi</div>
+                        <div class="text-xl sm:text-2xl font-bold text-rose-400 mt-1">1 : 200</div>
+                        <div class="text-[10px] text-slate-400 mt-1">10k$ İHA vs 2.1M$ Füze</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hypotheses Comparison Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-8 h-8 rounded-lg bg-rose-100 text-rose-700 font-bold flex items-center justify-center text-xs">H0</div>
+                        <h3 class="font-bold text-[#121417] text-base">Resmi / Simetrik Kayıp Hipotezi</h3>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Ana akım uluslararası ilişkiler ve klasik iktisat paradigması; boğaz gerilimlerinin öngörülemeyen jeopolitik sürtünmeler, revizyonist aktörler ve çatışmalardan kaynaklandığını ileri sürer. Bu yaklaşıma göre krizler, toplumsal refah kaybı (deadweight loss), tedarik zinciri darboğazı ve istisnasız tüm ticari aktörler için maliyet artışı yaratır.
+                    </p>
+                    <div class="p-3 bg-rose-50 rounded-xl border border-rose-200 text-xs text-rose-800 space-y-1">
+                        <div class="font-semibold">Varsayım:</div>
+                        <div>Tüm küresel aktörler simetrik ekonomik kayba uğrar; kriz kontrol dışı bir anormalliktir.</div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center text-xs">H1</div>
+                        <h3 class="font-bold text-[#121417] text-base">Çatışma Rantı & Asimetrik Yıpratma Hipotezi</h3>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Nitzan ve Bichler'in "Güç Olarak Sermaye" kuramına dayanan hipotez; modern sermaye birikiminin temel itici gücünün mutlak kâr değil, piyasa ortalamasının üzerinde büyüme kabiliyetini ifade eden <strong>"diferansiyel birikim"</strong> olduğunu savunur. Silah-Dolar / Petrol-Dolar koalisyonu kriz anlarında devasa rant transferi gerçekleştirir.
+                    </p>
+                    <div class="p-3 bg-emerald-50 rounded-xl border border-emerald-200 text-xs text-emerald-800 space-y-1">
+                        <div class="font-semibold">Varsayım:</div>
+                        <div>Kriz, krizden beslenen oligopolist sektörlerin piyasa hakimiyetini konsolide etmek üzere düşük yoğunlukta tutulur.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Formula Explorer: Differential Accumulation & CAPM Alpha -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-6">
+                <div class="border-b border-slate-200 pb-4">
+                    <h3 class="text-base font-bold text-[#121417]">Kuramsal Formülasyon ve Dinamik Diferansiyel Birikim Simülatörü</h3>
+                    <p class="text-xs text-slate-500 mt-1">
+                        Genel piyasa kârları ($\Pi_E$) daralsa veya durgunlaşsa dahi, çatışma rantı devşiren sektör kârlarının ($\Pi_k$) piyasa ortalamasından daha hızlı büyümesi diferansiyel birikimi ($DA_k$) artıran temel dinamiktir.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Formulas Display & Controls -->
+                    <div class="lg:col-span-5 space-y-5 bg-slate-50 p-5 rounded-xl border border-slate-200">
+                        <div class="space-y-2">
+                            <span class="text-xs font-bold text-slate-700 uppercase tracking-wide">1. Diferansiyel Birikim Formülü</span>
+                            <div class="p-3 bg-[#1E3A5F] text-amber-400 font-mono-custom text-xs rounded-lg overflow-x-auto shadow-inner">
+                                DA_k = ( Π_k / Π_E × PE_k / PE_E ) - 1
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <span class="text-xs font-bold text-slate-700 uppercase tracking-wide">2. Piyasa Alfa Üretim Formülü (CAPM)</span>
+                            <div class="p-3 bg-[#1E3A5F] text-cyan-400 font-mono-custom text-xs rounded-lg overflow-x-auto shadow-inner">
+                                α_i = R_i - [ R_f + β_i (R_m - R_f) ]
+                            </div>
+                        </div>
+
+                        <div class="pt-2 space-y-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">
+                                    Sektör Kâr Artış Hızı ($\Pi_k$): <span id="pi-k-val" class="font-bold text-amber-600">%35</span>
+                                </label>
+                                <input type="range" id="pi-k-slider" min="-20" max="80" value="35" class="w-full accent-amber-500">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">
+                                    Genel Piyasa Kâr Değişimi ($\Pi_E$): <span id="pi-e-val" class="font-bold text-rose-600">-%10</span>
+                                </label>
+                                <input type="range" id="pi-e-slider" min="-30" max="30" value="-10" class="w-full accent-amber-500">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">
+                                    Genel Piyasa Getirisi ($R_m$): <span id="rm-val" class="font-bold text-slate-800">-%16.3</span>
+                                </label>
+                                <input type="range" id="rm-slider" min="-30" max="30" value="-16.3" step="0.1" class="w-full accent-amber-500">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Simulator Calculated Outputs -->
+                    <div class="lg:col-span-7 flex flex-col justify-between space-y-4">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-amber-50/70 p-5 rounded-xl border border-amber-200">
+                                <div class="text-xs font-semibold text-amber-900">Hesaplanan Diferansiyel Birikim ($DA_k$)</div>
+                                <div id="da-result" class="text-2xl sm:text-3xl font-extrabold text-amber-700 mt-2">+%50.0</div>
+                                <p class="text-[11px] text-amber-800 mt-2 leading-relaxed">
+                                    Sektör kârı genel piyasayı aşarak sermaye birikiminde göreli üstünlük (diferansiyel kâr) yaratmaktadır.
+                                </p>
+                            </div>
+
+                            <div class="bg-emerald-50/70 p-5 rounded-xl border border-emerald-200">
+                                <div class="text-xs font-semibold text-emerald-900">Üretilen Sektörel Alfa ($\alpha_i$)</div>
+                                <div id="alpha-result" class="text-2xl sm:text-3xl font-extrabold text-emerald-700 mt-2">+68.9 %p</div>
+                                <p class="text-[11px] text-emerald-800 mt-2 leading-relaxed">
+                                    2022 Rusya-Ukrayna ve 2023-2025 Boğaz krizlerinde S&P Enerji/Savunma sektörünün piyasaya attığı fark.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="bg-[#1E3A5F] text-slate-300 p-4 rounded-xl text-xs space-y-2">
+                            <div class="font-bold text-white text-xs flex items-center space-x-2">
+                                <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                                <span>Tarihsel Ampirik Doğrulama: 2022 Petrol-Savunma Şoku</span>
+                            </div>
+                            <p class="text-[11px] leading-relaxed text-slate-300">
+                                2022 yılında S&P 500 genel endeksi <strong>-%16,3</strong> gerilerken, S&P 500 Enerji Sektörü <strong>+%52,6</strong> getiri sağlayarak piyasaya <strong>68,9 puanlık net alfa</strong> takmıştır. Bu durum Nitzan ve Bichler'in "krizlerin sermaye fraksiyonları için diferansiyel kârlılık üretme" tezini tam ampirik kesinlikle desteklemektedir.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: INSURANCE & AWRP TELEMETRY -->
+        <section id="section-insurance" class="tab-content hidden space-y-6">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <div class="border-b border-slate-200 pb-4 mb-6">
+                    <span class="text-xs font-bold text-amber-600 uppercase tracking-wider">Londra Deniz Sigorta Pazarı & JWC Bildirimleri</span>
+                    <h2 class="text-xl font-bold text-[#121417] mt-1">Ek Harp Riski Primleri (AWRP) ve Sigorta Havuzlarının Nakit Akışı</h2>
+                    <p class="text-xs text-slate-500 mt-1">
+                        JWC bildirimleri sonrası askeri bir seyrüsefer yasağı olmadan deniz harp riski primlerinin fırlaması, gemileri rotasından saptıran bir yaptırım aygıtına dönüşmektedir.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Chart Container 1 -->
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <h3 class="font-bold text-slate-800 text-xs mb-1">AWRP Prim Oranları (%) vs Lloyd's Bileşik Rasyosu (%)</h3>
+                        <p class="text-[11px] text-slate-500 mb-3">Yüksek prim tahsilatı ve Ümit Burnu'na kaçış sayesinde hasar frekansı düşmüş, sigorta havuzları rekor kâr yazmıştır.</p>
+                        <div class="chart-container">
+                            <canvas id="insuranceChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Voyage AWRP Calculator -->
+                    <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-4">
+                        <div class="border-b border-slate-200 pb-2">
+                            <h3 class="font-bold text-[#121417] text-sm">Gemi Sefer Başında AWRP Sigorta Maliyeti Hesaplayıcısı</h3>
+                            <p class="text-[11px] text-slate-500">Geminin H&M sigorta bedeline ve JWC kriz evresine göre seferlik ekstra sigorta faturasını hesaplayın.</p>
+                        </div>
+
+                        <div class="space-y-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Gemi Tipi & H&M Sigorta Değeri ($):</label>
+                                <select id="vessel-select" class="w-full text-xs p-2.5 rounded-lg border border-slate-300 bg-white font-medium focus:outline-none focus:ring-2 focus:ring-amber-500">
+                                    <option value="100000000">100 Milyon $ - Standart Konteyner / Suezmax Tanker</option>
+                                    <option value="150000000">150 Milyon $ - Büyük Konteyner (15.000 TEU)</option>
+                                    <option value="250000000" selected>250 Milyon $ - VLCC (Çok Büyük Ham Petrol Taşıyıcısı)</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">JWC Kriz Evresi & Coğrafi Risk Alanı:</label>
+                                <select id="crisis-stage-select" class="w-full text-xs p-2.5 rounded-lg border border-slate-300 bg-white font-medium focus:outline-none focus:ring-2 focus:ring-amber-500">
+                                    <option value="normal">Barış Dönemi Normal Seyir (%0.035 AWRP)</option>
+                                    <option value="2019">2019 Mayıs–Haziran (Umman Körfezi & Hürmüz - %0.35 AWRP)</option>
+                                    <option value="2023">2023 Aralık – 2024 (Kızıldeniz / Babülmendep - %1.00 AWRP)</option>
+                                    <option value="2023peak">2023 Peak Dönemi (Kızıldeniz Zirve - %1.75 AWRP)</option>
+                                    <option value="2026" selected>2026 Başı (Hürmüz Gerilimi / Epic Fury - %3.00 AWRP)</option>
+                                    <option value="2026extreme">2026 ABD/İsrail Bağlantılı Tonaj Zirvesi (%7.50 AWRP)</option>
+                                </select>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3 pt-2">
+                                <div class="bg-white p-3.5 rounded-lg border border-slate-200 text-center shadow-sm">
+                                    <div class="text-[11px] text-slate-500 font-medium">Tek Seferlik Ek AWRP Faturası</div>
+                                    <div id="awrp-cost-output" class="text-xl sm:text-2xl font-bold text-amber-600 mt-1">$7,500,000</div>
+                                </div>
+                                <div class="bg-white p-3.5 rounded-lg border border-slate-200 text-center shadow-sm">
+                                    <div class="text-[11px] text-slate-500 font-medium">Normal Döneme Göre Artış Çarpanı</div>
+                                    <div id="awrp-multiplier-output" class="text-xl sm:text-2xl font-bold text-rose-600 mt-1">85.7x</div>
+                                </div>
+                            </div>
+                            <p class="text-[10px] text-slate-500 italic">
+                                *Not: Lloyd's JWC kriz kararının ardından 250M$'lık bir VLCC tanker için tek geçişlik sigorta faturası 87.500$'dan 7,5 Milyon $'a fırlamıştır.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Comprehensive Insurance Telemetry Table -->
+                <div class="mt-8 overflow-x-auto">
+                    <h3 class="font-bold text-[#121417] text-xs uppercase tracking-wider mb-3">Lloyd's JWC Kriz Dönemleri Sigorta Telemetri Tablosu</h3>
+                    <table class="w-full text-left text-xs text-slate-600 border-collapse">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-800 font-semibold border-b border-slate-200">
+                                <th class="p-3">Kriz Dönemi & Bölge</th>
+                                <th class="p-3">JWC Listeleme Statüsü</th>
+                                <th class="p-3">H&M Üzerinden AWRP (%)</th>
+                                <th class="p-3">100M$ Gemi Başı Seferlik AWRP ($)</th>
+                                <th class="p-3">Lojistik & Operasyonel Reaksiyon</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3 font-semibold text-[#121417]">2019 Mayıs–Haziran (Umman K.)</td>
+                                <td class="p-3">JWLA Genişletildi (Fujairah)</td>
+                                <td class="p-3 text-amber-600 font-semibold">%0,20 – %0,50</td>
+                                <td class="p-3 font-mono-custom font-semibold">200.000 – 500.000 $</td>
+                                <td class="p-3">Tanker navlunlarında sıçrama, Operation Sentinel kuruluşu.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3 font-semibold text-[#121417]">2023 Aralık – 2024 (Kızıldeniz)</td>
+                                <td class="p-3">JWLA-031 Bildirimi (Güney Kızıldeniz)</td>
+                                <td class="p-3 text-amber-600 font-semibold">%0,70 – %1,00 (Pik: %2,00)</td>
+                                <td class="p-3 font-mono-custom font-semibold">700.000 – 1.000.000 $</td>
+                                <td class="p-3">Konteyner filosunun %75-90'ı Ümit Burnu'na kaçtı; Süveyş çöktü.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3 font-semibold text-[#121417]">2025 (Düşük Yoğunluk Ratchet)</td>
+                                <td class="p-3">JWLA Yürürlükte tutuldu</td>
+                                <td class="p-3 text-amber-600 font-semibold">%0,30 – %0,70</td>
+                                <td class="p-3 font-mono-custom font-semibold">300.000 – 700.000 $</td>
+                                <td class="p-3">Maliyet eşiği kalıcılaştı, hat işletmecileri Süveyş'e dönmedi.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3 font-semibold text-[#121417]">2026 Başı (Hürmüz / Epic Fury)</td>
+                                <td class="p-3">Tüm Basra Körfezi Yüksek Risk</td>
+                                <td class="p-3 text-rose-600 font-semibold">%1,50 – %3,00 (Pik: %10,0)</td>
+                                <td class="p-3 font-mono-custom font-semibold">1.500.000 – 3.000.000 $</td>
+                                <td class="p-3">24 saatlik fiyat döngüsü, P&I iptalleri, Körfez trafiğinde %80 düşüş.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: ENERGY & LNG ARBITRAGE RENT -->
+        <section id="section-energy" class="tab-content hidden space-y-6">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <div class="border-b border-slate-200 pb-4 mb-6">
+                    <span class="text-xs font-bold text-emerald-600 uppercase tracking-wider">Doğal Gaz Spread Dinamikleri & Körfez Dışı Tedarikçiler</span>
+                    <h2 class="text-xl font-bold text-[#121417] mt-1">Henry Hub - TTF Price Spread & LNG Çatışma Rantı Arbitrajı</h2>
+                    <p class="text-xs text-slate-500 mt-1">
+                        Katar LNG gemilerinin Afrika etrafını dolanması Avrupa spot gaz fiyatlarını (TTF) yüksek platomda tutarken, ABD Henry Hub gaz fiyatları baskılanmış ve ABD LNG ihracatçılarına tarihi kriz rantı bırakmıştır.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Chart Container 2 -->
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <h3 class="font-bold text-slate-800 text-xs mb-1">Henry Hub vs TTF Spot Gaz ($/MMBtu) & Cheniere FAVÖK ($B)</h3>
+                        <p class="text-[11px] text-slate-500 mb-3">TTF-Henry Hub fiyat makasının açılması ABD ihracatçısı Cheniere Energy'nin bilançosuna doğrudan nakit aktarmıştır.</p>
+                        <div class="chart-container">
+                            <canvas id="energyChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Arbitrage Margin Dynamic Calculator -->
+                    <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-4">
+                        <div class="border-b border-slate-200 pb-2">
+                            <h3 class="font-bold text-[#121417] text-sm">ABD Körfez Kıyısı LNG Arbitraj Marjı Hesaplayıcısı</h3>
+                            <div class="p-2.5 bg-[#1E3A5F] text-emerald-400 font-mono-custom text-[11px] rounded-lg mt-2">
+                                Marj = TTF - (1.15 × HenryHub + Sıvılaştırma + Navlun + Gazlaştırma)
+                            </div>
+                        </div>
+
+                        <div class="space-y-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">
+                                    Avrupa TTF Spot Gaz Fiyatı ($/MMBtu): <span id="ttf-val" class="font-bold text-emerald-600">$14.50</span>
+                                </label>
+                                <input type="range" id="ttf-slider" min="8" max="30" value="14.50" step="0.5" class="w-full accent-emerald-500">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">
+                                    ABD Henry Hub Fiyatı ($/MMBtu): <span id="hh-val" class="font-bold text-slate-800">$2.30</span>
+                                </label>
+                                <input type="range" id="hh-slider" min="1.5" max="6.0" value="2.30" step="0.1" class="w-full accent-emerald-500">
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3 pt-2">
+                                <div class="bg-white p-3.5 rounded-lg border border-slate-200 text-center shadow-sm">
+                                    <div class="text-[11px] text-slate-500 font-medium">Net Çatışma Rantı Marjı</div>
+                                    <div id="arbitrage-margin-output" class="text-xl sm:text-2xl font-bold text-emerald-600 mt-1">+$6.86 / MMBtu</div>
+                                </div>
+                                <div class="bg-white p-3.5 rounded-lg border border-slate-200 text-center shadow-sm">
+                                    <div class="text-[11px] text-slate-500 font-medium">Kargo Başı Net Kâr (3.5M MMBtu)</div>
+                                    <div id="cargo-profit-output" class="text-xl sm:text-2xl font-bold text-amber-600 mt-1">$24.0 Milyon $</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cheniere & Energy Data Table -->
+                <div class="mt-8 overflow-x-auto">
+                    <h3 class="font-bold text-[#121417] text-xs uppercase tracking-wider mb-3">Cheniere Energy & Doğal Gaz Finansal Göstergeleri</h3>
+                    <table class="w-full text-left text-xs text-slate-600 border-collapse">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-800 font-semibold border-b border-slate-200">
+                                <th class="p-3">Finansal / Operasyonel Gösterge</th>
+                                <th class="p-3">2021 (Kriz Öncesi)</th>
+                                <th class="p-3">2023 (Kızıldeniz Başlangıç)</th>
+                                <th class="p-3">2024 (Kızıldeniz Pik)</th>
+                                <th class="p-3">2025–2026 (Hürmüz Baskısı)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3 font-semibold text-[#121417]">ABD Henry Hub Spot Gaz ($/MMBtu)</td>
+                                <td class="p-3 font-mono-custom">$3,91</td>
+                                <td class="p-3 font-mono-custom">$2,53</td>
+                                <td class="p-3 font-mono-custom">$2,15 – $2,40</td>
+                                <td class="p-3 font-mono-custom text-[#121417]">$2,20 – $2,90</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3 font-semibold text-[#121417]">Avrupa TTF Spot Gaz ($/MMBtu)</td>
+                                <td class="p-3 font-mono-custom">$15,80</td>
+                                <td class="p-3 font-mono-custom">$12,90</td>
+                                <td class="p-3 font-mono-custom text-emerald-600 font-bold">$11,50 – $14,80</td>
+                                <td class="p-3 font-mono-custom text-emerald-600 font-bold">$13,00 – $18,50</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3 font-semibold text-[#121417]">Henry Hub - TTF Fiyat Makası ($/MMBtu)</td>
+                                <td class="p-3 font-mono-custom">+$11,89</td>
+                                <td class="p-3 font-mono-custom">+$10,37</td>
+                                <td class="p-3 font-mono-custom font-bold text-amber-600">+$9,35 – +$12,40</td>
+                                <td class="p-3 font-mono-custom font-bold text-amber-600">+$10,80 – +$15,60</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3 font-semibold text-[#121417]">Cheniere Konsolide Düzeltilmiş FAVÖK ($B)</td>
+                                <td class="p-3 font-mono-custom">$4,90 B</td>
+                                <td class="p-3 font-mono-custom text-emerald-600 font-bold">$8,77 B</td>
+                                <td class="p-3 font-mono-custom text-emerald-600 font-bold">$6,15 B</td>
+                                <td class="p-3 font-mono-custom text-emerald-600 font-bold">$6,50 – $7,00 B</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3 font-semibold text-[#121417]">Cheniere Yıllık İhraç Edilen LNG Kargosu</td>
+                                <td class="p-3 font-mono-custom">561 Kargo</td>
+                                <td class="p-3 font-mono-custom">637 Kargo</td>
+                                <td class="p-3 font-mono-custom">646 Kargo</td>
+                                <td class="p-3 font-mono-custom">650+ Kargo</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: LOGISTICS & INDUSTRIAL COST TRANSFER -->
+        <section id="section-logistics" class="tab-content hidden space-y-6">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <div class="border-b border-slate-200 pb-4 mb-6">
+                    <span class="text-xs font-bold text-cyan-600 uppercase tracking-wider">UNCTAD & Kiel Enstitüsü Telemetrisi</span>
+                    <h2 class="text-xl font-bold text-[#121417] mt-1">Konteyner Navlun Şokları, Ton-Mil Genişlemesi ve Sanayi Maliyet Transferi</h2>
+                    <p class="text-xs text-slate-500 mt-1">
+                        Ümit Burnu'na sapma Asya-Avrupa rotasını 6.000 mil ve 10-14 gün uzatırken, küresel ton-mil talebi %17 genişlemiş ve 2024'te teslim edilen 3M TEU'luk yeni filoyu tamamen yutmuştur.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Chart Container 3 -->
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <h3 class="font-bold text-slate-800 text-xs mb-1">Drewry WCI & Şanghay - Rotterdam Spot Navlunu ($/FEU)</h3>
+                        <p class="text-[11px] text-slate-500 mb-3">Süveyş geçişlerindeki %70'i aşan düşüş spot konteyner navlunlarını pandemi sonrası zirvelere taşımıştır.</p>
+                        <div class="chart-container">
+                            <canvas id="logisticsChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Asymmetric Regional Impact Comparison -->
+                    <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-[#121417] text-sm mb-3">Bölgesel Sanayi Maliyet Ayrışması (Asimetri)</h3>
+                            <div class="space-y-3 text-xs">
+                                <div class="p-3.5 bg-rose-50 rounded-xl border border-rose-200 text-rose-900 space-y-1">
+                                    <div class="font-bold flex items-center justify-between">
+                                        <span>Avrupa Birliği (Almanya) & Doğu Asya</span>
+                                        <span class="px-2 py-0.5 bg-rose-200 text-rose-800 text-[10px] rounded font-bold">Ağır Kayıp</span>
+                                    </div>
+                                    <p class="text-[11px] text-rose-800 leading-relaxed">
+                                        Almanya imalat sektörü, yüksek TTF gaz fiyatları ve FEU başına 8.000$'ı aşan Asya nakliye faturası ile vuruldu. Hamburg limanlarında yanaşma %25 düştü. Çin petrol ithalatının %40'ını Hürmüz'den yaparken ihracatta Süveyş rotasını kaybetti.
+                                    </p>
+                                </div>
+
+                                <div class="p-3.5 bg-emerald-50 rounded-xl border border-emerald-200 text-emerald-900 space-y-1">
+                                    <div class="font-bold flex items-center justify-between">
+                                        <span>Amerika Birleşik Devletleri (ABD)</span>
+                                        <span class="px-2 py-0.5 bg-emerald-200 text-emerald-800 text-[10px] rounded font-bold">Net Kazanım</span>
+                                    </div>
+                                    <p class="text-[11px] text-emerald-800 leading-relaxed">
+                                        Net enerji ihracatçısı ABD, Henry Hub sayesinde sanayisine 4 ila 6 kat daha ucuz gaz sağladı. Transatlantik rotasının boğaz risklerinden muaf olması ABD üreticilerine Avrupa pazarında navlun avantajı sağladı.
+                                    </p>
+                                </div>
+
+                                <div class="p-3.5 bg-amber-50 rounded-xl border border-amber-200 text-amber-900 space-y-1">
+                                    <div class="font-bold flex items-center justify-between">
+                                        <span>Mısır Süveyş Kanalı Otoritesi (SCA)</span>
+                                        <span class="px-2 py-0.5 bg-amber-200 text-amber-800 text-[10px] rounded font-bold">-%61 Buharlaşma</span>
+                                    </div>
+                                    <p class="text-[11px] text-amber-800 leading-relaxed">
+                                        Süveyş Kanal gelirleri 2023'teki 10,2 Milyar $'lık rekor seviyeden 2024'te 3,9 Milyar $'a çakılarak Mısır'da ağır bir döviz krizini tetikledi.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Logistics Telemetry Table -->
+                <div class="mt-8 overflow-x-auto">
+                    <h3 class="font-bold text-[#121417] text-xs uppercase tracking-wider mb-3">Navlun ve Süveyş Transit Göstergeleri</h3>
+                    <table class="w-full text-left text-xs text-slate-600 border-collapse">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-800 font-semibold border-b border-slate-200">
+                                <th class="p-3">Gösterge</th>
+                                <th class="p-3">2023 Ekim (Kriz Öncesi)</th>
+                                <th class="p-3">2024 Temmuz (Kriz Zirvesi)</th>
+                                <th class="p-3">2024 Aralık (Yıl Sonu)</th>
+                                <th class="p-3">2025–2026 Süreç Eğilimi</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3 font-semibold text-[#121417]">Drewry WCI Dünya Endeksi ($/FEU)</td>
+                                <td class="p-3 font-mono-custom">$1.380 – $1.420</td>
+                                <td class="p-3 font-mono-custom text-rose-600 font-bold">$5.899 – $5.937</td>
+                                <td class="p-3 font-mono-custom">$3.213 – $3.691</td>
+                                <td class="p-3 font-mono-custom text-[#121417]">$4.100 – $4.600</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3 font-semibold text-[#121417]">Şanghay - Rotterdam Spot Navlun ($/FEU)</td>
+                                <td class="p-3 font-mono-custom">$1.400 – $1.600</td>
+                                <td class="p-3 font-mono-custom text-rose-600 font-bold">$8.023 – $8.250</td>
+                                <td class="p-3 font-mono-custom">$4.092 – $4.157</td>
+                                <td class="p-3 font-mono-custom text-[#121417]">$4.600 – $4.933</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3 font-semibold text-[#121417]">SCFI Spot Konteyner Endeksi (Puan)</td>
+                                <td class="p-3 font-mono-custom">1.000 – 1.050</td>
+                                <td class="p-3 font-mono-custom font-bold">3.600 – 3.730</td>
+                                <td class="p-3 font-mono-custom">2.300 – 2.496</td>
+                                <td class="p-3 font-mono-custom text-[#121417]">2.400 – 2.700</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3 font-semibold text-[#121417]">Süveyş Kanalı Transit Hacim Değişimi</td>
+                                <td class="p-3 font-mono-custom">Baz (%100)</td>
+                                <td class="p-3 font-mono-custom text-rose-600 font-bold">-%70 ile -%76 Düşüş</td>
+                                <td class="p-3 font-mono-custom text-rose-600 font-bold">-%60 ile -%67 Düşüş</td>
+                                <td class="p-3 font-mono-custom text-rose-600 font-bold">-%50 ile -%65 Düşüş</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: DEFENSE INDUSTRY & ASYMMETRIC WARFARE -->
+        <section id="section-defense" class="tab-content hidden space-y-6">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <div class="border-b border-slate-200 pb-4 mb-6">
+                    <span class="text-xs font-bold text-rose-600 uppercase tracking-wider">SIPRI Verileri & Önleme Maliyeti Uçurumu</span>
+                    <h2 class="text-xl font-bold text-[#121417] mt-1">Silah-Dolar Koalisyonu & Önleme Maliyet Takas Oranları</h2>
+                    <p class="text-xs text-slate-500 mt-1">
+                        Kızıldeniz'deki sürekli füze ve dron karşılama operasyonları, ABD Donanması'nın envanterini tüketirken savunma yüklenicilerinin sipariş birikimlerini (backlog) tarihi zirvelere taşımıştır.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Chart Container 4: Defense Revenues -->
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <h3 class="font-bold text-slate-800 text-xs mb-1">SIPRI Top 100 Savunma Şirketleri Satış Gelirleri ($ Milyar)</h3>
+                        <p class="text-[11px] text-slate-500 mb-3">Küresel savunma cirosu 2024'te 679 Milyar $'a tırmanarak tüm zamanların rekorunu kırmıştır.</p>
+                        <div class="chart-container">
+                            <canvas id="defenseChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Chart Container 5: Cost Exchange Ratio -->
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <h3 class="font-bold text-slate-800 text-xs mb-1">Asimetrik Mühimmat Maliyet Takas Oranı (Cost Exchange Ratio)</h3>
+                        <p class="text-[11px] text-slate-500 mb-3">Husi asimetrik tehdit maliyeti vs Koalisyon hava savunma füzesi birim faturası.</p>
+                        <div class="chart-container">
+                            <canvas id="interceptionChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Interception Cost Calculator -->
+                <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-4 mt-6">
+                    <div class="border-b border-slate-200 pb-2">
+                        <h3 class="font-bold text-[#121417] text-sm">Hava Savunma Karşılama (Interception) Maliyet Asimetrisi Simülatörü</h3>
+                        <p class="text-[11px] text-slate-500">Donanma gemilerinin attığı önleme füzeleri ile hedef alınan tehditlerin iktisadi takas oranını hesaplayın.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Asimetrik Tehdit Tipi:</label>
+                            <select id="threat-select" class="w-full text-xs p-2.5 rounded-lg border border-slate-300 bg-white font-medium focus:outline-none focus:ring-2 focus:ring-rose-500">
+                                <option value="15000">Kamikaze İHA (Şahid-136 / Samad-3) ~$15,000</option>
+                                <option value="75000">Gemi-Savar Seyir Füzesi (Quds-3) ~$75,000</option>
+                                <option value="150000" selected>Gemi-Savar Balistik Füze (Asef/Tankil) ~$150,000</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Savunma Önleme Mühimmatı:</label>
+                            <select id="interceptor-select" class="w-full text-xs p-2.5 rounded-lg border border-slate-300 bg-white font-medium focus:outline-none focus:ring-2 focus:ring-rose-500">
+                                <option value="2300000">SM-2 Blok IV (Raytheon) ~$2.3 Milyon $</option>
+                                <option value="1800000">Aster 30 (MBDA) ~$1.8 Milyon $</option>
+                                <option value="4300000" selected>SM-6 Dual II (Raytheon) ~$4.3 Milyon $</option>
+                                <option value="15000000">SM-3 Block IB (Raytheon) ~$15.0 Milyon $</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Atılan Füze Adedi (Salvo):</label>
+                            <select id="salvo-select" class="w-full text-xs p-2.5 rounded-lg border border-slate-300 bg-white font-medium focus:outline-none focus:ring-2 focus:ring-rose-500">
+                                <option value="1">1 Önleme Füzesi</option>
+                                <option value="2" selected>2 Önleme Füzesi (Doktrinel Çift İntikal)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-3 pt-2">
+                        <div class="bg-white p-3.5 rounded-lg border border-slate-200 text-center shadow-sm">
+                            <div class="text-[11px] text-slate-500 font-medium">Toplam Önleme Maliyeti</div>
+                            <div id="total-defense-cost" class="text-xl font-bold text-rose-600 mt-1">$8,600,000</div>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-lg border border-slate-200 text-center shadow-sm">
+                            <div class="text-[11px] text-slate-500 font-medium">Maliyet Takas Oranı (Cost Exchange)</div>
+                            <div id="exchange-ratio-out" class="text-xl font-bold text-rose-700 mt-1">1 : 57.3</div>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-lg border border-slate-200 text-center shadow-sm col-span-2 md:col-span-1">
+                            <div class="text-[11px] text-slate-500 font-medium">Tedarikçi Şirket Faydalanıcısı</div>
+                            <div id="supplier-out" class="text-base font-bold text-[#121417] mt-1">RTX (Raytheon)</div>
+                        </div>
+                    </div>
+                    <p class="text-[11px] text-slate-500 italic">
+                        *ABD Donanma Bakanı Carlos Del Toro, Senato Komitesi'nde Kızıldeniz'de 1 Milyar $'ı aşkın mühimmat harcandığını teyit etmiş ve acil ek tahsisat talep etmiştir.
+                    </p>
+                </div>
+
+                <!-- Defense Companies Backlog Table -->
+                <div class="mt-8 overflow-x-auto">
+                    <h3 class="font-bold text-[#121417] text-xs uppercase tracking-wider mb-3">Küresel Savunma Devleri ve Sipariş Birikimleri (Order Backlogs)</h3>
+                    <table class="w-full text-left text-xs text-slate-600 border-collapse">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-800 font-semibold border-b border-slate-200">
+                                <th class="p-3">Savunma Yüklenicisi</th>
+                                <th class="p-3">2024 Savunma Geliri</th>
+                                <th class="p-3">Yıllık Reel Büyüme</th>
+                                <th class="p-3">Teyit Edilmiş Sipariş Birikimi</th>
+                                <th class="p-3">Boğaz Krizlerinde Kullanılan Sistemler</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3 font-semibold text-[#121417]">Lockheed Martin (LMT)</td>
+                                <td class="p-3 font-mono-custom font-bold">64,65 Milyar $ (#1)</td>
+                                <td class="p-3 text-emerald-600 font-bold">+%3,2</td>
+                                <td class="p-3 font-mono-custom text-amber-600 font-bold">176 Milyar $ (Tarihi Zirve)</td>
+                                <td class="p-3">Aegis Muharebe Sistemi, MK 41 VLS, PAC-3 füze segmenti.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3 font-semibold text-[#121417]">RTX Corporation (Raytheon)</td>
+                                <td class="p-3 font-mono-custom font-bold">43,60 Milyar $ (#2)</td>
+                                <td class="p-3 text-emerald-600 font-bold">+%4,1</td>
+                                <td class="p-3 font-mono-custom text-amber-600 font-bold">196+ Milyar $ (Konsolide)</td>
+                                <td class="p-3">Standard Missile serisi (SM-2, SM-3, SM-6), Tomahawk.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3 font-semibold text-[#121417]">General Dynamics (GD)</td>
+                                <td class="p-3 font-mono-custom font-bold">33,63 Milyar $ (#5)</td>
+                                <td class="p-3 text-emerald-600 font-bold">+%8,1</td>
+                                <td class="p-3 font-mono-custom text-amber-600 font-bold">90+ Milyar $</td>
+                                <td class="p-3">Arleigh Burke sınıfı muhrip inşası, denizaltı platformları.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3 font-semibold text-[#121417]">BAE Systems</td>
+                                <td class="p-3 font-mono-custom font-bold">33,79 Milyar $ (#4)</td>
+                                <td class="p-3 text-emerald-600 font-bold">+%6,9</td>
+                                <td class="p-3 font-mono-custom text-amber-600 font-bold">~70 Milyar £</td>
+                                <td class="p-3">Tip 45 muhrip sistemleri, mühimmat ve elektronik harp.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 6: HYPOTHESIS TESTING MATRIX -->
+        <section id="section-matrix" class="tab-content hidden space-y-6">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <div class="border-b border-slate-200 pb-4 mb-6">
+                    <span class="text-xs font-bold text-slate-600 uppercase tracking-wider">Bağımsız Analiz Araştırma Direktifi Bulguları</span>
+                    <h2 class="text-xl font-bold text-[#121417] mt-1">Hipotez Test Sonuç Matrisi & Nihai Değerlendirme</h2>
+                    <p class="text-xs text-slate-500 mt-1">
+                        Toplanan adli iktisadi, lojistik ve askeri telemetri verilerinin H0 (Simetrik Kayıp) ve H1 (Diferansiyel Birikim) hipotezleri karşısındaki ampirik geçerlilik dereceleri.
+                    </p>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="p-4 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-900 space-y-2">
+                        <div class="font-bold text-sm flex items-center space-x-2">
+                            <span class="w-3 h-3 rounded-full bg-emerald-600"></span>
+                            <span>Nihai Sonuç: H1 Hipotezi (Çatışma Rantı & Asimetrik Yıpratma) Kesin Üstünlüğe Sahiptir</span>
+                        </div>
+                        <p class="text-xs leading-relaxed text-emerald-800">
+                            Resmi retoriği temsil eden H0 hipotezi yalnızca küresel makroekonomik refah kaybı (deadweight loss) ve Süveyş gelirlerinin çökmesi gibi <i>sistemik kayıp</i> düzeyinde geçerlidir. Ancak H0'ın merkezindeki <strong>"tüm aktörler için simetrik kayıp"</strong> tezi çürütülmüştür. Sigorta havuzları, ABD LNG ihracatçıları, savunma devleri ve ABD imalat sanayii krizden devasa diferansiyel kâr devşirmiştir.
+                        </p>
+                    </div>
+
+                    <!-- Filterable Evidence Matrix Table -->
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs text-slate-600 border-collapse">
+                            <thead>
+                                <tr class="bg-[#1E3A5F] text-white font-semibold">
+                                    <th class="p-3">İncelenen Veri Katmanı</th>
+                                    <th class="p-3">H0 Tezi (Simetrik Kayıp)</th>
+                                    <th class="p-3">H1 Tezi (Diferansiyel Birikim)</th>
+                                    <th class="p-3">Ampirik Telemetri & Kurumsal Veri Özeti</th>
+                                    <th class="p-3">Hipotez Değerlendirmesi</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200">
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-3 font-semibold text-[#121417]">1. Sigorta Primleri</td>
+                                    <td class="p-3">Tüm sektör zarara uğrar.</td>
+                                    <td class="p-3">Prim artar, hasar düşük kalır, aşırı kâr yazılır.</td>
+                                    <td class="p-3">Lloyd's %84-87 bileşik rasyo ve yıllık 5-6B sterlin teknik kâr açıkladı. Gemiler kaçtığı için batma frekansı düşük kaldı.</td>
+                                    <td class="p-3 font-bold text-emerald-600 bg-emerald-50">H1 Güçlü Doğrulandı</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-3 font-semibold text-[#121417]">2. Enerji & Gaz Arbitrajı</td>
+                                    <td class="p-3">Boğaz tıkanması küresel büyümeyi baltalar.</td>
+                                    <td class="p-3">Körfez dışı üreticiler (US LNG) kriz rantı devşirir.</td>
+                                    <td class="p-3">Henry Hub - TTF spreadi 10-15 $/MMBtu'ya açıldı. Cheniere 15B$ FAVÖK üretti, kriz kârlarıyla hisse geri alımı yaptı.</td>
+                                    <td class="p-3 font-bold text-emerald-600 bg-emerald-50">H1 Güçlü Doğrulandı</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-3 font-semibold text-[#121417]">3. Sanayi Maliyet Transferi</td>
+                                    <td class="p-3">Tüm dünya ekonomilerinde simetrik yük oluşur.</td>
+                                    <td class="p-3">Bağımlı sanayiler erirken bağımsızlar pazar kazanır.</td>
+                                    <td class="p-3">Spot navlunlar 8.000$'ı aştı. Mısır %61 gelir kaybetti. Alman sanayisi marj kaybederken ucuz gazlı ABD üreticisi öne geçti.</td>
+                                    <td class="p-3 font-bold text-emerald-600 bg-emerald-50">H1 Güçlü Doğrulandı</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-3 font-semibold text-[#121417]">4. Savunma Performansı (Alfa)</td>
+                                    <td class="p-3">Savunma harcaması bütçe açığı yapıp piyasayı eritir.</td>
+                                    <td class="p-3">Savunma & petrol devleri pozitif alfa üretir.</td>
+                                    <td class="p-3">SIPRI Top 100 679B$'a ulaştı. Lockheed sipariş birikimi 176B$'a çıktı. 2022'de piyasa düşerken enerji %52.6 kazandırdı.</td>
+                                    <td class="p-3 font-bold text-emerald-600 bg-emerald-50">H1 Güçlü Doğrulandı</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-3 font-semibold text-[#121417]">5. Askeri İcraat Ritmi</td>
+                                    <td class="p-3">Seyrüseferi açmak için azami güç kullanılır.</td>
+                                    <td class="p-3">Kriz 2M$'lık füzeyle 20k$'lık dron vurma ritminde uzatılır.</td>
+                                    <td class="p-3">Del Toro >1B$ füze harcandığını doğruladı. Kara harekâtı yapılmadı, hava akınları sınırlı tutuldu, yıpratma ritmi korundu.</td>
+                                    <td class="p-3 font-bold text-emerald-600 bg-emerald-50">H1 Güçlü Doğrulandı</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-3 font-semibold text-[#121417]">6. Makro Ticaret & Refah</td>
+                                    <td class="p-3">Tedarik zincirleri bozulur, refah düşer.</td>
+                                    <td class="p-3">Sistemik refah düşüşü diferansiyel birikimin aracıdır.</td>
+                                    <td class="p-3">Ton-miller %17 arttı, Süveyş trafiği yarıya indi, Mısır döviz krizi yaşadı, AB karbon maliyetleri fırladı.</td>
+                                    <td class="p-3 font-bold text-amber-600 bg-amber-50">H0 Kısmen Doğrulandı (Yalnızca Makro Düzeyde)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#1E3A5F] text-slate-400 text-xs py-6 border-t border-slate-800 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div>
+                © 2026 Hürmüz & Kızıldeniz Ekonomi Politiği Raporu. Bağımsız Analiz Direktifi Adli Telemetri Analizi.
+            </div>
+            <div class="flex space-x-4 text-slate-400">
+                <span>Kuram: Nitzan & Bichler (Capital as Power)</span>
+                <span>•</span>
+                <span>Kaynaklar: SIPRI, Lloyd's JWC, UNCTAD, SEC Form 10-K</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Application Logic & Interactive Calculations -->
+    <script>
+        // Global Chart Instances Registry
+        const chartInstances = {};
+
+        // Tab Switching Logic
+        function switchTab(tabId) {
+            // Hide all section content
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+
+            // Reset header tab styles
+            document.querySelectorAll('header button').forEach(btn => {
+                btn.classList.remove('bg-slate-800', 'text-amber-400');
+                btn.classList.add('text-slate-300');
+            });
+
+            // Show selected tab content
+            document.getElementById('section-' + tabId).classList.remove('hidden');
+
+            // Highlight nav buttons
+            const navBtn = document.getElementById('nav-' + tabId);
+            const mobBtn = document.getElementById('mob-' + tabId);
+            if (navBtn) {
+                navBtn.classList.add('bg-slate-800', 'text-amber-400');
+                navBtn.classList.remove('text-slate-300');
+            }
+            if (mobBtn) {
+                mobBtn.classList.add('bg-slate-800', 'text-amber-400');
+                mobBtn.classList.remove('text-slate-300');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Initialize All Chart.js Visualizations
+        function initCharts() {
+            // Chart 1: Insurance AWRP vs Combined Ratio
+            const insCtx = document.getElementById('insuranceChart').getContext('2d');
+            chartInstances.insurance = new Chart(insCtx, {
+                type: 'line',
+                data: {
+                    labels: ['2019 (Fujairah)', '2023 (Kızıldeniz)', '2024 (Kızıldeniz Pik)', '2025 (Ratchet)', '2026 (Hürmüz)'],
+                    datasets: [
+                        {
+                            label: 'Ortalama AWRP Sigorta Primi (%)',
+                            data: [0.35, 0.85, 1.75, 0.50, 3.00],
+                            borderColor: '#f59e0b',
+                            backgroundColor: 'rgba(245, 158, 11, 0.15)',
+                            yAxisID: 'y1',
+                            tension: 0.3,
+                            fill: true
+                        },
+                        {
+                            label: 'Lloyd\'s Bileşik Rasyo (%)',
+                            data: [98.8, 84.0, 86.9, 87.9, 85.5],
+                            borderColor: '#10b981',
+                            backgroundColor: '#10b981',
+                            type: 'bar',
+                            yAxisID: 'y2',
+                            borderRadius: 6
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: { mode: 'index', intersect: false },
+                    scales: {
+                        y1: {
+                            type: 'linear',
+                            position: 'left',
+                            title: { display: true, text: 'AWRP Primi (%)', font: { size: 10 } }
+                        },
+                        y2: {
+                            type: 'linear',
+                            position: 'right',
+                            min: 70,
+                            max: 110,
+                            title: { display: true, text: 'Bileşik Rasyo (%) [Düşük = Yüksek Kâr]', font: { size: 10 } },
+                            grid: { drawOnChartArea: false }
+                        }
+                    }
+                }
+            });
+
+            // Chart 2: Energy Spread & Cheniere EBITDA
+            const energyCtx = document.getElementById('energyChart').getContext('2d');
+            chartInstances.energy = new Chart(energyCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['2021 (Kriz Öncesi)', '2023 (Kızıldeniz Başlangıç)', '2024 (Kızıldeniz Pik)', '2025–2026 (Hürmüz)'],
+                    datasets: [
+                        {
+                            label: 'TTF - Henry Hub Fiyat Makası ($/MMBtu)',
+                            data: [11.89, 10.37, 10.87, 13.20],
+                            backgroundColor: '#3b82f6',
+                            borderRadius: 6,
+                            yAxisID: 'y1'
+                        },
+                        {
+                            label: 'Cheniere FAVÖK ($ Milyar)',
+                            data: [4.90, 8.77, 6.15, 6.75],
+                            borderColor: '#10b981',
+                            backgroundColor: 'rgba(16, 185, 129, 0.2)',
+                            type: 'line',
+                            tension: 0.3,
+                            yAxisID: 'y2',
+                            fill: true
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: { mode: 'index', intersect: false },
+                    scales: {
+                        y1: {
+                            type: 'linear',
+                            position: 'left',
+                            title: { display: true, text: 'Fiyat Makası ($/MMBtu)', font: { size: 10 } }
+                        },
+                        y2: {
+                            type: 'linear',
+                            position: 'right',
+                            title: { display: true, text: 'FAVÖK ($ Milyar)', font: { size: 10 } },
+                            grid: { drawOnChartArea: false }
+                        }
+                    }
+                }
+            });
+
+            // Chart 3: Logistics Drewry & Freight Indices
+            const logCtx = document.getElementById('logisticsChart').getContext('2d');
+            chartInstances.logistics = new Chart(logCtx, {
+                type: 'line',
+                data: {
+                    labels: ['2023 Ekim (Kriz Öncesi)', '2024 Ocak', '2024 Temmuz (Zirve)', '2024 Aralık', '2025–2026'],
+                    datasets: [
+                        {
+                            label: 'Drewry WCI Dünya ($/FEU)',
+                            data: [1400, 3789, 5918, 3452, 4350],
+                            borderColor: '#06b6d4',
+                            backgroundColor: 'rgba(6, 182, 212, 0.1)',
+                            tension: 0.3,
+                            fill: true
+                        },
+                        {
+                            label: 'Şanghay - Rotterdam Spot ($/FEU)',
+                            data: [1500, 4980, 8136, 4125, 4766],
+                            borderColor: '#e11d48',
+                            backgroundColor: 'transparent',
+                            borderDash: [5, 5],
+                            tension: 0.3
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: { mode: 'index', intersect: false },
+                    scales: {
+                        y: { title: { display: true, text: 'Spot Navlun ($ / 40ft Konteyner)', font: { size: 10 } } }
+                    }
+                }
+            });
+
+            // Chart 4: SIPRI Defense Revenues & Backlogs
+            const defCtx = document.getElementById('defenseChart').getContext('2d');
+            chartInstances.defense = new Chart(defCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['SIPRI Top 100 Geliri ($B)', 'Lockheed Martin Birikim ($B)', 'RTX Corporation Birikim ($B)', 'General Dynamics Birikim ($B)'],
+                    datasets: [
+                        {
+                            label: 'Savunma Hacmi / Sipariş Birikimi ($ Milyar)',
+                            data: [679.0, 176.0, 196.0, 90.0],
+                            backgroundColor: ['#6366f1', '#f59e0b', '#10b981', '#06b6d4'],
+                            borderRadius: 6
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { title: { display: true, text: 'Tutar ($ Milyar)', font: { size: 10 } } }
+                    }
+                }
+            });
+
+            // Chart 5: Interception Cost Exchange Ratio
+            const interCtx = document.getElementById('interceptionChart').getContext('2d');
+            chartInstances.interception = new Chart(interCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['İHA (15k$) vs SM-2 (2.3M$)', 'Seyir Füzesi (75k$) vs Aster 30 (1.8M$)', 'Balistik (150k$) vs SM-6 (4.3M$)', 'Balistik (150k$) vs SM-3 (15M$)'],
+                    datasets: [
+                        {
+                            label: 'Maliyet Takas Oranı Çarpanı (Katı)',
+                            data: [153.3, 24.0, 28.7, 100.0],
+                            backgroundColor: '#e11d48',
+                            borderRadius: 6
+                        }
+                    ]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { title: { display: true, text: 'Savunma Mühimmatı Kat Üstünlüğü (x Times Costlier)', font: { size: 10 } } }
+                    }
+                }
+            });
+        }
+
+        // Theoretical Simulator Updates
+        function updateTheorySim() {
+            const piK = parseFloat(document.getElementById('pi-k-slider').value);
+            const piE = parseFloat(document.getElementById('pi-e-slider').value);
+            const Rm = parseFloat(document.getElementById('rm-slider').value);
+
+            document.getElementById('pi-k-val').innerText = '%' + piK;
+            document.getElementById('pi-e-val').innerText = '%' + piE;
+            document.getElementById('rm-val').innerText = '%' + Rm;
+
+            // Differential Accumulation DA calculation: ( (1 + piK/100) / (1 + piE/100) - 1 ) * 100
+            const da = (((1 + piK/100) / (1 + piE/100)) - 1) * 100;
+            // Alpha calculation: Energy return (e.g. 52.6) - [ Rf (4.0) + Beta (0.8) * (Rm - Rf) ]
+            const energyReturn = 52.6;
+            const rf = 4.0;
+            const beta = 0.8;
+            const alpha = energyReturn - (rf + beta * (Rm - rf));
+
+            document.getElementById('da-result').innerText = (da >= 0 ? '+' : '') + da.toFixed(1) + ' %';
+            document.getElementById('alpha-result').innerText = '+' + alpha.toFixed(1) + ' %p';
+        }
+
+        // AWRP Voyage Cost Calculator
+        function updateAwrpCalc() {
+            const hnmVal = parseFloat(document.getElementById('vessel-select').value);
+            const stage = document.getElementById('crisis-stage-select').value;
+
+            let rate = 0.00035; // normal base
+            if (stage === '2019') rate = 0.0035;
+            else if (stage === '2023') rate = 0.0085;
+            else if (stage === '2023peak') rate = 0.0175;
+            else if (stage === '2026') rate = 0.0300;
+            else if (stage === '2026extreme') rate = 0.0750;
+
+            const cost = hnmVal * rate;
+            const baseCost = hnmVal * 0.00035;
+            const multiplier = cost / baseCost;
+
+            document.getElementById('awrp-cost-output').innerText = '$' + cost.toLocaleString('en-US');
+            document.getElementById('awrp-multiplier-output').innerText = multiplier.toFixed(1) + 'x';
+        }
+
+        // Energy Arbitrage Calculator
+        function updateArbitrageCalc() {
+            const ttf = parseFloat(document.getElementById('ttf-slider').value);
+            const hh = parseFloat(document.getElementById('hh-slider').value);
+
+            document.getElementById('ttf-val').innerText = '$' + ttf.toFixed(2);
+            document.getElementById('hh-val').innerText = '$' + hh.toFixed(2);
+
+            // Arbitrage Formula: TTF - (1.15 * HH + 2.50 [liquefaction] + 1.20 [freight] + 0.40 [regas])
+            const costStructure = (1.15 * hh) + 2.50 + 1.20 + 0.40;
+            const margin = ttf - costStructure;
+            const cargoProfit = margin * 3.5; // Standard 3.5M MMBtu LNG cargo
+
+            document.getElementById('arbitrage-margin-output').innerText = (margin >= 0 ? '+$' : '-$') + Math.abs(margin).toFixed(2) + ' / MMBtu';
+            document.getElementById('cargo-profit-output').innerText = (cargoProfit >= 0 ? '$' : '-$') + Math.abs(cargoProfit).toFixed(1) + ' Milyon $';
+        }
+
+        // Defense Interception Calculator
+        function updateDefenseCalc() {
+            const threatCost = parseFloat(document.getElementById('threat-select').value);
+            const interceptorCost = parseFloat(document.getElementById('interceptor-select').value);
+            const salvo = parseInt(document.getElementById('salvo-select').value);
+
+            const totalDefense = interceptorCost * salvo;
+            const ratio = totalDefense / threatCost;
+
+            let supplier = "RTX (Raytheon)";
+            if (interceptorCost === 1800000) supplier = "MBDA (Avrupa)";
+
+            document.getElementById('total-defense-cost').innerText = '$' + totalDefense.toLocaleString('en-US');
+            document.getElementById('exchange-ratio-out').innerText = '1 : ' + ratio.toFixed(1);
+            document.getElementById('supplier-out').innerText = supplier;
+        }
+
+        // Event Listeners Registration
+        document.getElementById('pi-k-slider').addEventListener('input', updateTheorySim);
+        document.getElementById('pi-e-slider').addEventListener('input', updateTheorySim);
+        document.getElementById('rm-slider').addEventListener('input', updateTheorySim);
+
+        document.getElementById('vessel-select').addEventListener('change', updateAwrpCalc);
+        document.getElementById('crisis-stage-select').addEventListener('change', updateAwrpCalc);
+
+        document.getElementById('ttf-slider').addEventListener('input', updateArbitrageCalc);
+        document.getElementById('hh-slider').addEventListener('input', updateArbitrageCalc);
+
+        document.getElementById('threat-select').addEventListener('change', updateDefenseCalc);
+        document.getElementById('interceptor-select').addEventListener('change', updateDefenseCalc);
+        document.getElementById('salvo-select').addEventListener('change', updateDefenseCalc);
+
+        // DOM Loaded Init Trigger
+        window.addEventListener('DOMContentLoaded', () => {
+            initCharts();
+            updateTheorySim();
+            updateAwrpCalc();
+            updateArbitrageCalc();
+            updateDefenseCalc();
+        });
+    </script>
+</body>
+</html>

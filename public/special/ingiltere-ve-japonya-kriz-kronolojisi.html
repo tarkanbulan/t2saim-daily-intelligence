@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birleşik Krallık & Japonya Kriz Kronolojisi (1945-2024)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome WebFont CDN (Icon Font, No inline SVG) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ukNavy: '#1e3a8a',
+                        ukRed: '#991b1b',
+                        jpCrimson: '#be123c',
+                        jpSlate: '#334155',
+                        sandBg: '#f8fafc',
+                        cardBg: '#ffffff',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 360px;
+            }
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col custom-scrollbar">
+
+    <!-- Chosen Palette: Warm Sand & Slate Financial Minimalist -->
+    <!-- Application Structure Plan: Executive macro research dashboard divided into 4 core analytical pillars: 1. Key Metrics & Dynamic Hero Summary, 2. Comprehensive Filterable Crisis Matrix (100 Events), 3. Comparative Structural Analysis (BoE vs BoJ Macro Regimes), and 4. Chart Analytics Dashboard. Dynamic modals allow event-level deep dives without leaving the context. -->
+    <!-- Visualization & Content Choices: Data structured in JS array -> Interactive Table & Dynamic Filters -> Chart.js Canvas components for Severity Doughnut, Crisis Type Bar Chart, and Decadal Timeline Frequency -> HTML/CSS styling with FontAwesome icon fonts -> Fully accessible, NO SVG graphics used, NO Mermaid JS used. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <!-- Top Navigation Header -->
+    <header class="bg-[#1E3A5F] text-white sticky top-0 z-40 shadow-md border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <span class="text-2xl">📊</span>
+                <span class="font-bold text-lg md:text-xl tracking-tight text-slate-100">UK-JP KRİZ MATRİSİ <span class="text-xs font-normal text-amber-400 bg-amber-950/60 border border-amber-800 px-2 py-0.5 rounded">1945–2024</span></span>
+            </div>
+            <nav class="hidden md:flex space-x-1 text-sm font-medium">
+                <button onclick="switchTab('tab-explorer')" id="btn-tab-explorer" class="px-3 py-2 rounded-md bg-slate-800 text-amber-400 border-b-2 border-amber-400 flex items-center gap-2">
+                    <i class="fa-solid fa-table-cells"></i> Kriz Veri Matrisi
+                </button>
+                <button onclick="switchTab('tab-analytics')" id="btn-tab-analytics" class="px-3 py-2 rounded-md text-slate-300 hover:text-white hover:bg-slate-800 flex items-center gap-2">
+                    <i class="fa-solid fa-chart-pie"></i> Makro Analiz & Grafikler
+                </button>
+                <button onclick="switchTab('tab-comparative')" id="btn-tab-comparative" class="px-3 py-2 rounded-md text-slate-300 hover:text-white hover:bg-slate-800 flex items-center gap-2">
+                    <i class="fa-solid fa-scale-balanced"></i> BoE vs BoJ Karşılaştırması
+                </button>
+            </nav>
+            <div class="flex items-center gap-2">
+                <button onclick="openCompareModal()" class="text-xs bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-3 py-1.5 rounded shadow flex items-center gap-1">
+                    <i class="fa-solid fa-code-compare"></i> Olay Karşılaştır
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Navigation Bar -->
+        <div class="md:hidden flex border-t border-slate-800 text-xs text-center justify-around bg-slate-950 py-2">
+            <button onclick="switchTab('tab-explorer')" class="text-amber-400 font-semibold flex flex-col items-center">
+                <i class="fa-solid fa-table-cells mb-1 text-sm"></i> Matris
+            </button>
+            <button onclick="switchTab('tab-analytics')" class="text-slate-400 flex flex-col items-center">
+                <i class="fa-solid fa-chart-pie mb-1 text-sm"></i> Grafikler
+            </button>
+            <button onclick="switchTab('tab-comparative')" class="text-slate-400 flex flex-col items-center">
+                <i class="fa-solid fa-scale-balanced mb-1 text-sm"></i> BoE/BoJ Rejimleri
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+        <!-- Executive Summary Banner -->
+        <section class="bg-gradient-to-r from-slate-900 via-slate-800 to-indigo-950 text-white rounded-xl p-5 md:p-6 shadow-xl relative overflow-hidden">
+            <div class="relative z-10">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div>
+                        <div class="flex items-center gap-2 text-amber-400 text-xs font-bold tracking-wider uppercase mb-1">
+                            <i class="fa-solid fa-landmark"></i> Karşılaştırmalı Finansal Tarih Araştırması
+                        </div>
+                        <h1 class="text-2xl md:text-3xl font-extrabold text-white tracking-tight">
+                            Birleşik Krallık & Japonya Makroekonomik Kriz Veri Matrisi
+                        </h1>
+                        <p class="text-slate-300 text-xs md:text-sm mt-1 max-w-3xl leading-relaxed">
+                            1945 Sonrası Dönemden Günümüze 100 Stres Olayı: Cari Açık Kırılganlıkları, Sterlin Devalüasyonları, Varlık Balonları, Deflasyon Düzeltmeleri, Konvansiyonel Olmayan Para Politikaları (ZIRP/QE/NIRP/YCC/LDI) ve Küresel Carry Trade Tasfiyeleri.
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center min-w-[300px]">
+                        <div class="bg-slate-800/80 border border-slate-700 p-2.5 rounded-lg">
+                            <span class="block text-xs text-slate-400 uppercase">Toplam Olay</span>
+                            <span class="text-xl font-black text-amber-400" id="stat-total-count">100</span>
+                        </div>
+                        <div class="bg-slate-800/80 border border-slate-700 p-2.5 rounded-lg">
+                            <span class="block text-xs text-slate-400 uppercase">UK Krizleri</span>
+                            <span class="text-xl font-black text-blue-400">50</span>
+                        </div>
+                        <div class="bg-slate-800/80 border border-slate-700 p-2.5 rounded-lg">
+                            <span class="block text-xs text-slate-400 uppercase">JP Krizleri</span>
+                            <span class="text-xl font-black text-rose-400">50</span>
+                        </div>
+                        <div class="bg-slate-800/80 border border-slate-700 p-2.5 rounded-lg">
+                            <span class="block text-xs text-slate-400 uppercase">Katastrofik</span>
+                            <span class="text-xl font-black text-red-500" id="stat-catastrophic-count">56</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 1: CRISIS EXPLORER & MATRIX (DEFAULT) -->
+        <div id="tab-explorer" class="space-y-6">
+            <!-- Filter & Search Controls -->
+            <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 md:p-5">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4 pb-4 border-b border-slate-100">
+                    <div>
+                        <h2 class="text-lg font-bold text-[#121417] flex items-center gap-2">
+                            <i class="fa-solid fa-filter text-indigo-600"></i> Kriz Filtreleme & Arama Matrisi
+                        </h2>
+                        <p class="text-xs text-slate-500">Olay türü, ülke, tarih ve kriz şiddetine göre veri tabanında anlık arama yapın.</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="resetFilters()" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-3 py-1.5 rounded transition">
+                            <i class="fa-solid fa-rotate-right"></i> Filtreleri Sıfırla
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    <!-- Country Selector -->
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Ülke Eksen</label>
+                        <select id="filter-country" onchange="applyFilters()" class="w-full text-xs bg-slate-50 border border-slate-300 rounded-lg p-2 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                            <option value="ALL">Tümü (Birleşik Krallık + Japonya)</option>
+                            <option value="UK"> Birleşik Krallık (50 Olay)</option>
+                            <option value="JP"> Japonya (50 Olay)</option>
+                        </select>
+                    </div>
+
+                    <!-- Severity Selector -->
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Şiddet Derecesi</label>
+                        <select id="filter-severity" onchange="applyFilters()" class="w-full text-xs bg-slate-50 border border-slate-300 rounded-lg p-2 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                            <option value="ALL">Tüm Şiddet Dereceleri</option>
+                            <option value="Katastrofik">Katastrofik (En Yüksek)</option>
+                            <option value="Aşırı Yüksek">Aşırı Yüksek</option>
+                            <option value="Yüksek">Yüksek</option>
+                        </select>
+                    </div>
+
+                    <!-- Crisis Type Selector -->
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Kriz Türü Kategorisi</label>
+                        <select id="filter-type" onchange="applyFilters()" class="w-full text-xs bg-slate-50 border border-slate-300 rounded-lg p-2 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                            <option value="ALL">Tüm Kriz Türleri</option>
+                            <option value="Parasal">Parasal / Kur / Devalüasyon</option>
+                            <option value="Bankacılık">Bankacılık / Likidite / İflas</option>
+                            <option value="Makroekonomik">Makroekonomik / Resesyon / Şok</option>
+                            <option value="Varlık Balonu">Varlık Balonu / Borsa Çöküşü</option>
+                            <option value="Jeopolitik">Jeopolitik / Savaş / Terör</option>
+                            <option value="Sosyal">Sosyal / İsyan / Grev</option>
+                        </select>
+                    </div>
+
+                    <!-- Search Input -->
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Metin Arama (ID, Başlık, Kaynak)</label>
+                        <div class="relative">
+                            <input type="text" id="filter-search" oninput="applyFilters()" placeholder="Örn: ERM, Plaza, BoJ, LDI, Gilt..." class="w-full text-xs bg-slate-50 border border-slate-300 rounded-lg p-2 pl-7 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                            <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-2.5 text-slate-400 text-xs"></i>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Interactive Table Section -->
+            <section class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="p-4 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-slate-700 uppercase tracking-wider">
+                        Gösterilen Kayıt Sayısı: <span id="filtered-count-badge" class="bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded text-xs">100 / 100</span>
+                    </span>
+                    <div class="text-xs text-slate-500 flex items-center gap-2">
+                        <span>Sıralama:</span>
+                        <select id="sort-order" onchange="applyFilters()" class="bg-white border border-slate-300 rounded px-2 py-1 text-xs">
+                            <option value="date-asc">Tarih (Eskiden Yeniye)</option>
+                            <option value="date-desc">Tarih (Yeniden Eskiye)</option>
+                            <option value="severity">Şiddet Derecesine Göre</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto custom-scrollbar">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-700 uppercase font-semibold border-b border-slate-200">
+                                <th class="py-3 px-3 w-12 text-center">#</th>
+                                <th class="py-3 px-3 w-40">EVENT ID</th>
+                                <th class="py-3 px-3 w-28">Tarih (Onset)</th>
+                                <th class="py-3 px-3 w-36">Kriz Türü</th>
+                                <th class="py-3 px-3 w-28 text-center">Şiddet</th>
+                                <th class="py-3 px-3 w-32">Döviz Kuru</th>
+                                <th class="py-3 px-3 w-32">Faiz (BoE / BoJ)</th>
+                                <th class="py-3 px-3">Ek Metrikler & Detaylar</th>
+                                <th class="py-3 px-3 w-20 text-center">Aksiyon</th>
+                            </tr>
+                        </thead>
+                        <tbody id="matrix-tbody" class="divide-y divide-slate-200 text-slate-800">
+                            <!-- Javascript Dynamic Population -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+        <!-- TAB 2: MACRO ANALYTICS & CHARTS -->
+        <div id="tab-analytics" class="hidden space-y-6">
+            <section class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                <h2 class="text-lg font-bold text-[#121417] mb-1 flex items-center gap-2">
+                    <i class="fa-solid fa-chart-line text-indigo-600"></i> Makroekonomik Kriz Analiz Paneli
+                </h2>
+                <p class="text-xs text-slate-500 mb-6">Her iki ülkenin 1945-2024 periyodundaki kriz türleri, şiddet dağılımları ve on yıllık yoğunlaşma grafiklerinin ampirik analizi.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Chart 1: Crisis Types Breakdown -->
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 flex flex-col items-center">
+                        <h3 class="text-xs font-bold text-slate-700 uppercase mb-3 text-center">Ülke Bazında Kriz Türleri Dağılımı</h3>
+                        <div class="chart-container">
+                            <canvas id="chartTypeBreakdown"></canvas>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mt-3 text-center">Birleşik Krallık'ta parasal/dış denge krizleri baskınken; Japonya'da varlık balonu ve deflasyonist bankacılık krizleri ağırlıktadır.</p>
+                    </div>
+
+                    <!-- Chart 2: Severity Comparison -->
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 flex flex-col items-center">
+                        <h3 class="text-xs font-bold text-slate-700 uppercase mb-3 text-center">Şiddet Derecesi Oranları (UK vs JP)</h3>
+                        <div class="chart-container">
+                            <canvas id="chartSeverity"></canvas>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mt-3 text-center">"Katastrofik" krizler her iki ülkede de sistemik dönüşüm veya majör politika rejim değişikliklerini temsil eder.</p>
+                    </div>
+
+                    <!-- Chart 3: Timeline Density (By Decade) -->
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 flex flex-col items-center md:col-span-2">
+                        <h3 class="text-xs font-bold text-slate-700 uppercase mb-3 text-center">On Yıllık Periyotlara Göre Kriz Sıklığı (1940 - 2020'ler)</h3>
+                        <div class="chart-container" style="max-width: 900px; height: 320px;">
+                            <canvas id="chartDecadeDensity"></canvas>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mt-3 text-center">1970'ler petrol/stagflasyon, 1990'lar balondan çıkış/ERM ve 2020'ler pandemi/yüksek enflasyon dönemi olarak pik yapmıştır.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- TAB 3: COMPARATIVE MACRO REGIMES (BoE vs BoJ) -->
+        <div id="tab-comparative" class="hidden space-y-6">
+            <section class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                <div class="border-b border-slate-200 pb-4 mb-5">
+                    <h2 class="text-xl font-bold text-[#121417] flex items-center gap-2">
+                        <i class="fa-solid fa-scale-balanced text-indigo-600"></i> Birleşik Krallık ve Japonya Makroekonomik Mimari Karşılaştırması
+                    </h2>
+                    <p class="text-xs text-slate-500 mt-1">İki majör merkez bankası ve maliye rejiminin 80 yıllık kriz ve stres reaksiyon fonksiyonlarının yapısal incelemesi.</p>
+                </div>
+
+                <!-- Structural Matrix Table -->
+                <div class="overflow-x-auto custom-scrollbar mb-6">
+                    <table class="w-full text-xs text-left border border-slate-200 rounded-lg">
+                        <thead class="bg-[#1E3A5F] text-white uppercase font-semibold">
+                            <tr>
+                                <th class="py-3 px-4 w-1/4">Makro Boyut</th>
+                                <th class="py-3 px-4 w-3/8 border-l border-slate-800 bg-blue-950/60">Birleşik Krallık (Bank of England Mimarisi)</th>
+                                <th class="py-3 px-4 w-3/8 border-l border-slate-800 bg-rose-950/60">Japonya (Bank of Japan Mimarisi)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200">
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-3 px-4 font-bold text-[#121417] bg-slate-100">Temel Kırılganlık Ekseni</td>
+                                <td class="py-3 px-4 text-slate-700 border-l border-slate-200">Cari açık finansmanı, sterlin devalüasyon kaskadları ve Gilt getiri primleri. Yabancı sermayeye aşırı bağımlılık.</td>
+                                <td class="py-3 px-4 text-slate-700 border-l border-slate-200">Kronik deflasyon, yenin aşırı değerlenmesi/çöküşü ve tahvil (JGB) piyasası likidite kuraklığı. İç tasarruflara dayalı kamu borcu.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-3 px-4 font-bold text-[#121417] bg-slate-100">Kur Rejimi Dönüm Noktaları</td>
+                                <td class="py-3 px-4 text-slate-700 border-l border-slate-200">1972 Serbest Dalgalanma, 1992 ERM çıkışı (Kara Çarşamba devalüasyonu) ve 2016 Brexit flash crash.</td>
+                                <td class="py-3 px-4 text-slate-700 border-l border-slate-200">1971 Nixon Şoku (360 sabit kur sonu), 1985 Plaza Anlaşması (Endaka), 1995 (79 Yen) ve 2022-2024 tarihi yen çöküşü (160 Yen).</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-3 px-4 font-bold text-[#121417] bg-slate-100">Konvansiyonel Olmayan Genişleme</td>
+                                <td class="py-3 px-4 text-slate-700 border-l border-slate-200">2008 QE (APF), 2012 FLS (Funding for Lending), 2020 CJRS/CCFF ve 2022 Acil LDI Tahvil Alımları (£65 Mr).</td>
+                                <td class="py-3 px-4 text-slate-700 border-l border-slate-200">1999 ZIRP, 2001 QE (Dünyada ilk), 2013 Kuroda QQE Bazukası, 2016 NIRP (-%0.10) ve Getiri Eğrisi Kontrolü (YCC).</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-3 px-4 font-bold text-[#121417] bg-slate-100">Tahvil Piyasası Reaksiyonu</td>
+                                <td class="py-3 px-4 text-slate-700 border-l border-slate-200">Mali güven erozyonunda ani getiri fırlaması ve spread genişlemesi (Örn: 2022 Truss Bütçesi ve LDI teminat çağrıları).</td>
+                                <td class="py-3 px-4 text-slate-700 border-l border-slate-200">BoJ tavanı ile getirilerin yapay baskılanması; bant açıldığında veya kaldırıldığında küresel Yen Carry Trade tasfiyesi.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Narrative Comparative Deep-Dive -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                    <div class="bg-blue-50/50 p-4 rounded-xl border border-blue-200">
+                        <h3 class="text-sm font-bold text-blue-900 flex items-center gap-2 mb-2">
+                            <i class="fa-solid fa-sterling-sign"></i> Sterlin ve İngiliz Borç Dinamikleri
+                        </h3>
+                        <p class="text-xs text-slate-700 leading-relaxed mb-3">
+                            Birleşik Krallık'ta krizler büyük ölçüde dış açıkların finansmanında yabancı sermayeye olan bağımlılık nedeniyle meydana gelmiştir. 1976 IMF krizi ve 1992 ERM krizinde görüldüğü üzere, Bank of England'ın rezerv satışları spekülatif sermaye akımlarını durdurmaya yetmemiş ve faiz artırımları ekonomide ağır resesyon riskleri ürettiği için kur savunması sürdürülememiştir.
+                        </p>
+                        <p class="text-xs text-slate-700 leading-relaxed">
+                            2022 Liz Truss mini-bütçesi ise fonlanmamış vergi indirimlerinin gelişmiş bir ekonomide tahvil piyasasını nasıl çökertebileceğinin en somut örneği olmuştur. 30 yıllık Gilt getirilerinin birkaç günde 150 baz puan sıçraması LDI emeklilik fonlarını kilitledi.
+                        </p>
+                    </div>
+
+                    <div class="bg-rose-50/50 p-4 rounded-xl border border-rose-200">
+                        <h3 class="text-sm font-bold text-rose-900 flex items-center gap-2 mb-2">
+                            <i class="fa-solid fa-yen-sign"></i> Yen ve Japon Deflasyon/Carry Trade Dinamikleri
+                        </h3>
+                        <p class="text-xs text-slate-700 leading-relaxed mb-3">
+                            Japonya'da kriz dinamikleri uzun süre yenin aşırı değerlenmesi ("Endaka") şeklinde ortaya çıkmıştır. 1985 Plaza Anlaşması ve 1995 (79 JPY/USD) krizlerinde güçlü yen ihracatı vurmuş, sanayinin yurtdışına kaymasına ve deflasyonun yerleşmesine neden olmuştur.
+                        </p>
+                        <p class="text-xs text-slate-700 leading-relaxed">
+                            2024 yılında BoJ'un negatif faizi ve YCC'yi terk ederek faizi %0.25'e yükseltmesi, trilyonlarca dolarlık küresel "Yen Carry Trade" pozisyonunu çözmüş ve 5 Ağustos 2024'te Nikkei 225 endeksinde 1987'yi aşan tarihin en büyük tek günlük puan çöküşünü tetiklemiştir.
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- EVENT DETAIL MODAL -->
+    <div id="modal-detail" class="fixed inset-0 bg-[#1E3A5F]/70 z-50 hidden flex items-center justify-center p-4 backdrop-blur-sm">
+        <div class="bg-white rounded-xl max-w-2xl w-full p-6 shadow-2xl border border-slate-300 relative max-h-[90vh] overflow-y-auto custom-scrollbar">
+            <button onclick="closeDetailModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 text-lg">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="flex items-center gap-2 mb-2">
+                <span id="modal-country-badge" class="px-2.5 py-0.5 rounded text-xs font-bold uppercase tracking-wider text-white">UK</span>
+                <span id="modal-event-id" class="text-xs font-mono text-slate-500 font-semibold">UK-1947-STERLING</span>
+            </div>
+
+            <h3 id="modal-title" class="text-xl font-bold text-[#121417] mb-3">Sterlin Konvertibilite Krizi</h3>
+
+            <div class="grid grid-cols-3 gap-2 bg-slate-50 p-3 rounded-lg border border-slate-200 mb-4 text-center">
+                <div>
+                    <span class="block text-[10px] text-slate-400 uppercase font-semibold">Başlangıç (Onset)</span>
+                    <span id="modal-onset" class="text-xs font-bold text-slate-800">1947-07-15</span>
+                </div>
+                <div>
+                    <span class="block text-[10px] text-slate-400 uppercase font-semibold">Tepe Zirve (Peak)</span>
+                    <span id="modal-peak" class="text-xs font-bold text-rose-700">1947-08-20</span>
+                </div>
+                <div>
+                    <span class="block text-[10px] text-slate-400 uppercase font-semibold">Bitiş (End)</span>
+                    <span id="modal-end" class="text-xs font-bold text-slate-800">1947-12-31</span>
+                </div>
+            </div>
+
+            <div class="space-y-3 text-xs">
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="bg-slate-50 p-3 rounded border border-slate-200">
+                        <span class="block text-[11px] font-semibold text-slate-500 mb-1"><i class="fa-solid fa-money-bill-transfer"></i> Döviz Kuru Reaksiyonu</span>
+                        <span id="modal-fx" class="font-mono text-[#121417] font-bold">4.03 GBP/USD</span>
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded border border-slate-200">
+                        <span class="block text-[11px] font-semibold text-slate-500 mb-1"><i class="fa-solid fa-building-columns"></i> Merkez Bankası Politika Faizi</span>
+                        <span id="modal-rate" class="font-mono text-[#121417] font-bold">Bank Rate: %2.00</span>
+                    </div>
+                </div>
+
+                <div class="bg-amber-50/60 border border-amber-200 p-3.5 rounded-lg">
+                    <span class="block text-[11px] font-bold text-amber-900 uppercase tracking-wider mb-1"><i class="fa-solid fa-chart-simple"></i> Ek Metrikler & Piyasa Etkisi</span>
+                    <p id="modal-metrics" class="text-slate-800 leading-relaxed">FTSE: FT30 satıcılı · Rezerv: $1 Mr döviz kaybı / Dolar tükenişi · Makro: GSYH +%1.1, karne sistemi, yakıt kıtlığı</p>
+                </div>
+
+                <div class="bg-slate-100 p-3 rounded-lg border border-slate-200">
+                    <span class="block text-[10px] text-slate-500 uppercase font-semibold mb-0.5"><i class="fa-solid fa-book-bookmark"></i> Resmi Kaynaklar & Referanslar</span>
+                    <p id="modal-source" class="text-slate-700 font-mono text-[11px]">Bank of England; HM Treasury; Cairncross (1985)</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- COMPARISON MODAL -->
+    <div id="modal-compare" class="fixed inset-0 bg-[#1E3A5F]/70 z-50 hidden flex items-center justify-center p-4 backdrop-blur-sm">
+        <div class="bg-white rounded-xl max-w-4xl w-full p-6 shadow-2xl border border-slate-300 relative max-h-[90vh] overflow-y-auto custom-scrollbar">
+            <button onclick="closeCompareModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 text-lg">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <h3 class="text-lg font-bold text-[#121417] mb-2 flex items-center gap-2">
+                <i class="fa-solid fa-code-compare text-amber-600"></i> İki Kriz Olayını Karşılaştır
+            </h3>
+            <p class="text-xs text-slate-500 mb-4">Veri tabanından seçeceğiniz iki kriz olayını yan yana metriklerle analiz edin.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">1. Olayı Seçin</label>
+                    <select id="compare-select-1" onchange="renderComparison()" class="w-full text-xs bg-slate-50 border border-slate-300 rounded-lg p-2 focus:ring-2 focus:ring-indigo-500"></select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">2. Olayı Seçin</label>
+                    <select id="compare-select-2" onchange="renderComparison()" class="w-full text-xs bg-slate-50 border border-slate-300 rounded-lg p-2 focus:ring-2 focus:ring-indigo-500"></select>
+                </div>
+            </div>
+
+            <div id="compare-result-container" class="grid grid-cols-1 md:grid-cols-2 gap-4 border-t border-slate-200 pt-4">
+                <!-- Javascript dynamic side-by-side rendering -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-[#1E3A5F] text-slate-400 text-xs py-6 border-t border-slate-800 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 text-center space-y-2">
+            <p>© 2026 Birleşik Krallık & Japonya Makroekonomik Kriz Kronolojisi Araştırma Matrisi.</p>
+            <p class="text-[11px] text-slate-500">Kaynaklar: Bank of England (BoE), Bank of Japan (BoJ), Ministry of Finance (MOF), ONS, Cabinet Office, IMF Archives.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Data & Logic -->
+    <script>
+        // RAW COMPREHENSIVE DATASET (100 EVENTS: 50 UK, 50 JP)
+        const crisisData = [
+            // UK EVENTS (1 to 50)
+            { id: 1, country: 'UK', code: 'UK-1947-STERLING-CONVERTIBILITY', title: 'Sterlin Konvertibilite Krizi', onset: '1947-07-15', peak: '1947-08-20', end: '1947-12-31', type: 'Parasal', severity: 'Katastrofik', fx: '4.03 GBP/USD', rate: 'Bank Rate: %2.00', metrics: 'FTSE: FT30 satıcılı · Rezerv: $1 Mr döviz kaybı / Dolar tükenişi · Makro: GSYH +%1.1, karne sistemi, yakıt kıtlığı', source: 'Bank of England; HM Treasury; Cairncross (1985)' },
+            { id: 2, country: 'UK', code: 'UK-1949-STERLING-DEVALUATION', title: 'Sterlin Devalüasyon Şoku', onset: '1949-09-18', peak: '1949-09-18', end: '1949-12-31', type: 'Parasal', severity: 'Aşırı Yüksek', fx: '4.03 -> 2.80 (%30.5 devalüasyon)', rate: 'Bank Rate: %2.00', metrics: 'FTSE: İhracat rallisi · Rezerv: Altın/dolar erimesi durdu · Makro: TÜFE +%2.8, dış dengede geçici toparlanma', source: 'Bank of England; HM Treasury; IMF Records' },
+            { id: 3, country: 'UK', code: 'UK-1956-SUEZ-CRISIS', title: 'Süveyş Krizi & Sterlin Hücumu', onset: '1956-07-26', peak: '1956-11-06', end: '1956-12-31', type: 'Jeopolitik', severity: 'Katastrofik', fx: '2.80 (Parite tabanında savunma)', rate: 'Bank Rate: %5.50', metrics: 'FTSE: FT30 -%15 · Rezerv: 2 ayda -$279M (%15 kayıp) · Makro: IMF $561M Stand-By + $738M kredi hattı', source: 'Bank of England; HM Treasury; IMF Archives' },
+            { id: 4, country: 'UK', code: 'UK-1961-PAY-PAUSE-CRISIS', title: 'Ödemeler Dengesi & Ücret Dondurma Krizi', onset: '1961-07-25', peak: '1961-07-25', end: '1962-04-01', type: 'Makroekonomik', severity: 'Yüksek', fx: '2.80 GBP/USD', rate: 'Bank Rate: %5.00 -> %7.00 (+200 bps)', metrics: 'FTSE: FT30 -%18 · Rezerv: $2 Mr swap · Makro: GSYH +%2.6->+%1.1; TÜFE %3.4; IMF $1.5B çizim', source: 'BoE; HM Treasury; ONS; Brittan (1971)' },
+            { id: 5, country: 'UK', code: 'UK-1967-DEVALUATION-CRISIS', title: 'Wilson Sterlin Devalüasyonu', onset: '1967-11-18', peak: '1967-11-18', end: '1968-03-31', type: 'Parasal', severity: 'Katastrofik', fx: '2.80 -> 2.40 (%14.3 devalüasyon)', rate: 'Bank Rate: %6.50 -> %8.00', metrics: 'FTSE: FT30 dalgalı ralli · Rezerv: $1 Mr+ müdahale kaybı · Makro: TÜFE %4.7; Süveyş doğusu çekilme kararı', source: 'BoE; The National Archives (CAB 128); ONS' },
+            { id: 6, country: 'UK', code: 'UK-1971-NIXON-FLOAT-SHOCK', title: 'Nixon Şoku & Smithsonian Etkisi', onset: '1971-08-15', peak: '1971-12-18', end: '1972-06-23', type: 'Parasal', severity: 'Yüksek', fx: '2.40 -> 2.60 (Geçici sıçrama)', rate: 'MLR: %5.00', metrics: 'FTSE: Barber Boom başlangıcı · Rezerv: $6.5 Mr · Makro: Kredi patlaması (M3 >%25), TÜFE %9.4', source: 'Bank of England; HM Treasury; ONS' },
+            { id: 7, country: 'UK', code: 'UK-1972-STERLING-FLOAT', title: 'Sterlinin Serbest Dalgalanmaya Bırakılması', onset: '1972-06-23', peak: '1972-06-23', end: '1972-12-31', type: 'Parasal', severity: 'Aşırı Yüksek', fx: '2.60 -> 2.35 (Serbest kayıp)', rate: 'MLR: %6.00 -> %8.00', metrics: 'FTSE: Borsa tepe · Rezerv: 6 günde $1 Mr FX satışı · Makro: Enflasyonist baskı, CCC mekanizması', source: 'BoE Quarterly Bulletin; HM Treasury' },
+            { id: 8, country: 'UK', code: 'UK-1973-SECONDARY-BANKING-CRISIS', title: 'İkinci Derece Bankacılık & Gayrimenkul İflasları', onset: '1973-11-01', peak: '1973-12-20', end: '1975-12-31', type: 'Bankacılık', severity: 'Katastrofik', fx: '2.42 -> 2.32 GBP/USD', rate: 'MLR: %11.50 -> %13.00 (Şok artış)', metrics: 'FTSE: FT30 zirveden -%73 çöküş · Gilt: Getiri >%17 · Makro: £1.2 Mr Lifeboat can simidi konsorsiyumu', source: 'BoE (Lifeboat Records); Reid (1982); ONS' },
+            { id: 9, country: 'UK', code: 'UK-1973-FIRST-OIL-3DAY-WEEK', title: 'İlk Petrol Şoku & 3 Günlük Çalışma Haftası', onset: '1973-12-13', peak: '1974-01-01', end: '1974-03-09', type: 'Sosyal', severity: 'Katastrofik', fx: '2.32 -> 2.40 GBP/USD', rate: 'MLR: %13.00', metrics: 'FTSE: Ayı piyasası dip · Rezerv: $6.4 Mr · Makro: 3 Günlük Çalışma Haftası, GSYH 1974 -%1.1, TÜFE %16.0', source: 'The National Archives (PREM 15); ONS; BoE' },
+            { id: 10, country: 'UK', code: 'UK-1975-HYPERINFLATION-STAGFLATION', title: 'Tarihi Stagflasyon & Enflasyon Zirvesi', onset: '1975-01-01', peak: '1975-08-31', end: '1975-12-31', type: 'Makroekonomik', severity: 'Katastrofik', fx: '2.38 -> 2.02 (-%15)', rate: 'MLR: %11.25 -> %12.00', metrics: 'FTSE: Dip toparlanma · Gilt: 20Y Gilt %15.5 · Makro: TÜFE Ağustos 1975\'te yıllık %26.9 rekor; GSYH -%0.6', source: 'ONS CPI Historical Data; HM Treasury; BoE' },
+            { id: 11, country: 'UK', code: 'UK-1976-STERLING-IMF-CRISIS', title: 'Sterlin Çöküşü & IMF Kurtarma Paketi', onset: '1976-03-01', peak: '1976-10-28', end: '1977-01-15', type: 'Parasal', severity: 'Katastrofik', fx: '2.02 -> 1.56 (%23 çöküş)', rate: 'MLR: %9.00 -> %15.00 (Ekim şoku)', metrics: 'FTSE: Çalkantı · Rezerv: $5.4 Mr -> $3.1 Mr · Gilt: %16+ · Makro: IMF $3.9 Mr kredi; nakit harcama limitleri', source: 'BoE; IMF Archives; Burk & Cairncross (1992)' },
+            { id: 12, country: 'UK', code: 'UK-1978-WINTER-OF-DISCONTENT', title: 'Kış Hoşnutsuzluğu & Sendikal Hizmet Felci', onset: '1978-11-01', peak: '1979-01-22', end: '1979-03-31', type: 'Sosyal', severity: 'Katastrofik', fx: '1.98 -> 2.06 GBP/USD', rate: 'MLR: %10.00 -> %14.00', metrics: 'FTSE: Belirsizlik · Rezerv: $15.6 Mr · Makro: TÜFE %13.4, kamu hizmetleri durdu; Callaghan hükümeti düştü', source: 'The National Archives (CAB 129); ONS' },
+            { id: 13, country: 'UK', code: 'UK-1979-SECOND-OIL-PETROPICK', title: 'İkinci Petrol Şoku & Petrostirling Yükselişi', onset: '1979-06-01', peak: '1980-10-31', end: '1981-01-31', type: 'Makroekonomik', severity: 'Aşırı Yüksek', fx: '2.05 -> 2.45 (Aşırı değerlenme)', rate: 'MLR: %14.00 -> %17.00 (Tarihi rekor)', metrics: 'FTSE: İmalat hisseleri baskılandı · Rezerv: $21 Mr · Makro: TÜFE %21.9 tepe; İmalat üretimi 2 yılda -%15', source: 'Bank of England; ONS; Dept of Energy' },
+            { id: 14, country: 'UK', code: 'UK-1980-THATCHER-RECESSION', title: 'Thatcher Sıkılaşma Resesyonu', onset: '1980-01-01', peak: '1981-03-31', end: '1981-12-31', type: 'Makroekonomik', severity: 'Katastrofik', fx: '2.40 -> 1.90 GBP/USD', rate: 'MLR: %17.00 -> %12.00', metrics: 'FTSE: 364 İktisatçı mektubu · Gilt: %14 · Makro: İşsizlik 3 milyonu aştı (%10.4); GSYH 1980-81 -%4.2', source: 'HM Treasury (1981 Budget); ONS; Buiter (1981)' },
+            { id: 15, country: 'UK', code: 'UK-1981-INNER-CITY-RIOTS', title: 'Brixton & Toxteth Şehir İsyanları', onset: '1981-04-10', peak: '1981-07-10', end: '1981-08-31', type: 'Sosyal', severity: 'Aşırı Yüksek', fx: '1.90 -> 1.80 GBP/USD', rate: 'MLR: %12.00', metrics: 'FTSE: Yatay · Rezerv: $17.5 Mr · Makro: Scarman Raporu, Brixton/Toxteth isyanları, Enterprise Zones', source: 'Home Office (Scarman Report 1981); ONS' },
+            { id: 16, country: 'UK', code: 'UK-1982-FALKLANDS-WAR', title: 'Falkland Savaşı Şoku', onset: '1982-04-02', peak: '1982-05-21', end: '1982-06-14', type: 'Jeopolitik', severity: 'Aşırı Yüksek', fx: '1.78 -> 1.75 GBP/USD', rate: 'Band 1 Rate: %13.00', metrics: 'FTSE: Savunma hisseleri yükseldi · Rezerv: $16.5 Mr · Makro: £1.5 Mr savaş harcaması; GSYH 1982 +%2.0', source: 'Ministry of Defence; HM Treasury' },
+            { id: 17, country: 'UK', code: 'UK-1984-MINERS-STRIKE', title: 'Büyük Madenci Grevi & Kömür Krizi', onset: '1984-03-12', peak: '1984-11-30', end: '1985-03-03', type: 'Sosyal', severity: 'Katastrofik', fx: '1.49 -> 1.05 (Şub 1985 dip)', rate: 'Base Rate: %9.00 -> %14.00', metrics: 'FTSE: FTSE 100 kuruldu (1.000 baz) · Rezerv: $15.5 Mr · Makro: Grev maliyeti £3 Mr (%1 GSYH); NUM yenildi', source: 'National Coal Board (NCB); ONS; BoE' },
+            { id: 18, country: 'UK', code: 'UK-1984-JOHNSON-MATTHEY-COLLAPSE', title: 'Johnson Matthey Bankers İflası & Kurtarma', onset: '1984-09-30', peak: '1984-10-01', end: '1985-06-30', type: 'Bankacılık', severity: 'Yüksek', fx: '1.24 GBP/USD', rate: 'Base Rate: %10.50', metrics: 'FTSE: Banka baskısı · Rezerv: $15.8 Mr · Makro: BoE £1 sembolik bedelle JMB\'yi devraldı; 1987 Banking Act', source: 'Bank of England (JMB Statement); HM Treasury' },
+            { id: 19, country: 'UK', code: 'UK-1986-BIG-BANG-DEREGULATION', title: 'Big Bang Finansal Deregülasyonu', onset: '1986-10-27', peak: '1986-10-27', end: '1987-03-31', type: 'Bankacılık', severity: 'Aşırı Yüksek', fx: '1.40 -> 1.50 GBP/USD', rate: 'Base Rate: %10.00 -> %11.00', metrics: 'FTSE: FTSE 100 1.600 -> 2.300 (+%43) · Rezerv: $22.5 Mr · Makro: LSE elektronik SEAQ, yabancı banka girişi', source: 'London Stock Exchange; BoE; Lawson (1992)' },
+            { id: 20, country: 'UK', code: 'UK-1987-BLACK-MONDAY-OCTOBER', title: 'Kara Pazartesi Borsa Çöküşü', onset: '1987-10-19', peak: '1987-10-20', end: '1987-12-31', type: 'Varlık Balonu', severity: 'Katastrofik', fx: '1.65 -> 1.85 GBP/USD', rate: 'Base Rate: %10.00 -> %8.50 (-150 bps)', metrics: 'FTSE: FTSE 100 iki günde -%22, toplam -%32 · Rezerv: $44 Mr · Makro: Likidite enjeksiyonu Lawson Boom\'u körükledi', source: 'Bank of England; LSE; Lawson (1992); ONS' },
+            { id: 21, country: 'UK', code: 'UK-1989-LAWSON-BOOM-INFLATION', title: 'Lawson Boom Aşırı Isınma & Faiz Şoku', onset: '1989-05-01', peak: '1989-10-26', end: '1990-10-05', type: 'Makroekonomik', severity: 'Aşırı Yüksek', fx: '1.60 -> 1.50 GBP/USD', rate: 'Base Rate: %7.50 -> %15.00', metrics: 'FTSE: Baskılandı · Rezerv: $40 Mr · Makro: TÜFE %10.9 zirve; konut piyasasında negatif özkaynak başlangıcı', source: 'HM Treasury; Bank of England; ONS' },
+            { id: 22, country: 'UK', code: 'UK-1990-POLL-TAX-RIOTS', title: 'Poll Tax İsyanları & Thatcher\'ın İstifası', onset: '1990-03-31', peak: '1990-03-31', end: '1990-11-28', type: 'Sosyal', severity: 'Katastrofik', fx: '1.65 -> 1.95 GBP/USD', rate: 'Base Rate: %15.00', metrics: 'FTSE: Belirsizlik · Rezerv: $38 Mr · Makro: Trafalgar isyanı; Margaret Thatcher istifa etti; Major başbakan', source: 'Home Office; The National Archives; ONS' },
+            { id: 23, country: 'UK', code: 'UK-1990-RECESSION-HOUSING-CRASH', title: '1990-92 Resesyonu & Konut Piyasası Çöküşü', onset: '1990-07-01', peak: '1991-03-31', end: '1992-06-30', type: 'Varlık Balonu', severity: 'Katastrofik', fx: '1.80 -> 1.75 GBP/USD', rate: 'Base Rate: %15.00 -> %10.50', metrics: 'FTSE: Durgun · Rezerv: $42 Mr · Makro: GSYH -%2.0 (5 çeyrek daralma), 1.5M evde negatif özkaynak; İşsizlik %10.6', source: 'ONS GDP & Housing; BoE; CML' },
+            { id: 24, country: 'UK', code: 'UK-1991-BCCI-SHUTDOWN', title: 'BCCI Banka Sahtekarlığı & Kapanma', onset: '1991-07-05', peak: '1991-07-05', end: '1992-10-31', type: 'Bankacılık', severity: 'Katastrofik', fx: '1.62 GBP/USD', rate: 'Base Rate: %11.50', metrics: 'FTSE: Güven kaybı · Rezerv: $43 Mr · Makro: BCCI kapatıldı, £1.2 Mr mevduat dondu; Bingham Raporu', source: 'BoE; Lord Bingham Inquiry Report (1992)' },
+            { id: 25, country: 'UK', code: 'UK-1992-BLACK-WEDNESDAY-ERM', title: 'Kara Çarşamba ERM Kırılması & Sterlin Çöküşü', onset: '1992-09-16', peak: '1992-09-16', end: '1992-09-17', type: 'Parasal', severity: 'Katastrofik', fx: '2.00 -> 1.50 (%25 devalüasyon)', rate: 'Base Rate: %10->%12->%15->%10', metrics: 'FTSE: Devalüasyon sonrası +%30 ralli · Rezerv: £13 Mr FX müdahalesi / £3.3 Mr net zarar · Makro: Enflasyon hedeflemesi', source: 'Bank of England; HM Treasury; Lamont Papers' },
+            { id: 26, country: 'UK', code: 'UK-1995-BARINGS-BANK-CRISIS', title: 'Barings Bank İflası (Nick Leeson)', onset: '1995-02-26', peak: '1995-02-27', end: '1995-03-06', type: 'Bankacılık', severity: 'Katastrofik', fx: '1.58 -> 1.60 GBP/USD', rate: 'Base Rate: %6.62', metrics: 'FTSE: Banka hisselerinde düşüş · Rezerv: $46 Mr · Makro: Nick Leeson £827M zarar; Barings ING\'ye £1\'e satıldı', source: 'BoE Report on Barings (1995); FSA' },
+            { id: 27, country: 'UK', code: 'UK-1996-BSE-MAD-COW-CRISIS', title: 'Deli Dana (BSE) Kriz & İhracat Ambargosu', onset: '1996-03-20', peak: '1996-03-27', end: '1999-08-01', type: 'Makroekonomik', severity: 'Katastrofik', fx: '1.54 -> 1.55 GBP/USD', rate: 'Base Rate: %6.00 -> %5.75', metrics: 'FTSE: Tarım/gıda çöküş · Rezerv: $44 Mr · Makro: AB sığır eti ambargosu; 4.4M hayvan itlaf; £4.6 Mr maliyet', source: 'MAFF; Lord Phillips BSE Inquiry (2000); ONS' },
+            { id: 28, country: 'UK', code: 'UK-1997-BOE-INDEPENDENCE', title: 'Bank of England Bağımsızlık Kararı', onset: '1997-05-06', peak: '1997-05-06', end: '1998-06-01', type: 'Parasal', severity: 'Aşırı Yüksek', fx: '1.62 -> 1.68 GBP/USD', rate: 'Base Rate: %6.00 -> %7.50', metrics: 'FTSE: Boğa rallisi (4.400->6.000) · Gilt: Getirilerde 50 bps kalıcı düşüş · Makro: Gordon Brown operasyonel bağımsızlık verdi', source: 'Bank of England Act 1998; HM Treasury' },
+            { id: 29, country: 'UK', code: 'UK-1998-LTCM-RUSSIA-CONTAGION', title: 'LTCM & Rusya Moratoryum Bulaşması', onset: '1998-08-17', peak: '1998-09-28', end: '1998-12-31', type: 'Bankacılık', severity: 'Yüksek', fx: '1.62 -> 1.70 GBP/USD', rate: 'MPC: %7.50 -> %5.50 (Gevşeme)', metrics: 'FTSE: FTSE 100 6.100 -> 4.600 (-%25) · Gilt: Güvenli liman alımı · Rezerv: $37 Mr · Makro: Spread genişlemesi', source: 'Bank of England MPC Minutes 1998; IMF' },
+            { id: 30, country: 'UK', code: 'UK-2000-DOTCOM-TECH-BUST', title: 'Dot-Com Teknoloji Balonu Çöküşü', onset: '2000-03-04', peak: '2000-09-01', end: '2003-03-12', type: 'Varlık Balonu', severity: 'Katastrofik', fx: '1.60 -> 1.40 GBP/USD', rate: 'MPC: %6.00 -> %3.50', metrics: 'FTSE: FTSE 100 6.930 -> 3.287 (-%52.6) · Gilt: Getiri %4.20\'ye indi · Makro: Marconi çöktü, telekom borç krizi', source: 'London Stock Exchange; BoE Inflation Report' },
+            { id: 31, country: 'UK', code: 'UK-2000-FUEL-PROTESTS', title: 'Akaryakıt Blokajı & Depo Krizleri', onset: '2000-09-08', peak: '2000-09-14', end: '2000-09-20', type: 'Sosyal', severity: 'Aşırı Yüksek', fx: '1.42 -> 1.40 GBP/USD', rate: 'MPC: %6.00', metrics: 'FTSE: Satış · Rezerv: $43 Mr · Makro: Rafineriler bloke oldu, istasyonların %90\'ı kurudu, akaryakıt vergisi donduruldu', source: 'Department of Trade & Industry; Home Office' },
+            { id: 32, country: 'UK', code: 'UK-2001-FOOT-AND-MOUTH', title: 'Şap Hastalığı Biyolojik Salgını', onset: '2001-02-19', peak: '2001-04-15', end: '2002-01-14', type: 'Makroekonomik', severity: 'Katastrofik', fx: '1.45 -> 1.40 GBP/USD', rate: 'MPC: %5.75 -> %4.00', metrics: 'FTSE: Turizm/tarım baskısı · Rezerv: $41 Mr · Makro: 6M hayvan itlafı, £8 Mr ekonomik maliyet, genel seçim 1 ay ertelendi', source: 'DEFRA; National Audit Office (NAO); ONS' },
+            { id: 33, country: 'UK', code: 'UK-2001-911-TERROR-SHOCK', title: '11 Eylül Küresel Terör Şoku', onset: '2001-09-11', peak: '2001-09-17', end: '2001-12-31', type: 'Jeopolitik', severity: 'Aşırı Yüksek', fx: '1.45 -> 1.43 GBP/USD', rate: 'MPC: %5.00 -> %4.00 (Acil indirim)', metrics: 'FTSE: FTSE 100 -%12 · Rezerv: $40.5 Mr · Makro: City finans merkezi tahliye edildi, havacılık ve sigorta krizi', source: 'Bank of England Emergency MPC; ONS' },
+            { id: 34, country: 'UK', code: 'UK-2005-77-LONDON-BOMBINGS', title: '7/7 Londra Metro Bombalamaları', onset: '2005-07-07', peak: '2005-07-07', end: '2005-07-21', type: 'Jeopolitik', severity: 'Katastrofik', fx: '1.75 -> 1.74 GBP/USD', rate: 'MPC: %4.75 -> %4.50 (Ağustos)', metrics: 'FTSE: Gün içi -%4.0 hızlı toparlanma · Rezerv: $48 Mr · Makro: 52 sivil öldü, 700+ yaralı; Londra ulaşımı kilitlendi', source: 'Home Office; Metropolitan Police; BoE' },
+            { id: 35, country: 'UK', code: 'UK-2007-NORTHERN-ROCK-RUN', title: 'Northern Rock Banka Hücumu', onset: '2007-09-14', peak: '2007-09-17', end: '2008-02-22', type: 'Bankacılık', severity: 'Katastrofik', fx: '2.00 -> 2.02 GBP/USD', rate: 'MPC: %5.75', metrics: 'FTSE: Bankacılık çöküş · CDS: Sıçrama · Rezerv: $52 Mr · Makro: BoE £28.5 Mr ELA sağladı, banka kamulaştırıldı', source: 'BoE; HM Treasury; FSA; Treasury Select Comm.' },
+            { id: 36, country: 'UK', code: 'UK-2008-GFC-BANK-BAILOUTS', title: '2008 Küresel Finansal Çöküş & Banka Kurtarmaları', onset: '2008-10-08', peak: '2008-10-13', end: '2009-06-30', type: 'Bankacılık', severity: 'Katastrofik', fx: '1.75 -> 1.38 (-%21)', rate: 'MPC: %5.00 -> %0.50 (Tarihi dip)', metrics: 'FTSE: FTSE 100 3.512 dip (-%48) · CDS: 15->100 bps · Rezerv: $55 Mr · Makro: £500 Mr kurtarma paketi, £200 Mr QE, GSYH -%4.2', source: 'HM Treasury; BoE (APF Facility); ONS; IMF' },
+            { id: 37, country: 'UK', code: 'UK-2010-FLASH-CRASH-HUNG-PARLIAMENT', title: 'Asılı Parlamento & Kemer Sıkma Bütçesi', onset: '2010-05-06', peak: '2010-05-11', end: '2010-06-22', type: 'Makroekonomik', severity: 'Yüksek', fx: '1.52 -> 1.43 GBP/USD', rate: 'MPC: %0.50', metrics: 'FTSE: 5.300 puan · Gilt: 10Y %3.60 · Rezerv: $65 Mr · Makro: Asılı parlamento, Koalisyon kuruldu, £81 Mr kemer sıkma, OBR açıldı', source: 'HM Treasury (2010 Budget); OBR; BoE' },
+            { id: 38, country: 'UK', code: 'UK-2010-EURO-DEBT-CRISIS-SPILLOVER', title: 'Avrupa Borç Krizi Bulaşması & Çift Dip', onset: '2010-11-01', peak: '2011-08-31', end: '2012-07-26', type: 'Makroekonomik', severity: 'Aşırı Yüksek', fx: '1.60 -> 1.54 GBP/USD', rate: 'MPC: %0.50', metrics: 'FTSE: 6.000 -> 4.900 · Gilt: 10Y %1.50 · Rezerv: $80 Mr · Makro: İrlanda kurtarması, BoE QE £375 Mr\'a çıkarıldı, FLS devrede', source: 'Bank of England (FLS Scheme); HM Treasury; ONS' },
+            { id: 39, country: 'UK', code: 'UK-2011-SUMMER-RIOTS', title: 'Londra & İngiltere Yaz İsyanları', onset: '2011-08-06', peak: '2011-08-09', end: '2011-08-15', type: 'Sosyal', severity: 'Aşırı Yüksek', fx: '1.64 -> 1.62 GBP/USD', rate: 'MPC: %0.50', metrics: 'FTSE: Perakende düşüşü · Rezerv: $84 Mr · Makro: 16.000 polis sokakta, 3.000+ gözaltı, £200M hasar', source: 'Home Office (Riots Panel Report 2012); ABI' },
+            { id: 40, country: 'UK', code: 'UK-2014-SCOTTISH-INDEPENDENCE-REFERENDUM', title: 'İskoç Bağımsızlık Referandumu Stresi', onset: '2014-09-01', peak: '2014-09-08', end: '2014-09-19', type: 'Jeopolitik', severity: 'Aşırı Yüksek', fx: '1.66 -> 1.60 (Haftalık kayıp)', rate: 'MPC: %0.50', metrics: 'FTSE: İskoç bankaları sert düştü · Gilt: Spread genişledi · Rezerv: $105 Mr · Makro: Referandumdan %55.3 \'No\' çıktı', source: 'Electoral Commission; BoE; YouGov' },
+            { id: 41, country: 'UK', code: 'UK-2016-BREXIT-REFERENDUM-COLLAPSE', title: 'Brexit Referandumu & Sterlin Çöküşü', onset: '2016-06-23', peak: '2016-06-24', end: '2016-07-13', type: 'Parasal', severity: 'Katastrofik', fx: '1.50 -> 1.32 (Tek gecede -%11)', rate: 'MPC: %0.50 -> %0.25 (Ağustos)', metrics: 'FTSE: FTSE 250 -%12 · Gilt: 10Y %0.52 tarihi dip · Rezerv: $130 Mr · Makro: Cameron istifa etti, S&P AAA notunu indirdi', source: 'Electoral Commission; BoE Inflation Report 2016' },
+            { id: 42, country: 'UK', code: 'UK-2016-GBP-FLASH-CRASH', title: 'Sterlin Algoritmik Flash Crash', onset: '2016-10-07', peak: '2016-10-07', end: '2016-10-07', type: 'Parasal', severity: 'Katastrofik', fx: '1.2600 -> 1.1491 (2 dk\'da -%9)', rate: 'MPC: %0.25', metrics: 'FTSE: Vadeli piyasa dalgalandı · Rezerv: $132 Mr · Makro: BIS soruşturması, algoritmik stop-loss kaskadı', source: 'Bank for International Settlements (BIS 2017); BoE' },
+            { id: 43, country: 'UK', code: 'UK-2019-PROROGATION-BREXIT-GRIDLOCK', title: 'Parlamento Tatili & Anayasal Brexit Kilitlenmesi', onset: '2019-08-28', peak: '2019-09-24', end: '2019-12-12', type: 'Jeopolitik', severity: 'Aşırı Yüksek', fx: '1.20 -> 1.35 (Seçim rallisi)', rate: 'MPC: %0.75', metrics: 'FTSE: Seçim sonrası +%4 · Rezerv: $155 Mr · Makro: Parlamento tatili Yüksek Mahkemece bozuldu; Johnson 80 sandalye aldı', source: 'UK Supreme Court (Miller/Cherry 2019); ONS' },
+            { id: 44, country: 'UK', code: 'UK-2020-COVID19-LOCKDOWN-CJRS', title: 'COVID-19 Pandemisi & İktisadi Kapanma', onset: '2020-03-12', peak: '2020-04-30', end: '2020-12-31', type: 'Makroekonomik', severity: 'Katastrofik', fx: '1.30 -> 1.1450 (Dolar paniği)', rate: 'MPC: %0.75 -> %0.10 (Tarihi dip)', metrics: 'FTSE: FTSE 100 -%32.5 (4.993 dip) · Gilt: 10Y %0.10 · Rezerv: $160 Mr · Makro: GSYH 2020 -%10.4 (300 yılın dibi); £70B CJRS', source: 'ONS GDP 2020; BoE APF; HMRC CJRS Data' },
+            { id: 45, country: 'UK', code: 'UK-2021-SUPPLY-CHAIN-FUEL-CRISIS', title: 'Tedarik Zinciri & Benzin Kuyrukları Krizi', onset: '2021-09-23', peak: '2021-10-05', end: '2021-11-30', type: 'Makroekonomik', severity: 'Yüksek', fx: '1.37 -> 1.34 GBP/USD', rate: 'MPC: %0.10 (Aralık %0.25)', metrics: 'FTSE: Baskılandı · Rezerv: $165 Mr · Makro: 100.000 HGV şoför açığı; benzin kuyrukları; ordu devreye girdi; TÜFE %5.4', source: 'Dept for Transport; PRA; Cabinet Office; ONS' },
+            { id: 46, country: 'UK', code: 'UK-2022-LIZ-TRUSS-MINI-BUDGET-LDI', title: 'Liz Truss Mini-Bütçe & LDI Tahvil Çöküşü', onset: '2022-09-23', peak: '2022-09-28', end: '2022-10-25', type: 'Varlık Balonu', severity: 'Katastrofik', fx: '1.12 -> 1.0350 (Tarihi rekor dip)', rate: 'MPC: %2.25', metrics: 'FTSE: Emlak/banka satışı · Gilt: 30Y %3.60->%5.10 (+150 bps) · CDS: 20->55 bps · Makro: BoE £65 Mr acil tahvil alımı; Truss 44 günde istifa etti', source: 'BoE Financial Stability Statement 2022; DMO' },
+            { id: 47, country: 'UK', code: 'UK-2022-COST-OF-LIVING-ENERGY', title: 'Yaşam Maliyeti Krizi & Enflasyon Şoku', onset: '2022-04-01', peak: '2022-10-31', end: '2023-06-30', type: 'Makroekonomik', severity: 'Katastrofik', fx: '1.15 -> 1.22 GBP/USD', rate: 'MPC: %0.75 -> %5.25 (14 artış)', metrics: 'FTSE: FTSE 100 8.000 puan · Gilt: 10Y %4.50 · Rezerv: $175 Mr · Makro: TÜFE %11.1 (41 yılın zirvesi); Ofgem £3.549; EPG sübvansiyonu', source: 'ONS Consumer Price Inflation; Ofgem; BoE' },
+            { id: 48, country: 'UK', code: 'UK-2023-SVB-UK-COLLAPSE', title: 'Silicon Valley Bank UK İflas Riski', onset: '2023-03-10', peak: '2023-03-13', end: '2023-03-31', type: 'Bankacılık', severity: 'Aşırı Yüksek', fx: '1.20 -> 1.22 GBP/USD', rate: 'MPC: %4.00 -> %4.25', metrics: 'FTSE: Banka dalgalanması · Rezerv: $178 Mr · Makro: 3.000+ teknoloji girişimi riski; BoE/Hazine SVB UK\'yi HSBC\'ye £1\'e sattı', source: 'Bank of England (SVB UK Resolution); HM Treasury' },
+            { id: 49, country: 'UK', code: 'UK-2024-GENERAL-ELECTION-LABOUR', title: 'İşçi Partisi İktidarı & Mali Kara Delik Stresi', onset: '2024-05-22', peak: '2024-07-04', end: '2024-08-01', type: 'Jeopolitik', severity: 'Yüksek', fx: '1.27 -> 1.29 GBP/USD', rate: 'MPC: %5.25 -> %5.00 (Ağustos)', metrics: 'FTSE: 8.200 rekor · Gilt: 10Y %4.10 · Rezerv: $182 Mr · Makro: Starmer 411 sandalye; £22 Mr mali kara delik; £40 Mr vergi artış bütçesi', source: 'Electoral Commission; HM Treasury; OBR; BoE' },
+            { id: 50, country: 'UK', code: 'UK-2024-SUMMER-DISORDER', title: 'Aşırı Sağ Şiddet Olayları & Sosyal Çatışma', onset: '2024-07-30', peak: '2024-08-05', end: '2024-08-15', type: 'Sosyal', severity: 'Aşırı Yüksek', fx: '1.28 -> 1.27 GBP/USD', rate: 'MPC: %5.00', metrics: 'FTSE: Nötr · Rezerv: $182 Mr · Makro: Ülke çapında isyanlar, 1.000+ gözaltı, cezaevi kapasite krizi, acil mahkemeler', source: 'Home Office; NPCC; Ministry of Justice' },
+
+            // JAPAN EVENTS (51 to 100)
+            { id: 51, country: 'JP', code: 'JP-1950-DODGE-LINE-RECESSION', title: 'Dodge Line İstikrar Resesyonu', onset: '1949-03-07', peak: '1949-12-31', end: '1950-06-25', type: 'Makroekonomik', severity: 'Aşırı Yüksek', fx: '360.00 (Sabit kur)', rate: 'İskonto: %5.11 -> %5.84', metrics: 'Nikkei: TSE açılış tabanı · Rezerv: $200M · Makro: Kemer sıkma bütçesi; Kore Savaşı siparişleriyle sonlandı', source: 'Bank of Japan; MOF; Cabinet Office' },
+            { id: 52, country: 'JP', code: 'JP-1953-KOREAN-WAR-RECESSION', title: 'Kore Savaşı Sonrası İthalat & Cari Açık Krizi', onset: '1953-07-27', peak: '1954-03-31', end: '1954-11-30', type: 'Makroekonomik', severity: 'Yüksek', fx: '360.00 JPY/USD', rate: 'İskonto: %5.84 -> %7.30', metrics: 'Nikkei: TSE -%30 düzeltme · Rezerv: $800M -> $550M · Makro: Özel askeri tedarik çöktü; GSYH +%8.0->+%5.5', source: 'Bank of Japan Centennial History; MOF' },
+            { id: 53, country: 'JP', code: 'JP-1957-NABEKURA-RECESSION', title: 'Nabekura Resesyonu & Rezerv Erimesi', onset: '1957-05-08', peak: '1957-09-30', end: '1958-06-30', type: 'Parasal', severity: 'Yüksek', fx: '360.00 JPY/USD', rate: 'İskonto: %7.67 -> %8.40', metrics: 'Nikkei: -%22 · Rezerv: $1.4 Mr -> $455M (-%67 erime) · Makro: Nabekura resesyonu, ithalat kısıtlamaları', source: 'BoJ; MITI; Ministry of Finance' },
+            { id: 54, country: 'JP', code: 'JP-1961-BALANCE-OF-PAYMENTS', title: 'Aşırı Isınma & Döviz Rezervi Krizi', onset: '1961-07-22', peak: '1961-09-29', end: '1962-10-31', type: 'Makroekonomik', severity: 'Yüksek', fx: '360.00 JPY/USD', rate: 'İskonto: %6.57 -> %7.30', metrics: 'Nikkei: TSE -%25 · Rezerv: $2.0 Mr -> $1.5 Mr · Makro: Gelir İkiye Katlama Planı aşırı yatırımı, IMF $305M kredi', source: 'Bank of Japan; EPA; Ministry of Finance' },
+            { id: 55, country: 'JP', code: 'JP-1965-SECURITIES-CRISIS-YAMAICHI', title: '1965 Menkul Kıymetler Krizi (Yamaichi)', onset: '1965-05-28', peak: '1965-06-05', end: '1965-12-31', type: 'Bankacılık', severity: 'Katastrofik', fx: '360.00 JPY/USD', rate: 'İskonto: %5.48 (Gevşeme)', metrics: 'Nikkei: Nikkei <1.000 puan · Rezerv: $2.1 Mr · Makro: BoJ Madde 25 acil kredi; İlk açık finansman tahvili ihracı', source: 'BoJ Article 25 Records; MOF; TSE' },
+            { id: 56, country: 'JP', code: 'JP-1971-NIXON-SHOCK', title: 'Nixon Şoku & 360 Sabit Kurunun Sonu', onset: '1971-08-15', peak: '1971-12-18', end: '1973-02-14', type: 'Parasal', severity: 'Katastrofik', fx: '360.00 -> 308.00 -> 272.00', rate: 'İskonto: %5.25 -> %4.25', metrics: 'Nikkei: 16 Ağustos tek günde -%7.7 · Rezerv: $7.6 Mr -> $15.2 Mr · Makro: 22 yıllık 360 sabit kuru bitti', source: 'Bank of Japan; MOF; EPA; IMF' },
+            { id: 57, country: 'JP', code: 'JP-1973-FIRST-OIL-CRAZY-PRICES', title: 'İlk Petrol Şoku & \'Kyoran Bukka\' Enflasyonu', onset: '1973-10-17', peak: '1974-02-28', end: '1975-03-31', type: 'Makroekonomik', severity: 'Katastrofik', fx: '272.00 -> 300.00 JPY/USD', rate: 'İskonto: %4.25 -> %9.00 (Zirve)', metrics: 'Nikkei: 5.300 -> 3.350 (-%37) · Rezerv: $12.2 Mr · Makro: TÜFE %24.9; GSYH 1974 -%1.2 (Savaş sonrası ilk daralma)', source: 'Bank of Japan; Cabinet Office; MITI' },
+            { id: 58, country: 'JP', code: 'JP-1977-ENDAKA-RECESSION', title: 'İlk Güçlü Yen Şoku (Endaka Resesyonu I)', onset: '1977-01-01', peak: '1978-10-31', end: '1979-01-31', type: 'Parasal', severity: 'Yüksek', fx: '292.00 -> 176.00 (%65 değerlenme)', rate: 'İskonto: %6.00 -> %3.50', metrics: 'Nikkei: İhracat baskısı · Rezerv: $16.6 Mr -> $33 Mr · Makro: Yapısal Durgunluk Yasası; ağır sanayi tesisleri kapatıldı', source: 'Bank of Japan; EPA; MOF; MITI' },
+            { id: 59, country: 'JP', code: 'JP-1979-SECOND-OIL-SHOCK', title: 'İkinci Petrol Şoku & Otomotiv Verimliliği', onset: '1979-01-16', peak: '1980-04-30', end: '1981-06-30', type: 'Makroekonomik', severity: 'Aşırı Yüksek', fx: '195.00 -> 260.00 JPY/USD', rate: 'İskonto: %3.50 -> %9.00', metrics: 'Nikkei: Otomotiv/yarı iletken rallisi · Rezerv: $25 Mr · Makro: TÜFE %8.0; Otomotiv sektörü ABD pazarını fethetti', source: 'Bank of Japan; MITI; Cabinet Office' },
+            { id: 60, country: 'JP', code: 'JP-1985-PLAZA-ACCORD-ENDAKA', title: 'Plaza Anlaşması & Devasa Yen Değerlenmesi', onset: '1985-09-22', peak: '1986-09-30', end: '1987-02-22', type: 'Parasal', severity: 'Katastrofik', fx: '242.00 -> 153.00 -> 120.00', rate: 'İskonto: %5.00 -> %2.50 (Balon başlangıcı)', metrics: 'Nikkei: Endaka resesyonu ardından borsa patlaması · Rezerv: $27 Mr -> $80 Mr · Makro: Zaitech finans mühendisliği', source: 'MOF Plaza Communiqué; BoJ; EPA' },
+            { id: 61, country: 'JP', code: 'JP-1987-BLACK-MONDAY-TSE', title: 'Kara Pazartesi Tokyo Borsası Düşüşü', onset: '1987-10-19', peak: '1987-10-20', end: '1987-12-31', type: 'Varlık Balonu', severity: 'Aşırı Yüksek', fx: '143.00 -> 122.00 JPY/USD', rate: 'İskonto: %2.50 (Sabit)', metrics: 'Nikkei: 20 Ekim\'de -%14.9 (-3.836 puan tek günlük çöküş) · Rezerv: $81.5 Mr · Makro: NTT arzı desteği, GSYH +%6.8', source: 'Tokyo Stock Exchange; BoJ; MOF' },
+            { id: 62, country: 'JP', code: 'JP-1989-BUBBLE-PEAK-MIENO-SHOCK', title: 'Varlık Balonu Zirvesi & Mieno Şok Sıkılaşması', onset: '1989-12-29', peak: '1990-08-31', end: '1990-12-31', type: 'Varlık Balonu', severity: 'Katastrofik', fx: '143.00 -> 160.00 -> 130.00', rate: 'İskonto: %2.50 -> %6.00 (+350 bps)', metrics: 'Nikkei: 38.915,87 zirveden 20.221\'e (-%48) · JGB: 10Y %8.0 · Rezerv: $84 Mr · Makro: Soryo Kisei kredi kotası ile balon patladı', source: 'BoJ (Governor Mieno Records); MOF; TSE' },
+            { id: 63, country: 'JP', code: 'JP-1992-BUBBLE-BURST-STAGNATION', title: 'Balonun Patlaması & Kayıp Onyılın Başlangıcı', onset: '1992-04-01', peak: '1992-08-18', end: '1993-12-31', type: 'Varlık Balonu', severity: 'Katastrofik', fx: '133.00 -> 110.00 JPY/USD', rate: 'İskonto: %6.00 -> %1.75', metrics: 'Nikkei: 14.309 dip (-%63) · Rezerv: $70 Mr -> $98 Mr · Makro: Miyazawa ¥10.7T mali paket; GSYH 1993 -%0.5', source: 'Ministry of Finance; BoJ; Cabinet Office' },
+            { id: 64, country: 'JP', code: 'JP-1995-HANSHIN-KOBE-EARTHQUAKE', title: 'Büyük Hanshin-Kobe Depremi', onset: '1995-01-17', peak: '1995-01-17', end: '1995-06-30', type: 'Jeopolitik', severity: 'Katastrofik', fx: '99.00 -> 79.75 (Tarihi yen sıçraması)', rate: 'İskonto: %1.75 -> %0.50 (Tarihi taban)', metrics: 'Nikkei: -%25 çöküşle 14.500 puan · Rezerv: $157 Mr · Makro: Mw 6.9; 6.434 ölü, Kobe limanı yıkıldı; ¥10T ($100B) hasar', source: 'Cabinet Office; BoJ; USGS; MOF' },
+            { id: 65, country: 'JP', code: 'JP-1995-TOKYO-SUBWAY-SARIN', title: 'Tokyo Metrosu Sarin Gazı Saldırısı', onset: '1995-03-20', peak: '1995-03-20', end: '1995-04-30', type: 'Jeopolitik', severity: 'Aşırı Yüksek', fx: '88.00 -> 79.75 JPY/USD', rate: 'İskonto: %1.00 -> %0.50', metrics: 'Nikkei: Güvenlik satışı · Rezerv: $157 Mr · Makro: Aum Şinrikyo saldırısı; 14 ölü, 6.000+ yaralı; tüketici güveni çöktü', source: 'National Police Agency (NPA); Tokyo Fire Dept' },
+            { id: 66, country: 'JP', code: 'JP-1995-SUPER-ENDAKA-79YEN', title: 'Süper Endaka (79 JPY/USD Tarihi Rekor)', onset: '1995-04-19', peak: '1995-04-19', end: '1995-09-30', type: 'Parasal', severity: 'Katastrofik', fx: '79.75 -> 100.00 JPY/USD', rate: 'İskonto: %0.50', metrics: 'Nikkei: İhracat çöküşü (14.500 dip) · Rezerv: $157 Mr -> $180 Mr · Makro: Sakakibara (\'Bay Yen\') ve Rubin ters Plaza müdahalesi', source: 'Ministry of Finance; BoJ; Federal Reserve' },
+            { id: 67, country: 'JP', code: 'JP-1995-COSMO-KIZU-JUSEN-COLLAPSE', title: 'Cosmo, Kizu & Jusen Konut Şirketleri İflası', onset: '1995-07-31', peak: '1995-12-19', end: '1996-06-30', type: 'Bankacılık', severity: 'Katastrofik', fx: '90.00 -> 102.00 JPY/USD', rate: 'İskonto: %0.50', metrics: 'Nikkei: Finansal güven krizi · Rezerv: $183 Mr · Makro: Cosmo/Kizu battı; Jusen şirketlerine ¥685 Mr kamu sermayesi', source: 'MOF Jusen Package 1996; BoJ; DICJ' },
+            { id: 68, country: 'JP', code: 'JP-1997-CONSUMPTION-TAX-HIKE', title: 'Tüketim Vergisi Artışı %3 -> %5', onset: '1997-04-01', peak: '1997-04-01', end: '1997-09-30', type: 'Makroekonomik', severity: 'Aşırı Yüksek', fx: '123.00 -> 115.00 -> 125.00', rate: 'İskonto: %0.50', metrics: 'Nikkei: 20.000 puandan çöküş · Rezerv: $218 Mr · Makro: Hashimoto KDV artışı; GSYH 1997-98 -%1.8 resesyona girdi', source: 'Ministry of Finance; Cabinet Office; IMF' },
+            { id: 69, country: 'JP', code: 'JP-1997-HOKKAIDO-TAKUSHOKU-COLLAPSE', title: 'Hokkaido Takushoku Şehir Bankası İflası', onset: '1997-11-17', peak: '1997-11-17', end: '1998-03-31', type: 'Bankacılık', severity: 'Katastrofik', fx: '126.00 -> 130.00 JPY/USD', rate: 'Çağrı Faizi: %0.50', metrics: 'Nikkei: Bankacılık paniği · CDS: Japan Premium +100 bps · Rezerv: $220 Mr · Makro: İlk Top-10 Şehir Bankası iflası, BoJ Madde 38', source: 'Bank of Japan; MOF; FSA; DICJ' },
+            { id: 70, country: 'JP', code: 'JP-1997-YAMAICHI-SECURITIES-COLLAPSE', title: 'Yamaichi Securities İflası & Tobashi Skandalı', onset: '1997-11-24', peak: '1997-11-24', end: '1998-06-30', type: 'Bankacılık', severity: 'Katastrofik', fx: '127.00 -> 131.00 JPY/USD', rate: 'Çağrı Faizi: %0.50', metrics: 'Nikkei: Nikkei 15.000 · Japan Premium >100 bps · Rezerv: $220 Mr · Makro: Yamaichi ¥260 Mr gizli batıkla çöktü', source: 'MOF; Bank of Japan; Tokyo Stock Exchange' },
+            { id: 71, country: 'JP', code: 'JP-1998-LTCB-NCB-NATIONALIZATION', title: 'LTCB & NCB Mega-Banka Kamulaştırmaları', onset: '1998-10-23', peak: '1998-12-13', end: '1999-12-31', type: 'Bankacılık', severity: 'Katastrofik', fx: '145.00 -> 115.00 (3 günde -%15)', rate: 'Çağrı Faizi: %0.50 -> %0.25', metrics: 'Nikkei: 13.000 gerileme · Rezerv: $215 Mr · Makro: LTCB ve NCB kamulaştırıldı; ¥60 Trilyonluk Yeniden Yapılanma Paketi', source: 'Financial Services Agency (FSA); BoJ; DICJ' },
+            { id: 72, country: 'JP', code: 'JP-1999-ZERO-INTEREST-RATE-ZIRP', title: 'Dünyada İlk Sıfır Faiz Politikası (ZIRP)', onset: '1999-02-12', peak: '1999-02-12', end: '2000-08-11', type: 'Parasal', severity: 'Katastrofik', fx: '115.00 -> 102.00 JPY/USD', rate: 'Çağrı Faizi: %0.25 -> %0.00', metrics: 'Nikkei: Dot-com ile 20.000 ralli · JGB: 10Y %1.20 · Rezerv: $288 Mr · Makro: Dünyada ilk kez sıfır faiz ilan edildi', source: 'Bank of Japan Monetary Policy Decisions 1999' },
+            { id: 73, country: 'JP', code: 'JP-2000-DOTCOM-TECH-CRASH', title: 'Dot-Com Çöküşü & Banka Batık Kredi Zirvesi', onset: '2000-04-14', peak: '2001-09-17', end: '2003-04-28', type: 'Varlık Balonu', severity: 'Katastrofik', fx: '105.00 -> 134.00 JPY/USD', rate: 'ZIRP terk edildi (%0.25)', metrics: 'Nikkei: 20.833 -> 7.607 (-%63.5, 20 yılın dibi) · JGB: 10Y %0.43 · Rezerv: $360 Mr · Makro: Banka batık kredisi ¥40 Trilyon ($350B)', source: 'Tokyo Stock Exchange; BoJ; FSA; Cabinet Office' },
+            { id: 74, country: 'JP', code: 'JP-2001-QUANTITATIVE-EASING-QE', title: 'Dünyada İlk Miktarsal Genişleme (QE)', onset: '2001-03-19', peak: '2001-03-19', end: '2006-03-09', type: 'Parasal', severity: 'Aşırı Yüksek', fx: '122.00 -> 135.00 JPY/USD', rate: 'Hedef: Cari Hesap (¥5T->¥35T)', metrics: 'Nikkei: Düşüş sürdü · JGB: Getiri <%1.0 demirlendi · Rezerv: $400 Mr · Makro: Konvansiyonel olmayan para politikası çağı başladı', source: 'BoJ QE Announcement 2001; Shirakawa (2012)' },
+            { id: 75, country: 'JP', code: 'JP-2001-911-MARKET-SHOCK', title: '11 Eylül Finansal Bulaşma Şoku', onset: '2001-09-11', peak: '2001-09-17', end: '2001-12-31', type: 'Jeopolitik', severity: 'Aşırı Yüksek', fx: '118.00 -> 116.00 -> 125.00', rate: 'İskonto: %0.25 -> %0.10', metrics: 'Nikkei: 9.610 puana düştü (<10.000) · Rezerv: $400 Mr · Makro: Acil KOBİ kredi garanti programı; havacılık şoku', source: 'Bank of Japan; TSE; Ministry of Finance' },
+            { id: 76, country: 'JP', code: 'JP-2002-TAKENAKA-PLAN-NPL', title: 'Takenaka Planı & Bankacılık Temizliği', onset: '2002-10-30', peak: '2003-05-17', end: '2005-03-31', type: 'Bankacılık', severity: 'Katastrofik', fx: '123.00 -> 118.00 JPY/USD', rate: 'CAB Hedefi: ¥20T -> ¥30T', metrics: 'Nikkei: Nisan 2003\'te 7.607 dip sonrası ralli · Rezerv: $460 Mr -> $800 Mr · Makro: Batık kredi oranı %8.4->%2.9; Mega bankalar birleşti', source: 'FSA Revival Program 2002; Takenaka Papers' },
+            { id: 77, country: 'JP', code: 'JP-2003-RESONA-BANK-BAILOUT', title: 'Resona Bank Mega Kurtarma Operasyonu', onset: '2003-05-17', peak: '2003-05-17', end: '2004-03-31', type: 'Bankacılık', severity: 'Katastrofik', fx: '116.00 -> 118.00 JPY/USD', rate: 'BoJ: Acil likidite pompaladı', metrics: 'Nikkei: Dönüm noktası oldu, borsa dip yaptı · Rezerv: $540 Mr · Makro: Resona\'ya ¥1.96 Trilyon ($17B) kamu sermayesi', source: 'Financial Services Agency; DICJ; BoJ' },
+            { id: 78, country: 'JP', code: 'JP-2004-RECORD-FX-INTERVENTION', title: 'Tarihi Rekor Yen Satış Müdahalesi', onset: '2003-01-01', peak: '2004-03-31', end: '2004-04-30', type: 'Parasal', severity: 'Katastrofik', fx: '118.00 -> 105.00 (Yen frenlendi)', rate: 'QE CAB Hedefi: ¥35 Trilyon', metrics: 'Nikkei: 11.000 puanı aştı (+%45) · Rezerv: $460 Mr -> $800 Mr · Makro: MOF 15 ayda ¥35 Trilyon ($320B) FX alımı yaptı', source: 'MOF FX Operations 2003-2004; Taylor (2006)' },
+            { id: 79, country: 'JP', code: 'JP-2006-LIVEDOOR-SHOCK', title: 'Livedoor Skandalı & Borsa Kapanması', onset: '2006-01-16', peak: '2006-01-18', end: '2006-02-28', type: 'Varlık Balonu', severity: 'Aşırı Yüksek', fx: '114.00 -> 115.00 JPY/USD', rate: 'ZIRP çıkış hazırlığı (%0.25)', metrics: 'Nikkei: Mothers ve TSE -%6 · Rezerv: $850 Mr · Makro: Satış yoğunluğundan TSE 20 dk erken kapatıldı; Arrowhead modernizasyonu', source: 'Tokyo Stock Exchange Statement; FSA' },
+            { id: 80, country: 'JP', code: 'JP-2008-GFC-LEHMAN-COLLAPSE', title: '2008 Küresel Çöküş & Aşırı Güçlü Yen Şoku', onset: '2008-09-15', peak: '2008-10-28', end: '2009-06-30', type: 'Makroekonomik', severity: 'Katastrofik', fx: '108.00 -> 87.00 (Aşırı yen)', rate: 'Politika Faizi: %0.50 -> %0.10', metrics: 'Nikkei: 6.994,90 (26 yılın dibi) · CDS: 15->140 bps · Rezerv: $1 Trilyon aşıldı · Makro: GSYH 2009 -%5.4 daralma; Nomura Lehman\'ı aldı', source: 'Cabinet Office; Bank of Japan; Nomura' },
+            { id: 81, country: 'JP', code: 'JP-2009-DPJ-HISTORIC-POWER-SHIFT', title: 'DPJ İktidara Gelişi & Tarihi İktidar Değişimi', onset: '2009-08-30', peak: '2009-09-16', end: '2010-06-02', type: 'Jeopolitik', severity: 'Aşırı Yüksek', fx: '93.00 -> 88.00 JPY/USD', rate: 'Politika Faizi: %0.10', metrics: 'Nikkei: 10.000 puan · JGB: 10Y %1.25 · Rezerv: $1.050 Mr · Makro: DPJ 308 sandalye ile LDP\'nin 54 yıllık iktidarını devirdi', source: 'MIC; Cabinet Office; Bank of Japan' },
+            { id: 82, country: 'JP', code: 'JP-2010-SENKAKU-BOAT-COLLISION', title: 'Senkaku Krizi & Çin Nadir Element Ambargosu', onset: '2010-09-07', peak: '2010-09-24', end: '2010-12-31', type: 'Jeopolitik', severity: 'Aşırı Yüksek', fx: '84.00 -> 81.00 JPY/USD', rate: 'BoJ: ETF alımı başlattı', metrics: 'Nikkei: Teknoloji/oto tedarik baskısı · Rezerv: $1.100 Mr · Makro: Çin Japonya\'ya Nadir Toprak Elementi ihracatını kesti', source: 'MOFA; METI; Japan Coast Guard' },
+            { id: 83, country: 'JP', code: 'JP-2011-GREAT-EAST-JAPAN-EARTHQUAKE', title: 'Büyük Doğu Japonya Depremi & Fukuşima', onset: '2011-03-11', peak: '2011-03-15', end: '2011-12-31', type: 'Jeopolitik', severity: 'Katastrofik', fx: '83.00 -> 76.25 (G7 ortak FX alımı)', rate: 'Politika Faizi: %0.10 (BoJ ¥40T)', metrics: 'Nikkei: İki günde -%17.5 (8.600 dip) · CDS: 80->160 bps · Rezerv: $1.295 Mr · Makro: 19.759 ölü/kayıp, 54 nükleer santral kapandı', source: 'Cabinet Office; BoJ; TEPCO; G7 Statement' },
+            { id: 84, country: 'JP', code: 'JP-2011-SUPER-ENDAKA-75YEN', title: 'Tüm Zamanların En Güçlü Yen Rekoru (75.32)', onset: '2011-10-31', peak: '2011-10-31', end: '2012-02-28', type: 'Parasal', severity: 'Katastrofik', fx: '75.32 (31 Ekim tüm zamanlar rekoru)', rate: 'Politika Faizi: %0.10', metrics: 'Nikkei: 8.500 puan · Rezerv: $1.300 Mr · Makro: MOF tek günde ¥8.07 Trilyon ($102B) FX sattı; Rokkuju-ku sanayi göçü', source: 'Ministry of Finance; BoJ; Keidanren' },
+            { id: 85, country: 'JP', code: 'JP-2012-ABENOMICS-LAUNCH', title: 'Abenomics Başlangıcı & \'Üç Ok\' Rejimi', onset: '2012-12-26', peak: '2013-04-04', end: '2013-12-31', type: 'Parasal', severity: 'Aşırı Yüksek', fx: '85.00 -> 105.00 (Yen kaygısı)', rate: 'Kuroda atandı', metrics: 'Nikkei: 8.600 -> 16.000 (+%85 devasa ralli) · JGB: 10Y %0.55 · Rezerv: $1.270 Mr · Makro: Abe başbakan, %2 enflasyon taahhüdü', source: 'Cabinet Office; BoJ Joint Statement 2013' },
+            { id: 86, country: 'JP', code: 'JP-2013-KURODA-QQE-BAZOOKA', title: 'Kuroda QQE Bazukası (Parasal Tabana Doping)', onset: '2013-04-04', peak: '2013-04-04', end: '2014-10-30', type: 'Parasal', severity: 'Katastrofik', fx: '93.00 -> 105.00 JPY/USD', rate: 'Parasal taban x2 (¥270T)', metrics: 'Nikkei: 12.000 -> 15.000 · JGB: 10Y %0.40 · Rezerv: $1.260 Mr · Makro: Yılda ¥60-70T JGB alımı; radikal parasal deney', source: 'Bank of Japan MPM Statement April 2013' },
+            { id: 87, country: 'JP', code: 'JP-2014-CONSUMPTION-TAX-8PCT', title: 'Tüketim Vergisi %8 Şoku & QQE II Bazukası', onset: '2014-04-01', peak: '2014-06-30', end: '2014-12-31', type: 'Makroekonomik', severity: 'Katastrofik', fx: '102.00 -> 120.00 JPY/USD', rate: 'Kuroda Bazuka II (JGB ¥80T/yıl)', metrics: 'Nikkei: Bazuka II ile 17.500 puana fırladı · Rezerv: $1.260 Mr · Makro: KDV %5->%8; Q2 GSYH -%7.3 çöktü; resesyon', source: 'Cabinet Office; BoJ MPM Oct 2014; MOF' },
+            { id: 88, country: 'JP', code: 'JP-2016-NEGATIVE-INTEREST-RATE-NIRP', title: 'Negatif Faiz Şoku (NIRP: -%0.10)', onset: '2016-01-29', peak: '2016-02-16', end: '2016-09-20', type: 'Parasal', severity: 'Katastrofik', fx: '121.00 -> 100.00 (Yen paradoksal arttı)', rate: 'Politika Faizi: -%0.10', metrics: 'Nikkei: Bankacılık -%30; Nikkei 17.500->15.000 · JGB: 10Y tarihte ilk kez negatif (-%0.30) · Rezerv: $1.250 Mr', source: 'BoJ Introduction of NIRP Jan 2016; Bloomberg' },
+            { id: 89, country: 'JP', code: 'JP-2016-YCC-FRAMEWORK-ADOPTION', title: 'Getiri Eğrisi Kontrolü (YCC) Mimarisi', onset: '2016-09-21', peak: '2016-09-21', end: '2022-12-20', type: 'Parasal', severity: 'Aşırı Yüksek', fx: '101.00 -> 118.00 JPY/USD', rate: '10Y JGB hedefi: %0.00', metrics: 'Nikkei: 16.500 -> 19.500 · JGB: 10Y %0.00 kilitlendi · Rezerv: $1.220 Mr · Makro: Miktar hedefinden getiri kontrolüne geçiş', source: 'Bank of Japan Comprehensive Assessment 2016' },
+            { id: 90, country: 'JP', code: 'JP-2018-US-CHINA-TRADE-SLOWDOWN', title: 'ABD-Çin Ticaret Savaşı & İhracat Durgunluğu', onset: '2018-03-22', peak: '2019-06-30', end: '2019-12-31', type: 'Makroekonomik', severity: 'Yüksek', fx: '106.00 -> 108.00 JPY/USD', rate: 'NIRP ve YCC korundu', metrics: 'Nikkei: 24.000 -> 19.000 (-%20 düzeltme) · Rezerv: $1.310 Mr · Makro: Makine siparişleri 12 ay daraldı; BoJ ETF alımı arttı', source: 'MOF Trade Statistics; METI; BoJ' },
+            { id: 91, country: 'JP', code: 'JP-2019-CONSUMPTION-TAX-10PCT', title: 'Tüketim Vergisi %10 Artışı & Hagibis Tayfunu', onset: '2019-10-01', peak: '2019-12-31', end: '2020-01-31', type: 'Makroekonomik', severity: 'Aşırı Yüksek', fx: '108.00 -> 109.00 JPY/USD', rate: '-%0.10 Politika Faizi / YCC', metrics: 'Nikkei: 23.500 puan · Rezerv: $1.320 Mr · Makro: KDV %8->%10; Hagibis Tayfunu; 2019 Q4 GSYH -%7.1 daraldı', source: 'Cabinet Office GDP Q4 2019; MOF; BoJ' },
+            { id: 92, country: 'JP', code: 'JP-2020-COVID19-PANDEMIC-RECESSION', title: 'COVID-19 Pandemisi & Olimpiyat Ertelenmesi', onset: '2020-01-16', peak: '2020-04-07', end: '2020-12-31', type: 'Makroekonomik', severity: 'Katastrofik', fx: '108.00 -> 101.00 -> 103.00', rate: 'KOBİ\'lere %0 faizli likidite', metrics: 'Nikkei: 24.000 -> 16.358 (-%32) · CDS: 45 bps · Rezerv: $1.380 Mr · Makro: Q2 GSYH -%27.8 tarihi çöküş; ¥230T ek bütçe', source: 'Cabinet Office; BoJ Emergency Decisions 2020' },
+            { id: 93, country: 'JP', code: 'JP-2021-GLOBAL-SUPPLY-CRUNCH-CHIPS', title: 'Küresel Çip Kıtlığı & Renesas Yangını', onset: '2021-03-19', peak: '2021-09-30', end: '2021-12-31', type: 'Makroekonomik', severity: 'Yüksek', fx: '103.00 -> 115.00 JPY/USD', rate: '-%0.10 / YCC', metrics: 'Nikkei: 30.000 test edildi · Rezerv: $1.400 Mr · Makro: Renesas fabrika yangını; Toyota üretimi %40 kıstı; Rapidus kuruldu', source: 'METI; Toyota Production Releases; Renesas' },
+            { id: 94, country: 'JP', code: 'JP-2022-HISTORIC-YEN-COLLAPSE-152', title: 'Tarihi Yen Çöküşü (152 JPY/USD 32 Yılın Dibi)', onset: '2022-03-01', peak: '2022-10-21', end: '2022-12-20', type: 'Parasal', severity: 'Katastrofik', fx: '115.00 -> 151.94 (32 yılın dibi)', rate: 'YCC bandı ±%0.50\'ye açıldı', metrics: 'Nikkei: 26.000 puan · Rezerv: -$174 Mr erime · Makro: MOF ¥9.18T ($62B) FX müdahalesi yaptı; TÜFE %4.0 zirve', source: 'Ministry of Finance; BoJ MPM Dec 2022; IMF' },
+            { id: 95, country: 'JP', code: 'JP-2022-ABE-ASSASSINATION', title: 'Shinzo Abe Suikastı & Siyasi Şok', onset: '2022-07-08', peak: '2022-07-08', end: '2022-09-27', type: 'Jeopolitik', severity: 'Katastrofik', fx: '136.00 -> 135.50 JPY/USD', rate: 'Politika değişmedi', metrics: 'Nikkei: Anlık -%1.5 düşüş · Rezerv: $1.310 Mr · Makro: Eski Başbakan Abe Nara\'da öldürüldü; Unification Church skandalı', source: 'National Police Agency (NPA Report); PMO' },
+            { id: 96, country: 'JP', code: 'JP-2023-YCC-FLEXIBILIZATION-UEDA', title: 'Ueda Dönemi YCC Esnetmesi (%1.0 Tavanı)', onset: '2023-04-09', peak: '2023-07-28', end: '2023-10-31', type: 'Parasal', severity: 'Aşırı Yüksek', fx: '132.00 -> 150.00 JPY/USD', rate: '10Y YCC tavanı fiilen %1.0', metrics: 'Nikkei: 33.000 (33 yılın zirvesi) · JGB: 10Y %0.95 · Rezerv: $1.290 Mr · Makro: Shunto %3.58 ücret zammı, Çekirdek TÜFE >%3.0', source: 'Bank of Japan MPM Statements 2023; Rengo' },
+            { id: 97, country: 'JP', code: 'JP-2024-NOTO-PENINSULA-EARTHQUAKE', title: 'Noto Yarımadası Yılbaşı Depremi', onset: '2024-01-01', peak: '2024-01-05', end: '2024-03-31', type: 'Jeopolitik', severity: 'Katastrofik', fx: '141.00 -> 145.00 JPY/USD', rate: 'Faiz artışı ertelendi', metrics: 'Nikkei: 33.500 puan · Rezerv: $1.295 Mr · Makro: Mw 7.5; 400+ ölü, Ishikawa altyapısı çöktü; ¥2.6T hasar, ¥1T acil bütçe', source: 'Cabinet Office Disaster Management; USGS' },
+            { id: 98, country: 'JP', code: 'JP-2024-BOJ-NIRP-YCC-TERMINATION', title: 'Negatif Faiz & YCC\'nin Tarihi Sonu (Ueda)', onset: '2024-03-19', peak: '2024-03-19', end: '2024-04-15', type: 'Parasal', severity: 'Katastrofik', fx: '149.00 -> 155.00 JPY/USD', rate: 'Faiz: -%0.10 -> %0.00-%0.10', metrics: 'Nikkei: 39.098\'i geçip 41.000 rekor kırdı · JGB: 10Y %0.75 · Rezerv: $1.290 Mr · Makro: YCC ve ETF alımı bitti; Deflasyondan resmi çıkış', source: 'Bank of Japan MPM March 2024; Rengo; TSE' },
+            { id: 99, country: 'JP', code: 'JP-2024-YEN-INTERVENTION-160', title: '160 Yen Kırılması & Devasa MOF Müdahalesi', onset: '2024-04-29', peak: '2024-05-02', end: '2024-07-12', type: 'Parasal', severity: 'Katastrofik', fx: '160.24 -> 153.00 -> 161.95', rate: '31 Temmuz: Faiz %0.25', metrics: 'Nikkei: 42.400 zirve sonrası satış · Rezerv: $1.230 Mr · Makro: MOF toplam ¥15.3 Trilyon ($98B) rekor FX müdahalesi yaptı', source: 'MOF FX Disclosures 2024; BoJ MPM July 2024' },
+            { id: 100, country: 'JP', code: 'JP-2024-GLOBAL-CARRY-TRADE-UNWIND-CRASH', title: 'Küresel Yen Carry Trade Tasfiyesi & Nikkei Çöküşü', onset: '2024-08-01', peak: '2024-08-05', end: '2024-08-15', type: 'Varlık Balonu', severity: 'Katastrofik', fx: '155.00 -> 141.70 (%8.5 yen artışı)', rate: 'BoJ Uchida güvercin müdahale', metrics: 'Nikkei: 5 Ağustos\'ta -4.451 puan (-%12.4 çöküş, tarihin en büyüğü) · JGB: %0.75 · Makro: Küresel marjin tasfiyesi', source: 'Tokyo Stock Exchange; BoJ; Bloomberg; Reuters' }
+        ];
+
+        let filteredData = [...crisisData];
+        let chartInstances = {};
+
+        // INITIALIZATION
+        document.addEventListener("DOMContentLoaded", () => {
+            renderMatrixTable(filteredData);
+            populateCompareDropdowns();
+            initCharts();
+        });
+
+        // TAB SWITCHING LOGIC
+        function switchTab(tabId) {
+            ['tab-explorer', 'tab-analytics', 'tab-comparative'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(tabId).classList.remove('hidden');
+
+            // Button Highlight Logic
+            ['btn-tab-explorer', 'btn-tab-analytics', 'btn-tab-comparative'].forEach(btnId => {
+                const btn = document.getElementById(btnId);
+                btn.classList.remove('bg-slate-800', 'text-amber-400', 'border-b-2', 'border-amber-400');
+                btn.classList.add('text-slate-300');
+            });
+
+            const activeBtn = document.getElementById(`btn-${tabId}`);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-slate-800', 'text-amber-400', 'border-b-2', 'border-amber-400');
+                activeBtn.classList.remove('text-slate-300');
+            }
+
+            if (tabId === 'tab-analytics') {
+                setTimeout(updateCharts, 50);
+            }
+        }
+
+        // RENDER MATRIX TABLE
+        function renderMatrixTable(data) {
+            const tbody = document.getElementById('matrix-tbody');
+            tbody.innerHTML = '';
+
+            if (data.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="9" class="text-center py-8 text-slate-400">Aranan kriterlere uygun kriz kaydı bulunamadı.</td></tr>`;
+                document.getElementById('filtered-count-badge').innerText = `0 / 100`;
+                return;
+            }
+
+            document.getElementById('filtered-count-badge').innerText = `${data.length} / 100`;
+
+            data.forEach((item, index) => {
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-50 transition border-b border-slate-100";
+
+                const countryBadge = item.country === 'UK' 
+                    ? `<span class="bg-blue-900 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">UK</span>`
+                    : `<span class="bg-rose-700 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">JP</span>`;
+
+                let sevColor = 'bg-amber-100 text-amber-800 border-amber-300';
+                if (item.severity === 'Katastrofik') sevColor = 'bg-red-100 text-red-800 border-red-300 font-bold';
+                if (item.severity === 'Aşırı Yüksek') sevColor = 'bg-orange-100 text-orange-800 border-orange-300';
+
+                tr.innerHTML = `
+                    <td class="py-2.5 px-3 text-center font-mono text-slate-400 text-[11px]">${index + 1}</td>
+                    <td class="py-2.5 px-3 font-mono font-bold text-[#121417] text-[11px]">
+                        <div class="flex items-center gap-1.5">
+                            ${countryBadge}
+                            <span class="truncate max-w-[120px]" title="${item.code}">${item.code}</span>
+                        </div>
+                    </td>
+                    <td class="py-2.5 px-3 font-mono text-slate-700 text-[11px] whitespace-nowrap">${item.onset}</td>
+                    <td class="py-2.5 px-3">
+                        <span class="font-semibold text-slate-800 text-[11px] block">${item.title}</span>
+                        <span class="text-[10px] text-slate-500">${item.type}</span>
+                    </td>
+                    <td class="py-2.5 px-3 text-center">
+                        <span class="text-[10px] px-2 py-0.5 rounded border ${sevColor} inline-block">${item.severity}</span>
+                    </td>
+                    <td class="py-2.5 px-3 font-mono text-[11px] text-slate-700">${item.fx}</td>
+                    <td class="py-2.5 px-3 font-mono text-[11px] text-slate-700">${item.rate}</td>
+                    <td class="py-2.5 px-3 text-[11px] text-slate-600">
+                        <p class="line-clamp-2" title="${item.metrics}">${item.metrics}</p>
+                    </td>
+                    <td class="py-2.5 px-3 text-center">
+                        <button onclick="openDetailModal(${item.id})" class="text-xs bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-semibold px-2 py-1 rounded border border-indigo-200 transition">
+                            Detay
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // FILTER & SORT LOGIC
+        function applyFilters() {
+            const country = document.getElementById('filter-country').value;
+            const severity = document.getElementById('filter-severity').value;
+            const type = document.getElementById('filter-type').value;
+            const search = document.getElementById('filter-search').value.toLowerCase().trim();
+            const sortOrder = document.getElementById('sort-order').value;
+
+            filteredData = crisisData.filter(item => {
+                if (country !== 'ALL' && item.country !== country) return false;
+                if (severity !== 'ALL' && item.severity !== severity) return false;
+                if (type !== 'ALL' && !item.type.includes(type)) return false;
+                if (search !== '') {
+                    const matchText = `${item.code} ${item.title} ${item.metrics} ${item.source} ${item.type}`.toLowerCase();
+                    if (!matchText.includes(search)) return false;
+                }
+                return true;
+            });
+
+            // Sorting
+            if (sortOrder === 'date-asc') {
+                filteredData.sort((a, b) => new Date(a.onset) - new Date(b.onset));
+            } else if (sortOrder === 'date-desc') {
+                filteredData.sort((a, b) => new Date(b.onset) - new Date(a.onset));
+            } else if (sortOrder === 'severity') {
+                const rank = { 'Katastrofik': 3, 'Aşırı Yüksek': 2, 'Yüksek': 1 };
+                filteredData.sort((a, b) => rank[b.severity] - rank[a.severity]);
+            }
+
+            renderMatrixTable(filteredData);
+        }
+
+        function resetFilters() {
+            document.getElementById('filter-country').value = 'ALL';
+            document.getElementById('filter-severity').value = 'ALL';
+            document.getElementById('filter-type').value = 'ALL';
+            document.getElementById('filter-search').value = '';
+            document.getElementById('sort-order').value = 'date-asc';
+            applyFilters();
+        }
+
+        // DETAIL MODAL LOGIC
+        function openDetailModal(eventId) {
+            const item = crisisData.find(e => e.id === eventId);
+            if (!item) return;
+
+            const countryBadge = document.getElementById('modal-country-badge');
+            countryBadge.innerText = item.country === 'UK' ? 'BİRLEŞİK KRALLIK' : 'JAPONYA';
+            countryBadge.className = item.country === 'UK' ? 'px-2.5 py-0.5 rounded text-xs font-bold uppercase tracking-wider text-white bg-blue-900' : 'px-2.5 py-0.5 rounded text-xs font-bold uppercase tracking-wider text-white bg-rose-700';
+
+            document.getElementById('modal-event-id').innerText = item.code;
+            document.getElementById('modal-title').innerText = item.title;
+            document.getElementById('modal-onset').innerText = item.onset;
+            document.getElementById('modal-peak').innerText = item.peak;
+            document.getElementById('modal-end').innerText = item.end;
+            document.getElementById('modal-fx').innerText = item.fx;
+            document.getElementById('modal-rate').innerText = item.rate;
+            document.getElementById('modal-metrics').innerText = item.metrics;
+            document.getElementById('modal-source').innerText = item.source;
+
+            document.getElementById('modal-detail').classList.remove('hidden');
+        }
+
+        function closeDetailModal() {
+            document.getElementById('modal-detail').classList.add('hidden');
+        }
+
+        // COMPARISON MODAL LOGIC
+        function openCompareModal() {
+            document.getElementById('modal-compare').classList.remove('hidden');
+            renderComparison();
+        }
+
+        function closeCompareModal() {
+            document.getElementById('modal-compare').classList.add('hidden');
+        }
+
+        function populateCompareDropdowns() {
+            const select1 = document.getElementById('compare-select-1');
+            const select2 = document.getElementById('compare-select-2');
+            select1.innerHTML = '';
+            select2.innerHTML = '';
+
+            crisisData.forEach(e => {
+                const opt1 = document.createElement('option');
+                opt1.value = e.id;
+                opt1.innerText = `[${e.country}] ${e.code} - ${e.title}`;
+
+                const opt2 = document.createElement('option');
+                opt2.value = e.id;
+                opt2.innerText = `[${e.country}] ${e.code} - ${e.title}`;
+
+                select1.appendChild(opt1);
+                select2.appendChild(opt2);
+            });
+
+            // Set default selections: UK 1992 vs JP 1989
+            select1.value = 25; // UK 1992 ERM
+            select2.value = 62; // JP 1989 Bubble
+        }
+
+        function renderComparison() {
+            const id1 = parseInt(document.getElementById('compare-select-1').value);
+            const id2 = parseInt(document.getElementById('compare-select-2').value);
+            const item1 = crisisData.find(e => e.id === id1);
+            const item2 = crisisData.find(e => e.id === id2);
+
+            const container = document.getElementById('compare-result-container');
+            if (!item1 || !item2) return;
+
+            const renderCard = (item) => `
+                <div class="bg-slate-50 p-4 rounded-lg border border-slate-200 text-xs space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="font-bold text-[#121417]">${item.code}</span>
+                        <span class="px-2 py-0.5 rounded text-[10px] text-white font-bold ${item.country === 'UK' ? 'bg-blue-900' : 'bg-rose-700'}">${item.country}</span>
+                    </div>
+                    <h4 class="font-bold text-indigo-950 text-sm">${item.title}</h4>
+                    <p class="text-slate-500">Tarih: <strong>${item.onset}</strong> → <strong>${item.end}</strong></p>
+                    <div class="bg-white p-2 rounded border border-slate-200">
+                        <span class="block text-slate-400 text-[10px] uppercase font-semibold">Kriz Türü & Şiddet</span>
+                        <span class="font-semibold text-slate-800">${item.type} (${item.severity})</span>
+                    </div>
+                    <div class="bg-white p-2 rounded border border-slate-200">
+                        <span class="block text-slate-400 text-[10px] uppercase font-semibold">Döviz Kuru</span>
+                        <span class="font-mono font-bold text-slate-800">${item.fx}</span>
+                    </div>
+                    <div class="bg-white p-2 rounded border border-slate-200">
+                        <span class="block text-slate-400 text-[10px] uppercase font-semibold">Politika Faizi</span>
+                        <span class="font-mono font-bold text-slate-800">${item.rate}</span>
+                    </div>
+                    <div class="bg-white p-2 rounded border border-slate-200">
+                        <span class="block text-slate-400 text-[10px] uppercase font-semibold">Ek Metrikler</span>
+                        <p class="text-slate-700 leading-snug">${item.metrics}</p>
+                    </div>
+                </div>
+            `;
+
+            container.innerHTML = renderCard(item1) + renderCard(item2);
+        }
+
+        // CHART VISUALIZATION LOGIC (Chart.js)
+        function initCharts() {
+            // Chart 1: Crisis Type Breakdown Bar Chart
+            const ctxType = document.getElementById('chartTypeBreakdown').getContext('2d');
+            const types = ['Parasal', 'Bankacılık', 'Makroekonomik', 'Varlık Balonu', 'Jeopolitik', 'Sosyal'];
+            
+            const ukTypeCounts = types.map(t => crisisData.filter(e => e.country === 'UK' && e.type.includes(t)).length);
+            const jpTypeCounts = types.map(t => crisisData.filter(e => e.country === 'JP' && e.type.includes(t)).length);
+
+            chartInstances.typeBreakdown = new Chart(ctxType, {
+                type: 'bar',
+                data: {
+                    labels: types,
+                    datasets: [
+                        { label: 'Birleşik Krallık (UK)', data: ukTypeCounts, backgroundColor: '#1e3a8a' },
+                        { label: 'Japonya (JP)', data: jpTypeCounts, backgroundColor: '#be123c' }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } }
+                    },
+                    scales: {
+                        y: { beginAtZero: true, ticks: { stepSize: 2 } }
+                    }
+                }
+            });
+
+            // Chart 2: Severity Distribution Doughnut Chart
+            const ctxSev = document.getElementById('chartSeverity').getContext('2d');
+            const catCount = crisisData.filter(e => e.severity === 'Katastrofik').length;
+            const highExtCount = crisisData.filter(e => e.severity === 'Aşırı Yüksek').length;
+            const highCount = crisisData.filter(e => e.severity === 'Yüksek').length;
+
+            chartInstances.severity = new Chart(ctxSev, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Katastrofik', 'Aşırı Yüksek', 'Yüksek'],
+                    datasets: [{
+                        data: [catCount, highExtCount, highCount],
+                        backgroundColor: ['#dc2626', '#ea580c', '#d97706']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } }
+                    }
+                }
+            });
+
+            // Chart 3: Timeline Frequency By Decade
+            const ctxDecade = document.getElementById('chartDecadeDensity').getContext('2d');
+            const decades = ['1940s', '1950s', '1960s', '1970s', '1980s', '1990s', '2000s', '2010s', '2020s'];
+            
+            const getDecadeYear = (d) => parseInt(d.onset.substring(0, 4));
+            
+            const ukDecadeCounts = decades.map(dec => {
+                const start = parseInt(dec.substring(0, 4));
+                return crisisData.filter(e => e.country === 'UK' && getDecadeYear(e) >= start && getDecadeYear(e) < start + 10).length;
+            });
+
+            const jpDecadeCounts = decades.map(dec => {
+                const start = parseInt(dec.substring(0, 4));
+                return crisisData.filter(e => e.country === 'JP' && getDecadeYear(e) >= start && getDecadeYear(e) < start + 10).length;
+            });
+
+            chartInstances.decadeDensity = new Chart(ctxDecade, {
+                type: 'line',
+                data: {
+                    labels: decades,
+                    datasets: [
+                        { label: 'UK Kriz Frekansı', data: ukDecadeCounts, borderColor: '#1e3a8a', backgroundColor: 'rgba(30, 58, 138, 0.1)', fill: true, tension: 0.3 },
+                        { label: 'JP Kriz Frekansı', data: jpDecadeCounts, borderColor: '#be123c', backgroundColor: 'rgba(190, 18, 60, 0.1)', fill: true, tension: 0.3 }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } }
+                    },
+                    scales: {
+                        y: { beginAtZero: true, ticks: { stepSize: 1 } }
+                    }
+                }
+            });
+        }
+
+        function updateCharts() {
+            Object.values(chartInstances).forEach(chart => chart.update());
+        }
+    </script>
+</body>
+</html>

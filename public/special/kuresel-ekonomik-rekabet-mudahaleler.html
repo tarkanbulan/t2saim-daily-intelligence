@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Küresel Ekonomik Savaş ve Finansal Müdahaleler Analitiği</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    /* Mandatory Chart Container Styles */
+    .chart-container {
+      position: relative;
+      width: 100%;
+      max-width: 100%;
+      margin-left: auto;
+      margin-right: auto;
+      height: 320px;
+      max-height: 420px;
+    }
+    @media (min-width: 768px) {
+      .chart-container {
+        height: 360px;
+      }
+    }
+    /* Custom Scrollbar Styling */
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-rose-500 selection:text-white">
+
+<!-- Chosen Palette: Warm Slate & Financial Crimson/Amber Palette -->
+
+<!-- Application Structure Plan:
+  1. Executive Dashboard Header: High-level KPI summary counters and navigation tabs.
+  2. Tab 1: Operasyonel Matris & Şirket Listesi (Interactive Search & Filterable Table for 9 countries with drill-down side panel/modal).
+  3. Tab 2: Vektör Bazlı Vaka Analizleri (5 thematic interactive modules covering legal warfare, banking run, real estate freeze, tech/mining embargoes, carry-trade shock).
+  4. Tab 3: Etkileşimli Grafikler & Veri Analitiği (Dynamic Chart.js canvas components comparing market cap wipes, index collapses, and threat vectors).
+  5. Tab 4: Stratejik Risk & İkinci Derece Etkiler (Interactive framework map detailing legal engineering, bond hierarchy, supply chain embargoes, and algorithmic feedback loops).
+  Rationale: This structure breaks down complex multi-country economic warfare data into intuitive exploration paths (by country, by impact vector, or visually through metrics).
+-->
+
+<!-- Visualization & Content Choices:
+  1. Operational Matrix Table -> Goal: Organize & Compare -> Interactive HTML table with multi-criteria filters (Country, Vector, Index Impact) -> Allows rapid lookup and cross-country analysis.
+  2. Index Collapse & Value Destruction -> Goal: Compare quantitative impact -> Horizontal Bar Chart (Chart.js) -> Enables clear visual comparison between percentage drops (Nikkei -12.4%, VW -35%, SBB -92%) and dollar values ($60B Bayer, $17B AT1).
+  3. Economic Warfare Vectors -> Goal: Proportional breakdown -> Donut Chart (Chart.js) -> Shows distribution of threat types across the 9 countries.
+  4. Aug 5 2024 Shock Timeline & Volatility -> Goal: Trend & Volatility -> Multi-axis Line Chart (Chart.js) -> Tracks USD/JPY parities, VIX +303% spike, and Nikkei/KOSPI index moves.
+  5. Deep-dive Accordions & Dynamic Modals -> Goal: Inform qualitative details -> Dynamic JS state management -> Prevents layout clutter while preserving complete report text.
+  NO SVG OR MERMAID USED - Pure Canvas Chart.js and Tailwind Unicode UI components.
+-->
+
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+  <!-- Application Container -->
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation & Header -->
+    <header class="bg-[#1E3A5F] text-white border-b border-slate-800 sticky top-0 z-40 shadow-md">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div class="flex items-center space-x-3">
+            <span class="text-2xl p-2 bg-rose-900/50 rounded-lg border border-rose-700/50">🌐</span>
+            <div>
+              <h1 class="text-xl font-bold tracking-tight text-white flex items-center gap-2">
+                Küresel Finansal Müdahaleler ve Piyasalar
+                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30">İstihbarat Raporu</span>
+              </h1>
+              <p class="text-xs text-slate-400">9 Sanayi Devletinde Kurumsal Gasp, Regülasyon Silahlandırması, Tahvil Donması ve Algoritmik Şoklar</p>
+            </div>
+          </div>
+
+          <!-- Quick Stat Badges -->
+          <div class="flex items-center gap-3 overflow-x-auto pb-1 md:pb-0 text-xs">
+            <div class="bg-slate-800/80 px-3 py-1.5 rounded-md border border-slate-700 whitespace-nowrap">
+              <span class="text-slate-400 block text-[10px] uppercase">Hedef Sanayi Ülkesi</span>
+              <span class="font-bold text-slate-200 text-sm">9 Devlet</span>
+            </div>
+            <div class="bg-slate-800/80 px-3 py-1.5 rounded-md border border-slate-700 whitespace-nowrap">
+              <span class="text-slate-400 block text-[10px] uppercase">Buharlaşan Değer</span>
+              <span class="font-bold text-rose-400 text-sm">$1.2 Trilyon+</span>
+            </div>
+            <div class="bg-slate-800/80 px-3 py-1.5 rounded-md border border-slate-700 whitespace-nowrap">
+              <span class="text-slate-400 block text-[10px] uppercase">Silinen AT1 Tahvili</span>
+              <span class="font-bold text-amber-400 text-sm">16 Milyar CHF</span>
+            </div>
+            <div class="bg-slate-800/80 px-3 py-1.5 rounded-md border border-slate-700 whitespace-nowrap">
+              <span class="text-slate-400 block text-[10px] uppercase">Tek Günlük Rekor Çöküş</span>
+              <span class="font-bold text-rose-500 text-sm">-%12.4 (Nikkei)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <nav class="flex space-x-2 mt-4 border-t border-slate-800 pt-3 overflow-x-auto text-sm font-medium">
+          <button onclick="switchTab('matrix')" id="tab-btn-matrix" class="tab-btn px-4 py-2 rounded-lg transition-all duration-150 flex items-center gap-2 bg-rose-600 text-white shadow">
+            <span>📋</span> Operasyonel Matris
+          </button>
+          <button onclick="switchTab('cases')" id="tab-btn-cases" class="tab-btn px-4 py-2 rounded-lg transition-all duration-150 flex items-center gap-2 text-slate-300 hover:bg-slate-800 hover:text-white">
+            <span>🔍</span> Vektör Bazlı Vaka Analizleri
+          </button>
+          <button onclick="switchTab('charts')" id="tab-btn-charts" class="tab-btn px-4 py-2 rounded-lg transition-all duration-150 flex items-center gap-2 text-slate-300 hover:bg-slate-800 hover:text-white">
+            <span>📊</span> Etkileşimli Grafikler & Analitik
+          </button>
+          <button onclick="switchTab('strategic')" id="tab-btn-strategic" class="tab-btn px-4 py-2 rounded-lg transition-all duration-150 flex items-center gap-2 text-slate-300 hover:bg-slate-800 hover:text-white">
+            <span>🏛️</span> Stratejik Değerlendirme
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+      <!-- TAB 1: OPERASYONEL MATRİS (Interactive Matrix Table) -->
+      <section id="view-matrix" class="tab-content block space-y-6">
+        
+        <!-- Section Intro -->
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+          <h2 class="text-lg font-bold text-[#121417] flex items-center gap-2">
+            <span>📑</span> 9 Ülke Operasyonel Karşılaştırma Matrisi
+          </h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Bu bölüm; Fransa, Almanya, İsviçre, İsveç, Hollanda, Kanada, Avustralya, Japonya ve Güney Kore'deki stratejik şirketlere ve borsa tahtalarına uygulanan finansal ve regülatif operasyonları karşılaştırmalı olarak sunmaktadır. Listeyi ülkeye, müdahale türüne (vektör) göre filtreleyebilir veya arama yapabilirsiniz.
+          </p>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex flex-col md:flex-row gap-4 items-center justify-between">
+          <div class="flex flex-wrap items-center gap-3 w-full md:w-auto">
+            <!-- Search -->
+            <div class="relative flex-grow md:w-64">
+              <input type="text" id="matrix-search" oninput="filterMatrixTable()" placeholder="Şirket, ülke veya veri ara..." class="w-full pl-9 pr-4 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-rose-500 focus:border-rose-500 outline-none">
+              <span class="absolute left-3 top-2.5 text-slate-400 text-sm">🔍</span>
+            </div>
+
+            <!-- Country Filter -->
+            <select id="matrix-country-filter" onchange="filterMatrixTable()" class="border border-slate-300 rounded-lg text-sm px-3 py-2 bg-white text-slate-700 focus:ring-2 focus:ring-rose-500 outline-none">
+              <option value="ALL">Tüm Ülkeler (9)</option>
+              <option value="Fransa">Fransa</option>
+              <option value="Almanya">Almanya</option>
+              <option value="İsviçre">İsviçre</option>
+              <option value="İsveç">İsveç</option>
+              <option value="Hollanda">Hollanda</option>
+              <option value="Kanada">Kanada</option>
+              <option value="Avustralya">Avustralya</option>
+              <option value="Japonya">Japonya</option>
+              <option value="Güney Kore">Güney Kore</option>
+            </select>
+
+            <!-- Vector Filter -->
+            <select id="matrix-vector-filter" onchange="filterMatrixTable()" class="border border-slate-300 rounded-lg text-sm px-3 py-2 bg-white text-slate-700 focus:ring-2 focus:ring-rose-500 outline-none">
+              <option value="ALL">Tüm Müdahale Vektörleri</option>
+              <option value="Hukuki/Regülatif Gasp">Hukuki / Regülatif Gasp</option>
+              <option value="AT1 / Bankacılık">AT1 / Bankacılık Hücumu</option>
+              <option value="OTC Likidite Donması">OTC Likidite Donması</option>
+              <option value="Tedarik / Maden Ambargosu">Tedarik / Maden Ambargosu</option>
+              <option value="Algoritmik Carry-Trade Şoku">Algoritmik Carry-Trade Şoku</option>
+            </select>
+          </div>
+
+          <div class="text-xs text-slate-500 font-medium">
+            Gösterilen: <span id="matrix-count" class="font-bold text-rose-600">10</span> / 10 Operasyon
+          </div>
+        </div>
+
+        <!-- Table Container -->
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="overflow-x-auto custom-scrollbar">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-[#1E3A5F] text-white text-xs font-semibold uppercase tracking-wider">
+                  <th class="py-3.5 px-4">Ülke</th>
+                  <th class="py-3.5 px-4">Şirket / Sektör</th>
+                  <th class="py-3.5 px-4">Hukuki / Finansal Operasyon</th>
+                  <th class="py-3.5 px-4">Borsa Endeksi Etkisi</th>
+                  <th class="py-3.5 px-4">Hukuki / Yasal Dayanak</th>
+                  <th class="py-3.5 px-4 text-center">Detay</th>
+                </tr>
+              </thead>
+              <tbody id="matrix-table-body" class="divide-y divide-slate-200 text-sm">
+                <!-- Dynamic Content Injected via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- TAB 2: VEKTÖR BAZLI VAKA ANALİZLERİ -->
+      <section id="view-cases" class="tab-content hidden space-y-6">
+        
+        <!-- Intro -->
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+          <h2 class="text-lg font-bold text-[#121417] flex items-center gap-2">
+            <span>🔬</span> Derinlemesine Vaka Analizleri & Operasyon Modülleri
+          </h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Gelişmiş 9 sanayi ülkesindeki operasyonlar 5 ana vektör altında toplanmıştır. Modüller arasında geçiş yaparak ulusal güvenlik gerekçelerini, ceza hukuku baskılarını, borsa tahtası kilitlenmelerini ve şirket gaspı mekanizmalarını inceleyebilirsiniz.
+          </p>
+        </div>
+
+        <!-- Case Navigation Tabs -->
+        <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-2">
+          <button onclick="switchCaseTab('europe')" id="case-btn-europe" class="case-tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition bg-[#1E3A5F] text-white">
+            1. Kıta Avrupası (Fransa & Almanya)
+          </button>
+          <button onclick="switchCaseTab('swiss')" id="case-btn-swiss" class="case-tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200">
+            2. İsviçre (Credit Suisse & AT1)
+          </button>
+          <button onclick="switchCaseTab('sweden')" id="case-btn-sweden" class="case-tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200">
+            3. İsveç (Gayrimenkul & Säpo)
+          </button>
+          <button onclick="switchCaseTab('supply')" id="case-btn-supply" class="case-tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200">
+            4. Tedarik Ambargoları & Madencilik
+          </button>
+          <button onclick="switchCaseTab('eastasia')" id="case-btn-eastasia" class="case-tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200">
+            5. Doğu Asya (Yen Carry Shock)
+          </button>
+        </div>
+
+        <!-- Case Content 1: Europe -->
+        <div id="case-content-europe" class="case-content block space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Alstom Card -->
+            <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm hover:shadow-md transition">
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-2.5 py-1 bg-blue-100 text-blue-800 rounded-md text-xs font-bold uppercase">Fransa</span>
+                <span class="text-xs font-mono text-slate-500">CAC 40 Endeksi</span>
+              </div>
+              <h3 class="text-lg font-bold text-[#121417] mb-2">Alstom Vakası & Enerji Egemenliğinin Tasfiyesi</h3>
+              <p class="text-xs text-slate-600 mb-4 leading-relaxed">
+                Nisan 2013'te Frédéric Pierucci'nin New York JFK Havalimanı'nda tutuklanmasıyla başlayan FCPA soruşturması, Alstom yönetimini Amerikan General Electric (GE) şirketinin 12,35 milyar avroluk satın alma teklifini kabule zorlayan bir "rehin diplomasisi" aracına dönüştürülmüştür.
+              </p>
+              <div class="space-y-2 text-xs border-t border-slate-100 pt-3">
+                <div class="flex justify-between"><span class="text-slate-500">Ödenen FCPA Cezası:</span><span class="font-bold text-rose-600">772 Milyon $</span></div>
+                <div class="flex justify-between"><span class="text-slate-500">Satış Bedeli:</span><span class="font-bold">12,35 Milyar €</span></div>
+                <div class="flex justify-between"><span class="text-slate-500">Kayıp Stratejik Varlık:</span><span class="font-bold text-slate-800">Arabelle Nükleer Türbinleri</span></div>
+              </div>
+            </div>
+
+            <!-- VW Card -->
+            <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm hover:shadow-md transition">
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-2.5 py-1 bg-amber-100 text-amber-800 rounded-md text-xs font-bold uppercase">Almanya</span>
+                <span class="text-xs font-mono text-slate-500">DAX Endeksi</span>
+              </div>
+              <h3 class="text-lg font-bold text-[#121417] mb-2">Volkswagen Emisyon Skandalı (EPA Silahlandırması)</h3>
+              <p class="text-xs text-slate-600 mb-4 leading-relaxed">
+                Eylül 2015'te ABD EPA bildirimiyle başlatılan süreçte Volkswagen'in DAX endeksindeki piyasa değeri iki işlem gününde %35 erimiştir. Amerikan yerli otomotiv üreticilerine uygulanmayan asimetrik yasal cezalarla toplam fatura 32,7 milyar doları aşmıştır.
+              </p>
+              <div class="space-y-2 text-xs border-t border-slate-100 pt-3">
+                <div class="flex justify-between"><span class="text-slate-500">Piyasa Değeri Düşüşü (2 gün):</span><span class="font-bold text-rose-600">-%35</span></div>
+                <div class="flex justify-between"><span class="text-slate-500">Toplam Ceza/Geri Çağırma:</span><span class="font-bold">32,7 Milyar $</span></div>
+                <div class="flex justify-between"><span class="text-slate-500">Stratejik Etki:</span><span class="font-bold text-slate-800">Elektrikli Araç Likidite Kuruması</span></div>
+              </div>
+            </div>
+
+            <!-- Bayer Card -->
+            <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm hover:shadow-md transition">
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-2.5 py-1 bg-amber-100 text-amber-800 rounded-md text-xs font-bold uppercase">Almanya</span>
+                <span class="text-xs font-mono text-slate-500">DAX Endeksi</span>
+              </div>
+              <h3 class="text-lg font-bold text-[#121417] mb-2">Bayer-Monsanto: ABD Dava Tuzağı & Sermaye İmhası</h3>
+              <p class="text-xs text-slate-600 mb-4 leading-relaxed">
+                Bayer'in 2018'de Monsanto'yu 63 milyar dolara satın almasından 9 hafta sonra, "Roundup" glifosat davaları ABD jürileri tarafından organize tazminat kararlarına dönüştürülmüştür. 170.000'i aşan dava yükü Bayer'in piyasa değerini satın alma bedelinin altına düşürmüştür.
+              </p>
+              <div class="space-y-2 text-xs border-t border-slate-100 pt-3">
+                <div class="flex justify-between"><span class="text-slate-500">Monsanto Satın Alma Bedeli:</span><span class="font-bold">63 Milyar $</span></div>
+                <div class="flex justify-between"><span class="text-slate-500">Silinen DAX Piyasa Değeri:</span><span class="font-bold text-rose-600">>60 Milyar $</span></div>
+                <div class="flex justify-between"><span class="text-slate-500">Organize Dava Sayısı:</span><span class="font-bold text-slate-800">170.000+ Dosya</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Case Content 2: Swiss -->
+        <div id="case-content-swiss" class="case-content hidden space-y-6">
+          <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-200 pb-4 gap-4">
+              <div>
+                <span class="px-2.5 py-1 bg-red-100 text-red-800 rounded-md text-xs font-bold uppercase">İsviçre Kriz Analizi</span>
+                <h3 class="text-xl font-bold text-[#121417] mt-2">Credit Suisse: AT1 Sıfırlaması & Dijital Banka Hücumu</h3>
+              </div>
+              <div class="flex gap-2 text-xs">
+                <span class="px-3 py-1 bg-rose-50 text-rose-700 border border-rose-200 rounded-lg font-mono">16 Milyar CHF AT1 Silindi</span>
+                <span class="px-3 py-1 bg-slate-100 text-slate-700 border border-slate-200 rounded-lg font-mono">UBS Bilançosu: 1,6 Trilyon $</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
+              <div class="p-4 bg-slate-50 rounded-lg border border-slate-200 space-y-2">
+                <h4 class="font-bold text-[#121417] flex items-center gap-2">
+                  <span>⚖️</span> Alacaklı Hiyerarşisi İhlali
+                </h4>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  FINMA'nın 19 Mart 2023 kararıyla Credit Suisse hissedarlarına 3 milyar CHF UBS hissesi verilirken, 16 milyar CHF'lik AT1 tahvil sahiplerinin alacakları tamamen sıfırlanmıştır. Bu karar borçlanma hukukundaki temel temerrüt sırasını altüst etmiştir.
+                </p>
+              </div>
+
+              <div class="p-4 bg-slate-50 rounded-lg border border-slate-200 space-y-2">
+                <h4 class="font-bold text-[#121417] flex items-center gap-2">
+                  <span>📲</span> Sosyal Medya Güdümlü Banka Hücumu
+                </h4>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  X ve finans forumlarındaki panik dalgasıyla günlük mevduat çıkışları 10 milyar CHF'yi aşmıştır. Merkez bankasının 50 milyar CHF'lik acil likidite desteği dahi dijital mobil transferlerin yarattığı nakit kurumasını durduramamıştır.
+                </p>
+              </div>
+
+              <div class="p-4 bg-slate-50 rounded-lg border border-slate-200 space-y-2">
+                <h4 class="font-bold text-[#121417] flex items-center gap-2">
+                  <span>🏛️</span> UBS Tekeli & GSYİH Risk Tutarı
+                </h4>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  CS'nin UBS tarafından yutulmasıyla oluşan 1,6 trilyon dolarlık bilanço, İsviçre GSYİH'sinin 2 katına ulaşmıştır. Bu durum İsviçre Konfederasyonu için "Kurtarılamayacak Kadar Büyük" (Too Big to Save) kriz açmazı yaratmıştır.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Case Content 3: Sweden -->
+        <div id="case-content-sweden" class="case-content hidden space-y-6">
+          <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-200 pb-4 gap-4">
+              <div>
+                <span class="px-2.5 py-1 bg-amber-100 text-amber-800 rounded-md text-xs font-bold uppercase">İsveç Gayrimenkul & Ulusal Güvenlik</span>
+                <h3 class="text-xl font-bold text-[#121417] mt-2">OTC Likidite Donması, SBB Çöküşü ve Säpo Müdahalesi</h3>
+              </div>
+              <span class="px-3 py-1 bg-amber-50 text-amber-800 border border-amber-200 rounded-lg font-mono text-xs">40 Milyar $ Rollover Duvarı</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+              <div class="p-5 bg-slate-50 rounded-lg border border-slate-200 space-y-3">
+                <h4 class="font-bold text-[#121417] text-base">OTC Tahvil Donması & Viceroy Açığa Satış Operasyonu</h4>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  İsveç gayrimenkul sektörünün vadesi gelen 40 milyar dolarlık borç duvarı öncesinde, piyasa yapıcı aracı kurumlar OTC kotasyon vermeyi kesmiştir. Açığa satış fonu Viceroy Research'ün raporlarıyla SBB hisseleri %92 oranında çökmüş, Castellum ve Balder gibi devlere sıçrayan bir contagion (bulaşma) etkisi yaratmıştır.
+                </p>
+              </div>
+
+              <div class="p-5 bg-slate-50 rounded-lg border border-slate-200 space-y-3">
+                <h4 class="font-bold text-[#121417] text-base">Säpo ve Askeri İstihbarat Alarmı: Kamulaştırma Kanunu Reformu</h4>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  SBB'nin borç krizine girmesiyle birlikte mülkiyetinde bulunan polis karakolları, adliyeler ve askeri tesis bitişiğindeki arazilerin yabancı devlet paravan fonları (Rusya/Çin) tarafından toplanması riski belirmistir. İsveç Hükümeti ve Säpo, stratejik binaları geri almak için Kamulaştırma Kanunu'nu hızla reforme etmiştir.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Case Content 4: Supply & Mining -->
+        <div id="case-content-supply" class="case-content hidden space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- ASML -->
+            <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+              <span class="px-2.5 py-1 bg-indigo-100 text-indigo-800 rounded-md text-xs font-bold uppercase">Hollanda</span>
+              <h3 class="text-lg font-bold text-[#121417] mt-3 mb-2">ASML: Yarı İletken Ambargosu & AEX Yoğunlaşması</h3>
+              <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                ABD BIS'in EAR ve FDPR düzenlemeleriyle ASML'nin DUV ve EUV litografi makinelerinin Çin'e satışı yasaklanmıştır. Şirketin AEX endeksindeki %15-20'lik devasa ağırlığı, Washington yaptırım kararlarının Amsterdam borsasında şok dalgaları yaratmasına sebep olmaktadır.
+              </p>
+              <div class="text-xs font-mono bg-slate-50 p-3 rounded-lg border border-slate-200">
+                AEX Endeks Riski: %20 Tek Hisse Ağırlığı
+              </div>
+            </div>
+
+            <!-- Canada TSX -->
+            <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+              <span class="px-2.5 py-1 bg-emerald-100 text-emerald-800 rounded-md text-xs font-bold uppercase">Kanada</span>
+              <h3 class="text-lg font-bold text-[#121417] mt-3 mb-2">TSX Maden Tahtalarında Zorunlu Çin Tasfiyeleri</h3>
+              <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                Investment Canada Act (ICA) Madde 40 kapsamında Çinli Sinomine, Chengze ve Zangge fonlarının Lithium Chile, Power Metals ve Ultra Lithium'daki hisseleri mahkeme kararıyla zorla sattırılmıştır. İşlemler Kanada dışında olsa da borsa tescili gerekçe gösterilmiştir.
+              </p>
+              <div class="text-xs font-mono bg-slate-50 p-3 rounded-lg border border-slate-200">
+                TSX/TSXV Sermaye İskontosu: Kalıcı Çarpan Kaybı
+              </div>
+            </div>
+
+            <!-- Australia FIRB -->
+            <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+              <span class="px-2.5 py-1 bg-emerald-100 text-emerald-800 rounded-md text-xs font-bold uppercase">Avustralya</span>
+              <h3 class="text-lg font-bold text-[#121417] mt-3 mb-2">Northern Minerals & Yuxiao Fund Hisselerinin Satışı</h3>
+              <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                Hazine Bakanı Jim Chalmers ve FIRB kararıyla, Browns Range ağır nadir toprak elementleri projesini yürüten Northern Minerals'taki Çin bağlantılı Yuxiao Fund'ın %10,4'lük hissesi zorla tasfiye ettirilmiş, mahkemede 14 milyon AUD ceza kesilmiştir.
+              </p>
+              <div class="text-xs font-mono bg-slate-50 p-3 rounded-lg border border-slate-200">
+                Yasal Dayanak: FAT Act 1975 & FIRB Kararları
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Case Content 5: East Asia Shock -->
+        <div id="case-content-eastasia" class="case-content hidden space-y-6">
+          <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-200 pb-4 gap-4">
+              <div>
+                <span class="px-2.5 py-1 bg-rose-100 text-rose-800 rounded-md text-xs font-bold uppercase">5 Ağustos 2024 Doğu Asya Likidite Çöküşü</span>
+                <h3 class="text-xl font-bold text-[#121417] mt-2">Yen Carry-Trade Çözülmesi & Algoritmik Margin Call Dalgası</h3>
+              </div>
+              <div class="flex gap-2 text-xs">
+                <span class="px-3 py-1 bg-rose-50 text-rose-700 border border-rose-200 rounded-lg font-mono">Nikkei: -%12.40</span>
+                <span class="px-3 py-1 bg-rose-50 text-rose-700 border border-rose-200 rounded-lg font-mono">VIX Sıçraması: +%303</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
+              <div class="p-4 bg-slate-50 rounded-lg border border-slate-200 space-y-2">
+                <h4 class="font-bold text-[#121417] text-sm">1. BoJ Faiz Artışı & USD/JPY Sıçraması</h4>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  Japonya Merkez Bankası'nın faizi %0,25'e çıkarmasıyla yen hızla %7 değer kazanmış, ucuz yen ile fonlanan küresel trilyon dolarlık Carry-Trade pozisyonları anında zarara geçerek margin call mekanizmasını tetiklemiştir.
+                </p>
+              </div>
+
+              <div class="p-4 bg-slate-50 rounded-lg border border-slate-200 space-y-2">
+                <h4 class="font-bold text-[#121417] text-sm">2. Nikkei 225 Tarihi Kara Pazartesi (-4.451 Puan)</h4>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  Algoritmik satışların tahta kademelerini boşaltmasıyla Nikkei endeksi %12,40 düşerek 1987 Kara Pazartesi'nden bu yana en sert tek günlük kaybını yaşamıştır. Küresel piyasalardan 1 trilyon $ silinmiştir.
+                </p>
+              </div>
+
+              <div class="p-4 bg-slate-50 rounded-lg border border-slate-200 space-y-2">
+                <h4 class="font-bold text-[#121417] text-sm">3. Güney Kore: Sidecar & Circuit Breaker Kilitlenmesi</h4>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  KOSPI %8,77 ve KOSDAQ %11,3 gerilemiştir. KRX piyasayı durdurmak için 5 dk Sidecar ve 20 dk Circuit Breaker protokolü uygulamış, Samsung ve SK Hynix'ten 235 Trilyon Won buharlaşmıştır.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- TAB 3: ETKİLEŞİMLİ GRAFİKLER & ANALİTİK -->
+      <section id="view-charts" class="tab-content hidden space-y-6">
+        
+        <!-- Intro -->
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+          <h2 class="text-lg font-bold text-[#121417] flex items-center gap-2">
+            <span>📊</span> Nicel Piyasa Şokları & Etki Dağılımları
+          </h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Aşağıdaki grafikler; incelenen 9 ülkedeki değer kayıplarını, endeks çöküşlerini ve operasyonel vektörlerin oransal dağılımını Chart.js altyapısı ile sunmaktadır. Grafik öğelerinin üzerine gelerek detaylı verileri görüntüleyebilirsiniz.
+          </p>
+        </div>
+
+        <!-- Chart Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          
+          <!-- Chart 1: Value Losses & Drops -->
+          <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="text-base font-bold text-[#121417]">Buharlaşan Değer ve Yüzdesel Çöküşler</h3>
+                <span class="text-xs font-mono bg-slate-100 text-slate-600 px-2 py-1 rounded">Karşılaştırmalı Analiz</span>
+              </div>
+              <p class="text-xs text-slate-500 mb-4">Şirket değerlemelerinde ve endekslerde kaydedilen en yüksek kayıp oranları ve maliyetler.</p>
+            </div>
+            <div class="chart-container">
+              <canvas id="lossesBarChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Chart 2: Threat Vectors Distribution -->
+          <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="text-base font-bold text-[#121417]">Operasyonel Müdahale Vektörleri Dağılımı</h3>
+                <span class="text-xs font-mono bg-slate-100 text-slate-600 px-2 py-1 rounded">9 Ülke Toplamı</span>
+              </div>
+              <p class="text-xs text-slate-500 mb-4">Yargı silahlandırması, banka hücumu, OTC donması, maden milliyetçiliği ve algoritmik krizlerin payı.</p>
+            </div>
+            <div class="chart-container">
+              <canvas id="vectorDonutChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Chart 3: Aug 5 2024 East Asia Shock Timeline -->
+          <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm lg:col-span-2">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-base font-bold text-[#121417]">5 Ağustos 2024 Şoku: Endeks Kayıpları & Volatilite (VIX) Sıçraması</h3>
+              <span class="text-xs font-mono bg-rose-100 text-rose-800 px-2 py-1 rounded font-bold">VIX Peak: 65.73 (+%303)</span>
+            </div>
+            <p class="text-xs text-slate-500 mb-4">BoJ faiz kararından sonraki 5 işlem gününde Nikkei 225, KOSPI ve VIX volatilite indeksinin anlık davranışı.</p>
+            <div class="chart-container">
+              <canvas id="timelineLineChart"></canvas>
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- TAB 4: STRATEJİK DEĞERLENDİRME -->
+      <section id="view-strategic" class="tab-content hidden space-y-6">
+        
+        <!-- Intro -->
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+          <h2 class="text-lg font-bold text-[#121417] flex items-center gap-2">
+            <span>🏛️</span> Stratejik Değerlendirme & İkinci Derece Etkiler
+          </h2>
+          <p class="text-sm text-slate-600 mt-1">
+            İncelenen dokuz sanayi devletinde yaşananlar, serbest piyasa ve sermaye hareketlerinin jeopolitik silah olarak kullanıldığını kanıtlamaktadır. Aşağıdaki 4 ana sütun üzerinden finansal mimarideki kalıcı yapısal kırılmaları inceleyebilirsiniz.
+          </p>
+        </div>
+
+        <!-- 4 Pillars Framework Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          
+          <!-- Pillar 1 -->
+          <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-3">
+            <div class="flex items-center gap-3">
+              <span class="p-2 bg-rose-100 text-rose-800 rounded-lg text-lg">⚖️</span>
+              <h3 class="font-bold text-[#121417] text-base">1. Hukuki Mühendislik & Kurumsal Gasp</h3>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              FCPA (Alstom), EPA standartları (VW) ve kitlesel tazminat davaları (Bayer-Monsanto) gibi ABD sınır aşırı regülasyonları; rakip Kıta Avrupası sanayi devlerinin nakit rezervlerini kurutmak ve fikri mülkiyetlerini (ör. Arabelle nükleer türbinleri) Amerikan şirketlerine devretmek üzere asimetrik kaldıraç yapılmıştır.
+            </p>
+            <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 text-xs font-mono text-slate-700">
+              Sonuç: CAC 40 ve DAX endekslerinde sanayi ağırlığının erimesi.
+            </div>
+          </div>
+
+          <!-- Pillar 2 -->
+          <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-3">
+            <div class="flex items-center gap-3">
+              <span class="p-2 bg-amber-100 text-amber-800 rounded-lg text-lg">🏦</span>
+              <h3 class="font-bold text-[#121417] text-base">2. Borç Hiyerarşisi İhlali & Dijital Hücumlar</h3>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              İsviçre FINMA'nın AT1 tahvillerini sıfırlayıp hissedarlara değer aktarması borçlandırma hukukunu zedelemiş; İsveç gayrimenkul sektöründeki 40 milyar dolarlık rollover duvarı tezgahüstü (OTC) piyasalarda donma yaratmıştır. Sosyal medya algoritmaları ise saniyeler içinde gerçekleşen dijital banka hücumlarını tetiklemektedir.
+            </p>
+            <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 text-xs font-mono text-slate-700">
+              Sonuç: UBS 1,6 Trilyon $ tekel riski & Säpo ulusal güvenlik reformu.
+            </div>
+          </div>
+
+          <!-- Pillar 3 -->
+          <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-3">
+            <div class="flex items-center gap-3">
+              <span class="p-2 bg-emerald-100 text-emerald-800 rounded-lg text-lg">🔒</span>
+              <h3 class="font-bold text-[#121417] text-base">3. Tedarik Ambargoları & Maden Milliyetçiliği</h3>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Hollanda ASML'ye yönelik litografi ihracat kısıtlamaları AEX endeksini kırılganlaştırırken; Kanada (ICA Madde 40) ve Avustralya (FIRB / FAT Act) kritik maden rezervlerindeki Çin sermayesini zorla tasfiye ettirmektedir. Serbest sermaye dolaşımının yerini jeopolitik güvenlik filtrelemesi almıştır.
+            </p>
+            <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 text-xs font-mono text-slate-700">
+              Sonuç: TSX ve ASX madencilik tahtalarında sermaye iskontoları.
+            </div>
+          </div>
+
+          <!-- Pillar 4 -->
+          <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-3">
+            <div class="flex items-center gap-3">
+              <span class="p-2 bg-indigo-100 text-indigo-800 rounded-lg text-lg">📈</span>
+              <h3 class="font-bold text-[#121417] text-base">4. Algoritmik Teminat Çağrıları & Kur Çöküşü</h3>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              5 Ağustos 2024 Doğu Asya şoku, BoJ'un faiz artırımıyla Yen Carry-Trade pozisyonlarının çözülmesinin ve otomatik teminat tamamlama (margin call) emirlerinin likiditeyi nasıl saniyeler içinde kurutabildiğini kanıtlamıştır. Nikkei %12,4 ve KOSPI %8,8 düşerken borsa devre kesicileri arkasında çöküş kilitlenmiştir.
+            </p>
+            <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 text-xs font-mono text-slate-700">
+              Sonuç: VIX %303 sıçraması & Tek günde 1 Trilyon $ buharlaşma.
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- Modal for Detailed Case View -->
+    <div id="detail-modal" class="fixed inset-0 bg-slate-950/70 z-50 flex items-center justify-center p-4 hidden backdrop-blur-sm">
+      <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden border border-slate-200">
+        <div class="p-5 bg-[#1E3A5F] text-white flex items-center justify-between border-b border-slate-800">
+          <div class="flex items-center gap-2">
+            <span id="modal-country-badge" class="px-2.5 py-0.5 rounded text-xs font-bold uppercase bg-rose-600 text-white">Ülke</span>
+            <h3 id="modal-title" class="font-bold text-base text-white">Operasyon Detayı</h3>
+          </div>
+          <button onclick="closeModal()" class="text-slate-400 hover:text-white text-xl font-bold px-2">&times;</button>
+        </div>
+        <div class="p-6 overflow-y-auto space-y-4 text-sm custom-scrollbar">
+          <div>
+            <h4 class="text-xs uppercase tracking-wider font-bold text-slate-400 mb-1">Hedef Şirket / Sektör</h4>
+            <p id="modal-company" class="font-bold text-slate-800 text-base">-</p>
+          </div>
+          <div>
+            <h4 class="text-xs uppercase tracking-wider font-bold text-slate-400 mb-1">Hukuki & Finansal Operasyon Mekanizması</h4>
+            <p id="modal-operation" class="text-slate-600 leading-relaxed font-sans text-xs bg-slate-50 p-3 rounded-lg border border-slate-200">-</p>
+          </div>
+          <div>
+            <h4 class="text-xs uppercase tracking-wider font-bold text-slate-400 mb-1">Borsa Endeksi ve Varlık Etkisi</h4>
+            <p id="modal-impact" class="text-rose-700 font-semibold text-xs bg-rose-50 p-3 rounded-lg border border-rose-200">-</p>
+          </div>
+          <div>
+            <h4 class="text-xs uppercase tracking-wider font-bold text-slate-400 mb-1">Hukuki / Yasal Dayanak & Kaynak Belge</h4>
+            <p id="modal-source" class="text-slate-700 font-mono text-xs bg-slate-100 p-3 rounded-lg border border-slate-200">-</p>
+          </div>
+        </div>
+        <div class="p-4 bg-slate-100 border-t border-slate-200 text-right">
+          <button onclick="closeModal()" class="px-4 py-2 bg-slate-800 hover:bg-[#1E3A5F] text-white text-xs font-bold rounded-lg transition">Kapat</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-[#1E3A5F] text-slate-400 text-xs border-t border-slate-800 py-6 mt-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div>
+          <p class="font-bold text-slate-200">Küresel Finansal Müdahaleler ve Piyasalar İstihbarat Platformu</p>
+          <p class="text-[11px] text-slate-500 mt-0.5">Fransa, Almanya, İsviçre, İsveç, Hollanda, Kanada, Avustralya, Japonya ve Güney Kore Verileriyle Oluşturulmuştur.</p>
+        </div>
+        <div class="text-slate-500 text-right text-[11px]">
+          Teknik Standart: Single HTML SPA | SVG/Mermaid Bağımsız Canvas Mimarisi
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Vanilla JavaScript Logic & Chart Initialization -->
+  <script>
+    // Global State & Data Store
+    const matrixData = [
+      {
+        id: 1,
+        country: "Fransa",
+        company: "Alstom (Enerji Grubu)",
+        operation: "Frédéric Pierucci'nin New York'ta tutuklanması ve 772 milyon $ FCPA cezası baskısıyla nükleer türbin varlıklarının General Electric'e (12,35 milyar €) cebri satışı.",
+        impact: "CAC 40 sanayi bileşeninde güç kaybı; Fransız nükleer denizaltı ve santral türbin mülkiyetinin ABD'ye devri.",
+        source: "ABD DOJ FCPA Mahkeme Kararı; Pierucci, 'The American Trap'",
+        vector: "Hukuki/Regülatif Gasp",
+        lossPercentage: 30,
+        lossAmountValue: 0.772
+      },
+      {
+        id: 2,
+        country: "Almanya",
+        company: "Volkswagen Grubu",
+        operation: "Hileli yazılım gerekçesiyle EPA/DOJ regülasyon cezaları, geri çağırma ve çevre fonu ödemeleri (>32,7 milyar $ maliyet).",
+        impact: "İki işlem gününde piyasa değerinde %35 buharlaşma; DAX otomotiv sektöründe sistemik değer kaybı.",
+        source: "ABD EPA Bildirimi (CAA 2015); DOJ / San Francisco Bölge Mahkemesi Kararı",
+        vector: "Hukuki/Regülatif Gasp",
+        lossPercentage: 35,
+        lossAmountValue: 32.7
+      },
+      {
+        id: 3,
+        country: "Almanya",
+        company: "Bayer AG",
+        operation: "Monsanto devralması (63 milyar $) sonrası ABD jürileri tarafından karara bağlanan glifosat (Roundup) kanser tazminatları (>17 milyar $ sulh fonu).",
+        impact: "Şirket değerinde 60 milyar $'ı aşan kayıp; hisselerde %48 yıllık düşüş; DAX endeks ağırlığının erimesi.",
+        source: "ABD San Francisco Bölge Mahkemesi Jüri Kararı; Bayer AG 2020 Sulh Mutabakatı",
+        vector: "Hukuki/Regülatif Gasp",
+        lossPercentage: 48,
+        lossAmountValue: 60
+      },
+      {
+        id: 4,
+        country: "İsviçre",
+        company: "Credit Suisse",
+        operation: "FINMA kararıyla 16 milyar CHF (~17 milyar $) nominal AT1 tahvilinin sıfırlanması; sosyal medya kaynaklı anlık dijital banka hücumu; UBS devralması.",
+        impact: "SMI endeksinde bankacılık ağırlığının tekelleşmesi; Avrupa bankacılık AT1 spreadlerinde rekor genişleme.",
+        source: "FINMA İdari Kararı; SNB Acil Kararnamesi; FSB Raporu (Ekim 2023)",
+        vector: "AT1 / Bankacılık",
+        lossPercentage: 100,
+        lossAmountValue: 17
+      },
+      {
+        id: 5,
+        country: "İsveç",
+        company: "SBB / Ticari Gayrimenkul",
+        operation: "40 milyar $'lık tahvil rollover duvarı; OTC likidite donması; Viceroy Research organize açığa satış baskını.",
+        impact: "SBB hisselerinde %92 çöküş; OMX Stockholm Emlak Endeksi ve OMXS30 üzerinde likidite tıkanması.",
+        source: "İsveç Merkez Bankası (Riksbank) Finansal İstikrar Raporu; Finansinspektionen Raporları",
+        vector: "OTC Likidite Donması",
+        lossPercentage: 92,
+        lossAmountValue: 40
+      },
+      {
+        id: 6,
+        country: "Hollanda",
+        company: "ASML",
+        operation: "ABD BIS Sınır Aşırı İhracat Kontrolleri (EAR/FDPR) ve DUV/EUV litografi makinelerine yönelik Hollanda ihracat yasakları.",
+        impact: "AEX endeksinde %20'ye varan tek hisse yoğunlaşma riski; ihracat yasağı haberlerinde sert endeks düzeltmeleri.",
+        source: "ABD BIS Foreign Direct Product Rule; Hollanda Dış Ticaret Bakanlığı Kararnamesi",
+        vector: "Tedarik / Maden Ambargosu",
+        lossPercentage: 18,
+        lossAmountValue: 25
+      },
+      {
+        id: 7,
+        country: "Kanada",
+        company: "Lithium Chile / Power Metals / Ultra Lithium",
+        operation: "Investment Canada Act (ICA) Madde 40 kapsamında Çinli stratejik fonlara verilen zorunlu hisse tasfiye emirleri ve mahkeme icrası.",
+        impact: "TSX ve TSXV madencilik hisselerinde yabancı sermaye çıkışı, likidite daralması ve kalıcı değerleme iskontosu.",
+        source: "Kanada Yenilik, Bilim ve Sanayi Bakanlığı (ISED) Kararları; Federal Mahkeme Başvurusu",
+        vector: "Tedarik / Maden Ambargosu",
+        lossPercentage: 25,
+        lossAmountValue: 5
+      },
+      {
+        id: 8,
+        country: "Avustralya",
+        company: "Northern Minerals",
+        operation: "FIRB tavsiyesi ve FAT Act kapsamında Hazine kararıyla Yuxiao Fund ve ortaklarının hisselerinin zorunlu tasfiyesi (14 milyon AUD ceza).",
+        impact: "ASX kritik maden tahtalarında sermaye çekilmesi ve hisse devir kısıtlamalarına bağlı likidite baskısı.",
+        source: "Avustralya Hazine Bakanlığı Emirleri (FAT Act 1975); Federal Mahkeme Hükmü",
+        vector: "Tedarik / Maden Ambargosu",
+        lossPercentage: 20,
+        lossAmountValue: 2
+      },
+      {
+        id: 9,
+        country: "Japonya",
+        company: "Nikkei 225 Tahtası",
+        operation: "BoJ faiz artırımıyla Yen Carry-Trade pozisyonlarının çözülmesi, algoritmik teminat tamamlama çağrıları ve marjin tasfiyeleri.",
+        impact: "Nikkei 225'te tek günde 4.451 puan (%12,40) çöküş; VIX endeksinde %303'lük tarihi sıçrama.",
+        source: "Bank of Japan Para Politikası Kararı; Tokyo Borsası (TSE) Devre Kesici Raporu",
+        vector: "Algoritmik Carry-Trade Şoku",
+        lossPercentage: 12.4,
+        lossAmountValue: 500
+      },
+      {
+        id: 10,
+        country: "Güney Kore",
+        company: "Samsung Electronics / SK Hynix",
+        operation: "Yen Carry tasfiyesinin yarı iletken sektörüne yayılması, yabancı fon çıkışı, KOSPI vadeli ve spot piyasa likidite kuruması.",
+        impact: "KOSPI %8,77, KOSDAQ %11,3 düştü; 20 dk Circuit Breaker ve 5 dk Sidecar devreye girdi; 235 trilyon won buharlaştı.",
+        source: "Kore Borsası (KRX) Piyasa Müdahale Kayıtları; Finansal Hizmetler Komisyonu (FSC) Bildirisi",
+        vector: "Algoritmik Carry-Trade Şoku",
+        lossPercentage: 11.3,
+        lossAmountValue: 170
+      }
+    ];
+
+    // Chart Instances Variables
+    let lossesBarChartInstance = null;
+    let vectorDonutChartInstance = null;
+    let timelineLineChartInstance = null;
+
+    // DOM Ready Initialization
+    document.addEventListener("DOMContentLoaded", function () {
+      renderMatrixTable(matrixData);
+      initCharts();
+    });
+
+    // Tab Navigation Logic
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('bg-rose-600', 'text-white', 'shadow');
+        btn.classList.add('text-slate-300', 'hover:bg-slate-800', 'hover:text-white');
+      });
+
+      const selectedTabContent = document.getElementById('view-' + tabId);
+      if(selectedTabContent) selectedTabContent.classList.remove('hidden');
+
+      const selectedBtn = document.getElementById('tab-btn-' + tabId);
+      if(selectedBtn) {
+        selectedBtn.classList.add('bg-rose-600', 'text-white', 'shadow');
+        selectedBtn.classList.remove('text-slate-300', 'hover:bg-slate-800');
+      }
+
+      // Re-render chart canvas dimensions when switching to charts tab
+      if(tabId === 'charts') {
+        setTimeout(() => {
+          if(lossesBarChartInstance) lossesBarChartInstance.resize();
+          if(vectorDonutChartInstance) vectorDonutChartInstance.resize();
+          if(timelineLineChartInstance) timelineLineChartInstance.resize();
+        }, 50);
+      }
+    }
+
+    // Case Studies Sub-tab Logic
+    function switchCaseTab(caseId) {
+      document.querySelectorAll('.case-content').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.case-tab-btn').forEach(btn => {
+        btn.classList.remove('bg-[#1E3A5F]', 'text-white');
+        btn.classList.add('bg-slate-100', 'text-slate-700', 'hover:bg-slate-200');
+      });
+
+      const selectedContent = document.getElementById('case-content-' + caseId);
+      if(selectedContent) selectedContent.classList.remove('hidden');
+
+      const selectedBtn = document.getElementById('case-btn-' + caseId);
+      if(selectedBtn) {
+        selectedBtn.classList.add('bg-[#1E3A5F]', 'text-white');
+        selectedBtn.classList.remove('bg-slate-100', 'text-slate-700');
+      }
+    }
+
+    // Render Matrix Table
+    function renderMatrixTable(data) {
+      const tbody = document.getElementById('matrix-table-body');
+      const countSpan = document.getElementById('matrix-count');
+      tbody.innerHTML = '';
+      countSpan.innerText = data.length;
+
+      if(data.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-500 text-xs">Arama kriterlerine uygun operasyon kaydı bulunamadı.</td></tr>`;
+        return;
+      }
+
+      data.forEach(item => {
+        const tr = document.createElement('tr');
+        tr.className = "hover:bg-slate-50 transition border-b border-slate-100";
+
+        // Country Pill Style
+        let countryBadgeClass = "bg-slate-100 text-slate-700";
+        if(item.country === "Fransa" || item.country === "Almanya") countryBadgeClass = "bg-blue-100 text-blue-800";
+        else if(item.country === "İsviçre") countryBadgeClass = "bg-red-100 text-red-800";
+        else if(item.country === "İsveç") countryBadgeClass = "bg-amber-100 text-amber-800";
+        else if(item.country === "Japonya" || item.country === "Güney Kore") countryBadgeClass = "bg-rose-100 text-rose-800";
+
+        tr.innerHTML = `
+          <td class="py-3 px-4 whitespace-nowrap">
+            <span class="px-2.5 py-1 rounded-md text-xs font-bold ${countryBadgeClass}">${item.country}</span>
+          </td>
+          <td class="py-3 px-4 font-bold text-[#121417] text-xs whitespace-nowrap">${item.company}</td>
+          <td class="py-3 px-4 text-xs text-slate-600 max-w-xs truncate" title="${item.operation}">${item.operation}</td>
+          <td class="py-3 px-4 text-xs font-medium text-rose-700 max-w-xs truncate" title="${item.impact}">${item.impact}</td>
+          <td class="py-3 px-4 text-xs font-mono text-slate-500 max-w-xs truncate" title="${item.source}">${item.source}</td>
+          <td class="py-3 px-4 text-center">
+            <button onclick="openModal(${item.id})" class="px-2.5 py-1 bg-[#1E3A5F] hover:bg-rose-600 text-white text-[11px] font-semibold rounded transition shadow-sm">
+              İncele
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // Table Filter Function
+    function filterMatrixTable() {
+      const searchVal = document.getElementById('matrix-search').value.toLowerCase();
+      const countryVal = document.getElementById('matrix-country-filter').value;
+      const vectorVal = document.getElementById('matrix-vector-filter').value;
+
+      const filtered = matrixData.filter(item => {
+        const matchesSearch = item.country.toLowerCase().includes(searchVal) ||
+                              item.company.toLowerCase().includes(searchVal) ||
+                              item.operation.toLowerCase().includes(searchVal) ||
+                              item.source.toLowerCase().includes(searchVal);
+        const matchesCountry = (countryVal === "ALL") || (item.country === countryVal);
+        const matchesVector = (vectorVal === "ALL") || (item.vector === vectorVal);
+
+        return matchesSearch && matchesCountry && matchesVector;
+      });
+
+      renderMatrixTable(filtered);
+    }
+
+    // Modal Display Logic
+    function openModal(id) {
+      const item = matrixData.find(x => x.id === id);
+      if(!item) return;
+
+      document.getElementById('modal-country-badge').innerText = item.country;
+      document.getElementById('modal-title').innerText = item.company + " - Operasyon Analizi";
+      document.getElementById('modal-company').innerText = item.company + " (" + item.country + ")";
+      document.getElementById('modal-operation').innerText = item.operation;
+      document.getElementById('modal-impact').innerText = item.impact;
+      document.getElementById('modal-source').innerText = item.source;
+
+      document.getElementById('detail-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('detail-modal').classList.add('hidden');
+    }
+
+    // Chart.js Visualizations Setup
+    function initCharts() {
+      // Label Truncate Helper Rule (16 chars)
+      const formatLabel = (str) => str.length > 16 ? str.substring(0, 16) + '...' : str;
+
+      // Chart 1: Horizontal Bar Chart - Market Cap Drops (%) & Costs ($B)
+      const ctxBar = document.getElementById('lossesBarChart').getContext('2d');
+      lossesBarChartInstance = new Chart(ctxBar, {
+        type: 'bar',
+        data: {
+          labels: ['SBB (İsveç)', 'Bayer (DAX)', 'VW (DAX)', 'Nikkei 225', 'KOSPI (Kore)', 'Alstom FCPA'],
+          datasets: [{
+            label: 'Piyasa Değeri / Endeks Düşüş Oranı (%)',
+            data: [92, 48, 35, 12.4, 11.3, 30],
+            backgroundColor: 'rgba(225, 29, 72, 0.85)',
+            borderColor: 'rgba(159, 18, 57, 1)',
+            borderWidth: 1,
+            borderRadius: 6
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: true, position: 'bottom', labels: { font: { size: 11 } } },
+            tooltip: {
+              callbacks: {
+                label: function(context) {
+                  return context.dataset.label + ': %' + context.raw;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              max: 100,
+              grid: { color: '#f1f5f9' },
+              title: { display: true, text: 'Kayıp Oranı (%)', font: { size: 11 } }
+            },
+            y: { grid: { display: false } }
+          }
+        }
+      });
+
+      // Chart 2: Donut Chart - Vector Distribution
+      const ctxDonut = document.getElementById('vectorDonutChart').getContext('2d');
+      vectorDonutChartInstance = new Chart(ctxDonut, {
+        type: 'doughnut',
+        data: {
+          labels: ['Hukuki/Regülatif Gasp', 'AT1 / Bankacılık', 'OTC Likidite Donması', 'Tedarik/Maden Ambargosu', 'Algoritmik Carry Shock'],
+          datasets: [{
+            data: [3, 1, 1, 3, 2],
+            backgroundColor: [
+              '#f43f5e', // Rose
+              '#ef4444', // Red
+              '#f59e0b', // Amber
+              '#10b981', // Emerald
+              '#6366f1'  // Indigo
+            ],
+            borderWidth: 2,
+            borderColor: '#ffffff'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'bottom', labels: { font: { size: 10 }, boxWidth: 12 } },
+            tooltip: {
+              callbacks: {
+                label: function(context) {
+                  return context.label + ': ' + context.raw + ' Operasyon';
+                }
+              }
+            }
+          }
+        }
+      });
+
+      // Chart 3: Line Chart - 5 Aug East Asia Timeline & VIX Spike
+      const ctxLine = document.getElementById('timelineLineChart').getContext('2d');
+      timelineLineChartInstance = new Chart(ctxLine, {
+        type: 'line',
+        data: {
+          labels: ['1 Ağustos', '2 Ağustos', '5 Ağustos (Şok Day)', '6 Ağustos (Sıçrama)', '7 Ağustos'],
+          datasets: [
+            {
+              label: 'VIX Volatillite Endeksi (Sağ Eksen)',
+              data: [16.3, 23.4, 65.7, 27.7, 22.1],
+              borderColor: '#e11d48',
+              backgroundColor: 'rgba(225, 29, 72, 0.1)',
+              yAxisID: 'y1',
+              tension: 0.3,
+              fill: true,
+              borderWidth: 3
+            },
+            {
+              label: 'Nikkei 225 Oransal Seviye (Sol Eksen)',
+              data: [100, 94.2, 82.5, 90.9, 92.0],
+              borderColor: '#1e293b',
+              backgroundColor: 'transparent',
+              yAxisID: 'y',
+              tension: 0.2,
+              borderWidth: 2,
+              borderDash: [5, 5]
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { position: 'bottom', labels: { font: { size: 11 } } },
+            tooltip: {
+              callbacks: {
+                label: function(context) {
+                  if(context.dataset.yAxisID === 'y1') return 'VIX Zirvesi: ' + context.raw;
+                  return 'Nikkei Seviye İndeksi: ' + context.raw;
+                }
+              }
+            }
+          },
+          scales: {
+            y: {
+              type: 'linear',
+              display: true,
+              position: 'left',
+              title: { display: true, text: 'Nikkei İndeksi (Base=100)', font: { size: 11 } },
+              grid: { color: '#f1f5f9' }
+            },
+            y1: {
+              type: 'linear',
+              display: true,
+              position: 'right',
+              title: { display: true, text: 'VIX Volatilite Değeri', font: { size: 11 } },
+              grid: { drawOnChartArea: false }
+            }
+          }
+        }
+      });
+    }
+  </script>
+</body>
+</html>

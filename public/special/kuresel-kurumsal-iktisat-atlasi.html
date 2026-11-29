@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Küresel Kurumsal İktisat ve Yönetişim Atlası (1926-2026)</title>
+
+    <!-- Chosen Palette: Warm Institutional Neutral (Background: #F8F9FA / #F3F1EB, Primary Text: #121417, Accent Indigo: #3B82F6, Emerald: #10B981, Amber: #F59E0B, Crimson: #EF4444, Purple: #8B5CF6) -->
+
+    <!-- Application Structure Plan:
+        1. Executive Header & KPI Dashboard: Immediate overview of 46 countries, global averages for CAP and PFC_rat, and quick links.
+        2. Section 1: Conceptual Framework & Theory (Acemoğlu's Narrow Corridor, Barro's Secular Neutrality, Askari's Decoupling Delta_gap).
+        3. Section 2: Interactive Leviathan Matrix (Chart.js Scatter Plot displaying Narrow Corridor position of all 46 nations with live filtering).
+        4. Section 3: 46-Country Forensic Atlas & Explorer (Searchable, sortable, multi-filterable data table + rich modal details with Radar charts for individual country autopsy).
+        5. Section 4: Regional Analytics & Discourse-Governance Gap (Comparative bar and bubble visualizers highlighting Delta_gap vs S_sec).
+        6. Section 5: Institutional Reform & Policy Simulator (Interactive tool allowing users to modify S_sec, D_pdi, Psi_ent for any country to dynamically recalculate CAP and PFC_rat).
+        7. Methodology & Citation Footnote.
+        This non-linear interactive design ensures maximum clarity, user engagement, and intuitive navigation of complex multidimensional academic metrics.
+    -->
+
+    <!-- Visualization & Content Choices:
+        - Leviathan Matrix: Chart.js Scatter Plot (PFC_rat vs CAP / S_sec vs D_pdi) -> Visualizing Acemoğlu's Narrow Corridor without SVG.
+        - Country Radar Profile: Chart.js Radar Chart inside detail modal -> Multi-axis comparison of 7 standard metrics for chosen nation.
+        - Regional Metrics Comparison: Chart.js Grouped Bar Chart -> Comparing regional averages across S_sec, D_pdi, Phi_fat, Psi_ent, Delta_gap.
+        - Reform Simulator: HTML Range Sliders + Dynamic JS Math -> Live policy experimentation and recalculation.
+        - Iconography: FontAwesome Unicode/Font classes (NO raw SVG used).
+    -->
+
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #F8F9FA;
+            color: #121417;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            height: 380px;
+            max-height: 450px;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 420px;
+            }
+        }
+
+        .radar-container {
+            position: relative;
+            width: 100%;
+            max-width: 480px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px;
+            max-height: 360px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #F3F1EB;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #E2DFD7;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-indigo-500 selection:text-white">
+
+    <!-- TOP HEADER / NAVIGATION -->
+    <header class="sticky top-0 z-40 bg-[#1E3A5F] text-white shadow-lg border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-bold text-xl shadow-md">
+                        <i class="fa-solid fa-scale-balanced"></i>
+                    </div>
+                    <div>
+                        <span class="text-lg font-bold tracking-tight text-white block leading-tight">KURUMSAL İKTİSAT ATLASI</span>
+                        <span class="text-xs text-slate-400">1926–2026 Makro-Yönetişim & Din-Devlet Analizi</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex space-x-1 lg:space-x-2 text-sm font-medium">
+                    <button onclick="scrollToSection('theory')" class="px-3 py-2 rounded-md hover:bg-slate-800 text-slate-300 hover:text-white transition">Teorik Çerçeve</button>
+                    <button onclick="scrollToSection('corridor')" class="px-3 py-2 rounded-md hover:bg-slate-800 text-slate-300 hover:text-white transition">Dar Koridor</button>
+                    <button onclick="scrollToSection('explorer')" class="px-3 py-2 rounded-md hover:bg-slate-800 text-slate-300 hover:text-white transition">46 Ülke Veritabanı</button>
+                    <button onclick="scrollToSection('analytics')" class="px-3 py-2 rounded-md hover:bg-slate-800 text-slate-300 hover:text-white transition">Bölgesel Analiz</button>
+                    <button onclick="scrollToSection('simulator')" class="px-3 py-2 rounded-md bg-indigo-600 hover:bg-indigo-500 text-white transition font-semibold shadow">Reform Simülatörü</button>
+                </nav>
+
+                <!-- Quick Stats Badge -->
+                <div class="hidden lg:flex items-center space-x-3 bg-slate-800/80 px-3 py-1.5 rounded-full border border-slate-700 text-xs text-slate-300">
+                    <span class="flex items-center"><i class="fa-solid fa-globe text-indigo-400 mr-1.5"></i> 46 Devlette 100 Yıllık Ampirik Veri</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900 text-white py-12 px-4 sm:px-6 lg:px-8 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                        <i class="fa-solid fa-microscope mr-2"></i> Multidisipiliner Akademik Meta-Analiz
+                    </div>
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
+                        Kurumsal Yapı, Din-Devlet İlişkileri ve Makroekonomik Performans
+                    </h1>
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+                        Acemoğlu & Robinson'un <i>Dar Koridor</i> kuramı, Robert Barro'nun din sosyolojisi, Hossein Askari'nin <i>İslamilik ve Söylem-Eylem Ayrışması</i> ($\Delta_{gap}$) ve Hofstede'nin kültür boyutları sentezlenerek hazırlanan 46 ülkelik adli kurumsal iktisat atlası.
+                    </p>
+
+                    <!-- Quick Action Buttons -->
+                    <div class="pt-2 flex flex-wrap gap-3">
+                        <button onclick="scrollToSection('explorer')" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold rounded-lg shadow-md transition flex items-center">
+                            <i class="fa-solid fa-table-cells mr-2"></i> Ülke Verilerini İncele
+                        </button>
+                        <button onclick="scrollToSection('simulator')" class="px-5 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold rounded-lg transition flex items-center">
+                            <i class="fa-solid fa-sliders mr-2"></i> Politika Simülasyonu Çalıştır
+                        </button>
+                    </div>
+                </div>
+
+                <!-- KPI Cards Dashboard -->
+                <div class="lg:col-span-5 grid grid-cols-2 gap-3 sm:gap-4">
+                    <div class="bg-slate-800/90 border border-slate-700/80 rounded-xl p-4 shadow-inner">
+                        <div class="text-xs font-medium text-slate-400 uppercase tracking-wider">İncelenen Devletler</div>
+                        <div class="text-3xl font-extrabold text-white mt-1">46</div>
+                        <div class="text-xs text-indigo-400 mt-1"><i class="fa-solid fa-layer-group"></i> 6 Coğrafi Bölge</div>
+                    </div>
+
+                    <div class="bg-slate-800/90 border border-slate-700/80 rounded-xl p-4 shadow-inner">
+                        <div class="text-xs font-medium text-slate-400 uppercase tracking-wider">Prangalı Leviathan</div>
+                        <div class="text-3xl font-extrabold text-emerald-400 mt-1" id="stat-shackled">17</div>
+                        <div class="text-xs text-emerald-300/80 mt-1"><i class="fa-solid fa-shield-halved"></i> Güçlü Devlet & Sivil Toplum</div>
+                    </div>
+
+                    <div class="bg-slate-800/90 border border-slate-700/80 rounded-xl p-4 shadow-inner">
+                        <div class="text-xs font-medium text-slate-400 uppercase tracking-wider">Küresel Bilişsel Kapasite ($CAP$)</div>
+                        <div class="text-3xl font-extrabold text-amber-400 mt-1" id="stat-avg-cap">0.428</div>
+                        <div class="text-xs text-slate-400 mt-1"><i class="fa-solid fa-brain"></i> Ortak Bilişsel Skalası</div>
+                    </div>
+
+                    <div class="bg-slate-800/90 border border-slate-700/80 rounded-xl p-4 shadow-inner">
+                        <div class="text-xs font-medium text-slate-400 uppercase tracking-wider">Kriz Rasyonalitesi ($PFC_{rat}$)</div>
+                        <div class="text-3xl font-extrabold text-blue-400 mt-1" id="stat-avg-pfc">0.761</div>
+                        <div class="text-xs text-slate-400 mt-1"><i class="fa-solid fa-chart-line"></i> Rasyonel Yönetim Tavanı</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-16">
+
+        <!-- SECTION 1: THEORETICAL & CONCEPTUAL FRAMEWORK -->
+        <section id="theory" class="space-y-6 scroll-mt-20">
+            <div class="border-b border-slate-200 pb-4">
+                <div class="flex items-center space-x-2 text-indigo-600 font-bold text-sm tracking-wide uppercase">
+                    <i class="fa-solid fa-book-bookmark"></i>
+                    <span>I. Teorik ve Kavramsal Mimari</span>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-[#121417] mt-1">Kurumsal İktisat ve Siyaset Sosyolojisi Disiplinleri</h2>
+                <p class="text-slate-600 mt-2 text-sm sm:text-base leading-relaxed">
+                    Bu bölümde, 46 ülkenin makroekonomik performansını ve kriz yönetme kapasitesini açıklayan temel akademisyenlerin kuramsal parametreleri ve denklemleri özetlenmektedir.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Concept Card 1 -->
+                <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                    <div>
+                        <div class="w-10 h-10 rounded-lg bg-indigo-100 text-indigo-600 flex items-center justify-center font-bold text-lg mb-3">
+                            <i class="fa-solid fa-building-columns"></i>
+                        </div>
+                        <h3 class="font-bold text-[#121417] text-lg">Kapsayıcı vs. Sömürücü Kurumlar</h3>
+                        <p class="text-xs text-slate-500 mt-1 font-medium">Acemoğlu & Robinson Paradigmaları</p>
+                        <p class="text-slate-600 text-sm mt-3 leading-relaxed">
+                            Mülkiyet haklarının, hukukun üstünlüğünün ve siyasi çoğulculuğun korunduğu yapılar kapsayıcıdır. Gücün ve rantın dar bir elite tahsis edildiği rejimler ise sömürücüdür.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-indigo-600 font-semibold">
+                        <i class="fa-solid fa-arrow-right mr-1"></i> Schumpeterian Yaratıcı Yıkım
+                    </div>
+                </div>
+
+                <!-- Concept Card 2 -->
+                <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                    <div>
+                        <div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold text-lg mb-3">
+                            <i class="fa-solid fa-archway"></i>
+                        </div>
+                        <h3 class="font-bold text-[#121417] text-lg">Dar Koridor & Leviathanlar</h3>
+                        <p class="text-xs text-slate-500 mt-1 font-medium">Devlet Kapasitesi & Sivil Denge</p>
+                        <p class="text-slate-600 text-sm mt-3 leading-relaxed">
+                            Özgürlük ve refah, güçlü devlet idaresinin güçlü sivil toplum denetimi ile dizginlendiği <i>Prangalı Leviathan</i> dengesinde ortaya çıkar. Aksi durum Despotik veya Kâğıttan yapılar üretir.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-emerald-600 font-semibold">
+                        <i class="fa-solid fa-arrow-right mr-1"></i> Kızıl Kraliçe Etkisi
+                    </div>
+                </div>
+
+                <!-- Concept Card 3 -->
+                <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                    <div>
+                        <div class="w-10 h-10 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center font-bold text-lg mb-3">
+                            <i class="fa-solid fa-balance-scale"></i>
+                        </div>
+                        <h3 class="font-bold text-[#121417] text-lg">Seküler Hukuki Tarafsızlık ($S_{sec}$)</h3>
+                        <p class="text-xs text-slate-500 mt-1 font-medium">Barro & McCleary Din Sosyolojisi</p>
+                        <p class="text-slate-600 text-sm mt-3 leading-relaxed">
+                            Kamu yönetiminin ve hukukun dini dogmalardan bağımsızlaşması öngörülebilirliği artırır. Dini tekelleşme kurumsal çürümeyi hızlandırırken seküler tarafsızlık inovasyonu besler.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-amber-600 font-semibold">
+                        <i class="fa-solid fa-arrow-right mr-1"></i> Teknokratik Akıl & Öngörülebilirlik
+                    </div>
+                </div>
+
+                <!-- Concept Card 4 -->
+                <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                    <div>
+                        <div class="w-10 h-10 rounded-lg bg-purple-100 text-purple-600 flex items-center justify-center font-bold text-lg mb-3">
+                            <i class="fa-solid fa-masks-theater"></i>
+                        </div>
+                        <h3 class="font-bold text-[#121417] text-lg">Normatif Uyum Açığı ($\Delta_{gap}$)</h3>
+                        <p class="text-xs text-slate-500 mt-1 font-medium">Askari & Rehman Islamicity Index</p>
+                        <p class="text-slate-600 text-sm mt-3 leading-relaxed">
+                            Söylemdeki dini/ahlaki hamaset oranı ile fiili hukukun üstünlüğü ve yolsuzluk kontrolü arasındaki uçurumdur. Dini söylemin en yüksek olduğu yerlerde fiili adalet dip yapabilir.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-purple-600 font-semibold">
+                        <i class="fa-solid fa-arrow-right mr-1"></i> Söylem-Pratik Ayrışması
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mathematical Model Explanation Box -->
+            <div class="bg-[#1E3A5F] text-white rounded-2xl p-6 shadow-xl border border-slate-800 mt-4">
+                <h3 class="text-lg font-bold text-indigo-300 flex items-center">
+                    <i class="fa-solid fa-calculator mr-2"></i> Model Metrikleri ve Hesaplama Formülasyonu
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4 text-sm">
+                    <div class="bg-slate-800/80 p-4 rounded-xl border border-slate-700">
+                        <div class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-1">1. Bilişsel ve Kurumsal Kapasite ($CAP$)</div>
+                        <div class="font-mono text-indigo-200 bg-slate-950 px-3 py-2 rounded border border-slate-800 my-2 text-xs sm:text-sm">
+                            CAP = (0.30 * S_sec + 0.35 * S_sci + 0.35 * S_pisa) / (1.0 + D_pdi)
+                        </div>
+                        <p class="text-slate-300 text-xs leading-relaxed">
+                            Seküler hukuki tarafsızlığın ($S_{sec}$), bilimsel girdi ve PISA seviyesiyle hiyerarşik otoriteye ($D_{pdi}$) oranını ifade eder. Dikey hiyerarşi arttıkça toplumsal bilişsel kapasite düşer.
+                        </p>
+                    </div>
+
+                    <div class="bg-slate-800/80 p-4 rounded-xl border border-slate-700">
+                        <div class="text-xs font-bold text-blue-400 uppercase tracking-wider mb-1">2. Rasyonel Kriz Yönetim Kapasitesi ($PFC_{rat}$)</div>
+                        <div class="font-mono text-indigo-200 bg-slate-950 px-3 py-2 rounded border border-slate-800 my-2 text-xs sm:text-sm">
+                            PFC_rat = 1.0 - (D_pdi * (1.0 - S_sec))
+                        </div>
+                        <p class="text-slate-300 text-xs leading-relaxed">
+                            Kriz anında dogmatik kadercilik ve otoriteye körü körüne biat yerine rasyonel teknokratik kararlar alabilme potansiyelini temsil eder. Sekülerleşme yükseldikçe tavan artar.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: INTERACTIVE NARROW CORRIDOR (LEVIATHAN MATRIX) -->
+        <section id="corridor" class="space-y-6 scroll-mt-20">
+            <div class="border-b border-slate-200 pb-4">
+                <div class="flex items-center space-x-2 text-indigo-600 font-bold text-sm tracking-wide uppercase">
+                    <i class="fa-solid fa-chart-scatter"></i>
+                    <span>II. Dar Koridor Görselleştirmesi</span>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-[#121417] mt-1">Leviathan Matrisi & Ülke Konumlandırmaları</h2>
+                <p class="text-slate-600 mt-2 text-sm sm:text-base leading-relaxed">
+                    Aşağıdaki interaktif dağılım grafiği, 46 ülkenin Rasyonel Kriz Yönetim Kapasitesi ($PFC_{rat}$) ile Bilişsel Kapasite ($CAP$) skoru arasındaki korelasyonu gösterir. Sağ üst kadran ideal <b>Prangalı Leviathan</b> bölgesidir.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                <!-- Controls for Chart -->
+                <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-bold uppercase text-slate-500 mr-2">Filtrele:</span>
+                        <button onclick="filterScatter('all')" id="btn-scat-all" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm">Tüm Ülkeler (46)</button>
+                        <button onclick="filterScatter('Shackled')" id="btn-scat-shackled" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-100 text-emerald-800 hover:bg-emerald-200">Prangalı</button>
+                        <button onclick="filterScatter('Despotic')" id="btn-scat-despotic" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-100 text-red-800 hover:bg-red-200">Despotik</button>
+                        <button onclick="filterScatter('Paper')" id="btn-scat-paper" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-100 text-amber-800 hover:bg-amber-200">Kâğıttan / Absent</button>
+                    </div>
+
+                    <div class="text-xs text-slate-500 flex items-center space-x-3">
+                        <span class="flex items-center"><span class="w-3 h-3 rounded-full bg-emerald-500 inline-block mr-1"></span> Prangalı</span>
+                        <span class="flex items-center"><span class="w-3 h-3 rounded-full bg-red-500 inline-block mr-1"></span> Despotik</span>
+                        <span class="flex items-center"><span class="w-3 h-3 rounded-full bg-amber-500 inline-block mr-1"></span> Kâğıttan</span>
+                    </div>
+                </div>
+
+                <!-- Scatter Chart Canvas Container -->
+                <div class="chart-container">
+                    <canvas id="scatterChart"></canvas>
+                </div>
+                
+                <p class="text-xs text-slate-500 text-center italic mt-2">
+                    <i class="fa-solid fa-circle-info mr-1"></i> Grafikteki noktalara tıklayarak veya fareyle üzerine gelerek detaylı ülke skorlarını inceleyebilirsiniz.
+                </p>
+            </div>
+        </section>
+
+        <!-- SECTION 3: 46 COUNTRY FORENSIC ATLAS & EXPLORER -->
+        <section id="explorer" class="space-y-6 scroll-mt-20">
+            <div class="border-b border-slate-200 pb-4">
+                <div class="flex items-center space-x-2 text-indigo-600 font-bold text-sm tracking-wide uppercase">
+                    <i class="fa-solid fa-table-list"></i>
+                    <span>III. Adli Kurumsal Otopsi</span>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-[#121417] mt-1">46 Ülke Karşılaştırmalı Veri Atlası</h2>
+                <p class="text-slate-600 mt-2 text-sm sm:text-base leading-relaxed">
+                    1926-2026 tarihsel ve ampirik veri seti. Arama yapabilir, sütunlara göre sıralayabilir, bölgesel filtresi uygulayabilir ve ülkeye tıklayarak detaylı radar otopsisini açabilirsiniz.
+                </p>
+            </div>
+
+            <!-- Table Controls & Filters -->
+            <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    <!-- Search Input -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Ülke / ISO Ara</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-search absolute left-3 top-3 text-slate-400 text-sm"></i>
+                            <input type="text" id="searchInput" oninput="applyTableFilters()" placeholder="Örn: Türkiye, DE, Japonya..." class="w-full pl-9 pr-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:bg-white transition outline-none">
+                        </div>
+                    </div>
+
+                    <!-- Region Filter -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Coğrafi Bölge</label>
+                        <select id="regionFilter" onchange="applyTableFilters()" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:bg-white transition outline-none">
+                            <option value="all">Tüm Bölgeler</option>
+                            <option value="Europe">Batı & Kuzey Avrupa</option>
+                            <option value="Asia">Avrasya & Asya-Pasifik</option>
+                            <option value="Americas">Kuzey & Latin Amerika</option>
+                            <option value="MENA">Orta Doğu & Afrika</option>
+                            <option value="EasternEurope">Orta & Doğu Avrupa</option>
+                        </select>
+                    </div>
+
+                    <!-- Leviathan Filter -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Leviathan Tipi</label>
+                        <select id="leviathanFilter" onchange="applyTableFilters()" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:bg-white transition outline-none">
+                            <option value="all">Tüm Tipolojiler</option>
+                            <option value="Shackled">Prangalı Leviathan</option>
+                            <option value="Despotic">Despotik Leviathan</option>
+                            <option value="Paper">Kâğıttan / Melez</option>
+                        </select>
+                    </div>
+
+                    <!-- Sort By -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Sıralama Ölçütü</label>
+                        <select id="sortBy" onchange="applyTableFilters()" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:bg-white transition outline-none">
+                            <option value="cap_desc">CAP (Bilişsel Kapasite: Yüksek-Düşük)</option>
+                            <option value="cap_asc">CAP (Bilişsel Kapasite: Düşük-Yüksek)</option>
+                            <option value="pfc_desc">PFC_rat (Kriz Yönetimi: Yüksek-Düşük)</option>
+                            <option value="delta_desc">Delta_gap (İkiyüzlülük/Açık: Yüksek-Düşük)</option>
+                            <option value="ssec_desc">S_sec (Sekülerlik: Yüksek-Düşük)</option>
+                            <option value="name_asc">Ülke Adı (A-Z)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Table Wrapper -->
+                <div class="overflow-x-auto rounded-xl border border-slate-200 custom-scrollbar">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead class="bg-slate-100 text-slate-700 uppercase font-bold text-[11px] tracking-wider border-b border-slate-200">
+                            <tr>
+                                <th class="py-3 px-4">ISO</th>
+                                <th class="py-3 px-4">Ülke</th>
+                                <th class="py-3 px-4">Leviathan Tipi</th>
+                                <th class="py-3 px-4 text-center" title="Seküler Hukuki Tarafsızlık">S_sec</th>
+                                <th class="py-3 px-4 text-center" title="Dikey Hiyerarşi">D_pdi</th>
+                                <th class="py-3 px-4 text-center" title="Fatalizm">Phi_fat</th>
+                                <th class="py-3 px-4 text-center" title="Schumpeterian Girişimcilik">Psi_ent</th>
+                                <th class="py-3 px-4 text-center" title="Normatif Uyum Açığı (İkiyüzlülük)">Delta_gap</th>
+                                <th class="py-3 px-4 text-center font-extrabold text-indigo-700" title="Bilişsel Kapasite">CAP</th>
+                                <th class="py-3 px-4 text-center font-extrabold text-blue-700" title="Rasyonel Kriz Yönetimi">PFC_rat</th>
+                                <th class="py-3 px-4 text-center">İncele</th>
+                            </tr>
+                        </thead>
+                        <tbody id="countryTableBody" class="divide-y divide-slate-200 bg-white font-medium text-slate-800">
+                            <!-- JS Populated Rows -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="flex items-center justify-between text-xs text-slate-500 pt-2">
+                    <span id="rowCountText">46 ülkeden 46 gösteriliyor</span>
+                    <span><i class="fa-solid fa-mouse-pointer mr-1"></i> Detaylı otopsi için satıra tıklayın</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: REGIONAL ANALYTICS & DECOUPLING INSIGHTS -->
+        <section id="analytics" class="space-y-6 scroll-mt-20">
+            <div class="border-b border-slate-200 pb-4">
+                <div class="flex items-center space-x-2 text-indigo-600 font-bold text-sm tracking-wide uppercase">
+                    <i class="fa-solid fa-chart-column"></i>
+                    <span>IV. Bölgesel Analiz & Normatif Uyum Açığı</span>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-[#121417] mt-1">Söylem-Pratik Ayrışması ($\Delta_{gap}$) ve Coğrafi Kümeler</h2>
+                <p class="text-slate-600 mt-2 text-sm sm:text-base leading-relaxed">
+                    Askari'nin <i>Islamicity Index</i> bulgularıyla paralel olarak: Dini/ahlaki söylem düzeyi ile fiili hukukun üstünlüğü arasındaki makas ($\Delta_{gap}$), seküler hukuki tarafsızlık ($S_{sec}$) ve güç mesafesi ($D_{pdi}$) ile doğrudan ilişkilidir.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Chart 1: Regional Metric Bar Chart -->
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                    <h3 class="font-bold text-[#121417] text-base flex items-center">
+                        <i class="fa-solid fa-chart-bar text-indigo-600 mr-2"></i> Coğrafi Bölgelere Göre Ortalama Metrikler
+                    </h3>
+                    <p class="text-xs text-slate-500">Bölgelerin sekülerlik, güç mesafesi, fatalizm ve bilişsel kapasite kıyaslaması.</p>
+                    <div class="chart-container">
+                        <canvas id="regionalBarChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Chart 2: Delta_gap vs Secularism Correlation -->
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                    <h3 class="font-bold text-[#121417] text-base flex items-center">
+                        <i class="fa-solid fa-arrow-trend-down text-purple-600 mr-2"></i> Normatif Uyum Açığı ($\Delta_{gap}$) Dağılımı
+                    </h3>
+                    <p class="text-xs text-slate-500">En yüksek ve en düşük söylem-pratik ayrışmasına sahip ilk 10 ülke.</p>
+                    <div class="chart-container">
+                        <canvas id="deltaRankingChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: INSTITUTIONAL REFORM & POLICY SIMULATOR -->
+        <section id="simulator" class="space-y-6 scroll-mt-20">
+            <div class="border-b border-slate-200 pb-4">
+                <div class="flex items-center space-x-2 text-indigo-600 font-bold text-sm tracking-wide uppercase">
+                    <i class="fa-solid fa-sliders"></i>
+                    <span>V. Politika Laboratuvarı</span>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-[#121417] mt-1">İnteraktif Kurumsal Reform Simülatörü</h2>
+                <p class="text-slate-600 mt-2 text-sm sm:text-base leading-relaxed">
+                    Seçeceğiniz herhangi bir ülkenin Sekülerlik ($S_{sec}$), Güç Mesafesi ($D_{pdi}$) ve İnovasyon ($P_{\text{ent}}$) parametrelerini değiştirerek Bilişsel Kapasite ($CAP$), Kriz Yönetim Skoru ($PFC_{rat}$) ve Leviathan Statüsündeki anlık değişimi simüle edin.
+                </p>
+            </div>
+
+            <div class="bg-[#1E3A5F] text-white p-6 sm:p-8 rounded-3xl shadow-xl border border-slate-800 grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Controls Column -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div>
+                        <label class="block text-xs font-bold text-indigo-300 uppercase tracking-wider mb-2">Simüle Edilecek Ülkeyi Seçin</label>
+                        <select id="simCountrySelect" onchange="loadCountryToSimulator()" class="w-full px-4 py-3 bg-slate-800 border border-slate-700 text-white rounded-xl focus:ring-2 focus:ring-indigo-500 font-semibold outline-none">
+                            <!-- Populated via JS -->
+                        </select>
+                    </div>
+
+                    <!-- Slider 1: S_sec -->
+                    <div class="bg-slate-800/80 p-4 rounded-xl border border-slate-700/80 space-y-2">
+                        <div class="flex justify-between items-center text-sm font-semibold">
+                            <span class="text-amber-300"><i class="fa-solid fa-scale-balanced mr-1.5"></i> Seküler Hukuki Tarafsızlık ($S_{sec}$)</span>
+                            <span id="simVal_ssec" class="font-mono text-base font-bold bg-[#1E3A5F] px-2 py-0.5 rounded text-amber-400">0.00</span>
+                        </div>
+                        <input type="range" id="simSlider_ssec" min="0.05" max="0.98" step="0.01" oninput="runSimulation()" class="w-full accent-amber-400 cursor-pointer">
+                        <p class="text-[11px] text-slate-400">Hukuk ve eğitimin dogmalardan bağımsızlaştırılması reformu.</p>
+                    </div>
+
+                    <!-- Slider 2: D_pdi -->
+                    <div class="bg-slate-800/80 p-4 rounded-xl border border-slate-700/80 space-y-2">
+                        <div class="flex justify-between items-center text-sm font-semibold">
+                            <span class="text-red-300"><i class="fa-solid fa-sitemap mr-1.5"></i> Dikey Hiyerarşi & Biat ($D_{pdi}$)</span>
+                            <span id="simVal_dpdi" class="font-mono text-base font-bold bg-[#1E3A5F] px-2 py-0.5 rounded text-red-400">0.00</span>
+                        </div>
+                        <input type="range" id="simSlider_dpdi" min="0.10" max="1.00" step="0.01" oninput="runSimulation()" class="w-full accent-red-400 cursor-pointer">
+                        <p class="text-[11px] text-slate-400">Şeffaflık ve sivil denetim ile otoriter biat kültürünün azaltılması.</p>
+                    </div>
+
+                    <!-- Slider 3: Psi_ent -->
+                    <div class="bg-slate-800/80 p-4 rounded-xl border border-slate-700/80 space-y-2">
+                        <div class="flex justify-between items-center text-sm font-semibold">
+                            <span class="text-emerald-300"><i class="fa-solid fa-lightbulb mr-1.5"></i> Schumpeterian İnovasyon Skoru ($\Psi_{ent}$)</span>
+                            <span id="simVal_psient" class="font-mono text-base font-bold bg-[#1E3A5F] px-2 py-0.5 rounded text-emerald-400">0.00</span>
+                        </div>
+                        <input type="range" id="simSlider_psient" min="0.10" max="0.98" step="0.01" oninput="runSimulation()" class="w-full accent-emerald-400 cursor-pointer">
+                        <p class="text-[11px] text-slate-400">Rant yerine Ar-Ge ve yüksek teknoloji odaklı girişimcilik teşviki.</p>
+                    </div>
+                </div>
+
+                <!-- Simulation Output Column -->
+                <div class="lg:col-span-5 bg-slate-950 p-6 rounded-2xl border border-slate-800 flex flex-col justify-between space-y-6">
+                    <div>
+                        <div class="text-xs font-bold text-slate-400 uppercase tracking-widest border-b border-slate-800 pb-2">
+                            Simülasyon Sonuç Matrisi
+                        </div>
+
+                        <!-- Country Title -->
+                        <div class="mt-4">
+                            <h4 id="simResultCountry" class="text-2xl font-black text-white">Ülke Seçiniz</h4>
+                            <p id="simResultBaselineLeviathan" class="text-xs text-slate-400 mt-0.5">Mevcut Durum: -</p>
+                        </div>
+
+                        <!-- Results Comparison Grid -->
+                        <div class="grid grid-cols-2 gap-3 mt-6">
+                            <div class="bg-[#1E3A5F] p-3.5 rounded-xl border border-slate-800">
+                                <div class="text-[11px] font-bold text-slate-400">Mevcut CAP</div>
+                                <div id="simBaseCap" class="text-xl font-bold text-slate-300 mt-1">0.000</div>
+                                <div class="text-[11px] font-bold text-indigo-400 mt-3">Yeni CAP</div>
+                                <div id="simNewCap" class="text-2xl font-black text-indigo-300 mt-0.5">0.000</div>
+                            </div>
+
+                            <div class="bg-[#1E3A5F] p-3.5 rounded-xl border border-slate-800">
+                                <div class="text-[11px] font-bold text-slate-400">Mevcut PFC_rat</div>
+                                <div id="simBasePfc" class="text-xl font-bold text-slate-300 mt-1">0.000</div>
+                                <div class="text-[11px] font-bold text-blue-400 mt-3">Yeni PFC_rat</div>
+                                <div id="simNewPfc" class="text-2xl font-black text-blue-300 mt-0.5">0.000</div>
+                            </div>
+                        </div>
+
+                        <!-- Predicted Leviathan Shift Badge -->
+                        <div class="mt-6 p-4 rounded-xl bg-[#1E3A5F]/90 border border-slate-800 text-center space-y-1">
+                            <div class="text-xs text-slate-400 font-semibold uppercase">Tahmin Edilen Yeni Leviathan Statüsü</div>
+                            <div id="simNewLeviathanBadge" class="text-lg font-extrabold text-emerald-400">
+                                Prangalı Leviathan
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reset Button -->
+                    <button onclick="resetSimulation()" class="w-full py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl font-semibold text-xs transition">
+                        <i class="fa-solid fa-rotate-left mr-1.5"></i> Varsayılan Değerlere Sıfırla
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#1E3A5F] text-slate-400 border-t border-slate-800 py-8 px-4 sm:px-6 lg:px-8 mt-16 text-xs">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <div>
+                <p class="font-bold text-slate-200">Küresel Kurumsal İktisat ve Yönetişim Atlası (1926–2026)</p>
+                <p class="mt-1">Akademik Literatür Derlemesi: Acemoğlu, Robinson, Barro, McCleary, Askari & Hofstede Metodolojisi.</p>
+            </div>
+            <div class="flex space-x-4">
+                <span class="hover:text-slate-200 transition">Veri Seti: V-Dem & World Bank WGI</span>
+                <span>•</span>
+                <span class="hover:text-slate-200 transition">Islamicity Index</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- COUNTRY FORENSIC DETAIL MODAL -->
+    <div id="countryModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-3xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative my-8 max-h-[90vh] overflow-y-auto custom-scrollbar">
+            <!-- Close Button -->
+            <button onclick="closeModal()" class="absolute top-5 right-5 w-9 h-9 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-full flex items-center justify-center font-bold transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- Header -->
+            <div class="flex items-center space-x-3 border-b border-slate-100 pb-4">
+                <span id="modalIsoBadge" class="px-3 py-1 bg-indigo-600 text-white font-extrabold rounded-lg text-sm">TR</span>
+                <div>
+                    <h3 id="modalCountryName" class="text-2xl font-black text-[#121417]">Türkiye</h3>
+                    <span id="modalLeviathanBadge" class="inline-block mt-0.5 text-xs font-bold text-amber-700 bg-amber-100 px-2.5 py-0.5 rounded-full">Kâğıttan / Despotik Melezi</span>
+                </div>
+            </div>
+
+            <!-- Modal Content Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                <!-- Radar Chart Container -->
+                <div class="flex flex-col items-center justify-center bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                    <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Kurumsal Profil Radarı</h4>
+                    <div class="radar-container">
+                        <canvas id="modalRadarChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Textual & Quantitative Breakdown -->
+                <div class="space-y-4 text-xs sm:text-sm">
+                    <div class="bg-indigo-50/60 p-3.5 rounded-xl border border-indigo-100 space-y-1">
+                        <div class="font-bold text-indigo-900">Siyasi ve Ekonomik Kurum Yapısı</div>
+                        <p id="modalInstSummary" class="text-indigo-800 leading-relaxed">Extractive / Hybrid Siyasi, Extractive Ekonomik kurum yapısı.</p>
+                    </div>
+
+                    <div class="space-y-2">
+                        <div class="flex justify-between border-b border-slate-100 py-1.5">
+                            <span class="text-slate-500">Seküler Hukuki Tarafsızlık ($S_{sec}$):</span>
+                            <span id="modalSsec" class="font-bold text-[#121417]">0.38</span>
+                        </div>
+                        <div class="flex justify-between border-b border-slate-100 py-1.5">
+                            <span class="text-slate-500">Dikey Hiyerarşi ($D_{pdi}$):</span>
+                            <span id="modalDpdi" class="font-bold text-[#121417]">0.66</span>
+                        </div>
+                        <div class="flex justify-between border-b border-slate-100 py-1.5">
+                            <span class="text-slate-500">Fatalizm Skoru ($\Phi_{fat}$):</span>
+                            <span id="modalPhifat" class="font-bold text-[#121417]">0.68</span>
+                        </div>
+                        <div class="flex justify-between border-b border-slate-100 py-1.5">
+                            <span class="text-slate-500">Schumpeterian Girişimcilik ($\Psi_{ent}$):</span>
+                            <span id="modalPsient" class="font-bold text-[#121417]">0.42</span>
+                        </div>
+                        <div class="flex justify-between border-b border-slate-100 py-1.5">
+                            <span class="text-slate-500 font-semibold text-purple-700">Normatif Uyum Açığı ($\Delta_{gap}$):</span>
+                            <span id="modalDeltagap" class="font-bold text-purple-800">0.72</span>
+                        </div>
+                        <div class="flex justify-between border-b border-slate-100 py-1.5 bg-slate-50 px-2 rounded">
+                            <span class="font-bold text-indigo-900">Bilişsel Kapasite ($CAP$):</span>
+                            <span id="modalCap" class="font-bold text-indigo-700">0.280</span>
+                        </div>
+                        <div class="flex justify-between border-b border-slate-100 py-1.5 bg-slate-50 px-2 rounded">
+                            <span class="font-bold text-blue-900">Kriz Yönetim Tavanı ($PFC_{rat}$):</span>
+                            <span id="modalPfc" class="font-bold text-blue-700">0.591</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-amber-50/80 p-3.5 rounded-xl border border-amber-200 space-y-1">
+                        <div class="font-bold text-amber-900 flex items-center">
+                            <i class="fa-solid fa-triangle-exclamation mr-1.5"></i> Tarihsel Kriz Rejimi Nitel Otopsisi
+                        </div>
+                        <p id="modalCrisisNote" class="text-amber-800 leading-relaxed">
+                            Enflasyonik Volatilite & Popülist Çevrim krizleri baskındır.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC & CHART DATA -->
+    <script>
+        // MASTER DATASET: 46 Sovereign Nations (1926-2026)
+        const countryData = [
+            {"iso2": "TR", "name": "Türkiye", "region": "Asia", "political": "Extractive / Hybrid", "economic": "Extractive", "leviathan": "Paper / Despotic Hybrid", "s_sec": 0.38, "d_pdi": 0.66, "phi_fat": 0.68, "psi_ent": 0.42, "delta_gap": 0.72, "cap": 0.280, "pfc_rat": 0.591, "crisis": "Enflasyonik Volatilite & Popülist Çevrim"},
+            {"iso2": "CN", "name": "Çin", "region": "Asia", "political": "Extractive (Authoritarian)", "economic": "Inclusive-Extractive Hybrid", "leviathan": "Despotic Leviathan", "s_sec": 0.85, "d_pdi": 0.80, "phi_fat": 0.45, "psi_ent": 0.82, "delta_gap": 0.58, "cap": 0.484, "pfc_rat": 0.880, "crisis": "Bürokratik-Merkezi Komuta Kriz Rejimi"},
+            {"iso2": "JP", "name": "Japonya", "region": "Asia", "political": "Inclusive", "economic": "Inclusive", "leviathan": "Shackled Leviathan", "s_sec": 0.92, "d_pdi": 0.54, "phi_fat": 0.25, "psi_ent": 0.86, "delta_gap": 0.12, "cap": 0.618, "pfc_rat": 0.957, "crisis": "Rasyonel-Teknokratik Likidite Yönetimi"},
+            {"iso2": "KR", "name": "Güney Kore", "region": "Asia", "political": "Inclusive", "economic": "Inclusive", "leviathan": "Shackled Leviathan", "s_sec": 0.88, "d_pdi": 0.60, "phi_fat": 0.28, "psi_ent": 0.90, "delta_gap": 0.18, "cap": 0.581, "pfc_rat": 0.928, "crisis": "Yüksek Teknoloji & İhracat Odaklı Uyum"},
+            {"iso2": "RU", "name": "Rusya", "region": "Asia", "political": "Extractive", "economic": "Extractive", "leviathan": "Despotic Leviathan", "s_sec": 0.52, "d_pdi": 0.93, "phi_fat": 0.62, "psi_ent": 0.48, "delta_gap": 0.75, "cap": 0.327, "pfc_rat": 0.554, "crisis": "Oligark-Devlet Kapitalizmi & Savaş Ekonomisi"},
+            {"iso2": "IN", "name": "Hindistan", "region": "Asia", "political": "Inclusive-Extractive Hybrid", "economic": "Extractive-Inclusive Hybrid", "leviathan": "Paper / Despotic Hybrid", "s_sec": 0.55, "d_pdi": 0.77, "phi_fat": 0.70, "psi_ent": 0.58, "delta_gap": 0.65, "cap": 0.291, "pfc_rat": 0.654, "crisis": "Bürokratik Red-Tape & Sosyo-Dinsel Polarizasyon"},
+            {"iso2": "IL", "name": "İsrail", "region": "Asia", "political": "Inclusive (Contested)", "economic": "Inclusive", "leviathan": "Shackled / Security Leviathan", "s_sec": 0.62, "d_pdi": 0.13, "phi_fat": 0.32, "psi_ent": 0.92, "delta_gap": 0.35, "cap": 0.676, "pfc_rat": 0.951, "crisis": "Güvenlik Odaklı Mobilizasyon & Ar-Ge Tavanı"},
+            {"iso2": "TH", "name": "Tayland", "region": "Asia", "political": "Extractive", "economic": "Extractive-Inclusive Hybrid", "leviathan": "Despotic / Paper Hybrid", "s_sec": 0.45, "d_pdi": 0.64, "phi_fat": 0.60, "psi_ent": 0.48, "delta_gap": 0.62, "cap": 0.281, "pfc_rat": 0.648, "crisis": "Monarşik-Askeri Vesayet & Darbe Çevrimi"},
+            {"iso2": "MY", "name": "Malezya", "region": "Asia", "political": "Inclusive-Extractive Hybrid", "economic": "Inclusive-Extractive Hybrid", "leviathan": "Shackled / Despotic Hybrid", "s_sec": 0.40, "d_pdi": 1.00, "phi_fat": 0.55, "psi_ent": 0.62, "delta_gap": 0.52, "cap": 0.273, "pfc_rat": 0.400, "crisis": "Etno-Dinsel Kayırmacılık & Rant Dağıtımı"},
+            {"iso2": "ID", "name": "Endonezya", "region": "Asia", "political": "Inclusive-Extractive Hybrid", "economic": "Extractive-Inclusive Hybrid", "leviathan": "Paper / Shackled Hybrid", "s_sec": 0.42, "d_pdi": 0.78, "phi_fat": 0.68, "psi_ent": 0.45, "delta_gap": 0.64, "cap": 0.224, "pfc_rat": 0.548, "crisis": "Klientalist Demokrasi & Doğal Kaynak Rantı"},
+            {"iso2": "PH", "name": "Filipinler", "region": "Asia", "political": "Extractive", "economic": "Extractive", "leviathan": "Paper Leviathan", "s_sec": 0.48, "d_pdi": 0.94, "phi_fat": 0.72, "psi_ent": 0.40, "delta_gap": 0.68, "cap": 0.195, "pfc_rat": 0.511, "crisis": "Hanedan Siyaseti & Popülist Volatilite"},
+            {"iso2": "SG", "name": "Singapur", "region": "Asia", "political": "Inclusive-Authoritarian Hybrid", "economic": "Highly Inclusive", "leviathan": "Shackled / Meritocratic Despotic", "s_sec": 0.88, "d_pdi": 0.74, "phi_fat": 0.20, "psi_ent": 0.94, "delta_gap": 0.08, "cap": 0.546, "pfc_rat": 0.911, "crisis": "Meritokratik-Teknokratik Kriz İdaresi"},
+            {"iso2": "DE", "name": "Almanya", "region": "Europe", "political": "Inclusive", "economic": "Inclusive", "leviathan": "Shackled Leviathan", "s_sec": 0.92, "d_pdi": 0.35, "phi_fat": 0.18, "psi_ent": 0.88, "delta_gap": 0.10, "cap": 0.671, "pfc_rat": 0.972, "crisis": "Kurumsal Denge & Sanayi Disiplini"},
+            {"iso2": "GB", "name": "Birleşik Krallık", "region": "Europe", "political": "Inclusive", "economic": "Inclusive", "leviathan": "Shackled Leviathan", "s_sec": 0.90, "d_pdi": 0.35, "phi_fat": 0.20, "psi_ent": 0.86, "delta_gap": 0.12, "cap": 0.656, "pfc_rat": 0.965, "crisis": "Finansal Esneklik & Hukuki Dayanıklılık"},
+            {"iso2": "FR", "name": "Fransa", "region": "Europe", "political": "Inclusive", "economic": "Inclusive", "leviathan": "Shackled / Centralized Leviathan", "s_sec": 0.95, "d_pdi": 0.68, "phi_fat": 0.28, "psi_ent": 0.82, "delta_gap": 0.15, "cap": 0.528, "pfc_rat": 0.966, "crisis": "Devletçi-Bürokratik Müdahale & Sivil Direnç"},
+            {"iso2": "NL", "name": "Hollanda", "region": "Europe", "political": "Inclusive", "economic": "Inclusive", "leviathan": "Shackled Leviathan", "s_sec": 0.94, "d_pdi": 0.38, "phi_fat": 0.15, "psi_ent": 0.90, "delta_gap": 0.06, "cap": 0.661, "pfc_rat": 0.977, "crisis": "Konsensüs Yönetimi & Ticari Uyum"},
+            {"iso2": "CH", "name": "İsviçre", "region": "Europe", "political": "Inclusive", "economic": "Inclusive", "leviathan": "Shackled Leviathan", "s_sec": 0.93, "d_pdi": 0.34, "phi_fat": 0.12, "psi_ent": 0.96, "delta_gap": 0.04, "cap": 0.660, "pfc_rat": 0.976, "crisis": "Doğrudan Demokrasi & İstikrarlı Sermaye"},
+            {"iso2": "SE", "name": "İsveç", "region": "Europe", "political": "Inclusive", "economic": "Inclusive", "leviathan": "Shackled Leviathan", "s_sec": 0.96, "d_pdi": 0.31, "phi_fat": 0.10, "psi_ent": 0.92, "delta_gap": 0.05, "cap": 0.693, "pfc_rat": 0.988, "crisis": "Sosyal Demokrat Kurumsal Tamamlayıcılık"},
+            {"iso2": "NO", "name": "Norveç", "region": "Europe", "political": "Inclusive", "economic": "Inclusive", "leviathan": "Shackled Leviathan", "s_sec": 0.95, "d_pdi": 0.31, "phi_fat": 0.12, "psi_ent": 0.88, "delta_gap": 0.05, "cap": 0.688, "pfc_rat": 0.985, "crisis": "Varlık Fonu Şeffaflığı & Şok Emilimi"},
+            {"iso2": "IT", "name": "İtalya", "region": "Europe", "political": "Inclusive", "economic": "Inclusive-Extractive Hybrid", "leviathan": "Shackled / Paper Hybrid", "s_sec": 0.80, "d_pdi": 0.50, "phi_fat": 0.38, "psi_ent": 0.68, "delta_gap": 0.32, "cap": 0.519, "pfc_rat": 0.900, "crisis": "Bürokratik Atalet & Bölgesel İki Vitesli Yapı"},
+            {"iso2": "ES", "name": "İspanya", "region": "Europe", "political": "Inclusive", "economic": "Inclusive", "leviathan": "Shackled Leviathan", "s_sec": 0.82, "d_pdi": 0.57, "phi_fat": 0.35, "psi_ent": 0.65, "delta_gap": 0.28, "cap": 0.487, "pfc_rat": 0.897, "crisis": "Mali Katılık & Merkez-Çevre Gerilimi"},
+            {"iso2": "US", "name": "ABD", "region": "Americas", "political": "Inclusive (Polarized)", "economic": "Inclusive", "leviathan": "Shackled Leviathan", "s_sec": 0.78, "d_pdi": 0.40, "phi_fat": 0.28, "psi_ent": 0.95, "delta_gap": 0.25, "cap": 0.612, "pfc_rat": 0.912, "crisis": "Piyasa Odaklı Yıkıcı İnovasyon & Siyasi Kutuplaşma"},
+            {"iso2": "BR", "name": "Brezilya", "region": "Americas", "political": "Inclusive-Extractive Hybrid", "economic": "Extractive-Inclusive Hybrid", "leviathan": "Paper / Shackled Hybrid", "s_sec": 0.68, "d_pdi": 0.69, "phi_fat": 0.58, "psi_ent": 0.50, "delta_gap": 0.58, "cap": 0.334, "pfc_rat": 0.779, "crisis": "Fiskal Volatilite & Popülist Çevrim"},
+            {"iso2": "MX", "name": "Meksika", "region": "Americas", "political": "Extractive-Inclusive Hybrid", "economic": "Extractive", "leviathan": "Paper Leviathan", "s_sec": 0.65, "d_pdi": 0.81, "phi_fat": 0.62, "psi_ent": 0.48, "delta_gap": 0.65, "cap": 0.289, "pfc_rat": 0.717, "crisis": "Kartel Şiddeti & Patronaj Ağları"},
+            {"iso2": "AR", "name": "Arjantin", "region": "Americas", "political": "Extractive-Inclusive Hybrid", "economic": "Extractive", "leviathan": "Paper Leviathan", "s_sec": 0.72, "d_pdi": 0.49, "phi_fat": 0.52, "psi_ent": 0.52, "delta_gap": 0.55, "cap": 0.403, "pfc_rat": 0.862, "crisis": "Kronik Hiperenflasyon & Peronist Popülizm"},
+            {"iso2": "CL", "name": "Şili", "region": "Americas", "political": "Inclusive", "economic": "Inclusive", "leviathan": "Shackled Leviathan", "s_sec": 0.80, "d_pdi": 0.63, "phi_fat": 0.40, "psi_ent": 0.65, "delta_gap": 0.25, "cap": 0.409, "pfc_rat": 0.874, "crisis": "Makroekonomik Çapa & Sosyal Eşitsizlik Testi"},
+            {"iso2": "CO", "name": "Kolombiya", "region": "Americas", "political": "Extractive-Inclusive Hybrid", "economic": "Extractive", "leviathan": "Paper Leviathan", "s_sec": 0.65, "d_pdi": 0.67, "phi_fat": 0.65, "psi_ent": 0.45, "delta_gap": 0.60, "cap": 0.305, "pfc_rat": 0.765, "crisis": "Kayıtdışı Ekonomi & İç Çatışma Mirası"},
+            {"iso2": "PE", "name": "Peru", "region": "Americas", "political": "Extractive", "economic": "Extractive-Inclusive Hybrid", "leviathan": "Paper Leviathan", "s_sec": 0.68, "d_pdi": 0.64, "phi_fat": 0.60, "psi_ent": 0.42, "delta_gap": 0.62, "cap": 0.304, "pfc_rat": 0.795, "crisis": "Sürekli Başkanlık Krizleri & Yönetilebilirlik"},
+            {"iso2": "PL", "name": "Polonya", "region": "EasternEurope", "political": "Inclusive (Contested)", "economic": "Inclusive", "leviathan": "Shackled Leviathan", "s_sec": 0.62, "d_pdi": 0.68, "phi_fat": 0.42, "psi_ent": 0.68, "delta_gap": 0.35, "cap": 0.432, "pfc_rat": 0.742, "crisis": "AB Entegrasyonu & Muhafazakar Gerilim"},
+            {"iso2": "CZ", "name": "Çekya", "region": "EasternEurope", "political": "Inclusive", "economic": "Inclusive", "leviathan": "Shackled Leviathan", "s_sec": 0.90, "d_pdi": 0.57, "phi_fat": 0.30, "psi_ent": 0.74, "delta_gap": 0.15, "cap": 0.533, "pfc_rat": 0.943, "crisis": "Sanayi Tabanlı Yüksek İhracat Dayanıklılığı"},
+            {"iso2": "HU", "name": "Macaristan", "region": "EasternEurope", "political": "Extractive (Competitive Auth)", "economic": "Extractive-Inclusive Hybrid", "leviathan": "Despotic / Paper Hybrid", "s_sec": 0.58, "d_pdi": 0.46, "phi_fat": 0.48, "psi_ent": 0.62, "delta_gap": 0.50, "cap": 0.474, "pfc_rat": 0.807, "crisis": "İlliberal Oligarşi & AB Fon Bağımlılığı"},
+            {"iso2": "RO", "name": "Romanya", "region": "EasternEurope", "political": "Inclusive-Extractive Hybrid", "economic": "Inclusive-Extractive Hybrid", "leviathan": "Paper / Shackled Hybrid", "s_sec": 0.55, "d_pdi": 0.90, "phi_fat": 0.58, "psi_ent": 0.55, "delta_gap": 0.52, "cap": 0.293, "pfc_rat": 0.595, "crisis": "Yolsuzluk Mücadelesi & Beyin Göçü"},
+            {"iso2": "SA", "name": "Suudi Arabistan", "region": "MENA", "political": "Extractive", "economic": "Extractive (Reforming)", "leviathan": "Despotic Leviathan", "s_sec": 0.12, "d_pdi": 0.95, "phi_fat": 0.78, "psi_ent": 0.55, "delta_gap": 0.70, "cap": 0.220, "pfc_rat": 0.164, "crisis": "Petrol Rantı & Tepeden İnme Modernleşme"},
+            {"iso2": "AE", "name": "BAE", "region": "MENA", "political": "Extractive", "economic": "Inclusive-Extractive Hybrid", "leviathan": "Despotic Meritocracy", "s_sec": 0.25, "d_pdi": 0.90, "phi_fat": 0.65, "psi_ent": 0.75, "delta_gap": 0.45, "cap": 0.294, "pfc_rat": 0.325, "crisis": "Sermaye Mıknatısı & Otokratik Finans Hub'ı"},
+            {"iso2": "EG", "name": "Mısır", "region": "MENA", "political": "Extractive", "economic": "Extractive", "leviathan": "Despotic / Paper Hybrid", "s_sec": 0.20, "d_pdi": 0.70, "phi_fat": 0.85, "psi_ent": 0.32, "delta_gap": 0.82, "cap": 0.192, "pfc_rat": 0.440, "crisis": "Askeri-İktisadi Hegemonya & Devalüasyon"},
+            {"iso2": "ZA", "name": "Güney Afrika", "region": "MENA", "political": "Inclusive (Declining)", "economic": "Extractive-Inclusive Hybrid", "leviathan": "Paper Leviathan", "s_sec": 0.82, "d_pdi": 0.49, "phi_fat": 0.55, "psi_ent": 0.52, "delta_gap": 0.58, "cap": 0.377, "pfc_rat": 0.912, "crisis": "Altyapı Çöküşü & Devletin Yağmalanması"},
+            {"iso2": "QA", "name": "Katar", "region": "MENA", "political": "Extractive", "economic": "Extractive (High Rent)", "leviathan": "Despotic Rentier", "s_sec": 0.15, "d_pdi": 0.95, "phi_fat": 0.75, "psi_ent": 0.58, "delta_gap": 0.62, "cap": 0.251, "pfc_rat": 0.193, "crisis": "Gaz Rantı Bağımlılığı & Jeopolitik Şoklar"},
+            {"iso2": "KW", "name": "Kuveyt", "region": "MENA", "political": "Extractive", "economic": "Extractive", "leviathan": "Paper / Despotic Hybrid", "s_sec": 0.18, "d_pdi": 0.90, "phi_fat": 0.72, "psi_ent": 0.42, "delta_gap": 0.65, "cap": 0.209, "pfc_rat": 0.262, "crisis": "Parlamento-Saray Kilitlenmesi & Rant İsrafı"},
+            {"iso2": "VN", "name": "Vietnam", "region": "Asia", "political": "Extractive", "economic": "Inclusive-Extractive Hybrid", "leviathan": "Despotic Leviathan", "s_sec": 0.82, "d_pdi": 0.70, "phi_fat": 0.45, "psi_ent": 0.65, "delta_gap": 0.52, "cap": 0.425, "pfc_rat": 0.874, "crisis": "İhracat Odaklı Üretim & Tek Parti Disiplini"},
+            {"iso2": "PK", "name": "Pakistan", "region": "Asia", "political": "Extractive", "economic": "Extractive", "leviathan": "Paper Leviathan", "s_sec": 0.15, "d_pdi": 0.55, "phi_fat": 0.88, "psi_ent": 0.30, "delta_gap": 0.85, "cap": 0.180, "pfc_rat": 0.532, "crisis": "Askeri Vesayet & Borç-IMF Kısır Döngüsü"},
+            {"iso2": "BD", "name": "Bangladeş", "region": "Asia", "political": "Extractive", "economic": "Extractive", "leviathan": "Paper / Despotic Hybrid", "s_sec": 0.32, "d_pdi": 0.80, "phi_fat": 0.80, "psi_ent": 0.38, "delta_gap": 0.78, "cap": 0.180, "pfc_rat": 0.456, "crisis": "Tekstil Tekilliği & Siyasi Türbülans"},
+            {"iso2": "NG", "name": "Nijerya", "region": "MENA", "political": "Extractive", "economic": "Extractive", "leviathan": "Absent / Paper Leviathan", "s_sec": 0.35, "d_pdi": 0.77, "phi_fat": 0.82, "psi_ent": 0.45, "delta_gap": 0.82, "cap": 0.176, "pfc_rat": 0.499, "crisis": "Petrol Hırsızlığı & Güvenlik Vakumu"},
+            {"iso2": "KZ", "name": "Kazakistan", "region": "Asia", "political": "Extractive", "economic": "Extractive", "leviathan": "Despotic Leviathan", "s_sec": 0.65, "d_pdi": 0.88, "phi_fat": 0.58, "psi_ent": 0.48, "delta_gap": 0.60, "cap": 0.309, "pfc_rat": 0.692, "crisis": "Kaynak Laneti & Kleptokratik Aile Rantı"},
+            {"iso2": "UA", "name": "Ukrayna", "region": "EasternEurope", "political": "Inclusive (In Transition)", "economic": "Extractive-Inclusive Hybrid", "leviathan": "Paper / Mobilized Hybrid", "s_sec": 0.72, "d_pdi": 0.92, "phi_fat": 0.52, "psi_ent": 0.58, "delta_gap": 0.55, "cap": 0.350, "pfc_rat": 0.742, "crisis": "Varoluşsal Savaş Ekonomisi & Oligark Reformu"},
+            {"iso2": "GR", "name": "Yunanistan", "region": "Europe", "political": "Inclusive", "economic": "Inclusive-Extractive Hybrid", "leviathan": "Shackled / Paper Hybrid", "s_sec": 0.68, "d_pdi": 0.60, "phi_fat": 0.48, "psi_ent": 0.58, "delta_gap": 0.42, "cap": 0.418, "pfc_rat": 0.808, "crisis": "Borç Krizi Sonrası Kurumsal Tahkimat"},
+            {"iso2": "PT", "name": "Portekiz", "region": "Europe", "political": "Inclusive", "economic": "Inclusive", "leviathan": "Shackled Leviathan", "s_sec": 0.82, "d_pdi": 0.63, "phi_fat": 0.38, "psi_ent": 0.68, "delta_gap": 0.22, "cap": 0.473, "pfc_rat": 0.887, "crisis": "Mali Uyum & Turizm-Hizmet Dönüşümü"}
+        ];
+
+        // Global Chart References
+        let scatterChartInstance = null;
+        let regionalChartInstance = null;
+        let deltaChartInstance = null;
+        let modalRadarInstance = null;
+
+        // On DOM Loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            populateTable(countryData);
+            populateSimulatorDropdown();
+            initScatterChart(countryData);
+            initRegionalBarChart();
+            initDeltaRankingChart();
+            loadCountryToSimulator();
+        });
+
+        // Navigation Scroll Helper
+        function scrollToSection(id) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // --- SECTION 2: SCATTER CHART (LEVIATHAN MATRIX) ---
+        function getLeviathanCategoryColor(type) {
+            if (type.includes("Shackled")) return "#10B981"; // Emerald
+            if (type.includes("Despotic")) return "#EF4444"; // Red
+            return "#F59E0B"; // Amber for Paper / Absent / Hybrid
+        }
+
+        function initScatterChart(dataList) {
+            const ctx = document.getElementById('scatterChart').getContext('2d');
+
+            const datasets = dataList.map(item => ({
+                label: `${item.name} (${item.iso2})`,
+                data: [{ x: item.cap, y: item.pfc_rat, item: item }],
+                backgroundColor: getLeviathanCategoryColor(item.leviathan),
+                borderColor: '#121417',
+                borderWidth: 1,
+                pointRadius: 6,
+                pointHoverRadius: 9
+            }));
+
+            if (scatterChartInstance) scatterChartInstance.destroy();
+
+            scatterChartInstance = new Chart(ctx, {
+                type: 'scatter',
+                data: { datasets },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const raw = context.raw.item;
+                                    return [
+                                        `${raw.name} (${raw.iso2})`,
+                                        `Leviathan: ${raw.leviathan}`,
+                                        `CAP: ${raw.cap.toFixed(3)}, PFC_rat: ${raw.pfc_rat.toFixed(3)}`,
+                                        `S_sec: ${raw.s_sec}, D_pdi: ${raw.d_pdi}`
+                                    ];
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            title: { display: true, text: 'Bilişsel ve Kurumsal Kapasite (CAP)', font: { weight: 'bold' } },
+                            min: 0.10,
+                            max: 0.75,
+                            grid: { color: '#E2E8F0' }
+                        },
+                        y: {
+                            title: { display: true, text: 'Rasyonel Kriz Yönetimi (PFC_rat)', font: { weight: 'bold' } },
+                            min: 0.10,
+                            max: 1.02,
+                            grid: { color: '#E2E8F0' }
+                        }
+                    },
+                    onClick: (evt, activeElements) => {
+                        if (activeElements.length > 0) {
+                            const index = activeElements[0].datasetIndex;
+                            const country = scatterChartInstance.data.datasets[index].data[0].item;
+                            openModal(country.iso2);
+                        }
+                    }
+                }
+            });
+        }
+
+        function filterScatter(type) {
+            // Button Styles
+            document.getElementById('btn-scat-all').className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 text-slate-700";
+            document.getElementById('btn-scat-shackled').className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 text-slate-700";
+            document.getElementById('btn-scat-despotic').className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 text-slate-700";
+            document.getElementById('btn-scat-paper').className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 text-slate-700";
+
+            let filtered = countryData;
+            if (type === 'Shackled') {
+                filtered = countryData.filter(d => d.leviathan.includes('Shackled'));
+                document.getElementById('btn-scat-shackled').className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white shadow-sm";
+            } else if (type === 'Despotic') {
+                filtered = countryData.filter(d => d.leviathan.includes('Despotic'));
+                document.getElementById('btn-scat-despotic').className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-600 text-white shadow-sm";
+            } else if (type === 'Paper') {
+                filtered = countryData.filter(d => d.leviathan.includes('Paper') || d.leviathan.includes('Absent'));
+                document.getElementById('btn-scat-paper').className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-600 text-white shadow-sm";
+            } else {
+                document.getElementById('btn-scat-all').className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm";
+            }
+
+            initScatterChart(filtered);
+        }
+
+        // --- SECTION 3: DATA TABLE LOGIC ---
+        function populateTable(dataList) {
+            const tbody = document.getElementById('countryTableBody');
+            tbody.innerHTML = '';
+
+            dataList.forEach(c => {
+                let levBadgeClass = "bg-amber-100 text-amber-800";
+                if (c.leviathan.includes('Shackled')) levBadgeClass = "bg-emerald-100 text-emerald-800";
+                if (c.leviathan.includes('Despotic')) levBadgeClass = "bg-red-100 text-red-800";
+
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-50 transition cursor-pointer border-b border-slate-100";
+                tr.onclick = () => openModal(c.iso2);
+
+                tr.innerHTML = `
+                    <td class="py-3 px-4 font-bold text-[#121417]">${c.iso2}</td>
+                    <td class="py-3 px-4 font-bold text-indigo-900">${c.name}</td>
+                    <td class="py-3 px-4">
+                        <span class="inline-block text-[11px] font-extrabold px-2 py-0.5 rounded-full ${levBadgeClass}">${c.leviathan}</span>
+                    </td>
+                    <td class="py-3 px-4 text-center font-mono">${c.s_sec.toFixed(2)}</td>
+                    <td class="py-3 px-4 text-center font-mono">${c.d_pdi.toFixed(2)}</td>
+                    <td class="py-3 px-4 text-center font-mono">${c.phi_fat.toFixed(2)}</td>
+                    <td class="py-3 px-4 text-center font-mono">${c.psi_ent.toFixed(2)}</td>
+                    <td class="py-3 px-4 text-center font-mono font-bold ${c.delta_gap > 0.60 ? 'text-purple-700' : 'text-slate-600'}">${c.delta_gap.toFixed(2)}</td>
+                    <td class="py-3 px-4 text-center font-mono font-extrabold text-indigo-700 bg-indigo-50/50">${c.cap.toFixed(3)}</td>
+                    <td class="py-3 px-4 text-center font-mono font-extrabold text-blue-700 bg-blue-50/50">${c.pfc_rat.toFixed(3)}</td>
+                    <td class="py-3 px-4 text-center text-slate-400 hover:text-indigo-600">
+                        <i class="fa-solid fa-circle-chevron-right text-base"></i>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            document.getElementById('rowCountText').innerText = `${countryData.length} ülkeden ${dataList.length} gösteriliyor`;
+        }
+
+        function applyTableFilters() {
+            const search = document.getElementById('searchInput').value.toLowerCase();
+            const region = document.getElementById('regionFilter').value;
+            const leviathan = document.getElementById('leviathanFilter').value;
+            const sortBy = document.getElementById('sortBy').value;
+
+            let result = countryData.filter(c => {
+                const matchesSearch = c.name.toLowerCase().includes(search) || c.iso2.toLowerCase().includes(search);
+                const matchesRegion = (region === 'all') || (c.region === region);
+                let matchesLeviathan = true;
+                if (leviathan === 'Shackled') matchesLeviathan = c.leviathan.includes('Shackled');
+                if (leviathan === 'Despotic') matchesLeviathan = c.leviathan.includes('Despotic');
+                if (leviathan === 'Paper') matchesLeviathan = c.leviathan.includes('Paper') || c.leviathan.includes('Absent');
+
+                return matchesSearch && matchesRegion && matchesLeviathan;
+            });
+
+            // Sorting
+            if (sortBy === 'cap_desc') result.sort((a, b) => b.cap - a.cap);
+            if (sortBy === 'cap_asc') result.sort((a, b) => a.cap - b.cap);
+            if (sortBy === 'pfc_desc') result.sort((a, b) => b.pfc_rat - a.pfc_rat);
+            if (sortBy === 'delta_desc') result.sort((a, b) => b.delta_gap - a.delta_gap);
+            if (sortBy === 'ssec_desc') result.sort((a, b) => b.s_sec - a.s_sec);
+            if (sortBy === 'name_asc') result.sort((a, b) => a.name.localeCompare(b.name, 'tr'));
+
+            populateTable(result);
+        }
+
+        // --- SECTION 4: REGIONAL & DELTA CHARTS ---
+        function initRegionalBarChart() {
+            const ctx = document.getElementById('regionalBarChart').getContext('2d');
+
+            const regions = ["Europe", "Asia", "Americas", "MENA", "EasternEurope"];
+            const regionNames = ["Batı Avrupa", "Asya-Pasifik", "Amerika", "Orta Doğu & Af.", "Doğu Avrupa"];
+
+            const avgSsec = regions.map(r => {
+                const sub = countryData.filter(c => c.region === r);
+                return sub.reduce((acc, v) => acc + v.s_sec, 0) / sub.length;
+            });
+
+            const avgDpdi = regions.map(r => {
+                const sub = countryData.filter(c => c.region === r);
+                return sub.reduce((acc, v) => acc + v.d_pdi, 0) / sub.length;
+            });
+
+            const avgCap = regions.map(r => {
+                const sub = countryData.filter(c => c.region === r);
+                return sub.reduce((acc, v) => acc + v.cap, 0) / sub.length;
+            });
+
+            regionalChartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: regionNames,
+                    datasets: [
+                        { label: 'S_sec (Sekülerlik)', data: avgSsec, backgroundColor: '#3B82F6' },
+                        { label: 'D_pdi (Hiyerarşi)', data: avgDpdi, backgroundColor: '#EF4444' },
+                        { label: 'CAP (Bilişsel Kap.)', data: avgCap, backgroundColor: '#10B981' }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } }
+                    },
+                    scales: {
+                        y: { min: 0, max: 1.0, grid: { color: '#E2E8F0' } }
+                    }
+                }
+            });
+        }
+
+        function initDeltaRankingChart() {
+            const ctx = document.getElementById('deltaRankingChart').getContext('2d');
+
+            // Top 5 Highest Delta_gap vs Top 5 Lowest Delta_gap
+            const sorted = [...countryData].sort((a, b) => b.delta_gap - a.delta_gap);
+            const top5 = sorted.slice(0, 5);
+            const bottom5 = sorted.slice(-5).reverse();
+            const combined = [...top5, ...bottom5];
+
+            deltaChartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: combined.map(c => c.name),
+                    datasets: [{
+                        label: 'Delta_gap (Söylem-Pratik Açığı)',
+                        data: combined.map(c => c.delta_gap),
+                        backgroundColor: combined.map(c => c.delta_gap > 0.50 ? '#8B5CF6' : '#10B981'),
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: 'y',
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: (ctx) => `Normatif Uyum Açığı (Delta_gap): ${ctx.raw}`
+                            }
+                        }
+                    },
+                    scales: {
+                        x: { min: 0, max: 1.0, grid: { color: '#E2E8F0' } }
+                    }
+                }
+            });
+        }
+
+        // --- SECTION 5: INSTITUTIONAL REFORM SIMULATOR ---
+        function populateSimulatorDropdown() {
+            const select = document.getElementById('simCountrySelect');
+            select.innerHTML = '';
+            countryData.forEach(c => {
+                const opt = document.createElement('option');
+                opt.value = c.iso2;
+                opt.innerText = `${c.name} (${c.iso2}) - ${c.leviathan}`;
+                select.appendChild(opt);
+            });
+        }
+
+        function loadCountryToSimulator() {
+            const iso = document.getElementById('simCountrySelect').value;
+            const c = countryData.find(x => x.iso2 === iso);
+            if (!c) return;
+
+            document.getElementById('simSlider_ssec').value = c.s_sec;
+            document.getElementById('simSlider_dpdi').value = c.d_pdi;
+            document.getElementById('simSlider_psient').value = c.psi_ent;
+
+            runSimulation();
+        }
+
+        function runSimulation() {
+            const iso = document.getElementById('simCountrySelect').value;
+            const c = countryData.find(x => x.iso2 === iso);
+            if (!c) return;
+
+            const newSsec = parseFloat(document.getElementById('simSlider_ssec').value);
+            const newDpdi = parseFloat(document.getElementById('simSlider_dpdi').value);
+            const newPsient = parseFloat(document.getElementById('simSlider_psient').value);
+
+            // Update Labels
+            document.getElementById('simVal_ssec').innerText = newSsec.toFixed(2);
+            document.getElementById('simVal_dpdi').innerText = newDpdi.toFixed(2);
+            document.getElementById('simVal_psient').innerText = newPsient.toFixed(2);
+
+            // Formulas:
+            // PFC_rat = 1.0 - (D_pdi * (1.0 - S_sec))
+            const newPfc = 1.0 - (newDpdi * (1.0 - newSsec));
+
+            // CAP Proxy adjustment based on delta changes
+            // Baseline CAP formula: CAP = (0.30 S_sec + 0.35 S_sci + 0.35 S_pisa) / (1.0 + D_pdi)
+            // Estimated shift:
+            const ssecRatio = newSsec / c.s_sec;
+            const dpdiFactor = (1.0 + c.d_pdi) / (1.0 + newDpdi);
+            const psientFactor = newPsient / c.psi_ent;
+
+            let newCap = c.cap * (0.4 * ssecRatio + 0.3 * psientFactor) * dpdiFactor;
+            if (newCap > 0.85) newCap = 0.85;
+            if (newCap < 0.10) newCap = 0.10;
+
+            // Output updates
+            document.getElementById('simResultCountry').innerText = c.name;
+            document.getElementById('simResultBaselineLeviathan').innerText = `Mevcut Statü: ${c.leviathan}`;
+
+            document.getElementById('simBaseCap').innerText = c.cap.toFixed(3);
+            document.getElementById('simNewCap').innerText = newCap.toFixed(3);
+
+            document.getElementById('simBasePfc').innerText = c.pfc_rat.toFixed(3);
+            document.getElementById('simNewPfc').innerText = newPfc.toFixed(3);
+
+            // Predict Leviathan Shift
+            let newLeviathan = "Kâğıttan / Melez Leviathan";
+            let badgeClass = "text-amber-400";
+
+            if (newPfc >= 0.85 && newCap >= 0.45 && newDpdi <= 0.60) {
+                newLeviathan = "Prangalı Leviathan (Shackled)";
+                badgeClass = "text-emerald-400";
+            } else if (newDpdi >= 0.75 && newSsec < 0.60) {
+                newLeviathan = "Despotik Leviathan (Despotic)";
+                badgeClass = "text-red-400";
+            }
+
+            const badgeEl = document.getElementById('simNewLeviathanBadge');
+            badgeEl.innerText = newLeviathan;
+            badgeEl.className = `text-lg font-extrabold ${badgeClass}`;
+        }
+
+        function resetSimulation() {
+            loadCountryToSimulator();
+        }
+
+        // --- COUNTRY FORENSIC DETAIL MODAL LOGIC ---
+        function openModal(iso2) {
+            const c = countryData.find(x => x.iso2 === iso2);
+            if (!c) return;
+
+            document.getElementById('modalIsoBadge').innerText = c.iso2;
+            document.getElementById('modalCountryName').innerText = c.name;
+            document.getElementById('modalLeviathanBadge').innerText = c.leviathan;
+            document.getElementById('modalInstSummary').innerText = `Siyasi Kurum: ${c.political} | Ekonomik Kurum: ${c.economic}`;
+
+            document.getElementById('modalSsec').innerText = c.s_sec.toFixed(2);
+            document.getElementById('modalDpdi').innerText = c.d_pdi.toFixed(2);
+            document.getElementById('modalPhifat').innerText = c.phi_fat.toFixed(2);
+            document.getElementById('modalPsient').innerText = c.psi_ent.toFixed(2);
+            document.getElementById('modalDeltagap').innerText = c.delta_gap.toFixed(2);
+            document.getElementById('modalCap').innerText = c.cap.toFixed(3);
+            document.getElementById('modalPfc').innerText = c.pfc_rat.toFixed(3);
+            document.getElementById('modalCrisisNote').innerText = c.crisis;
+
+            // Render Radar Chart
+            const ctx = document.getElementById('modalRadarChart').getContext('2d');
+            if (modalRadarInstance) modalRadarInstance.destroy();
+
+            modalRadarInstance = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['S_sec (Sekülerlik)', 'D_pdi (Hiyerarşi)', 'Phi_fat (Fatalizm)', 'Psi_ent (İnovasyon)', 'Delta_gap (İkiyüzlülük)'],
+                    datasets: [{
+                        label: `${c.name} Skorları`,
+                        data: [c.s_sec, c.d_pdi, c.phi_fat, c.psi_ent, c.delta_gap],
+                        backgroundColor: 'rgba(59, 130, 246, 0.25)',
+                        borderColor: '#3B82F6',
+                        pointBackgroundColor: '#1D4ED8'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: { min: 0, max: 1.0, ticks: { display: false } }
+                    },
+                    plugins: { legend: { display: false } }
+                }
+            });
+
+            document.getElementById('countryModal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('countryModal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>

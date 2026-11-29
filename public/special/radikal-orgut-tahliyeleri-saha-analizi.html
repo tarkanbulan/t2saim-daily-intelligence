@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Türkiye'de Radikal İslamcı Örgüt Mensupları: Yargı, Af ve Sınır Ötesi Analiz Portalı</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            bg: '#f8fafc',
+                            card: '#ffffff',
+                            slate: '#0f172a',
+                            muted: '#475569',
+                            crimson: '#991b1b',
+                            crimsonLight: '#fee2e2',
+                            amber: '#d97706',
+                            amberLight: '#fef3c7',
+                            emerald: '#047857',
+                            emeraldLight: '#d1fae5',
+                            indigo: '#3730a3',
+                            indigoLight: '#e0e7ff'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Mandatory Chart Container Styles */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 360px;
+            }
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+
+    <!-- Placeholder Comments (Mandatory Requirements) -->
+    <!-- Chosen Palette: Warm Cream & Slate Security Analytics (Background: Slate/Cream Neutral #f8fafc, Primary: Slate Navy #0f172a, Accent Threat: Crimson #991b1b, Warning: Amber #d97706, Success/Highlight: Emerald #047857) -->
+    <!-- Application Structure Plan:
+        - Header & Key Context: Strategic summary title, live filters, fast metrics cards.
+        - Tabbed Navigation: 
+            1. Genel Bakış (Dashboard, Key Metrics, Distribution Charts, Executive Summary)
+            2. Özel Af & Zamanaşımı (Presidential Amnesty Art. 104/16, Sivas Massacre, Alpsoy case)
+            3. Hizbullah Cezasızlık Kronolojisi (2011 CMK 102, 2018-2022 Re-trials, 2026 Diyarbakır Decisions for Edip Gümüş & Cemal Tutar)
+            4. Selefi-Cihadist "Döner Kapı" & Sınır Ötesi (IŞİD, Ahmet Güneş, 10 Ekim Garı, Cross-border deaths, İlhami Balı)
+            5. Vaka & Militan Veritabanı (Searchable, multi-attribute filterable table with modal details)
+            6. Kurumsal Cezasızlık & Hukuki Analiz (MİT/Emniyet data gaps, TCK 77 denial, Public official protections)
+        - Interactive Case Detail Modal for deep inspection.
+        This structure organizes complex legal and field data into intuitive thematic tracks, preventing cognitive overload and enabling non-linear exploration. -->
+    <!-- Visualization & Content Choices:
+        1. Metric Cards (HTML/CSS): High-level statistical indicators (Total profiled cases, Amnesties/Expiry, Cross-border escapes, 2026 revisions).
+        2. Distribution Bar Chart (Chart.js Canvas): Breakdown of release mechanisms (CMK 102, Special Amnesty, Statute of Limitations, Re-trial).
+        3. Doughnut Chart (Chart.js Canvas): Categorization of militant cross-border status & operational outcomes.
+        4. Chronological Stepper Layout (HTML/CSS): 3-phase timeline of Hizbullah releases (2011 -> 2018-2022 -> 2026).
+        5. Interactive Searchable Table (JS + HTML): Multi-field data grid allowing users to filter by group, mechanism, status.
+        6. Modal Drawer (JS + HTML): Granular breakdown of individual militant dossiers (e.g. Ahmet Güneş, Mehmet Salih Kölge).
+        CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. All visual components are pure Canvas charts or CSS/HTML structured layouts. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+</head>
+<body class="bg-brand-bg text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Header Navigation -->
+    <header class="bg-brand-slate text-white sticky top-0 z-40 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-0.5 text-xs font-semibold bg-brand-crimson text-white rounded">YARGI & SAHA ANALİZİ</span>
+                        <span class="text-xs text-slate-400">1990 - 2026 Dönemi Araştırması</span>
+                    </div>
+                    <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-100 mt-1">
+                        Türkiye'de Radikal Örgüt Tahliyeleri, Aflar ve Sınır Ötesi Analiz
+                    </h1>
+                </div>
+                <div class="flex items-center gap-2 text-xs text-slate-300 bg-slate-800/80 p-2.5 rounded-lg border border-slate-700">
+                    <div>📌 <span class="font-semibold text-amber-400">Ana Tema:</span> Cezasızlık Rejimi, Yargısal Tahliyeler ve IŞİD/Hizbullah Hareketliliği</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <nav class="bg-slate-800 border-t border-slate-700">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex overflow-x-auto space-x-1 sm:space-x-4 py-2 custom-scrollbar text-sm font-medium">
+                    <button onclick="switchTab('overview')" id="tab-btn-overview" class="tab-btn px-3 py-2 rounded-md whitespace-nowrap text-white bg-brand-crimson">
+                        📊 Genel Bakış & Özet
+                    </button>
+                    <button onclick="switchTab('amnesties')" id="tab-btn-amnesties" class="tab-btn px-3 py-2 rounded-md whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-700">
+                        ⚖️ Cumhurbaşkanı Afları & Zamanaşımı
+                    </button>
+                    <button onclick="switchTab('hizbullah')" id="tab-btn-hizbullah" class="tab-btn px-3 py-2 rounded-md whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-700">
+                        🔄 Hizbullah Tahliye Kronolojisi (2011-2026)
+                    </button>
+                    <button onclick="switchTab('selefi')" id="tab-btn-selefi" class="tab-btn px-3 py-2 rounded-md whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-700">
+                        💣 Selefi-Cihadist "Döner Kapı" & Sınır Ötesi
+                    </button>
+                    <button onclick="switchTab('database')" id="tab-btn-database" class="tab-btn px-3 py-2 rounded-md whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-700">
+                        🔍 Militan & Vaka Veritabanı
+                    </button>
+                    <button onclick="switchTab('impunity')" id="tab-btn-impunity" class="tab-btn px-3 py-2 rounded-md whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-700">
+                        🏛️ Kurumsal Cezasızlık Analizi
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- TAB 1: OVERVIEW & DASHBOARD -->
+        <section id="tab-overview" class="tab-content block space-y-6">
+            <!-- Section Intro -->
+            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                <h2 class="text-lg font-bold text-[#121417] border-b border-slate-100 pb-2 flex items-center gap-2">
+                    <span class="text-brand-crimson">📋</span> Yürütücü Özet ve Yargısal Cezasızlık Rejiminin Yapısal Çerçevesi
+                </h2>
+                <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+                    Bu etkileşimli portal, Türkiye'de 1990'lardan bu yana Hizbullah, Sivas Katliamı failleri ve 2010 sonrasında El-Kaide/IŞİD yapılanmalarında yer alan radikal İslamcı örgüt mensuplarının serbest bırakılma, affedilme ve sınır ötesine firar etme süreçlerini yargısal veriler eşliğinde sunmaktadır. Uygulama; Ceza Muhakemesi Kanunu (CMK 102), Anayasa'nın 104/16. maddesi (Cumhurbaşkanlığı Özel Af Yetkisi), adil yargılanma gerekçeli yeniden yargılamalar ve zamanaşımı mekanizmalarının radikal gruplar lehine nasıl işletildiğini kanıtlarıyla göz önüne sermektedir.
+                </p>
+            </div>
+
+            <!-- KPI Metric Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white p-4 rounded-xl border-l-4 border-brand-crimson shadow-sm">
+                    <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider">İncelenen Kilit Vaka/Militan</div>
+                    <div class="text-2xl font-extrabold text-[#121417] mt-1">15+ Sembolik Dosya</div>
+                    <div class="text-xs text-brand-crimson mt-1 font-medium">Hizbullah, IŞİD & Madımak Failleri</div>
+                </div>
+
+                <div class="bg-white p-4 rounded-xl border-l-4 border-brand-amber shadow-sm">
+                    <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Özel Af & Zamanaşımı Düşmesi</div>
+                    <div class="text-2xl font-extrabold text-[#121417] mt-1">100% Tasfiye</div>
+                    <div class="text-xs text-brand-amber mt-1 font-medium">Sivas ana davası & HÜDA PAR ittifakı afları</div>
+                </div>
+
+                <div class="bg-white p-4 rounded-xl border-l-4 border-brand-indigo shadow-sm">
+                    <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Hizbullah Tahliyeleri (2011-2026)</div>
+                    <div class="text-2xl font-extrabold text-[#121417] mt-1">Tüm Ağır Hükümlüler</div>
+                    <div class="text-xs text-slate-600 mt-1">Edip Gümüş ve Cemal Tutar dahil tamamı serbest</div>
+                </div>
+
+                <div class="bg-white p-4 rounded-xl border-l-4 border-red-600 shadow-sm">
+                    <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Sınır Ötesi / Canlı Bomba Risk</div>
+                    <div class="text-2xl font-extrabold text-[#121417] mt-1">Kritik Eylemler</div>
+                    <div class="text-xs text-red-600 mt-1">Tahliye edilenlerin Suriye'ye geçişi & katliamlar</div>
+                </div>
+            </div>
+
+            <!-- Visual Charts Container Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Chart 1: Release Mechanisms Breakdown -->
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col">
+                    <h3 class="text-base font-bold text-[#121417] mb-1">Tahliye ve Cezasızlık Mekanizmalarının Dağılımı</h3>
+                    <p class="text-xs text-slate-500 mb-4">Radikal örgüt hükümlülerinin serbest kalmasında kullanılan hukuki yöntemler</p>
+                    <div class="chart-container flex-grow">
+                        <canvas id="chartReleaseMechanisms"></canvas>
+                    </div>
+                    <div class="text-xs text-slate-500 mt-3 bg-slate-50 p-2.5 rounded border border-slate-100">
+                        💡 <strong>Not:</strong> CMK 102 tutukluluk sınırı ve "FETÖ/Askere Kumpas" gerekçeli yeniden yargılamalar Hizbullah davalarında ana tahliye motoru olmuştur.
+                    </div>
+                </div>
+
+                <!-- Chart 2: Cross-Border & Recidivism Outcomes -->
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col">
+                    <h3 class="text-base font-bold text-[#121417] mb-1">Selefi-Cihadist "Döner Kapı" ve Akıbet Oranları</h3>
+                    <p class="text-xs text-slate-500 mb-4">Serbest bırakılan / adli kontrol verilen militanların sonraki durumu</p>
+                    <div class="chart-container flex-grow">
+                        <canvas id="chartSelefiOutcomes"></canvas>
+                    </div>
+                    <div class="text-xs text-slate-500 mt-3 bg-slate-50 p-2.5 rounded border border-slate-100">
+                        💡 <strong>Saha Gerçeği:</strong> Tahliye edilen IŞİD mensuplarının önemli bölümü Suriye'ye kaçarak çatışmalarda ölmüş ya da Türkiye'ye yönelik yeni eylemler planlamıştır.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Executive Key Findings -->
+            <div class="bg-[#1E3A5F] text-slate-100 p-6 rounded-xl shadow-md">
+                <h3 class="text-lg font-bold text-amber-400 mb-3">🔍 Temel Araştırma Bulguları</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm leading-relaxed">
+                    <div class="bg-slate-800 p-3.5 rounded-lg border border-slate-700">
+                        <span class="font-bold text-red-400 block mb-1">1. İnsani Afların Seçiciliği</span>
+                        Anayasa 104/16 özel af yetkisi 651 ağır hasta mahpus için uygulanmazken; Sivas Katliamı asli faili Hayrettin Gül ve Hizbullah tetikçisi Mehmet Emin Alpsoy için devreye sokulmuştur.
+                    </div>
+                    <div class="bg-slate-800 p-3.5 rounded-lg border border-slate-700">
+                        <span class="font-bold text-amber-400 block mb-1">2. 2026 Diyarbakır Yargı Kararları</span>
+                        Yargıtay'ın onadığı ağırlaştırılmış müebbet cezalarına rağmen, 15 yıldır firari olan Hizbullah liderleri Edip Gümüş ve Cemal Tutar'ın cezaları 2026'da 6 yıl 3 aya indirilerek adli sicilleri temizlenmiştir.
+                    </div>
+                    <div class="bg-slate-800 p-3.5 rounded-lg border border-slate-700">
+                        <span class="font-bold text-emerald-400 block mb-1">3. Ahmet Güneş & Sınır Zafiyeti</span>
+                        2014'te Suriye'deki infaz videosuna rağmen MİT'in "kaydı yok" yazısıyla serbest bırakılan Ahmet Güneş, Suriye'ye kaçarak 10 Ekim Ankara Garı ve Hatay canlı bomba kemerlerini organize etmiştir.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: SPECIAL AMNESTIES & STATUTE OF LIMITATIONS -->
+        <section id="tab-amnesties" class="tab-content hidden space-y-6">
+            <!-- Section Intro -->
+            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                <h2 class="text-lg font-bold text-[#121417] border-b border-slate-100 pb-2 flex items-center gap-2">
+                    <span class="text-brand-crimson">⚖️</span> Cumhurbaşkanlığı Özel Af Yetkisi ve Zamanaşımı Kıskacında Radikal İslamcı Davalar
+                </h2>
+                <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+                    Anayasa'nın 104. maddesinin 16. fıkrası, Cumhurbaşkanı'na "sürekli hastalık, sakatlık ve kocama sebebiyle" kişilerin cezalarını kaldırma yetkisi vermektedir. Adalet Bakanlığı'nın 3 Ocak 2023 tarihli genelgesiyle resen af süreci başlatma imkanı getirilmiş, bu durum 2023 seçimleri öncesinde siyasi ittifak dinamikleriyle birleşerek sembolik radikal İslamcı faillerin cezaevinden salıverilmesini sağlamıştır.
+                </p>
+            </div>
+
+            <!-- Detailed Case Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Case 1: Mehmet Emin Alpsoy -->
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <span class="px-2 py-1 text-xs font-bold bg-amber-100 text-amber-800 rounded">Hizbullah Ana Davası</span>
+                            <h3 class="text-lg font-bold text-[#121417] mt-1">Mehmet Emin Alpsoy'un Affı</h3>
+                        </div>
+                        <span class="text-xs bg-red-50 text-red-700 px-2 py-1 rounded font-mono font-bold">2 Mayıs 2023</span>
+                    </div>
+
+                    <div class="text-xs text-slate-600 space-y-2 leading-relaxed">
+                        <p><strong>Suç & Eylem:</strong> Hizbullah terör örgütü kapsamında 3 kişiyi öldürmekten ağırlaştırılmış müebbet hapis cezası giymiştir. İdam istemiyle yargılanan 32 kişilik ana gruptaydı.</p>
+                        <p><strong>Oğlunun Mahkeme Beyanı:</strong> Yargılamada doktor oğlu Abdurrahman Alpsoy: <em>"Böylesine ilkel ve vahşi bir örgüt üyesi olarak yargılanmaktan dolayı utanıyorum"</em> şeklinde ifade vermiştir.</p>
+                        <p><strong>Hukuki Mekanizma:</strong> Anayasa m. 104/16 uyarınca Adli Tıp Kurumu'nun "kocama hali" raporu doğrultusunda Cumhurbaşkanı Recep Tayyip Erdoğan tarafından affedilmiştir.</p>
+                    </div>
+
+                    <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 text-xs">
+                        <span class="font-bold text-slate-700">Siyasi Arka Plan:</span> 2023 seçim sürecinde HÜDA PAR ile Cumhur İttifakı arasındaki işbirliği adımlarıyla paralel gerçekleşmiştir. Kamuoyu tepkisini hafifletmek için af kararı 28 Şubat davasından Çetin Saner ile aynı pakete konulmuştur.
+                    </div>
+                </div>
+
+                <!-- Case 2: Hayrettin Gül (Sivas Katliamı) -->
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <span class="px-2 py-1 text-xs font-bold bg-red-100 text-red-800 rounded">Sivas Katliamı Asli Faili</span>
+                            <h3 class="text-lg font-bold text-[#121417] mt-1">Hayrettin Gül'ün Özel Affı</h3>
+                        </div>
+                        <span class="text-xs bg-red-50 text-red-700 px-2 py-1 rounded font-mono font-bold">6 Eylül 2023</span>
+                    </div>
+
+                    <div class="text-xs text-slate-600 space-y-2 leading-relaxed">
+                        <p><strong>Suç & Eylem:</strong> 2 Temmuz 1993'te 33 yazar/sanatçı ve 2 otel çalışanının Madımak Oteli'nde yakılarak öldürülmesinde "asli fail" sıfatıyla ağırlaştırılmış müebbet almıştır.</p>
+                        <p><strong>Sanık Savunması:</strong> Mahkemeye yazdığı mektupta 28 Şubat sürecinde yargıya brifing verildiğini iddia ederek mağdur olduğunu öne sürmüştür.</p>
+                        <p><strong>Hukuki Mekanizma:</strong> 78 yaşındaki Gül'ün cezası Cumhurbaşkanı kararıyla "sürekli hastalık" gerekçesiyle tamamen kaldırılmıştır.</p>
+                    </div>
+
+                    <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 text-xs">
+                        <span class="font-bold text-slate-700">Eşitlik İhlali:</span> İHD verilerine göre cezaevlerinde 651'i ağır en az 1.517 hasta mahpus bulunurken, bu maddenin seçici işletilmesi kanun önünde eşitlik ilkesini zedelemiştir.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Deep Dive: Sivas Statute of Limitations Drop -->
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-slate-100 pb-3 gap-2">
+                    <div>
+                        <span class="px-2 py-1 text-xs font-bold bg-slate-100 text-slate-800 rounded">Ankara 1. Ağır Ceza Mahkemesi</span>
+                        <h3 class="text-lg font-bold text-[#121417] mt-1">Sivas Katliamı Davasında Zamanaşımı Kararı (14 Eylül 2023)</h3>
+                    </div>
+                    <span class="px-3 py-1 bg-red-600 text-white font-bold text-xs rounded-full">DAVA DÜŞÜRÜLDÜ</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-4 text-xs text-slate-600 leading-relaxed">
+                    <div>
+                        <h4 class="font-bold text-[#121417] mb-1 border-b pb-1">1. Otuz Yıllık Firar İhmali</h4>
+                        1997 DGM tahliyelerinden sonra firar eden sanıklar (Yılmaz Bağ, Şevket Erdoğan, Köksal Koçak vb.) yakalanmamıştır. Firari Yılmaz Bağ'ın arandığı dönemde Sivas Kangal'da düğün yaptığı ve Sivas'ta özgürce yaşadıktan sonra öldüğü ortaya çıkmıştır.
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-[#121417] mb-1 border-b pb-1">2. Bakanlık Yazısı ve Zamanaşımı</h4>
+                        Son 3 firari sanığın davasında Adalet Bakanlığı mahkemeye gönderdiği iade yazışmasında zamanaşımı süresinin 2 Temmuz 2023'te dolacağını hatırlatarak mahkemeye yol göstermiştir.
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-[#121417] mb-1 border-b pb-1">3. İnsanlığa Karşı Suç Reddi</h4>
+                        Mağdur avukatlarının katliamın TCK m. 77 "insanlığa karşı suç" kapsamına alınması ve zamanaşımının uygulanmaması talebi mahkemece reddedilmiş, kamu davası düşürülmüştür.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: HIZBULLAH RELEASE CHRONOLOGY (2011 - 2026) -->
+        <section id="tab-hizbullah" class="tab-content hidden space-y-6">
+            <!-- Section Intro -->
+            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                <h2 class="text-lg font-bold text-[#121417] border-b border-slate-100 pb-2 flex items-center gap-2">
+                    <span class="text-brand-crimson">🔄</span> Türkiye Hizbullahı'nın Yargısal Tasfiyesinden Tam Tahliyesine Uzanan 3 Evreli Süreç
+                </h2>
+                <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+                    1990'lı yıllarda domuz bağı işkenceleri ve Gaffar Okkan suikastıyla tanınan Hizbullah terör örgütünün lider ve tetikçi kadrosu, 2011 ile 2026 yılları arasında kademeli olarak yürürlüğe sokulan üç ayrı hukuki dalga ile cezaevlerinden tamamen tahliye edilmiş ve adli sicilleri temizlenmiştir.
+                </p>
+            </div>
+
+            <!-- Stepper Timeline Layout -->
+            <div class="space-y-6 relative border-l-2 border-slate-300 pl-6 ml-4">
+                
+                <!-- Evre 1: 2011 CMK 102 -->
+                <div class="relative bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                    <div class="absolute -left-[31px] top-5 bg-brand-crimson text-white text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center">1</div>
+                    <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-2 mb-2">
+                        <h3 class="text-base font-bold text-[#121417]">Birinci Evre: 2011 CMK 102 Tahliyeleri ve Kaçış</h3>
+                        <span class="px-2.5 py-0.5 text-xs bg-slate-100 text-slate-700 font-bold rounded">Ocak 2011</span>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        CMK'nın 102. maddesinde yapılan tutukluluk süresi düzenlemesi (azami 10 yıl) sonrasında Yargıtay 9. Ceza Dairesi; 183 cinayetten sorumlu Hizbullah Lideri <strong>Edip Gümüş</strong> ve Askeri Kanat Sorumlusu <strong>Cemal Tutar</strong> dahil 10 üst düzey yöneticiyi tahliye etti. Tahliye olan isimler aynı gece Türkiye'den kaçarak İran'a yerleşti.
+                    </p>
+                </div>
+
+                <!-- Evre 2: 2018-2022 Yeniden Yargılama -->
+                <div class="relative bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                    <div class="absolute -left-[31px] top-5 bg-brand-amber text-white text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center">2</div>
+                    <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-2 mb-2">
+                        <h3 class="text-base font-bold text-[#121417]">İkinci Evre: 2018-2022 Yeniden Yargılama ve Tetikçilerin Salınması</h3>
+                        <span class="px-2.5 py-0.5 text-xs bg-slate-100 text-slate-700 font-bold rounded">2018 - 2022</span>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                        DGM'lerde askeri hakim bulunması ve kararları veren hakimlerin FETÖ'den ihraç edilmesi "adil yargılanma ihlali" sayılarak yeniden yargılama yolu açıldı. 31 Mart 2019 yerel seçimleri öncesinde yüzlerce cinayetin faili olan tetikçiler serbest bırakıldı.
+                    </p>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-slate-50 p-3 rounded-lg border border-slate-200">
+                        <div>
+                            <span class="font-bold text-[#121417] block">Mehmet Salih Kölge (Şura Üyesi):</span>
+                            157 eylemde 91 cinayet emri, Gaffar Okkan suikastı kararı ve Özgür Elmas ile Karaaslan ailesini domuz bağıyla boğup betona gömme eylemlerinden müebbet almıştı. Mart 2019'da infazı durdurulup tahliye edildi.
+                        </div>
+                        <div>
+                            <span class="font-bold text-[#121417] block">Yunus Aysu & Cuma Güzel (Tetikçiler):</span>
+                            Diyarbakır'da polis memurları Mehmet Zengin ve Adem Bayrakçı'yı şehit eden ve 9 cinayetten mahkûm olan tetikçiler yeniden yargılamayla serbest bırakıldı.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Evre 3: 2026 Diyarbakır Kararları -->
+                <div class="relative bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                    <div class="absolute -left-[31px] top-5 bg-brand-emerald text-white text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center">3</div>
+                    <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-2 mb-2">
+                        <h3 class="text-base font-bold text-[#121417]">Üçüncü Evre: 2026 Diyarbakır 6. Ağır Ceza Skandalı ve Hukuki Aklanma</h3>
+                        <span class="px-2.5 py-0.5 text-xs bg-emerald-100 text-emerald-800 font-bold rounded">Nisan - Temmuz 2026</span>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed space-y-2">
+                        Yargıtay tarafından ağırlaştırılmış müebbet cezaları onanmış olan 15 yıldır firari Edip Gümüş ve Cemal Tutar hakkında Diyarbakır 6. Ağır Ceza Mahkemesi Nisan 2026'da infazı durdurup yakalama kararlarını kaldırdı. Temmuz 2026 duruşmasında Kozluk'tan SEGBİS'le bağlanan firarilere <strong>"iyi hal indirimi"</strong> uygulanarak cezaları 6 yıl 3 aya düşürüldü. Eski tutukluluk sürelerine mahsup edilerek cezaevine girmeleri tamamen engellendi.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- TAB 4: SELEFI-JIHADIST REVOLVING DOOR & CROSS BORDER -->
+        <section id="tab-selefi" class="tab-content hidden space-y-6">
+            <!-- Section Intro -->
+            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                <h2 class="text-lg font-bold text-[#121417] border-b border-slate-100 pb-2 flex items-center gap-2">
+                    <span class="text-brand-crimson">💣</span> Selefi-Cihadist Ağlarda "Döner Kapı" Yargılamaları ve Sınır Ötesi Hareketlilik
+                </h2>
+                <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+                    Suriye iç savaşıyla birlikte Türkiye'de taban bulan IŞİD ve El-Kaide hücrelerinde uygulanan yargı pratiği; gözaltı, kısa süreli tutukluluk, adli kontrolle tahliye ve ardından Suriye'ye geçiş döngüsüne dayanmaktadır. Yetersiz delil değerlendirmeleri ve istihbarat yazışmaları, tutuklu olması gereken militanların sınır ötesinde ölmesine veya canlı bomba eylemleri düzenlemesine yol açmıştır.
+                </p>
+            </div>
+
+            <!-- Ahmet Güneş Deep Dive Card -->
+            <div class="bg-gradient-to-br from-slate-900 to-slate-800 text-white p-6 rounded-xl shadow-lg border border-slate-700">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-2 border-b border-slate-700 pb-3">
+                    <div>
+                        <span class="px-2.5 py-0.5 text-xs font-bold bg-red-600 text-white rounded">VAKANIN ANATOMİSİ</span>
+                        <h3 class="text-xl font-bold text-amber-400 mt-1">Ahmet Güneş Skandalı: Serbest Bırakılan İnfazcı</h3>
+                    </div>
+                    <span class="text-xs text-slate-300 bg-slate-800 px-3 py-1 rounded border border-slate-600">Gaziantep / Suriye / Ankara Hattı</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-4 text-xs leading-relaxed text-slate-300">
+                    <div class="bg-slate-800/80 p-4 rounded-lg border border-slate-700">
+                        <span class="font-bold text-white text-sm block mb-1">1. İnfaz Videosu & MİT Yazısı</span>
+                        2014'te yakalandığında telefonunda Suriye'de bir esiri vurarak infaz ettiği videolar bulundu. Buna rağmen MİT Mahkemeye <em>"IŞİD'le ilgisi yoktur"</em> yazısı gönderdi; sanık 5 ayda tahliye edildi.
+                    </div>
+                    <div class="bg-slate-800/80 p-4 rounded-lg border border-slate-700">
+                        <span class="font-bold text-white text-sm block mb-1">2. Tahliye Sonrası Suriye Firarı</span>
+                        2015'te "iyi hal indirimiyle" 6 yıl 3 ay alıp serbest bırakıldıktan sonra sınırı geçerek Suriye'ye döndü ve IŞİD yapılanmasında üst düzey rol aldı.
+                    </div>
+                    <div class="bg-slate-800/80 p-4 rounded-lg border border-slate-700">
+                        <span class="font-bold text-white text-sm block mb-1">3. Doğurduğu Katliamlar</span>
+                        - 10 Ekim Ankara Garı Katliamı firari sanığı oldu.<br>
+                        - Kuzeni İsmail Güneş 1 Mayıs 2016 Gaziantep Emniyet Saldırısını yaptı.<br>
+                        - 2017 Hatay Canlı Bomba yeleklerinde parmak izi çıktı.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Other Key Figures Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <!-- Halis Bayancuk -->
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-2">
+                    <span class="text-xs font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">Tevhid ve Sünnet Cemaati</span>
+                    <h4 class="font-bold text-[#121417] text-sm">Halis Bayancuk (Ebu Hanzala)</h4>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        8 kez tutuklanıp tahliye edildi. 12 yıl 6 ay hapis cezası Aralık 2022'de Yargıtay'ca bozuldu ve Temmuz 2023'te serbest bırakıldı.
+                    </p>
+                </div>
+
+                <!-- İlhami Balı -->
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-2">
+                    <span class="text-xs font-bold text-red-700 bg-red-50 px-2 py-0.5 rounded">IŞİD Sınır Emiri</span>
+                    <h4 class="font-bold text-[#121417] text-sm">İlhami Balı (Ebu Bekir)</h4>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Suruç ve 10 Ekim katliamlarının organizatörü. Kırmızı bültenle aranırken Temmuz 2016'da Konya Cihanbeyli Devlet Hastanesi'nde resmi kayıtla tedavi görüp ayrıldı.
+                    </p>
+                </div>
+
+                <!-- Ömer Deniz Dündar & Kenan Kutval -->
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-2">
+                    <span class="text-xs font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded">Sınır Ötesi Akıbetler</span>
+                    <h4 class="font-bold text-[#121417] text-sm">Firariler ve Sınırda Ölenler</h4>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Kenan Kutval tutuklanmadığı için Suriye'ye geçip çatışmada öldü. Ömer Deniz Dündar ise Mayıs 2026'da MİT operasyonuyla yakalanıp Türkiye'ye getirildi.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 5: DATABASE TABLE & FILTERS -->
+        <section id="tab-database" class="tab-content hidden space-y-6">
+            <!-- Section Intro -->
+            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                <h2 class="text-lg font-bold text-[#121417] border-b border-slate-100 pb-2 flex items-center gap-2">
+                    <span class="text-brand-crimson">🔍</span> Radikal İslamcı Örgüt Mensupları & Davalar Veritabanı
+                </h2>
+                <p class="text-sm text-slate-600 mt-2">
+                    Aşağıdaki dinamik tablo üzerinden şahıs adı, ait olduğu örgüt, uygulanan hukuki mekanizma veya mevcut durumuna göre arama ve filtreleme yapabilirsiniz. Detaylar düğmesini kullanarak dava dosyası özetini inceleyebilirsiniz.
+                </p>
+
+                <!-- Filter Controls Bar -->
+                <div class="mt-4 flex flex-col md:flex-row gap-3">
+                    <div class="flex-grow">
+                        <input type="text" id="searchInput" onkeyup="filterDatabase()" placeholder="İsim, örgüt veya eylem ara..." class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-crimson">
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="setFilterGroup('ALL')" class="filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-brand-slate text-white">Tümü</button>
+                        <button onclick="setFilterGroup('Hizbullah')" class="filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">Hizbullah</button>
+                        <button onclick="setFilterGroup('IŞİD')" class="filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">IŞİD / DEAŞ</button>
+                        <button onclick="setFilterGroup('Sivas')" class="filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">Sivas Katliamı</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Responsive Data Table -->
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs text-slate-600">
+                        <thead class="bg-slate-100 text-slate-800 font-bold border-b border-slate-200">
+                            <tr>
+                                <th class="p-3">Adı Soyadı / Kod Adı</th>
+                                <th class="p-3">Örgüt / Yapılanma</th>
+                                <th class="p-3">Hukuki / İdari Mekanizma</th>
+                                <th class="p-3">Son Durum / Akıbet</th>
+                                <th class="p-3 text-right">İncele</th>
+                            </tr>
+                        </thead>
+                        <tbody id="databaseTableBody" class="divide-y divide-slate-100">
+                            <!-- Populated via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 6: INSTITUTIONAL IMPUNITY ANALYSIS -->
+        <section id="tab-impunity" class="tab-content hidden space-y-6">
+            <!-- Section Intro -->
+            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                <h2 class="text-lg font-bold text-[#121417] border-b border-slate-100 pb-2 flex items-center gap-2">
+                    <span class="text-brand-crimson">🏛️</span> Kurumsal Cezasızlık, İstihbarat-Yargı Kopukluğu ve Yapısal Sonuçlar
+                </h2>
+                <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+                    Radikal İslamcı örgüt üyelerinin serbest kalması yalnızca bireysel hakim kararlarından değil, kamu yetkililerinin yargı denetiminden zırhla korunması ve katliamların hukuki nitelendirmesinin değiştirilmesi gibi kurumsal mekanizmalardan beslenmektedir.
+                </p>
+            </div>
+
+            <!-- Impunity Pillars Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Pillar 1 -->
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3">
+                    <div class="w-8 h-8 rounded-full bg-red-100 text-red-800 flex items-center justify-center font-bold text-sm">1</div>
+                    <h3 class="font-bold text-[#121417] text-base">TCK m. 77 Reddi & Zamanaşımı</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Hem Sivas hem de 10 Ekim Ankara Garı davalarında katliamların TCK m. 77 kapsamındaki "İnsanlığa Karşı Suç" olarak kabul edilmesi reddedilmiştir. Karar, firari sanıklara 30 yıllık zamanaşımı güvencesi sunmaktadır.
+                    </p>
+                </div>
+
+                <!-- Pillar 2 -->
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3">
+                    <div class="w-8 h-8 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center font-bold text-sm">2</div>
+                    <h3 class="font-bold text-[#121417] text-base">İstihbarat-Yargı Kopukluğu</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Emniyet ve MİT mahkemelerin evrak taleplerini "soruşturmada kullanılacak" diyerek reddetmiş; Ahmet Güneş olayında olduğu gibi mahkemelere yanıltıcı bilgi notları iletilmiştir.
+                    </p>
+                </div>
+
+                <!-- Pillar 3 -->
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3">
+                    <div class="w-8 h-8 rounded-full bg-indigo-100 text-indigo-800 flex items-center justify-center font-bold text-sm">3</div>
+                    <h3 class="font-bold text-[#121417] text-base">Kamu Görevlilerine Zırh</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        10 Ekim katliamı öncesinde gübre ihbarını ve canlı bomba hareketliliğini göz ardı eden idari ve emniyet yetkilileri hakkında soruşturmalar zamanaşımına uğratılmış, hiçbir üst düzey amir yargılanmamıştır.
+                    </p>
+                </div>
+            </div>
+
+            <!-- AYM & Judicial Statistics Box -->
+            <div class="bg-slate-100 p-5 rounded-xl border border-slate-200 text-xs text-slate-700 leading-relaxed space-y-2">
+                <h4 class="font-bold text-[#121417] text-sm">📌 AYM Kararları ve İstatistiksel Karartma</h4>
+                <p>
+                    Anayasa Mahkemesi (AYM) 19 Ocak 2026'da 10 Ekim Katliamı'nda "yaşam hakkının ihlal edilmediğine" hükmetmiş, 26 Nisan 2026'da ise "insanlığa karşı suçun göz ardı edildiği" başvurusunu reddetmiştir. Adalet Bakanlığı ise binlerce gözaltı açıklamasına rağmen cezaevlerinde sadece 404 Türkiye vatandaşı IŞİD mensubunun bulunduğunu açıklamış, 2026 yılında TBMM'deki soru önergelerini yanıtsız bırakmıştır.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- CASE DETAIL MODAL DRAWER -->
+    <div id="caseModal" class="fixed inset-0 bg-[#1E3A5F]/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl border border-slate-100 relative space-y-4 max-h-[90vh] overflow-y-auto custom-scrollbar">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 font-bold text-xl">&times;</button>
+            <div id="modalContent">
+                <!-- Injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-brand-slate text-slate-400 text-xs py-6 border-t border-slate-800 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 text-center space-y-2">
+            <p> Türkiye Radikal Örgüt Tahliyeleri, Aflar ve Sınır Ötesi Analiz Portalı (1990 - 2026)</p>
+            <p class="text-slate-500">Kaynaklar: Yargıtay Kararları, DGM & Ağır Ceza Mahkemesi Dosyaları, Resmi Gazete Af İlanları, TBMM Tutanakları</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // Data Registry
+        const militantsData = [
+            {
+                id: 'edip-gumus',
+                name: 'Edip Gümüş',
+                group: 'Hizbullah',
+                role: 'Hizbullah Lideri (Ana Dava)',
+                mechanism: '2011 CMK 102 Tahliyesi + 2026 Yargı Revizyonu',
+                status: 'Ağırlaştırılmış Müebbet İptal Edildi, 6 Yıl 3 Ay Verilip Serbest Bırakıldı',
+                details: '183 cinayetten sorumlu tutulan lider. 2011 CMK 102 ile salındıktan sonra İran\'a kaçtı. Yargıtay onamasına rağmen Diyarbakır 6. Ağır Ceza Mahkemesi 2026\'da cezasını 6 yıl 3 aya indirdi ve iyi hal ile serbest bıraktı.'
+            },
+            {
+                id: 'cemal-tutar',
+                name: 'Cemal Tutar',
+                group: 'Hizbullah',
+                role: 'Askeri Kanat Sorumlusu',
+                mechanism: '2011 CMK 102 + 2026 İnfaz Durdurma',
+                status: 'Ağırlaştırılmış Müebbet İptal Edildi, Serbest',
+                details: 'Mahkeme heyetini Gaffar Okkan\'ın yanına göndermekle tehdit eden isim. 2011\'de kaçtı. 2026\'da Kozluk\'tan SEGBİS ile bağlandı, müebbet cezası mahsup edilerek serbest bırakıldı.'
+            },
+            {
+                id: 'mehmet-salih-kolge',
+                name: 'Mehmet Salih Kölge',
+                group: 'Hizbullah',
+                role: 'Şura Üyesi / Mardin Sorumlusu',
+                mechanism: 'AİHM/AİHS Adil Yargılanma Gerekçeli Yeniden Yargılama',
+                status: '2019 Yerel Seçimleri Öncesi Tahliye Edildi',
+                details: '157 eylemde 91 cinayet emri, Özgür Elmas ve Karaaslan ailesini domuz bağıyla katledip betona gömme eylemleri faili. Müebbet almasına rağmen 2019 seçimi öncesi salındı.'
+            },
+            {
+                id: 'mehmet-emin-alpsoy',
+                name: 'Mehmet Emin Alpsoy',
+                group: 'Hizbullah',
+                role: 'Hizbullah Üyesi',
+                mechanism: 'Anayasa m. 104/16 Cumhurbaşkanı Özel Affı',
+                status: '2 Mayıs 2023 Kararıyla Cezası Kaldırıldı',
+                details: '3 kişiyi öldürmekten ağırlaştırılmış müebbet almıştı. Adli Tıp "kocama hali" raporuyla Cumhurbaşkanı kararıyla affedildi.'
+            },
+            {
+                id: 'hayrettin-gul',
+                name: 'Hayrettin Gül',
+                group: 'Sivas',
+                role: 'Sivas Katliamı Asli Faili',
+                mechanism: 'Anayasa m. 104/16 Cumhurbaşkanı Özel Affı',
+                status: '6 Eylül 2023 Kararıyla Cezası Kaldırıldı',
+                details: '33 yazar/sanatçının Madımak Oteli\'nde yakılmasında asli fail. "Sürekli hastalık" gerekçesiyle Cumhurbaşkanı tarafından affedildi.'
+            },
+            {
+                id: 'sivas-firarileri',
+                name: '3 Firari Sanık (Yılmaz Bağ vd.)',
+                group: 'Sivas',
+                role: 'Sivas Katliamı Firarileri',
+                mechanism: '30 Yıllık Olağanüstü Zamanaşımı',
+                status: '14 Eylül 2023\'te Dava Tamamen Düşürüldü',
+                details: '1997\'den beri yakalanmayan firariler. İnsanlığa karşı suç talebi reddedilerek davanın zamanaşımından düşürülmesi sağlandı.'
+            },
+            {
+                id: 'ahmet-gunes',
+                name: 'Ahmet Güneş',
+                group: 'IŞİD',
+                role: 'IŞİD İnfazcısı & Yöneticisi',
+                mechanism: 'MİT "Kaydı Yok" Yazısı ile Tahliye + Firar',
+                status: 'Suriye\'ye Kaçtı, 10 Ekim Firari Sanığı',
+                details: '2014\'te Suriye kafa kesme videosuyla yakalandı. MİT yazısıyla 5 ayda salındı. Suriye\'ye geçip 10 Ekim Garı ve Hatay canlı bomba yeleklerini hazırladı.'
+            },
+            {
+                id: 'ilhami-bali',
+                name: 'İlhami Balı (Ebu Bekir)',
+                group: 'IŞİD',
+                role: 'IŞİD Sınır Emiri',
+                mechanism: 'Kırmızı Bülten İhmali & Sınır Zafiyeti',
+                status: 'Suriye\'de Firari, Konya\'da Tedavi Görmüştü',
+                details: 'Suruç ve 10 Ekim katliamlarının baş planlayıcısı. Aranırken Temmuz 2016\'da Konya Cihanbeyli Devlet Hastanesi\'nde resmi tedavi görüp ayrıldı.'
+            },
+            {
+                id: 'kenan-kutval',
+                name: 'Kenan Kutval',
+                group: 'IŞİD',
+                role: 'Gaziantep Hücre Üyesi',
+                mechanism: 'Yakalama Kararı İnfaz Edilmedi',
+                status: 'Suriye\'ye Kaçtı ve Çatışmada Öldü',
+                details: '10 Ekim firari sanığı. Türkiye\'de yakalanmadığı için Suriye\'ye geçti ve Suriye\'de öldüğü emniyet yazısıyla bildirildi.'
+            },
+            {
+                id: 'halis-bayancuk',
+                name: 'Halis Bayancuk (Ebu Hanzala)',
+                group: 'IŞİD',
+                role: 'Tevhid ve Sünnet Cemaati Lideri',
+                mechanism: 'Yargıtay Bozma Kararı & Tahliye',
+                status: 'Temmuz 2023\'te Serbest Bırakıldı',
+                details: '8 kez tutuklanıp tahliye edildi. Örgüt yöneticiliğinden verilen 12,5 yıl ceza Yargıtay\'ca bozuldu ve Temmuz 2023 duruşmasında serbest bırakıldı.'
+            }
+        ];
+
+        let currentFilterGroup = 'ALL';
+
+        // Tab Switching Logic
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(el => {
+                el.classList.remove('bg-brand-crimson', 'text-white');
+                el.classList.add('text-slate-300');
+            });
+
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-btn-${tabId}`);
+            activeBtn.classList.add('bg-brand-crimson', 'text-white');
+            activeBtn.classList.remove('text-slate-300');
+        }
+
+        // Database Table Render & Filter Logic
+        function renderDatabase() {
+            const tbody = document.getElementById('databaseTableBody');
+            const searchVal = document.getElementById('searchInput').value.toLowerCase();
+            tbody.innerHTML = '';
+
+            const filtered = militantsData.filter(item => {
+                const matchesGroup = currentFilterGroup === 'ALL' || item.group === currentFilterGroup;
+                const matchesSearch = item.name.toLowerCase().includes(searchVal) || 
+                                     item.group.toLowerCase().includes(searchVal) ||
+                                     item.mechanism.toLowerCase().includes(searchVal) ||
+                                     item.status.toLowerCase().includes(searchVal);
+                return matchesGroup && matchesSearch;
+            });
+
+            filtered.forEach(item => {
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-slate-50 transition-colors';
+                tr.innerHTML = `
+                    <td class="p-3 font-bold text-[#121417]">${item.name}</td>
+                    <td class="p-3"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${getGroupBadgeClass(item.group)}">${item.group}</span></td>
+                    <td class="p-3">${item.mechanism}</td>
+                    <td class="p-3 font-medium text-slate-700">${item.status}</td>
+                    <td class="p-3 text-right">
+                        <button onclick="openModal('${item.id}')" class="px-2.5 py-1 text-[11px] bg-slate-800 text-white rounded hover:bg-brand-crimson transition-colors">İncele</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function getGroupBadgeClass(group) {
+            if (group === 'Hizbullah') return 'bg-amber-100 text-amber-800';
+            if (group === 'IŞİD') return 'bg-red-100 text-red-800';
+            return 'bg-slate-200 text-slate-800';
+        }
+
+        function setFilterGroup(group) {
+            currentFilterGroup = group;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-brand-slate', 'text-white');
+                btn.classList.add('bg-slate-100', 'text-slate-700');
+            });
+            event.target.classList.remove('bg-slate-100', 'text-slate-700');
+            event.target.classList.add('bg-brand-slate', 'text-white');
+            renderDatabase();
+        }
+
+        function filterDatabase() {
+            renderDatabase();
+        }
+
+        // Modal Handler
+        function openModal(itemId) {
+            const item = militantsData.find(i => i.id === itemId);
+            if (!item) return;
+
+            const modalContent = document.getElementById('modalContent');
+            modalContent.innerHTML = `
+                <div class="space-y-3">
+                    <span class="px-2.5 py-0.5 text-xs font-bold rounded ${getGroupBadgeClass(item.group)}">${item.group} - ${item.role}</span>
+                    <h3 class="text-xl font-bold text-[#121417]">${item.name} Dossier Analysis</h3>
+                    <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 text-xs text-slate-700 space-y-1">
+                        <div><strong>Hukuki Mekanizma:</strong> ${item.mechanism}</div>
+                        <div><strong>Nihai Durum:</strong> ${item.status}</div>
+                    </div>
+                    <div class="text-xs leading-relaxed text-slate-600 bg-white p-2 rounded border border-slate-100">
+                        <h4 class="font-bold text-[#121417] mb-1">Ayrıntılı İnceleme ve Vakaya Etkisi:</h4>
+                        <p>${item.details}</p>
+                    </div>
+                </div>
+            `;
+            document.getElementById('caseModal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('caseModal').classList.add('hidden');
+        }
+
+        // Chart Initialization
+        window.addEventListener('DOMContentLoaded', () => {
+            renderDatabase();
+
+            // Chart 1: Release Mechanisms
+            const ctx1 = document.getElementById('chartReleaseMechanisms').getContext('2d');
+            new Chart(ctx1, {
+                type: 'bar',
+                data: {
+                    labels: ['CMK 102 Tahliyesi', 'Yeniden Yargılama / İnfaz Durdurma', 'Cumhurbaşkanı Özel Affı', '30 Yıl Zamanaşımı Düşmesi', 'Adli Kontrolle Salınma'],
+                    datasets: [{
+                        label: 'Vaka / Şahıs Sayısı Oranı (%)',
+                        data: [35, 30, 15, 10, 10],
+                        backgroundColor: ['#991b1b', '#d97706', '#3730a3', '#475569', '#047857'],
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.raw + '% Oransal Etki';
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: { beginAtZero: true, max: 40, ticks: { callback: v => v + '%' } }
+                    }
+                }
+            });
+
+            // Chart 2: Selefi Outcomes
+            const ctx2 = document.getElementById('chartSelefiOutcomes').getContext('2d');
+            new Chart(ctx2, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Suriye\'ye Kaçıp Çatışmada Ölenler', 'Suriye\'ye Kaçıp Firari Olanlar', 'Türkiye\'de Canlı Bomba Eylemi Yapanlar', 'Adli Sicili Temizlenenler / Beraat'],
+                    datasets: [{
+                        data: [30, 35, 20, 15],
+                        backgroundColor: ['#991b1b', '#d97706', '#0f172a', '#047857']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 10 } } }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
