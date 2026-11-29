@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sayıştay Raporlarında Görünmez Finansal Ağlar & Karteller — Sesli İnteraktif Özel Dosya</title>
+  <!-- Chosen Palette: Warm Alabaster & Editorial Slate (Alabaster #FAF9F6, Ivory #FFFFFF, Warm Stone #E2DFD7, Charcoal #121417, Cobalt #1E3A5F, Terracotta #8B1E3F, Sage #1E3A5F) -->
+  <!-- Application Structure Plan: Uygulama, 6.000–7.000 Sayıştay raporunda görünmeyen örgütsel ağları tespit eden Bağımsız Denetim Analizi metodolojisini kullanıcının hem dinleyerek hem de etkileşimli deneyerek özümsemesi için 6 ana modüle ayrılmıştır: (0) Entegre Sesli Özet Stüdyosu ve Yönetici Özeti (Web Speech API tabanlı tr-TR sesli anlatım, canlı frekans görselleştirici, hız kontrolü ve senkronize metin), (1) Makro-Ekonofizik Laboratuvarı (örneklem büyüklüğüne göre düzeltilmiş sapma ölçümü simülatörü, 2025–2026 KİK eşik altı yığılma kayması ve Fazekas CRI uyarlama matrisi), (2) Topolojik Veri Analizi ve Negatif Uzay (Resmi Özet Raporu vs. Korpus asimetrisi, spektral yarıçap yoğunlaşması ve kronik bağışıklık analizi), (3) NLP ve Semantik İzomorfi (Yoğunlaşma analiz aracı, model kıyaslaması ve MRQAP/standart şablon temizleme adımları), (4) Zamansal Faz Kilitlemesi (Kuramoto R(t), sıfır-gecikme filtresi PLI ve Hawkes içsel bulaşma simülatörü) ve (5) Çok Boyutlu Kurumsal Risk Hesaplayıcısı ile Alternatif Senaryo Testi / Mahkeme Hazırlık Kapıları. Bu mimari, yoğun matematiksel ve hukuki içeriği doğrusal okumadan kurtarıp aktif keşfe dönüştürmek için seçilmiştir. -->
+  <!-- Visualization & Content Choices: Rapor Verisi -> Hedef -> Görselleştirme / Sunum -> Etkileşim -> Gerekçe -> Kütüphane: (1) Yönetici Özeti ve 5 Eksen Özeti -> Sesli Tüketim -> Web Speech API + Canvas Dalga Formu -> Bölüm seçimi, oynat/duraklat, hız ayarı, senkronize altyazı -> Kullanıcının sesli özet talebini doğrudan karşılar (HTML5 Audio/Speech + Canvas). (2) Barney-Schulzke Beklenen MAD Eğrisi -> Küçük örneklem yanılgısını gösterme -> Çizgi Grafiği -> Örneklem N ve yıl seçimi -> N küçüldükçe ham MAD'in neden sahte alarm ürettiğini kanıtlar (Chart.js Canvas). (3) 2025 vs 2026 KİK Eşik Altı Yığılma -> 12D basamak kaymasını karşılaştırma -> Gruplanmış Çubuk Grafiği -> Yıl/limit geçişi -> 22/d ve 21/f limit güncellemelerinin 76-79'dan 97-10'a kayışını gösterir (Chart.js Canvas). (4) Resmi Özet Raporu vs Rapor Külliyatı ve Spektral Yarıçap -> Negatif uzay asimetrisini sunma -> Yatay/Dikey Çubuk Grafiği -> Görünüm değiştirici (Bulgu Dağılımı / Ağ Merkeziliği) -> %2,1 iç kontrol raporu ile %99,38 gerçeklik farkını vurgular (Chart.js Canvas). (5) Yoğunlaşma Analizi Seyreltme Kırıcısı -> Gizli yoğunluğu açığa çıkarma -> Karşılaştırmalı Çubuk Grafiği -> Metrik görünümü -> %6,26 küresel oranın M12 (%27,11) yoğunluğunu nasıl örttüğünü gösterir (Chart.js Canvas). (6) Zamansal Faz & Hawkes Bulaşması -> Dışsal şok vs içsel ağ ayrımı -> Çoklu Zaman Serisi Çizgi Grafiği -> Senaryo seçici -> PLI ve Hawkes filtrelerinin sahte Aralık/şok senkronizasyonunu elediğini gösterir (Chart.js Canvas). (7) Çok Boyutlu Kurumsal Risk Skoru -> Kurumsal risk sentezi -> Radar Grafiği + Canlı Hesaplayıcı -> 5 eksen kaydırıcısı ve hazır kurumsal profiller -> Tek eksenli hatanın ceza mekanizmasıyla elenişini öğretir (Chart.js Canvas). -->
+  <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      background-color: #FAF9F6;
+      color: #121417;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    .chart-container {
+      position: relative;
+      width: 100%;
+      max-width: 640px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 290px;
+      max-height: 360px;
+    }
+    @media (min-width: 768px) {
+      .chart-container {
+        height: 330px;
+      }
+    }
+    .waveform-container {
+      position: relative;
+      width: 100%;
+      max-width: 100%;
+      height: 64px;
+      max-height: 72px;
+    }
+    .card-surface {
+      background-color: #FFFFFF;
+      border: 1px solid #E2DFD7;
+    }
+    .card-subtle {
+      background-color: #FDFCFA;
+      border: 1px solid #E2DFD7;
+    }
+    input[type="range"] {
+      accent-color: #1E3A5F;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-100 selection:text-slate-900">
+
+  <header class="sticky top-0 z-40 bg-[#FAF9F6]/95 backdrop-blur border-b border-[#E2DFD7]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-[#1E3A5F] text-white font-bold text-sm shrink-0">SA</span>
+        <div class="min-w-0">
+          <div class="text-sm font-bold tracking-tight text-[#121417] truncate">Sayıştay Denetim Analizi Platformu</div>
+          <div class="text-xs text-[#525D6B] truncate">Sayıştay Denetim Raporları İstihbarat Matrisi</div>
+        </div>
+      </div>
+
+      <nav class="hidden lg:flex items-center gap-1 text-xs font-medium text-[#525D6B]">
+        <a href="#sesli-ozet" class="px-3 py-1.5 rounded-md hover:bg-[#F3F1EB] hover:text-[#121417] transition">Sesli Özet</a>
+        <a href="#ekonofizik" class="px-3 py-1.5 rounded-md hover:bg-[#F3F1EB] hover:text-[#121417] transition">1. İhale &amp; Sapma</a>
+        <a href="#topoloji" class="px-3 py-1.5 rounded-md hover:bg-[#F3F1EB] hover:text-[#121417] transition">2. Ağ &amp; Eksik Alanlar</a>
+        <a href="#nlp-izomorfi" class="px-3 py-1.5 rounded-md hover:bg-[#F3F1EB] hover:text-[#121417] transition">3. Metin Benzerliği</a>
+        <a href="#zamansal-faz" class="px-3 py-1.5 rounded-md hover:bg-[#F3F1EB] hover:text-[#121417] transition">4. Zaman Eşleşmesi</a>
+        <a href="#ogi-mimari" class="px-3 py-1.5 rounded-md hover:bg-[#F3F1EB] hover:text-[#121417] transition">5. Risk Skoru &amp; Doğrulama</a>
+      </nav>
+
+      <button id="headerAudioQuickBtn" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#1E3A5F] hover:bg-[#162C48] text-white text-xs font-semibold shadow-sm transition shrink-0">
+        <span id="headerPlayIcon">▶</span>
+        <span>Sesli Özeti Dinle</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+
+    <section id="sesli-ozet" class="space-y-6">
+      <div class="card-surface rounded-2xl p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
+          <div class="space-y-3 max-w-3xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-[#B45309] text-xs font-semibold">
+              <span>◈</span>
+              <span>ULUSLARARASI DENETİM STANDARTLARI &amp; SESLİ ÖZET</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#121417] leading-tight">
+              Sayıştay Raporlarında Görünmeyen Örgütsel Ağların ve Devlet Ele Geçirme Yapılarının Tespiti
+            </h1>
+            <p class="text-sm sm:text-base text-[#525D6B] leading-relaxed">
+              6.000–7.000 belgeli kamu denetim külliyatında Sayıştay bir savcılık makamı olmadığından organize suistimal ağları doğrudan adlandırılmaz; bunun yerine "usul eksikliği" veya "iç kontrol zafiyeti" diline kodlanır. Bu analiz çerçevesi, astrofizikteki <strong>kara madde</strong> mantığıyla bu görünmeyen yapıları beş analitik eksendeki kütleçekimsel bükülmeler üzerinden ölçer ve <strong>entropi yönü</strong> kriteriyle sıradan bürokratik beceriksizliği kasıtlı örgütsel koordinasyondan ayırır.
+            </p>
+          </div>
+
+          <div class="card-subtle rounded-xl p-4 lg:w-80 shrink-0 space-y-2.5">
+            <div class="text-xs font-bold uppercase tracking-wider text-[#1E3A5F]">Temel Ayırt Edici İlke: Entropi Yönü</div>
+            <div class="text-xs text-[#525D6B] leading-relaxed">
+              <strong class="text-[#121417]">Bürokratik İhmal (Yüksek Entropi):</strong> Dağınık, kuruma özgü, rastgele yönlere sapan ve tek bir çıkar odağını beslemeyen hatalar.
+            </div>
+            <div class="border-t border-[#E2DFD7] pt-2 text-xs text-[#525D6B] leading-relaxed">
+              <strong class="text-[#8B1E3F]">Yapısal Ele Geçirme (Düşük Entropi):</strong> Farklı imzacılara rağmen aynı istisna maddelerine, eşik altı bantlara, bilanço dışı şirketlere ve zaman pencerelerine kilitlenen tutarlı sapmalar.
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8 rounded-2xl bg-[#FAF9F6] border border-[#E2DFD7] p-5 sm:p-6 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="inline-block w-2.5 h-2.5 rounded-full bg-[#8B1E3F]" id="audioStatusDot"></span>
+                <h2 class="text-base sm:text-lg font-bold text-[#121417]">İnteraktif Sesli Özet Stüdyosu (Yönetici Brifingi)</h2>
+              </div>
+              <p class="text-xs text-[#525D6B] mt-0.5">
+                Raporun tamamını bölüm bölüm Türkçe sesli anlatımla dinleyin veya aşağıdaki bölüm kartlarından dilediğiniz eksene atlayın.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="audioPrevBtn" type="button" class="px-3 py-2 rounded-lg bg-white border border-[#E2DFD7] text-xs font-semibold text-[#121417] hover:bg-stone-100 transition" title="Önceki Bölüm">⏮ Önceki</button>
+              <button id="audioPlayPauseBtn" type="button" class="px-4 py-2 rounded-lg bg-[#1E3A5F] hover:bg-[#162C48] text-white text-xs font-bold shadow-sm transition flex items-center gap-2">
+                <span id="audioMainIcon">▶</span>
+                <span id="audioMainLabel">Sesli Özeti Başlat</span>
+              </button>
+              <button id="audioStopBtn" type="button" class="px-3 py-2 rounded-lg bg-white border border-[#E2DFD7] text-xs font-semibold text-[#121417] hover:bg-stone-100 transition" title="Durdur">⏹ Durdur</button>
+              <button id="audioNextBtn" type="button" class="px-3 py-2 rounded-lg bg-white border border-[#E2DFD7] text-xs font-semibold text-[#121417] hover:bg-stone-100 transition" title="Sonraki Bölüm">Sonraki ⏭</button>
+              <select id="audioRateSelect" aria-label="Anlatım Hızı" class="px-2.5 py-2 rounded-lg bg-white border border-[#E2DFD7] text-xs font-semibold text-[#121417]">
+                <option value="0.9">0.9x Yavaş</option>
+                <option value="1.0" selected>1.0x Normal</option>
+                <option value="1.2">1.2x Hızlı</option>
+                <option value="1.4">1.4x Özet</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+            <div class="lg:col-span-5 bg-white rounded-xl border border-[#E2DFD7] p-3.5 space-y-2">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-[#1E3A5F]" id="audioChapterBadge">Bölüm 1 / 6</span>
+                <span class="text-[#525D6B]" id="audioVoiceStatus">Hazır (Türkçe Sesli Anlatım)</span>
+              </div>
+              <div class="waveform-container">
+                <canvas id="audioWaveformCanvas"></canvas>
+              </div>
+              <div class="w-full bg-[#F3F1EB] rounded-full h-1.5 overflow-hidden">
+                <div id="audioProgressBar" class="bg-[#1E3A5F] h-1.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+              </div>
+              <div class="pt-2 space-y-2 border-t border-[#E2DFD7]">
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" data-mp3="/audio/gorunmez-finansal-aglar.mp3" class="mp3-track-btn px-2.5 py-1 rounded-md text-[11px] font-semibold bg-[#1E3A5F] text-white">1. Görünmez Finansal Ağlar</button>
+                  <button type="button" data-mp3="/audio/kartellerin-matematiksel-izi.mp3" class="mp3-track-btn px-2.5 py-1 rounded-md text-[11px] font-semibold bg-white border border-[#E2DFD7] text-[#121417]">2. Kartellerin Matematiksel İzi</button>
+                </div>
+                <audio id="studioAudioPlayer" controls preload="metadata" class="w-full h-9" src="/audio/gorunmez-finansal-aglar.mp3"></audio>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 bg-white rounded-xl border border-[#E2DFD7] p-4 space-y-2">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-bold text-[#121417]" id="audioCurrentTitle">0. Yönetici Özeti: Kara Madde Epistemolojisi ve Entropi Yönü</h3>
+                <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-stone-100 text-[#525D6B]" id="audioDurationEst">~50 sn</span>
+              </div>
+              <p id="audioTranscriptText" class="text-xs sm:text-sm text-[#374151] leading-relaxed">
+                Sayıştay denetim raporlarından oluşan altı ila yedi bin belgeli bir külliyatta organize suistimal ağları doğrudan isimleriyle yer almaz; çünkü Sayıştay bir adli kolluk değil, düzenlilik ve performans denetimi yapan bir yüksek denetim kurumudur. Bağımsız Denetim Analizi Kara Madde modeli, görünmeyen örgütsel yapıları tıpkı astrofizikteki karanlık madde gibi ihale tutarlarındaki sapmalar, kasıtlı denetim boşlukları, kurumlar arası şablon savunmalar ve makro şoklarla eşzamanlı faz kilitlenmeleri üzerinden ölçer.
+              </p>
+            </div>
+          </div>
+
+          <div id="audioChapterGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="card-surface rounded-xl p-5">
+          <div class="text-xs font-semibold text-[#525D6B]">Analiz Edilen Denetim Külliyatı</div>
+          <div class="text-2xl font-bold text-[#1E3A5F] mt-1">6.000–7.000</div>
+          <div class="text-xs text-[#525D6B] mt-1">1998–2025 dönemi PDF raporu (5.507 fiziksel PDF ön kalibrasyonu)</div>
+        </div>
+        <div class="card-surface rounded-xl p-5">
+          <div class="text-xs font-semibold text-[#525D6B]">İç Kontrol Asimetrisi</div>
+          <div class="text-2xl font-bold text-[#8B1E3F] mt-1">%99,38 vs %2,1</div>
+          <div class="text-xs text-[#525D6B] mt-1">Korpus taramasında iç kontrol zafiyeti %99,38 iken 2025 Resmi Özet Raporu payı %2,1</div>
+        </div>
+        <div class="card-surface rounded-xl p-5">
+          <div class="text-xs font-semibold text-[#525D6B]">Kronik Cezasızlık Direnci</div>
+          <div class="text-2xl font-bold text-[#121417] mt-1">%43,46</div>
+          <div class="text-xs text-[#525D6B] mt-1">306 kanonik bulgunun 133'ü 5–10 yıl boyunca "Yerine Getirilmedi" statüsünde</div>
+        </div>
+        <div class="card-surface rounded-xl p-5">
+          <div class="text-xs font-semibold text-[#525D6B]">Ağ Spektral Yarıçap Artışı</div>
+          <div class="text-2xl font-bold text-[#1E3A5F] mt-1">10,22 Kat</div>
+          <div class="text-xs text-[#525D6B] mt-1">Merkezi kurum ağında λ_max 1,9301'den (2012–16) 19,7279'a (2017–25) yükseldi</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ekonofizik" class="space-y-6 pt-4">
+      <div class="card-surface rounded-2xl p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#E2DFD7] pb-5">
+          <div class="space-y-2 max-w-3xl">
+            <div class="text-xs font-bold uppercase tracking-wider text-[#1E3A5F]">Eksen 1 • Yörünge Bozulmaları</div>
+            <h2 class="text-xl sm:text-2xl font-bold text-[#121417]">Makro-Ekonofizik ve İstatistiksel Sapma Kriterleri</h2>
+            <p class="text-sm text-[#525D6B] leading-relaxed">
+              Organize yapılar kamu kaynaklarını rekabetçi yörüngesinden saptırdığında parasal tutarların ölçek-değişmez yasaları kırılır. Bu bölümde, tekil kurum raporlarındaki küçük örneklem yanılgısını önleyen <strong>örneklem büyüklüğüne göre düzeltilmiş sapma ölçümü</strong> düzeltmesi ile 2025'ten 2026/1 Kamu İhale Tebliği'ne geçerken <strong>4734 m.22/d ve m.21/f eşik altı yığılma (yığılma)</strong> imzasının basamak kaymasını etkileşimli olarak inceleyebilirsiniz.
+            </p>
+          </div>
+          <button type="button" data-listen-chapter="1" class="listen-section-btn self-start px-3.5 py-2 rounded-lg bg-[#FAF9F6] hover:bg-[#F3F1EB] border border-[#E2DFD7] text-xs font-semibold text-[#121417] shrink-0 transition">
+            ▶ 1. Ekseni Dinle
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="card-subtle rounded-xl p-5 space-y-4 flex flex-col justify-between">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-base font-bold text-[#121417]">Örneklem Büyüklüğü Yanılgısı ve Düzeltilmiş Sapma Kalibrasyonu</h3>
+                <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-blue-50 text-[#1E3A5F]">Barney &amp; Schulzke (2016)</span>
+              </div>
+              <p class="text-xs text-[#525D6B] leading-relaxed">
+                Saf Benford verisinde dahi kayıt sayısı (N) küçüldükçe beklenen MAD mekanik olarak Nigrini eşiklerinin (1D: 0,015; 12D: 0,0022) üzerine çıkar. Aşağıdaki kaydırıcıyla kayıt sayısını değiştirerek ham MAD kullanımının nasıl sahte alarm ("yalancı çoban") ürettiğini gözlemleyin.
+              </p>
+            </div>
+
+            <div class="bg-white rounded-lg border border-[#E2DFD7] p-3.5 space-y-2">
+              <div class="flex items-center justify-between text-xs font-semibold">
+                <span>Kurum Raporu Parasal Kayıt Sayısı (N): <strong id="benfordNValue" class="text-[#1E3A5F]">250</strong></span>
+                <span id="benfordBiasWarning" class="text-[#8B1E3F]">12D Beklenen MAD: 0,00511 (Nigrini'nin 2,32x üstü!)</span>
+              </div>
+              <input id="benfordNSlider" type="range" min="100" max="2500" step="50" value="250" class="w-full" />
+              <div class="flex justify-between text-[11px] text-[#525D6B]">
+                <span>N = 100 (Küçük İlçe)</span>
+                <span>N = 1.000 (Büyükşehir)</span>
+                <span>N = 2.500 (Çok Yıllı)</span>
+              </div>
+            </div>
+
+            <div class="chart-container">
+              <canvas id="benfordSampleChart"></canvas>
+            </div>
+          </div>
+
+          <div class="card-subtle rounded-xl p-5 space-y-4 flex flex-col justify-between">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-base font-bold text-[#121417]">4734 KİK Eşik Altı Parçalama (Bunching) ve 12D Kayması</h3>
+                <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-amber-50 text-[#B45309]">2025 vs. 2026/1 Tebliği</span>
+              </div>
+              <p class="text-xs text-[#525D6B] leading-relaxed">
+                1 Şubat 2026 itibarıyla yürürlüğe giren 2026/1 Tebliği ile m.22/d büyükşehir sınırının 800.366 TL'den 1.021.827 TL'ye, m.21/f sınırının ise 2.668.214 TL'den 3.406.508 TL'ye çıkması, eşik altı parçalamanın iki basamaklı Benford (12D) imzasını da kaydırır.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-white rounded-lg border border-[#E2DFD7] p-3">
+              <div class="flex gap-1.5">
+                <button type="button" data-kik-year="both" class="kik-year-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-[#1E3A5F] text-white">2025 &amp; 2026 Karşılaştır</button>
+                <button type="button" data-kik-year="2025" class="kik-year-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-stone-100 text-[#121417]">2025 Limitleri</button>
+                <button type="button" data-kik-year="2026" class="kik-year-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-stone-100 text-[#121417]">2026 Limitleri</button>
+              </div>
+              <span class="text-[11px] text-[#525D6B]">Yuvarlak Tutar Eşiği: Even% &gt; %15 Kritik</span>
+            </div>
+
+            <div class="chart-container">
+              <canvas id="yığılmaShiftChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-3 pt-2">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <h3 class="text-base font-bold text-[#121417]">Fazekas CRI ve Kartel Göstergelerinin Sayıştay &amp; MİBMY Uyarlama Matrisi</h3>
+            <span class="text-xs text-[#525D6B]">Kartel Tarama Eşiği (Imhof vd.): CV ≤ 0,03 ve RD &gt; 1,30</span>
+          </div>
+          <div class="overflow-x-auto rounded-xl border border-[#E2DFD7]">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-[#FAF9F6] text-[#121417] border-b border-[#E2DFD7]">
+                  <th class="p-3 font-bold">Fazekas CRI / Kartel Göstergesi</th>
+                  <th class="p-3 font-bold">Sayıştay Raporu Metin &amp; Mevzuat Kodu</th>
+                  <th class="p-3 font-bold">MİBMY / Bütçe Kara Deliği</th>
+                  <th class="p-3 font-bold">Yanlış Pozitif Filtresi</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#E2DFD7] bg-white">
+                <tr class="hover:bg-stone-50">
+                  <td class="p-3 font-semibold text-[#1E3A5F]">İstisna ve Açık Olmayan Usul</td>
+                  <td class="p-3 text-[#374151]">4734 m.21/b (acil/afet), m.21/f (pazarlık), m.22/d (doğrudan temin) ve m.62/ı (%10 ödenek sınırı aşımı)</td>
+                  <td class="p-3 font-mono text-[11px] text-[#8B1E3F]">830 Bütçe Giderleri içinde m.21/f + m.22/d &gt; %10</td>
+                  <td class="p-3 text-[#525D6B]">OHAL, gerçek afet tarihleri ve küçük belde eşik istisnaları</td>
+                </tr>
+                <tr class="hover:bg-stone-50">
+                  <td class="p-3 font-semibold text-[#1E3A5F]">Tek Teklif &amp; Katılım Kısıtlama</td>
+                  <td class="p-3 text-[#374151]">Belirli marka-model tarif eden teknik şartname (m.12), yaklaşık maliyet sızıntısı (m.9), tek geçerli teklif</td>
+                  <td class="p-3 font-mono text-[11px] text-[#8B1E3F]">İhale bedeli / yaklaşık maliyet oranı %95–%100 bandı</td>
+                  <td class="p-3 text-[#525D6B]">Niş/tekel tedarikçi (lisanslı yazılım, tıbbi cihaz) ve piyasa emsali</td>
+                </tr>
+                <tr class="hover:bg-stone-50">
+                  <td class="p-3 font-semibold text-[#1E3A5F]">Sözleşme Değişikliği &amp; İş Artışı</td>
+                  <td class="p-3 text-[#374151]">4735 m.24 %10 (götürü) / %20 (birim fiyat) yasal iş artışı sınırına dayanan artışlar, cezasız süre uzatımı</td>
+                  <td class="p-3 font-mono text-[11px] text-[#8B1E3F]">258 Yapılmakta Olan Yatırımlar ve 910/911 teminat mektupları</td>
+                  <td class="p-3 text-[#525D6B]">4735 m.8 yasal enflasyon fiyat farkı kararnamelerinin ayrıştırılması</td>
+                </tr>
+                <tr class="hover:bg-stone-50">
+                  <td class="p-3 font-semibold text-[#1E3A5F]">Yüklenici Yoğunlaşması &amp; Kapalı Ağ</td>
+                  <td class="p-3 text-[#374151]">Farklı kurum/yıllarda aynı yüklenici veya belediye şirketinin (SPV) kümelenmesi, 320 ödeme sırası imtiyazı</td>
+                  <td class="p-3 font-mono text-[11px] text-[#8B1E3F]">320 Bütçe Emanetleri FIFO ihlali, 140/160 avans, 240/242 sermaye</td>
+                  <td class="p-3 text-[#525D6B]">Sektör-korumalı boş model (BiCM) ve yerel tedarikçi havuzu düzeltmesi</td>
+                </tr>
+                <tr class="hover:bg-stone-50">
+                  <td class="p-3 font-semibold text-[#1E3A5F]">Defter Alt-Uzayı (Ledger Nullspace)</td>
+                  <td class="p-3 text-[#374151]">Mizan denkliği (Cδ=0) bozulmadan bilanço dışı şirketlere kaynak aktarımı ve muhasebe dışı banka hesapları</td>
+                  <td class="p-3 font-mono text-[11px] text-[#8B1E3F]">94 Nazım Hesap şişkinliği, kayıt dışı 102 Banka ve SPV devirleri</td>
+                  <td class="p-3 text-[#525D6B]">Tekil muhasebe hatası ile çoklu hesap kenetlenmesinin (≥2 süreç bağı) ayrımı</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="topoloji" class="space-y-6 pt-4">
+      <div class="card-surface rounded-2xl p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#E2DFD7] pb-5">
+          <div class="space-y-2 max-w-3xl">
+            <div class="text-xs font-bold uppercase tracking-wider text-[#1E3A5F]">Eksen 2 • Kara Delikler ve Kör Noktalar</div>
+            <h2 class="text-xl sm:text-2xl font-bold text-[#121417]">Topolojik Veri Analizi (TDA) ve Negatif Uzay Kriterleri</h2>
+            <p class="text-sm text-[#525D6B] leading-relaxed">
+              Devlet ele geçirme yapılarının en belirgin imzası raporlarda yazanlardan ziyade, kasıtlı olarak denetim dışı bırakılan iştiraklerde (MNAR eksiklik) ve yaptırımsız biçimde 5–10 yıl tekrarlanan kronik bulgularda gizlidir. Çok katmanlı çizge üzerinde Sürekli Homoloji (β₀, β₁, β₂), Çekirdek-Çevre yoğunlaşması ve Cox/Markov cezasızlık direnci ölçülür.
+            </p>
+          </div>
+          <button type="button" data-listen-chapter="2" class="listen-section-btn self-start px-3.5 py-2 rounded-lg bg-[#FAF9F6] hover:bg-[#F3F1EB] border border-[#E2DFD7] text-xs font-semibold text-[#121417] shrink-0 transition">
+            ▶ 2. Ekseni Dinle
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-7 card-subtle rounded-xl p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-base font-bold text-[#121417]">Ampirik Negatif Uzay ve Ağ Yoğunlaşma Göstergeleri</h3>
+              <div class="flex gap-1.5">
+                <button type="button" data-tda-view="ddgdr" class="tda-view-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-[#1E3A5F] text-white">Resmi Özet Raporu vs. Korpus</button>
+                <button type="button" data-tda-view="network" class="tda-view-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-stone-100 text-[#121417]">Ağ Merkeziliği &amp; λ_max</button>
+              </div>
+            </div>
+            <p id="tdaChartCaption" class="text-xs text-[#525D6B] leading-relaxed">
+              2025 Dış Denetim Genel Değerlendirme Raporu'ndaki 10.783 bulgunun %89,8'i mahalli idarelere ait olup iç kontrol bulgusu yalnızca %2,1 (226 bulgu) görünmektedir; oysa kapsamlı rapor taraması kurumların %99,38'inde iç kontrol zafiyeti ve %43,46'sında 5–10 yıllık kronik tekrar tespit etmiştir.
+            </p>
+            <div class="chart-container">
+              <canvas id="tdaAsymmetryChart"></canvas>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-4">
+            <div class="card-subtle rounded-xl p-5 space-y-3">
+              <h3 class="text-base font-bold text-[#121417]">Sürekli Homoloji (Betti Sayıları) Kara Madde İzleri</h3>
+              <div class="space-y-2.5 text-xs">
+                <div class="p-3 rounded-lg bg-white border border-[#E2DFD7]">
+                  <div class="font-bold text-[#1E3A5F]">β₀ — Bağlı Bileşenler (Parçalanma / Kilitlenme)</div>
+                  <p class="text-[#525D6B] mt-1">Ağın kopuk adacıklara bölünme veya ani birleşmeyle tek bir merkezi karar odağına kilitlenme rejimini izler.</p>
+                </div>
+                <div class="p-3 rounded-lg bg-white border border-[#E2DFD7]">
+                  <div class="font-bold text-[#8B1E3F]">β₁ — 1D Döngüler ve Kayıp Köprü Boşlukları</div>
+                  <p class="text-[#525D6B] mt-1">Paravan şirket/SPV üzerinden dairesel kaynak akışı halkalarını ve denetim zincirinde kasıtlı eksik bırakılan (6085 m.38) bağlantıları yakalar.</p>
+                </div>
+                <div class="p-3 rounded-lg bg-white border border-[#E2DFD7]">
+                  <div class="font-bold text-[#1E3A5F]">β₂ — 2D Kapalı Kovuklar (Sistemik Kör Noktalar)</div>
+                  <p class="text-[#525D6B] mt-1">Çevresi yüksek yoğunluklu usulsüzlükle sarılı olmasına karşın içi tamamen "bulgusuz/sessiz" bırakılan çok kurumlu kapalı odacıkları tanımlar.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-subtle rounded-xl p-5 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-bold text-[#121417]">BKMYBS Otomasyon Paradoksu Kontrolü</h3>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-teal-50 text-[#1E3A5F]">H₃ Yanlışlama Filtresi</span>
+              </div>
+              <p class="text-xs text-[#525D6B] leading-relaxed">
+                Amortisman veya envanter gibi mekanik muhasebe hatalarını hızla düzelten bir kurumun, yalnızca idari takdir ve kaynak aktarımı içeren bulgularda (<strong>4734 m.21/b, m.22/d, 320 sıra ihlali, 240/242 SPV</strong>) 3–5 yıl üst üste <em>T₂ metin tekrarıyla</em> direnmesi, "kapasite yetersizliği" tezini çürütür.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="nlp-izomorfi" class="space-y-6 pt-4">
+      <div class="card-surface rounded-2xl p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#E2DFD7] pb-5">
+          <div class="space-y-2 max-w-3xl">
+            <div class="text-xs font-bold uppercase tracking-wider text-[#8B1E3F]">Eksen 3 • Görünmeyen Ağ Senkronizasyonu</div>
+            <h2 class="text-xl sm:text-2xl font-bold text-[#121417]">Doğal Dil İşleme (NLP) ve Semantik İzomorfi ("Tek Mutfak İzi")</h2>
+            <p class="text-sm text-[#525D6B] leading-relaxed">
+              Coğrafi olarak uzak belediye ve kurumların raporlarında aynı yılda birebir aynı savunma paragraflarının veya belirli bir tedarikçiyi tarif eden şartname kalıplarının ortaya çıkması "Tek Mutfak İzi"ni gösterir. Ortak mevzuat alıntılarından arındırılmış metinler üzerinde MinHash-LSH, NCD, yoğun Türkçe hukuk vektörleri ve MRQAP ağ regresyonu çalıştırılır.
+            </p>
+          </div>
+          <button type="button" data-listen-chapter="3" class="listen-section-btn self-start px-3.5 py-2 rounded-lg bg-[#FAF9F6] hover:bg-[#F3F1EB] border border-[#E2DFD7] text-xs font-semibold text-[#121417] shrink-0 transition">
+            ▶ 3. Ekseni Dinle
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 card-subtle rounded-xl p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-base font-bold text-[#121417]">Yoğunlaşma Analizi Seyreltme Kırıcısı ve Türkçe Hukuk Model Kıyaslaması</h3>
+              <div class="flex gap-1.5">
+                <button type="button" data-nlp-view="dilution" class="nlp-view-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-[#8B1E3F] text-white">Seyreltme Kırıcısı</button>
+                <button type="button" data-nlp-view="models" class="nlp-view-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-stone-100 text-[#121417]">MESA 0.9.3 Modeller</button>
+              </div>
+            </div>
+            <p id="nlpChartCaption" class="text-xs text-[#525D6B] leading-relaxed">
+              Raporların nötr tanıtım metinleriyle şişirilmesi 72.876 cümlede küresel ihlal oranını %6,26 (4.560 cümle) gibi rutin gösterirken, yalnızca ihlal alt-uzayı üzerinde tanımlanan R_illicit metriği M12 (%27,11) ve M10 (%20,59) yoğunlaşmasını açığa çıkarır.
+            </p>
+            <div class="chart-container">
+              <canvas id="nlpDilutionChart"></canvas>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 card-subtle rounded-xl p-5 space-y-4">
+            <h3 class="text-base font-bold text-[#121417]">Bölüm İzolasyonu (standart şablon temizleme) ve MRQAP Filtresi</h3>
+            <p class="text-xs text-[#525D6B] leading-relaxed">
+              Sayıştay denetçilerinin ortak mevzuat şablonlarının yanlış pozitif üretmemesi için bulgu blokları beş parçaya ayrılır; yalnızca olgusal <strong>Tespit</strong> ve <strong>İdare Cevabı</strong> analiz edilir:
+            </p>
+            <div class="space-y-2 text-xs">
+              <div class="flex items-center justify-between p-2.5 rounded-lg bg-white border border-[#E2DFD7]">
+                <span class="font-semibold text-[#525D6B]">1. Başlık &amp; 2. Kriter (Mevzuat)</span>
+                <span class="px-2 py-0.5 rounded bg-stone-200 text-[#374151] font-bold">HARİÇ TUTULUR</span>
+              </div>
+              <div class="flex items-center justify-between p-2.5 rounded-lg bg-white border border-[#1E3A5F]/30">
+                <span class="font-semibold text-[#121417]">3. Tespit ve Neden (Şartname/Fiil)</span>
+                <span class="px-2 py-0.5 rounded bg-blue-50 text-[#1E3A5F] font-bold">AKTİF ANALİZ</span>
+              </div>
+              <div class="flex items-center justify-between p-2.5 rounded-lg bg-white border border-[#8B1E3F]/30">
+                <span class="font-semibold text-[#121417]">4. Kamu İdaresi Cevabı (Savunma)</span>
+                <span class="px-2 py-0.5 rounded bg-amber-50 text-[#8B1E3F] font-bold">AKTİF ANALİZ</span>
+              </div>
+            </div>
+            <div class="p-3.5 rounded-lg bg-white border border-[#E2DFD7] text-xs space-y-1.5">
+              <div class="font-bold text-[#121417]">MRQAP Ağ Regresyonu Doğrulaması (p_QAP &lt; 0,01)</div>
+              <p class="text-[#525D6B] leading-relaxed">
+                Klasik OLS ikili matrislerde %40–%60 Tip-I hata üretir. MRQAP; <strong>coğrafi yakınlık</strong>, <strong>aynı Sayıştay denetim grubu</strong> ve <strong>idare türünü</strong> kontrol altında tutarak uzak şehirlerdeki savunma benzerliğinin yalnızca ortak yüklenici veya ortak istisna koduyla açıklandığını kanıtlar (380 ikiz bağlantı, d' = 5,5915).
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="zamansal-faz" class="space-y-6 pt-4">
+      <div class="card-surface rounded-2xl p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#E2DFD7] pb-5">
+          <div class="space-y-2 max-w-3xl">
+            <div class="text-xs font-bold uppercase tracking-wider text-[#1E3A5F]">Eksen 4 • Eşzamanlı Rezonans ve Bulaşma</div>
+            <h2 class="text-xl sm:text-2xl font-bold text-[#121417]">Zamansal Faz Kilitlemesi (Temporal Phase-Locking) Kriterleri</h2>
+            <p class="text-sm text-[#525D6B] leading-relaxed">
+              Görünmeyen ağlar, denetim dikkatinin dağıldığı makro şoklar, kur sıçramaları, seçim takvimleri ve mali yıl kapanışları etrafında kolektif faz kilidine girer. Sistem; <strong>Phase Lag Index (PLI)</strong> ile ortak takvim gürültüsünü eler, <strong>Çok Değişkenli Hawkes Süreci</strong> ile dışsal şokları (μ_i) kurumlar arası içsel bulaşmadan (Γ_ij) ayırır.
+            </p>
+          </div>
+          <button type="button" data-listen-chapter="4" class="listen-section-btn self-start px-3.5 py-2 rounded-lg bg-[#FAF9F6] hover:bg-[#F3F1EB] border border-[#E2DFD7] text-xs font-semibold text-[#121417] shrink-0 transition">
+            ▶ 4. Ekseni Dinle
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-8 card-subtle rounded-xl p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-base font-bold text-[#121417]">Kuramoto Düzen Parametresi R(t) ve Hawkes Bulaşma Ayrıştırması</h3>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" data-phase-scenario="capture" class="phase-scenario-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-[#1E3A5F] text-white">Koordineli Faz Kilidi (R ≥ 0,80)</button>
+                <button type="button" data-phase-scenario="december" class="phase-scenario-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-stone-100 text-[#121417]">Aralık Bütçe Kapanışı (PLI Filtresi)</button>
+              </div>
+            </div>
+            <p id="phaseScenarioDesc" class="text-xs text-[#525D6B] leading-relaxed">
+              Seçim ve kur şoku pencerelerinde bağımsız kurumların anlık faz açıları hizalanarak Kuramoto R(t) düzen parametresini 0,80 kritik eşiğinin üzerine taşır; yüksek PLI ve Hawkes dallanma katsayısı (Γ_ij) olayın dışsal şoktan değil içsel ağ yayılımından beslendiğini gösterir.
+            </p>
+            <div class="chart-container">
+              <canvas id="temporalPhaseChart"></canvas>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 space-y-4">
+            <div class="card-subtle rounded-xl p-5 space-y-3">
+              <h3 class="text-base font-bold text-[#121417]">Bağımsız Denetim Analizi Tarihsel Gecikme Hiyerarşisi</h3>
+              <p class="text-xs text-[#525D6B]">1996–2025 makro-kurumsal panelinde Toda-Yamamoto ve Transfer Entropisi ile doğrulanan öncü-ardıl bağlar:</p>
+              <div class="space-y-2 text-xs">
+                <div class="p-3 rounded-lg bg-white border border-[#E2DFD7]">
+                  <div class="flex justify-between font-bold text-[#1E3A5F]">
+                    <span>Adalet Erozyonu (t−5) → Kurumsal Güven (t)</span>
+                    <span>r = +0,960</span>
+                  </div>
+                  <div class="text-[#525D6B] mt-0.5">p &lt; 0,001, N = 18 • Kurumsal aşınma ile makro açık bağı</div>
+                </div>
+                <div class="p-3 rounded-lg bg-white border border-[#E2DFD7]">
+                  <div class="flex justify-between font-bold text-[#8B1E3F]">
+                    <span>Basın Baskısı (t−3) → Finans Köpüğü</span>
+                    <span>r = +0,905</span>
+                  </div>
+                  <div class="text-[#525D6B] mt-0.5">p &lt; 0,001, N = 20 • Denetim görünürlüğü azalışı etkisi</div>
+                </div>
+                <div class="p-3 rounded-lg bg-white border border-[#E2DFD7]">
+                  <div class="font-bold text-[#1E3A5F]">Çift-Zamanlı (Bitemporal) Veri Kuralı</div>
+                  <div class="text-[#525D6B] mt-0.5">Gelecek sızıntısını önlemek için <code>event_date</code> (ihale günü) ile <code>knowledge_time</code> (rapor yayım tarihi) ayrı mühürlenir.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ogi-mimari" class="space-y-6 pt-4">
+      <div class="card-surface rounded-2xl p-6 sm:p-8 space-y-8">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#E2DFD7] pb-5">
+          <div class="space-y-2 max-w-3xl">
+            <div class="text-xs font-bold uppercase tracking-wider text-[#1E3A5F]">Eksen 5 • Sentez, Skorlama ve Delil Zinciri</div>
+            <h2 class="text-xl sm:text-2xl font-bold text-[#121417]">Örgütsel Kütleçekim İndeksi (Risk Skoru) Simülatörü ve 20 Özellik Matrisi</h2>
+            <p class="text-sm text-[#525D6B] leading-relaxed">
+              20 somut özellik (F01–F20), Ledoit-Wolf kovaryans daraltması ve hibrit entropi ağırlıklarıyla beş eksene indirgenir. <strong>Telafisiz Adjusted Mazziotta-Pareto</strong> formülü (<code>Risk Skoru = Ağırlıklı Ortalama − σ·cv</code>), tek bir eksende yüksek puan alıp diğerlerinde sıfır veren bürokratik hataları cezalandırarak yalnızca çok eksenli yakınsamaları yukarı taşır.
+            </p>
+          </div>
+          <button type="button" data-listen-chapter="5" class="listen-section-btn self-start px-3.5 py-2 rounded-lg bg-[#FAF9F6] hover:bg-[#F3F1EB] border border-[#E2DFD7] text-xs font-semibold text-[#121417] shrink-0 transition">
+            ▶ 5. Ekseni Dinle
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-6 card-subtle rounded-xl p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-base font-bold text-[#121417]">İnteraktif Risk Skoru Telafisiz Skor Hesaplayıcı</h3>
+              <div class="flex flex-wrap gap-1">
+                <button type="button" data-ogi-preset="capture" class="ogi-preset-btn px-2.5 py-1 rounded text-[11px] font-semibold bg-[#8B1E3F] text-white">Ele Geçirme Ağı</button>
+                <button type="button" data-ogi-preset="single" class="ogi-preset-btn px-2.5 py-1 rounded text-[11px] font-semibold bg-stone-200 text-[#121417]">Tek Eksenli Hata</button>
+                <button type="button" data-ogi-preset="clean" class="ogi-preset-btn px-2.5 py-1 rounded text-[11px] font-semibold bg-stone-200 text-[#121417]">Temiz İdare</button>
+              </div>
+            </div>
+
+            <div class="space-y-3 text-xs">
+              <div>
+                <div class="flex justify-between font-semibold mb-1">
+                  <span>1. Topoloji ve Negatif Uzay (Ağırlık: %28)</span>
+                  <span id="ogiVal0" class="text-[#1E3A5F] font-bold">86</span>
+                </div>
+                <input id="ogiSlider0" type="range" min="0" max="100" value="86" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between font-semibold mb-1">
+                  <span>2. Makro-Ekonofizik &amp; İhale Sapması (Ağırlık: %25)</span>
+                  <span id="ogiVal1" class="text-[#1E3A5F] font-bold">82</span>
+                </div>
+                <input id="ogiSlider1" type="range" min="0" max="100" value="82" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between font-semibold mb-1">
+                  <span>3. Zamansal Faz Kilitlemesi (Ağırlık: %22)</span>
+                  <span id="ogiVal2" class="text-[#1E3A5F] font-bold">79</span>
+                </div>
+                <input id="ogiSlider2" type="range" min="0" max="100" value="79" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between font-semibold mb-1">
+                  <span>4. Semantik İzomorfi &amp; Kamuflaj (Ağırlık: %15)</span>
+                  <span id="ogiVal3" class="text-[#1E3A5F] font-bold">84</span>
+                </div>
+                <input id="ogiSlider3" type="range" min="0" max="100" value="84" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between font-semibold mb-1">
+                  <span>5. Entropi Yönü &amp; Çoklu Kenetlenme (Ağırlık: %10)</span>
+                  <span id="ogiVal4" class="text-[#1E3A5F] font-bold">88</span>
+                </div>
+                <input id="ogiSlider4" type="range" min="0" max="100" value="88" class="w-full" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2.5 pt-2">
+              <div class="bg-white rounded-lg border border-[#E2DFD7] p-3 text-center">
+                <div class="text-[11px] text-[#525D6B]">Ham Ağırlıklı Ort.</div>
+                <div id="ogiRawScore" class="text-lg font-bold text-[#121417]">83,1</div>
+              </div>
+              <div class="bg-white rounded-lg border border-[#E2DFD7] p-3 text-center">
+                <div class="text-[11px] text-[#525D6B]">Dengesizlik Cezası (σ·cv)</div>
+                <div id="ogiPenaltyScore" class="text-lg font-bold text-[#8B1E3F]">−0,1</div>
+              </div>
+              <div class="bg-white rounded-lg border border-[#1E3A5F]/40 p-3 text-center">
+                <div class="text-[11px] text-[#525D6B]">Nihai Risk Skoru Skoru</div>
+                <div id="ogiFinalScore" class="text-lg font-bold text-[#1E3A5F]">83,0</div>
+              </div>
+            </div>
+
+            <div id="ogiDecisionBanner" class="p-3.5 rounded-lg bg-amber-50 border border-amber-200 text-xs text-[#92400E] leading-relaxed">
+              <strong>Karar Durumu:</strong> Çok eksenli tutarlı yakınsama tespit edildi. BY-FDR (p ≤ 8,22×10⁻⁷) ve ACH yanlışlama kapılarına sevk edilir.
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 card-subtle rounded-xl p-5 space-y-4">
+            <h3 class="text-base font-bold text-[#121417]">Beş Eksenli Kütleçekimsel Profil (Radar Analizi)</h3>
+            <p class="text-xs text-[#525D6B]">
+              Dengeli çokgen genişliği gerçek kurumsal ele geçirme sinyalini; tek köşeye sivrilen yıldız biçimi ise münferit hatayı (yüksek σ·cv cezası) temsil eder.
+            </p>
+            <div class="chart-container">
+              <canvas id="ogiRadarChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-base font-bold text-[#121417]">Otomatik Özellik Çıkarımı Matrisi (F01–F20)</h3>
+              <p class="text-xs text-[#525D6B]">6.000+ PDF rapor için Python (PyMuPDF, pdfplumber, Docling, DuckDB) boru hattından üretilen 20 gösterge</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <input id="featureSearchInput" type="text" placeholder="Özellik, kütüphane veya eşik ara..." class="px-3 py-1.5 rounded-lg bg-white border border-[#E2DFD7] text-xs w-56" />
+              <select id="featureAxisFilter" aria-label="Eksen Filtresi" class="px-3 py-1.5 rounded-lg bg-white border border-[#E2DFD7] text-xs font-semibold">
+                <option value="ALL">Tüm Eksenler (20 Özellik)</option>
+                <option value="Ekonofizik">Ekonofizik (F01–F08)</option>
+                <option value="Topoloji/TDA">Topoloji / TDA (F09–F13)</option>
+                <option value="NLP/İzomorfi">NLP / İzomorfi (F14–F17)</option>
+                <option value="Zamansal Faz">Zamansal Faz (F18–F20)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto rounded-xl border border-[#E2DFD7] max-h-96 overflow-y-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="sticky top-0 bg-[#FAF9F6] text-[#121417] border-b border-[#E2DFD7]">
+                <tr>
+                  <th class="p-3 font-bold">Kod</th>
+                  <th class="p-3 font-bold">Eksen</th>
+                  <th class="p-3 font-bold">Özellik Adı</th>
+                  <th class="p-3 font-bold">Python Yığını</th>
+                  <th class="p-3 font-bold">Referans ve Kritik Eşik</th>
+                </tr>
+              </thead>
+              <tbody id="featuresTableBody" class="divide-y divide-[#E2DFD7] bg-white"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-2">
+          <div class="lg:col-span-7 card-subtle rounded-xl p-5 space-y-4">
+            <h3 class="text-base font-bold text-[#121417]">Rakip Hipotezlerin Analizi (ACH) ve Popper Yanlışlama Matrisi</h3>
+            <p class="text-xs text-[#525D6B]">
+              Yüksek Risk Skoru üreten hiçbir küme, dört alternatif masum/tekil hipotez (H₁–H₄) istatistiksel olarak yanlışlanmadan örgütsel ele geçirme (H₅) sınıfına yükseltilemez.
+            </p>
+            <div class="space-y-2 text-xs">
+              <div class="p-3 rounded-lg bg-white border border-[#E2DFD7]">
+                <span class="font-bold text-[#1E3A5F]">H₁ — Veri / OCR Hatası:</span> Ham PDF SHA-256 hash doğrulaması ve kaynak sayfa koordinat çapraz kontrolü ile yanlışlanır.
+              </div>
+              <div class="p-3 rounded-lg bg-white border border-[#E2DFD7]">
+                <span class="font-bold text-[#1E3A5F]">H₂ — Dışsal Makro / Takvim Şoku:</span> TÜFE deflasyonu, iki-yönlü sabit etkiler, PLI (sıfır-gecikme elemesi) ve Hawkes μ_i(t) ayrıştırmasıyla yanlışlanır.
+              </div>
+              <div class="p-3 rounded-lg bg-white border border-[#E2DFD7]">
+                <span class="font-bold text-[#1E3A5F]">H₃ — Bürokratik Beceriksizlik:</span> Hata vektörü entropisinin çöküşü, BKMYBS sonrası mekanik hatalar düşerken takdirî bulguların artması ve T₂ kronik direnciyle yanlışlanır.
+              </div>
+              <div class="p-3 rounded-lg bg-white border border-[#E2DFD7]">
+                <span class="font-bold text-[#1E3A5F]">H₄ — Münferit Kurum İçi İhlal:</span> Bağımsız kurumlar arası MRQAP (p &lt; 0,01), BiCM çekirdek-çevre (p &lt; 0,01) ve çapraz-kurum Hawkes uyarımı (Γ_ij &gt; 0) ile yanlışlanır.
+              </div>
+              <div class="p-3 rounded-lg bg-amber-50 border border-amber-200">
+                <span class="font-bold text-[#B45309]">H₅ — Senkronize Yapısal Ele Geçirme:</span> H₁–H₄ elendikten sonra en az iki bağımsız delil ailesinin aynı ağı işaretlemesiyle doğrulanır.
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-4">
+            <div class="card-subtle rounded-xl p-5 space-y-3">
+              <h3 class="text-base font-bold text-[#121417]">Sertifikasyon Kapıları ve Mahkeme Hazırlık Denklemi</h3>
+              <div class="p-3 rounded-lg bg-white border border-[#E2DFD7] font-mono text-xs text-center font-bold text-[#1E3A5F]">
+                CourtReadyFinding = A ∩ E ∩ M ∩ L ∩ C ∩ R
+              </div>
+              <ul class="space-y-1.5 text-xs text-[#525D6B]">
+                <li><strong class="text-[#121417]">Çoklu Test (BY-FDR):</strong> m = 6.500 rapor için q = 0,05 hedefinde p ≤ 8,22×10⁻⁷ sıkılaştırması.</li>
+                <li><strong class="text-[#121417]">En Zayıf Halka Sertifikasyonu:</strong> Clopper-Pearson FPR_UB ≤ %3,26, d' ≥ 1,78 (korpusta 5,5915), ECE ≤ 0,0124.</li>
+                <li><strong class="text-[#121417]">Sınırlandırılmış Dil:</strong> Eksik sütun varsa çıktı kesinlikle suçlama dili olmadan <em>"inceleme öncelikli yapısal tutarsızlık kümesi"</em> olarak sunulur.</li>
+              </ul>
+            </div>
+
+            <div class="card-subtle rounded-xl p-5 space-y-2.5">
+              <h3 class="text-sm font-bold text-[#1E3A5F]">Üretim Ortamı İçin 3 Tamamlama Köprüsü</h3>
+              <div class="text-xs text-[#525D6B] space-y-1.5">
+                <div><strong>1. EKAP &amp; TTSG Köprüsü:</strong> Anonimleştirilmiş yüklenicilerin ve 6085 m.4 dışı ikinci kademe iştiraklerin gerçek faydalanıcı grafını kapatmak.</div>
+                <div><strong>2. Altın Standart Doğrulama (n ≥ 500):</strong> Temyiz Kurulu kararlarıyla çapraz etiketli kör kırmızı takım kalibrasyonu.</div>
+                <div><strong>3. Sürüm Kontrollü Mevzuat Pasaportu:</strong> 1998–2026 KİK limitleri ve TÜFE deflatörlerinin deterministik mühürlenmesi.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-[#E2DFD7] bg-[#FAF9F6] mt-12 py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#525D6B]">
+      <div>Bağımsız Denetim Analizi Kara Madde Analitik Kriterler Matrisi • <em>Red Flag ≠ Fraud</em> &amp; <em>Veritas Per Se</em></div>
+      <div>Kaynak: Sayıştay Denetim Raporları (1998–2025) Çok Eksenli İstihbarat Metodolojisi</div>
+    </div>
+  </footer>
+
+  <script>
+    function wrapLabel(label, maxLen) {
+      if (!label || label.length <= maxLen) return label;
+      const words = label.split(' ');
+      const lines = [];
+      let current = '';
+      for (let i = 0; i < words.length; i++) {
+        const test = current ? current + ' ' + words[i] : words[i];
+        if (test.length <= maxLen) {
+          current = test;
+        } else {
+          if (current) lines.push(current);
+          current = words[i];
+        }
+      }
+      if (current) lines.push(current);
+      return lines;
+    }
+
+    const audioChapters = [
+      {
+        title: "0. Yönetici Özeti: Kara Madde Epistemolojisi ve Entropi Yönü",
+        duration: "~55 sn",
+        shortLabel: "0. Yönetici Özeti",
+        text: "Sayıştay denetim raporlarından oluşan altı ila yedi bin belgeli bir külliyatta organize suistimal ağları doğrudan isimleriyle yer almaz; çünkü Sayıştay bir adli kolluk değil, düzenlilik ve performans denetimi yapan bir yüksek denetim kurumudur. Bağımsız Denetim Analizi Kara Madde modeli, görünmeyen örgütsel yapıları tıpkı astrofizikteki karanlık madde gibi ihale tutarlarındaki sapmalar, kasıtlı denetim boşlukları, kurumlar arası şablon savunmalar ve makro şoklarla eşzamanlı faz kilitlenmeleri üzerinden ölçer. Sıradan bürokratik beceriksizlik ile kasıtlı ele geçirmeyi ayıran temel ölçüt entropi yönüdür: ihmal yüksek entropili dağınık hatalar üretirken, yapısal ele geçirme farklı imzacılara rağmen aynı istisna maddelerine ve eşik altı bantlara kilitlenen düşük entropili sapmalar üretir."
+      },
+      {
+        title: "1. Eksen: Makro-Ekonofizik ve KİK Eşik Altı Yığılma",
+        duration: "~50 sn",
+        shortLabel: "1. İhale &amp; Sapma & İhale",
+        text: "Birinci eksende kamu harcamalarının doğal ölçek-değişmez dağılımındaki kırılmalar üç katmanlı Benford Yasası, yuvarlak tutar testleri ve eşik altı yığılma ekonometrisiyle ölçülür. Tekil belediye raporlarında kayıt sayısı az olduğu için ham Benford eşikleri sahte alarm üretir; bu nedenle örneklem büyüklüğüne göre düzeltilmiş Düzeltilmiş Sapma kullanılır. Ayrıca 2026 yılında 4734 sayılı Kanunun 22-d doğrudan temin sınırının bir milyon yirmi bir bin sekiz yüz yirmi yedi liraya yükselmesiyle eşik altı parçalamanın iki basamaklı Benford izi doksan yedi ile on bandına kaymaktadır. Bu bulgular Fazekas Yolsuzluk Riski Endeksi ve üç yüz yirmi bütçe emanetleri sıra ihlalleriyle birleştirilir."
+      },
+      {
+        title: "2. Eksen: Topolojik Veri Analizi ve Negatif Uzay",
+        duration: "~50 sn",
+        shortLabel: "2. TDA & Negatif Uzay",
+        text: "İkinci eksen raporlarda yazanlardan ziyade kasıtlı olarak dışarıda bırakılan karanlık bölgelere odaklanır. 2025 Genel Değerlendirme Raporunda iç kontrol bulguları toplamın yalnızca yüzde iki virgül biri görünürken, kapsamlı rapor taraması kurumların yüzde doksan dokuz virgül otuz sekizinde iç kontrol zafiyeti ve yüzde kırk üç virgül kırk altısında beş ila on yıl süren kronik cezasızlık tespit etmiştir. Çok katmanlı çizgede sürekli homoloji ile paravan belediye şirketleri üzerinden kurulan döngüsel boşluklar ve merkezi kurum ağındaki on katı aşan spektral yarıçap yoğunlaşması yakalanır."
+      },
+      {
+        title: "3. Eksen: NLP, Semantik İzomorfi ve Tek Mutfak İzi",
+        duration: "~45 sn",
+        shortLabel: "3. NLP & İzomorfi",
+        text: "Üçüncü eksende birbirinden uzak şehirlerdeki kurumların raporlarında aynı yılda birebir aynı savunma paragraflarının veya belirli bir yükleniciyi tarif eden şartname kalıplarının çıkması Tek Mutfak İzi olarak modellenir. Ortak mevzuat alıntıları dışlandıktan sonra yoğun Türkçe hukuk vektörleriyle korpus genelinde üç yüz seksen örgütsel ikiz bağlantı saptanmıştır. Yoğunlaşma analiz aracı ise nötr bürokratik cümlelerle gizlenen yüzde altı virgül yirmi altılık küresel ihlal oranının arkasındaki gerçek yoğunlaşmayı açığa çıkarır ve ağ karşılaştırma testiyle standart genelge şablonlarını eler."
+      },
+      {
+        title: "4. Eksen: Zamansal Faz Kilitlemesi ve Hawkes Bulaşması",
+        duration: "~45 sn",
+        shortLabel: "4. Zaman Eşleşmesi",
+        text: "Dördüncü eksen görünmeyen ağların seçim takvimleri, döviz şokları ve mali yıl kapanışları etrafındaki eşzamanlı hareketini analiz eder. Eşzamanlılık göstergesi sıfır virgül seksen eşiğini aştığında kolektif sürüleşme sinyali doğar. Tüm belediyelerin Aralık ayında aynı anda harcama yapmasından kaynaklanan sahte senkronizasyonu elemek için sıfır gecikmeli ortak takvimi silen Zaman Kayması Filtresi ve dışsal makro şokları kurumlar arası içsel bulaşmadan ayıran çok değişkenli içsel bulaşma modeli işletilir."
+      },
+      {
+        title: "5. Eksen: Risk Skoru Telafisiz Skorlama ve Mahkeme Hazırlık Kapıları",
+        duration: "~50 sn",
+        shortLabel: "5. Risk Skoru & Doğrulama",
+        text: "Beşinci ve son aşamada yirmi otomatik özellik, telafisiz dengeli çok boyutlu puanlama yöntemiyle Çok Boyutlu Risk İndeksinde birleştirilir. Bu mekanizma tek bir eksende hata yapıp diğer dört eksende temiz görünen idareleri cezalandırarak yanlış pozitifleri önler. Altı bin beş yüz raporluk ölçekte çoklu test hata düzeltmesi, yüzde üç virgül yirmi altı istatistiksel hata üst sınırı ve dört rakip masum hipotezin yanlışlanması tamamlanmadan hiçbir bulgu mahkeme hazırlık düzeyine yükseltilmez."
+      }
+    ];
+
+    let currentChapterIdx = 0;
+    let isPlaying = false;
+    let isPaused = false;
+    let simProgress = 0;
+    const studioAudio = document.getElementById('studioAudioPlayer');
+    const TRACK_AGLAR = '/audio/gorunmez-finansal-aglar.mp3';
+    const TRACK_KARTEL = '/audio/kartellerin-matematiksel-izi.mp3';
+
+    function setTrack(src, autoPlay) {
+      if (!studioAudio) return;
+      if (studioAudio.getAttribute('src') !== src) {
+        studioAudio.src = src;
+        studioAudio.load();
+      }
+      document.querySelectorAll('.mp3-track-btn').forEach(b => {
+        const active = b.getAttribute('data-mp3') === src;
+        b.className = active
+          ? 'mp3-track-btn px-2.5 py-1 rounded-md text-[11px] font-semibold bg-[#1E3A5F] text-white'
+          : 'mp3-track-btn px-2.5 py-1 rounded-md text-[11px] font-semibold bg-white border border-[#E2DFD7] text-[#121417]';
+      });
+      const rate = parseFloat(document.getElementById('audioRateSelect').value) || 1.0;
+      studioAudio.playbackRate = rate;
+      if (autoPlay) {
+        studioAudio.play().catch(() => {});
+      }
+    }
+
+    document.querySelectorAll('.mp3-track-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        setTrack(btn.getAttribute('data-mp3'), true);
+      });
+    });
+
+    const statusEl = document.getElementById('audioVoiceStatus');
+    if (statusEl) statusEl.textContent = 'Stüdyo MP3 Yayını Aktif';
+
+    const chapterGrid = document.getElementById('audioChapterGrid');
+    audioChapters.forEach((ch, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'audio-chapter-card text-left p-3 rounded-xl border transition ' + (idx === 0 ? 'bg-white border-[#1E3A5F] shadow-sm' : 'bg-white/70 border-[#E2DFD7] hover:bg-white');
+      btn.dataset.idx = String(idx);
+      btn.innerHTML = '<div class="flex items-center justify-between text-[11px] font-bold text-[#1E3A5F]"><span>' + ch.shortLabel + '</span><span class="text-[#525D6B]">' + ch.duration + '</span></div><div class="text-xs text-[#374151] mt-1 line-clamp-1">' + ch.title.replace(/^\d+\.\s*/, '') + '</div>';
+      btn.addEventListener('click', () => {
+        playChapter(idx);
+      });
+      chapterGrid.appendChild(btn);
+    });
+
+    function updateChapterUI(idx) {
+      currentChapterIdx = idx;
+      const ch = audioChapters[idx];
+      document.getElementById('audioChapterBadge').textContent = 'Bölüm ' + (idx + 1) + ' / ' + audioChapters.length;
+      document.getElementById('audioCurrentTitle').textContent = ch.title;
+      document.getElementById('audioDurationEst').textContent = ch.duration;
+      document.getElementById('audioTranscriptText').textContent = ch.text;
+
+      document.querySelectorAll('.audio-chapter-card').forEach((card, i) => {
+        card.className = i === idx
+          ? 'audio-chapter-card text-left p-3 rounded-xl border transition bg-white border-[#1E3A5F] shadow-sm'
+          : 'audio-chapter-card text-left p-3 rounded-xl border transition bg-white/70 border-[#E2DFD7] hover:bg-white';
+      });
+    }
+
+    function updatePlayButtonState(playing) {
+      const mainIcon = document.getElementById('audioMainIcon');
+      const mainLabel = document.getElementById('audioMainLabel');
+      const headerIcon = document.getElementById('headerPlayIcon');
+      const dot = document.getElementById('audioStatusDot');
+      if (playing) {
+        mainIcon.textContent = '⏸';
+        mainLabel.textContent = 'Duraklat';
+        headerIcon.textContent = '⏸';
+        dot.className = 'inline-block w-2.5 h-2.5 rounded-full bg-[#1E3A5F] animate-ping';
+      } else {
+        mainIcon.textContent = '▶';
+        mainLabel.textContent = isPaused ? 'Devam Et' : 'Sesli Özeti Başlat';
+        headerIcon.textContent = '▶';
+        dot.className = 'inline-block w-2.5 h-2.5 rounded-full bg-[#8B1E3F]';
+      }
+    }
+
+    function stopAudioAll() {
+      isPlaying = false;
+      isPaused = false;
+      simProgress = 0;
+      if (studioAudio) {
+        studioAudio.pause();
+        studioAudio.currentTime = 0;
+      }
+      document.getElementById('audioProgressBar').style.width = '0%';
+      updatePlayButtonState(false);
+    }
+
+    function playChapter(idx) {
+      updateChapterUI(idx);
+      const targetSrc = idx < 3 ? TRACK_AGLAR : TRACK_KARTEL;
+      setTrack(targetSrc, true);
+      isPlaying = true;
+      isPaused = false;
+      updatePlayButtonState(true);
+    }
+
+    if (studioAudio) {
+      studioAudio.addEventListener('play', () => { isPlaying = true; isPaused = false; updatePlayButtonState(true); });
+      studioAudio.addEventListener('pause', () => { if (!studioAudio.ended) { isPlaying = false; isPaused = true; updatePlayButtonState(false); } });
+      studioAudio.addEventListener('ended', () => { isPlaying = false; isPaused = false; updatePlayButtonState(false); });
+      studioAudio.addEventListener('timeupdate', () => {
+        if (studioAudio.duration) {
+          simProgress = (studioAudio.currentTime / studioAudio.duration) * 100;
+          document.getElementById('audioProgressBar').style.width = simProgress.toFixed(1) + '%';
+        }
+      });
+    }
+
+    document.getElementById('audioRateSelect').addEventListener('change', (e) => {
+      if (studioAudio) studioAudio.playbackRate = parseFloat(e.target.value) || 1.0;
+    });
+
+    document.getElementById('audioPlayPauseBtn').addEventListener('click', () => {
+      if (!studioAudio) return;
+      if (isPlaying) {
+        studioAudio.pause();
+      } else {
+        studioAudio.playbackRate = parseFloat(document.getElementById('audioRateSelect').value) || 1.0;
+        studioAudio.play().catch(() => {});
+      }
+    });
+
+    document.getElementById('headerAudioQuickBtn').addEventListener('click', () => {
+      document.getElementById('sesli-ozet').scrollIntoView({ behavior: 'smooth' });
+      if (!isPlaying) playChapter(currentChapterIdx);
+    });
+
+    document.getElementById('audioStopBtn').addEventListener('click', stopAudioAll);
+
+    document.getElementById('audioPrevBtn').addEventListener('click', () => {
+      const prev = (currentChapterIdx - 1 + audioChapters.length) % audioChapters.length;
+      playChapter(prev);
+    });
+
+    document.getElementById('audioNextBtn').addEventListener('click', () => {
+      const next = (currentChapterIdx + 1) % audioChapters.length;
+      playChapter(next);
+    });
+
+    document.querySelectorAll('.listen-section-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const chIdx = parseInt(btn.dataset.listenChapter, 10);
+        document.getElementById('sesli-ozet').scrollIntoView({ behavior: 'smooth' });
+        playChapter(chIdx);
+      });
+    });
+
+    const waveCanvas = document.getElementById('audioWaveformCanvas');
+    const waveCtx = waveCanvas.getContext('2d');
+    let wavePhase = 0;
+
+    function drawWaveform() {
+      const rect = waveCanvas.parentElement.getBoundingClientRect();
+      if (waveCanvas.width !== Math.floor(rect.width) || waveCanvas.height !== Math.floor(rect.height)) {
+        waveCanvas.width = Math.max(200, Math.floor(rect.width));
+        waveCanvas.height = Math.max(48, Math.floor(rect.height));
+      }
+      const w = waveCanvas.width;
+      const h = waveCanvas.height;
+      waveCtx.clearRect(0, 0, w, h);
+
+      const barCount = 44;
+      const gap = 3;
+      const barW = Math.max(2, (w - (barCount - 1) * gap) / barCount);
+
+      for (let i = 0; i < barCount; i++) {
+        const norm = i / barCount;
+        const amp = isPlaying
+          ? (0.28 + 0.65 * Math.abs(Math.sin(wavePhase + i * 0.35)) * Math.sin(norm * Math.PI))
+          : (0.14 + 0.12 * Math.sin(i * 0.5));
+        const barH = Math.max(4, amp * (h - 8));
+        const x = i * (barW + gap);
+        const y = (h - barH) / 2;
+        waveCtx.fillStyle = (norm * 100 <= simProgress) ? '#1E3A5F' : (isPlaying ? '#8B1E3F' : '#CBD5E1');
+        waveCtx.fillRect(x, y, barW, barH);
+      }
+      if (isPlaying) wavePhase += 0.14;
+      requestAnimationFrame(drawWaveform);
+    }
+    drawWaveform();
+
+    const sampleSizes = [100, 250, 500, 1000, 1500, 2000, 2500];
+    const expectedMad1D = [0.02352, 0.01488, 0.01052, 0.00744, 0.00607, 0.00526, 0.00470];
+    const expectedMad12D = [0.00808, 0.00511, 0.00361, 0.00251, 0.00208, 0.00180, 0.00161];
+
+    const benfordChart = new Chart(document.getElementById('benfordSampleChart').getContext('2d'), {
+      type: 'line',
+      data: {
+        labels: sampleSizes.map(n => 'N=' + n),
+        datasets: [
+          {
+            label: '1D Beklenen Rastgele MAD',
+            data: expectedMad1D,
+            borderColor: '#1E3A5F',
+            backgroundColor: 'rgba(29, 78, 137, 0.1)',
+            tension: 0.3,
+            borderWidth: 2.5,
+            pointRadius: 4
+          },
+          {
+            label: 'Nigrini 1D Eşiği (0,015)',
+            data: sampleSizes.map(() => 0.015),
+            borderColor: '#1E3A5F',
+            borderDash: [6, 4],
+            borderWidth: 1.5,
+            pointRadius: 0
+          },
+          {
+            label: '12D Beklenen Rastgele MAD',
+            data: expectedMad12D,
+            borderColor: '#8B1E3F',
+            backgroundColor: 'rgba(192, 86, 33, 0.1)',
+            tension: 0.3,
+            borderWidth: 2.5,
+            pointRadius: 4
+          },
+          {
+            label: 'Nigrini 12D Eşiği (0,0022)',
+            data: sampleSizes.map(() => 0.0022),
+            borderColor: '#8B1E3F',
+            borderDash: [6, 4],
+            borderWidth: 1.5,
+            pointRadius: 0
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } },
+          tooltip: {
+            callbacks: {
+              label: ctx => ctx.dataset.label + ': ' + ctx.parsed.y.toFixed(5)
+            }
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            title: { display: true, text: 'MAD Değeri', font: { size: 11 } }
+          }
+        }
+      }
+    });
+
+    document.getElementById('benfordNSlider').addEventListener('input', e => {
+      const n = parseInt(e.target.value, 10);
+      document.getElementById('benfordNValue').textContent = String(n);
+      const exp12 = (0.0808 / Math.sqrt(n / 100)).toFixed(5);
+      const ratio = (parseFloat(exp12) / 0.0022).toFixed(2);
+      const warnEl = document.getElementById('benfordBiasWarning');
+      if (parseFloat(exp12) > 0.0022) {
+        warnEl.textContent = '12D Beklenen MAD: ' + exp12 + ' (Nigrini\'nin ' + ratio + 'x üstü!)';
+        warnEl.className = 'text-[#8B1E3F] font-semibold';
+      } else {
+        warnEl.textContent = '12D Beklenen MAD: ' + exp12 + ' (Güvenli Bölge)';
+        warnEl.className = 'text-[#1E3A5F] font-semibold';
+      }
+    });
+
+    const yığılmaLabels = [
+      '25-26 Bandı (2025 m.21/f)',
+      '32-34 Bandı (2026 m.21/f)',
+      '76-79 Bandı (2025 m.22/d)',
+      '97-10 Bandı (2026 m.22/d)'
+    ].map(l => wrapLabel(l, 16));
+
+    const yığılmaChart = new Chart(document.getElementById('yığılmaShiftChart').getContext('2d'), {
+      type: 'bar',
+      data: {
+        labels: yığılmaLabels,
+        datasets: [
+          {
+            label: 'Teorik Benford (%)',
+            data: [3.35, 3.92, 2.25, 4.62],
+            backgroundColor: '#CBD5E1',
+            borderRadius: 4
+          },
+          {
+            label: '2025 Eşik Altı Yığılma (%)',
+            data: [8.40, 4.05, 9.15, 4.70],
+            backgroundColor: '#1E3A5F',
+            borderRadius: 4
+          },
+          {
+            label: '2026/1 Tebliği Yığılma (%)',
+            data: [3.48, 8.95, 2.38, 10.40],
+            backgroundColor: '#8B1E3F',
+            borderRadius: 4
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } },
+          tooltip: {
+            callbacks: {
+              label: ctx => ctx.dataset.label + ': %' + ctx.parsed.y.toFixed(2)
+            }
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            title: { display: true, text: '12D Basamak Frekansı (%)', font: { size: 11 } }
+          }
+        }
+      }
+    });
+
+    document.querySelectorAll('.kik-year-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.kikYear;
+        document.querySelectorAll('.kik-year-btn').forEach(b => {
+          b.className = (b === btn)
+            ? 'kik-year-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-[#1E3A5F] text-white'
+            : 'kik-year-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-stone-100 text-[#121417]';
+        });
+        yığılmaChart.data.datasets[1].hidden = (mode === '2026');
+        yığılmaChart.data.datasets[2].hidden = (mode === '2025');
+        yığılmaChart.update();
+      });
+    });
+
+    const tdaChart = new Chart(document.getElementById('tdaAsymmetryChart').getContext('2d'), {
+      type: 'bar',
+      data: {
+        labels: [
+          wrapLabel('2025 Resmi Özet Raporu Mahalli İdare Payı', 16),
+          wrapLabel('2025 Resmi Özet Raporu İç Kontrol Payı', 16),
+          wrapLabel('Rapor Külliyatı İç Kontrol Zafiyeti', 16),
+          wrapLabel('5-10 Yıl Kronik Tekrar Oranı', 16)
+        ],
+        datasets: [
+          {
+            label: 'Oran (%)',
+            data: [89.8, 2.1, 99.38, 43.46],
+            backgroundColor: ['#1E3A5F', '#94A3B8', '#8B1E3F', '#1E3A5F'],
+            borderRadius: 6
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: ctx => ctx.dataset.label + ': %' + ctx.parsed.y
+            }
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            max: 110,
+            title: { display: true, text: 'Yüzde (%)', font: { size: 11 } }
+          }
+        }
+      }
+    });
+
+    document.querySelectorAll('.tda-view-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const view = btn.dataset.tdaView;
+        document.querySelectorAll('.tda-view-btn').forEach(b => {
+          b.className = (b === btn)
+            ? 'tda-view-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-[#1E3A5F] text-white'
+            : 'tda-view-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-stone-100 text-[#121417]';
+        });
+        const cap = document.getElementById('tdaChartCaption');
+        if (view === 'ddgdr') {
+          cap.textContent = '2025 Dış Denetim Genel Değerlendirme Raporu\'ndaki 10.783 bulgunun %89,8\'i mahalli idarelere ait olup iç kontrol bulgusu yalnızca %2,1 (226 bulgu) görünmektedir; oysa kapsamlı rapor taraması kurumların %99,38\'inde iç kontrol zafiyeti ve %43,46\'sında 5–10 yıllık kronik tekrar tespit etmiştir.';
+          tdaChart.data.labels = [
+            wrapLabel('2025 Resmi Özet Raporu Mahalli İdare Payı', 16),
+            wrapLabel('2025 Resmi Özet Raporu İç Kontrol Payı', 16),
+            wrapLabel('Rapor Külliyatı İç Kontrol Zafiyeti', 16),
+            wrapLabel('5-10 Yıl Kronik Tekrar Oranı', 16)
+          ];
+          tdaChart.data.datasets[0].label = 'Oran (%)';
+          tdaChart.data.datasets[0].data = [89.8, 2.1, 99.38, 43.46];
+          tdaChart.options.scales.y.max = 110;
+          tdaChart.options.scales.y.title.text = 'Yüzde (%)';
+        } else {
+          cap.textContent = 'Çok katmanlı belediye ve merkezi kurum ağlarında kamu kaynağını bütçe dışına taşıyan ana köprü düğümler N06_BELEDIYE_SIRKET_SPV (EC = 0,3770) ve N08_MIBMY_320_240 (EC = 0,3652) olup, merkezi kurum ağının spektral yarıçapı 1,9301\'den 19,7279\'a (10,22 kat) sıçramıştır.';
+          tdaChart.data.labels = [
+            wrapLabel('2012-2016 Spektral Yarıçap λ_max', 16),
+            wrapLabel('2017-2025 Spektral Yarıçap λ_max', 16),
+            wrapLabel('N06 Belediye Şirketi SPV (EC x10)', 16),
+            wrapLabel('N08 MİBMY 320-240 Köprüsü (EC x10)', 16)
+          ];
+          tdaChart.data.datasets[0].label = 'Ağ Metriği';
+          tdaChart.data.datasets[0].data = [1.9301, 19.7279, 3.770, 3.652];
+          tdaChart.options.scales.y.max = 22;
+          tdaChart.options.scales.y.title.text = 'Spektral Yarıçap / Ölçekli Merkezilik';
+        }
+        tdaChart.update();
+      });
+    });
+
+    const nlpChart = new Chart(document.getElementById('nlpDilutionChart').getContext('2d'), {
+      type: 'bar',
+      data: {
+        labels: [
+          wrapLabel('Küresel Cümle Oranı (Seyreltilmiş)', 16),
+          wrapLabel('M10 Arketipi Yoğunluğu (R_illicit)', 16),
+          wrapLabel('M12 Arketipi Yoğunluğu (R_illicit)', 16)
+        ],
+        datasets: [
+          {
+            label: 'İhlal Yoğunluğu (%)',
+            data: [6.26, 20.59, 27.11],
+            backgroundColor: ['#94A3B8', '#1E3A5F', '#8B1E3F'],
+            borderRadius: 6
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: ctx => ctx.dataset.label + ': %' + ctx.parsed.y
+            }
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            max: 35,
+            title: { display: true, text: 'Yoğunluk (%)', font: { size: 11 } }
+          }
+        }
+      }
+    });
+
+    document.querySelectorAll('.nlp-view-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const view = btn.dataset.nlpView;
+        document.querySelectorAll('.nlp-view-btn').forEach(b => {
+          b.className = (b === btn)
+            ? 'nlp-view-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-[#8B1E3F] text-white'
+            : 'nlp-view-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-stone-100 text-[#121417]';
+        });
+        const cap = document.getElementById('nlpChartCaption');
+        if (view === 'dilution') {
+          cap.textContent = 'Raporların nötr tanıtım metinleriyle şişirilmesi 72.876 cümlede küresel ihlal oranını %6,26 (4.560 cümle) gibi rutin gösterirken, yalnızca ihlal alt-uzayı üzerinde tanımlanan R_illicit metriği M12 (%27,11) ve M10 (%20,59) yoğunlaşmasını açığa çıkarır.';
+          nlpChart.data.labels = [
+            wrapLabel('Küresel Cümle Oranı (Seyreltilmiş)', 16),
+            wrapLabel('M10 Arketipi Yoğunluğu (R_illicit)', 16),
+            wrapLabel('M12 Arketipi Yoğunluğu (R_illicit)', 16)
+          ];
+          nlpChart.data.datasets[0].label = 'İhlal Yoğunluğu (%)';
+          nlpChart.data.datasets[0].data = [6.26, 20.59, 27.11];
+          nlpChart.options.scales.y.max = 35;
+          nlpChart.options.scales.y.title.text = 'Yoğunluk (%)';
+        } else {
+          cap.textContent = '141 Türkçe hukuk belgesinden oluşan MESA 0.9.3 kıyaslamasında BAAI/bge-m3 yeniden sıralayıcı (reranker) ile %92,86 Hit@5 başarısına ulaşırken, Mursit-Large-TR-Retrieval sayı, tarih ve dosya numarası eşleşmelerinde öne çıkmaktadır.';
+          nlpChart.data.labels = [
+            wrapLabel('bge-m3 Tekil Hit@5', 16),
+            wrapLabel('bge-m3 + Reranker Hit@5', 16),
+            wrapLabel('Mursit-Large Tekil Hit@5', 16),
+            wrapLabel('Mursit-Large + Reranker Hit@5', 16)
+          ];
+          nlpChart.data.datasets[0].label = 'MESA 0.9.3 Hit@5 (%)';
+          nlpChart.data.datasets[0].data = [74.11, 92.86, 68.75, 89.29];
+          nlpChart.options.scales.y.max = 100;
+          nlpChart.options.scales.y.title.text = 'Hit@5 Başarısı (%)';
+        }
+        nlpChart.update();
+      });
+    });
+
+    const phaseMonths = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
+    const phaseChart = new Chart(document.getElementById('temporalPhaseChart').getContext('2d'), {
+      type: 'line',
+      data: {
+        labels: phaseMonths,
+        datasets: [
+          {
+            label: 'Kuramoto Düzen Parametresi R(t)',
+            data: [0.34, 0.38, 0.45, 0.58, 0.72, 0.84, 0.88, 0.82, 0.65, 0.52, 0.48, 0.55],
+            borderColor: '#1E3A5F',
+            backgroundColor: 'rgba(29, 78, 137, 0.12)',
+            fill: true,
+            tension: 0.35,
+            borderWidth: 2.5
+          },
+          {
+            label: 'Zaman Kayması Filtresi (PLI — Asimetrik Yayılım)',
+            data: [0.22, 0.25, 0.32, 0.49, 0.68, 0.79, 0.81, 0.74, 0.51, 0.36, 0.30, 0.28],
+            borderColor: '#8B1E3F',
+            tension: 0.35,
+            borderWidth: 2.5
+          },
+          {
+            label: 'Kolektif Kilitlenme Eşiği (0,80)',
+            data: phaseMonths.map(() => 0.80),
+            borderColor: '#1E3A5F',
+            borderDash: [6, 4],
+            borderWidth: 1.5,
+            pointRadius: 0
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } },
+          tooltip: {
+            callbacks: {
+              label: ctx => ctx.dataset.label + ': ' + ctx.parsed.y.toFixed(2)
+            }
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            max: 1.0,
+            title: { display: true, text: 'Senkronizasyon İndeksi [0–1]', font: { size: 11 } }
+          }
+        }
+      }
+    });
+
+    document.querySelectorAll('.phase-scenario-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const sc = btn.dataset.phaseScenario;
+        document.querySelectorAll('.phase-scenario-btn').forEach(b => {
+          b.className = (b === btn)
+            ? 'phase-scenario-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-[#1E3A5F] text-white'
+            : 'phase-scenario-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-stone-100 text-[#121417]';
+        });
+        const desc = document.getElementById('phaseScenarioDesc');
+        if (sc === 'capture') {
+          desc.textContent = 'Seçim ve kur şoku pencerelerinde bağımsız kurumların anlık faz açıları hizalanarak Kuramoto R(t) düzen parametresini 0,80 kritik eşiğinin üzerine taşır; yüksek PLI ve Hawkes dallanma katsayısı (Γ_ij) olayın dışsal şoktan değil içsel ağ yayılımından beslendiğini gösterir.';
+          phaseChart.data.datasets[0].data = [0.34, 0.38, 0.45, 0.58, 0.72, 0.84, 0.88, 0.82, 0.65, 0.52, 0.48, 0.55];
+          phaseChart.data.datasets[1].data = [0.22, 0.25, 0.32, 0.49, 0.68, 0.79, 0.81, 0.74, 0.51, 0.36, 0.30, 0.28];
+        } else {
+          desc.textContent = 'Aralık ayı bütçe kapanışında tüm idareler aynı anda harcama yaptığı için ham PLV/R(t) 0,91\'e fırlasa da gecikme sıfır olduğundan PLI 0,12\'de kalır; böylece ortak mali takvim etkisi örgütsel koordinasyon sanılmaktan kurtarılır.';
+          phaseChart.data.datasets[0].data = [0.28, 0.26, 0.30, 0.29, 0.31, 0.35, 0.30, 0.28, 0.33, 0.42, 0.64, 0.91];
+          phaseChart.data.datasets[1].data = [0.14, 0.12, 0.15, 0.13, 0.14, 0.16, 0.13, 0.12, 0.15, 0.18, 0.16, 0.12];
+        }
+        phaseChart.update();
+      });
+    });
+
+    const ogiWeights = [0.28, 0.25, 0.22, 0.15, 0.10];
+    const ogiLabels = [
+      wrapLabel('Topoloji & Negatif Uzay (%28)', 16),
+      wrapLabel('Ekonofizik & İhale (%25)', 16),
+      wrapLabel('Zamansal Faz (%22)', 16),
+      wrapLabel('Semantik İzomorfi (%15)', 16),
+      wrapLabel('Entropi Yönü (%10)', 16)
+    ];
+
+    const ogiRadar = new Chart(document.getElementById('ogiRadarChart').getContext('2d'), {
+      type: 'radar',
+      data: {
+        labels: ogiLabels,
+        datasets: [
+          {
+            label: 'Seçili Kurum Kümesi Profili',
+            data: [86, 82, 79, 84, 88],
+            backgroundColor: 'rgba(29, 78, 137, 0.18)',
+            borderColor: '#1E3A5F',
+            pointBackgroundColor: '#1E3A5F',
+            borderWidth: 2
+          },
+          {
+            label: 'Yüksek Risk Yakınsama Eşiği (75)',
+            data: [75, 75, 75, 75, 75],
+            backgroundColor: 'rgba(192, 86, 33, 0.05)',
+            borderColor: '#8B1E3F',
+            borderDash: [5, 5],
+            pointRadius: 0,
+            borderWidth: 1.5
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } }
+        },
+        scales: {
+          r: {
+            beginAtZero: true,
+            min: 0,
+            max: 100,
+            ticks: { stepSize: 25, font: { size: 10 } }
+          }
+        }
+      }
+    });
+
+    function recalculateRisk Skoru() {
+      const vals = [0, 1, 2, 3, 4].map(i => {
+        const v = parseFloat(document.getElementById('ogiSlider' + i).value);
+        document.getElementById('ogiVal' + i).textContent = String(v);
+        return v;
+      });
+
+      let mu = 0;
+      for (let i = 0; i < 5; i++) {
+        mu += ogiWeights[i] * vals[i];
+      }
+      let variance = 0;
+      for (let i = 0; i < 5; i++) {
+        variance += ogiWeights[i] * Math.pow(vals[i] - mu, 2);
+      }
+      const sigma = Math.sqrt(variance);
+      const cv = mu > 0 ? (sigma / mu) : 0;
+      const penalty = sigma * cv;
+      const finalOgi = Math.max(0, mu - penalty);
+
+      document.getElementById('ogiRawScore').textContent = mu.toFixed(1).replace('.', ',');
+      document.getElementById('ogiPenaltyScore').textContent = '−' + penalty.toFixed(1).replace('.', ',');
+      document.getElementById('ogiFinalScore').textContent = finalOgi.toFixed(1).replace('.', ',');
+
+      const banner = document.getElementById('ogiDecisionBanner');
+      if (finalOgi >= 75) {
+        banner.className = 'p-3.5 rounded-lg bg-amber-50 border border-amber-200 text-xs text-[#92400E] leading-relaxed';
+        banner.innerHTML = '<strong>Karar Durumu (Yüksek Risk Skoru ≥ 75):</strong> Çok eksenli tutarlı yakınsama tespit edildi. BY-FDR (p ≤ 8,22×10⁻⁷) ve ACH (H₁–H₄) yanlışlama kapılarına sevk edilir.';
+      } else if (mu >= 45 && penalty >= 12) {
+        banner.className = 'p-3.5 rounded-lg bg-blue-50 border border-blue-200 text-xs text-[#1E3A8A] leading-relaxed';
+        banner.innerHTML = '<strong>Telafisiz Ceza Devrede (Yüksek σ·cv):</strong> Tek eksendeki yüksek sapma diğer eksenlerle doğrulanmadığı için organize ağ skoru düşürüldü; münferit inceleme kuyruğuna (Lead) yönlendirilir.';
+      } else {
+        banner.className = 'p-3.5 rounded-lg bg-teal-50 border border-teal-200 text-xs text-[#115E59] leading-relaxed';
+        banner.innerHTML = '<strong>Karar Durumu (Düşük Risk):</strong> Kurum profili emsal dağılım ve yüksek entropili rutin bürokratik sınırlar içinde kalmaktadır.';
+      }
+
+      ogiRadar.data.datasets[0].data = vals;
+      ogiRadar.update();
+    }
+
+    [0, 1, 2, 3, 4].forEach(i => {
+      document.getElementById('ogiSlider' + i).addEventListener('input', recalculateRisk Skoru);
+    });
+
+    document.querySelectorAll('.ogi-preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const p = btn.dataset.ogiPreset;
+        document.querySelectorAll('.ogi-preset-btn').forEach(b => {
+          b.className = (b === btn)
+            ? 'ogi-preset-btn px-2.5 py-1 rounded text-[11px] font-semibold bg-[#8B1E3F] text-white'
+            : 'ogi-preset-btn px-2.5 py-1 rounded text-[11px] font-semibold bg-stone-200 text-[#121417]';
+        });
+        const presets = {
+          capture: [86, 82, 79, 84, 88],
+          single: [18, 92, 15, 12, 20],
+          clean: [22, 26, 19, 24, 21]
+        };
+        const chosen = presets[p] || presets.capture;
+        chosen.forEach((v, idx) => {
+          document.getElementById('ogiSlider' + idx).value = String(v);
+        });
+        recalculateRisk Skoru();
+      });
+    });
+
+    const featuresData = [
+      { code: 'F01', axis: 'Ekonofizik', name: '1D/2D/12D Düzeltilmiş Sapma (TÜFE Düzeltmeli)', stack: 'scipy.stats.binom, numpy', ref: 'Barney & Schulzke (2016); δ_N,K > 0 ve Morrow V_N* > 1,321' },
+      { code: 'F02', axis: 'Ekonofizik', name: 'Benford Digit Score (BDS)', stack: 'numpy', ref: 'Özevin, Yücel & Öncü (2020); BDS > 0,0157' },
+      { code: 'F03', axis: 'Ekonofizik', name: 'Yuvarlak Tutar Oranı (Even%)', stack: 'pandas, re', ref: 'Sunder Gee (2014); Bağımsız Denetim Analizi: ≥%8,00 uyarı, >%15,00 kritik' },
+      { code: 'F04', axis: 'Ekonofizik', name: 'KİK Eşik Altı Yığılma (Bunching b̂)', stack: 'statsmodels, scipy', ref: 'Kleven (2016); Palguta & Pertold (2017); |Z_bin| > 2,58 (p < 0,01)' },
+      { code: 'F05', axis: 'Ekonofizik', name: 'İş Artışı Tavan Kümelenmesi (4735 m.24)', stack: 're, scipy.stats', ref: '4735 s.K. m.24 (%10 / %20 sınırı); emsal Q95 üstü' },
+      { code: 'F06', axis: 'Ekonofizik', name: 'Rapor-Uyarlı Fazekas CRI Skoru', stack: 'spacy, regex, duckdb', ref: 'Fazekas, Tóth & King (2016); CRI > Q90' },
+      { code: 'F07', axis: 'Ekonofizik', name: 'Kuyruk / Power-Law vs Log-Normal Kırılması', stack: 'powerlaw, scipy', ref: 'Clauset, Shalizi & Newman (2009); Vuong p ≤ 0,10' },
+      { code: 'F08', axis: 'Ekonofizik', name: 'Bütçe Kara Deliği Oranı (140/160/258/320)', stack: 'pdfplumber, duckdb', ref: 'MİBMY & Bağımsız Denetim Analizi Ledger Nullspace; emsal +2σ üstü' },
+      { code: 'F09', axis: 'Topoloji/TDA', name: 'Stratejik Eksiklik (MNAR) ve 6085 Boşluğu', stack: 'scipy.stats, statsmodels', ref: 'Rubin (1976); Little (1988); p_MCAR < 0,01' },
+      { code: 'F10', axis: 'Topoloji/TDA', name: 'β₁ Döngü Sürekliliği ve SPD Mesafesi', stack: 'gudhi, ripser, networkx', ref: 'Petri vd. (2013); Ofori-Boateng vd. (2021); Z(W₁) > 2,5' },
+      { code: 'F11', axis: 'Topoloji/TDA', name: 'Normalize Sürekli Entropi Sapması ΔE\'(D)', stack: 'persim, giotto-tda', ref: 'Atienza, Gonzalez-Diaz & Rucco (2019); BiCM altı (p < 0,01)' },
+      { code: 'F12', axis: 'Topoloji/TDA', name: 'Çekirdek-Çevre ve SPV Köprü Merkeziliği', stack: 'networkx, igraph, leidenalg', ref: 'Borgatti & Everett (1999); Wachs vd. (2021); p_BiCM < 0,01' },
+      { code: 'F13', axis: 'Topoloji/TDA', name: 'Kurumsal Bağışıklık Direnci (Cox & Markov)', stack: 'lifelines, numpy', ref: 'Cox (1972); Bağımsız Denetim Analizi PS > 75 ve T₂ ≥ 3 ardışık yıl' },
+      { code: 'F14', axis: 'NLP/İzomorfi', name: 'Kurumlar Arası Savunma/Şartname Klonlama', stack: 'datasketch, sentence-transformers', ref: 'Broder (1997); Cilibrasi & Vitányi (2005); cos ≥ 0,91 veya NCD < 0,15' },
+      { code: 'F15', axis: 'NLP/İzomorfi', name: 'Stilometrik Ortak Kalem Yakınlığı (Δ_cos, JSD)', stack: 'scikit-learn, scipy.spatial', ref: 'Burrows (2002); Evert vd. (2017); Lin (1991); üst %1 ikiz çifti' },
+      { code: 'F16', axis: 'NLP/İzomorfi', name: 'MRQAP Artık Koordinasyon Anlamlılığı', stack: 'numpy (permütasyon), networkx', ref: 'Mantel (1967); Krackhardt (1988); p_QAP < 0,01' },
+      { code: 'F17', axis: 'NLP/İzomorfi', name: 'Dilsel Kamuflaj ve Yoğunlaşma Analizi Seyreltme Kırıcı', stack: 'zeyrek, trnlp, regex', ref: 'Hyland (1998); Loughran & McDonald (2014); R_illicit yoğunluğu' },
+      { code: 'F18', axis: 'Zamansal Faz', name: 'Faz Gecikme (PLI) ve Kuramoto Kilitlenme R(t)', stack: 'scipy.signal.hilbert', ref: 'Lachaux vd. (1999); Stam vd. (2007); Kuramoto (1984); R(t) ≥ 0,80' },
+      { code: 'F19', axis: 'Zamansal Faz', name: 'Makro/Seçim Dalgacık & Transfer Entropisi', stack: 'pycwt, tslearn, pyinform', ref: 'Torrence & Compo (1998); Grinsted vd. (2004); Schreiber (2000); p < 0,05' },
+      { code: 'F20', axis: 'Zamansal Faz', name: 'Hawkes İçsel Bulaşma ve Yönlü Hata Entropisi', stack: 'tick, scipy.optimize', ref: 'Hawkes (1971); Bacry vd. (2015); ρ(Γ) → 1 ve düşük hata entropisi' }
+    ];
+
+    function renderFeaturesTable() {
+      const q = document.getElementById('featureSearchInput').value.toLowerCase().trim();
+      const axis = document.getElementById('featureAxisFilter').value;
+      const tbody = document.getElementById('featuresTableBody');
+      tbody.innerHTML = '';
+
+      const filtered = featuresData.filter(f => {
+        const axisOk = (axis === 'ALL' || f.axis === axis);
+        const textOk = !q || (f.code + ' ' + f.axis + ' ' + f.name + ' ' + f.stack + ' ' + f.ref).toLowerCase().includes(q);
+        return axisOk && textOk;
+      });
+
+      filtered.forEach(f => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-stone-50';
+        tr.innerHTML = '<td class="p-3 font-mono font-bold text-[#1E3A5F]">' + f.code + '</td>' +
+          '<td class="p-3 font-semibold text-[#525D6B]">' + f.axis + '</td>' +
+          '<td class="p-3 font-semibold text-[#121417]">' + f.name + '</td>' +
+          '<td class="p-3 font-mono text-[11px] text-[#1E3A5F]">' + f.stack + '</td>' +
+          '<td class="p-3 text-[#374151]">' + f.ref + '</td>';
+        tbody.appendChild(tr);
+      });
+    }
+
+    document.getElementById('featureSearchInput').addEventListener('input', renderFeaturesTable);
+    document.getElementById('featureAxisFilter').addEventListener('change', renderFeaturesTable);
+    renderFeaturesTable();
+  </script>
+</body>
+</html>
