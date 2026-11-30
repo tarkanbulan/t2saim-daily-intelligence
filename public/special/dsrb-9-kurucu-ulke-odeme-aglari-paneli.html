@@ -1,0 +1,1856 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DSRB 9 Kurucu Ülkesi (2018–2026): Narko-Finans, Ödeme Ağları ve Adli Finans İstihbarat Paneli</title>
+<!-- Chosen Palette: Warm Alabaster & Deep Slate (Minimalist Investigative Intelligence Theme) -->
+<!-- Application Structure Plan: 5-module interactive intelligence workbench (1. Yönetici Özeti & DSRB Sermaye-Yönetişim Paradoksu, 2. Etkileşimli Ülke Matrisi & Adli Finans Masası Karanlık Madde Sensörleri Katman-1..Katman-4 + KE, 3. Narko-Lojistik Koridorları & Dijital Aklama Zinciri, 4. Makro Likidite Potansiyel Kuyusu & 4 DSRB Savunma Gizliliği Kör Noktası, 5. Çoklu Hipotez Analizi Rakip Hipotezler Analizi Laboratuvarı) designed to allow non-linear cross-filtering, evidence inspection, and strict epistemic separation of verified metrics vs. 'VERİ YOK' seals. -->
+<!-- Visualization & Content Choices: 1. Capital Gap & Basel AML Risk Chart (Chart.js Canvas Bar/Horizontal Bar) -> Inform/Compare founding capital shortfall (>€4B vs €20B target) and AML risk scores; 2. Seizure Trajectory Chart (Chart.js Canvas Line/Bar) -> Change over 2019-2025 for Antwerp cocaine waterbed shift and Turkey heroin-to-methamphetamine structural replacement; 3. Macro Fiscal Balance vs. Basel AML Risk Bubble Chart (Chart.js Canvas Bubble) -> Relationships demonstrating the Liquidity Potential Well across all 9 countries; 4. Çoklu Hipotez Analizi Hypothesis Robustness Stacked Bar Chart (Chart.js Canvas Stacked Horizontal Bar) -> Compare supporting, mitigating, and falsifying evidence counts across H1, H2, and H3; 5. Interactive Country Adli Finans Masası Dossier & Çoklu Hipotez Analizi Evidence Matrix (HTML/Tailwind + Vanilla JS) -> Organize & drill-down. CONFIRMING NO SVG/Mermaid used. -->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: #FAF9F6;
+  color: #121417;
+}
+.font-mono-code {
+  font-family: 'JetBrains Mono', monospace;
+}
+.chart-container {
+  position: relative;
+  width: 100%;
+  max-width: 680px;
+  margin-left: auto;
+  margin-right: auto;
+  height: 310px;
+  max-height: 400px;
+}
+@media (min-width: 768px) {
+  .chart-container {
+    height: 350px;
+  }
+}
+.nav-link-active {
+  background-color: #121417;
+  color: #FAF9F6;
+}
+.glass-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e0d8;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+.veri-yok-badge {
+  background-color: #f1f5f9;
+  color: #475569;
+  border: 1px dashed #94a3b8;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  padding: 1px 6px;
+  border-radius: 4px;
+  display: inline-block;
+}
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #f1f0ea;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+</style>
+</head>
+<body class="antialiased selection:bg-amber-100 selection:text-slate-900">
+
+<header class="sticky top-0 z-40 bg-[#FAF9F6]/95 backdrop-blur border-b border-[#e2e0d8]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-3">
+      <div class="flex items-center justify-between">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-slate-800 text-amber-300 font-mono-code">VERITAS PER SE</span>
+            <span class="text-xs text-slate-500 font-mono-code">KESİT: 30 KASIM 2026</span>
+          </div>
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight mt-0.5">DSRB 9 Kurucu Ülkesi (2018–2026): Narko-Finans ve Adli Finans İstihbarat Paneli</h1>
+        </div>
+      </div>
+      <nav class="flex flex-wrap items-center gap-1.5 text-xs sm:text-sm" id="main-nav">
+        <a href="#overview" class="nav-btn px-3 py-1.5 rounded-md font-medium text-slate-700 hover:bg-slate-200/70 transition nav-link-active" data-target="overview">1. Genel Bakış</a>
+        <a href="#country-explorer" class="nav-btn px-3 py-1.5 rounded-md font-medium text-slate-700 hover:bg-slate-200/70 transition" data-target="country-explorer">2. Ülke &amp; Adli Finans Masası</a>
+        <a href="#corridors-laundering" class="nav-btn px-3 py-1.5 rounded-md font-medium text-slate-700 hover:bg-slate-200/70 transition" data-target="corridors-laundering">3. Koridor &amp; Aklama</a>
+        <a href="#vulnerability-blindspots" class="nav-btn px-3 py-1.5 rounded-md font-medium text-slate-700 hover:bg-slate-200/70 transition" data-target="vulnerability-blindspots">4. Kırılganlık &amp; Kör Noktalar</a>
+        <a href="#ach-lab" class="nav-btn px-3 py-1.5 rounded-md font-medium text-slate-700 hover:bg-slate-200/70 transition" data-target="ach-lab">5. Çoklu Hipotez Analizi Laboratuvarı</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+
+  <section id="overview" class="scroll-mt-24 space-y-6">
+    <div class="glass-card rounded-xl p-6 sm:p-8 border-l-4 border-l-amber-600">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <span class="text-xs font-semibold uppercase tracking-wider text-amber-700">Bölüm 1 • Yönetici Sentezi ve Kurumsal Yapı</span>
+        <span class="text-xs text-slate-500">Kaynak: Kanada Maliye Bak. (30 Kas 2026), EPRS, C.D. Howe, FATF/MONEYVAL</span>
+      </div>
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-3">DSRB Kurucu Bileşimi ve Narko-Finansal Koridor Çakışması</h2>
+      <p class="text-slate-700 leading-relaxed text-sm sm:text-base">
+        30 Kasım 2026 tarihinde Lüksemburg’da kurucu anlaşması (<em>Articles of Agreement</em>) imzalanan ve 100 milyar € yetkili sermaye hedefiyle 2027’de faaliyete geçmesi planlanan Savunma, Güvenlik ve Dayanıklılık Bankası’nın (DSRB) 9 kurucu ülkesi — <strong>Kanada, Arnavutluk, Belçika, Yunanistan, Letonya, Lüksemburg, Romanya, Türkiye ve Ukrayna</strong> (Litvanya’nın katılım niyetiyle) — küresel narkotrafik lojistiği, yasa dışı bahis/ödeme sistemleri ve kayıt dışı sermaye entegrasyonu açısından yüksek örtüşme gösteren bir coğrafi-finansal koridor meydana getirmektedir. Bu bölüm, büyük G7 ve Batı Avrupa AAA ekonomilerinin proje dışında kalmasının yarattığı ters seçilim (<em>adverse selection</em>) tablosunu ve temel risk göstergelerini özetlemektedir.
+      </p>
+      <div class="mt-4 p-3.5 rounded-lg bg-amber-50/80 border border-amber-200/80 text-xs sm:text-sm text-slate-700 flex items-start gap-2.5">
+        <span class="text-amber-700 font-bold text-base leading-none mt-0.5">ⓘ</span>
+        <div>
+          <strong>Epistemik Protokol Notu:</strong> 30 Kasım 2026 itibarıyla DSRB Kurucu Anlaşması’nın tam metni, kurum içi AML/CFT denetim sınırları ve yerel Adli Finans Masası teknik kütüphanesindeki <code class="font-mono-code bg-white px-1 rounded">Katman-1..Katman-4</code> matematiksel ağırlık formülleri kamuya açık olmadığından <span class="veri-yok-badge">VERİ YOK</span> olarak mühürlenmiştir. Paneldeki tüm bulgular birincil resmî kurum kayıtlarına dayanmaktadır.
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="glass-card rounded-xl p-5">
+        <div class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Başlangıç Ödenmiş Sermaye</div>
+        <div class="mt-2 flex items-baseline gap-2">
+          <span class="text-3xl font-bold text-slate-900">&gt;4,0 Mr €</span>
+          <span class="text-xs font-medium text-rose-700 bg-rose-50 px-2 py-0.5 rounded">/ 20 Mr € Hedef</span>
+        </div>
+        <p class="mt-2 text-xs text-slate-600 leading-relaxed">
+          Yetkili sermaye 100 Mr € (80 Mr € çağrılabilir). Birleşik Krallık, Almanya, Fransa ve İskandinav AAA ülkelerinin opt-out kararı başlangıç taahhüdünü hedefin ~%20’sinde bıraktı.
+        </p>
+      </div>
+
+      <div class="glass-card rounded-xl p-5">
+        <div class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Egemen Kredi Asimetrisi</div>
+        <div class="mt-2 flex items-baseline gap-2">
+          <span class="text-3xl font-bold text-slate-900">2 AAA</span>
+          <span class="text-xs font-medium text-amber-800 bg-amber-100 px-2 py-0.5 rounded">vs. 4 Alt-IG / Spekülatif</span>
+        </div>
+        <p class="mt-2 text-xs text-slate-600 leading-relaxed">
+          Yalnızca Kanada (ekonomik pay ~%41) ve Lüksemburg (Kanada’nın ~1/25’i) AAA çıpa sunarken; Ukrayna, Türkiye, Arnavutluk ve Romanya (DBRS BB-high / Negatif) yüksek risk bandındadır.
+        </p>
+      </div>
+
+      <div class="glass-card rounded-xl p-5">
+        <div class="text-xs font-semibold text-slate-500 uppercase tracking-wide">AML Kovuşturma &amp; Müsadere</div>
+        <div class="mt-2 flex items-baseline gap-2">
+          <span class="text-3xl font-bold text-rose-700">8 / 9 Ülke</span>
+          <span class="text-xs font-medium text-slate-700 bg-slate-100 px-2 py-0.5 rounded">IO.7 veya IO.8 = ME/LE</span>
+        </div>
+        <p class="mt-2 text-xs text-slate-600 leading-relaxed">
+          Şubat 2026 MONEYVAL değerlendirmesinde yüksek/önemli etkinlik alan Letonya hariç 8 kurucunun tamamı kara para kovuşturma ve müsadere etkinliğinde "Orta" veya "Düşük" düzeydedir.
+        </p>
+      </div>
+
+      <div class="glass-card rounded-xl p-5">
+        <div class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Çoklu Hipotez Analizi Analiz Sonucu</div>
+        <div class="mt-2 flex items-baseline gap-2">
+          <span class="text-3xl font-bold text-teal-800">H2 Baskın</span>
+          <span class="text-xs font-medium text-teal-800 bg-teal-50 px-2 py-0.5 rounded">0 Kesin Yanlışlama</span>
+        </div>
+        <p class="mt-2 text-xs text-slate-600 leading-relaxed">
+          Jeopolitik savunma zorunluluğu birincil iticidir; ancak seçilen hat mevcut küresel narko-finans koridoruyla yapısal olarak çakışarak yüksek AML/UBO yönetişim riski üretmektedir.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      <div class="lg:col-span-7 glass-card rounded-xl p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <h3 class="text-base sm:text-lg font-bold text-slate-900" id="overview-chart-title">Kurucu Ülkeler Basel AML Risk Skoru (2025)</h3>
+            <div class="inline-flex rounded-lg bg-slate-100 p-1 text-xs">
+              <button type="button" id="btn-chart-basel" class="px-2.5 py-1 rounded-md font-semibold bg-white text-slate-900 shadow-sm transition">Basel AML Skoru</button>
+              <button type="button" id="btn-chart-capital" class="px-2.5 py-1 rounded-md font-medium text-slate-600 hover:text-slate-900 transition">DSRB Sermaye Açığı</button>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 mb-4" id="overview-chart-desc">
+            Basel AML Endeksi 2025 (0–10 ölçeği; 4,70 üzeri "Orta Risk"). Türkiye (5,65; #62), Ukrayna (5,38; #81) ve Romanya (4,81; #114) orta risk bandında yer alırken, AAA finansal merkez Lüksemburg (3,97) düşük skora rağmen yüksek gizlilik (FSI #7) taşımaktadır.
+          </p>
+        </div>
+        <div class="chart-container">
+          <canvas id="overviewChart"></canvas>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 glass-card rounded-xl p-6 flex flex-col justify-between">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-2">DSRB Kurumsal Mimari Özeti</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mb-4">
+            30 Kasım 2026 Ortak Bildirisi ve C.D. Howe Institute analizine göre bankanın operasyonel parametreleri ve kurucu görev dağılımı:
+          </p>
+          <div class="space-y-2.5 text-xs sm:text-sm">
+            <div class="flex justify-between py-2 border-b border-slate-100">
+              <span class="text-slate-500 font-medium">Genel Merkez</span>
+              <span class="font-semibold text-slate-900 text-right">Kanada (Şehir seçimi 3 Ara 2026)</span>
+            </div>
+            <div class="flex justify-between py-2 border-b border-slate-100">
+              <span class="text-slate-500 font-medium">Avrupa Üssü</span>
+              <span class="font-semibold text-slate-900 text-right">Lüksemburg (İmza yeri)</span>
+            </div>
+            <div class="flex justify-between py-2 border-b border-slate-100">
+              <span class="text-slate-500 font-medium">Bölgesel Ofisler</span>
+              <span class="font-semibold text-slate-900 text-right">Romanya &amp; Letonya (€210M taahhüt)</span>
+            </div>
+            <div class="flex justify-between py-2 border-b border-slate-100">
+              <span class="text-slate-500 font-medium">Belçika Taahhüdü</span>
+              <span class="font-semibold text-slate-900 text-right">SFPIM Savunma Fonu via €250 Mn</span>
+            </div>
+            <div class="flex justify-between py-2 border-b border-slate-100">
+              <span class="text-slate-500 font-medium">Destekleyen Ticari Bankalar</span>
+              <span class="font-semibold text-slate-900 text-right">12 G7/AB Bankası (JPM, ING, DB vb.)</span>
+            </div>
+            <div class="flex justify-between py-2">
+              <span class="text-slate-500 font-medium">Kurucu Anlaşma AML Yetkisi</span>
+              <span class="veri-yok-badge">VERİ YOK (Metin Açıklanmadı)</span>
+            </div>
+          </div>
+        </div>
+        <div class="mt-5 pt-4 border-t border-slate-200/80 text-xs text-slate-600">
+          <strong>Temel Çıkarım:</strong> NATO’nun 2035 %5 GSYH savunma hedefi kapsamında DSRB ödenmiş sermayesinin bütçe açığı yerine finansal varlık olarak kaydedilmesi mali teşvik sağlarken, zayıf kredi notlu üyelerin yoğunluğu çağrılabilir sermaye riskini iki AAA çıpaya yığmaktadır.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="country-explorer" class="scroll-mt-24 space-y-6">
+    <div class="glass-card rounded-xl p-6 sm:p-8 border-l-4 border-l-slate-800">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-600">Bölüm 2 • Ülke Bazlı Adli Veri &amp; Adli Finans Masası Sensörleri</span>
+        <span class="text-xs text-slate-500">Etkileşim: Ülke kartına tıklayarak Katman-1..Katman-4 dosyasını ve JSON kaydını açın</span>
+      </div>
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-3">9 Kurucu Ülke İstihbarat Matrisi ve Adli Finans Masası Karanlık Madde Katmanları</h2>
+      <p class="text-slate-700 leading-relaxed text-sm sm:text-base">
+        Bu modül, DSRB’nin 9 kurucu üyesini dört doğrulanmış ampirik karanlık madde sensörü (<strong>Katman-1</strong> Narkotrafik ve Liman/Kara Lojistiği, <strong>Katman-2</strong> Yasa Dışı Bahis, Ödeme Sistemleri ve Kripto, <strong>Katman-3</strong> Son Entegrasyon, UBO ve Kamu/Savunma Tedariki, <strong>Katman-4</strong> Makro Likidite Kırılganlığı ve Yönetişim) ile Kayıt Dışı Ekonomi (<strong>KE</strong>) göstergeleri üzerinden tek tek incelemenizi sağlar. Aşağıdaki filtreleri veya arama kutusunu kullanarak belirli bir ülke profilini seçebilir, faturalandırılmış vakaları ve FATF/MONEYVAL derecelerini karşılaştırabilirsiniz.
+      </p>
+    </div>
+
+    <div class="glass-card rounded-xl p-5 space-y-4">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="flex flex-wrap gap-1.5" id="country-tier-filters">
+          <button type="button" class="tier-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-white transition" data-tier="ALL">Tümü (9 Kurucu)</button>
+          <button type="button" class="tier-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition" data-tier="AAA">AAA Finansal Çıpalar (2)</button>
+          <button type="button" class="tier-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition" data-tier="EU_NATO">AB / NATO Çevre &amp; Lojistik (4)</button>
+          <button type="button" class="tier-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition" data-tier="SPEC">Spekülatif / Yüksek Kırılganlık (3)</button>
+        </div>
+        <div class="relative w-full md:w-72">
+          <input type="text" id="country-search" placeholder="Ülke, liman veya operasyon ara..." class="w-full pl-3 pr-8 py-1.5 text-xs sm:text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:border-slate-700">
+          <span class="absolute right-2.5 top-2 text-slate-400 text-xs">⌕</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3" id="country-cards-grid"></div>
+    </div>
+
+    <div class="glass-card rounded-xl p-6 sm:p-8 border-t-4 border-t-amber-600" id="country-dossier-panel">
+      <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4 pb-5 border-b border-slate-200">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="dossier-iso" class="px-2.5 py-0.5 rounded bg-slate-900 text-amber-300 font-mono-code text-xs font-bold">TUR</span>
+            <span id="dossier-tier-badge" class="px-2.5 py-0.5 rounded bg-rose-100 text-rose-800 text-xs font-semibold">Spekülatif Kredi / Yüksek Risk</span>
+            <span id="dossier-fatf-status" class="text-xs text-slate-600 font-medium">FATF Enhanced Follow-Up (MER 23 Eyl 2026)</span>
+          </div>
+          <h3 id="dossier-name" class="text-2xl font-bold text-slate-900 mt-1.5">Türkiye — Adli ve Makro-Finansal Dosya</h3>
+          <p id="dossier-role" class="text-xs sm:text-sm text-slate-600 mt-0.5">Kurucu Üye (NATO Temmuz 2026 Ankara Zirvesi ev sahibi)</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="toggle-json-view" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-mono-code font-semibold text-slate-800 transition">
+            { } Adli Finans Masası JSON Görünümü
+          </button>
+        </div>
+      </div>
+
+      <div id="dossier-visual-content" class="mt-6 space-y-6">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3" id="dossier-kpis"></div>
+
+        <div class="bg-slate-50/90 rounded-lg p-3.5 border border-slate-200/80 flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div class="flex flex-wrap items-center gap-2" id="dossier-fatf-ratings"></div>
+          <div id="dossier-ke-box" class="text-slate-700"></div>
+        </div>
+
+        <div>
+          <div class="flex flex-wrap gap-1.5 border-b border-slate-200 pb-2 mb-4" id="lm-tabs">
+            <button type="button" class="lm-tab-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-slate-800 text-white transition" data-lm="LM_1">Katman-1: Narkotrafik &amp; Lojistik</button>
+            <button type="button" class="lm-tab-btn px-3 py-1.5 rounded-md text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition" data-lm="LM_2">Katman-2: Bahis, Ödeme &amp; Kripto</button>
+            <button type="button" class="lm-tab-btn px-3 py-1.5 rounded-md text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition" data-lm="LM_3">Katman-3: Entegrasyon, UBO &amp; Tedarik</button>
+            <button type="button" class="lm-tab-btn px-3 py-1.5 rounded-md text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition" data-lm="LM_4">Katman-4: Makro Likidite &amp; Yönetişim</button>
+          </div>
+          <div id="lm-detail-box" class="p-4 sm:p-5 rounded-xl bg-white border border-slate-200 space-y-3"></div>
+        </div>
+      </div>
+
+      <div id="dossier-json-content" class="hidden mt-6">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-mono-code text-slate-500">Adli Finans Masası Doğrulanmış Ülke Girdi Kaydı (VERITAS PER SE)</span>
+          <button type="button" id="copy-json-btn" class="px-2.5 py-1 rounded bg-slate-800 text-white text-xs font-mono-code hover:bg-slate-700">Kopyala</button>
+        </div>
+        <pre id="dossier-json-pre" class="p-4 rounded-xl bg-slate-900 text-emerald-300 font-mono-code text-xs overflow-x-auto max-h-96 custom-scrollbar"></pre>
+      </div>
+    </div>
+
+    <div class="glass-card rounded-xl p-6 overflow-hidden">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold text-slate-900">Karşılaştırmalı Kurucu Ülke Gösterge Tablosu</h3>
+          <p class="text-xs text-slate-600">Sütun başlıklarına tıklayarak sıralayabilirsiniz. Eksik birincil 2025–2026 serileri kesin olarak <span class="veri-yok-badge">VERİ YOK</span> işaretlidir.</p>
+        </div>
+        <select id="table-sort-select" class="text-xs border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white text-slate-700">
+          <option value="basel_desc">Sırala: Basel AML Riski (En Yüksek → Düşük)</option>
+          <option value="debt_desc">Sırala: Kamu Borcu % GSYH (En Yüksek → Düşük)</option>
+          <option value="fiscal_asc">Sırala: Bütçe Açığı % GSYH (En Derin → Fazla)</option>
+          <option value="name_asc">Sırala: Ülke Adı (A → Z)</option>
+        </select>
+      </div>
+      <div class="overflow-x-auto custom-scrollbar">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="border-b-2 border-slate-200 text-slate-600 uppercase tracking-wider bg-slate-50">
+              <th class="py-2.5 px-3">Ülke</th>
+              <th class="py-2.5 px-3">Kredi Notu (2026)</th>
+              <th class="py-2.5 px-3">Bütçe (% GSYH)</th>
+              <th class="py-2.5 px-3">Kamu Borcu (%)</th>
+              <th class="py-2.5 px-3">Cari Denge (%)</th>
+              <th class="py-2.5 px-3">IO.7 / IO.8 / R.15 / R.24</th>
+              <th class="py-2.5 px-3">Basel AML</th>
+              <th class="py-2.5 px-3">KE (% GSYH)</th>
+            </tr>
+          </thead>
+          <tbody id="comparison-table-body" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="corridors-laundering" class="scroll-mt-24 space-y-6">
+    <div class="glass-card rounded-xl p-6 sm:p-8 border-l-4 border-l-teal-700">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <span class="text-xs font-semibold uppercase tracking-wider text-teal-800">Bölüm 3 • Eksen 1 &amp; Eksen 2 Sentezi</span>
+        <span class="text-xs text-slate-500">Kaynak: UNODC, EUDA, MAOC-N, EGM/TUBİM, MASAK, FINTRAC, CRF, EPPO</span>
+      </div>
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-3">Narkotrafik Koridorları ve Yasa Dışı Bahis / Ödeme Aklama Zinciri</h2>
+      <p class="text-slate-700 leading-relaxed text-sm sm:text-base">
+        2018–2026 döneminde iki yapısal kırılma DSRB coğrafyasını doğrudan şekillendirmiştir: (1) Küresel kokain yakalamaları 2.275 tonun üzerine çıkarken, Antwerp–Rotterdam–Hamburg hattındaki sıkılaşma "su yatağı" (<em>waterbed</em>) etkisiyle sevkiyatları Pire, Dıraç, Mersin ve Köstence limanlarına kaydırmış; Taliban’ın 2022 haşhaş yasağı ise geleneksel eroin rotalarını metamfetamin, katinon ("tuzlar") ve nitazen ikamesine dönüştürmüştür. (2) UNODC’nin yıllık 1,7 trilyon $ hacim biçtiği küresel yasa dışı bahis motoru; e-para kuruluşları (EMI), kiralık hesaplar, vIBAN, kripto ATM’ler ve Hawala ağlarıyla birleşerek nakdi dijital katmanlara aktarmaktadır.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-6 glass-card rounded-xl p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <h3 class="text-base sm:text-lg font-bold text-slate-900" id="corridor-chart-title">Türkiye Eroin → Metamfetamin Dönüşümü (Ton)</h3>
+            <div class="inline-flex rounded-lg bg-slate-100 p-1 text-xs">
+              <button type="button" id="btn-seizure-turkey" class="px-2.5 py-1 rounded-md font-semibold bg-white text-slate-900 shadow-sm transition">Türkiye (Eroin vs. Met)</button>
+              <button type="button" id="btn-seizure-antwerp" class="px-2.5 py-1 rounded-md font-medium text-slate-600 hover:text-slate-900 transition">Antwerp Kokain (Ton)</button>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 mb-4" id="corridor-chart-desc">
+            EGM/TUBİM verilerine göre Türkiye’de eroin yakalamaları 2021’deki 22,2 tondan 2025’te 2,8 tona inerken, metamfetamin 2019’daki ~1 tondan 2024’te 33,8 tona fırlamış ve 70 dönüştürme merkezi çökertilmiştir.
+          </p>
+        </div>
+        <div class="chart-container">
+          <canvas id="seizureChart"></canvas>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 glass-card rounded-xl p-6 flex flex-col justify-between">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-2">4 Aşamalı Dijital &amp; Yeraltı Aklama Zinciri (Eksen 2)</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mb-4">
+            Aşağıdaki aşamalara tıklayarak DSRB kurucu ülkelerindeki somut operasyonel vaka ve düzenleyici yaptırım kayıtlarını inceleyin:
+          </p>
+          <div class="grid grid-cols-2 gap-2 mb-4" id="laundering-stage-btns">
+            <button type="button" class="stage-btn text-left p-2.5 rounded-lg border-2 border-slate-800 bg-slate-900 text-white text-xs transition" data-stage="0">
+              <div class="font-mono-code text-[10px] text-amber-300">AŞAMA 01</div>
+              <div class="font-bold mt-0.5">Nakit &amp; Yeraltı Takası</div>
+            </button>
+            <button type="button" class="stage-btn text-left p-2.5 rounded-lg border border-slate-200 bg-slate-50 text-slate-800 hover:bg-slate-100 text-xs transition" data-stage="1">
+              <div class="font-mono-code text-[10px] text-slate-500">AŞAMA 02</div>
+              <div class="font-bold mt-0.5">Bahis, EMI &amp; Kiralık Hesap</div>
+            </button>
+            <button type="button" class="stage-btn text-left p-2.5 rounded-lg border border-slate-200 bg-slate-50 text-slate-800 hover:bg-slate-100 text-xs transition" data-stage="2">
+              <div class="font-mono-code text-[10px] text-slate-500">AŞAMA 03</div>
+              <div class="font-bold mt-0.5">Kripto ATM &amp; Miscoding</div>
+            </button>
+            <button type="button" class="stage-btn text-left p-2.5 rounded-lg border border-slate-200 bg-slate-50 text-slate-800 hover:bg-slate-100 text-xs transition" data-stage="3">
+              <div class="font-mono-code text-[10px] text-slate-500">AŞAMA 04</div>
+              <div class="font-bold mt-0.5">Denetim &amp; Kolluk Sızıntısı</div>
+            </button>
+          </div>
+          <div id="laundering-stage-detail" class="p-4 rounded-xl bg-amber-50/50 border border-amber-200/80 space-y-2.5 text-xs sm:text-sm"></div>
+        </div>
+        <div class="mt-4 pt-3 border-t border-slate-200/80 text-xs text-slate-600">
+          <strong>Karşı Ağırlık Notu:</strong> Kanada FINTRAC (2025–26’da 247M+ CAD ceza, 161 MSB iptali, Bill S-8) ve Letonya FID (OpCEN &amp; Black-Box ile 612 istihbarat dosyası) ağ geçidi sıkılaştırmasına öncülük etmektedir.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="vulnerability-blindspots" class="scroll-mt-24 space-y-6">
+    <div class="glass-card rounded-xl p-6 sm:p-8 border-l-4 border-l-rose-700">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <span class="text-xs font-semibold uppercase tracking-wider text-rose-800">Bölüm 4 • Eksen 3 &amp; Eksen 4 Sentezi</span>
+        <span class="text-xs text-slate-500">Kaynak: IMF Art. IV (2026), Eurostat, EPPO AR 2025, DNA, NABU/SAPO, CSSF</span>
+      </div>
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-3">Likidite Kırılganlığı Potansiyel Kuyusu ve DSRB Savunma Gizliliği Kör Noktaları</h2>
+      <p class="text-slate-700 leading-relaxed text-sm sm:text-base">
+        Ekonometrik ve kurumsal açıdan <strong>"potansiyel kuyusu"</strong> etkisi; yüksek bütçe ve dış finansman baskısı ile zayıf adli-müsadere kapasitesinin (<code class="font-mono-code text-xs bg-slate-100 px-1 rounded">IO.7/IO.8</code>) kesiştiği Ukrayna, Romanya, Türkiye ve Arnavutluk hattında yoğunlaşırken, AAA çıpaları Kanada ve Lüksemburg derin sermaye piyasalarıyla güvenli varış limanı işlevi görmektedir. Bu iki kutuplu yapının 100 milyar €’luk öldürücü silah ve KOBİ garantisi veren bir çok taraflı bankada birleşmesi, dört yapısal AML/UBO kör noktası riski doğurmaktadır.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div class="lg:col-span-7 glass-card rounded-xl p-6">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-1">Potansiyel Kuyusu: Mali Baskı × AML Riski × Kamu Borcu</h3>
+        <p class="text-xs sm:text-sm text-slate-600 mb-4">
+          Yatay eksen: 2025 Bütçe Dengesi (% GSYH); Dikey eksen: Basel AML Risk Skoru (2025); Balon boyutu: Kamu Borcu (% GSYH). Sağ alt bölge düşük riskli mali istikrarı, sol üst bölge ise derin mali açık ile yüksek AML riskinin kesişimini gösterir.
+        </p>
+        <div class="chart-container">
+          <canvas id="potentialWellChart"></canvas>
+        </div>
+        <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-slate-50 p-3.5 rounded-lg border border-slate-200/80">
+          <div>
+            <span class="font-bold text-rose-800">Kırılgan Çevre Kümesi:</span> Ukrayna (-%23,5 mali açık, CCC+/Ca, IO.7=LE), Romanya (-%7,8 ikiz açık, EPPO €6,05 Mr, DNA %0,2 tahsilat), Türkiye (%18,2 brüt finansman ihtiyacı, Basel 5,65, 8. Varlık Barışı).
+          </div>
+          <div>
+            <span class="font-bold text-teal-800">AAA Çıpa &amp; Gizlilik Düğümü:</span> Lüksemburg (€6+ Trilyon AUM fonlar, CJEU sonrası kapalı RBE, FSI #7) ve Kanada (%110,9 borç, FSI #11, R.24=PC, eyalet UBO parçalanması).
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 glass-card rounded-xl p-6 space-y-3">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900">100 Mr € DSRB Mimarisindeki 4 Kritik Kör Nokta</h3>
+        <p class="text-xs sm:text-sm text-slate-600">
+          Başlıklara tıklayarak çok taraflı antlaşma dokunulmazlığı ve savunma tedarik zincirindeki somut sızıntı mekanizmalarını inceleyin:
+        </p>
+        <div class="space-y-2.5" id="blindspots-accordion"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ach-lab" class="scroll-mt-24 space-y-6">
+    <div class="glass-card rounded-xl p-6 sm:p-8 border-l-4 border-l-indigo-700">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <span class="text-xs font-semibold uppercase tracking-wider text-indigo-800">Bölüm 5 • Eksen 5 Metodolojik Doğrulama</span>
+        <span class="text-xs text-slate-500">Yöntem: Analysis of Competing Hypotheses (Çoklu Hipotez Analizi) — Falsification Odaklı</span>
+      </div>
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-3">Çoklu Hipotez Analizi (Rakip Hipotezler Analizi) Laboratuvarı</h2>
+      <p class="text-slate-700 leading-relaxed text-sm sm:text-base">
+        Korelasyon-nedensellik hatasına düşmemek için üç rakip hipotez (<strong>H1</strong>: Saf Jeopolitik Tesadüf, <strong>H2</strong>: Jeopolitik İtici + Yapısal Narko-Finans Koridoru Çakışması ve Yönetişim Riski, <strong>H3</strong>: Kasıtlı Gri Sermaye Aklama Kalkanı) sekiz doğrulanmış birincil kanıt kümesi üzerinden lehte ve aleyhte (<em>falsification</em>) test edilmiştir. En az kesin yanlışlamaya uğrayan hipotez en güçlü açıklama kabul edilir.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="ach-hypothesis-cards"></div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      <div class="lg:col-span-5 glass-card rounded-xl p-6 flex flex-col justify-between">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-2">Hipotez Dayanıklılık ve Yanlışlama Profili</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mb-4">
+            8 birincil kanıt kümesinin hipotez bazında dağılımı. <strong>H2</strong> sıfır kesin yanlışlamayla en tutarlı hipotezdir; <strong>H3</strong> kasıt düzleminde 4 temel kanıtla çürütülmektedir.
+          </p>
+        </div>
+        <div class="chart-container">
+          <canvas id="achChart"></canvas>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 glass-card rounded-xl p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">8 Kanıt Kümesi Çapraz Sınama Matrisi</h3>
+            <div class="inline-flex rounded-lg bg-slate-100 p-1 text-xs">
+              <button type="button" id="btn-ach-all" class="px-2.5 py-1 rounded-md font-semibold bg-white text-slate-900 shadow-sm transition">Tüm Kanıtlar (8)</button>
+              <button type="button" id="btn-ach-falsify" class="px-2.5 py-1 rounded-md font-medium text-slate-600 hover:text-slate-900 transition">Yanlışlayıcılar</button>
+            </div>
+          </div>
+          <div class="overflow-x-auto custom-scrollbar">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b-2 border-slate-200 bg-slate-50 text-slate-600">
+                  <th class="py-2 px-2.5">Birincil Kanıt Kümesi</th>
+                  <th class="py-2 px-2 text-center">H1</th>
+                  <th class="py-2 px-2 text-center">H2</th>
+                  <th class="py-2 px-2 text-center">H3</th>
+                </tr>
+              </thead>
+              <tbody id="ach-matrix-body" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+        <div id="ach-selected-note" class="mt-4 p-3.5 rounded-lg bg-indigo-50/70 border border-indigo-200/80 text-xs text-slate-800">
+          <strong>Seçili Hipotez Sentezi (H2):</strong> DSRB’nin NATO/Kanada jeopolitik doğuşunu (Rob Murray 2019, Ankara Zirvesi 2026) ve 12 G7/AB bankasının katılımını çelişkisiz kabul ederken; antlaşma dokunulmazlığı, Madde 346 TFEU savunma gizliliği ve 2./3. kademe KOBİ alt yüklenicilerinin zayıf UBO/müsadere kapasitesine sahip ülkelerde yoğunlaşmasının doğurduğu yüksek yönetişim riskini ortaya koyar.
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="border-t border-[#e2e0d8] bg-white mt-16 py-8">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-500">
+    <div>
+      <p class="font-semibold text-slate-700">DSRB 9 Kurucu Ülkesi (2018–2026) — Narko-Finans ve Adli Finans Masası Karanlık Madde Ön Araştırması</p>
+      <p class="mt-1">Birincil Kaynaklar: UNODC, Europol, EUDA, FATF, MONEYVAL, IMF, Eurostat, EPPO, Eurojust, MASAK, SPAK, NABU/SAPO, FINTRAC, CSSF/CRF, FID, CBSA/RCMP.</p>
+    </div>
+    <div class="font-mono-code text-right">
+      <div>PROTOKOL: VERITAS PER SE</div>
+      <div>VERİ KESİTİ: 30 KASIM 2026</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const COUNTRIES_DATA = [
+  {
+    iso3: "CAN",
+    name: "Kanada",
+    tier: "AAA",
+    tierLabel: "G7 AAA Finansal Çıpa",
+    dsrbRole: "G7 AAA Çıpa / Genel Merkez (ekonomik pay ~%41; bildirilen azami katkı CAD $2,4 Mr)",
+    ratings: { sp: "AAA", moodys: "Aaa", fitch: "AA+ (Stabil, 14 Tem 2026)" },
+    fiscal2025: -1.3,
+    fiscal2026: "-2,6% (2026T)",
+    debt2025: 110.6,
+    debt2026: "110,9% (2026T)",
+    ca2025: -1.2,
+    caDetail: "-1,2% (2025T) / -0,8% (2026T) [IMF Art. IV, Oca 2026]",
+    fatfBody: "FATF / APG",
+    fatfStatus: "Regular Follow-Up (MER 29 Eyl 2026)",
+    io5: "ME",
+    io7: "ME",
+    io8: "ME",
+    r15: "LC",
+    r24: "PC",
+    r25: "LC",
+    baselScore: 4.61,
+    baselRank: 125,
+    baselTier: "Düşük Risk (<4,70)",
+    fsi: "#11 (Gizlilik Skoru: 58)",
+    ke2025: "VERİ YOK",
+    keRef: "EY 2025 K. Amerika bölge bandı: %5,0–%8,2 (2023)",
+    lm1: {
+      nodes: "Vancouver, Montreal Limanları + Britanya Kolumbiyası Süper Laboratuvarları",
+      summary: "CBSA 2025 tam yılında 31.688 yakalamada 4.725 kg kokain, 2.397 kg metamfetamin, 128 kg eroin, 2,8 kg fentanil ve 1.144 kg diğer opioid kaydetti. RCMP Sprint 2.0 (2 Ara 2025) operasyonunda 386 kg fentanil, 5.989 kg kokain ve 1.708 kg metamfetamin ele geçirildi.",
+      evidence: "Falkland (Eki 2024: 54 kg fentanil + 390 kg met) ve Chilliwack (Eki 2025: ~40 kg fentanil) süper laboratuvarları ile Avustralya’ya yönelik ihracat yakalamaları Kanada’nın sentetik uyuşturucu üretim düğümüne dönüştüğünü kanıtlamaktadır (CBSA YIR 2025; RCMP 2024–2026)."
+    },
+    lm2: {
+      nodes: "Fiziki Kumarhaneler (Vancouver Modeli), Kripto ATM (%13,5 küresel pay), Kayıtsız MSB/Sarafi",
+      summary: "FINTRAC 2025–26 mali yılında 35 ihlal bildirimiyle 247 milyon CAD’yi aşan rekor ceza kesti; Xeltox Enterprises (Cryptomus) platformuna 7.500+ bildirilmemiş işlem nedeniyle 176,96 milyon CAD ve KuCoin’e 19,55 milyon CAD ceza uyguladı.",
+      evidence: "6 Kas 2026 açıklamasına göre 2026 başından itibaren 161 sanal para MSB’sinin kaydı iptal edildi; RCMP Eylül 2025’te 56M+ CAD kriptoya el koydu; OFAC/FINTRAC 8 MSB/Sarafi şirketine İran yaptırımı uyguladı. Bill S-8 (3 Kas 2026) lisanssız kripto ATM’lerini suç saymayı ve 1.000 CAD/24 saat sınırı getirmeyi öngörüyor."
+    },
+    lm3: {
+      nodes: "Snow Washing / Vancouver Emlak Piyasası, Eyalet UBO Boşlukları, Avukat ŞİB Muafiyeti",
+      summary: "Cullen Komisyonu (Haz 2022) Asya yeraltı bankacılığı ve kumarhane fişleri üzerinden emlak piyasasına (Peter German tahmini: $5 Mr+) akan parayı belgeledi. Ocak 2024’te ~645.000 federal şirketi kapsayan CBCA UBO sicili açılsa da eyalet sicilleri parçalıdır.",
+      evidence: "Avukatlar mahkeme kararları gereği PCMLTFA ŞİB kapsamı dışındadır ('lawyer loophole'). FATF Kanada 2026 MER raporu R.24=PC, R.4=PC ve eşdeğer değer müsaderesindeki sınırlılıklar nedeniyle IO.7/IO.8=ME vermiştir."
+    },
+    lm4: {
+      nodes: "AAA/AA+ Finansal Çıpa vs. %110,9 Kamu Borcu ve UBO/Müsadere Açığı",
+      summary: "DSRB’nin ana finansal çıpası ve genel merkez ev sahibi olmasına karşın kamu borcu %110,9 (2026T) düzeyindedir ve çağrılabilir sermaye bulaşması riskine en açık bilançodur.",
+      evidence: "WGI 2025 kesin skaler değeri: VERİ YOK. Yapısal kırılganlık, yüksek kamu borcu altında yüksek riskli borçluların temerrüt riskini üstlenme ve eyalet düzeyindeki UBO parçalanmasından kaynaklanmaktadır (IMF Art. IV Oca 2026; C.D. Howe Kas 2026)."
+    }
+  },
+  {
+    iso3: "LUX",
+    name: "Lüksemburg",
+    tier: "AAA",
+    tierLabel: "AAA Avrupa Finans Üssü",
+    dsrbRole: "AAA Çıpa / Avrupa Üssü (ekonomik ölçek Kanada’nın ~1/25’i)",
+    ratings: { sp: "AAA", moodys: "Aaa", fitch: "AAA (Stabil, 23 Eki 2026)" },
+    fiscal2025: -1.8,
+    fiscal2026: "-1,6% (2026T)",
+    debt2025: 26.0,
+    debt2026: "28,2% (2026 Q2)",
+    ca2025: 5.0,
+    caDetail: "~+5,0% (2026–28T) [Fitch, Eki 2026]",
+    fatfBody: "FATF",
+    fatfStatus: "FATF Üyesi (MER 27 Eyl 2023; takip statüsü özette VERİ YOK)",
+    io5: "SE",
+    io7: "ME",
+    io8: "ME",
+    r15: "LC",
+    r24: "LC",
+    r25: "C",
+    baselScore: 3.97,
+    baselRank: 164,
+    baselTier: "Düşük Risk (<4,70)",
+    fsi: "#7 (Gizlilik Skoru: 52)",
+    ke2025: "VERİ YOK",
+    keRef: "EY 2025 Batı Avrupa bölge bandı: %5,0–%8,2 (2023)",
+    lm1: {
+      nodes: "Denize Kıyısı Olmayan Bölgesel Finansal Katmanlama Düğümü",
+      summary: "Fiziksel yakalama tonajları sınırlıdır: RELIS 2023 verilerine göre 525,1 kg esrar, 5,0 kg kokain ve 159,9 g amfetamin kaydedilmiştir (2024 ulusal toplamı raporda yayımlanmamış: VERİ YOK).",
+      evidence: "RELIS 2024 Raporu (Haz 2025) 2025 başında >1,3 ton kokain yakalamasına dair basın duyurularına atıf yapmakta ve eroin saflığındaki düşüşü kayda geçirmektedir."
+    },
+    lm2: {
+      nodes: "Sınır Ötesi EMI / Ödeme Kuruluşları, vIBAN, Kiralık Hesaplar ve VASP",
+      summary: "CRF Luxembourg 2024 Yıllık Raporu, şüpheli bildirimlerin %15 artışla 51.130’a (50.900 kara para — 2023’te 44.296 — ve 230 terör finansmanı) yükseldiğini belgelemiştir.",
+      evidence: "Lüksemburg merkezli 'online hizmet sağlayıcıları' (EMI, e-banka, VASP) sınır ötesi yüksek hacimli bildirimlerin ana kaynağıdır; tipolojiler kiralık hesaplar, vIBAN ve yapay zekâ üretimi sahte kimliklerle hesap açılışıdır (CRF 2025/2026)."
+    },
+    lm3: {
+      nodes: "€6+ Trilyon AUM Yatırım Fonları, TCSP/Holdingler ve Kapalı Kamu RBE",
+      summary: "CSSF 2025 Yıllık Raporu’na göre yatırım fonlarının yönettiği net varlıklar (AUM) 6 trilyon € eşiğini aşmıştır. FATF 2023 MER, yatırım fonları ile TCSP sektörünü kara para aklamaya en kırılgan alanlar ilan etmiştir.",
+      evidence: "CJEU C-37/20 kararı sonrası RBE siciline kamusal erişim 22 Kas 2022’de kapatılmıştır; TJN FSI’da dünya 7’ncisidir. EPPO 2025 raporunda Lüksemburg’da 32 aktif dosya ve €1,42 Mr tahmini zarar bulunmaktadır."
+    },
+    lm4: {
+      nodes: "Tam AAA Güvenli Liman vs. Dev Sınır Ötesi Fon Hacmi ve IO.7/8=ME",
+      summary: "Düşük kamu borcu (%28,2) ve +%5 cari fazla ile güçlü mali tampona sahip olmasına karşın ekonomik ölçeği Kanada’nın 1/25’i düzeyindedir.",
+      evidence: "WGI 2025 kesin skaler değeri: VERİ YOK (Fitch Eki 2026 WBGI yüzdelik sırası: 95,8). FATF IO.3/4/7/8=ME etkinliği, sınır ötesi kurumsal fon katmanlamasında yapısal risk yaratmaktadır."
+    }
+  },
+  {
+    iso3: "BEL",
+    name: "Belçika",
+    tier: "EU_NATO",
+    tierLabel: "AB / NATO Ana Liman & Fon Katmanı",
+    dsrbRole: "Kurucu Üye (SFPIM savunma fonu üzerinden €250 Mn taahhüt)",
+    ratings: { sp: "AA- (Eki 26)", moodys: "A1 (Eki 26)", fitch: "A+ (Kas 26)" },
+    fiscal2025: -5.2,
+    fiscal2026: "-5,2% (2026T)",
+    debt2025: 108.1,
+    debt2026: "110,2% (2026 Q2)",
+    ca2025: -0.85,
+    caDetail: "-0,85% (2024 WB) / -0,8% (2026T AB Kom. Kas 2026)",
+    fatfBody: "FATF",
+    fatfStatus: "Enhanced Follow-Up (MER 16 Ara 2025)",
+    io5: "ME",
+    io7: "ME",
+    io8: "ME",
+    r15: "NC",
+    r24: "PC",
+    r25: "LC",
+    baselScore: 4.46,
+    baselRank: 134,
+    baselTier: "Düşük Risk (<4,70)",
+    fsi: "VERİ YOK",
+    ke2025: "VERİ YOK",
+    keRef: "VERİ YOK",
+    lm1: {
+      nodes: "Antwerp Limanı (Kuzey Denizi Ana Konteyner Kapısı)",
+      summary: "Ocak 2019–Haziran 2024 arasında 483 ton kokain yakalanan Antwerp’te tonaj 2023’teki 116 tondan (revize >120 t) 2024’te 44 tona ve 2025’te ~55 tona (+%24) gerilerken yakalama olay sayısı yükselmiştir.",
+      evidence: "2026 H1’de 28 operasyonda 5,4 ton yakalama (izleme kaydı) sevkiyatların küçük partilere bölündüğünü ve kimyasal gizlemeyle 'neredeyse tespit edilemez' yöntemlere geçildiğini göstermektedir. 2023’te 4 MDMA laboratuvarı çökertilmiştir (FPS Finance; EUDA 2025)."
+    },
+    lm2: {
+      nodes: "Denetimsiz VASP Sektörü (R.15=NC), Yeraltı Bankacılığı ve Yasa Dışı Kumar",
+      summary: "FATF Belçika 2025 MER (16 Ara 2025), AB MiCA tüzüğü yürürlüğe girmesine karşın ulusal VASP denetim otoritesi atanmaması nedeniyle Tavsiye 15’i Uyumsuz (NC) derecelendirmiştir.",
+      evidence: "Eurojust (10 Haz 2026) Fransa uyuşturucu gelirlerini Brüksel’de aklayan şebekede >€8M el koyma bildirmiş; Europol Operation DRAKKAR yeraltı bankacılarına 21 tutuklama ve €20M varlık tespiti yapmıştır. Kumar Komisyonu cezaları 4 kat artarak €4,6M’ye çıkmıştır."
+    },
+    lm3: {
+      nodes: "Elmas Ticareti Denetim Açığı, UBO Sicili Eksikleri (R.24=PC) ve EPPO Dosyaları",
+      summary: "FATF 2025 MER raporu tüzel kişilerde gerçek faydalanıcı bilgisinin doğrulanmasındaki eksiklikler nedeniyle R.24=PC ve elmas/DNFBP denetim açıklarına dikkat çekmektedir.",
+      evidence: "EPPO 2025 Yıllık Raporu’nda Belçika’da 99 aktif soruşturma ve €3,14 Mr tahmini zarar (AB kurucuları arasında Romanya’dan sonra ikinci en yüksek tutar) kayıtlıdır."
+    },
+    lm4: {
+      nodes: "%110,2 Kamu Borcu, -%5,2 Bütçe Açığı ve FATF Artırılmış Takip",
+      summary: "Yüksek kamu borcu ve kalıcı bütçe açığı altında savunma harcaması baskısı ile FATF Enhanced Follow-Up statüsü birleşmektedir.",
+      evidence: "WGI 2025 kesin skaler değeri: VERİ YOK. Adli ve kolluk kaynaklarının sınır ötesi karmaşık aklama dosyalarındaki yetersizliği IO.7/IO.8=ME notunun temel nedenidir (FATF Ara 2025)."
+    }
+  },
+  {
+    iso3: "LVA",
+    name: "Letonya",
+    tier: "EU_NATO",
+    tierLabel: "AB / NATO Bölgesel Ofis & AML Modeli",
+    dsrbRole: "Kurucu Üye / Bölgesel Ofis (€210 Mn katılım: €42 Mn ödenmiş + €168 Mn çağrılabilir)",
+    ratings: { sp: "A (May 26)", moodys: "A3", fitch: "A- (Eki 26)" },
+    fiscal2025: -2.5,
+    fiscal2026: "VERİ YOK",
+    debt2025: 46.2,
+    debt2026: "VERİ YOK",
+    ca2025: null,
+    caDetail: "2025–2026: VERİ YOK",
+    fatfBody: "MONEYVAL",
+    fatfStatus: "Regular Follow-Up (6. Tur MER 19 Şub 2026 — 10/11 IO HE/SE)",
+    io5: "HE",
+    io7: "SE",
+    io8: "HE",
+    r15: "LC",
+    r24: "LC",
+    r25: "PC",
+    baselScore: 4.01,
+    baselRank: 159,
+    baselTier: "Düşük Risk (<4,70)",
+    fsi: "VERİ YOK",
+    ke2025: "%21,8 (2025)",
+    keRef: "SSE Riga Shadow Economy Index (2025) [IMF 2018 (2013): %16,68]",
+    lm1: {
+      nodes: "Baltık Limanları ve Doğu Sınırı Sentetik Opioid (Nitazen) Cephesi",
+      summary: "Ocak 2019’da Koknese’de ~2,2 ton Ekvador kokaini ile Baltık rekoru kırılmış; 2022–2025 döneminde ülke Çin menşeli nitazenler ve karfentanil dalgasının AB merkez üssüne dönüşmüştür.",
+      evidence: "EUDA EDR (Haz 2025) verilerine göre Letonya’da uyuşturucu kaynaklı ölümlerde nitazen payı 2022’de %3’ten 2023’te %29’a fırlamıştır."
+    },
+    lm2: {
+      nodes: "OpCEN & Black-Box İstihbarat Mimarisi, Kripto ve Gölge Filo Yaptırımları",
+      summary: "Letonya FIU’su (FID) 2025’te 5.539 ŞİB ve ~100.000 eşik bildirimini kamu-özel ortaklı OpCEN platformu ve 'Black-Box' veri eşleştirme motoruyla işleyerek 612 istihbarat dosyası üretmiştir.",
+      evidence: "Kumar operatörleri dâhil finans dışı bildirimler 2022’ye göre %36 artmış; MONEYVAL 6. Tur raporunda >€3 Mr varlık dondurma ve >€300M müsadere (NCB dâhil) teyit edilmiştir."
+    },
+    lm3: {
+      nodes: "Güçlü UBO/Müsadere Uygulaması vs. DNFBP Denetimi (IO.4=ME)",
+      summary: "9 kurucu ülke içinde IO.5=HE, IO.7=SE ve IO.8=HE notlarıyla en yüksek AML etkinliğine sahip ülkedir; tek orta düzey etkinlik alanı avukat/muhasebeci (DNFBP) denetimidir.",
+      evidence: "EPPO 2025 Yıllık Raporu’nda Letonya’da 55 aktif soruşturma ve €269,4M tahmini zarar kayıtlıdır (MONEYVAL Şub 2026; EPPO 2026)."
+    },
+    lm4: {
+      nodes: "%21,8 Yerli Gölge Ekonomi ve Doğu Cephesi Güvenlik Baskısı",
+      summary: "Düşük kamu borcu (%46,2) ve güçlü kurumsal AML mimarisine karşın yerli kayıt dışı ekonomi oranı %21,8 ile Baltık bölgesinde yüksektir.",
+      evidence: "WGI 2025 kesin skaler değeri: VERİ YOK. DSRB bölgesel ofisine ev sahipliği yapması, doğu sınırındaki jeopolitik risk primini ve kayıt dışı nakit tabanını dengeleme ihtiyacını yansıtır."
+    }
+  },
+  {
+    iso3: "GRC",
+    name: "Yunanistan",
+    tier: "EU_NATO",
+    tierLabel: "AB / NATO Doğu Akdeniz Limanı",
+    dsrbRole: "Kurucu Üye (Pire, Lavrio, Igoumenitsa deniz koridoru)",
+    ratings: { sp: "BBB (Stabil)", moodys: "Baa3 (Pozitif, Eyl 26)", fitch: "BBB (Stabil)" },
+    fiscal2025: 2.0,
+    fiscal2026: "VERİ YOK",
+    debt2025: 145.4,
+    debt2026: "140,8% (2026 Q2)",
+    ca2025: -5.7,
+    caDetail: "-5,7% (2025 Moody's) / -4,5% (Haz 2026 CEIC)",
+    fatfBody: "FATF",
+    fatfStatus: "FATF Üyesi (MER 3 Eyl 2019; güncel takip statüsü VERİ YOK)",
+    io5: "ME",
+    io7: "ME",
+    io8: "ME",
+    r15: "LC",
+    r24: "LC",
+    r25: "LC",
+    baselScore: 3.99,
+    baselRank: 161,
+    baselTier: "Düşük Risk (2025 Top 10 Gerileyen)",
+    fsi: "VERİ YOK",
+    ke2025: "VERİ YOK",
+    keRef: "AP / Schneider (2022), 2003–2022 ort.: %22,03",
+    lm1: {
+      nodes: "Pire Limanı, Lavrio ve Igoumenitsa (Kokain, Captagon ve Konteyner Kaçakçılığı)",
+      summary: "Pire Limanı Haziran 2019’da Suriye’den gelen 33 milyon Captagon tableti (~$660M) ve 2024–2026 kokain yakalamalarıyla (Mayıs 2024 >400 kg; Mayıs 2026 46 kg) Doğu Akdeniz aktarma üssüdür.",
+      evidence: "EPPO’nun 15 Eylül 2025 tarihli Calypso Operasyonu, Pire Limanı’nda 2.435 konteynere (€250M) el koyarak Çinli şebekelerin 8 yılda en az €800M gümrük/KDV kaçağı yaptığını ve nakdi yeraltı bankacılığıyla Çin’e akladığını ortaya çıkardı."
+    },
+    lm2: {
+      nodes: "€1,8 Milyar Hacimli Lisanssız Online Bahis Piyasası ve Fenomen Ağı",
+      summary: "Yunanistan Maliye Bakanı’nın 7 Ekim 2026 açıklamasına göre 2025’te ~900.000 kişinin katıldığı yasa dışı kumar hacmi €1,8 milyara (yıllık vergi kaybı €400–500M) ulaşmıştır.",
+      evidence: "EEEP ~15.000 yasa dışı alan adını kara listeye almış, 18 sosyal medya fenomeni hakkında suç duyurusu yapılmış ve Mart 2026 yasasıyla 10 yıla kadar hapis cezası getirilmiştir."
+    },
+    lm3: {
+      nodes: "Golden Visa Gayrimenkul Suistimali ve EPPO Kamu Fonu Dosyaları",
+      summary: "HFIU, Çinli saadet zinciri gelirlerinin yapay fiyat şişirmeyle (€100k konutların €250k’ya devri) Attika emlak piyasasına aktarıldığını saptayınca büyük kentlerde eşik €800.000’e çıkarıldı.",
+      evidence: "22 Nisan 2026 genelgesiyle sahte işlemlerin AML otoritesine sevki ve oturma izni iptali zorunlu kılındı. EPPO 2025 raporunda 175 aktif dosya ve €2,68 Mr zarar kayıtlıdır."
+    },
+    lm4: {
+      nodes: "+%2,0 Bütçe Fazlasına Karşın AB’nin En Yüksek Borcu (%140,8) ve -%5,7 Cari Açık",
+      summary: "Mali disipline rağmen %140,8 kamu borcu, geniş cari açık ve liman gümrük sızmaları yapısal dış kırılganlık yaratmaktadır.",
+      evidence: "WGI 2025 kesin skaler değeri: VERİ YOK. Güncel FATF tam tur değerlendirmesinin 2019 tarihli olması, 2025–2026 kripto/liman risklerinin taze MER merceğinden geçmediğini gösterir."
+    }
+  },
+  {
+    iso3: "ROU",
+    name: "Romanya",
+    tier: "EU_NATO",
+    tierLabel: "AB / NATO Bölgesel Ofis & Karadeniz Kapısı",
+    dsrbRole: "Kurucu Üye / Bölgesel Ofis (Köstence Limanı & Karadeniz kanadı)",
+    ratings: { sp: "BBB- (Neg, Eki 26)", moodys: "Baa3 (Neg, Ağu 26)", fitch: "BBB- (Neg) / DBRS BB (high)" },
+    fiscal2025: -7.8,
+    fiscal2026: "-5,8% (2026T)",
+    debt2025: 59.3,
+    debt2026: "59,7% (2026 Q2)",
+    ca2025: -7.9,
+    caDetail: "-7,9% (2025 Moody's) / -6,9% (2026T S&P)",
+    fatfBody: "MONEYVAL",
+    fatfStatus: "Enhanced Follow-Up (MER 2023 + 2. FUR May 2026)",
+    io5: "ME",
+    io7: "ME",
+    io8: "ME",
+    r15: "PC",
+    r24: "PC",
+    r25: "LC",
+    baselScore: 4.81,
+    baselRank: 114,
+    baselTier: "Orta Risk (4,70–6,08)",
+    fsi: "VERİ YOK",
+    ke2025: "VERİ YOK",
+    keRef: "IMF 2018 [2013]: %23,97",
+    lm1: {
+      nodes: "Köstence (Constanța) Limanı ve Tuna Deltası / Karadeniz Kıyısı",
+      summary: "Mart 2019’da Tulcea kıyısında 1,04 ton kokain (%90 saflık), Nisan 2020’de 372 kg Captagon ve Mayıs 2021’de Köstence’de 1,452 ton İran eroini (€45M) yakalanmıştır.",
+      evidence: "IGPR (Eyl 2023) kayıtlarına göre 700 ekonomik aktör ve 130 rıhtıma karşın yalnızca 1 eski tarayıcı bulunan Köstence Limanı’nda 2021 sonrası hiç uyuşturucu tespiti yapılmamıştır (2025–26 liman serisi: VERİ YOK)."
+    },
+    lm2: {
+      nodes: "ONJN Ayna Sunucu Körlüğü ve Yapay Online Kumar Kazanç Şemaları",
+      summary: "Romanya Sayıştayı (Rapor No. 23659, 26 Mar 2025), Ulusal Kumar Ofisi’nin (ONJN) online operatörlerin ayna sunucularına erişemediğini tespit ederek savcılığa suç duyurusunda bulundu.",
+      evidence: "141/2025 sayılı Kanun sonrası ONJN Aralık 2025’te tek bir oyuncu hesabında 60 kazanımla €1,37M ve başka bir hesapta 84 kazanımla €2,60M yapay kazanç şemaları bularak €19,6M vergi tahsilatı başlattı."
+    },
+    lm3: {
+      nodes: "EPPO €6,05 Mr AB Fonu Yolsuzluğu ve %0,2 Fiilî Müsadere Tahsilatı",
+      summary: "EPPO 2025 raporunda Romanya 535 aktif soruşturma ve €6,05 Mr zararla açık ara ilk sıradadır (dosyaların %53,83’ü suç örgütü, %46,73’ü kara para aklama, %19,44’ü kamu ihalesi dolandırıcılığıdır).",
+      evidence: "DNA 2025 Faaliyet Raporu’na (Oca 2026) göre mahkemelerin hükmettiği 301,6 milyon RON müsadere/tazminat tutarından fiilen tahsil edilebilen miktar yalnızca 657.645 RON (~%0,2) olmuştur."
+    },
+    lm4: {
+      nodes: "AB’nin En Derin İkiz Açığı (-%7,8 Bütçe / -%7,9 Cari) ve Çöp Not Eşiği",
+      summary: "Üç büyük kuruluşta Negatif görünüm, DBRS’de spekülatif BB (high) notu ve 10/11 MONEYVAL IO=ME etkinliği yüksek makro-yönetişim riski oluşturmaktadır.",
+      evidence: "WGI 2025 kesin skaler değeri: VERİ YOK. DSRB bölgesel ofisine ev sahipliği yapacak ülkede ihale denetimi ve müsadere icrası kritik zafiyet alanıdır."
+    }
+  },
+  {
+    iso3: "ALB",
+    name: "Arnavutluk",
+    tier: "SPEC",
+    tierLabel: "Spekülatif Kredi / Batı Balkan Ağı",
+    dsrbRole: "Kurucu Üye (Dıraç Limanı & Batı Balkan kokain/inşaat düğümü)",
+    ratings: { sp: "BB", moodys: "Ba3 (Eyl 26)", fitch: "NR" },
+    fiscal2025: -1.8,
+    fiscal2026: "Birincil fazla +%0,3",
+    debt2025: 51.0,
+    debt2026: "51,0% (2026 IMF)",
+    ca2025: -0.7,
+    caDetail: "-0,7% (2025 Moody's) / -2,1% (2026 IMF WEO/Art. IV)",
+    fatfBody: "MONEYVAL",
+    fatfStatus: "FATF Gri Liste Çıkışı (Eki 2023); MONEYVAL 5. Tur takipten çıktı (May 2024)",
+    io5: "VERİ YOK",
+    io7: "ME",
+    io8: "ME",
+    r15: "PC",
+    r24: "LC",
+    r25: "LC",
+    baselScore: 4.36,
+    baselRank: 138,
+    baselTier: "Düşük Risk (<4,70)",
+    fsi: "VERİ YOK",
+    ke2025: "VERİ YOK",
+    keRef: "IMF 2018 [2013]: %25,68 (IMF Kas 2026: 'geniş kayıt dışılık')",
+    lm1: {
+      nodes: "Dıraç (Durrës) Limanı ve Batı Balkan–PCC–Batı Afrika–Dubai Kokain Ağı",
+      summary: "GI-TOC (Eyl 2025) raporuna göre Arnavutça ve Slavca konuşan Batı Balkan ağları 2021–2024 döneminde Europol kokain hedeflerinin yaklaşık yarısını oluşturmuştur.",
+      evidence: "Dıraç’ta 2018’de 613 kg (€180M) ve 2021 PCU operasyonlarında >500 kg kokain; Eurojust (27 Kas 2025) İtalya–Arnavutluk hattında >1.300 kg kokain kapsamında 24 tutuklama ve €3M el koyma bildirmiştir."
+    },
+    lm2: {
+      nodes: "Kolluk Sızıntılı Yasa Dışı Kumar (Metamorfoza), Nakit Kuryeler ve Çağrı Merkezleri",
+      summary: "Özel Temyiz Mahkemesi 11 Kasım 2026’da (Metamorfoza Dosyası No. 55) eski Özel Harekat Şefi Oltion Bistri’nin Sky ECC üzerinden kumar baskınlarını şebekeye sızdırdığını kesinleştirerek 7 yıl 4 ay hapis ve €1.000.300 nakit müsaderesine hükmetti.",
+      evidence: "Operasyon Ura (May 2025: 52 tutuklama emri, €7M malvarlığı) ve Eurojust (Nis 2026: >€50M yatırım dolandırıcılığı çağrı merkezleri) nakit/kripto hibrid akışını göstermektedir."
+    },
+    lm3: {
+      nodes: "Kıyı İnşaatları, Stratejik Yatırımcı Statüsü ve 'Mali Barış' (Fiscal Peace) Riski",
+      summary: "AFİU (2024–2030 Stratejisi) inşaat ve gayrimenkulü en yüksek aklama kanalı tanımlamaktadır. Metamorfoza kapsamında Velipojë sahilinde 390.000 m² araziye el konulmuş; Tiran Belediye Başkanı Veliaj Şubat 2025’te tutuklanmıştır (suçlamaları reddetmektedir).",
+      evidence: "IMF 20 Kasım 2026 Art. IV bildirisi, emlak fiyat artışına dikkat çekerek hükümetin yeni 'Mali Barış' girişiminin AML/CFT etkinliğini zayıflatmaması uyarısını yapmıştır."
+    },
+    lm4: {
+      nodes: "Spekülatif Kredi Notu (BB/Ba3), Yüksek Avrolaşma ve Kayıt Dışı Emlak Rantı",
+      summary: "Mali disipline rağmen düşük kişi başı GSYH, yüksek avrolaşma ve inşaat/turizm emlak rantına gömülü kayıt dışı sermaye kırılganlık yaratmaktadır.",
+      evidence: "WGI 2025 kesin skaler değeri: VERİ YOK. SPAK’ın yüksek profilli müsaderelerine rağmen genel yargı/icra etkinliği IO.7/IO.8=ME düzeyindedir."
+    }
+  },
+  {
+    iso3: "TUR",
+    name: "Türkiye",
+    tier: "SPEC",
+    tierLabel: "Spekülatif Kredi / En Yüksek Basel AML",
+    dsrbRole: "Kurucu Üye (NATO Temmuz 2026 Ankara Zirvesi ev sahibi; Mersin/Ambarlı koridoru)",
+    ratings: { sp: "BB- (Stabil, Nis 26)", moodys: "Ba3 (Şub 26)", fitch: "BB- (Stabil, Tem 26)" },
+    fiscal2025: -3.5,
+    fiscal2026: "-3,8% (2026T)",
+    debt2025: 23.1,
+    debt2026: "24,7% (2026T)",
+    ca2025: -1.4,
+    caDetail: "-1,4% (2025–26T); Brüt Finansman İhtiyacı: %16,5 (2025) / %18,2 (2026T)",
+    fatfBody: "FATF",
+    fatfStatus: "Enhanced Follow-Up (Gri Liste Çıkışı Haz 2024; MER 23 Eyl 2026)",
+    io5: "ME",
+    io7: "ME",
+    io8: "ME",
+    r15: "LC",
+    r24: "LC",
+    r25: "LC",
+    baselScore: 5.65,
+    baselRank: 62,
+    baselTier: "Orta Risk (9 Ülke İçinde 1. En Yüksek)",
+    fsi: "VERİ YOK (2022 FSI: 59/141)",
+    ke2025: "VERİ YOK",
+    keRef: "IMF 2018 [2015]: %27,33",
+    lm1: {
+      nodes: "Mersin, Ambarlı, Kocaeli Limanları + Van–İstanbul Balkan Kara Hattı",
+      summary: "EGM/TUBİM verilerine göre 2025’te 25,3 ton metamfetamin (2024: 33,8 t; 2022–25 arası 70 dönüştürme merkezi), 3,12 ton kokain (+%28,5 vaka artışı) ve 2,8 ton eroin (2021: 22,2 t) yakalandı.",
+      evidence: "2015–2023 ortak operasyonlarında 9,6M Captagon, 7,3 t kokain ve 3,1 t eroin; Eylül 2026’da Mersin’de gemi gövdesi/balast bölümünde 350 kg + 136 kg Brezilya kokaini ele geçirildi."
+    },
+    lm2: {
+      nodes: "Yasa Dışı Bahis (2. Öncül Suç), E-Para / Kiralık Hesaplar, Kripto & Hawala",
+      summary: "Papara soruşturmasında (2025) 26.012 kiralık hesap üzerinden 12,88 milyar TL yasa dışı bahis trafiği ve 5 kripto cüzdanı saptanarak 8 şirkete TMSF kayyumu atandı; Payfix/İninal/Aypara dosyasında (Mar 2025) 211.109 hesap tespit edilip lisanslar iptal edildi.",
+      evidence: "Kafes-44 operasyonunda 37 ton uyuşturucu gelirinin Hawala ve döviz bürolarıyla aklandığı (>20 Mr TL el koyma) belgelendi. MASAK 29 No’lu Tebliği ile VASP transferlerine 48/72 saat bekleme süresi getirildi."
+    },
+    lm3: {
+      nodes: "Serbest Fon İncelemeleri, Aracısız Emlak Satış Boşluğu ve 8. Varlık Barışı",
+      summary: "2026’da TLY serbest fonu (%4.233 getiri) sonrası SPK/MASAK 278 kişi/şirket için 29 ülkeye 48 bilgi talebi gönderdi (Başsavcılık 27 Eyl 2026’da firma tedbirlerini kaldırdı). FATF 2026 MER, aracısız gayrimenkul satışlarını denetim boşluğu olarak işaretledi.",
+      evidence: "4 Haziran 2026 tarihli Geçici Madde 19 (8. Varlık Barışı, 31 Tem 2027’ye kadar) TL araçlarda 5 yıl tutma şartıyla %0 oran ve vergi inceleme muafiyeti tanımaktadır."
+    },
+    lm4: {
+      nodes: "Spekülatif Not (BB-/Ba3), %18,2 Brüt Finansman İhtiyacı ve 7.248 Derdest ML Davası",
+      summary: "Düşük kamu borcuna (%24,7) karşın yüksek brüt finansman ihtiyacı (%18,2 GSYH), Şubat 2026 sonrası $25–30 Mr portföy çıkışı ve kayıt dışı altın/kripto kaynaklı NHN sapması (TCMB revize 2023–May 2026: -$23,5 Mr) baskı yaratmaktadır.",
+      evidence: "WGI 2025 kesin skaler değeri: VERİ YOK (V-Dem 2025 clientelism: 0,706; exec_corruption: 0,793). FATF 2026 MER’de 8 ana etkinlik ölçütü (IO.3..5, IO.7..11) ME düzeyindedir."
+    }
+  },
+  {
+    iso3: "UKR",
+    name: "Ukrayna",
+    tier: "SPEC",
+    tierLabel: "Derin Spekülatif / Savaş Ekonomisi",
+    dsrbRole: "Kurucu Üye (NATO dışı tek kurucu; savaş dönemi savunma sanayisi finansmanı odağı)",
+    ratings: { sp: "CCC+ (Stabil)", moodys: "Ca (Stabil)", fitch: "CCC (Eki 26)" },
+    fiscal2025: -23.5,
+    fiscal2026: "-21,1% (2026T)",
+    debt2025: 107.1,
+    debt2026: "111,8% (2026T)",
+    ca2025: -16.0,
+    caDetail: "-16,0% (2025; CA açığı -%10,0; AB €90 Mr USL bağımlı) [IMF Tem 2026]",
+    fatfBody: "MONEYVAL",
+    fatfStatus: "Enhanced Follow-Up (MER Ara 2017 + 2. FUR Ağu 2020 + May 2024 devam)",
+    io5: "ME",
+    io7: "LE",
+    io8: "ME",
+    r15: "PC",
+    r24: "LC",
+    r25: "PC",
+    baselScore: 5.38,
+    baselRank: 81,
+    baselTier: "Orta Risk (9 Ülke İçinde 2. En Yüksek)",
+    fsi: "VERİ YOK",
+    ke2025: "VERİ YOK",
+    keRef: "IMF 2018 [2013]: %39,99 (IMF Tem 2026: 'yüksek kayıt dışılık')",
+    lm1: {
+      nodes: "Bloke Odesa Limanı → Batı Kara Sınırları ve Yerli Sentetik Laboratuvarlar",
+      summary: "UNODC (2024–2025) raporuna göre 2022 işgaliyle Odesa devre dışı kalınca eroin yakalaması 72 grama, kokain -%97,7’ye inmiş; 2023’te amfetamin yakalamaları +%36 artmıştır.",
+      evidence: "GI-TOC (Şub 2024) yerli gizli laboratuvarlarda üretilen alpha-PVP, 4-MMC ('tuzlar') ve sokak metadonunun eroinin yerini aldığını belgelemektedir (Khimprom ağı kapatma çağrısı)."
+    },
+    lm2: {
+      nodes: "Banka Ödeme Miscoding (iBox Bank) ve Düzenleyici Ele Geçirme (Pin-Up / KRAIL)",
+      summary: "NBU Mart 2023’te yıllık 180 Mr UAH cirolu yasa dışı bahis ağlarına ödeme yanlış kodlama (miscoding) yaptığı bildirilen iBox Bank’ın lisansını iptal etti (5 Mr UAH alt davası Eki 2026’da usulden düştü).",
+      evidence: "Aralık 2024’te KRAIL Başkanı Ivan Rudyi Rus bağlantılı Pin-Up kumarhanesini koruma suçlamasıyla tutuklandı, Şubat 2025’te Pin-Up yöneticisi yakalandı ve KRAIL feshedilerek PlayCity kuruldu."
+    },
+    lm3: {
+      nodes: "Savaş Dönemi Savunma Tedarik Yolsuzlukları (NABU / SAPO Dosyaları)",
+      summary: "NABU ve SAPO 2025 yılında toplam 6,5 milyar UAH (2026 H1: 2,06 Mr UAH) ekonomik etki yaratmış; yalnızca İHA (UAV) tedarikindeki yolsuzluk önlemleriyle 3,24 Mr UAH (2025 H2) + 726M UAH (2026 H1) tasarruf sağlamıştır.",
+      evidence: "Somut dosyalar: Lviv Arsenal mühimmat (1,5 Mr UAH), MoD gıda tedariki (733M UAH, Kas 2026), İHA/elektronik harp (Nis 2026, >62M UAH) ve Ukroboronprom (146M + 32M UAH zimmet)."
+    },
+    lm4: {
+      nodes: "Savaş Mali Açığı (-%23,5), Sürdürülemez Kamu Borcu (%111,8) ve IO.7=LE",
+      summary: "9 kurucu ülke içinde en ağır makro-finansal kırılganlığa (CCC+/Ca) ve kara para kovuşturmasında en düşük etkinlik derecesine (IO.7=LE) sahip ülkedir.",
+      evidence: "WGI 2025 kesin skaler değeri: VERİ YOK. Temmuz 2025’te NABU/SAPO bağımsızlığını kısıtlama girişimi ve protestolarla geri adım atılması savaş koşullarında kurumsal denetim hassasiyetini göstermiştir."
+    }
+  }
+];
+
+const LAUNDERING_STAGES = [
+  {
+    title: "Aşama 01: Fiziksel Nakit Birikimi, Kurye ve Yeraltı Takası (Hawala / Vancouver Modeli)",
+    summary: "Sokak ve toptan narkotrafik gelirlerinin sınır ötesi bankacılık izi bırakmadan takas edilmesi.",
+    cases: [
+      "Türkiye (Kafes-44 Operasyonu, 2024): 11 ülkeyle yürütülen soruşturmada 37 ton uyuşturucunun gelirlerinin Hawala, zulalı araçlar ve kuryelerle Türkiye’ye getirilip MASAK yükümlüsü döviz büroları üzerinden aklandığı (>20 Mr TL el koyma) belgelendi.",
+      "Kanada (Cullen Komisyonu, 2022): Asya yeraltı bankacılığı ile Makao–Las Vegas–Vancouver hattında uyuşturucu nakdinin kumarhane fişleri ve lüks emlak ($5 Mr+) üzerinden entegrasyonu.",
+      "Belçika & AB (Europol DRAKKAR & Eurojust Haz 2026): Brüksel’deki ticari paravanlar üzerinden Fransa uyuşturucu gelirlerini aklayan ağa >€8M el koyma; Avrupa çapında yeraltı bankacılarına 21 tutuklama."
+    ]
+  },
+  {
+    title: "Aşama 02: Yasa Dışı Online Bahis Panelleri, EMI/E-Para ve Kiralık Hesap Orduları",
+    summary: "UNODC’nin yıllık $1,7 trilyon hacim biçtiği yasa dışı bahis motorunun lisanslı fintech altyapılarını suistimal etmesi.",
+    cases: [
+      "Türkiye (Papara & Payfix/İninal/Aypara, 2025): Papara’da 26.012 kiralık hesap üzerinden 12,88 Mr TL yasa dışı bahis trafiği ve 5 kripto cüzdanı; Payfix’te 211.109 hesap ve 43.861 cüzdan saptanarak 3 e-para kuruluşunun lisansı iptal edildi.",
+      "Yunanistan (EEEP / Maliye Bak., Eki 2026): 2025’te 900.000 oyuncunun katıldığı €1,8 Mr hacimli lisanssız bahis piyasası, ~15.000 kara liste alan adı ve 18 sosyal medya fenomenine suç duyurusu.",
+      "Lüksemburg (CRF 2024 Raporu): 51.130 ŞİB (+%15); sınır ötesi EMI ve ödeme kuruluşları üzerinden kiralık hesaplar, sanal IBAN’lar (vIBAN) ve yapay zekâ üretimi sahte kimliklerle hesap açılışı."
+    ]
+  },
+  {
+    title: "Aşama 03: Kripto ATM’ler, Denetimsiz VASP’ler ve Banka Ödeme Miscoding",
+    summary: "Kayıt dışı nakdin yüksek hızlı kripto varlıklara veya yanlış kodlanmış ticari işlemlere dönüştürülmesi.",
+    cases: [
+      "Kanada (FINTRAC 2025–26 & Bill S-8): Xeltox/Cryptomus’a 176,96M CAD ceza, 161 MSB kaydı iptali ve küresel kripto ATM’lerin %13,5’ine ev sahipliği yapan ülkede lisanssız ATM’leri suç sayan Bill S-8 tasarısı.",
+      "Ukrayna (iBox Bank, 2023–2026): Yıllık 180 Mr UAH cirolu yeraltı online kumarhane ağlarına ödeme yanlış kodlama (miscoding) yöntemiyle aracılık ettiği gerekçesiyle NBU tarafından lisans iptali.",
+      "Belçika (FATF 2025 MER): AB MiCA tüzüğüne rağmen değerlendirme anında ulusal VASP denetim otoritesi atanmaması nedeniyle Tavsiye 15’in Uyumsuz (NC) derecelendirilmesi."
+    ]
+  },
+  {
+    title: "Aşama 04: Düzenleyici Ele Geçirme, Denetim Körlüğü ve Kolluk Sızıntıları",
+    summary: "Aklama zincirinin kamu otoritelerindeki denetim açıkları veya rüşvet yoluyla korunması.",
+    cases: [
+      "Ukrayna (KRAIL & Pin-Up, Ara 2024–Şub 2025): Kumar Düzenleme Komisyonu (KRAIL) Başkanı’nın Rus bağlantılı Pin-Up kumarhanesini koruma suçlamasıyla tutuklanması ve KRAIL’in feshedilmesi.",
+      "Romanya (Sayıştay Raporu No. 23659, Mar 2025): ONJN’nin online operatörlerin ayna sunucularına erişemediğinin ve gerçek işlem denetimi yapmadığının belgelenmesi.",
+      "Arnavutluk (SPAK Metamorfoza, 11 Kas 2026): Eski Özel Harekat Şefi Oltion Bistri’nin Sky ECC üzerinden yasa dışı kumar baskınlarını şebekeye sızdırmaktan 7 yıl 4 ay hapis ve €1M nakit müsaderesi alması."
+    ]
+  }
+];
+
+const BLINDSPOTS_DATA = [
+  {
+    code: "KÖR NOKTA 01",
+    title: "Çok Taraflı Antlaşma İmtiyazı ve Düzenleyici Yetki Boşluğu",
+    riskLevel: "Yüksek Yapısal Risk",
+    content: "Kanada Maliye Bakanlığı’nın 13 Kasım 2026 Genel Merkez Çağrı Metni, DSRB Kurucu Anlaşması’nın Banka’ya, varlıklarına ve işlemlerine temel imtiyazlar, dokunulmazlıklar (privileges and immunities) ve doğrudan vergi muafiyetleri tanıdığını teyit etmektedir. Antlaşmayla kurulan MDB’ler ulusal denetçilerin (CSSF, OSFI, FINTRAC) cebrî yetkisi dışında kalır. AB 2024 AML Paketi (AMLR Temmuz 2027, AMLA Ocak 2028) karşısında DSRB’nin bağımsız AML denetim mekanizması henüz kamuya açıklanmamıştır (VERİ YOK)."
+  },
+  {
+    code: "KÖR NOKTA 02",
+    title: "Savunma Gizliliği İstisnası (AB Madde 346 TFEU & Direktif 2009/81/EC)",
+    riskLevel: "Kritik İhale Opaklığı",
+    content: "AB hukukunda Madde 346 TFEU ve Direktif 2009/81/EC Madde 12, savunma sözleşmelerini standart kamu ihalesi şeffaflığından çıkarıp kapalı denetim mekanizmalarına daraltır. DSRB’nin AB SAFE aracına kıyasla sunduğu hükümetlerarası esneklik ile antlaşma dokunulmazlığının birleşmesi, ihale fiyat şişirmelerinin (Ukrayna NABU dosyalarındaki %10–%15 rüşvet/komisyon oranları veya Romanya EPPO €6,05 Mr zararı gibi) bağımsız tespitini zorlaştıracaktır."
+  },
+  {
+    code: "KÖR NOKTA 03",
+    title: "KOBİ Alt Yüklenici ve Çok Katmanlı SPV Gerçek Faydalanıcı (UBO) Açığı",
+    riskLevel: "Yüksek Sızma Riski",
+    content: "DSRB, egemen kredilerin yanında üye ülkelerdeki savunma KOBİ’lerinin ticari banka kredilerine garanti verecektir. Dokuz kurucunun üçünde R.24=PC (Belçika, Kanada, Romanya), dördünde R.15=NC/PC ve Lüksemburg’da kamusal RBE erişimi CJEU kararıyla kapalı iken, 2. ve 3. kademe savunma alt yüklenicilerinde nihai gerçek faydalanıcının doğrulanması yaptırımlı aktörlerin veya suç sermayesinin sızmasına karşı en zayıf halkadır."
+  },
+  {
+    code: "KÖR NOKTA 04",
+    title: "Risk İzolasyonu ve Çağrılabilir Sermaye Bulaşması",
+    riskLevel: "Bilanço Bulaşma Riski",
+    content: "C.D. Howe Institute’ün 26 Kasım 2026 analizine göre DSRB, jeopolitik kriz anında hem borçlu devletlerin ödeme gücünün (ör. CCC+/Ca notlu Ukrayna) hem de üye devletlerin sermaye çağrısına yanıt kapasitesinin aynı anda bozulduğu korelasyonlu bir portföy taşımaktadır. Yüksek riskli krediler özel güven fonlarında (ring-fenced trust funds) ayrıştırılmazsa, yolsuzluk veya temerrüt kayıpları ardışık sermaye çağrılarıyla (successive calls) doğrudan Kanada ve Lüksemburg’a yüklenecektir."
+  }
+];
+
+const ACH_HYPOTHESES = [
+  {
+    id: "H1",
+    name: "H1 — Saf Jeopolitik / NATO-Avrupa Savunma Sanayisi ve AAA Çıpası",
+    subtitle: "Narko-finans ve kayıt dışı likidite örtüşmesi tamamen tesadüfidir.",
+    falsifications: 3,
+    verdict: "Kısmen Yanlışlandı",
+    badgeClass: "bg-amber-100 text-amber-800 border-amber-300",
+    summary: "2019 Rob Murray önerisi, Temmuz 2026 Ankara NATO Zirvesi, Ukrayna’nın €70 Mr askeri yardım açığı ve NATO %5 GSYH hedefindeki finansal varlık muhasebesi H1’i destekler. Ancak büyük G7/Batı Avrupa AAA devletlerinin opt-out ters seçilimi (>€4 Mr vs €20 Mr hedef), ana narko-limanların birebir örtüşmesi ve 8/9 kurucuda IO.7/IO.8=ME/LE bulunması 'ihmal edilebilir tesadüf' tezini zayıflatmaktadır."
+  },
+  {
+    id: "H2",
+    name: "H2 — Jeopolitik Zorunluluk + Yapısal Koridor Çakışması & Yönetişim Riski",
+    subtitle: "Birincil itici jeopolitiktir; ancak seçilen hat narko-finans koridoruyla çakışıp yüksek AML/UBO riski üretir.",
+    falsifications: 0,
+    verdict: "En Güçlü / Baskın Hipotez",
+    badgeClass: "bg-teal-100 text-teal-900 border-teal-400",
+    summary: "DSRB’nin belgeli NATO/Kanada jeopolitik doğuşunu ve 12 G7/AB bankasının kurumsal desteğini sıfır çelişkiyle açıklarken; Lüksemburg/Kanada gizlilik düğümleri ile Antwerp, Pire, Köstence, Mersin, Dıraç ve Ukrayna tedarik dosyalarındaki aktif risklerin antlaşma imtiyazlı ve KOBİ garantili tek bir şemsiyede birleşmesinden doğan yüksek AML/UBO riskini ortaya koyar."
+  },
+  {
+    id: "H3",
+    name: "H3 — Kasıtlı Gri Sermaye / Kayıt Dışı Likidite Aklama Kalkanı",
+    subtitle: "Likidite sıkışıklığı yaşayan ülkeler AAA çıpalı banka üzerinden gri sermaye dolaşımını dolaylı olarak kolaylaştırmaktadır.",
+    falsifications: 4,
+    verdict: "Kasıt Düzleminde Yanlışlandı",
+    badgeClass: "bg-rose-100 text-rose-800 border-rose-300",
+    summary: "İkiz açık/finansman baskısı ve periyodik varlık barışları çevresel bağlam oluştursa da H3 dört noktada çürütülmektedir: (1) Gizli mutabakata dair sıfır birincil kanıt (VERİ YOK); (2) DSRB’nin mevduat toplayan banka değil AAA toptan tahvil ihraççısı bir MDB olması; (3) Kanada’nın 2025–26’daki rekor 247M CAD FINTRAC icrası; (4) Letonya’nın Şubat 2026 MONEYVAL başarısı."
+  }
+];
+
+const ACH_EVIDENCE_MATRIX = [
+  {
+    evidence: "1. NATO/Kanada Doğuşu, Ankara Zirvesi & Ukrayna €70 Mr Savunma Açığı",
+    h1: { code: "+", label: "Lehte", type: "support" },
+    h2: { code: "+", label: "Lehte", type: "support" },
+    h3: { code: "~", label: "Nötr / İkincil", type: "neutral" }
+  },
+  {
+    evidence: "2. Büyük G7/AB AAA Devletlerinin Opt-Out Ters Seçilimi (>€4 Mr vs €20 Mr)",
+    h1: { code: "-", label: "Yanlışlayıcı", type: "falsify" },
+    h2: { code: "+", label: "Lehte", type: "support" },
+    h3: { code: "+", label: "Çevresel Lehte", type: "support" }
+  },
+  {
+    evidence: "3. Küresel Narko-Liman Omurgasıyla Birebir Coğrafi Örtüşme (Antwerp–Mersin–Pire–Dıraç–Vancouver)",
+    h1: { code: "-", label: "Yanlışlayıcı", type: "falsify" },
+    h2: { code: "+", label: "Lehte", type: "support" },
+    h3: { code: "+", label: "Çevresel Lehte", type: "support" }
+  },
+  {
+    evidence: "4. 8/9 Kurucuda FATF/MONEYVAL IO.7 veya IO.8 = ME/LE + EPPO/NABU İhale Vakaları",
+    h1: { code: "-", label: "Yanlışlayıcı", type: "falsify" },
+    h2: { code: "+", label: "Lehte", type: "support" },
+    h3: { code: "+", label: "Çevresel Lehte", type: "support" }
+  },
+  {
+    evidence: "5. Antlaşma Dokunulmazlığı, Madde 346 TFEU Gizliliği & KOBİ SPV UBO Boşluğu",
+    h1: { code: "~", label: "Nötr", type: "neutral" },
+    h2: { code: "+", label: "Lehte", type: "support" },
+    h3: { code: "+", label: "Çevresel Lehte", type: "support" }
+  },
+  {
+    evidence: "6. Toptan AAA Tahvil MDB Fonlama Mekaniği & 12 G7/AB Ticari Banka Katılımı",
+    h1: { code: "+", label: "Lehte", type: "support" },
+    h2: { code: "~", label: "Hafifletici", type: "neutral" },
+    h3: { code: "✕", label: "Kesin Yanlışlama", type: "falsify" }
+  },
+  {
+    evidence: "7. Kanada’nın 2025–26 Rekor AML İcrası ($247M Ceza, 161 MSB İptali) & Letonya MONEYVAL",
+    h1: { code: "+", label: "Lehte", type: "support" },
+    h2: { code: "~", label: "Hafifletici", type: "neutral" },
+    h3: { code: "✕", label: "Kesin Yanlışlama", type: "falsify" }
+  },
+  {
+    evidence: "8. Gri Sermaye Kalkanı Kasıt Belgesi Bulunmaması (VERİ YOK) & DSRB 2027 Takvimi",
+    h1: { code: "+", label: "Lehte", type: "support" },
+    h2: { code: "~", label: "Sınır Koşulu", type: "neutral" },
+    h3: { code: "✕", label: "Kesin Yanlışlama", type: "falsify" }
+  }
+];
+
+let selectedCountryIso = "TUR";
+let selectedLmTab = "LM_1";
+let currentTierFilter = "ALL";
+let currentSearchQuery = "";
+let showJsonMode = false;
+let overviewChartInstance = null;
+let seizureChartInstance = null;
+let potentialWellChartInstance = null;
+let achChartInstance = null;
+
+function wrapLabel(label) {
+  if (typeof label !== "string") return label;
+  if (label.length <= 16) return label;
+  const words = label.split(" ");
+  const lines = [];
+  let currentLine = "";
+  for (let i = 0; i < words.length; i++) {
+    const word = words[i];
+    if ((currentLine + " " + word).trim().length <= 16) {
+      currentLine = (currentLine + " " + word).trim();
+    } else {
+      if (currentLine) lines.push(currentLine);
+      currentLine = word;
+    }
+  }
+  if (currentLine) lines.push(currentLine);
+  return lines;
+}
+
+function getRatingBadgeClass(val) {
+  if (!val || val === "VERİ YOK") return "bg-slate-100 text-slate-500 border border-dashed border-slate-300";
+  if (val === "HE" || val === "C") return "bg-emerald-100 text-emerald-800 font-bold";
+  if (val === "SE" || val === "LC") return "bg-teal-100 text-teal-800 font-semibold";
+  if (val === "ME" || val === "PC") return "bg-amber-100 text-amber-800 font-semibold";
+  return "bg-rose-100 text-rose-800 font-bold";
+}
+
+function renderOverviewChart(mode) {
+  const ctx = document.getElementById("overviewChart").getContext("2d");
+  if (overviewChartInstance) {
+    overviewChartInstance.destroy();
+  }
+
+  const titleEl = document.getElementById("overview-chart-title");
+  const descEl = document.getElementById("overview-chart-desc");
+
+  if (mode === "basel") {
+    titleEl.textContent = "Kurucu Ülkeler Basel AML Risk Skoru (2025)";
+    descEl.textContent = "Basel AML Endeksi 2025 (0–10 ölçeği; 4,70 üzeri 'Orta Risk'). Türkiye (5,65; #62), Ukrayna (5,38; #81) ve Romanya (4,81; #114) orta risk bandında yer alırken, AAA finansal merkez Lüksemburg (3,97) düşük skora rağmen yüksek gizlilik (FSI #7) taşımaktadır.";
+
+    const sorted = [...COUNTRIES_DATA].sort((a, b) => b.baselScore - a.baselScore);
+    const labels = sorted.map(c => wrapLabel(c.name + " (" + c.iso3 + ")"));
+    const scores = sorted.map(c => c.baselScore);
+    const bgColors = sorted.map(c => c.baselScore >= 4.70 ? "#b45309" : "#334155");
+
+    overviewChartInstance = new Chart(ctx, {
+      type: "bar",
+      data: {
+        labels: labels,
+        datasets: [{
+          label: "Basel AML Risk Skoru (2025)",
+          data: scores,
+          backgroundColor: bgColors,
+          borderRadius: 6,
+          barPercentage: 0.65
+        }]
+      },
+      options: {
+        indexAxis: "y",
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              title: function(items) {
+                const idx = items[0].dataIndex;
+                return sorted[idx].name + " (" + sorted[idx].iso3 + ")";
+              },
+              label: function(context) {
+                const c = sorted[context.dataIndex];
+                return "Skor: " + c.baselScore.toFixed(2) + " / 10 (Sıra: #" + c.baselRank + "/177 — " + c.baselTier + ")";
+              }
+            }
+          }
+        },
+        scales: {
+          x: {
+            min: 0,
+            max: 7,
+            grid: { color: "#e2e8f0" },
+            title: { display: true, text: "Basel AML Skoru (4,70 = Orta Risk Eşiği)", font: { size: 11 } }
+          },
+          y: {
+            grid: { display: false },
+            ticks: { font: { size: 11, weight: "600" } }
+          }
+        }
+      }
+    });
+  } else {
+    titleEl.textContent = "DSRB Sermaye Yapısı: Hedef vs. Başlangıç Taahhüdü (Milyar €)";
+    descEl.textContent = "30 Kasım 2026 itibarıyla toplanabilen başlangıç ödenmiş sermaye taahhüdü (>4 Mr €), 20 milyar € hedefinin yaklaşık beşte birinde kalmıştır; 80 milyar € çağrılabilir sermayenin ağırlığı ise Kanada ve Lüksemburg çıpalarına dayanmaktadır.";
+
+    const rawLabels = ["Yetkili Sermaye", "Çağrılabilir Sermaye Hedefi", "Ödenmiş Sermaye Hedefi", "Başlangıç Ödenmiş Taahhüt"];
+    overviewChartInstance = new Chart(ctx, {
+      type: "bar",
+      data: {
+        labels: rawLabels.map(wrapLabel),
+        datasets: [{
+          label: "Milyar €",
+          data: [100, 80, 20, 4.1],
+          backgroundColor: ["#121417", "#475569", "#0f766e", "#d97706"],
+          borderRadius: 6,
+          barPercentage: 0.55
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              title: function(items) {
+                return rawLabels[items[0].dataIndex];
+              },
+              label: function(context) {
+                const val = context.raw;
+                if (context.dataIndex === 3) return "Tutar: >4,0 Milyar € (Hedefin ~%20'si; kesin toplam için VERİ YOK)";
+                return "Tutar: " + val + ",0 Milyar €";
+              }
+            }
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            max: 110,
+            grid: { color: "#e2e8f0" },
+            title: { display: true, text: "Milyar Euro (€)", font: { size: 11 } }
+          },
+          x: {
+            grid: { display: false },
+            ticks: { font: { size: 11, weight: "600" } }
+          }
+        }
+      }
+    });
+  }
+}
+
+function renderCountryCards() {
+  const grid = document.getElementById("country-cards-grid");
+  const filtered = COUNTRIES_DATA.filter(c => {
+    const matchTier = currentTierFilter === "ALL" || c.tier === currentTierFilter;
+    const q = currentSearchQuery.toLowerCase().trim();
+    if (!q) return matchTier;
+    const hay = [
+      c.name, c.iso3, c.dsrbRole, c.fatfStatus,
+      c.lm1.nodes, c.lm1.summary,
+      c.lm2.nodes, c.lm2.summary,
+      c.lm3.nodes, c.lm3.summary,
+      c.lm4.nodes, c.lm4.summary
+    ].join(" ").toLowerCase();
+    return matchTier && hay.includes(q);
+  });
+
+  if (filtered.length === 0) {
+    grid.innerHTML = '<div class="col-span-full text-center py-6 text-xs text-slate-500">Arama kriterine uygun kurucu ülke kaydı bulunamadı.</div>';
+    return;
+  }
+
+  grid.innerHTML = filtered.map(c => {
+    const isSelected = c.iso3 === selectedCountryIso;
+    const borderClass = isSelected ? "border-2 border-amber-600 bg-amber-50/40" : "border border-slate-200 bg-white hover:border-slate-400";
+    const tierDot = c.tier === "AAA" ? "bg-teal-600" : (c.tier === "EU_NATO" ? "bg-slate-600" : "bg-rose-600");
+    return `
+      <button type="button" data-iso="${c.iso3}" class="country-card-btn text-left p-3.5 rounded-xl transition ${borderClass}">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full ${tierDot}"></span>
+            <span class="font-bold text-slate-900 text-sm">${c.name}</span>
+            <span class="font-mono-code text-xs text-slate-500">${c.iso3}</span>
+          </div>
+          <span class="font-mono-code text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-800">${c.ratings.sp}</span>
+        </div>
+        <div class="mt-2 flex items-center justify-between text-xs text-slate-600">
+          <span>Basel AML: <strong>${c.baselScore.toFixed(2)}</strong> (#${c.baselRank})</span>
+          <span>IO.7/8: <strong>${c.io7}/${c.io8}</strong></span>
+        </div>
+        <div class="mt-1.5 text-[11px] text-slate-500 truncate">${c.lm1.nodes}</div>
+      </button>
+    `;
+  }).join("");
+
+  document.querySelectorAll(".country-card-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      selectedCountryIso = btn.getAttribute("data-iso");
+      renderCountryCards();
+      renderCountryDossier();
+    });
+  });
+}
+
+function renderCountryDossier() {
+  const c = COUNTRIES_DATA.find(item => item.iso3 === selectedCountryIso) || COUNTRIES_DATA[0];
+
+  document.getElementById("dossier-iso").textContent = c.iso3;
+  document.getElementById("dossier-tier-badge").textContent = c.tierLabel;
+  document.getElementById("dossier-tier-badge").className = c.tier === "AAA"
+    ? "px-2.5 py-0.5 rounded bg-teal-100 text-teal-900 text-xs font-semibold"
+    : (c.tier === "EU_NATO" ? "px-2.5 py-0.5 rounded bg-slate-200 text-slate-800 text-xs font-semibold" : "px-2.5 py-0.5 rounded bg-rose-100 text-rose-800 text-xs font-semibold");
+  document.getElementById("dossier-fatf-status").textContent = c.fatfBody + " • " + c.fatfStatus;
+  document.getElementById("dossier-name").textContent = c.name + " — Adli ve Makro-Finansal Dosya";
+  document.getElementById("dossier-role").textContent = c.dsrbRole;
+
+  const kpis = [
+    { label: "S&P / Moody's / Fitch", val: c.ratings.sp + " / " + c.ratings.moodys + " / " + c.ratings.fitch.split(" ")[0] },
+    { label: "Bütçe Dengesi (2025)", val: (c.fiscal2025 > 0 ? "+" : "") + c.fiscal2025.toFixed(1) + "% GSYH" },
+    { label: "Kamu Borcu (2025)", val: c.debt2025.toFixed(1) + "% GSYH" },
+    { label: "Cari Denge (2025)", val: c.ca2025 === null ? "VERİ YOK" : ((c.ca2025 > 0 ? "+" : "") + c.ca2025.toFixed(1) + "% GSYH") },
+    { label: "Basel AML 2025", val: c.baselScore.toFixed(2) + " (#" + c.baselRank + "/177)" },
+    { label: "TJN Gizlilik (FSI)", val: c.fsi }
+  ];
+
+  document.getElementById("dossier-kpis").innerHTML = kpis.map(k => `
+    <div class="p-3 rounded-lg bg-slate-50 border border-slate-200/80">
+      <div class="text-[11px] text-slate-500 font-medium">${k.label}</div>
+      <div class="text-xs sm:text-sm font-bold text-slate-900 mt-1">${k.val === "VERİ YOK" ? '<span class="veri-yok-badge">VERİ YOK</span>' : k.val}</div>
+    </div>
+  `).join("");
+
+  const fatfItems = [
+    { code: "IO.5 (UBO)", val: c.io5 },
+    { code: "IO.7 (Kovuşturma)", val: c.io7 },
+    { code: "IO.8 (Müsadere)", val: c.io8 },
+    { code: "R.15 (Kripto/VASP)", val: c.r15 },
+    { code: "R.24 (Şirket UBO)", val: c.r24 },
+    { code: "R.25 (Tröst UBO)", val: c.r25 }
+  ];
+
+  document.getElementById("dossier-fatf-ratings").innerHTML = fatfItems.map(f => `
+    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] ${getRatingBadgeClass(f.val)}">
+      <span>${f.code}:</span>
+      <span>${f.val}</span>
+    </span>
+  `).join("");
+
+  document.getElementById("dossier-ke-box").innerHTML = `
+    <strong>KE (Kayıt Dışı Ekonomi 2025–26):</strong>
+    ${c.ke2025 === "VERİ YOK" ? '<span class="veri-yok-badge">VERİ YOK</span>' : '<span class="font-bold text-amber-800">' + c.ke2025 + '</span>'}
+    <span class="text-slate-500 ml-1">(${c.keRef})</span>
+  `;
+
+  renderLmDetail(c);
+
+  const jsonPayload = {
+    iso3: c.iso3,
+    country_tr: c.name,
+    dsrb_role: c.dsrbRole,
+    credit_rating_2026: c.ratings,
+    macro_liquidity: {
+      fiscal_balance_2025_pct: c.fiscal2025,
+      fiscal_balance_2026_proj: c.fiscal2026,
+      public_debt_2025_pct: c.debt2025,
+      public_debt_2026_latest: c.debt2026,
+      current_account_detail: c.caDetail
+    },
+    fatf_moneyval: {
+      body: c.fatfBody,
+      status: c.fatfStatus,
+      IO5: c.io5,
+      IO7: c.io7,
+      IO8: c.io8,
+      R15: c.r15,
+      R24: c.r24,
+      R25: c.r25
+    },
+    basel_aml_2025: { score: c.baselScore, rank: c.baselRank, tier: c.baselTier },
+    fsi_tjn: c.fsi,
+    KE_shadow_economy: { value_2025_2026: c.ke2025, reference: c.keRef },
+    LM_1_narkotrafik_lojistik: c.lm1,
+    LM_2_bahis_odeme_kripto: c.lm2,
+    LM_3_entegrasyon_ubo_tedarik: c.lm3,
+    LM_4_makro_likidite_yonetisim: c.lm4
+  };
+  document.getElementById("dossier-json-pre").textContent = JSON.stringify(jsonPayload, null, 2);
+}
+
+function renderLmDetail(c) {
+  const map = { LM_1: c.lm1, LM_2: c.lm2, LM_3: c.lm3, LM_4: c.lm4 };
+  const data = map[selectedLmTab] || c.lm1;
+  document.getElementById("lm-detail-box").innerHTML = `
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100">
+      <span class="text-xs font-bold uppercase tracking-wider text-amber-800">Birincil Düğümler &amp; Kanallar</span>
+      <span class="text-xs font-semibold text-slate-700">${data.nodes}</span>
+    </div>
+    <p class="text-xs sm:text-sm text-slate-800 leading-relaxed"><strong>Doğrulanmış Bulgular:</strong> ${data.summary}</p>
+    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed bg-slate-50 p-3 rounded-lg border border-slate-200/70"><strong>Adli / Operasyonel Detay:</strong> ${data.evidence}</p>
+  `;
+}
+
+function renderComparisonTable(sortMode) {
+  const sorted = [...COUNTRIES_DATA];
+  if (sortMode === "basel_desc") sorted.sort((a, b) => b.baselScore - a.baselScore);
+  if (sortMode === "debt_desc") sorted.sort((a, b) => b.debt2025 - a.debt2025);
+  if (sortMode === "fiscal_asc") sorted.sort((a, b) => a.fiscal2025 - b.fiscal2025);
+  if (sortMode === "name_asc") sorted.sort((a, b) => a.name.localeCompare(b.name, "tr"));
+
+  const tbody = document.getElementById("comparison-table-body");
+  tbody.innerHTML = sorted.map(c => `
+    <tr class="hover:bg-amber-50/40 cursor-pointer transition table-row-country" data-iso="${c.iso3}">
+      <td class="py-2.5 px-3 font-bold text-slate-900">${c.name} <span class="font-mono-code text-[10px] text-slate-400">(${c.iso3})</span></td>
+      <td class="py-2.5 px-3 font-mono-code text-[11px]">${c.ratings.sp} / ${c.ratings.moodys}</td>
+      <td class="py-2.5 px-3 font-semibold ${c.fiscal2025 <= -5 ? 'text-rose-700' : (c.fiscal2025 > 0 ? 'text-teal-700' : 'text-slate-700')}">${(c.fiscal2025 > 0 ? "+" : "") + c.fiscal2025.toFixed(1)}%</td>
+      <td class="py-2.5 px-3 font-semibold ${c.debt2025 >= 100 ? 'text-rose-700' : 'text-slate-700'}">${c.debt2025.toFixed(1)}%</td>
+      <td class="py-2.5 px-3">${c.ca2025 === null ? '<span class="veri-yok-badge">VERİ YOK</span>' : ((c.ca2025 > 0 ? "+" : "") + c.ca2025.toFixed(1) + "%")}</td>
+      <td class="py-2.5 px-3 font-mono-code text-[11px]">${c.io7} / ${c.io8} / ${c.r15} / ${c.r24}</td>
+      <td class="py-2.5 px-3 font-bold ${c.baselScore >= 4.70 ? 'text-amber-800' : 'text-slate-800'}">${c.baselScore.toFixed(2)} (#${c.baselRank})</td>
+      <td class="py-2.5 px-3">${c.ke2025 === "VERİ YOK" ? '<span class="veri-yok-badge">VERİ YOK</span>' : '<span class="font-semibold text-amber-800">' + c.ke2025 + '</span>'}</td>
+    </tr>
+  `).join("");
+
+  document.querySelectorAll(".table-row-country").forEach(row => {
+    row.addEventListener("click", () => {
+      selectedCountryIso = row.getAttribute("data-iso");
+      renderCountryCards();
+      renderCountryDossier();
+      document.getElementById("country-dossier-panel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  });
+}
+
+function renderSeizureChart(mode) {
+  const ctx = document.getElementById("seizureChart").getContext("2d");
+  if (seizureChartInstance) {
+    seizureChartInstance.destroy();
+  }
+
+  const titleEl = document.getElementById("corridor-chart-title");
+  const descEl = document.getElementById("corridor-chart-desc");
+
+  if (mode === "turkey") {
+    titleEl.textContent = "Türkiye Eroin → Metamfetamin Dönüşümü (Ton, 2019–2025)";
+    descEl.textContent = "EGM/TUBİM verilerine göre Taliban’ın 2022 haşhaş yasağı sonrası Türkiye’de eroin yakalamaları 2021’deki 22,2 tondan 2025’te 2,8 tona inerken, metamfetamin 2019’daki ~1,0 tondan 2024’te 33,8 tona fırlamış (2025: 25,3 t) ve 70 dönüştürme merkezi çökertilmiştir.";
+
+    seizureChartInstance = new Chart(ctx, {
+      type: "line",
+      data: {
+        labels: ["2019", "2020", "2021", "2022", "2023", "2024", "2025"],
+        datasets: [
+          {
+            label: "Metamfetamin (Ton)",
+            data: [1.0, 4.1, 5.5, 16.2, 21.9, 33.8, 25.3],
+            borderColor: "#b45309",
+            backgroundColor: "rgba(180, 83, 9, 0.12)",
+            borderWidth: 3,
+            tension: 0.25,
+            fill: true
+          },
+          {
+            label: "Eroin (Ton)",
+            data: [19.8, 13.9, 22.2, 8.0, 3.3, 4.3, 2.8],
+            borderColor: "#121417",
+            backgroundColor: "rgba(30, 41, 59, 0.08)",
+            borderWidth: 3,
+            tension: 0.25,
+            fill: false
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: "top", labels: { boxWidth: 12, font: { size: 11 } } },
+          tooltip: {
+            callbacks: {
+              label: function(ctx) {
+                return ctx.dataset.label + ": " + ctx.raw.toFixed(1) + " Ton";
+              }
+            }
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            grid: { color: "#e2e8f0" },
+            title: { display: true, text: "Yakalanan Miktar (Ton)", font: { size: 11 } }
+          },
+          x: { grid: { display: false } }
+        }
+      }
+    });
+  } else {
+    titleEl.textContent = "Antwerp Limanı Kokain Yakalamaları ve 'Su Yatağı' Kayması (Ton)";
+    descEl.textContent = "Belçika FPS Finance verilerine göre Antwerp’te yakalamalar 2023’teki 116 tondan 2024’te 44 tona ve 2025’te ~55 tona inmiştir. Bu düşüş arz azalmasını değil; küçük partilere bölme, kimyasal gizleme ve Güney/Doğu Avrupa ikincil limanlarına kayışı yansıtmaktadır.";
+
+    seizureChartInstance = new Chart(ctx, {
+      type: "bar",
+      data: {
+        labels: ["2019", "2020", "2021", "2022", "2023", "2024", "2025"],
+        datasets: [{
+          label: "Antwerp Kokain (Ton)",
+          data: [61.8, 65.5, 89.5, 109.9, 116.0, 44.0, 55.0],
+          backgroundColor: ["#475569", "#475569", "#334155", "#121417", "#0f766e", "#d97706", "#d97706"],
+          borderRadius: 6,
+          barPercentage: 0.58
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: function(ctx) {
+                return "Antwerp Kokain Yakalaması: " + ctx.raw.toFixed(1) + " Ton";
+              }
+            }
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            max: 130,
+            grid: { color: "#e2e8f0" },
+            title: { display: true, text: "Ton", font: { size: 11 } }
+          },
+          x: { grid: { display: false } }
+        }
+      }
+    });
+  }
+}
+
+function renderLaunderingStage(idx) {
+  const stage = LAUNDERING_STAGES[idx] || LAUNDERING_STAGES[0];
+  document.getElementById("laundering-stage-detail").innerHTML = `
+    <div class="font-bold text-slate-900 text-sm">${stage.title}</div>
+    <p class="text-slate-700">${stage.summary}</p>
+    <ul class="space-y-1.5 list-disc pl-4 text-slate-700">
+      ${stage.cases.map(item => `<li>${item}</li>`).join("")}
+    </ul>
+  `;
+}
+
+function renderPotentialWellChart() {
+  const ctx = document.getElementById("potentialWellChart").getContext("2d");
+  if (potentialWellChartInstance) {
+    potentialWellChartInstance.destroy();
+  }
+
+  const datasets = COUNTRIES_DATA.map(c => {
+    const color = c.tier === "AAA" ? "#0f766e" : (c.tier === "EU_NATO" ? "#334155" : "#be123c");
+    return {
+      label: c.name + " (" + c.iso3 + ")",
+      data: [{
+        x: c.fiscal2025,
+        y: c.baselScore,
+        r: Math.max(8, Math.round(c.debt2025 / 6.5))
+      }],
+      backgroundColor: color + "cc",
+      borderColor: color,
+      borderWidth: 1.5
+    };
+  });
+
+  potentialWellChartInstance = new Chart(ctx, {
+    type: "bubble",
+    data: { datasets: datasets },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          position: "bottom",
+          labels: { boxWidth: 10, font: { size: 10 } }
+        },
+        tooltip: {
+          callbacks: {
+            label: function(ctx) {
+              const c = COUNTRIES_DATA[ctx.datasetIndex];
+              return [
+                c.name + " (" + c.iso3 + ") — Not: " + c.ratings.sp,
+                "Bütçe Dengesi (2025): " + (c.fiscal2025 > 0 ? "+" : "") + c.fiscal2025.toFixed(1) + "% GSYH",
+                "Basel AML Skoru: " + c.baselScore.toFixed(2) + " (#" + c.baselRank + ")",
+                "Kamu Borcu (2025): " + c.debt2025.toFixed(1) + "% GSYH"
+              ];
+            }
+          }
+        }
+      },
+      scales: {
+        x: {
+          min: -26,
+          max: 5,
+          grid: { color: "#e2e8f0" },
+          title: { display: true, text: "2025 Bütçe Dengesi (% GSYH) [Sol = Derin Açık]", font: { size: 11 } }
+        },
+        y: {
+          min: 3.5,
+          max: 6.2,
+          grid: { color: "#e2e8f0" },
+          title: { display: true, text: "Basel AML Risk Skoru (2025)", font: { size: 11 } }
+        }
+      }
+    }
+  });
+}
+
+function renderBlindspots() {
+  const container = document.getElementById("blindspots-accordion");
+  container.innerHTML = BLINDSPOTS_DATA.map((b, idx) => `
+    <div class="border border-slate-200 rounded-xl overflow-hidden bg-white">
+      <button type="button" class="blindspot-toggle w-full text-left p-3.5 flex items-center justify-between gap-2 hover:bg-slate-50 transition" data-idx="${idx}">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-mono-code text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-800 text-amber-300">${b.code}</span>
+            <span class="text-[11px] font-semibold text-rose-700">${b.riskLevel}</span>
+          </div>
+          <div class="font-bold text-slate-900 text-xs sm:text-sm mt-1">${b.title}</div>
+        </div>
+        <span class="text-slate-400 font-bold text-sm blindspot-arrow">${idx === 0 ? "▾" : "▸"}</span>
+      </button>
+      <div class="blindspot-body px-3.5 pb-3.5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-2.5 ${idx === 0 ? "" : "hidden"}">
+        ${b.content}
+      </div>
+    </div>
+  `).join("");
+
+  document.querySelectorAll(".blindspot-toggle").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const idx = btn.getAttribute("data-idx");
+      const body = btn.nextElementSibling;
+      const arrow = btn.querySelector(".blindspot-arrow");
+      const isHidden = body.classList.contains("hidden");
+      document.querySelectorAll(".blindspot-body").forEach(el => el.classList.add("hidden"));
+      document.querySelectorAll(".blindspot-arrow").forEach(el => el.textContent = "▸");
+      if (isHidden) {
+        body.classList.remove("hidden");
+        arrow.textContent = "▾";
+      }
+    });
+  });
+}
+
+function renderAchSection(filterMode) {
+  const cardsContainer = document.getElementById("ach-hypothesis-cards");
+  cardsContainer.innerHTML = ACH_HYPOTHESES.map(h => `
+    <div class="glass-card rounded-xl p-5 flex flex-col justify-between border-t-4 ${h.id === 'H2' ? 'border-t-teal-700' : (h.id === 'H1' ? 'border-t-amber-600' : 'border-t-rose-700')}">
+      <div>
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class="px-2.5 py-0.5 rounded-full border text-xs font-bold ${h.badgeClass}">${h.verdict}</span>
+          <span class="font-mono-code text-xs font-bold text-slate-700">Yanlışlama: ${h.falsifications}</span>
+        </div>
+        <h3 class="text-base font-bold text-slate-900">${h.name}</h3>
+        <p class="text-xs italic text-slate-500 mt-1">${h.subtitle}</p>
+        <p class="text-xs sm:text-sm text-slate-700 mt-3 leading-relaxed">${h.summary}</p>
+      </div>
+    </div>
+  `).join("");
+
+  const rows = ACH_EVIDENCE_MATRIX.filter(row => {
+    if (filterMode === "falsify") {
+      return row.h1.type === "falsify" || row.h2.type === "falsify" || row.h3.type === "falsify";
+    }
+    return true;
+  });
+
+  function badgeHtml(cell) {
+    if (cell.type === "support") return `<span class="inline-block px-2 py-0.5 rounded bg-teal-100 text-teal-900 font-semibold text-[11px]">${cell.code} ${cell.label}</span>`;
+    if (cell.type === "falsify") return `<span class="inline-block px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-bold text-[11px]">${cell.code} ${cell.label}</span>`;
+    return `<span class="inline-block px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[11px]">${cell.code} ${cell.label}</span>`;
+  }
+
+  document.getElementById("ach-matrix-body").innerHTML = rows.map(r => `
+    <tr class="hover:bg-slate-50">
+      <td class="py-2.5 px-2.5 font-medium text-slate-800">${r.evidence}</td>
+      <td class="py-2.5 px-2 text-center">${badgeHtml(r.h1)}</td>
+      <td class="py-2.5 px-2 text-center">${badgeHtml(r.h2)}</td>
+      <td class="py-2.5 px-2 text-center">${badgeHtml(r.h3)}</td>
+    </tr>
+  `).join("");
+}
+
+function renderAchChart() {
+  const ctx = document.getElementById("achChart").getContext("2d");
+  if (achChartInstance) {
+    achChartInstance.destroy();
+  }
+
+  const rawLabels = ["H1: Saf Jeopolitik Tesadüf", "H2: Jeopolitik + Koridor Riski", "H3: Kasıtlı Gri Sermaye Kalkanı"];
+  achChartInstance = new Chart(ctx, {
+    type: "bar",
+    data: {
+      labels: rawLabels.map(wrapLabel),
+      datasets: [
+        {
+          label: "Lehte Kanıt",
+          data: [4, 5, 4],
+          backgroundColor: "#0f766e",
+          borderRadius: 4
+        },
+        {
+          label: "Nötr / Hafifletici",
+          data: [1, 3, 1],
+          backgroundColor: "#94a3b8",
+          borderRadius: 4
+        },
+        {
+          label: "Yanlışlayıcı Kanıt",
+          data: [3, 0, 3],
+          backgroundColor: "#be123c",
+          borderRadius: 4
+        }
+      ]
+    },
+    options: {
+      indexAxis: "y",
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } },
+        tooltip: {
+          callbacks: {
+            title: function(items) {
+              return rawLabels[items[0].dataIndex];
+            },
+            label: function(ctx) {
+              return ctx.dataset.label + ": " + ctx.raw + " kanıt kümesi";
+            }
+          }
+        }
+      },
+      scales: {
+        x: {
+          stacked: true,
+          max: 8,
+          grid: { color: "#e2e8f0" },
+          title: { display: true, text: "Kanıt Kümesi Sayısı (Toplam 8)", font: { size: 11 } }
+        },
+        y: {
+          stacked: true,
+          grid: { display: false },
+          ticks: { font: { size: 11, weight: "600" } }
+        }
+      }
+    }
+  });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  renderOverviewChart("basel");
+  renderCountryCards();
+  renderCountryDossier();
+  renderComparisonTable("basel_desc");
+  renderSeizureChart("turkey");
+  renderLaunderingStage(0);
+  renderPotentialWellChart();
+  renderBlindspots();
+  renderAchSection("all");
+  renderAchChart();
+
+  document.getElementById("btn-chart-basel").addEventListener("click", function() {
+    this.className = "px-2.5 py-1 rounded-md font-semibold bg-white text-slate-900 shadow-sm transition";
+    document.getElementById("btn-chart-capital").className = "px-2.5 py-1 rounded-md font-medium text-slate-600 hover:text-slate-900 transition";
+    renderOverviewChart("basel");
+  });
+
+  document.getElementById("btn-chart-capital").addEventListener("click", function() {
+    this.className = "px-2.5 py-1 rounded-md font-semibold bg-white text-slate-900 shadow-sm transition";
+    document.getElementById("btn-chart-basel").className = "px-2.5 py-1 rounded-md font-medium text-slate-600 hover:text-slate-900 transition";
+    renderOverviewChart("capital");
+  });
+
+  document.querySelectorAll(".tier-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tier-btn").forEach(b => {
+        b.className = "tier-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+      });
+      btn.className = "tier-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-white transition";
+      currentTierFilter = btn.getAttribute("data-tier");
+      renderCountryCards();
+    });
+  });
+
+  document.getElementById("country-search").addEventListener("input", e => {
+    currentSearchQuery = e.target.value;
+    renderCountryCards();
+  });
+
+  document.querySelectorAll(".lm-tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".lm-tab-btn").forEach(b => {
+        b.className = "lm-tab-btn px-3 py-1.5 rounded-md text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+      });
+      btn.className = "lm-tab-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-slate-800 text-white transition";
+      selectedLmTab = btn.getAttribute("data-lm");
+      const c = COUNTRIES_DATA.find(item => item.iso3 === selectedCountryIso) || COUNTRIES_DATA[0];
+      renderLmDetail(c);
+    });
+  });
+
+  document.getElementById("toggle-json-view").addEventListener("click", function() {
+    showJsonMode = !showJsonMode;
+    document.getElementById("dossier-visual-content").classList.toggle("hidden", showJsonMode);
+    document.getElementById("dossier-json-content").classList.toggle("hidden", !showJsonMode);
+    this.textContent = showJsonMode ? "◫ Görsel Dosya Görünümü" : "{ } Adli Finans Masası JSON Görünümü";
+  });
+
+  document.getElementById("copy-json-btn").addEventListener("click", function() {
+    const text = document.getElementById("dossier-json-pre").textContent;
+    navigator.clipboard.writeText(text);
+    this.textContent = "Kopyalandı ✓";
+    setTimeout(() => { this.textContent = "Kopyala"; }, 1800);
+  });
+
+  document.getElementById("table-sort-select").addEventListener("change", e => {
+    renderComparisonTable(e.target.value);
+  });
+
+  document.getElementById("btn-seizure-turkey").addEventListener("click", function() {
+    this.className = "px-2.5 py-1 rounded-md font-semibold bg-white text-slate-900 shadow-sm transition";
+    document.getElementById("btn-seizure-antwerp").className = "px-2.5 py-1 rounded-md font-medium text-slate-600 hover:text-slate-900 transition";
+    renderSeizureChart("turkey");
+  });
+
+  document.getElementById("btn-seizure-antwerp").addEventListener("click", function() {
+    this.className = "px-2.5 py-1 rounded-md font-semibold bg-white text-slate-900 shadow-sm transition";
+    document.getElementById("btn-seizure-turkey").className = "px-2.5 py-1 rounded-md font-medium text-slate-600 hover:text-slate-900 transition";
+    renderSeizureChart("antwerp");
+  });
+
+  document.querySelectorAll(".stage-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".stage-btn").forEach(b => {
+        b.className = "stage-btn text-left p-2.5 rounded-lg border border-slate-200 bg-slate-50 text-slate-800 hover:bg-slate-100 text-xs transition";
+        b.querySelector("div").className = "font-mono-code text-[10px] text-slate-500";
+      });
+      btn.className = "stage-btn text-left p-2.5 rounded-lg border-2 border-slate-800 bg-slate-900 text-white text-xs transition";
+      btn.querySelector("div").className = "font-mono-code text-[10px] text-amber-300";
+      renderLaunderingStage(parseInt(btn.getAttribute("data-stage"), 10));
+    });
+  });
+
+  document.getElementById("btn-ach-all").addEventListener("click", function() {
+    this.className = "px-2.5 py-1 rounded-md font-semibold bg-white text-slate-900 shadow-sm transition";
+    document.getElementById("btn-ach-falsify").className = "px-2.5 py-1 rounded-md font-medium text-slate-600 hover:text-slate-900 transition";
+    renderAchSection("all");
+  });
+
+  document.getElementById("btn-ach-falsify").addEventListener("click", function() {
+    this.className = "px-2.5 py-1 rounded-md font-semibold bg-white text-slate-900 shadow-sm transition";
+    document.getElementById("btn-ach-all").className = "px-2.5 py-1 rounded-md font-medium text-slate-600 hover:text-slate-900 transition";
+    renderAchSection("falsify");
+  });
+
+  document.querySelectorAll(".nav-btn").forEach(link => {
+    link.addEventListener("click", () => {
+      document.querySelectorAll(".nav-btn").forEach(l => l.classList.remove("nav-link-active"));
+      link.classList.add("nav-link-active");
+    });
+  });
+});
+</script>
+</body>
+</html>
