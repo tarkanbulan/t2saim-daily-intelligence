@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DSRB 9 Kurucu Ülke: Savunma Bankası Mimarisi, Koalisyon Asimetrisi ve Narko-Finans Risk Haritası (2018–2026)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg-paper: #FAF9F6;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F3F0EA;
+      --ink: #121417;
+      --ink-muted: #525B6C;
+      --navy: #1E3A5F;
+      --navy-light: #2B4C7E;
+      --crimson: #8B1E3F;
+      --crimson-soft: #FDF2F4;
+      --amber: #B45309;
+      --amber-soft: #FEF3C7;
+      --emerald: #166534;
+      --emerald-soft: #DCFCE7;
+      --border: #E2DFD7;
+      --shadow: 0 2px 10px rgba(18, 20, 23, 0.05);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-paper);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    /* Header / Masthead */
+    .masthead {
+      border-bottom: 2px solid var(--navy);
+      padding-bottom: 24px;
+      margin-bottom: 28px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-bottom: 12px;
+    }
+
+    .eyebrow span.badge {
+      background: var(--crimson);
+      color: #fff;
+      padding: 3px 8px;
+      border-radius: 3px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.18;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .subtitle {
+      font-size: 1.05rem;
+      color: var(--ink-muted);
+      max-width: 920px;
+      margin-bottom: 18px;
+    }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--ink-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--navy);
+      border-radius: 8px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-card.crimson { border-top-color: var(--crimson); }
+    .kpi-card.amber { border-top-color: var(--amber); }
+
+    .kpi-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .kpi-sub {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    /* Navigation Tabs */
+    .tab-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 28px;
+      position: sticky;
+      top: 0;
+      background: rgba(250, 249, 246, 0.96);
+      backdrop-filter: blur(6px);
+      z-index: 20;
+      padding-top: 10px;
+    }
+
+    .tab-btn {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--navy);
+      color: var(--navy);
+    }
+
+    .tab-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.25s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Sections */
+    .section-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .card h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    /* Hypothesis Cards */
+    .hypo-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hypo-card.winner {
+      border: 2px solid var(--navy);
+      background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 100%);
+    }
+
+    .hypo-tag {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .tag-rejected { background: var(--crimson-soft); color: var(--crimson); }
+    .tag-partial { background: var(--amber-soft); color: var(--amber); }
+    .tag-confirmed { background: var(--emerald-soft); color: var(--emerald); }
+
+    /* Callouts */
+    .callout {
+      border-left: 4px solid var(--navy);
+      background: var(--bg-subtle);
+      padding: 16px 20px;
+      border-radius: 0 8px 8px 0;
+      margin: 18px 0;
+      font-size: 0.95rem;
+    }
+
+    .callout.crimson {
+      border-left-color: var(--crimson);
+      background: var(--crimson-soft);
+    }
+
+    .callout.amber {
+      border-left-color: var(--amber);
+      background: #FFFBEB;
+    }
+
+    .callout strong { color: var(--ink); }
+
+    /* Charts */
+    .chart-box {
+      position: relative;
+      height: 360px;
+      width: 100%;
+      margin-top: 12px;
+    }
+
+    /* Tables */
+    .table-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-input, .filter-select {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg-card);
+      color: var(--ink);
+    }
+
+    .search-input { min-width: 260px; flex: 1; max-width: 400px; }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+      text-align: left;
+    }
+
+    th {
+      background: var(--navy);
+      color: #fff;
+      font-weight: 600;
+      padding: 12px 14px;
+      white-space: nowrap;
+      font-size: 0.82rem;
+      letter-spacing: 0.02em;
+    }
+
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #F8F7F3; }
+
+    .pill {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .pill-aaa { background: var(--emerald-soft); color: var(--emerald); }
+    .pill-ig { background: #E0F2FE; color: #0369A1; }
+    .pill-spec { background: var(--amber-soft); color: var(--amber); }
+    .pill-deep { background: var(--crimson-soft); color: var(--crimson); }
+
+    ul.clean-list {
+      padding-left: 20px;
+      margin-top: 8px;
+    }
+
+    ul.clean-list li {
+      margin-bottom: 8px;
+    }
+
+    .chain-step {
+      display: flex;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .chain-step:last-child { border-bottom: none; }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #fff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    @media (max-width: 768px) {
+      .chart-box { height: 290px; }
+      .card { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- MASTHEAD -->
+    <header class="masthead">
+      <div class="eyebrow">
+        <span class="badge">ÖZEL DOSYA</span>
+        <span>KÜRESEL SAVUNMA FİNANSMANI &amp; ADLİ FİNANS SENTEZİ (2018–2026)</span>
+      </div>
+      <h1>DSRB 9 Kurucu Ülke: Savunma Bankası Mimarisi, Doğal Olmayan Koalisyon ve Narko-Finans Risk Haritası</h1>
+      <p class="subtitle">
+        30 Kasım 2026'da Lüksemburg'da imzalanan 100 milyar € yetkili sermayeli Defence, Security and Resilience Bank (DSRB) kurucu koalisyonunun (Kanada, Lüksemburg, Belçika, Letonya, Yunanistan, Romanya, Arnavutluk, Türkiye ve Ukrayna) jeoekonomik simbiyozunu, kredi/likidite asimetrisini, narko-lojistik ve yasa dışı bahis/e-para kanallarını birincil kurumsal verilerle inceleyen karşılaştırmalı araştırma.
+      </p>
+      <div class="meta-bar">
+        <span>📅 Kesim Tarihi: 30 Kasım 2026</span>
+        <span>🏛️ Birincil Kurumlar: IMF · Eurostat · FATF · MONEYVAL · UNODC · EUDA · EPPO · FINTRAC · MASAK · NABU</span>
+        <span>⚖️ Metodoloji: Çapraz Kaynaklı Epistemik Doğrulama &amp; Baz-Oran Kontrolü</span>
+      </div>
+    </header>
+
+    <!-- KPI STRIP -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Kurucu Mimari &amp; Sermaye</div>
+        <div class="kpi-value">€100 Mr / &gt;€4 Mr</div>
+        <div class="kpi-sub">9 kurucu ülke (Litvanya aday). €20 Mr ödenmiş hedefe karşı başlangıç taahhüdü &gt;€4 Mr; €80 Mr çağrılabilir sermaye.</div>
+      </div>
+      <div class="kpi-card crimson">
+        <div class="kpi-label">Kredi Notu Asimetrisi</div>
+        <div class="kpi-value">2 AAA vs. 4 Spekülatif</div>
+        <div class="kpi-sub">Kanada &amp; Lüksemburg AAA çıpasına karşılık Romanya (BBB- Neg), Arnavutluk (BB), Türkiye (BB-) ve Ukrayna (CCC+/Ca).</div>
+      </div>
+      <div class="kpi-card amber">
+        <div class="kpi-label">FATF / MONEYVAL Etkinlik</div>
+        <div class="kpi-value">8 / 9 Orta-Düşük</div>
+        <div class="kpi-sub">Soruşturma (IO.7) ve müsadere (IO.8) alanında Letonya hariç tüm kurucular Orta (ME) veya Düşük (LE) düzeyde.</div>
+      </div>
+      <div class="kpi-card crimson">
+        <div class="kpi-label">Basel AML 2025 Risk Zirvesi</div>
+        <div class="kpi-value">5,65 TR · 5,38 UKR</div>
+        <div class="kpi-sub">Türkiye (#62) ve Ukrayna (#81) 9 ülke içindeki en yüksek risk skoruna sahip; Lüksemburg (3,97) ve Yunanistan (3,99) en düşük.</div>
+      </div>
+    </section>
+
+    <!-- NAVIGATION TABS -->
+    <nav class="tab-nav" aria-label="Rapor Bölümleri">
+      <button class="tab-btn active" data-tab="tab-synthesis">1. Yönetici Sentezi &amp; Hipotezler</button>
+      <button class="tab-btn" data-tab="tab-coalition">2. Koalisyon &amp; Likidite Asimetrisi</button>
+      <button class="tab-btn" data-tab="tab-corridors">3. Narko-Lojistik, Bahis &amp; E-Para</button>
+      <button class="tab-btn" data-tab="tab-matrix">4. 9 Ülke Matrisi &amp; Epistemik Denetim</button>
+    </nav>
+
+    <!-- TAB 1: YÖNETİCİ SENTEZİ & HİPOTEZ TESTİ -->
+    <section id="tab-synthesis" class="tab-panel active">
+      <h2 class="section-title">1. Üç Rakip Hipotezin Çapraz Sınaması: Neden Bu 9 Ülke Aynı Masada?</h2>
+      <p>
+        Antropolojik, kültürel ve ticari açıdan ortak paydası son derece dar olan 9 ülkenin (Kanada'nın diğer 6 kurucuyla ikili mal ticareti toplamının %0,8'in altında kalması; Türkiye–Yunanistan ve Yunanistan–Arnavutluk arasındaki aktif jeopolitik sürtüşmelere rağmen aynı antlaşmaya imza atılması) DSRB çatısı altında buluşması üç rakip hipotez üzerinden test edilmiştir:
+      </p>
+
+      <div class="grid-3" style="margin-top: 18px;">
+        <div class="hypo-card">
+          <div>
+            <span class="hypo-tag tag-partial">H1 · Kısmen Yanlışlandı (3 Çelişki)</span>
+            <h3>Saf Jeopolitik &amp; NATO Çıpası Tezi</h3>
+            <p style="font-size: 0.9rem; color: var(--ink-muted);">
+              <strong>İddia:</strong> Kurucu seçimi yalnızca NATO/Avrupa savunma ihtiyacından doğmuştur; kriminal/finansal risk örtüşmesi rastlantısaldır.
+            </p>
+            <ul class="clean-list" style="font-size: 0.87rem;">
+              <li><strong>Lehine Kanıt:</strong> 2019 Rob Murray önerisi, Temmuz 2026 Ankara NATO Zirvesi, Kanada'nın Letonya'daki 2.000+ askeri ve 1,3 milyon Kanada-Ukraynalı diasporası.</li>
+              <li><strong>Neden Zayıflıyor?</strong> Almanya, İngiltere, Fransa ve İskandinav AAA ülkelerinin AB SAFE (€150 Mr) ve BK MDM'ye yönelip DSRB dışında kalması, masada finansman maliyeti yüksek çevre ülkelerin yoğunlaştığı bir <em>ters seçilim</em> yaratmıştır.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="hypo-card winner">
+          <div>
+            <span class="hypo-tag tag-confirmed">H2 · Baskın / Doğrulanan Açıklama (0 Çelişki)</span>
+            <h3>Zorunlu Ekonomik Simbiyoz + Yapısal Kör Nokta</h3>
+            <p style="font-size: 0.9rem; color: var(--ink-muted);">
+              <strong>İddia:</strong> Birincil itici güç savunma finansmanı ve bütçe dışı muhasebe arbitrajıdır; ancak seçilen coğrafi hat küresel narko-finans ve kayıt dışı likidite koridoruyla yapısal olarak çakışmaktadır.
+            </p>
+            <ul class="clean-list" style="font-size: 0.87rem;">
+              <li><strong>4 Simbiyoz Ayağı:</strong> (1) NATO %5 GSYH hedefinde ödenmiş sermayenin "finansal varlık" sayılması; (2) AAA/Basel III %0 risk ağırlığı arbitrajı; (3) AB SAFE dışı kalanlara (TR, UKR, ALB, CAN) kaçış valfi; (4) Lüksemburg'un €6,7 Trilyon fon rantı.</li>
+              <li><strong>Gerçek Risk:</strong> Pasif tahvil toplama değil, <em>aktif kredi/garanti kullandırma</em> tarafında Antlaşma Dokunulmazlığı + AB Md. 346 TFEU Savunma Gizliliği + 2./3. kademe KOBİ gerçek faydalanıcı (UBO) körlüğüdür.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="hypo-card">
+          <div>
+            <span class="hypo-tag tag-rejected">H3 · Kasıt Düzleminde Çürütüldü (4 Çelişki)</span>
+            <h3>Kasıtlı "Gri Sermaye Parkı" Kalkanı Tezi</h3>
+            <p style="font-size: 0.9rem; color: var(--ink-muted);">
+              <strong>İddia:</strong> Likidite sıkışıklığı yaşayan devletler, kayıt dışı veya gri özel sermayeyi park etmek için kasıtlı bir AAA savunma bankası kalkanı kurmuştur.
+            </p>
+            <ul class="clean-list" style="font-size: 0.87rem;">
+              <li><strong>Neden Çöküyor?</strong> Çok taraflı kalkınma bankaları (MDB) bireysel mevduat/kasa açmaz; fonlama Euroclear/Clearstream üzerinden kurumsal tahvillerle yapılır.</li>
+              <li><strong>Piyasa &amp; İcra Denetimi:</strong> Projeyi destekleyen 12 büyük G7/AB ticari bankası (JPMorgan, ING, Deutsche Bank, Kanada 6 büyük banka) katı BSA/FinCEN/AMLR denetimindedir. Üstelik Kanada tarihinin en sert FINTRAC ($247M+) cezasını kesmiş, Letonya ise %78,8 MONEYVAL puanı almıştır.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout crimson">
+        <strong>Kritik Mimari Uyarı (Savunma Gizliliği × Çok Taraflı Dokunulmazlık):</strong>
+        C.D. Howe Enstitüsü'nün 26 Kasım 2026 tarihli analizinde uyardığı üzere; yüksek riskli borçlular için ayrı güven fonları (<em>ring-fenced trust funds</em>), sermaye-ağırlıklı veto ve ekipman sızıntı kuralları konulmazsa, antlaşma imtiyazları ile AB Md. 346 TFEU savunma gizliliğinin birleşimi 2. ve 3. kademe alt yüklenicilerde fiyat şişirme ve gerçek faydalanıcı (UBO) gizleme riskini doğrudan AAA çıpalarının (Kanada ve Lüksemburg) çağrılabilir sermayesine yükleyecektir.
+      </div>
+    </section>
+
+    <!-- TAB 2: KOALİSYON & LİKİDİTE ASİMETRİSİ -->
+    <section id="tab-coalition" class="tab-panel">
+      <h2 class="section-title">2. Doğal Olmayan Koalisyon, Kredi Çıpa Paradoksu ve İsviçre/AB Sıkışması</h2>
+      <p>
+        Dünya Değerler Araştırması'nda (WVS) en az 5 ayrı jeo-kültürel kümeye dağılan, Dünya Yönetişim Göstergeleri (WGI) Yolsuzluk Kontrolünde 52,8 puanlık dev bir makasa sahip 9 ülke; İsviçre FINMA ve AB 2024 AML Paketi'nin küresel kayıt dışı kanalları daralttığı 2025–2026 konjonktüründe farklı mali baskılarla DSRB'ye yönelmiştir.
+      </p>
+
+      <div class="grid-2" style="margin-top: 18px;">
+        <div class="card">
+          <h3>Küresel Düzenleyici Sıkılaşma Takvimi (2025–2028)</h3>
+          <ul class="clean-list" style="font-size: 0.9rem;">
+            <li><strong>İsviçre FINMA &amp; Revize AMLA (1 Ekim 2026):</strong> Banka nakit eşiği 15.000 CHF, kripto tekil işlem 1.000 CHF, kıymetli maden/taş 15.000 CHF; emlak nakit ödemeleri eşiksiz denetime alındı ve merkezi federal UBO sicili kuruldu.</li>
+            <li><strong>OECD CRS 2.0 &amp; CARF (2026–2027):</strong> 77 yargı yetkisinde e-para, CBDC ve kripto varlık işlemlerinin otomatik vergi paylaşımı kapsamına alınması.</li>
+            <li><strong>AB AMLA / AMLR 2024/1624:</strong> AMLA 1 Temmuz 2025'te faaliyete geçti; 10 Temmuz 2027'de AB genelinde 10.000 € nakit ödeme tavanı yürürlüğe giriyor; Ocak 2028'de en riskli 40 kuruluşa doğrudan Frankfurt denetimi başlıyor.</li>
+            <li><strong>ABD FinCEN Baskısı:</strong> TD Bank'a 3,09 milyar $ ceza (Ekim 2024 / 2026 takip) ve İsviçreli MBaer Bank'a Mart 2026 Md. 311 önerisi muhabir bankacılık maliyetlerini artırdı.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>AB SAFE (€150 Mr) Dışlaması &amp; Bütçe Dışı Muhasebe Arbitrajı</h3>
+          <ul class="clean-list" style="font-size: 0.9rem;">
+            <li><strong>Neden SAFE Yetmedi?</strong> AB'nin 150 milyar €'luk SAFE kredisi yalnızca AB üyelerine açık ve %65 AB/AEA/Ukrayna menşe şartı taşıyor. Kanada borçlanamıyor, Arnavutluk AB dışı, Ukrayna doğrudan borç alamıyor, Türkiye ise Yunanistan çekincesi/vetosu nedeniyle dışarıda bırakıldı.</li>
+            <li><strong>Türkiye'nin 3 Günlük Dönüşü:</strong> Savunma ihracatı 2025'te %48 artışla 10,05 milyar $'a çıkan Türkiye, 10 Temmuz 2026'da katılmama eğilimi gösterdikten sadece 3 gün sonra (13 Temmuz) kurucu üye olmayı seçti.</li>
+            <li><strong>AAA Çıpa Paradoksu:</strong> Basel III %0 risk ağırlığı için dış notların çoğunluğunun AAA olması şarttır. Ancak Kanada (blok GSYH'sinin ~%41'i) ve Lüksemburg (~%1,6'sı) dışında kalan 7 üye AA-'dan CCC+'ya yayılmaktadır; "bölünmüş not" (split rating) riski yüksektir.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Grafik 1: 9 Kurucu Ülkede Basel AML 2025 Risk Skoru ve FATF/MONEYVAL Etkinlik Puanı (Maks. 33)</h3>
+        <p style="font-size: 0.88rem; color: var(--ink-muted);">
+          Yüksek Basel AML skoru daha yüksek kara para aklama riskini; yüksek FATF/MONEYVAL 11-IO puanı ise daha güçlü kurumsal icra ve müsadere etkinliğini gösterir. Letonya (26/33 — %78,8) yalnızca DSRB-9'un değil, Kontrol-7 büyük AB/NATO ülkelerinin tamamının (İngiltere 23, Fransa 23, Almanya 15) önündedir.
+        </p>
+        <div class="chart-box">
+          <canvas id="amlChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: NARKO-LOJİSTİK, BAHİS & E-PARA -->
+    <section id="tab-corridors" class="tab-panel">
+      <h2 class="section-title">3. Narko-Lojistik Koridorları, Baz-Oran Kontrolü ve 5 Aşamalı Aklama Zinciri</h2>
+
+      <div class="callout amber">
+        <strong>Baz-Oran Kontrolü (Doğrulama Yanlılığına Karşı Zorunlu Kalibrasyon):</strong>
+        EUDA/UNODC 2024 verilerine göre AB-27'de yakalanan 330 ton kokainin <strong>%82,7'si (272,9 ton) DSRB dışında kalan</strong> ilk 6 AB ülkesinde (İspanya 124t, Fransa 53,5t, Hollanda 37,6t, Almanya 23,8t, Portekiz 23t, İtalya 11t) yakalanmıştır. DSRB içindeki Belçika'nın payı %13,5 (44,6t; 2023'te 116t), diğer AB kurucularının toplamı %3,8'dir. Dolayısıyla deniz narkotrafiği DSRB'ye özgü değil, Kuzey Denizi sıkılaşmasının ürettiği <em>"su yatağı etkisi"</em> nedeniyle Pire, Dıraç, Köstence ve Mersin ikincil limanlarına kayan genel bir Avrupa kırılganlığıdır.
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Yasa Dışı Bahis, E-Para ve Kripto 5 Aşamalı Aklama Zinciri</h3>
+          <div class="chain-step">
+            <div class="step-num">1</div>
+            <div>
+              <strong>Offshore Lisanslama &amp; Ada Köprüsü:</strong> Türkiye kullanıcılarını hedefleyen 84.585 yasa dışı site 70 ülkeden (Curaçao, Malta, Man Adası, Seyşeller; ABD 51.263, Ermenistan 5.698 sunucu) yayın yapıyor; toplam yasa dışı bahis hacmi 20–60 milyar $ aralığında tahmin ediliyor (MPİ 2025 bloke: 115 milyon $).
+            </div>
+          </div>
+          <div class="chain-step">
+            <div class="step-num">2</div>
+            <div>
+              <strong>E-Para Kuruluşları &amp; Sanal POS Tefeciliği:</strong> Banka denetiminden kaçan şebekeler e-cüzdanlara yöneldi: Papara operasyonu (27 Mayıs 2025; 26.012 hesap / 12,88–55 milyar TL trafik, TMSF kayyım), Payfix/İninal/Aypara (211.109 hesap, lisans iptali), Ozan E-Para (402 milyon TL el koyma).
+            </div>
+          </div>
+          <div class="chain-step">
+            <div class="step-num">3</div>
+            <div>
+              <strong>Kripto Borsaları &amp; Dijital Havala:</strong> FATF Eylül 2026 raporu, ülkelerin ~%70'inde şifreli mesajlaşma + sanal IBAN + stablecoin takasına dayalı "dijital havala"ya geçişi belgeledi. Kanada'da FINTRAC 247 milyon $+ (Cryptomus 176,96M$, KuCoin 19,55M$) ceza kesti; Ukrayna'da iBox Bank (180 Mr UAH ciro iddiası) lisansı iptal edildi.
+            </div>
+          </div>
+          <div class="chain-step">
+            <div class="step-num">4</div>
+            <div>
+              <strong>Spor Ekosistemi &amp; Şike Manipülasyonu:</strong> IBIA 2025'te 300 şüpheli bahis uyarısı kaydetti (Avrupa %35). Türkiye'de 2025–2026 futbol bahis soruşturmasında 371 hakemin bahis hesabı saptandı, 1.024 futbolcu ve 448 kulüp yöneticisi PFDK'ya sevk edildi.
+            </div>
+          </div>
+          <div class="chain-step">
+            <div class="step-num">5</div>
+            <div>
+              <strong>Varlık Entegrasyonu &amp; Gayrimenkul:</strong> Yunanistan Golden Visa (€800k), Arnavutluk kıyı inşaatı (Velipojë / Tiran kuleleri; 2024'te 50M€ el koyma), Kanada "Snow Washing" ($5Mr+ Vancouver emlak) ve Türkiye'de serbest fon/aracısız emlak kanalları entegrasyonun son halkasını oluşturuyor.
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Grafik 2: Makro-Likidite Baskısı (2025 Bütçe Dengesi &amp; Kamu Borcu % GSYH)</h3>
+          <p style="font-size: 0.88rem; color: var(--ink-muted);">
+            Savaş ekonomisindeki Ukrayna (-%23,5 açık, %107,1 borç), AB'nin en derin ikiz açığını veren Romanya (-%7,8 açık), yüksek borçlu Yunanistan (%145,4 borç, +%2,0 bütçe fazlası) ve Belçika (%108,1 borç, -%5,2 açık) grubun mali gerilim uçlarını oluşturuyor.
+          </p>
+          <div class="chart-box">
+            <canvas id="macroChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: 9 ÜLKE MATRİSİ & EPİSTEMİK DENETİM -->
+    <section id="tab-matrix" class="tab-panel">
+      <h2 class="section-title">4. 9 Kurucu Ülke Karşılaştırmalı Matrisi &amp; Epistemik Düzeltmeler</h2>
+
+      <div class="table-controls">
+        <input type="text" id="matrixSearch" class="search-input" placeholder="Ülke, liman, kurum veya vaka ara (ör. Papara, Antwerp, FINTRAC)..." />
+        <select id="tierFilter" class="filter-select">
+          <option value="ALL">Tüm Kredi Sınıfları (9 Ülke)</option>
+          <option value="AAA">AAA Çıpaları (CAN, LUX)</option>
+          <option value="IG">Yatırım Yapılabilir (BEL, LVA, GRC, ROU)</option>
+          <option value="SPEC">Spekülatif / Derin Spekülatif (ALB, TUR, UKR)</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table id="countryTable">
+          <thead>
+            <tr>
+              <th>Ülke &amp; Rol</th>
+              <th>Kredi Notu (2026)</th>
+              <th>Bütçe / Borç / Cari (% GSYH)</th>
+              <th>FATF / MONEYVAL &amp; Basel 2025</th>
+              <th>Narko-Lojistik Düğümü</th>
+              <th>Bahis, E-Para, Kripto &amp; Entegrasyon</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-tier="AAA">
+              <td><strong>Kanada (CAN)</strong><br><span style="font-size:0.78rem;color:var(--ink-muted);">Genel Merkez · ~%41 GSYH</span></td>
+              <td><span class="pill pill-aaa">AAA / Aaa / AA+</span></td>
+              <td>Bütçe: -1,3% (25) / -2,6% (26T)<br>Borç: 110,9%<br>Cari: -0,8%</td>
+              <td><strong>FATF 5. Tur (Eyl 2026)</strong><br>17/33 (%51,5) · Regular Follow-Up<br>R.24=PC · Basel: <strong>4,61</strong> (#125)</td>
+              <td>Vancouver &amp; Montreal limanları; BC süper labları (RCMP 2025: 386 kg fentanil, 5.989 kg kokain).</td>
+              <td>FINTRAC 2025–26: $247M+ ceza (Cryptomus $176,96M), 161 MSB iptali; küresel kripto ATM'lerin %13,5'i; Vancouver emlak ($5Mr+); FSI #11.</td>
+            </tr>
+            <tr data-tier="AAA">
+              <td><strong>Lüksemburg (LUX)</strong><br><span style="font-size:0.78rem;color:var(--ink-muted);">Avrupa Üssü · €80M peşin</span></td>
+              <td><span class="pill pill-aaa">AAA / Aaa / AAA</span></td>
+              <td>Bütçe: -1,8% (25) / -1,6% (26T)<br>Borç: 28,2% (26 Q2)<br>Cari: ~+5,0%</td>
+              <td><strong>FATF 4. Tur (Eyl 2023)</strong><br>16/33 (%48,5) · IO.5=SE, IO.7/8=ME<br>39/40 C/LC · Basel: <strong>3,97</strong> (#164)</td>
+              <td>Liman yok; UNODC 2025 Balkan IFF raporunda finansal aklama düğümü adayı; >1,3 t kokain operasyonu (2025).</td>
+              <td>€6,7 trilyon regüle yatırım fonu; CRF 2024: 51.130 ŞİB (+%15); CJEU sonrası kapalı RBE erişimi; EPPO 2025: 32 dosya / €1,42 Mr; FSI #7.</td>
+            </tr>
+            <tr data-tier="IG">
+              <td><strong>Belçika (BEL)</strong><br><span style="font-size:0.78rem;color:var(--ink-muted);">Kurucu · €250M SFPIM</span></td>
+              <td><span class="pill pill-ig">AA- / A1 / A+</span></td>
+              <td>Bütçe: -5,2% (25–26T)<br>Borç: 110,2% (26 Q2)<br>Cari: -0,8%</td>
+              <td><strong>FATF 5. Tur (Ara 2025)</strong><br>13/33 (%39,4) · Enhanced Follow-Up<br><strong>R.15=NC</strong>, R.24=PC · Basel: <strong>4,46</strong> (#134)</td>
+              <td>Antwerp Limanı (2023: 116t, 2024: 44,6t, 2025: ~55t kokain; WCO: %68 içeriden işbirlikçi); yıllık 9,8t eroin transiti.</td>
+              <td>MiCA sonrası atanmış VASP otoritesi yok; elmas ticareti açığı; Eurojust Haz 2026 >€8M el koyma; EPPO 2025: 99 dosya / €3,14 Mr zarar.</td>
+            </tr>
+            <tr data-tier="IG">
+              <td><strong>Letonya (LVA)</strong><br><span style="font-size:0.78rem;color:var(--ink-muted);">Bölgesel Ofis · €210M</span></td>
+              <td><span class="pill pill-ig">A / A3 / A-</span></td>
+              <td>Bütçe: -2,5% (25)<br>Borç: 46,2% (25)<br>Kayıt dışı: <strong>%21,8</strong> (SSE Riga)</td>
+              <td><strong>MONEYVAL 6. Tur (Şub 2026)</strong><br><strong>26/33 (%78,8)</strong> · 5 HE, 5 SE<br>39/40 C/LC · Basel: <strong>4,01</strong> (#159)</td>
+              <td>Baltık dış sınırı; 2026 Q1–Q3 Rusya/Belarus yaptırım ihlallerine 76 yeni ceza soruşturması; nitazen ölümleri (%29).</td>
+              <td>2018 sonrası bankacılık tasfiyesi; >€3 Mr dondurma / >€300M müsadere; FID 2025: 5.539 ŞİB; tek zayıf halka DNFBP (IO.4=ME).</td>
+            </tr>
+            <tr data-tier="IG">
+              <td><strong>Yunanistan (GRC)</strong><br><span style="font-size:0.78rem;color:var(--ink-muted);">Kurucu Üye</span></td>
+              <td><span class="pill pill-ig">BBB / Baa3+ / BBB</span></td>
+              <td>Bütçe: +2,0% (25)<br>Borç: <strong>140,8%</strong> (26 Q2)<br>Cari: -5,7% (25)</td>
+              <td><strong>FATF 4. Tur (Eyl 2019)</strong><br>16/33 (%48,5) · IO.5/7/8=ME<br>Basel: <strong>3,99</strong> (#161 · Top 10 İyileşen)</td>
+              <td>Pire Limanı (5,65M konteyner; EUDA Akdeniz kokain kapısı); EPPO Calypso (Eyl 2025): 2.435 konteyner / €800M+ gümrük kaçağı.</td>
+              <td>Lisanssız online bahis €1,8 Mr (2025) / ~15.000 kara liste site; Golden Visa emlak suistimali; EPPO 2025: 175 dosya / €2,68 Mr zarar.</td>
+            </tr>
+            <tr data-tier="IG">
+              <td><strong>Romanya (ROU)</strong><br><span style="font-size:0.78rem;color:var(--ink-muted);">Bölgesel Ofis</span></td>
+              <td><span class="pill pill-ig">BBB- Neg / Baa3 Neg</span></td>
+              <td>Bütçe: <strong>-7,8%</strong> (25) / -5,8% (26T)<br>Borç: 59,7% (26 Q2)<br>Cari: <strong>-7,9%</strong> (25)</td>
+              <td><strong>MONEYVAL 5. Tur (2023 / May 26)</strong><br>12/33 (%36,4) · Enhanced Follow-Up<br>13 R.=PC · Basel: <strong>4,81</strong> (#114)</td>
+              <td>Köstence Limanı (EUDA ikincil Karadeniz kokain kapısı; 2021: 1,45t İran eroini; 1 eski tarayıcı nedeniyle 2021 sonrası tespit zafiyeti).</td>
+              <td>ONJN kumar sunucu körlüğü &amp; Sayıştay sevki (Mar 2025); EPPO 2025: 535 dosya / €6,05 Mr zarar; DNA müsadere tahsilatı sadece <strong>%0,2</strong>.</td>
+            </tr>
+            <tr data-tier="SPEC">
+              <td><strong>Arnavutluk (ALB)</strong><br><span style="font-size:0.78rem;color:var(--ink-muted);">Kurucu Üye</span></td>
+              <td><span class="pill pill-spec">BB / Ba3 / NR</span></td>
+              <td>Bütçe: -1,8% (25)<br>Borç: 51,0% (26)<br>Cari: -2,1% (26T)</td>
+              <td><strong>MONEYVAL (2018 / Ara 26 6. Tur)</strong><br>11/33 (%33,3) · Gri Liste Çıkışı (23)<br>R.15=PC · Basel: <strong>4,36</strong> (#138)</td>
+              <td>Dıraç Limanı; Batı Balkan grupları Europol kokain hedeflerinin ~%50'si; İtalya-Arnavutluk Kas 2025 (>1,3 t kokain).</td>
+              <td>SPAK Metamorfoza (Kas 2026 karar); kıyı inşaatı &amp; Tiran kuleleri (2024: €50M el koyma); IMF'nin 2026 Mali Barış riski uyarısı.</td>
+            </tr>
+            <tr data-tier="SPEC">
+              <td><strong>Türkiye (TUR)</strong><br><span style="font-size:0.78rem;color:var(--ink-muted);">Kurucu · Ankara Zirvesi</span></td>
+              <td><span class="pill pill-spec">BB- / Ba3 / BB-</span></td>
+              <td>Bütçe: -3,5% (25) / -3,8% (26T)<br>Borç: 24,7% (26T)<br>Brüt Fin. İhtiyacı: <strong>%18,2</strong></td>
+              <td><strong>FATF 5. Tur (Eyl 2026)</strong><br>14/33 (%42,4) · Enhanced Follow-Up<br>38/40 C/LC · Basel: <strong>5,65</strong> (#62 · Zirve)</td>
+              <td>Mersin, Ambarlı, Kocaeli &amp; Balkan eroin hattı (2025: 25,3t met, 3,12t kokain; 2026 Mersin 350+136 kg).</td>
+              <td>Papara/Payfix/Ozan e-para dalgası; MASAK 2025: 464.010 ŞİB; 7.248 derdest ML davası; 8 Varlık Barışı (7582 s.K.); 2025–26 NHN çıkışı.</td>
+            </tr>
+            <tr data-tier="SPEC">
+              <td><strong>Ukrayna (UKR)</strong><br><span style="font-size:0.78rem;color:var(--ink-muted);">NATO Dışı Tek Kurucu</span></td>
+              <td><span class="pill pill-deep">CCC+ / Ca / CCC</span></td>
+              <td>Bütçe: <strong>-23,5%</strong> (25) / -21,1% (26T)<br>Borç: <strong>111,8%</strong> (26T)<br>Cari: -16,0% (25)</td>
+              <td><strong>MONEYVAL (2017/2020 · Ertelendi)</strong><br>12/33 (%36,4) · <strong>IO.7=LE</strong><br>R.15/25=PC · Basel: <strong>5,38</strong> (#81)</td>
+              <td>Odesa/Karadeniz bloke; Polonya/Moldova kara geçişi; Dnipro/Batı Ukrayna yerli sentetik (alpha-PVP, metadon) patlaması.</td>
+              <td>iBox Bank lisans iptali; KRAIL feshi -> PlayCity; NABU/SAPO 2025 savunma tedarik dosyaları (6,5 Mr UAH); lisanssız kripto açığı.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card" style="margin-top: 24px;">
+        <h3>Epistemik Veri Denetimi &amp; Literatürdeki Yanlış İddiaların Düzeltilmesi</h3>
+        <p style="font-size: 0.9rem; color: var(--ink-muted); margin-bottom: 12px;">
+          Bu rapor hazırlanırken ikincil kaynaklarda sıkça tekrarlanan ancak birincil mahkeme, yasa ve kurum kayıtlarıyla çürütülen şu hatalar ayıklanmıştır:
+        </p>
+        <ul class="clean-list" style="font-size: 0.9rem;">
+          <li><strong>Varlık Barışı Sayısı &amp; Mevzuatı:</strong> İlk taslaklarda anılan "2008 MİKAAT" ifadesi gerçek değildir. Doğrulanmış seri 5811 (2008), 6486 (2013), 6736 (2016), 7143 (2018), 7186 (2019), 7256 (2020), 7417 (2022) ve 4 Haziran 2026 tarihli <strong>7582 sayılı Kanun (KVK Geç. m.19)</strong> olmak üzere toplam <strong>8 Varlık Barışı</strong> yasasıdır.</li>
+          <li><strong>Halkbank &amp; TD Bank Dosyaları:</strong> Halkbank hakkında ABD'deki ceza davası Mart 2026 DPA'sının ardından <strong>17 Haziran 2026'da düşürülmüştür</strong> ("2,75 milyar $ 2019 cezası" iddiası yanlıştır). TD Bank'a kesilen ABD cezası ise <strong>3,09 milyar $</strong>'dır.</li>
+          <li><strong>Letonya &amp; Ukrayna Kurumsal Gerçekleri:</strong> Letonya zayıf bir yaptırım boşluğu değil, Şubat 2026 MONEYVAL 6. Tur'da <strong>26/33 (%78,8)</strong> puan alan en güçlü AML bariyeridir. Ukrayna'da ise yolsuzluk soruşturması sonrası KRAIL feshedilerek yerine <strong>PlayCity</strong> kurulmuştur; iBox Bank'ın alt 5 Mr UAH davası Ekim 2026'da usulden düşmüştür.</li>
+          <li><strong>Veri Boşlukları (Şeffaflık Beyanı):</strong> 2025–2026 yılına ait güncel tekil kayıt dışı ekonomi (% GSYH) verileri Letonya (%21,8 SSE Riga) dışındaki 8 ülkede açık kaynaklarda doğrudan raporlanmadığından yalnızca tarihsel IMF/EY bantları referans alınmış, sentetik tahmin üretilmemiştir.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <strong>Kaynaklar &amp; Metodolojik Not:</strong> Bu özel dosya; Kanada Maliye Bakanlığı DSRB Ortak Bildirisi (30 Kasım 2026), EPRS PE 796.994, C.D. Howe E-Brief 390, IMF Madde IV Raporları, Eurostat, FATF 5. Tur ve MONEYVAL 6. Tur Karşılıklı Değerlendirme Raporları, Basel AML Index 2025, UNODC, EUDA, EPPO 2025 Yıllık Raporu, FINTRAC, MASAK, SPAK ve NABU/SAPO birincil kayıtlarından sentezlenmiştir.
+    </footer>
+  </div>
+
+  <script>
+    // Tab switching
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('active'));
+        tabPanels.forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Matrix search and filter
+    const searchInput = document.getElementById('matrixSearch');
+    const tierFilter = document.getElementById('tierFilter');
+    const rows = document.querySelectorAll('#countryTable tbody tr');
+
+    function filterTable() {
+      const q = searchInput.value.toLowerCase().trim();
+      const tier = tierFilter.value;
+      rows.forEach(row => {
+        const text = row.innerText.toLowerCase();
+        const rowTier = row.dataset.tier;
+        const matchText = !q || text.includes(q);
+        const matchTier = tier === 'ALL' || rowTier === tier;
+        row.style.display = (matchText && matchTier) ? '' : 'none';
+      });
+    }
+    searchInput.addEventListener('input', filterTable);
+    tierFilter.addEventListener('change', filterTable);
+
+    // Chart 1: Basel AML vs FATF/MONEYVAL 11-IO Effectiveness
+    const ctxAml = document.getElementById('amlChart').getContext('2d');
+    new Chart(ctxAml, {
+      type: 'bar',
+      data: {
+        labels: ['Letonya', 'Kanada', 'Lüksemburg', 'Yunanistan', 'Türkiye', 'Belçika', 'Romanya', 'Ukrayna', 'Arnavutluk'],
+        datasets: [
+          {
+            label: 'FATF / MONEYVAL 11-IO Etkinlik Skoru (Maks. 33)',
+            data: [26, 17, 16, 16, 14, 13, 12, 12, 11],
+            backgroundColor: '#1E3A5F',
+            borderRadius: 4,
+            yAxisID: 'y'
+          },
+          {
+            label: 'Basel AML Index 2025 Risk Skoru (Yüksek = Daha Riskli)',
+            data: [4.01, 4.61, 3.97, 3.99, 5.65, 4.46, 4.81, 5.38, 4.36],
+            type: 'line',
+            borderColor: '#8B1E3F',
+            backgroundColor: '#8B1E3F',
+            borderWidth: 2.5,
+            pointRadius: 5,
+            tension: 0.25,
+            yAxisID: 'y1'
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        scales: {
+          y: {
+            type: 'linear',
+            position: 'left',
+            min: 0,
+            max: 33,
+            title: { display: true, text: '11-IO Etkinlik Puanı (0–33)' }
+          },
+          y1: {
+            type: 'linear',
+            position: 'right',
+            min: 3.0,
+            max: 6.5,
+            grid: { drawOnChartArea: false },
+            title: { display: true, text: 'Basel AML 2025 Risk Skoru' }
+          }
+        }
+      }
+    });
+
+    // Chart 2: Macro Liquidity (2025 Fiscal Balance & Public Debt % GDP)
+    const ctxMacro = document.getElementById('macroChart').getContext('2d');
+    new Chart(ctxMacro, {
+      type: 'bar',
+      data: {
+        labels: ['Yunanistan', 'Kanada', 'Belçika', 'Ukrayna', 'Romanya', 'Arnavutluk', 'Letonya', 'Lüksemburg', 'Türkiye'],
+        datasets: [
+          {
+            label: 'Kamu Borcu (% GSYH, 2025)',
+            data: [145.4, 110.6, 108.1, 107.1, 59.3, 51.0, 46.2, 26.0, 23.1],
+            backgroundColor: '#1E3A5F',
+            borderRadius: 4,
+            yAxisID: 'y'
+          },
+          {
+            label: 'Bütçe Dengesi (% GSYH, 2025)',
+            data: [2.0, -1.3, -5.2, -23.5, -7.8, -1.8, -2.5, -1.8, -3.5],
+            backgroundColor: '#8B1E3F',
+            borderRadius: 4,
+            yAxisID: 'y1'
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        scales: {
+          y: {
+            type: 'linear',
+            position: 'left',
+            min: 0,
+            max: 160,
+            title: { display: true, text: 'Kamu Borcu (% GSYH)' }
+          },
+          y1: {
+            type: 'linear',
+            position: 'right',
+            min: -26,
+            max: 6,
+            grid: { drawOnChartArea: false },
+            title: { display: true, text: 'Bütçe Dengesi (% GSYH)' }
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
