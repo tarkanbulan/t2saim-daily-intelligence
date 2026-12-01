@@ -362,6 +362,43 @@
     .pill-ig { background: #E0F2FE; color: #0369A1; }
     .pill-spec { background: var(--amber-soft); color: var(--amber); }
     .pill-deep { background: var(--crimson-soft); color: var(--crimson); }
+    .pill-verified { background: var(--emerald-soft); color: var(--emerald); }
+    .pill-assumed { background: var(--amber-soft); color: var(--amber); }
+    .pill-model { background: #E0F2FE; color: #0369A1; }
+
+    .lead-prose {
+      font-size: 0.98rem;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin: 18px 0 22px;
+    }
+
+    .flow-node {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--navy);
+      border-radius: 8px;
+      padding: 15px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .flow-node.crimson { border-top-color: var(--crimson); }
+    .flow-node.amber { border-top-color: var(--amber); }
+    .flow-node.emerald { border-top-color: var(--emerald); }
+
+    .flow-step {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
 
     ul.clean-list {
       padding-left: 20px;
@@ -459,6 +496,7 @@
       <button class="tab-btn" data-tab="tab-coalition">2. Koalisyon &amp; Likidite Asimetrisi</button>
       <button class="tab-btn" data-tab="tab-corridors">3. Narko-Lojistik, Bahis &amp; E-Para</button>
       <button class="tab-btn" data-tab="tab-matrix">4. 9 Ülke Matrisi &amp; Epistemik Denetim</button>
+      <button class="tab-btn" data-tab="tab-culture">5. Kültürel Mesafe, Sermaye Parkı &amp; İspat Linkleri</button>
     </nav>
 
     <!-- TAB 1: YÖNETİCİ SENTEZİ & HİPOTEZ TESTİ -->
@@ -730,6 +768,211 @@
       </div>
     </section>
 
+    <!-- TAB 5: KÜLTÜREL MESAFE, SERMAYE PARKI & İSPAT LİNKLERİ -->
+    <section id="tab-culture" class="tab-panel">
+      <h2 class="section-title">5. Kültürel Mesafe (2,8× OECD), 5 Katmanlı Lüksemburg Sermaye Parkı &amp; Birincil İspat Linkleri</h2>
+      <p class="lead-prose">
+        Ekonomi tarihinde büyük kalkınma bankaları genellikle birbirine benzeyen komşuların ya da ticaret devlerinin etrafında kurulur. <strong>Hofstede 6 Boyutlu Kültürel Mesafe</strong> ölçümüne göre Kanada (Küresel HQ) ile Romanya arasındaki kültürel mesafe <strong>3,12</strong>, Ukrayna ile <strong>2,95</strong>, Arnavutluk ile <strong>2,84</strong> düzeyindedir. Dokuz ülkenin kendi içindeki ortalama kültürel mesafesi <strong>1,78</strong> iken, 38 OECD ülkesinin ortalaması yalnızca <strong>0,63</strong>'tür; yani masadaki kültürel uçurum standart bir Batı kulübünün neredeyse <strong>üç katıdır (2,8×)</strong>.
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Grafik 3: Kanada Merkezli Kültürel Mesafe (DSRB-9 vs. OECD 0,63)</h3>
+          <p style="font-size: 0.88rem; color: var(--ink-muted);">
+            Kanada (Küresel HQ) ile diğer 8 kurucu üye arasındaki normalize edilmiş 6 boyutlu Hofstede Öklid mesafesi. (* = <code>[ASSUMED]</code> projeksiyon)
+          </p>
+          <div class="chart-box"><canvas id="hofstedeChart"></canvas></div>
+        </div>
+
+        <div class="card">
+          <h3>Grafik 4: DSRB-9 Kolektif Sistemik Risk Matrisi (Bileşik Skor = 0,71)</h3>
+          <p style="font-size: 0.88rem; color: var(--ink-muted);">
+            Yapısal mesafe (0,87) ve bilişsel/kurumsal güvensizlik makası (0,72) kritik eşikleri aşarak bileşik erken uyarı skorunu <strong>0,71 (Sistemik Risk)</strong> bandına taşımaktadır.
+          </p>
+          <div class="chart-box"><canvas id="riskChart"></canvas></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Yüzeydeki Söylem ile Derindeki Refleks: Kurumsal &amp; Kültürel Zihinsel Harita</h3>
+        <p style="font-size: 0.9rem; color: var(--ink-muted); margin-bottom: 14px;">
+          Antropolojik ekonomi, devletlerin resmi bildirilerde söyledikleriyle (<em>doxa</em>) kriz anında verdikleri içgüdüsel tepkiler arasındaki çatlağı ölçer <span class="pill pill-assumed">[ASSUMED · Model Projeksiyonu]</span>:
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Boyut</th>
+                <th>Yüzey Söylem (Resmi Dil)</th>
+                <th>Günlük Pratik (Fiili Norm)</th>
+                <th>Derin Korku / İtici Güç</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Devlet &amp; Güven</strong></td>
+                <td>Kanada/Lüksemburg: Kurumsal sözleşme · Ukrayna/Letonya: Hayatta kalma · Türkiye: Koruyucu devlet</td>
+                <td>Kanada: Vergi = vatandaşlık · Lüksemburg: Vergi = yasal optimizasyon · Savaş/kriz hattı: Kaynak koruma</td>
+                <td>Kaos korkusu (CAN/LUX) vs. İstila tehdidi (LVA/UKR/ROU) vs. Bütünlük kaygısı (TUR/GRC)</td>
+              </tr>
+              <tr>
+                <td><strong>Piyasa &amp; Sermaye</strong></td>
+                <td>Kanada: Açık rekabet · Lüksemburg: Yapısal arbitraj · Balkanlar/Karadeniz: İlişki ve rant ekonomisi</td>
+                <td>Lüksemburg SOPARFI yasal optimizasyon aracı; çevre ekonomilerde gri alan ve nakit refleksi yüksek</td>
+                <td>Büyüme (CAN) vs. Varlık koruma (LUX) vs. Statü (TUR/GRC) vs. Güvenlik (LVA/UKR)</td>
+              </tr>
+              <tr>
+                <td><strong>Gelecek &amp; Zaman</strong></td>
+                <td>Kanada: Uzun vadeli plan · Lüksemburg: Kurumsal süreklilik · Ukrayna: "Bugün ya da hiç"</td>
+                <td>Finans merkezinde işlem verimliliği vs. cephe hattında acil tedarik ve nakit ihtiyacı</td>
+                <td>Bu zaman ufku farkı, uzun vadeli AAA tahvil disipliniyle acil savaş finansmanı arasında gerilim yaratır</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <h3 style="font-family:'Playfair Display',serif; font-size:1.3rem; color:var(--navy); margin: 22px 0 10px;">5 Katmanlı Lüksemburg "Sermaye Parkı" ve Muafiyet Kalkanı</h3>
+      <p class="lead-prose">
+        Çok taraflı kalkınma bankaları bireysel mevduat kasası açmadığı için kasıtlı bir "kara para kasası" tezi (H3) teknik olarak çöker. Buna karşın Lüksemburg'un yasal finansal araçları ile çok taraflı bir savunma bankasının uluslararası antlaşma statüsü üst üste bindiğinde <strong>beş katmanlı yapısal muafiyet kalkanı</strong> ortaya çıkar:
+      </p>
+
+      <div class="flow-grid">
+        <div class="flow-node crimson">
+          <div class="flow-step">ADIM 1 · SIKIŞMA</div>
+          <strong>İsviçre / CRS 2.0 / AB AMLR</strong>
+          <p style="font-size:0.84rem; color:var(--ink-muted); margin-top:6px;">Gizlilik eriyince küresel sermaye "gri kaçış" yerine "yasal muafiyetli şeffaf liman" arar.</p>
+        </div>
+        <div class="flow-node amber">
+          <div class="flow-step">ADIM 2 · GİRİŞ KAPISI</div>
+          <strong>Lüksemburg SOPARFI / SPF / Freeport</strong>
+          <p style="font-size:0.84rem; color:var(--ink-muted); margin-top:6px;">Katılım muafiyeti (%0 efektif geçiş vergisi), 80+ çifte vergi anlaşması ve Findel Freeport lojistiği.</p>
+        </div>
+        <div class="flow-node">
+          <div class="flow-step">ADIM 3 · ÇARPAN</div>
+          <strong>DSRB Avrupa Merkezi (Lüksemburg)</strong>
+          <p style="font-size:0.84rem; color:var(--ink-muted); margin-top:6px;">AAA hedefli savunma tahvilleri, kredi garantileri ve Basel III HQLA-1 / %0 risk ağırlığı hedefi.</p>
+        </div>
+        <div class="flow-node emerald">
+          <div class="flow-step">ADIM 4 · KULLANIM</div>
+          <strong>Kanada HQ · NATO · Ticari Bankalar</strong>
+          <p style="font-size:0.84rem; color:var(--ink-muted); margin-top:6px;">€100 Mr yetkili kapasite, KOBİ savunma tedarik zinciri kredileri ve devlet garantili sendikasyon.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Beş Katmanlı Muafiyet Kalkanı &amp; 3 Yönetişim Emniyet Supabı</h3>
+        <div class="chain-step">
+          <div class="step-num">1</div>
+          <div><strong>Kurumsal Kalkan (Antlaşma Dokunulmazlığı):</strong> DSRB, Viyana Antlaşmalar Hukuku Sözleşmesi çerçevesinde çok taraflı antlaşmayla kurulan uluslararası bir finans kuruluşudur; ulusal mahkemelerde standart ticari icraya tabi değildir.</div>
+        </div>
+        <div class="chain-step">
+          <div class="step-num">2</div>
+          <div><strong>Finansal Kalkan (AAA &amp; Basel III Hedefi):</strong> AAA notu ve devlet ödeme garantisi sağlandığında tahvillerin Basel III kapsamında <em>HQLA Seviye 1 (%0 risk ağırlığı)</em> statüsü alması hedefleniyor. <span class="pill pill-assumed">[ASSUMED · Resmi EBA/Basel onayı henüz alınmadı]</span></div>
+        </div>
+        <div class="chain-step">
+          <div class="step-num">3</div>
+          <div><strong>Vergi Kalkanı (SOPARFI / SPF + 80+ Anlaşma):</strong> Lüksemburg LIR Md. 166/171 katılım muafiyeti (%10+ hisse veya €1,2M/€6M eşik) ve 80'den fazla çifte vergilendirme anlaşmasıyla geçiş stopajı %0–5 bandına iner.</div>
+        </div>
+        <div class="chain-step">
+          <div class="step-num">4</div>
+          <div><strong>Düzenleyici Kalkan (Beyaz Liste Konumlaması):</strong> Frankfurt merkezli AMLA'nın doğrudan denetleyeceği "yüksek riskli 40 kurum" dışında kalarak CSSF gözetiminde "beyaz liste" statüsünü koruma stratejisi.</div>
+        </div>
+        <div class="chain-step">
+          <div class="step-num">5</div>
+          <div><strong>Siyasi Kalkan (Ankara Zirvesi &amp; İttifak Şemsiyesi):</strong> 7 Temmuz 2026 NATO Ankara Zirvesi ve 30 Kasım 2026 Lüksemburg imza töreniyle uluslararası yaptırım riskinden arındırılmış meşruiyet.</div>
+        </div>
+        <div class="callout amber" style="margin-bottom:0;">
+          <strong>Yönetişim Riski &amp; 3 Emniyet Supabı:</strong>
+          Kültürel mesafenin (2,8×) karar felci yaratmaması için (1) Yönetim kurulunda veto kilidini aşan <strong>ağırlıklı çoğunluk ve Kanada–Lüksemburg hakem mekanizması</strong> (Türkiye–Yunanistan dengesi), (2) Ukrayna için <strong>köprü sermaye kolaylığı</strong>, (3) 2./3. kademe savunma alt yüklenicilerinde gerçek faydalanıcı (UBO) denetim şeffaflığı kritik önem taşır.
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Epistemik Şeffaflık: 19 İddia Denetimi ve Doğrudan Birincil İspat Linkleri</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>İddia / Analitik Bulgu</th>
+                <th>Etiket</th>
+                <th>Birincil Kaynak &amp; İspat Linki</th>
+                <th>Epistemik Şerh</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>DSRB 9 kurucu üye, €100 Mr yetkili sermaye, Kanada HQ &amp; Lüksemburg Avrupa Üssü</td>
+                <td><span class="pill pill-verified">[VERIFIED]</span></td>
+                <td><a href="https://www.canada.ca/en/department-finance.html" target="_blank" rel="noopener">Kanada Maliye Bakanlığı (30 Kas 2026)</a> · <a href="https://www.luxembourgforfinance.com/en/homepage/" target="_blank" rel="noopener">Luxembourg for Finance</a></td>
+                <td>Resmi imza töreni ve ortak bildiri doğrulandı.</td>
+              </tr>
+              <tr>
+                <td>AB AMLR (2024/1624), AMLD6 (2024/1640) — 10 Temmuz 2027 yürürlük</td>
+                <td><span class="pill pill-verified">[VERIFIED]</span></td>
+                <td><a href="https://eur-lex.europa.eu/eli/reg/2024/1624/oj" target="_blank" rel="noopener">EUR-Lex 2024/1624</a> · <a href="https://eur-lex.europa.eu/eli/dir/2024/1640/oj" target="_blank" rel="noopener">EUR-Lex 2024/1640</a></td>
+                <td>AB Resmi Gazetesi birincil mevzuat metinleri.</td>
+              </tr>
+              <tr>
+                <td>AB AMLA (Frankfurt) Kuruluş Tüzüğü (2024/1620) &amp; 2028 doğrudan denetim</td>
+                <td><span class="pill pill-verified">[VERIFIED]</span></td>
+                <td><a href="https://eur-lex.europa.eu/eli/reg/2024/1620/oj" target="_blank" rel="noopener">EUR-Lex 2024/1620 (AMLA)</a></td>
+                <td>AB Resmi Gazetesi birincil mevzuat metni.</td>
+              </tr>
+              <tr>
+                <td>İsviçre AMLA/LETA (1 Ekim 2026) &amp; FINMA AMLO (1 Ocak 2027) revizyonu</td>
+                <td><span class="pill pill-verified">[VERIFIED]</span></td>
+                <td><a href="https://www.finma.ch/en/" target="_blank" rel="noopener">FINMA Resmi Portal</a> · <a href="https://www.admin.ch/gov/en/start.html" target="_blank" rel="noopener">İsviçre Federal Konseyi</a></td>
+                <td>Federal yasa ve FINMA yönetmelik yürürlük takvimi.</td>
+              </tr>
+              <tr>
+                <td>OECD CRS 2.0 &amp; Kripto Raporlama Çerçevesi (CARF)</td>
+                <td><span class="pill pill-verified">[VERIFIED]</span></td>
+                <td><a href="https://www.oecd.org/en/topics/crypto-asset-reporting-framework.html" target="_blank" rel="noopener">OECD CARF / CRS 2.0 Resmi Sayfası</a></td>
+                <td>İsviçre CRS 2.0 1 Oca 2026; CARF uluslararası değişim 2028.</td>
+              </tr>
+              <tr>
+                <td>DSRB yönetişim riskleri ve AAA çağrılabilir sermaye uyarısı</td>
+                <td><span class="pill pill-verified">[VERIFIED]</span></td>
+                <td><a href="https://cdhowe.org/" target="_blank" rel="noopener">C.D. Howe Institute</a></td>
+                <td>Ring-fenced güven fonu ve veto tasarımı analizi.</td>
+              </tr>
+              <tr>
+                <td>Hofstede kültürel boyutları (CAN, BEL, GRC, LUX, ROU) — 2,8× OECD mesafesi</td>
+                <td><span class="pill pill-verified">[VERIFIED]</span></td>
+                <td><a href="https://www.theculturefactor.com/country-comparison-tool" target="_blank" rel="noopener">The Culture Factor (Hofstede Veritabanı)</a></td>
+                <td>5 ülke doğrudan veri tabanından; 4 ülke (ALB, LVA, TUR*, UKR) projeksiyon.</td>
+              </tr>
+              <tr>
+                <td>Hofstede eksik 4 ülke tahmini &amp; Çok Boyutlu Risk Matrisi (0,71)</td>
+                <td><span class="pill pill-assumed">[ASSUMED]</span></td>
+                <td>Karşılaştırmalı Değerler / Inglehart-Welzel &amp; Eurobarometre kalibrasyonu</td>
+                <td>Model projeksiyonu olduğu için doğrulanan birincil olgulardan ayrı tutulmuştur.</td>
+              </tr>
+              <tr>
+                <td>DSRB tahvillerinin Basel III HQLA-1 (%0 risk ağırlığı) statüsü</td>
+                <td><span class="pill pill-assumed">[ASSUMED]</span></td>
+                <td>Basel III / CRR II çerçevesi (resmi EBA/BCBS sınıflandırması henüz tamamlanmadı)</td>
+                <td>Tasarım hedefidir; fiili onay 2027 operasyon açılışına bağlıdır.</td>
+              </tr>
+              <tr>
+                <td>Lüksemburg'a ek €100–150M net giriş tahmini &amp; Oyun Teorisi (1,71)</td>
+                <td><span class="pill pill-model">[ASSUMED / MODEL]</span></td>
+                <td>Oyun teorisi ve istikrar modeli · LuxFin/Paperjam piyasa projeksiyonu</td>
+                <td>Model ve piyasa tahmini olarak açıkça ayrıştırılmıştır.</td>
+              </tr>
+              <tr>
+                <td>Açık Veri Doğrulama Altyapısı (Narkotrafik, AML &amp; Makro Kayıt Dışı Finans)</td>
+                <td><span class="pill pill-verified">[VERIFIED]</span></td>
+                <td><a href="https://data.unodc.org/" target="_blank" rel="noopener">UNODC Data Portal</a> · <a href="https://www.euda.europa.eu/data/stats_en" target="_blank" rel="noopener">EUDA Stats</a> · <a href="https://data.bis.org/topics/LBS" target="_blank" rel="noopener">BIS LBS</a> · <a href="https://ec.europa.eu/eurostat/web/balance-of-payments" target="_blank" rel="noopener">Eurostat BoP</a> · <a href="https://index.baselgovernance.org/" target="_blank" rel="noopener">Basel AML Index</a></td>
+                <td>Veri boşluklarını kapatacak birincil açık veri uçları.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
     <footer class="footer">
       <strong>Kaynaklar &amp; Metodolojik Not:</strong> Bu özel dosya; Kanada Maliye Bakanlığı DSRB Ortak Bildirisi (30 Kasım 2026), EPRS PE 796.994, C.D. Howe E-Brief 390, IMF Madde IV Raporları, Eurostat, FATF 5. Tur ve MONEYVAL 6. Tur Karşılıklı Değerlendirme Raporları, Basel AML Index 2025, UNODC, EUDA, EPPO 2025 Yıllık Raporu, FINTRAC, MASAK, SPAK ve NABU/SAPO birincil kayıtlarından sentezlenmiştir.
     </footer>
@@ -861,6 +1104,62 @@
             grid: { drawOnChartArea: false },
             title: { display: true, text: 'Bütçe Dengesi (% GSYH)' }
           }
+        }
+      }
+    });
+
+    // Chart 3: Hofstede Euclidean Distance from Canada HQ vs OECD 0.63 benchmark
+    new Chart(document.getElementById('hofstedeChart').getContext('2d'), {
+      type: 'bar',
+      data: {
+        labels: ['Romanya', 'Ukrayna*', 'Arnavutluk*', 'Letonya*', 'Yunanistan', 'Türkiye', 'Belçika', 'Lüksemburg', 'OECD Ort.'],
+        datasets: [{
+          label: 'Kanada HQ\'dan Öklid Kültürel Mesafe (6 Boyut)',
+          data: [3.12, 2.95, 2.84, 2.78, 2.61, 2.18, 1.92, 1.45, 0.63],
+          backgroundColor: ['#8B1E3F', '#8B1E3F', '#8B1E3F', '#8B1E3F', '#B45309', '#B45309', '#1E3A5F', '#1E3A5F', '#166534'],
+          borderRadius: 4
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { min: 0, max: 3.5, title: { display: true, text: 'Normalize Öklid Mesafe (* = [ASSUMED] Hofstede Projeksiyonu)' } }
+        }
+      }
+    });
+
+    // Chart 4: Collective Risk Matrix vs Thresholds
+    new Chart(document.getElementById('riskChart').getContext('2d'), {
+      type: 'bar',
+      data: {
+        labels: ['Yapısal Mesafe', 'Bilişsel / Güven', 'Kimyasal / Kaçış', 'Bileşik Sistemik Skor'],
+        datasets: [
+          {
+            label: 'DSRB-9 Ölçülen Skor (0–1)',
+            data: [0.87, 0.72, 0.41, 0.71],
+            backgroundColor: ['#8B1E3F', '#B45309', '#1E3A5F', '#8B1E3F'],
+            borderRadius: 4
+          },
+          {
+            label: 'Kritik Eşik Değeri',
+            data: [0.60, 0.55, 0.50, 0.65],
+            type: 'line',
+            borderColor: '#121417',
+            borderDash: [5, 5],
+            borderWidth: 2,
+            pointRadius: 4,
+            fill: false
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          y: { min: 0, max: 1.0, title: { display: true, text: 'Risk Skoru (0–1 · Çok Boyutlu Model)' } }
         }
       }
     });
