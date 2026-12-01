@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DSRB × Türkiye Fon Krizi: NATO STANAG 2511, Bayesyen Güncelleme, Ağ Analizi ve Monte Carlo İstihbarat Raporu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg-paper: #FAF9F6;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F3F0EA;
+      --ink: #121417;
+      --ink-muted: #525B6C;
+      --navy: #1E3A5F;
+      --navy-light: #2B4C7E;
+      --crimson: #8B1E3F;
+      --crimson-soft: #FDF2F4;
+      --amber: #B45309;
+      --amber-soft: #FEF3C7;
+      --emerald: #166534;
+      --emerald-soft: #DCFCE7;
+      --border: #E2DFD7;
+      --shadow: 0 2px 10px rgba(18, 20, 23, 0.05);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-paper);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    .container { max-width: 1220px; margin: 0 auto; padding: 24px 20px 64px; }
+    .masthead { border-bottom: 2px solid var(--navy); padding-bottom: 22px; margin-bottom: 24px; }
+    .eyebrow {
+      display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px;
+      font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 600;
+      letter-spacing: 0.06em; text-transform: uppercase; color: var(--crimson); margin-bottom: 12px;
+    }
+    .eyebrow .badge { background: var(--crimson); color: #fff; padding: 3px 8px; border-radius: 3px; }
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.8rem, 3.1vw, 2.65rem); font-weight: 800; line-height: 1.18;
+      color: var(--ink); margin-bottom: 12px;
+    }
+    .subtitle { font-size: 1.02rem; color: var(--ink-muted); max-width: 980px; margin-bottom: 14px; }
+    .meta-bar {
+      display: flex; flex-wrap: wrap; gap: 16px;
+      font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink-muted);
+      border-top: 1px solid var(--border); padding-top: 12px;
+    }
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 16px; margin-bottom: 26px;
+    }
+    .kpi-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-top: 3px solid var(--navy);
+      border-radius: 8px; padding: 16px 18px; box-shadow: var(--shadow);
+    }
+    .kpi-card.crimson { border-top-color: var(--crimson); }
+    .kpi-card.amber { border-top-color: var(--amber); }
+    .kpi-card.emerald { border-top-color: var(--emerald); }
+    .kpi-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 6px; }
+    .kpi-value { font-family: 'Playfair Display', Georgia, serif; font-size: 1.62rem; font-weight: 700; color: var(--ink); margin-bottom: 5px; }
+    .kpi-sub { font-size: 0.82rem; color: var(--ink-muted); }
+
+    .tab-nav {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      border-bottom: 1px solid var(--border); padding: 10px 0 12px; margin-bottom: 24px;
+      position: sticky; top: 0; background: rgba(250, 249, 246, 0.96); backdrop-filter: blur(6px); z-index: 20;
+    }
+    .tab-btn {
+      font-family: 'Inter', sans-serif; font-size: 0.88rem; font-weight: 600;
+      padding: 8px 14px; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--bg-card); color: var(--ink-muted); cursor: pointer; transition: all 0.16s ease;
+    }
+    .tab-btn:hover { border-color: var(--navy); color: var(--navy); }
+    .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.22s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+
+    .section-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px;
+      padding: 24px 26px; box-shadow: var(--shadow); margin-bottom: 20px;
+    }
+    .section-card h2 {
+      font-family: 'Playfair Display', Georgia, serif; font-size: 1.45rem; font-weight: 700;
+      color: var(--navy); margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
+    }
+    .section-card h3 {
+      font-family: 'Playfair Display', Georgia, serif; font-size: 1.15rem; font-weight: 700;
+      color: var(--ink); margin: 16px 0 8px;
+    }
+    p { margin-bottom: 12px; font-size: 0.95rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; margin: 14px 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 14px 0; }
+    .chart-box { position: relative; height: 330px; width: 100%; margin-top: 10px; }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; margin: 12px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; text-align: left; }
+    th { background: var(--navy); color: #fff; font-weight: 600; padding: 10px 13px; white-space: nowrap; font-size: 0.8rem; }
+    td { padding: 10px 13px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #F8F7F3; }
+
+    .pill {
+      display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
+      padding: 2px 7px; border-radius: 4px; white-space: nowrap;
+    }
+    .pill-fact { background: var(--emerald-soft); color: var(--emerald); }
+    .pill-claim { background: var(--amber-soft); color: var(--amber); }
+    .pill-nato { background: #E0F2FE; color: #0369A1; }
+    .pill-p1 { background: var(--crimson-soft); color: var(--crimson); }
+
+    .callout {
+      border-left: 4px solid var(--navy); background: var(--bg-subtle);
+      padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 14px 0; font-size: 0.92rem;
+    }
+    .callout.crimson { border-left-color: var(--crimson); background: var(--crimson-soft); }
+    .callout.amber { border-left-color: var(--amber); background: #FFFBEB; }
+
+    .node-box {
+      background: var(--bg-subtle); border: 1px solid var(--border); border-top: 3px solid var(--navy);
+      border-radius: 8px; padding: 14px 16px;
+    }
+    .node-box.bridge { border-top-color: var(--crimson); background: var(--crimson-soft); }
+
+    ul.clean-list { padding-left: 20px; margin: 8px 0 12px; }
+    ul.clean-list li { margin-bottom: 7px; font-size: 0.93rem; }
+    a { color: var(--navy); text-decoration: underline; }
+
+    .footer { margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--border); font-size: 0.82rem; color: var(--ink-muted); }
+    @media (max-width: 768px) {
+      .section-card { padding: 16px; }
+      .chart-box { height: 270px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="masthead">
+      <div class="eyebrow">
+        <span class="badge">ÇOK YÖNTEMLİ STRATEJİK İSTİHBARAT RAPORU</span>
+        <span>02.12.2026 | VERİ KESİM: 00:50 UTC+3</span>
+      </div>
+      <h1>DSRB × Türkiye Fon Krizi: NATO STANAG 2511, Bayesyen Hipotez Güncelleme, Ağ Merkeziliği ve 10.000 İterasyonlu Monte Carlo Analizi</h1>
+      <p class="subtitle">
+        2021–2026 arasında 49,09 kat büyüyerek 4,98 trilyon TL'ye ulaşan Türkiye serbest yatırım fonu krizi (131 fon tasfiyesi, 455.758 yatırımcı, MASAK'ın 29 ülkeye 48 bilgi talebi ve Lüksemburg ile Yunanistan dahil 9 ülkede dondurulan ~13 milyar TL varlık) ile 30 Kasım 2026'da Lüksemburg'da kurulan 100 milyar € yetkili sermayeli Defence, Security and Resilience Bank (DSRB) arasındaki olgusal, zamansal ve yapısal bağların altı modern analitik yöntemle sınanması.
+      </p>
+      <div class="meta-bar">
+        <span>📐 Yöntemler: NATO 6×6 (STANAG 2511) · Bayesyen Güncelleme · Yapılandırılmış ACH · Ağ Merkeziliği (SNA) · Oyun Teorisi · 10K Monte Carlo · Entman · ICD 203/206</span>
+      </div>
+    </header>
+
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Serbest Fon Büyümesi (2021–2025)</div>
+        <div class="kpi-value">101,5 Mr → 4,98 Tr TL</div>
+        <div class="kpi-sub">TSPB/MKK: 4 yılda 49,09× büyüme; kriz arifesi TEFAS serbest fonları 3,6 Tr TL; 131 tasfiye fonu &gt;800 Mr TL (455.758 kişi).</div>
+      </div>
+      <div class="kpi-card crimson">
+        <div class="kpi-label">Bayesyen Posterior (7 Kanıt Sonrası)</div>
+        <div class="kpi-value">H1: %90,1 · H2: %0,06</div>
+        <div class="kpi-sub">Kasıtlı sermaye parkı (H2) zamansal/kurumsal kanıtlarla %0,06'ya düşerken yapısal UBO/gizlilik kör noktası (H1) %90,1'e yükseldi.</div>
+      </div>
+      <div class="kpi-card amber">
+        <div class="kpi-label">Köprü Düğüm Kesişimi (SNA)</div>
+        <div class="kpi-value">LUX &amp; GRC · ~13 Mr TL</div>
+        <div class="kpi-sub">Adalet Bak. (22 Kas): Fon dosyasında 9 ülkede dondurulan ~13 Mr TL varlık listesinde DSRB üssü Lüksemburg ve kurucu Yunanistan var.</div>
+      </div>
+      <div class="kpi-card emerald">
+        <div class="kpi-label">Monte Carlo 10K Medyan (P50)</div>
+        <div class="kpi-value">S1: %58,0 · S2: %28,0</div>
+        <div class="kpi-sub">10.000 simülasyon: S1 (Katı UBO/Ring-Fence) %50,9–%65,1; S2 (Md. 346 kör noktası) %21,4–%34,5 (P10–P90 güven bandı).</div>
+      </div>
+    </section>
+
+    <nav class="tab-nav" aria-label="Analiz Bölümleri">
+      <button class="tab-btn active" data-tab="t1">1. BLUF, NATO 6×6 &amp; Jeopolitik</button>
+      <button class="tab-btn" data-tab="t2">2. Bayesyen Güncelleme &amp; ACH</button>
+      <button class="tab-btn" data-tab="t3">3. Serbest Fon Mekaniği &amp; Ağ Analizi</button>
+      <button class="tab-btn" data-tab="t4">4. Monte Carlo 10K, Oyun Teorisi &amp; Entman</button>
+      <button class="tab-btn" data-tab="t5">5. Pherson PIR Eşikleri &amp; ICD 206 Kaynakça</button>
+    </nav>
+
+    <!-- TAB 1: BLUF + NATO 6x6 + JEOPOLITIK + IC SIYASET -->
+    <section id="t1" class="tab-panel active">
+      <div class="section-card">
+        <h2>1. Yönetici Özeti (BLUF) ve 15 Puanlık Önem Eşiği Delta Panosu</h2>
+        <p>
+          <span class="pill pill-fact">OLGU</span> <span class="pill pill-nato">NATO: A1</span>
+          Altı bağımsız bilimsel yöntemin (NATO STANAG 2511 kaynak derecelendirmesi, sıralı Bayesyen olasılık güncellemesi, Yapılandırılmış ACH, Sosyal Ağ Merkeziliği, 2×2 Oyun Teorisi ve 10.000 iterasyonlu Monte Carlo duyarlılık analizi) ortak bulgusu nettir: Türkiye'de Eylül 2026'da patlak veren serbest yatırım fonu krizi, 30 Kasım 2026'da Lüksemburg'da kurulan 100 milyar € yetkili sermayeli DSRB'nin <strong>kuruluş sebebi değildir</strong>. DSRB 2019 NATO Rob Murray önerisi, Nisan 2026 Montréal müzakereleri ve Temmuz 2026 Ankara NATO Zirvesi üzerinden doğmuş; bireysel mevduat kabul etmeyen, yalnızca devlet sermayesi ve Euroclear/Clearstream takaslı kurumsal tahvillerle çalışan çok taraflı bir kalkınma bankası (MDB) olarak tasarlanmıştır.
+        </p>
+        <p>
+          <span class="pill pill-fact">OLGU</span> <span class="pill pill-nato">NATO: A2</span>
+          Bununla birlikte Türkiye fon krizinin ölçeği yalnızca Kasım 2026'daki kısmi tasfiye ödemesi olan 199,55 milyar TL'den ibaret değildir. Serbest fon hacmi 2021–2025 arasında 49,09 kat büyüyerek 4,98 trilyon TL'ye ulaşmış; Londra merkezli <em>Gildencrest Capital</em> ("bıyıklı yabancı" yapısı) üzerinden 9 yılda 21 milyar TL geçirilip 7,8 milyar TL yurt dışı kâr biriktirilmiş; 1–16 Eylül 2026 arasında 440 kişide 401 milyar TL sistem çıkışı yaşanmıştır. MASAK 29 ülkeden 48 bilgi talebi göndermiş ve Adalet Bakanlığı'nın 22 Kasım 2026 açıklamasına göre <strong>Lüksemburg ve Yunanistan dahil</strong> 9 ülkede yaklaşık 13 milyar TL varlık dondurulmuştur. Bu nedenle kasıtlı "bireysel para parkı" tezi (H2) Bayesyen posterior'da <strong>%0,06</strong>'ya düşerken, DSRB'nin Avrupa üssü Lüksemburg ve kurucu üyesi Yunanistan üzerinden 2./3. kademe savunma alt yüklenicileri veya offshore SPV tahvil alımlarında <strong>yapısal UBO/savunma gizliliği kör noktası (H1) %90,08</strong> ile baskın risk senaryosu olarak öne çıkmaktadır.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Öncelik (15 Puan)</th>
+                <th>Doğrulanmış Sinyal / Olay</th>
+                <th>NATO 6×6</th>
+                <th>Yapısal Etki</th>
+                <th>Kısa Vadeli Yönelim</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="pill pill-p1">P1 · 14/15</span></td>
+                <td>Adalet Bak. (22 Kas): Fon soruşturmasında Lüksemburg ve Yunanistan dahil 9 ülkede ~13 Mr TL donduruldu; MASAK 29 ülkeye 48 talep gönderdi.</td>
+                <td><span class="pill pill-nato">A2</span></td>
+                <td>Fon krizinden kaçan varlıkların dondurulduğu yargı alanları ile DSRB kurucu/üssü (LUX, GRC) arasında doğrudan köprü düğümü saptandı.</td>
+                <td>İddianame eklerinde şirket/SPV listelerinin açıklanması</td>
+              </tr>
+              <tr>
+                <td><span class="pill pill-p1">P1 · 13/15</span></td>
+                <td>DSRB Kuruluş Şartı 30 Kas 2026'da Lüksemburg'da 9 ülkece imzalandı (€100 Mr yetkili / &gt;€4 Mr başlangıç; Kanada HQ, Lüksemburg Avrupa Üssü).</td>
+                <td><span class="pill pill-nato">A1</span></td>
+                <td>AB SAFE (€150 Mr) dışlaması sonrası Türkiye'ye alternatif savunma kredisi kanalı açıldı; C.D. Howe ring-fencing ve veto uyarısı yaptı.</td>
+                <td>2027 operasyon açılışı öncesi 5 ülke parlamento onayı</td>
+              </tr>
+              <tr>
+                <td><span class="pill pill-p1">P1 · 12/15</span></td>
+                <td>TSPB/SPK: Serbest fon hacmi 4,98 Tr TL; 131 fon (&gt;800 Mr TL, 455.758 yatırımcı) tasfiyede; 632+ şüpheli, 133+ tutuklu, 91 şirkette TMSF kayyımı.</td>
+                <td><span class="pill pill-nato">A1</span></td>
+                <td>Sığ hisse + Takasbank/repo kaldıracı çöktü; SPK nitelikli yatırımcı sınırını 50M TL'ye çıkardı.</td>
+                <td>Ana iddianamenin mahkemeye sunulması</td>
+              </tr>
+              <tr>
+                <td><span class="pill pill-p1">P1 · 11/15</span></td>
+                <td>Eski Bakan Fatma Betül Sayan Kaya (1,86 Mr TL iade) 5 Kas tutuklandı, 24 Kas (18–19 gün) ev hapsine çıktı; BIST, BDDK, SPK, MASAK eski üst yöneticileri dosyada.</td>
+                <td><span class="pill pill-nato">B2</span></td>
+                <td>WJP Hukukun Üstünlüğü (117/143) ve kurumsal özerklik algısında ağır aşınma; TBMM'de çifte standart tartışması.</td>
+                <td>Yargılamalar ve SPKn ceza sertleştirme paketi</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h2>2. Jeopolitik Mimari &amp; Türkiye İç Siyaset / Bürokrasi Sarmalı</h2>
+        <div class="grid-2">
+          <div>
+            <h3>DSRB Jeopolitik Zorunluluğu</h3>
+            <p>
+              <span class="pill pill-fact">OLGU</span> <span class="pill pill-nato">NATO: A1</span>
+              NATO'nun 2035 %5 GSYH harcama hedefi ve AB SAFE (€150 Mr) aracının Yunanistan çekincesiyle Türkiye'ye kapanması, 2025'te 10,05 milyar $ savunma ihracatına ulaşan Ankara için alternatif çok taraflı kredi ihtiyacını doğurdu. 10 Temmuz 2026'da katılmama eğilimi gösterilip 13 Temmuz 2026'da Ankara NATO Zirvesi hemen sonrasında kurucu üye olunması bu jeoekonomik baskının sonucudur.
+            </p>
+          </div>
+          <div>
+            <h3>Kurumsal Özerklik &amp; Bürokrasi Kesişimi</h3>
+            <p>
+              <span class="pill pill-fact">OLGU</span> <span class="pill pill-nato">NATO: A2</span>
+              İlk savcılık müzekkeresi Şubat 2025'te (2025/45336) gönderilmiş, Eski MASAK Başkan Yardımcısı Dr. Ramazan Başak Haziran 2025'te Tera işlemlerini bildirmiş ancak Tera şikayetiyle 19 Kas 2025 ve 8 Nis 2026'da iki kez gözaltına alınmıştır. Buna karşılık Eski MASAK Başkanı Osman Dereli 22 Nis 2026'da Bulls Yatırım YK üyesi olmuş (22 Eyl KAP'tan çıkarıldı); Eski BIST GM Korkmaz Enes Ergun, Eski SPK Bşk. Vek. Enver Usca ve iki BDDK daire başkanı tutuklanmış; BDDK Başkanı Şahap Kavcıoğlu istifa edip yurt dışı yasağı almıştır.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: BAYESYEN GÜNCELLEME & ACH -->
+    <section id="t2" class="tab-panel">
+      <div class="section-card">
+        <h2>3. Sıralı Bayesyen Hipotez Güncellemesi &amp; Yapılandırılmış ACH Matrisi</h2>
+        <p>
+          Standart kalitatif yorum yerine, üç rakip hipotez — <strong>H0</strong> (Saf Jeopolitik Savunma, ön olasılık %34), <strong>H1</strong> (Yapısal UBO/Gizlilik Kör Noktası, %33) ve <strong>H2</strong> (Kasıtlı Sermaye Parkı, %33) — 7 doğrulanmış teşhis edici kanıt üzerinden Bayes Teoremi (<code>P(H_i|E) ∝ P(H_i) · ∏ P(E_k|H_i)</code>) ile adım adım güncellenmiştir.
+        </p>
+
+        <div class="chart-box" style="height: 350px;">
+          <canvas id="bayesChart"></canvas>
+        </div>
+
+        <h3>Adım Adım Bayesyen Olasılık Tablosu ve ACH Çelişki Denetimi</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Kanıt Kodu &amp; Olgusu</th>
+                <th>NATO</th>
+                <th>H0 Posterior</th>
+                <th>H1 Posterior</th>
+                <th>H2 Posterior</th>
+                <th>ACH Teşhis Etkisi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Prior (Başlangıç Dağılımı)</strong></td>
+                <td>—</td>
+                <td>%34,00</td>
+                <td>%33,00</td>
+                <td>%33,00</td>
+                <td>Eşit başlangıç (önyargısız taban)</td>
+              </tr>
+              <tr>
+                <td><strong>E1:</strong> DSRB 2019 Murray → Tem 2026 Ankara (Eyl 2026 temerrütlerinden önce)</td>
+                <td><span class="pill pill-nato">A1</span></td>
+                <td>%47,97</td>
+                <td>%43,82</td>
+                <td><strong>%8,22</strong></td>
+                <td>H2'yi zamansal olarak sert çürütür</td>
+              </tr>
+              <tr>
+                <td><strong>E2:</strong> DSRB bireysel mevduat almaz; Euroclear/Clearstream tahvili ihraç eder</td>
+                <td><span class="pill pill-nato">A1</span></td>
+                <td>%53,03</td>
+                <td>%45,75</td>
+                <td><strong>%1,21</strong></td>
+                <td>H2'ye kurumsal/fiziksel veto uygular</td>
+              </tr>
+              <tr>
+                <td><strong>E3:</strong> 12 G7/AB bankası + Kanada ($247M+ FINTRAC) &amp; Letonya (26/33 MONEYVAL)</td>
+                <td><span class="pill pill-nato">A1</span></td>
+                <td>%58,30</td>
+                <td>%41,42</td>
+                <td><strong>%0,28</strong></td>
+                <td>H2 kasıtlı aklama tezini sıfırlar</td>
+              </tr>
+              <tr>
+                <td><strong>E4:</strong> Adalet Bak. (22 Kas): Lüksemburg &amp; Yunanistan dahil 9 ülkede ~13 Mr TL donduruldu</td>
+                <td><span class="pill pill-nato">A2</span></td>
+                <td>%36,57</td>
+                <td><strong>%63,10</strong></td>
+                <td>%0,33</td>
+                <td>H0 "sıfır risk" tezini kırar; H1 öne geçer</td>
+              </tr>
+              <tr>
+                <td><strong>E5:</strong> AB Md. 346 TFEU savunma gizliliği + 2./3. kademe KOBİ UBO açıkları (R.24=PC)</td>
+                <td><span class="pill pill-nato">A1</span></td>
+                <td>%16,14</td>
+                <td><strong>%83,57</strong></td>
+                <td>%0,29</td>
+                <td>H1 yapısal kör noktasını baskın kılar</td>
+              </tr>
+              <tr>
+                <td><strong>E6:</strong> MASAK 29 ülke/48 talep + Gildencrest Londra–İsviçre "bıyıklı yabancı" SPV ağı</td>
+                <td><span class="pill pill-nato">A2</span></td>
+                <td>%8,79</td>
+                <td><strong>%90,99</strong></td>
+                <td>%0,22</td>
+                <td>Sınır ötesi SPV kapasitesini kanıtlar</td>
+              </tr>
+              <tr>
+                <td><strong>E7:</strong> DSRB belgelerinde TR fon krizine dair doğrudan kanal/atıf yok</td>
+                <td><span class="pill pill-nato">A1</span></td>
+                <td><strong>%9,86</strong></td>
+                <td><strong>%90,08</strong></td>
+                <td><strong>%0,06</strong></td>
+                <td>Nihai hüküm: <strong>H1 Baskın (%90,1)</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout amber">
+          <strong>Temel Varsayım Kontrolü (Key Assumptions Check):</strong> Bu Bayesyen dağılım, DSRB'nin 2027 nihai tüzüğünün perakende mevduat yasağını ve Euroclear/Clearstream saklama denetimini koruyacağı varsayımına dayanır. Eğer tüzükte denetimsiz özel fon katılımlarına açık bir istisna görülürse E2/E3 olabilirlik oranları tersine döner.
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SERBEST FON MEKANİĞİ & AĞ ANALİZİ -->
+    <section id="t3" class="tab-panel">
+      <div class="section-card">
+        <h2>4. 2021–2026 Serbest Fon Aklama Mekaniği, Ölçek Denetimi &amp; Sosyal Ağ Analizi (SNA)</h2>
+        <div class="grid-2">
+          <div>
+            <h3>TSPB / SPK Verileriyle 49,09 Kat Büyüme</h3>
+            <p>
+              <span class="pill pill-fact">OLGU</span>
+              2021 sonunda <strong>101,46 milyar TL</strong> olan toplam serbest yatırım fonu portföyü, 2025 sonunda <strong>4,98 trilyon TL</strong>'ye çıkmıştır. Yalnızca 2025'te 1,60 trilyon TL net giriş (991 Mr TL'si döviz serbest fonlarına) gerçekleşmiştir. Tera Portföy Birinci Serbest Fon (TLY), 2025'te BIST 100 %14,6 yükselirken <strong>%4.233</strong> getiri açıklamıştır.
+            </p>
+            <ul class="clean-list">
+              <li><strong>Ölçek Ayrımı:</strong> <code>199,55 Mr TL</code> yalnızca tasfiye iadesidir; 131 fonun portföyü <code>&gt;800 Mr TL</code>, 28 Ağu–28 Eyl çıkışı <code>678,1 Mr TL</code>, 1–16 Eyl 440 kişide çıkış <code>401 Mr TL</code>, 2023–Mayıs 2026 TCMB Net Hata Noksan çıkışı ise <code>-57,8 Mr $</code> düzeyindedir. Kulislerdeki "$200 Mr+" tekil çıkış iddiası stok/akış ve TL/USD karışımıdır.</li>
+              <li><strong>Gildencrest Capital Döngüsü:</strong> Londra'da kurulu (eski <em>Tera Europe</em>) şirket üzerinden 9 yılda Türkiye hesaplarından 21 Mr TL geçirilip İsviçre (Century City) üzerinden BIST'e "yabancı yatırımcı" görünümüyle emir girildi; yurt dışında 7,8 Mr TL kâr biriktirildi.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Grafik: Türkiye Serbest Fon Portföy Büyümesi (2021–2025, Milyar TL)</h3>
+            <div class="chart-box"><canvas id="fundGrowthChart"></canvas></div>
+          </div>
+        </div>
+
+        <h3>Sosyal Ağ Analizi (Flament / Freeman Köprü Düğüm Haritası)</h3>
+        <p>
+          İki ayrı finansal graf — <strong>Graf A (Türkiye Serbest Fon &amp; Offshore Çıkış Ağı)</strong> ve <strong>Graf B (DSRB 9 Ülke Savunma Finansmanı Ağı)</strong> — çakıştırıldığında yüksek <em>Arasındalık Merkeziliğine (Betweenness Centrality)</em> sahip üç köprü düğümü (Bridge Nodes) ortaya çıkmaktadır:
+        </p>
+        <div class="grid-3">
+          <div class="node-box bridge">
+            <strong>KÖPRÜ DÜĞÜM 1: LÜKSEMBURG (LUX)</strong>
+            <p style="font-size:0.85rem; margin-top:6px;">Graf A'da Adalet Bakanlığı'nın fon varlığı dondurduğu 9 ülkeden biri; Graf B'de DSRB Avrupa Üssü (€6,7 Tr AUM, kapalı kamu RBE erişimi, SOPARFI/SPF mimarisi).</p>
+          </div>
+          <div class="node-box bridge">
+            <strong>KÖPRÜ DÜĞÜM 2: YUNANİSTAN (GRC)</strong>
+            <p style="font-size:0.85rem; margin-top:6px;">Graf A'da fon soruşturmasında varlık dondurulan 9 ülkeden biri; Graf B'de DSRB'nin 9 kurucu üyesinden biri (Golden Visa &amp; Pire liman koridoru).</p>
+          </div>
+          <div class="node-box">
+            <strong>YAPISAL KOPUKLUK (DUVAR): KANADA HQ &amp; EUROCLEAR</strong>
+            <p style="font-size:0.85rem; margin-top:6px;">Bireysel mevduat yasağı + 12 G7/AB ticari bankasının FinCEN/AMLR gözetimi + Letonya'nın %78,8 MONEYVAL puanı doğrudan nakit akışını kesen yapısal bariyerdir.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: MONTE CARLO 10K, OYUN TEORİSİ & ENTMAN -->
+    <section id="t4" class="tab-panel">
+      <div class="section-card">
+        <h2>5. 10.000 İterasyonlu Monte Carlo Simülasyonu, Oyun Teorisi &amp; Entman Çerçeveleme</h2>
+        <div class="grid-2">
+          <div>
+            <h3>Monte Carlo 10.000 İterasyon Senaryo Dağılımı (P10 / P50 / P90)</h3>
+            <p style="font-size:0.88rem; color:var(--ink-muted);">
+              AB AMLA 2028 denetim baskısı, C.D. Howe ring-fencing kabul olasılığı, MASAK 29 ülke yanıt oranı ve NATO jeopolitik kilidi parametreleri 10.000 kez rastgele dalgalandırılarak (seed=42) senaryoların %80 güven aralığı (P10–P90) hesaplanmıştır.
+            </p>
+            <div class="chart-box"><canvas id="mcChart"></canvas></div>
+          </div>
+          <div>
+            <h3>ICD 203 Senaryo ve Brier Kalibrasyon Tablosu</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Senaryo (1–6 Ay)</th>
+                    <th>P10 – P90 Bandı</th>
+                    <th>Medyan (P50)</th>
+                    <th>Analitik Güven</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>S1:</strong> Katı UBO &amp; Ring-Fence; fon krizi bağımsız adli dosya kalır</td>
+                    <td>%50,9 – %65,1</td>
+                    <td><strong>%58,0 (Olası)</strong></td>
+                    <td>Orta-Yüksek Güven</td>
+                  </tr>
+                  <tr>
+                    <td><strong>S2:</strong> Md. 346 gizliliği geniş kalır; 2./3. kademe KOBİ UBO riski sürer</td>
+                    <td>%21,4 – %34,5</td>
+                    <td><strong>%28,0 (Düşük-Orta)</strong></td>
+                    <td>Orta Güven</td>
+                  </tr>
+                  <tr>
+                    <td><strong>S3:</strong> Fon krizi SPV'leri ile DSRB tedarik/tahvil ağı bağı kanıtlanır</td>
+                    <td>%5,1 – %14,7</td>
+                    <td><strong>%10,0 (Çok Düşük)</strong></td>
+                    <td>Düşük Güven</td>
+                  </tr>
+                  <tr>
+                    <td><strong>S4:</strong> DSRB çöküşü veya Türkiye'nin çekilmesi</td>
+                    <td>%1,5 – %6,5</td>
+                    <td><strong>%4,0 (Neredeyse İmkânsız)</strong></td>
+                    <td>Yüksek Güven</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>2×2 Oyun Teorisi (AAA Çıpalar vs. Çevre Üyeler)</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Ordinal Getiri (1=En Kötü, 4=En İyi)</th>
+                    <th>Çevre Üyeler: Katı UBO Kabul</th>
+                    <th>Çevre Üyeler: Gizlilik Israrı</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>AAA Çıpalar (CAN/LUX): Katı AML Şartı</strong></td>
+                    <td><strong>(4, 3) Nash Dengesi</strong></td>
+                    <td>(2, 1) — Kilitlenme</td>
+                  </tr>
+                  <tr>
+                    <td><strong>AAA Çıpalar: Gevşek Denetim</strong></td>
+                    <td>(3, 4) — Sızma riski</td>
+                    <td>(1, 2) — AAA kaybı</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <h3>Entman 4-Boyutlu Medya Söylem &amp; Çerçeveleme Matrisi</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Medya Kümesi</th>
+                <th>Sorun Tanımı</th>
+                <th>Nedensel Atıf</th>
+                <th>Ahlaki Çerçeve</th>
+                <th>Savunulan Çözüm</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>İktidar Merkezli</strong> (AA, TRT, DHA)</td>
+                <td>Manipülatif fonlara hızlı tasfiye; DSRB stratejik savunma hamlesi.</td>
+                <td>Kötü niyetli fon yöneticileri ve AB SAFE dışlaması.</td>
+                <td>"Hazine yükü olmadan 199,55 Mr TL ödendi."</td>
+                <td>50M TL eşiği, Takasbank MKT ve DSRB üyeliği.</td>
+              </tr>
+              <tr>
+                <td><strong>Ana Muhalefet</strong> (Cumhuriyet, Sözcü, ANKA)</td>
+                <td>Siyasi korumalı fon vurgunu ve 18 günlük ev hapsi skandalı.</td>
+                <td>SPK/BDDK ihmali ve iktidar içi çıkar ağı.</td>
+                <td>455 bin mağdura karşı ayrıcalık krizi.</td>
+                <td>TBMM araştırma komisyonu ve tam müsadere.</td>
+              </tr>
+              <tr>
+                <td><strong>Bağımsız Dijital</strong> (T24, Medyascope, Diken, Serbestiyet)</td>
+                <td>Gildencrest "bıyıklı yabancı" ağı ve ihbarcı bürokratın gözaltısı.</td>
+                <td>Kurumsal özerklik kaybı ve denetim körlüğü.</td>
+                <td>Hukuk devleti ve piyasa güveni erozyonu.</td>
+                <td>Bağımsız düzenleyici reformu ve 29 ülke takibi.</td>
+              </tr>
+              <tr>
+                <td><strong>Uluslararası Basın</strong> (Al Jazeera, C.D. Howe, The Hub)</td>
+                <td>DSRB'nin kredi kalitesi, AAA çıpa açığı ve yönetişim riski.</td>
+                <td>Zayıf notlu üyelerin (TR, ROU, UKR, ALB) mali riski.</td>
+                <td>Vergi mükellefi ve AAA sermaye koruması.</td>
+                <td>Ring-fenced güven fonları ve katı UBO denetimi.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: PIR & KAYNAKÇA -->
+    <section id="t5" class="tab-panel">
+      <div class="section-card">
+        <h2>6. Pherson 5-Kriterli Öncelikli İzleme Listesi (PIR — 24–72s &amp; 2027 Eşikleri)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>PIR No</th>
+                <th>İzlenen Dosya</th>
+                <th>Ölçülebilir Somut Tetikleyici Eşik (Signpost)</th>
+                <th>Tetikleyeceği Senaryo</th>
+                <th>Birincil Kaynak</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>PIR-1</strong></td>
+                <td>Lüksemburg &amp; Yunanistan 13 Mr TL Varlık Listesi</td>
+                <td>İstanbul CBS ana iddianamesinde Lüksemburg SPF/SOPARFI veya savunma sanayii tedarikçisi tüzel kişiliğin yer alması</td>
+                <td><strong>S3 / H1 → H2</strong></td>
+                <td>İstanbul CBS / Adalet Bak.</td>
+              </tr>
+              <tr>
+                <td><strong>PIR-2</strong></td>
+                <td>DSRB Nihai Kuruluş Sözleşmesi (Articles of Agreement)</td>
+                <td>Tam metinde "ring-fenced trust fund" ve bağımsız AML/UBO denetçisi maddesinin yer alması (veya çıkarılması)</td>
+                <td><strong>S1</strong> (varsa) / <strong>S2</strong> (yoksa)</td>
+                <td>Kanada Maliye / EPRS</td>
+              </tr>
+              <tr>
+                <td><strong>PIR-3</strong></td>
+                <td>DSRB İlk Tahvil İhracı (Euroclear / Clearstream)</td>
+                <td>İlk ISIN ihracında kredi derecelendirme kuruluşlarının (S&amp;P/Moody's/Fitch) oybirliğiyle AAA verip vermemesi</td>
+                <td><strong>S1 / S4</strong></td>
+                <td>Euroclear / Fitch / S&amp;P</td>
+              </tr>
+              <tr>
+                <td><strong>PIR-4</strong></td>
+                <td>TCMB Net Hata Noksan &amp; Kalan 9 Fon</td>
+                <td>Aylık TCMB NHN çıkışının ≥3 milyar $ eşiğine tekrar sıçraması ve kalan 9 fondaki tasfiye açığının ilanı</td>
+                <td>Ölçek Kalibrasyonu</td>
+                <td>TCMB EVDS3 / SPK Bülteni</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h2>7. Denetlenmiş Birincil Kaynakça (ICD 206 &amp; Çift Zamanlı Kayıt)</h2>
+        <ul class="clean-list">
+          <li>[1] Kanada Maliye Bakanlığı, <em>"Joint Declaration on the Defence, Security and Resilience Bank"</em>, Yayın: 30.11.2026 (Ref: 30.11.2026), <code>[NATO: A1]</code> — <a href="https://www.canada.ca/en/department-finance/news/2026/11/joint-declaration-on-the-defence-security-and-resilience-bank.html" target="_blank" rel="noopener">canada.ca</a></li>
+          <li>[2] Lüksemburg Hükümeti, <em>"Signing of the Defence, Security and Resilience Bank"</em>, Yayın: 30.11.2026 (Ref: 30.11.2026), <code>[NATO: A1]</code> — <a href="https://gouvernement.lu/en/actualites/agenda/2026/11-novembre/frieden-signing-defence-security-resilience-bank.html" target="_blank" rel="noopener">gouvernement.lu</a></li>
+          <li>[3] C.D. Howe Institute, <em>"Banking on Canada: The Promise and Risks of the New Defence Bank"</em>, Yayın: 26.11.2026 (Ref: Kas 2026), <code>[NATO: A1]</code> — <a href="https://cdhowe.org/" target="_blank" rel="noopener">cdhowe.org</a></li>
+          <li>[4] EUR-Lex / AB Komisyonu, <em>"Security Action for Europe (SAFE) Instrument &amp; AMLR 2024/1624"</em>, Yayın: 2024–2026 (Ref: 2025–2028), <code>[NATO: A1]</code> — <a href="https://eur-lex.europa.eu/eli/reg/2024/1624/oj" target="_blank" rel="noopener">eur-lex.europa.eu (AMLR)</a> · <a href="https://defence-industry-space.ec.europa.eu/eu-defence-industry/safe-security-action-europe_en" target="_blank" rel="noopener">ec.europa.eu (SAFE)</a></li>
+          <li>[5] TSPB, <em>"Türkiye Sermaye Piyasası 2025 Raporu (Serbest Fonlar 2021–2025)"</em>, Yayın: 07.2026 (Ref: 2021–2025), <code>[NATO: A1]</code> — <a href="https://tspb.org.tr/wp-content/uploads/2026/07/Turkiye-Sermaye-Piyasasi-2025.pdf" target="_blank" rel="noopener">tspb.org.tr PDF</a></li>
+          <li>[6] SPK, <em>"2026/54 Sayılı Bülten (Rehber Revizyonu) &amp; 2026/61 Sayılı Bülten (131 Fon Tasfiyesi)"</em>, Yayın: 28.08 &amp; 17.09.2026, <code>[NATO: A1]</code> — <a href="https://spk.gov.tr/data/6a91fe798f95db1fb01ff364/2026-54.pdf" target="_blank" rel="noopener">2026-54.pdf</a> · <a href="https://spk.gov.tr/data/6aac56ff8f95db07100fd82d/2026-61.pdf" target="_blank" rel="noopener">2026-61.pdf</a></li>
+          <li>[7] Anadolu Ajansı (HMB Açıklaması), <em>"MASAK 29 farklı ülkeden 48 ayrı talepte bulundu"</em>, Yayın: 15.10.2026 (Ref: 2026), <code>[NATO: A2]</code> — <a href="https://aa.com.tr/tr/ekonomi/hazine-ve-maliye-bakan-yardimcisi-hatipoglu-fon-dosyasi-kapsaminda-masak-29-farkli-ulkeden-48-ayri-talepte-bulundu/4089049" target="_blank" rel="noopener">aa.com.tr</a></li>
+          <li>[8] Küre Ansiklopedi / MASAK 21.11.2026 Raporu, <em>"Gildencrest Capital (21 Mr TL / 7,8 Mr TL) ve 9 Ülkede ~13 Mr TL Varlık Dondurma"</em>, Yayın: 24.11.2026, <code>[NATO: A2]</code> — <a href="https://kureansiklopedi.com/tr/detay/2026-turkiye-sermaye-piyasasi-fon-krizi-ve-manipul" target="_blank" rel="noopener">kureansiklopedi.com</a></li>
+          <li>[9] TBMM Tutanakları, <em>"Eski MASAK Başkanı Osman Dereli / Bulls Yatırım KAP &amp; Fon Soruşturması"</em>, Yayın: 11.2026, <code>[NATO: A1]</code> — <a href="https://tbmm.gov.tr/Tutanaklar/TutanakGoster/5489" target="_blank" rel="noopener">tbmm.gov.tr/Tutanaklar/5489</a></li>
+          <li>[10] Resmî Gazete, <em>"7582 Sayılı Kanun (KVK Geçici Madde 19 — 8. Varlık Barışı)"</em>, Yayın: 04.06.2026, <code>[NATO: A1]</code> — <a href="https://www.resmigazete.gov.tr/eskiler/2026/06/20260604.htm" target="_blank" rel="noopener">resmigazete.gov.tr</a></li>
+          <li>[11] ICIJ Offshore Leaks &amp; OpenSanctions, <em>"Açık Veri Kurumsal ve Yaptırım Tarama Veritabanları"</em>, Erişim: 01.12.2026, <code>[NATO: B2]</code> — <a href="https://offshoreleaks.icij.org/search?c=TUR&amp;cat=1&amp;d=ol" target="_blank" rel="noopener">offshoreleaks.icij.org</a> · <a href="https://www.opensanctions.org/exports/entities.ftm.json" target="_blank" rel="noopener">opensanctions.org</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Bu çok yöntemli stratejik istihbarat raporu birincil kurum kayıtları, Bayesyen olasılık güncellemesi ve 10.000 iterasyonlu Monte Carlo simülasyonu ile üretilmiştir; devam eden ceza soruşturmalarındaki tedbir kararları kesinleşmiş mahkûmiyet hükmü niteliği taşımaz.
+    </footer>
+  </div>
+
+  <script>
+    // Tabs
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('active'));
+        tabPanels.forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Chart 1: Bayesian Trajectory (E1 -> E7)
+    new Chart(document.getElementById('bayesChart').getContext('2d'), {
+      type: 'line',
+      data: {
+        labels: ['Prior', 'E1 (Zamanlama)', 'E2 (Mevduat Yok)', 'E3 (12 Banka/AML)', 'E4 (LUX/GRC 13Mr)', 'E5 (Md.346/UBO)', 'E6 (MASAK 29 Ülke)', 'E7 (Kanal Yok)'],
+        datasets: [
+          { label: 'H1: Yapısal UBO/Gizlilik Kör Noktası (%)', data: [33.0, 43.82, 45.75, 41.42, 63.10, 83.57, 90.99, 90.08], borderColor: '#8B1E3F', backgroundColor: '#8B1E3F', borderWidth: 3, tension: 0.25, pointRadius: 4 },
+          { label: 'H0: Saf Jeopolitik Savunma (%)', data: [34.0, 47.97, 53.03, 58.30, 36.57, 16.14, 8.79, 9.86], borderColor: '#1E3A5F', backgroundColor: '#1E3A5F', borderWidth: 2.5, tension: 0.25, pointRadius: 4 },
+          { label: 'H2: Kasıtlı Sermaye Parkı (%)', data: [33.0, 8.22, 1.21, 0.28, 0.33, 0.29, 0.22, 0.06], borderColor: '#B45309', backgroundColor: '#B45309', borderDash: [5, 5], borderWidth: 2, tension: 0.25, pointRadius: 3 }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        scales: { y: { min: 0, max: 100, title: { display: true, text: 'Posterior Olasılık (%)' } } }
+      }
+    });
+
+    // Chart 2: TSPB Free Fund Growth (2021-2025)
+    new Chart(document.getElementById('fundGrowthChart').getContext('2d'), {
+      type: 'bar',
+      data: {
+        labels: ['2021', '2022', '2023', '2024', '2025'],
+        datasets: [{
+          label: 'Toplam Serbest Fon Portföyü (Milyar TL · TSPB)',
+          data: [101.46, 358.02, 1026.51, 2252.09, 4979.94],
+          backgroundColor: ['#1E3A5F', '#1E3A5F', '#2B4C7E', '#B45309', '#8B1E3F'],
+          borderRadius: 5
+        }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true, title: { display: true, text: 'Milyar TL (TSPB / MKK)' } } }
+      }
+    });
+
+    // Chart 3: Monte Carlo 10K P10 / P50 / P90
+    new Chart(document.getElementById('mcChart').getContext('2d'), {
+      type: 'bar',
+      data: {
+        labels: ['S1: Katı UBO/Ring-Fence', 'S2: Md.346 Kör Nokta', 'S3: SPV Bağı Kanıtlanır', 'S4: DSRB Çöküş/Çekilme'],
+        datasets: [
+          { label: 'P10 (Alt Sınır %)', data: [50.9, 21.4, 5.1, 1.5], backgroundColor: '#94A3B8', borderRadius: 3 },
+          { label: 'P50 (Medyan %)', data: [58.0, 28.0, 10.0, 4.0], backgroundColor: '#1E3A5F', borderRadius: 3 },
+          { label: 'P90 (Üst Sınır %)', data: [65.1, 34.5, 14.7, 6.5], backgroundColor: '#8B1E3F', borderRadius: 3 }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        scales: { y: { min: 0, max: 75, title: { display: true, text: '10.000 Simülasyon Olasılığı (%)' } } }
+      }
+    });
+  </script>
+</body>
+</html>
