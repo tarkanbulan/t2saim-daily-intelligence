@@ -1,0 +1,2081 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DSRB (100 Mr €) × Türkiye Fon Krizi — İnteraktif OSINT & Adli Finans Paneli</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- D3.js v7 for Interactive Data Visualizations & Force Network Diagrams -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    // Configure Tailwind theme tokens for dark/light adaptive intelligence UI
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            intel: {
+              bg: '#090e1a',
+              surface: '#111827',
+              card: '#161f33',
+              border: '#24314d',
+              accent: '#38bdf8',
+              verified: '#10b981',
+              corroborated: '#3b82f6',
+              claim: '#f59e0b',
+              veto: '#ef4444',
+              gap: '#a855f7',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Minimal utility helpers for smooth transitions, scrollbars, and SVG typography */
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; }
+    .font-mono-num { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.35); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.6); }
+
+    /* D3 tooltip styling */
+    #d3-tooltip {
+      position: fixed;
+      pointer-events: none;
+      z-index: 60;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+
+    /* Animated pulse for primary hypothesis badge */
+    @keyframes subtlePulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.35); }
+      50% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+    }
+    .pulse-verified { animation: subtlePulse 2.6s infinite; }
+
+    /* Hide scrollbar for horizontal nav tabs on mobile */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+<!-- MOBILE_LIGHT_DARK_THEME_V1 -->
+<style id="report-theme-engine">
+  /* Mobile-first & Light/Dark Mandatory Theme Engine */
+  html { -webkit-text-size-adjust: 100%; }
+  body { transition: background-color 0.2s ease, color 0.2s ease; overflow-x: hidden; }
+  img, svg, canvas, video { max-width: 100%; }
+  table { max-width: 100%; }
+  .theme-toggle-fab {
+    position: fixed;
+    top: 14px;
+    right: 14px;
+    z-index: 9999;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 13px;
+    border-radius: 999px;
+    border: 1px solid rgba(30, 58, 95, 0.25);
+    background: rgba(255, 255, 255, 0.94);
+    color: #121417;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+    backdrop-filter: blur(8px);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .theme-toggle-fab:hover { transform: translateY(-1px); }
+  html[data-theme="dark"] .theme-toggle-fab {
+    background: rgba(24, 31, 39, 0.95);
+    color: #F1F5F9;
+    border-color: rgba(148, 163, 184, 0.35);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+  }
+
+  /* Dark Mode Token Overrides (works across both CSS-var and utility-styled reports) */
+  html[data-theme="dark"] {
+    --bg-paper: #0F1419 !important;
+    --bg-card: #161E27 !important;
+    --bg-subtle: #1D2733 !important;
+    --ink: #F1F5F9 !important;
+    --ink-muted: #94A3B8 !important;
+    --navy: #60A5FA !important;
+    --navy-light: #93C5FD !important;
+    --crimson: #FB7185 !important;
+    --crimson-soft: rgba(139, 30, 63, 0.24) !important;
+    --amber: #FBBF24 !important;
+    --amber-soft: rgba(180, 83, 9, 0.24) !important;
+    --emerald: #4ADE80 !important;
+    --emerald-soft: rgba(22, 101, 52, 0.26) !important;
+    --border: #2A3544 !important;
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.35) !important;
+    color-scheme: dark;
+  }
+  html[data-theme="dark"] body {
+    background-color: #0F1419 !important;
+    color: #F1F5F9 !important;
+  }
+  html[data-theme="dark"] .card,
+  html[data-theme="dark"] .section-card,
+  html[data-theme="dark"] .kpi-card,
+  html[data-theme="dark"] .hypo-card,
+  html[data-theme="dark"] .flow-node,
+  html[data-theme="dark"] .table-wrap,
+  html[data-theme="dark"] .bg-white,
+  html[data-theme="dark"] [class*="bg-[#fff"],
+  html[data-theme="dark"] [class*="bg-[#FFF"] {
+    background-color: #161E27 !important;
+    border-color: #2A3544 !important;
+    color: #F1F5F9 !important;
+  }
+  html[data-theme="dark"] .tab-nav {
+    background: rgba(15, 20, 25, 0.95) !important;
+    border-color: #2A3544 !important;
+  }
+  html[data-theme="dark"] .tab-btn {
+    background: #161E27 !important;
+    color: #CBD5E1 !important;
+    border-color: #2A3544 !important;
+  }
+  html[data-theme="dark"] .tab-btn.active {
+    background: #1E3A5F !important;
+    color: #FFFFFF !important;
+    border-color: #3B82F6 !important;
+  }
+  html[data-theme="dark"] th {
+    background: #1E3A5F !important;
+    color: #F8FAFC !important;
+  }
+  html[data-theme="dark"] td {
+    border-color: #2A3544 !important;
+    color: #E2E8F0 !important;
+  }
+  html[data-theme="dark"] tr:hover td {
+    background: #1D2733 !important;
+  }
+  html[data-theme="dark"] h1,
+  html[data-theme="dark"] h2,
+  html[data-theme="dark"] h3,
+  html[data-theme="dark"] h4,
+  html[data-theme="dark"] strong {
+    color: #F8FAFC !important;
+  }
+  html[data-theme="dark"] p,
+  html[data-theme="dark"] li,
+  html[data-theme="dark"] span {
+    color: inherit;
+  }
+  html[data-theme="dark"] .callout,
+  html[data-theme="dark"] .node-box,
+  html[data-theme="dark"] .bg-slate-50,
+  html[data-theme="dark"] .bg-stone-50,
+  html[data-theme="dark"] .bg-gray-50 {
+    background-color: #1D2733 !important;
+    border-color: #334155 !important;
+    color: #E2E8F0 !important;
+  }
+  html[data-theme="dark"] input,
+  html[data-theme="dark"] select {
+    background-color: #161E27 !important;
+    color: #F1F5F9 !important;
+    border-color: #334155 !important;
+  }
+  html[data-theme="dark"] a {
+    color: #60A5FA !important;
+  }
+  html[data-theme="dark"] code {
+    background-color: #1D2733 !important;
+    color: #93C5FD !important;
+    padding: 1px 4px;
+    border-radius: 3px;
+  }
+
+  /* Mobile Ergonomics */
+  @media (max-width: 640px) {
+    body { font-size: 15px; }
+    .container, main { padding-left: 14px !important; padding-right: 14px !important; }
+    .tab-nav { overflow-x: auto; flex-wrap: nowrap !important; -webkit-overflow-scrolling: touch; padding-bottom: 10px; }
+    .tab-btn { white-space: nowrap; flex-shrink: 0; padding: 9px 13px; font-size: 0.84rem; }
+    .theme-toggle-fab { top: 10px; right: 10px; padding: 7px 11px; font-size: 12px; }
+    table { font-size: 0.8rem !important; }
+    th, td { padding: 8px 9px !important; }
+  }
+</style>
+<script>
+  (function () {
+    var KEY = 'special_report_theme';
+    function applyTheme(t) {
+      document.documentElement.setAttribute('data-theme', t);
+      var btn = document.getElementById('reportThemeBtn');
+      if (btn) btn.innerHTML = t === 'dark' ? '☀️ Açık' : '🌙 Koyu';
+    }
+    var saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) {}
+    var initial = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    applyTheme(initial);
+    window.addEventListener('DOMContentLoaded', function () {
+      if (document.getElementById('reportThemeBtn')) return;
+      var btn = document.createElement('button');
+      btn.id = 'reportThemeBtn';
+      btn.type = 'button';
+      btn.className = 'theme-toggle-fab';
+      btn.setAttribute('aria-label', 'Açık / Koyu Tema Değiştir');
+      btn.innerHTML = (document.documentElement.getAttribute('data-theme') === 'dark') ? '☀️ Açık' : '🌙 Koyu';
+      btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        try { localStorage.setItem(KEY, next); } catch (e) {}
+      });
+      document.body.appendChild(btn);
+    });
+  })();
+</script>
+
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-intel-bg dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-sky-500/30">
+
+  <!-- Global D3 Floating Tooltip -->
+  <div id="d3-tooltip" class="max-w-xs rounded-xl border border-slate-300/80 dark:border-slate-700 bg-white/95 dark:bg-slate-900/95 px-3.5 py-2.5 text-xs shadow-2xl backdrop-blur-md"></div>
+
+  <!-- Toast Notification Banner (No alert() used) -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300">
+    <div class="flex items-center gap-2.5 rounded-xl border border-emerald-500/40 bg-slate-900/95 px-4 py-3 text-sm font-medium text-emerald-300 shadow-2xl backdrop-blur-md">
+      <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+      <span id="toast-msg">Kopyalandı</span>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- STICKY HEADER & NAVIGATION                                            -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 border-b border-slate-200 dark:border-intel-border bg-white/85 dark:bg-intel-bg/85 backdrop-blur-xl">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex h-16 items-center justify-between gap-3">
+        <!-- Brand / Report Identifier -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 text-white shadow-lg shadow-sky-500/20">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>
+            </svg>
+          </div>
+          <div class="truncate">
+            <div class="flex items-center gap-2">
+              <span class="font-bold tracking-tight text-sm sm:text-base truncate">DSRB × TÜRKİYE FON KRİZİ</span>
+              <span class="hidden sm:inline-flex items-center rounded-full bg-sky-500/15 px-2 py-0.5 text-[10px] font-mono font-semibold text-sky-600 dark:text-sky-400 border border-sky-500/30">Çok Katmanlı Analiz • DÖNGÜ 1</span>
+            </div>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Adli Finans İstihbaratı &amp; OSINT Analizi • 1 Aralık 2026</p>
+          </div>
+        </div>
+
+        <!-- Header Actions -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="btn-copy-summary" class="hidden md:inline-flex items-center gap-1.5 rounded-xl border border-slate-200 dark:border-intel-border bg-slate-100 dark:bg-intel-card px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-800 transition">
+            <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+            Özeti Kopyala
+          </button>
+          <button id="btn-theme-toggle" aria-label="Tema Değiştir" class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 dark:border-intel-border bg-slate-100 dark:bg-intel-card text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-800 transition">
+            <!-- Sun Icon (shown in dark mode) -->
+            <svg id="icon-sun" class="h-4 w-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+            <!-- Moon Icon (shown in light mode) -->
+            <svg id="icon-moon" class="h-4 w-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Interactive Section Tabs -->
+      <nav aria-label="Bölümler" class="flex items-center gap-1 overflow-x-auto no-scrollbar pb-2.5 pt-0.5 text-xs sm:text-sm font-medium">
+        <a href="#sec-overview" class="nav-pill shrink-0 rounded-lg px-3 py-1.5 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/80 transition">1. Özet &amp; Karar</a>
+        <a href="#sec-ach" class="nav-pill shrink-0 rounded-lg px-3 py-1.5 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/80 transition">2. ACH Hipotez Matrisi</a>
+        <a href="#sec-timeline" class="nav-pill shrink-0 rounded-lg px-3 py-1.5 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/80 transition">3. Çift Kulvar Zaman Çizelgesi</a>
+        <a href="#sec-scale" class="nav-pill shrink-0 rounded-lg px-3 py-1.5 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/80 transition">4. Ölçek &amp; Tutarlılık Denetimi Grafikleri</a>
+        <a href="#sec-network" class="nav-pill shrink-0 rounded-lg px-3 py-1.5 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/80 transition">5. Aktör Ağ Haritası (Aktör Ağı Analizi)</a>
+        <a href="#sec-channels" class="nav-pill shrink-0 rounded-lg px-3 py-1.5 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/80 transition">6. 4 Kanal &amp; Bilgi Boşlukları</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 1: EXECUTIVE VERDICT & EPISTEMIC KPI OVERVIEW                 -->
+    <!-- ===================================================================== -->
+    <section id="sec-overview" class="scroll-mt-32 space-y-6">
+      <!-- Hero Verdict Banner -->
+      <div class="relative overflow-hidden rounded-3xl border border-slate-200 dark:border-intel-border bg-white dark:bg-gradient-to-br dark:from-intel-surface dark:via-intel-card dark:to-slate-900 p-6 sm:p-8 shadow-xl">
+        <div class="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-sky-500/10 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-24 left-1/3 h-64 w-64 rounded-full bg-emerald-500/10 blur-3xl"></div>
+
+        <div class="relative flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
+          <div class="space-y-4 max-w-3xl">
+            <div class="flex flex-wrap items-center gap-2 text-[11px] font-mono font-semibold">
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-2.5 py-1 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30">
+                <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span> [VERIFIED]
+              </span>
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-blue-500/15 px-2.5 py-1 text-blue-700 dark:text-blue-400 border border-blue-500/30">
+                [CORROBORATED_OSINT]
+              </span>
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 px-2.5 py-1 text-amber-700 dark:text-amber-400 border border-amber-500/30">
+                [CLAIM / RUMOR]
+              </span>
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-purple-500/15 px-2.5 py-1 text-purple-700 dark:text-purple-400 border border-purple-500/30">
+                [DATA_GAP / VERİ YOK]
+              </span>
+            </div>
+
+            <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight">
+              Doğrudan Nedensellik <span class="text-rose-500">Yok</span>; Ancak Lüksemburg &amp; Savunma KOBİ Ekseninde <span class="text-emerald-500 dark:text-emerald-400">Yapısal Kör Nokta</span> Doğrulandı
+            </h1>
+
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+              30 Kasım 2026'da Lüksemburg'da 9 ülke tarafından imzalanan <strong>100 milyar € yetkili sermayeli DSRB</strong> ile Türkiye'deki Eylül 2026 yatırım fonu krizi arasında ortak aktör, sermaye aktarımı veya zaman nedenselliği tespit edilmemiştir. <strong>H2 (Sermaye Parkı)</strong> hipotezi fiziksel ve zamansal veto ile elenirken, <strong>H1 (Yapısal Kör Nokta / İstenmeyen Çakışma)</strong> sıfır yanlışlama cezasıyla birincil çalışma hipotezi konumuna yerleşmiştir.
+            </p>
+          </div>
+
+          <!-- Compact ACH Scorecard Widget -->
+          <div class="w-full lg:w-80 shrink-0 rounded-2xl border border-slate-200 dark:border-slate-700/70 bg-slate-50/90 dark:bg-slate-900/70 p-4 space-y-3">
+            <div class="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <span>Heuer ACH Sıralaması</span>
+              <span class="font-mono text-[10px]">Düşük Ceza = Güçlü</span>
+            </div>
+
+            <!-- H1 -->
+            <div class="rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-3 pulse-verified">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-sm text-emerald-700 dark:text-emerald-300">H1 — Yapısal Kör Nokta</span>
+                <span class="rounded-md bg-emerald-500 px-2 py-0.5 text-[10px] font-bold text-white">BİRİNCİL</span>
+              </div>
+              <div class="mt-1.5 flex items-center justify-between text-xs font-mono-num">
+                <span class="text-emerald-700 dark:text-emerald-400">Ceza: <strong>0</strong></span>
+                <span class="text-slate-600 dark:text-slate-300">Destek: <strong>+21</strong></span>
+              </div>
+            </div>
+
+            <!-- H0 -->
+            <div class="rounded-xl border border-sky-500/30 bg-sky-500/5 p-3">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-sm text-sky-700 dark:text-sky-300">H0 — Saf Savunma</span>
+                <span class="rounded-md bg-sky-500/20 px-2 py-0.5 text-[10px] font-bold text-sky-700 dark:text-sky-300">EKSİK</span>
+              </div>
+              <div class="mt-1.5 flex items-center justify-between text-xs font-mono-num">
+                <span class="text-amber-600 dark:text-amber-400">Ceza: <strong>6</strong> (5 tutarsız)</span>
+                <span class="text-slate-600 dark:text-slate-300">Destek: <strong>+14</strong></span>
+              </div>
+            </div>
+
+            <!-- H2 -->
+            <div class="rounded-xl border border-rose-500/35 bg-rose-500/10 p-3">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-sm text-rose-700 dark:text-rose-300">H2 — Sermaye Parkı</span>
+                <span class="rounded-md bg-rose-600 px-2 py-0.5 text-[10px] font-bold text-white">VETO</span>
+              </div>
+              <div class="mt-1.5 flex items-center justify-between text-xs font-mono-num">
+                <span class="text-rose-600 dark:text-rose-400">Ceza: <strong>17</strong> (Sert Veto)</span>
+                <span class="text-slate-600 dark:text-slate-300">Destek: <strong>+4</strong></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Key Forensic KPI Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- KPI 1 -->
+        <div class="rounded-2xl border border-slate-200 dark:border-intel-border bg-white dark:bg-intel-card p-5 shadow-sm hover:border-sky-500/50 transition">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">DSRB İlk Peşin Taahhüt</span>
+            <span class="rounded-md bg-blue-500/15 px-1.5 py-0.5 text-[10px] font-mono text-blue-600 dark:text-blue-400">CORROBORATED</span>
+          </div>
+          <div class="mt-3 flex items-baseline gap-2">
+            <span class="text-2xl sm:text-3xl font-extrabold font-mono-num text-sky-600 dark:text-sky-400">~4 Mr €</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">(~4,35 Mr $)</span>
+          </div>
+          <p class="mt-2 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+            100 Mr € yetkili tavanın yalnızca <strong>%4'ü</strong>. Bireysel mevduat almaz; operasyon hedefi en erken <strong>2027</strong>.
+          </p>
+        </div>
+
+        <!-- KPI 2 -->
+        <div class="rounded-2xl border border-slate-200 dark:border-intel-border bg-white dark:bg-intel-card p-5 shadow-sm hover:border-amber-500/50 transition">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">131 Tasfiye Fonu &amp; Mağdur</span>
+            <span class="rounded-md bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-mono text-emerald-600 dark:text-emerald-400">VERIFIED</span>
+          </div>
+          <div class="mt-3 flex items-baseline gap-2">
+            <span class="text-2xl sm:text-3xl font-extrabold font-mono-num text-amber-600 dark:text-amber-400">~18,3 Mr $</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">(~800-891 Mr TL)</span>
+          </div>
+          <p class="mt-2 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+            <strong>455.758</strong> tekil yatırımcı; <strong>371.021</strong>'i (161 Mr TL ödeme ile) net anaparasını geri aldı.
+          </p>
+        </div>
+
+        <!-- KPI 3 -->
+        <div class="rounded-2xl border border-slate-200 dark:border-intel-border bg-white dark:bg-intel-card p-5 shadow-sm hover:border-emerald-500/50 transition">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Doğrudan Yurt Dışı Çıkış</span>
+            <span class="rounded-md bg-blue-500/15 px-1.5 py-0.5 text-[10px] font-mono text-blue-600 dark:text-blue-400">CORROBORATED</span>
+          </div>
+          <div class="mt-3 flex items-baseline gap-2">
+            <span class="text-2xl sm:text-3xl font-extrabold font-mono-num text-emerald-600 dark:text-emerald-400">164 Mn $</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">(8,3 Mr TL MASAK)</span>
+          </div>
+          <p class="mt-2 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+            9 ülkede dondurulan varlık: <strong>~257 Mn $</strong> (13 Mr TL). "200 Mr $" söylentisinden <strong>1.219×</strong> daha küçük.
+          </p>
+        </div>
+
+        <!-- KPI 4 -->
+        <div class="rounded-2xl border border-slate-200 dark:border-intel-border bg-white dark:bg-intel-card p-5 shadow-sm hover:border-rose-500/50 transition">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Eyl 2026 Yabancı Fon Satışı</span>
+            <span class="rounded-md bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-mono text-emerald-600 dark:text-emerald-400">VERIFIED</span>
+          </div>
+          <div class="mt-3 flex items-baseline gap-2">
+            <span class="text-2xl sm:text-3xl font-extrabold font-mono-num text-rose-600 dark:text-rose-400">-5,81 Mr $</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">(TCMB BoP)</span>
+          </div>
+          <p class="mt-2 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+            Tek ayda yabancı fon satışı. Gerçek yabancı / "bıyıklı yabancı" ayrımı <strong>[DATA_GAP]</strong>.
+          </p>
+        </div>
+      </div>
+
+      <!-- 9 Founding Countries Strip -->
+      <div class="rounded-2xl border border-slate-200 dark:border-intel-border bg-white dark:bg-intel-card p-4 sm:p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+          <h2 class="text-sm font-bold flex items-center gap-2">
+            <span class="h-2 w-2 rounded-full bg-sky-500"></span>
+            DSRB Kurucu 9 Ülke (30 Kasım 2026 — Lüksemburg İmzası)
+          </h2>
+          <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400">G7'den yalnızca Kanada katıldı; Almanya, Fransa, İngiltere dışarıda</span>
+        </div>
+        <div class="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-2 text-center">
+          <div class="rounded-xl border border-sky-500/30 bg-sky-500/10 p-2.5"><div class="text-xs font-bold">Kanada</div><div class="text-[10px] text-sky-600 dark:text-sky-400 font-mono">Genel Merkez</div></div>
+          <div class="rounded-xl border border-sky-500/30 bg-sky-500/10 p-2.5"><div class="text-xs font-bold">Lüksemburg</div><div class="text-[10px] text-sky-600 dark:text-sky-400 font-mono">400 Mn € (80 peşin)</div></div>
+          <div class="rounded-xl border border-amber-500/40 bg-amber-500/10 p-2.5"><div class="text-xs font-bold">Türkiye</div><div class="text-[10px] text-amber-600 dark:text-amber-400 font-mono">Pay: VERİ YOK</div></div>
+          <div class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-2.5"><div class="text-xs font-bold">Belçika</div><div class="text-[10px] text-slate-500 dark:text-slate-400 font-mono">~250 Mn €*</div></div>
+          <div class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-2.5"><div class="text-xs font-bold">Yunanistan</div><div class="text-[10px] text-slate-500 dark:text-slate-400 font-mono">121 Mn €</div></div>
+          <div class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-2.5"><div class="text-xs font-bold">Romanya</div><div class="text-[10px] text-slate-500 dark:text-slate-400 font-mono">Bölge Ofisi</div></div>
+          <div class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-2.5"><div class="text-xs font-bold">Letonya</div><div class="text-[10px] text-slate-500 dark:text-slate-400 font-mono">Kurucu Üye</div></div>
+          <div class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-2.5"><div class="text-xs font-bold">Arnavutluk</div><div class="text-[10px] text-slate-500 dark:text-slate-400 font-mono">Kurucu Üye</div></div>
+          <div class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-2.5"><div class="text-xs font-bold">Ukrayna</div><div class="text-[10px] text-slate-500 dark:text-slate-400 font-mono">Kurucu Üye</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 2: INTERACTIVE ACH MATRIX & EVIDENCE EXPLORER                 -->
+    <!-- ===================================================================== -->
+    <section id="sec-ach" class="scroll-mt-32 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-mono font-semibold uppercase tracking-widest text-sky-600 dark:text-sky-400">A5 — Rakip Hipotezler Analizi (Heuer ACH)</span>
+          <h2 class="mt-1 text-2xl sm:text-3xl font-bold tracking-tight">14 Birincil Kanıt Bloğu &amp; Hipotez Skorlaması</h2>
+          <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Herhangi bir kanıt satırına tıklayarak adli kaynağını ve hipotezler üzerindeki etkisini inceleyin.</p>
+        </div>
+
+        <!-- Epistemic Filter Buttons -->
+        <div class="flex flex-wrap gap-1.5" id="ach-filters">
+          <button data-filter="ALL" class="ach-filter-btn active rounded-xl bg-sky-600 px-3 py-1.5 text-xs font-semibold text-white transition">Tümü (14)</button>
+          <button data-filter="VERIFIED" class="ach-filter-btn rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-intel-card px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:border-emerald-500 transition">Yalnızca [VERIFIED]</button>
+          <button data-filter="H2_REFUTE" class="ach-filter-btn rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-intel-card px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:border-rose-500 transition">H2'yi Çürütenler</button>
+          <button data-filter="H0_REFUTE" class="ach-filter-btn rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-intel-card px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:border-amber-500 transition">H0'ı Zayıflatanlar (H1)</button>
+        </div>
+      </div>
+
+      <!-- D3 ACH Score Chart + Detail Inspector -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- D3 Diverging Score Chart -->
+        <div class="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-intel-border bg-white dark:bg-intel-card p-5 flex flex-col justify-between">
+          <div>
+            <h3 class="text-sm font-bold mb-1">ACH Yanlışlama Cezası vs. Destek Puanı</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Kural: <span class="font-mono">I = 1 ceza</span>, <span class="font-mono">II = 2 ceza</span>, <span class="font-mono">VETO = 5 ceza</span> | <span class="font-mono">C = +1</span>, <span class="font-mono">CC = +2</span> destek.</p>
+            <div id="chart-ach-scores" class="w-full h-64"></div>
+          </div>
+          <div class="mt-4 rounded-xl bg-slate-100 dark:bg-slate-900/80 p-3.5 text-xs text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800">
+            <strong class="text-emerald-600 dark:text-emerald-400">Analitik Sonuç:</strong> Heuer metodolojisinde en yüksek destek değil, <strong>en düşük yanlışlama cezası</strong> belirleyicidir. H1 (0 ceza), tüm jeopolitik ve adli kanıtlarla çelişmeden örtüşen tek hipotezdir.
+          </div>
+        </div>
+
+        <!-- Selected Evidence Forensic Inspector -->
+        <div class="lg:col-span-7 rounded-2xl border border-slate-200 dark:border-intel-border bg-white dark:bg-intel-card p-5 flex flex-col justify-between">
+          <div id="evidence-inspector" class="space-y-4">
+            <!-- Dynamically populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Evidence Matrix Table -->
+      <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-intel-border bg-white dark:bg-intel-card shadow-sm">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs sm:text-sm border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-intel-border bg-slate-50 dark:bg-slate-900/60 text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <th class="py-3.5 px-4 font-semibold">Kod &amp; Tarih</th>
+                <th class="py-3.5 px-4 font-semibold">Kanıt Özeti &amp; Kaynak</th>
+                <th class="py-3.5 px-3 font-semibold text-center">Etiket</th>
+                <th class="py-3.5 px-3 font-semibold text-center">H0</th>
+                <th class="py-3.5 px-3 font-semibold text-center">H1</th>
+                <th class="py-3.5 px-3 font-semibold text-center">H2</th>
+              </tr>
+            </thead>
+            <tbody id="ach-table-body" class="divide-y divide-slate-200 dark:divide-slate-800/80">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 3: DUAL-TRACK SYNCHRONIZED TIMELINE (Zamansal-Mekânsal Denetim VETO)                -->
+    <!-- ===================================================================== -->
+    <section id="sec-timeline" class="scroll-mt-32 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-mono font-semibold uppercase tracking-widest text-sky-600 dark:text-sky-400">Bölüm B — Zamansal-Mekânsal Denetim Zamansal ve Fiziksel Gerçeklik Veto Katmanı</span>
+          <h2 class="mt-1 text-2xl sm:text-3xl font-bold tracking-tight">Çift Kulvarlı Senkronize Zaman Çizelgesi (2019–2027)</h2>
+          <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">DSRB kurumsal takvimi (üst kulvar) ile Türkiye fon/e-para krizini (alt kulvar) gün/ay bazında karşılaştırın. Olaylara tıklayarak adli detayı görün.</p>
+        </div>
+
+        <div class="flex flex-wrap gap-2 text-xs">
+          <span class="inline-flex items-center gap-1.5 rounded-lg bg-sky-500/15 px-2.5 py-1 text-sky-700 dark:text-sky-300 font-medium"><span class="h-2.5 w-2.5 rounded-full bg-sky-500"></span> DSRB Jeopolitik Süreci</span>
+          <span class="inline-flex items-center gap-1.5 rounded-lg bg-rose-500/15 px-2.5 py-1 text-rose-700 dark:text-rose-300 font-medium"><span class="h-2.5 w-2.5 rounded-full bg-rose-500"></span> TR Fon &amp; E-Para Krizi</span>
+          <span class="inline-flex items-center gap-1.5 rounded-lg bg-amber-500/15 px-2.5 py-1 text-amber-700 dark:text-amber-300 font-medium"><span class="h-2.5 w-2.5 rounded-full bg-amber-500"></span> Kritik Çakışma / Veto</span>
+        </div>
+      </div>
+
+      <!-- Critical Time-Delta Callouts -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="rounded-2xl border border-sky-500/30 bg-sky-500/5 p-4">
+          <div class="text-xs font-mono font-bold text-sky-600 dark:text-sky-400">ZAMANSAL ÖNCELİK TESTİ</div>
+          <div class="mt-1 text-lg font-extrabold">46 / 64 / 66 Gün Önce</div>
+          <p class="mt-1 text-xs text-slate-600 dark:text-slate-300">Türkiye'nin DSRB katılım kararı (13 Tem), SPK Rehberi'nden 46, temerrütten 64 ve 131 fon tasfiyesinden 66 gün <strong>önce</strong> alındı.</p>
+        </div>
+        <div class="rounded-2xl border border-amber-500/30 bg-amber-500/5 p-4">
+          <div class="text-xs font-mono font-bold text-amber-600 dark:text-amber-400">13 TEMMUZ ÇAKIŞMA ANALİZİ</div>
+          <div class="mt-1 text-lg font-extrabold">İdari Tesadüf (Nedensellik Yok)</div>
+          <p class="mt-1 text-xs text-slate-600 dark:text-slate-300">Aynı gün Param'a TMSF kayyımı atanması, 30 Nisan izin durdurma ve mahkeme yürütmeyi durdurma iptali sürecinin sonucudur.</p>
+        </div>
+        <div class="rounded-2xl border border-rose-500/30 bg-rose-500/5 p-4">
+          <div class="text-xs font-mono font-bold text-rose-600 dark:text-rose-400">FİZİKSEL İMKÂN VETOSU</div>
+          <div class="mt-1 text-lg font-extrabold">2027 Öncesi Operasyon Yok</div>
+          <p class="mt-1 text-xs text-slate-600 dark:text-slate-300">Kuruluş Anlaşması henüz parlamentolardan geçmedi; banka faaliyette değil ve bireysel mevduat kabul etmiyor.</p>
+        </div>
+      </div>
+
+      <!-- Interactive SVG Dual-Track Timeline Container -->
+      <div class="rounded-2xl border border-slate-200 dark:border-intel-border bg-white dark:bg-intel-card p-4 sm:p-6 shadow-sm">
+        <div class="overflow-x-auto pb-2">
+          <div id="timeline-svg-wrap" class="min-w-[820px] w-full"></div>
+        </div>
+
+        <!-- Selected Timeline Event Card -->
+        <div id="timeline-detail" class="mt-4 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-900/75 p-4 transition-all">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 4: SCALE & CONSISTENCY AUDIT (Tutarlılık Denetimi + MACRO CHARTS)             -->
+    <!-- ===================================================================== -->
+    <section id="sec-scale" class="scroll-mt-32 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-mono font-semibold uppercase tracking-widest text-sky-600 dark:text-sky-400">Bölüm D — Tutarlılık Denetimi Ölçek, Tutarlılık ve Abartı Denetimi</span>
+          <h2 class="mt-1 text-2xl sm:text-3xl font-bold tracking-tight">"200 Milyar $" İddiası vs. Makroekonomik Gerçeklik</h2>
+          <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Stok (kâğıt değer kaybı) ile akım (nakit yurt dışı çıkış) arasındaki kategori hatasını lineer ve logaritmik ölçekte kıyaslayın.</p>
+        </div>
+
+        <!-- Linear / Log Scale Toggle -->
+        <div class="inline-flex rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-intel-card p-1 text-xs font-semibold">
+          <button id="btn-scale-linear" class="rounded-lg bg-sky-600 px-3 py-1.5 text-white transition">Lineer Ölçek</button>
+          <button id="btn-scale-log" class="rounded-lg px-3 py-1.5 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Logaritmik Ölçek</button>
+        </div>
+      </div>
+
+      <!-- Main Scale Comparison D3 Chart -->
+      <div class="rounded-2xl border border-slate-200 dark:border-intel-border bg-white dark:bg-intel-card p-5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h3 class="text-sm font-bold">Milyar Dolar ($) Bazında İddia vs. Doğrulanmış Büyüklükler</h3>
+          <div class="flex flex-wrap gap-3 text-[11px]">
+            <span class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-sm bg-rose-500"></span> Söylenti / Kâğıt Kayıp</span>
+            <span class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-sm bg-sky-500"></span> DSRB Sermaye</span>
+            <span class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-sm bg-amber-500"></span> Fon &amp; TCMB Verisi</span>
+            <span class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-sm bg-emerald-500"></span> Adli / MASAK Tespit</span>
+          </div>
+        </div>
+        <div id="chart-scale-comparison" class="w-full h-[380px]"></div>
+      </div>
+
+      <!-- Secondary Macro Charts Row: TCMB NHN + Investor Recovery Donut -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- TCMB Net Errors & Omissions Bar Chart -->
+        <div class="lg:col-span-7 rounded-2xl border border-slate-200 dark:border-intel-border bg-white dark:bg-intel-card p-5 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+            <div>
+              <h3 class="text-sm font-bold">TCMB Revize Net Hata ve Noksan (NHN) — 2021–2026 (Mr $)</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">13 Ağu 2026 SWIFT revizyonu sonrası. 2021–Eyl 2026 kümülatif: <strong class="text-emerald-500">+5,12 Mr $</strong> | 2024–Eyl 2026: <strong class="text-rose-500">-24,28 Mr $</strong></p>
+            </div>
+            <span class="rounded-md bg-emerald-500/15 px-2 py-0.5 text-[10px] font-mono text-emerald-600 dark:text-emerald-400 self-start">VERIFIED</span>
+          </div>
+          <div id="chart-nhn" class="w-full h-64"></div>
+        </div>
+
+        <!-- 455.758 Investors Recovery Donut Chart -->
+        <div class="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-intel-border bg-white dark:bg-intel-card p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <h3 class="text-sm font-bold">455.758 Yatırımcı Ödeme Durumu</h3>
+              <span class="rounded-md bg-emerald-500/15 px-2 py-0.5 text-[10px] font-mono text-emerald-600 dark:text-emerald-400">15 KAS 2026</span>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mb-2">"400 bin mağdur" kulisi abartı değil, aksine 455.758 gerçek tekil yatırımcının %12,2 altındaydı.</p>
+          </div>
+          <div id="chart-investors" class="w-full h-52 flex items-center justify-center"></div>
+          <div class="grid grid-cols-2 gap-2 mt-2 text-xs">
+            <div class="rounded-xl bg-emerald-500/10 border border-emerald-500/30 p-2.5">
+              <div class="text-[11px] text-emerald-700 dark:text-emerald-400 font-semibold">Net Anaparası Ödenen</div>
+              <div class="text-base font-extrabold font-mono-num">371.021</div>
+              <div class="text-[10px] text-slate-500">%81,4 (161 Mr TL ödeme)</div>
+            </div>
+            <div class="rounded-xl bg-amber-500/10 border border-amber-500/30 p-2.5">
+              <div class="text-[11px] text-amber-700 dark:text-amber-400 font-semibold">Kalan Bakiye Alacaklısı</div>
+              <div class="text-base font-extrabold font-mono-num">~84.737</div>
+              <div class="text-[10px] text-slate-500">%18,6 (Büyük bakiyeler)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Tutarlılık Denetimi Claim vs Reality Audit Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="rounded-2xl border border-slate-200 dark:border-intel-border bg-white dark:bg-intel-card p-5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-mono font-bold text-rose-500">ABARTI: 1.219× (MASAK) / 778× (Dondurulan)</span>
+            <span class="rounded-md bg-amber-500/15 px-2 py-0.5 text-[10px] font-mono text-amber-600 dark:text-amber-400">STOK-AKIM HATASI</span>
+          </div>
+          <h4 class="font-bold text-sm">"200 Milyar $ Fon Vurgunu / Sermaye Çıkışı"</h4>
+          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+            BIST piyasa değeri Ağu–Eki 2026'da <strong>173,5 Mr $</strong> (Nisan'dan beri Bloomberg ~200 Mr $) <em>kâğıt değeri</em> kaybetti. Yalnızca 4 Tera şirketi 1 yılda 9 Mr TL'den 620 Mr TL'ye şişmişti. Bu sönme yurt dışına nakit kaçış değildir.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 dark:border-intel-border bg-white dark:bg-intel-card p-5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-mono font-bold text-rose-500">ABARTI: 48,3× (Virman) / 9,0× (Kripto)</span>
+            <span class="rounded-md bg-amber-500/15 px-2 py-0.5 text-[10px] font-mono text-amber-600 dark:text-amber-400">BRÜT / NET YANILGISI</span>
+          </div>
+          <h4 class="font-bold text-sm">"440 Kişi 401 Mr TL Kaçırdı &amp; 8 Mr $ Kripto Çıkışı"</h4>
+          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+            401 Mr TL'nin <strong>306 Mr TL'si fon içi tekrar eden işlem</strong>, yalnızca <strong>8,3 Mr TL'si</strong> doğrudan yurt dışı transferdir. TCMB'ye göre Ocak 2021–Ağu 2026 <em>tüm Türkiye</em> net kripto alımı 3,203 Mr $ (2026 ilk 8 ay: 888 Mn $).
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 dark:border-intel-border bg-white dark:bg-intel-card p-5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-mono font-bold text-emerald-500">GERÇEĞE YAKIN (%12,2 EKSİK TAHMİN)</span>
+            <span class="rounded-md bg-emerald-500/15 px-2 py-0.5 text-[10px] font-mono text-emerald-600 dark:text-emerald-400">DOĞRULANDI</span>
+          </div>
+          <h4 class="font-bold text-sm">"400 Bin Mağdur" Kulis İddiası</h4>
+          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+            SPK'nın 23 Eylül tespiti <strong>455.758 tekil yatırımcı</strong> olduğunu doğruladı. Ancak 7596 s.K. ödemeleriyle 371.021 kişi anaparasını aldığı için kalıcı alacaklı sayısı ~85 bin bandına daraldı.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 dark:border-intel-border bg-white dark:bg-intel-card p-5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-mono font-bold text-sky-500">İÇ SİSTEMDE KALMA ORANI: %83</span>
+            <span class="rounded-md bg-sky-500/15 px-2 py-0.5 text-[10px] font-mono text-sky-600 dark:text-sky-400">TCMB 43. FİR</span>
+          </div>
+          <h4 class="font-bold text-sm">"Fonlardan Çıkan Trilyonlar Yurt Dışına / DSRB'ye Aktı"</h4>
+          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+            Tasfiye dışı fonlardan çıkan <strong>1,2 trilyon TL</strong>'nin yaklaşık <strong>1 trilyon TL'si yurt içi TL mevduata</strong> geçti. Bankaların tasfiye fonlarına doğrudan riski yalnızca 1,3 Mr TL (%0,002).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 5: INTERACTIVE ACTOR & VEHICLE NETWORK GRAPH (Aktör Ağı Analizi - D3.JS)    -->
+    <!-- ===================================================================== -->
+    <section id="sec-network" class="scroll-mt-32 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-mono font-semibold uppercase tracking-widest text-sky-600 dark:text-sky-400">Bölüm C — Aktör Ağı Analizi Aktör Ağı ve İlişki Haritalama</span>
+          <h2 class="mt-1 text-2xl sm:text-3xl font-bold tracking-tight">İnteraktif Aktör, Araç ve Yargı Yetkisi Ağ Haritası</h2>
+          <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Düğümleri sürükleyin veya tıklayın. Doğrudan aktör bağı <strong>olmadığını</strong> (kırmızı kesikli bariyer) ancak Lüksemburg finans altyapısı ve Savunma KOBİ eksenindeki <strong>H1 kesişim köprülerini</strong> görün.</p>
+        </div>
+
+        <!-- Network Cluster Filters -->
+        <div class="flex flex-wrap gap-1.5" id="net-filters">
+          <button data-group="ALL" class="net-filter-btn rounded-xl bg-sky-600 px-3 py-1.5 text-xs font-semibold text-white transition">Tüm Ağ</button>
+          <button data-group="DSRB" class="net-filter-btn rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-intel-card px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 transition">DSRB Kurucuları</button>
+          <button data-group="LUX" class="net-filter-btn rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-intel-card px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 transition">Lüksemburg / Offshore</button>
+          <button data-group="DEFENSE" class="net-filter-btn rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-intel-card px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 transition">Savunma KOBİ Kesişimi</button>
+          <button data-group="CRISIS" class="net-filter-btn rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-intel-card px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 transition">Fon &amp; E-Para Şüphelileri</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- D3 Interactive Network Canvas -->
+        <div class="lg:col-span-8 relative rounded-2xl border border-slate-200 dark:border-intel-border bg-white dark:bg-[#0c1324] overflow-hidden shadow-lg">
+          <!-- Legend overlay -->
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 px-4 py-2.5 text-[11px] bg-slate-50/90 dark:bg-slate-900/70">
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-sky-500"></span> DSRB Egemen Ağı</span>
+              <span class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-rose-500"></span> TR Fon / E-Para Krizi</span>
+              <span class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-purple-500"></span> Lüksemburg / AML Risk Yüzeyi</span>
+              <span class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-amber-500"></span> Savunma Tedarik Kesişimi</span>
+            </div>
+            <button id="btn-reset-network" class="rounded-lg border border-slate-300 dark:border-slate-700 px-2 py-0.5 text-[11px] font-medium hover:bg-slate-200 dark:hover:bg-slate-800 transition">Konumu Sıfırla</button>
+          </div>
+
+          <div id="network-graph" class="w-full h-[500px] cursor-grab active:cursor-grabbing"></div>
+
+          <!-- Bottom status strip inside graph -->
+          <div class="border-t border-slate-200 dark:border-slate-800 px-4 py-2 text-[11px] text-slate-500 dark:text-slate-400 flex items-center justify-between">
+            <span>İpucu: Düğümleri fare/parmakla sürükleyebilir, detay için tıklayabilirsiniz.</span>
+            <span class="font-mono text-rose-500 font-semibold">DSRB ↔ Şüpheliler: BAĞ BULUNAMADI</span>
+          </div>
+        </div>
+
+        <!-- Node Forensic Dossier Panel -->
+        <div class="lg:col-span-4 rounded-2xl border border-slate-200 dark:border-intel-border bg-white dark:bg-intel-card p-5 flex flex-col justify-between space-y-4">
+          <div id="node-dossier" class="space-y-4">
+            <!-- Populated dynamically -->
+          </div>
+          <div class="rounded-xl border border-rose-500/30 bg-rose-500/10 p-3.5 text-xs">
+            <div class="font-bold text-rose-600 dark:text-rose-400 flex items-center gap-1.5">
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/></svg>
+              Sıfır Doğrudan Aktör Kesişimi
+            </div>
+            <p class="mt-1 text-slate-700 dark:text-slate-300 leading-relaxed">
+              Fon krizi şüphelileri (Tezmen, Turhan, Yarız, Sayan Kaya, Altınbaş vb.) ile DSRB kurucuları (Murray, Hudon, Champagne, Frieden, Roth, Taşkın) arasında <strong>hiçbir ortak yönetim kurulu, SPV veya sermaye bağı</strong> saptanmamıştır.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 6: 4 INDIRECT CHANNELS & DATA GAPS (ADLİ KANIT GATE)             -->
+    <!-- ===================================================================== -->
+    <section id="sec-channels" class="scroll-mt-32 space-y-8">
+      <div>
+        <span class="text-xs font-mono font-semibold uppercase tracking-widest text-sky-600 dark:text-sky-400">Teknik İmkân Testi &amp; Adli Kanıt Doğruluk Kapısı</span>
+        <h2 class="mt-1 text-2xl sm:text-3xl font-bold tracking-tight">4 Dolaylı Kanalın Adli Risk Analizi</h2>
+        <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Bireysel nakdin DSRB'ye doğrudan yatması fiziksel olarak reddedildiği için, yalnızca teknik olarak mümkün 4 kanal test edilmiştir.</p>
+      </div>
+
+      <!-- 4 Channels Interactive Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5" id="channels-container">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- 7 Data Gaps / Cycle 2 OSINT Targets -->
+      <div class="rounded-2xl border border-purple-500/30 bg-white dark:bg-intel-card p-6 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-purple-500/15 px-2.5 py-0.5 text-[10px] font-mono font-bold text-purple-600 dark:text-purple-400 border border-purple-500/30">ADLİ KANIT KAPISI • [DATA_GAP / VERİ YOK]</span>
+            <h3 class="mt-1.5 text-xl font-bold">7 Doğrulanamayan Bilgi Boşluğu &amp; Döngü 2 Tarama Hedefleri</h3>
+          </div>
+          <span class="text-xs text-slate-500 dark:text-slate-400">Sorguyu kopyalamak için kartlara tıklayın</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="gaps-container">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-16 border-t border-slate-200 dark:border-intel-border bg-white dark:bg-intel-surface py-8">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+      <div>
+        <strong>Çok Katmanlı İstihbarat Protokolü Standardı</strong> — Döngü 1 Raporu (1 Aralık 2026) • Epistemik Hijyen &amp; Adli Kanıt Kapısı Uyumlu
+      </div>
+      <div class="font-mono">
+        H1: 0 Ceza (+21) | H0: 6 Ceza (+14) | H2: 17 Ceza (VETO)
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION DATA & INTERACTIVE D3.JS ENGINE                           -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. STRUCTURED FORENSIC DATASET (100% Grounded in Report)
+      // =========================================================================
+      const ACH_SCORES = [
+        { id: 'H1', name: 'H1: Yapısal Kör Nokta', status: 'BİRİNCİL', penalty: 0, support: 21, inconsistent: 0, color: '#10b981' },
+        { id: 'H0', name: 'H0: Saf Savunma', status: 'EKSİK', penalty: 6, support: 14, inconsistent: 5, color: '#38bdf8' },
+        { id: 'H2', name: 'H2: Sermaye Parkı', status: 'VETO', penalty: 17, support: 4, inconsistent: 8, color: '#ef4444' }
+      ];
+
+      const EVIDENCE_LIST = [
+        {
+          code: 'E1', date: '2019 – 30 Kas 2026', tag: 'VERIFIED',
+          sources: 'EPRS BRI(2026)796994, Kanada Maliye Bakanlığı, C.D. Howe E-Brief 390',
+          h0: 'CC', h1: 'CC', h2: 'II',
+          title: 'DSRB’nin 7 Yıllık Çok Taraflı NATO Kökeni',
+          detail: 'DSRB, eski NATO İnovasyon Başkanı Rob Murray’in 2019 önerisine, 2024 Atlantic Council taslağına, 29 Nisan 2026 Montréal müzakerelerine ve 7–8 Temmuz 2026 Ankara NATO Zirvesi’ne dayanır. Türkiye fon krizinden yıllar önce başlamış çok taraflı müttefik sürecidir.'
+        },
+        {
+          code: 'E2', date: 'May 2025 – Kas 2026', tag: 'VERIFIED',
+          sources: 'AB Tüzüğü (EU) 2025/1106 (SAFE), Kanada Maliye, IISS, FNF',
+          h0: 'CC', h1: 'CC', h2: 'N',
+          title: 'AB SAFE Dışlaması & NATO %5 GSYH Hedefi',
+          detail: 'Türkiye’nin 150 milyar €’luk AB SAFE savunma kredilerinden (IISS ve FNF değerlendirmelerine göre Yunanistan ve Kıbrıs vetolarıyla) dışlanması ile NATO’nun 2035 %5 GSYH hedefi, Ankara için DSRB’yi AB-dışı zorunlu finansman kanalına dönüştürmüştür.'
+        },
+        {
+          code: 'E3', date: '30 Kas 2026', tag: 'VERIFIED',
+          sources: 'Kanada Maliye Bakanlığı (canada.ca), Lüksemburg Başbakanlık & Maliye (gouvernement.lu)',
+          h0: 'CC', h1: 'C', h2: 'VETO',
+          title: 'Fiziksel & Hukuki Veto: Mevduat Yok, 2027 Öncesi Faaliyet Yok',
+          detail: 'DSRB bireysel mevduat kabul etmez; yalnızca egemen devlet sermayesi ve kurumsal tahville çalışır. Kuruluş Anlaşması henüz ulusal meclislerden geçmemiştir ve operasyonlar en erken 2027 hedeflidir. 2025–2026 fon kaçışını absorbe etmesi fiziksel olarak imkânsızdır.'
+        },
+        {
+          code: 'E4', date: '26–30 Kas 2026', tag: 'CORROBORATED_OSINT',
+          sources: 'Reuters (Isabelle Hudon), C.D. Howe, Bloomberg, Paperjam, The Hub',
+          h0: 'C', h1: 'C', h2: 'I',
+          title: 'İlk Peşin Taahhütler Yalnızca ~4 Milyar € (Tavanın %4’ü)',
+          detail: '100 Mr € yetkili sermaye ve 20 Mr € ödenmiş hedefine karşın ilk peşin taahhütler yalnızca ~4 Mr € (~4,3–4,4 Mr $)’dır. G7’den yalnızca Kanada katılmış; Almanya, İngiltere ve Fransa dışarıda kalmıştır. Lüksemburg 400 Mn € (80 Mn € peşin), Yunanistan 121 Mn €, Belçika ~250 Mn € taahhüt etmiştir.'
+        },
+        {
+          code: 'E5', date: 'Ağu – Kas 2026', tag: 'VERIFIED',
+          sources: 'TCMB (13 Ağu & 13 Kas Revizyonları, 43. FİR), BDDK Ekim, Bakan Şimşek',
+          h0: 'C', h1: 'C', h2: 'II',
+          title: '"200 Milyar $" İddiasının Çöküşü & Gerçek Ölçek',
+          detail: '200 Mr $ iddiası BIST kâğıt değer erimesidir (Ağu–Eki: 173,5 Mr $). 131 fonun toplamı kriz anında ~800–891 Mr TL (~18,0–18,3 Mr $), MASAK doğrudan yurt dışı virman tespiti 8,3 Mr TL (~164 Mn $), tasfiye dışı fonlardan çıkan 1,2 Tn TL’nin ~1 Tn TL’si yurt içi TL mevduata geçmiştir.'
+        },
+        {
+          code: 'E6', date: '7 Tem – 30 Kas 2026', tag: 'VERIFIED',
+          sources: 'Letonya Cumhurbaşkanlığı, Kanada PMO, Reuters, Resmî Gazete 20 Eki, AA',
+          h0: 'CC', h1: 'C', h2: 'II',
+          title: 'Zamansal Öncelik: Katılım Kararı Krizden 66 Gün Önce',
+          detail: 'Türkiye’nin DSRB’ye katılım kararı (13 Tem), SPK Rehberi’nden (28 Ağu) 46 gün, fon temerrüdünden (15 Eyl) 64 gün ve tasfiye kararından (17 Eyl) 66 gün öncedir. 30 Kasım’da imzayı atan Bakan Yardımcısı Kutluhan Taşkın, kriz sonrası 20 Ekim’de atanmış planlama kökenli teknokrattır.'
+        },
+        {
+          code: 'E7', date: '17 Eyl – 30 Kas 2026', tag: 'VERIFIED',
+          sources: 'BDDK (Kararlar 11576–11580), 7596 s.K., RG 20 Eki, İstanbul CBS Bilançosu',
+          h0: 'C', h1: 'C', h2: 'II',
+          title: 'Kapsamlı Adli Operasyon & Düzenleyici Tasfiyesi',
+          detail: 'Kamu otoritesi şüphelileri koruyan bütüncül bir kalkan üretmek yerine 636–638 şüpheliye adli işlem yapmış, 131 kişiyi tutuklamış, 91 şirkete (TEHOL dâhil) ve 5 finans kuruluşuna TMSF atamış, SPK/KGK/BDDK üst yönetimini görevden almış ve 9 ülkede ~13 Mr TL varlık dondurmuştur.'
+        },
+        {
+          code: 'E8', date: '11–14 Ağu 2026 & 22 May 2025', tag: 'CORROBORATED_OSINT',
+          sources: 'Savcılık Dosyası (Sabah, Karar), Lüksemburg Mahkemesi 1MDB Kararı (Paperjam, RTL)',
+          h0: 'I', h1: 'CC', h2: 'C',
+          title: 'Pusula → Lüksemburg (Edmond de Rothschild) 2,931 Mr TL Virmanı',
+          detail: 'Pusula yöneticileri Muhammed Yarız ve Serdar Turhan, toplam 2,931 milyar TL (~60,7 Mn $) tutarında THYAO hissesini Lüksemburg merkezli Edmond de Rothschild (Europe) S.A.’ya aktarmıştır. Aynı banka Mayıs 2025’te 1MDB kara para aklama suçundan 25 Mn € müsaderesine mahkûm edilmiştir.'
+        },
+        {
+          code: 'E9', date: '21–25 Kas 2026 & 25 Mar 2025', tag: 'VERIFIED',
+          sources: 'Hollanda Merkez Bankası (DNB), LSE/AMLA Amicorp Kayıtları, Sarpyener İfadesi',
+          h0: 'I', h1: 'CC', h2: 'C',
+          title: 'Lüksemburg/İsviçre AMC Sertifika Kamuflajı & Amicorp Ağı',
+          detail: 'Tera yöneticisi Sarpyener, Lüksemburg ve İsviçre’deki AMC sertifikalarının BIST hisse akımlarını eurobond gibi kamufle ettiğini; Gildencrest (Londra) → Century City (İsviçre) ve DNB’den 530.450 € AML cezası almış Amicorp (Lüksemburg’da faal) ağının UBO’yu gizlediğini beyan etmiştir.'
+        },
+        {
+          code: 'E10', date: '3 Nis – 26 Kas 2026', tag: 'VERIFIED',
+          sources: 'KAP Bildirimleri (TEHOL, OZATD), AA (SSB İKA), MSB TBMM Yanıtı',
+          h0: 'I', h1: 'CC', h2: 'C',
+          title: 'Fon Krizi Aktörlerinin Türk Savunma Yüklenicilerine Girişi',
+          detail: 'Tera (TEHOL), SSB taahhütlü yüklenicisi Best Grup Savunma’nın (TOSUN, FEDAİ İKA) %70’ini 17,5 Mn $’a satın almıştır. Tera fonları (%26,4 pay) ve eski Bakan F. B. Sayan Kaya, SSB’nin Hisar Sınıfı OPV yüklenicisi Özata Denizcilik hisselerinde manipülasyon soruşturmasına konu olmuştur.'
+        },
+        {
+          code: 'E11', date: '2025 – Kas 2026', tag: 'VERIFIED',
+          sources: 'FATF (Kanada & Türkiye Eyl 2026), IMF (Lüksemburg Haz 2026), Clearstream, AMLA, TFEU 346, KPMG',
+          h0: 'II', h1: 'CC', h2: 'C',
+          title: 'DSRB Mimarisinde 6 Katmanlı Yapısal AML / UBO Kör Noktası',
+          detail: 'Kanada FATF R.24 (BO) = PC; Lüksemburg RBE kamuya kapalı; Clearstream omnibus hesaplarında nihai sahip üst kademede bilinmez; Frankfurt AMLA 2028 denetimi antlaşma bankasını kapsamaz; AB Md. 346 TFEU savunma gizliliği sürer; KPMG Kanada paravan şirket sızmasına karşı uyardı.'
+        },
+        {
+          code: 'E12', date: 'Eki 2025 – Eyl 2026', tag: 'CORROBORATED_OSINT',
+          sources: 'EPPO (Romanya/Belçika), Savcı C. Borcoman (Libertatea), NATO NSPA Dosyası',
+          h0: 'I', h1: 'CC', h2: 'N',
+          title: 'Çok Taraflı Savunma Tedarikinde Rüşvet/Fatura Şişirme Emsalleri',
+          detail: 'Lüksemburg merkezli NATO NSPA rüşvet soruşturması (Willason Defence Consultancy Sàrl, ARCA Defense/İsmail Terlemez, Elbit) ve EPPO’nun DSRB kurucusu Romanya’daki AB fonlu askeri alım incelemeleri, savunma alt yüklenici zincirindeki istismar riskini belgelemektedir.'
+        },
+        {
+          code: 'E13', date: 'Haz – Kas 2026', tag: 'VERIFIED',
+          sources: '7582 s.K. (KVK Geçici Md. 19, RG 33270 & Tebliğ 33300), TCMB Eyl 2026 BoP',
+          h0: 'C', h1: 'C', h2: 'I',
+          title: '7582 Varlık Barışı MASAK Kalkanı Değil; Ancak -5,81 Mr $ Fon Çıkışı Var',
+          detail: '2026 Varlık Barışı Md. 19/8 yalnızca vergi koruması sağlar; 5549 s.K. MASAK ve TCK 282 kara para kovuşturmasını engellemez. Öte yandan TCMB Eylül 2026’da yabancı yerleşiklerin 5,81 Mr $ yatırım fonu satışı kaydetmesi sınır ötesi fon geçirgenliğini teyit eder.'
+        },
+        {
+          code: 'E14', date: '1 Ara 2026', tag: 'VERIFIED',
+          sources: 'canada.ca, gouvernement.lu, bddk.org.tr, tbmm.gov.tr, kap.org.tr',
+          h0: 'CC', h1: 'C', h2: 'II',
+          title: 'Aktör Ağı Çapraz Taramasında Sıfır Doğrudan Bağ',
+          detail: 'Türkiye fon krizi ve e-para şüphelileri ile DSRB kurucu temsilcileri, müzakerecileri (Rob Murray, Isabelle Hudon, F.-P. Champagne, Luc Frieden, Gilles Roth, Kutluhan Taşkın) veya egemen sermaye taahhütleri arasında sıfır doğrulanmış ortaklık, SPV veya avukatlık bağı saptanmıştır.'
+        }
+      ];
+
+      const TIMELINE_EVENTS = [
+        // Top track: DSRB
+        { id: 't1', x: 0, track: 'top', date: '2019', title: 'Rob Murray "NATO Bankası" Önerisi', tag: 'VERIFIED', highlight: false,
+          desc: 'Eski NATO İnovasyon Başkanı Rob Murray, NATO Genel Sekreterliğine çok taraflı savunma finansmanı bankası önerisini sundu. 2024’te Atlantic Council taslağına dönüştü.' },
+        { id: 't2', x: 1, track: 'top', date: 'May 2025', title: 'AB SAFE (150 Mr €) & TR Dışlaması', tag: 'VERIFIED', highlight: false,
+          desc: 'AB Konsey Tüzüğü (EU) 2025/1106 ile 150 Mr €’luk SAFE kredisi yürürlüğe girdi. Türkiye’nin (Yunanistan/Kıbrıs vetolarıyla) kapsam dışı kalması Ankara’yı AB-dışı finansman arayışına itti.' },
+        { id: 't3', x: 3, track: 'top', date: '29 Nis 2026', title: 'Montréal Kurucu Müzakereleri', tag: 'VERIFIED', highlight: false,
+          desc: 'Kanada liderliğinde Montréal’de müttefik maliye yetkilileri DSRB tüzük ve sermaye mimarisini müzakere etti.' },
+        { id: 't4', x: 5, track: 'top', date: '7–8 Tem 2026', title: 'Ankara NATO Zirvesi (9 Ortak)', tag: 'VERIFIED', highlight: false,
+          desc: 'Kanada Başbakanı Mark Carney, Ankara NATO Zirvesi’nde Türkiye dâhil dokuz ülkeyi DSRB niyet ortağı olarak duyurdu.' },
+        { id: 't5', x: 6, track: 'top', date: '10 → 13 Tem', title: '72 Saatlik Ani Karar Değişikliği', tag: 'CORROBORATED_OSINT', highlight: true,
+          desc: '10 Temmuz’da "şu aşamada taahhüt yok" diyen Ankara, 13 Temmuz’da Ottawa’ya kurucu katılımını bildirdi. Bu karar SPK Rehberi’nden 46, tasfiyeden 66 gün öncedir. İç karar tutanağı [DATA_GAP].' },
+        { id: 't6', x: 11, track: 'top', date: '30 Kas 2026', title: 'Lüksemburg DSRB İmzası & İkili Diyalog', tag: 'VERIFIED', highlight: true,
+          desc: '9 ülke 100 Mr € tavanlı (~4 Mr € ilk taahhüt) DSRB Kuruluş Anlaşması’nı imzaladı. Aynı gün Bakan Yrd. Kutluhan Taşkın ile Lüksemburg arasında Yapısal Finans Diyalog Mutabakatı imzalandı.' },
+        { id: 't7', x: 12, track: 'top', date: '2027 (Hedef)', title: 'Parlamento Onayı & Faaliyet Başlangıcı', tag: 'VERIFIED', highlight: true,
+          desc: 'FİZİKSEL VETO: DSRB henüz faaliyette değil. Ulusal meclis onayları tamamlanmadan tahvil ihracı ve kredi garantisi 2027’den önce başlamayacak.' },
+
+        // Bottom track: Turkey Fund Crisis
+        { id: 'b1', x: 2, track: 'bottom', date: '3 Nis 2026', title: 'TEHOL → Best Grup Savunma (%70)', tag: 'VERIFIED', highlight: true,
+          desc: 'Fon krizinin merkezindeki Tera Yatırım Teknoloji Holding, SSB yüklenicisi Best Grup Savunma’nın %70’ini 17,5 Mn $’a satın aldı (Şubat 2026 ciro eşiği artışıyla RK onayı dışında kaldı).' },
+        { id: 'b2', x: 3.5, track: 'bottom', date: '30 Nis / 4 Haz', title: 'Param İzin Durdurma & 7582 Varlık Barışı', tag: 'VERIFIED', highlight: false,
+          desc: '30 Nisan’da Param’ın faaliyet izinleri durduruldu (14 Mayıs denetim kayyımı). 4 Haziran’da 7582 s.K. 8. Varlık Barışı yürürlüğe girdi (Md. 19/8 MASAK ve TCK 282’yi kapsamaz).' },
+        { id: 'b3', x: 6, track: 'bottom', date: '13 Tem 2026', title: 'Param’a TMSF Kayyımı (İdari Tesadüf)', tag: 'CORROBORATED_OSINT', highlight: true,
+          desc: 'Aynı gün DSRB katılımı ile Param’a TMSF kayyımı atanması çakıştı; ancak Param işlemi yürütmeyi durdurma kararının mahkemece kaldırılmasının hukuki sonucudur.' },
+        { id: 'b4', x: 7, track: 'bottom', date: '11–14 Ağu', title: 'Pusula → Lüksemburg 2,931 Mr TL Virman', tag: 'CORROBORATED_OSINT', highlight: true,
+          desc: 'Pusula yöneticileri Yarız ve Turhan, 2,931 Mr TL (~60,7 Mn $) THYAO hissesini 1MDB mahkûmu Lüksemburg bankası Edmond de Rothschild (Europe)’a aktardı.' },
+        { id: 'b5', x: 8, track: 'bottom', date: '28 Ağu 2026', title: 'SPK Rehberi (Tetikleyici Düzenleme)', tag: 'VERIFIED', highlight: false,
+          desc: 'SPK’nın düşük fiili dolaşımlı hisse manipülasyonlarını sınırlayan Yatırım Fonlarına İlişkin Rehberi yayımlandı. Serbest fon havuzu Temmuz 2026’da 6,21 Tn TL’ye ulaşmıştı.' },
+        { id: 'b6', x: 9, track: 'bottom', date: '15–17 Eyl', title: 'Temerrüt & 131 Fonun Tasfiyesi', tag: 'VERIFIED', highlight: true,
+          desc: '15 Eylül’de Pusula ve Tera temerrüde düştü. 17 Eylül’de SPK 131 fonu tasfiyeye aldı (455.758 tekil yatırımcı; ~800–891 Mr TL büyüklük). Eylül’de yabancı fon satışı -5,81 Mr $ oldu.' },
+        { id: 'b7', x: 10, track: 'bottom', date: '14–20 Eki / 24 Kas', title: 'TMSF El Koymaları, Görevden Almalar & Ev Hapsi', tag: 'VERIFIED', highlight: false,
+          desc: '14 Ekim’de TEHOL dâhil 91 şirkete TMSF atandı. 20 Ekim’de SPK/KGK yönetimi değişti, Kutluhan Taşkın atandı. 11 Kas Kavcıoğlu istifa; 24 Kas Sayan Kaya 18–19 gün tutukluluk sonrası ev hapsi.' }
+      ];
+
+      const SCALE_DATA = [
+        { label: 'Kulis İddiası: "200 Mr $ Çıkış"', value: 200, cat: 'rumor', note: '[CLAIM / RUMOR] Nakit çıkış değil, stok/akım kategori hatası.' },
+        { label: 'BIST Kâğıt Değer Erimesi (Ağu–Eki)', value: 173.5, cat: 'rumor', note: '[CORROBORATED] 479,2 Mr $ → 305,7 Mr $ kâğıt değer düşüşü (Nisan’dan beri ~200 Mr $).' },
+        { label: 'DSRB Yetkili Tavan Sermaye (~100 Mr €)', value: 108.0, cat: 'dsrb', note: '[VERIFIED] Nakit toplanmış para değil; gelecek üye katılımlarıyla ulaşılmak istenen tavan.' },
+        { label: '131 Tasfiye Fonu Büyüklüğü (Kriz Anı)', value: 18.3, cat: 'macro', note: '[CORROBORATED] ~800–891 Mr TL (~18,0–18,3 Mr $; toplam fon piyasasının %7,7’si).' },
+        { label: 'Net Yatırımcı Alacağı (Medya Tahmini)', value: 6.8, cat: 'macro', note: '[CORROBORATED] 345 Mr TL (161 Mr TL ödeme sonrası kalan bakiye ~3,6 Mr $).' },
+        { label: 'TCMB Eyl 2026 Yabancı Fon Satışı', value: 5.81, cat: 'macro', note: '[VERIFIED] Tek ayda yabancı yerleşik satışı (gerçek + "bıyıklı" yabancı ayrımı VERİ YOK).' },
+        { label: 'DSRB İlk Peşin Taahhüt (~4 Mr €)', value: 4.35, cat: 'dsrb', note: '[CORROBORATED] 9 ülkeden toplanan fiili ilk taahhüt (tavanın yalnızca %4’ü).' },
+        { label: 'TR Tüm Net Kripto Alımı (2021–Ağu 26)', value: 3.203, cat: 'macro', note: '[VERIFIED] TCMB 13 Kas revizyonu: 2026 ilk 8 ayı yalnızca 0,888 Mr $.' },
+        { label: '9 Ülkede Dondurulan Varlık (~13 Mr TL)', value: 0.257, cat: 'forensic', note: '[CORROBORATED] İstanbul CBS: İngiltere, İsviçre, Lüksemburg, Almanya, BAE vb.' },
+        { label: 'MASAK Doğrudan Yurt Dışı Virman', value: 0.164, cat: 'forensic', note: '[CORROBORATED] 8,3 Mr TL. 200 Mr $ söylentisinden 1.219 kat daha küçük.' }
+      ];
+
+      const NHN_DATA = [
+        { year: '2021', val: 1.6 },
+        { year: '2022', val: 23.2 },
+        { year: '2023', val: 4.6 },
+        { year: '2024', val: -7.8 },
+        { year: '2025', val: -6.1 },
+        { year: '2026 (Oca-Eyl)', val: -10.38 }
+      ];
+
+      const NETWORK_NODES = [
+        // DSRB Cluster (Group: DSRB)
+        { id: 'DSRB', label: 'DSRB (2027 Hedef)', group: 'DSRB', r: 28, role: 'Çok Taraflı Savunma Bankası (100 Mr € Tavan)',
+          details: '30 Kasım 2026’da Lüksemburg’da 9 ülkece imzalandı. Bireysel mevduat almaz. İlk peşin taahhüt ~4 Mr €. Genel merkez Kanada, Avrupa merkezi Lüksemburg.', tag: 'VERIFIED' },
+        { id: 'CAN', label: 'Kanada (Carney / Hudon)', group: 'DSRB', r: 19, role: 'Lider Kurucu & Genel Merkez',
+          details: 'G7’den tek katılımcı. Eylül 2026 FATF raporunda R.24 (Gerçek Faydalanıcı Şeffaflığı) konusunda "Kısmen Uyumlu" (PC) notu aldı.', tag: 'VERIFIED' },
+        { id: 'TR_GOV', label: 'TR Hazine (K. Taşkın)', group: 'DSRB', r: 19, role: 'Kurucu İmzacı (30 Kas 2026)',
+          details: 'Bakan Yardımcısı Kutluhan Taşkın (20 Eki 2026’da kriz sonrası atandı, DPT/SBB kökenli). Fon krizi şüphelileriyle sıfır bağ. Aynı gün Lüksemburg Mali Diyalog Mutabakatı’nı imzaladı.', tag: 'VERIFIED' },
+        { id: 'LUX_GOV', label: 'Lüksemburg (Frieden / Roth)', group: 'DSRB', r: 19, role: '400 Mn € Taahhüt & Avrupa Merkezi',
+          details: '80 Mn € peşin taahhüt. Avrupa’nın en büyük fon merkezi (>6,2–8 Tn €). RBE sicili kamuya kapalı (23 Oca 2025 Kanunu).', tag: 'VERIFIED' },
+        { id: 'MURRAY', label: 'Rob Murray (NATO 2019)', group: 'DSRB', r: 15, role: 'DSRB Fikir Mimarı',
+          details: 'Eski NATO İnovasyon Başkanı; bankayı 2019’da önerdi. Türkiye fon krizi aktörleriyle sıfır temas.', tag: 'VERIFIED' },
+
+        // Luxembourg / Offshore Risk Surface (Group: LUX)
+        { id: 'EDR', label: 'Edmond de Rothschild (Lux)', group: 'LUX', r: 21, role: 'Lüksemburg Özel Bankası — 1MDB Mahkûmu',
+          details: 'Pusula yöneticilerinin 11–14 Ağu 2026’da 2,931 Mr TL (~60,7 Mn $) THYAO hissesi aktardığı banka. 22 Mayıs 2025’te 1MDB kara para aklamadan 25 Mn € müsaderesine mahkûm oldu.', tag: 'CORROBORATED_OSINT' },
+        { id: 'AMC', label: 'Lux/CH AMC Sertifikaları', group: 'LUX', r: 19, role: 'Kamuflaj Aracı (Eurobond Görünümü)',
+          details: 'Sarpyener ifadesine göre Lüksemburg ve İsviçre AMC sertifikaları BIST hisse akımlarını borçlanma aracı gibi gizlemekte kullanıldı. Gelecekteki DSRB tahvilleri için ikincil piyasa riski (H1).', tag: 'CORROBORATED_OSINT' },
+        { id: 'AMICORP', label: 'Amicorp (NL / Lux)', group: 'LUX', r: 17, role: 'Offshore Kurumsal Hizmet Ağı',
+          details: 'Hollanda Merkez Bankası’ndan (DNB) 25 Mart 2025’te 530.450 € AML cezası aldı; Amicorp Luxembourg S.A. faal. Sarpyener ifadesinde UBO gizleme ağı olarak geçti (TR temsilcisi İzak Bilmen).', tag: 'VERIFIED' },
+        { id: 'CLEARSTREAM', label: 'Clearstream Omnibus & RBE', group: 'LUX', r: 19, role: 'Yapısal AML Kör Noktası (Kanal 1)',
+          details: 'DSRB tahvillerinin takas edileceği Clearstream omnibus hesaplarında nihai sahip üst kademede bilinmez. RBE kapalı; AMLA 2028 denetimi antlaşma bankasını kapsamıyor.', tag: 'VERIFIED' },
+
+        // Defense SME Intersection (Group: DEFENSE)
+        { id: 'BEST', label: 'Best Grup Savunma (SSB)', group: 'DEFENSE', r: 21, role: 'SSB Yüklenicisi (TOSUN, FEDAİ İKA)',
+          details: 'Tera Holding (TEHOL), 3 Nisan 2026’da %70’ini 17,5 Mn $’a satın aldı. Spekülatif fon sermayesinin savunma tedarik zincirine fiilen sızma emsali (Kanal 2 — H1).', tag: 'VERIFIED' },
+        { id: 'OZATA', label: 'Özata Denizcilik (Hisar OPV)', group: 'DEFENSE', r: 19, role: 'SSB Hisar Sınıfı Karakol Gemisi Yüklenicisi',
+          details: 'Tera fonları %26,4 paya ulaştı; eski Bakan F. B. Sayan Kaya manipülasyon soruşturmasında 18–19 gün tutuklu kalıp 24 Kas’ta ev hapsine çıktı. İki hâkim ortak 25 Eyl’de tutuklandı.', tag: 'CORROBORATED_OSINT' },
+        { id: 'NSPA', label: 'NATO NSPA (Lux) & EPPO', group: 'DEFENSE', r: 18, role: 'Çok Taraflı Savunma Tedarik Emsali',
+          details: 'Lüksemburg merkezli NSPA rüşvet dosyası (Willason Defence Sàrl, ARCA Defense) ve EPPO’nun Romanya askeri alım incelemeleri, savunma KOBİ fatura şişirme riskini kanıtlar.', tag: 'CORROBORATED_OSINT' },
+
+        // Turkey Fund & E-Money Crisis Cluster (Group: CRISIS)
+        { id: 'TERA', label: 'Tera / TEHOL (Tezmen & Sarpyener)', group: 'CRISIS', r: 24, role: 'Fon Krizi Merkezi (14 Eki TMSF Kayyımı)',
+          details: '4 Tera şirketi 1 yılda 9 Mr TL’den 620 Mr TL’ye şişti. Londra (Gildencrest) → İsviçre (Century City) → Citibank / Bahamalar / Düsseldorf (3 emlak şirketi) hattını kullandı.', tag: 'VERIFIED' },
+        { id: 'PUSULA', label: 'Pusula (Yarız & Turhan)', group: 'CRISIS', r: 20, role: 'Fon Temerrüdü & Lüksemburg Virmanı',
+          details: '15 Eylül 2026’da temerrüde düştü. Öncesinde 11–14 Ağustos’ta 2,931 Mr TL THYAO hissesini Lüksemburg Edmond de Rothschild’e virmanladı.', tag: 'CORROBORATED_OSINT' },
+        { id: 'EPARA', label: 'E-Para Ağları (Papara/PayFix/Ozan/Param)', group: 'CRISIS', r: 19, role: 'Yasa Dışı Bahis & Kripto Çıkış Koridoru',
+          details: 'Dubai, Gürcistan, KKTC, Malta ve Londra (Aveon Global) koridorları; Papara 78,67 Mn USDT. Eski MASAK Başkanı İ. H. Polat Ozan yönetimindeydi. DSRB ile sıfır bağ.', tag: 'CORROBORATED_OSINT' },
+        { id: 'BUREAU', label: 'SPK / BDDK / Siyasi Şüpheliler', group: 'CRISIS', r: 18, role: 'İç Yönetişim & Denetim Zafiyeti',
+          details: 'Eski SPK/KGK Bşk. İ. Ö. Gönül görevden alındı (adli kontrol); BDDK Bşk. Ş. Kavcıoğlu istifa & soruşturma izni; F. B. Sayan Kaya ev hapsi. DSRB imza zincirinde yer almadılar.', tag: 'VERIFIED' }
+      ];
+
+      const NETWORK_LINKS = [
+        // DSRB internal
+        { source: 'DSRB', target: 'CAN', type: 'solid', label: 'Genel Merkez' },
+        { source: 'DSRB', target: 'TR_GOV', type: 'solid', label: 'Kurucu Üye (13 Tem)' },
+        { source: 'DSRB', target: 'LUX_GOV', type: 'solid', label: 'Avrupa Merkezi' },
+        { source: 'DSRB', target: 'MURRAY', type: 'solid', label: '2019 Önerisi' },
+        { source: 'TR_GOV', target: 'LUX_GOV', type: 'solid', label: '30 Kas Mali Diyalog' },
+
+        // DSRB -> Structural Risk Surfaces (H1 bridges)
+        { source: 'DSRB', target: 'CLEARSTREAM', type: 'risk', label: '2027+ Tahvil Saklama Riski' },
+        { source: 'LUX_GOV', target: 'CLEARSTREAM', type: 'risk', label: 'Kapalı RBE / Fon Merkezi' },
+        { source: 'DSRB', target: 'NSPA', type: 'risk', label: 'Md. 346 TFEU / KOBİ Kredi Riski' },
+
+        // Crisis internal
+        { source: 'TERA', target: 'PUSULA', type: 'crisis', label: '15 Eyl Eşzamanlı Temerrüt' },
+        { source: 'TERA', target: 'BUREAU', type: 'crisis', label: 'Denetim / Siyasi Soruşturma' },
+        { source: 'EPARA', target: 'BUREAU', type: 'crisis', label: 'Düzenleyici Yakalanma' },
+
+        // Crisis -> Luxembourg Bridge (Verified/Corroborated H1 overlap)
+        { source: 'PUSULA', target: 'EDR', type: 'bridge', label: '2,931 Mr TL THYAO Virmanı' },
+        { source: 'TERA', target: 'AMC', type: 'bridge', label: 'Lux/CH Sertifika Kamuflajı' },
+        { source: 'TERA', target: 'AMICORP', type: 'bridge', label: 'Offshore UBO Gizleme' },
+        { source: 'AMC', target: 'CLEARSTREAM', type: 'risk', label: 'İkincil Piyasa Geçirgenliği' },
+        { source: 'EDR', target: 'LUX_GOV', type: 'risk', label: 'Lüksemburg Yargı Yetkisi' },
+
+        // Crisis -> Defense SME Bridge (Verified H1 overlap)
+        { source: 'TERA', target: 'BEST', type: 'bridge', label: '%70 Satın Alma (17,5 Mn $)' },
+        { source: 'TERA', target: 'OZATA', type: 'bridge', label: '%26,4 Fon Payı' },
+        { source: 'BUREAU', target: 'OZATA', type: 'bridge', label: 'Sayan Kaya Manipülasyon Dosyası' },
+
+        // Explicit NO-LINK barrier visualization
+        { source: 'DSRB', target: 'TERA', type: 'veto', label: 'BAĞ BULUNAMADI (0 Kesişim)' }
+      ];
+
+      const CHANNELS = [
+        {
+          id: 'Kanal 1',
+          title: 'Lüksemburg / Kanada / AB Fonları ve SPV’ler Üzerinden DSRB Tahvil Alımı',
+          risk: 'YÜKSEK',
+          riskPct: 78,
+          riskColor: 'amber',
+          verdict: 'YAPISAL AÇIK DOĞRULANDI (2027+ Risk)',
+          points: [
+            'DSRB’nin 2027 sonrası ihraç edeceği AAA hedefli tahviller ikincil piyasada Clearstream (Lüksemburg) ve Euroclear omnibus torba hesaplarında takas edilecek; üst kademede nihai gerçek faydalanıcı görünmezdir.',
+            'Lüksemburg RBE sicili kamuya kapalıdır (23 Oca 2025 Kanunu); IMF Haziran 2026 raporu sınır ötesi yolsuzluk gelirlerine maruziyeti vurgulamıştır.',
+            'Tera yöneticisi Sarpyener’in itirafı, Lüksemburg/İsviçre AMC sertifikalarının hisse akımlarını eurobond görünümünde kamufle etmekte fiilen kullanıldığını ortaya koymuştur.',
+            'Frankfurt merkezli AMLA doğrudan denetimi 2028’de yalnızca ~40 özel finans grubunu kapsayacak; antlaşma bankası DSRB kapsam dışında kalacaktır.'
+          ]
+        },
+        {
+          id: 'Kanal 2',
+          title: 'Savunma Sanayii 2. ve 3. Kademe Alt Yüklenici KOBİ Kredileri & Fiyat Şişirme',
+          risk: 'ÇOK YÜKSEK',
+          riskPct: 90,
+          riskColor: 'rose',
+          verdict: 'FİİLİ SIZMA EMSALİ DOĞRULANDI (H1 Merkezi)',
+          points: [
+            'DSRB’nin öncelikli hedefi savunma tedarik zincirindeki KOBİ’lerdir; ancak AB Md. 346 TFEU temel güvenlik gerekçesiyle savunma ihalelerini standart şeffaflıktan muaf tutar.',
+            'Türkiye’de TEHOL’ün SSB yüklenicisi Best Grup Savunma’nın %70’ini (17,5 Mn $) alması ve Tera fonlarının Özata Denizcilik’te %26,4 paya ulaşması, spekülatif fonların savunma KOBİ’lerine sızabildiğini kanıtladı.',
+            'Lüksemburg merkezli NATO NSPA rüşvet dosyası ve EPPO Romanya askeri alım incelemeleri danışmanlık/fatura şişirme istismarını belgelemektedir.',
+            'Kanada FATF R.24 (UBO) = Kısmen Uyumlu (PC); Türkiye FATF Artırılmış İzleme statüsünde; KPMG Kanada Ekim 2026’da paravan şirket uyarısı yaptı.'
+          ]
+        },
+        {
+          id: 'Kanal 3',
+          title: 'Serbest Fon Manipülasyonu, E-Para / Sanal POS & 7582 s.K. Varlık Barışı',
+          risk: 'ORTA-YÜKSEK',
+          riskPct: 62,
+          riskColor: 'sky',
+          verdict: 'YURT DIŞI ROTA DOĞRULANDI; DSRB’YE AKTARIM YOK',
+          points: [
+            'Serbest fon havuzu 2024 sonu 2,23 Tn TL’den Temmuz 2026’da 6,21 Tn TL’ye çıktı; çıkış rotaları Londra → İsviçre → Lüksemburg, Çekya, Bahamalar, Malta, Almanya hattını kullandı.',
+            'E-para ağları (Papara 78,67 Mn USDT, PayFix, Ozan 402 Mn TL, Param) ağırlıklı olarak kripto, Dubai, Gürcistan, KKTC, Malta ve Londra (Aveon Global) hatlarını kullandı.',
+            '4 Haziran 2026 tarihli 7582 s.K. (8. Varlık Barışı) Md. 19/8 yalnızca vergi koruması sağlar; MASAK (5549 s.K.) ve TCK 282 kara para kovuşturmasını kesinlikle engellemez.',
+            'Fiili Varlık Barışı beyan hacimleri açıklanmadığından [DATA_GAP], banka uyum filtrelerinin sahadaki etkinliği izlenmelidir.'
+          ]
+        },
+        {
+          id: 'Kanal 4',
+          title: 'Türkiye’nin 10 Temmuz Çekimserliği → 13 Temmuz 2026 Ani Karar Değişikliği',
+          risk: 'JEOPOLİTİK',
+          riskPct: 35,
+          riskColor: 'emerald',
+          verdict: 'SAVUNMA KALDIRACI AĞIRLIKLI; İÇ TUTANAK VERİ YOK',
+          points: [
+            '10 Temmuz’da MSB, Dışişleri, Hazine ve SSB değerlendirmesi sonrası "şu aşamada taahhüt yok" denirken, 72 saat içinde 13 Temmuz’da kurucu katılım bildirildi.',
+            'Karar değişikliğinin iç bürokratik tutanağı kamuya açık değildir [DATA_GAP]; ancak karar fon krizinin patlamasından 64–66 gün önce alınmıştır.',
+            '3 somut jeopolitik kaldıraç: (1) AB SAFE dışlamasına karşı kural koyucu olmak (11 Mr $ savunma ihracatının %56’sı NATO’ya); (2) DSRB katkısının NATO %5 GSYH hedefine sayılması; (3) Kanada–Türkiye 2026–2029 Stratejik Ortaklığı.'
+          ]
+        }
+      ];
+
+      const DATA_GAPS = [
+        { num: '01', title: 'DSRB Kuruluş Anlaşması (Articles of Agreement) Tam Metni',
+          desc: 'Dokunulmazlık, AML, UBO ve dış denetim maddeleri kamuya açılmadı.',
+          query: '"Defence, Security and Resilience Bank" "Articles of Agreement" OR "Privileges and Immunities" parl.ca OR chd.lu' },
+        { num: '02', title: 'Türkiye’nin DSRB Sermaye Payı & Ödeme Takvimi',
+          desc: 'Lüksemburg (400 Mn €), Yunanistan (121 Mn €) ve Belçika (~250 Mn €) bilinirken Türkiye payı açıklanmadı.',
+          query: '"DSRB" Türkiye sermaye taahhüdü OR "iştirak payı" tbmm.gov.tr OR hmb.gov.tr 2026 2027' },
+        { num: '03', title: '10 → 13 Temmuz 2026 Karar Değişikliği İç Gerekçesi',
+          desc: '72 saatlik yön değişikliğini tetikleyen kurumlar arası tutanak mevcut değil.',
+          query: '"DSRB" Turkey "July 13, 2026" OR ATIP "Global Affairs Canada" NATO Ankara' },
+        { num: '04', title: 'MASAK "29 Ülke / 48 Talep" Dökümü & Lux AMC ISIN Kodları',
+          desc: '9 ülkede ~13 Mr TL donduruldu; kalan 20 ülke, Lüksemburg net tutarı ve AMC ihraççıları belirsiz.',
+          query: 'site:lbr.lu OR site:luxse.com "Amicorp Luxembourg" OR "Gildencrest" OR "Century City"' },
+        { num: '05', title: 'İstanbul CBS 636–638 Şüphelilik İddianame & Yurt Dışı Siciller',
+          desc: 'Soruşturma %90 tamamlandı; Düsseldorf 3 emlak şirketi iflas dosyaları ve KGK denetçi yaptırımları bekleniyor.',
+          query: '"Gildencrest Capital" Companies House OR "Tera" Insolvenzbekanntmachungen Düsseldorf 2026' },
+        { num: '06', title: 'Best Grup Savunma, Özata Denizcilik & OYAK Portföy Denetimleri',
+          desc: 'TMSF altındaki TEHOL’ün Best Grup (%70) devir akıbeti ve OYAK Portföy (95,2 Mr TL) maruziyeti belirsiz.',
+          query: '"Best Grup Savunma" TMSF OR KAP TEHOL OR "Özata Denizcilik" Hisar OPV 2026' },
+        { num: '07', title: 'TCMB Eyl 2026 -5,81 Mr $ Gerçek/Bıyıklı Ayrımı & 7582 Beyan Hacmi',
+          desc: 'Yabancı fon satışının UBO kırılımı ve 8. Varlık Barışı toplam beyan tutarı açıklanmadı.',
+          query: 'TCMB "Ekim 2026" "Ödemeler Dengesi" yatırım fonu OR "7582" Varlık Barışı beyan tutarı' }
+      ];
+
+      // =========================================================================
+      // 2. UTILITIES (Theme, Toast, Clipboard, Tooltip)
+      // =========================================================================
+      const tooltip = d3.select('#d3-tooltip');
+
+      function showTooltip(event, htmlContent) {
+        tooltip.html(htmlContent).style('opacity', 1);
+        const ttNode = tooltip.node();
+        const rect = ttNode.getBoundingClientRect();
+        let left = event.clientX + 14;
+        let top = event.clientY - 12;
+        if (left + rect.width > window.innerWidth - 12) left = event.clientX - rect.width - 14;
+        if (top + rect.height > window.innerHeight - 12) top = window.innerHeight - rect.height - 12;
+        if (top < 12) top = 12;
+        tooltip.style('left', left + 'px').style('top', top + 'px');
+      }
+
+      function hideTooltip() {
+        tooltip.style('opacity', 0);
+      }
+
+      function showToast(msg) {
+        const box = document.getElementById('toast-box');
+        const txt = document.getElementById('toast-msg');
+        if (!box || !txt) return;
+        txt.textContent = msg;
+        box.classList.remove('hidden');
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => box.classList.add('hidden'), 2600);
+      }
+
+      // Safe iframe-compatible clipboard copy using document.execCommand('copy')
+      function copyTextSafe(text, label) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast(label || 'Panoya kopyalandı');
+        } catch (err) {
+          showToast('Kopyalama desteklenmedi');
+        }
+      }
+
+      function isDarkMode() {
+        return document.documentElement.classList.contains('dark');
+      }
+
+      function badgeHTML(code) {
+        const map = {
+          'CC': 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border-emerald-500/40',
+          'C': 'bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/30',
+          'N': 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border-slate-300 dark:border-slate-700',
+          'I': 'bg-amber-500/20 text-amber-700 dark:text-amber-300 border-amber-500/40',
+          'II': 'bg-orange-500/20 text-orange-700 dark:text-orange-300 border-orange-500/40',
+          'VETO': 'bg-rose-600 text-white border-rose-500 font-extrabold shadow-sm'
+        };
+        return `<span class="inline-flex min-w-[44px] justify-center rounded-md border px-1.5 py-0.5 text-[10px] font-mono font-bold ${map[code] || ''}">${code}</span>`;
+      }
+
+      function epistemicBadgeHTML(tag) {
+        if (tag === 'VERIFIED') return '<span class="rounded-md bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 text-[10px] font-mono font-semibold text-emerald-700 dark:text-emerald-400">VERIFIED</span>';
+        if (tag === 'CORROBORATED_OSINT') return '<span class="rounded-md bg-blue-500/15 border border-blue-500/30 px-2 py-0.5 text-[10px] font-mono font-semibold text-blue-700 dark:text-blue-400">CORROBORATED</span>';
+        return '<span class="rounded-md bg-amber-500/15 border border-amber-500/30 px-2 py-0.5 text-[10px] font-mono font-semibold text-amber-700 dark:text-amber-400">' + tag + '</span>';
+      }
+
+      // =========================================================================
+      // 3. SECTION 2: ACH CHART & EVIDENCE TABLE
+      // =========================================================================
+      let selectedEvidenceCode = 'E3';
+      let activeACHFilter = 'ALL';
+
+      function renderACHChart() {
+        try {
+          const container = document.getElementById('chart-ach-scores');
+          if (!container) return;
+          container.innerHTML = '';
+          const width = container.clientWidth || 380;
+          const height = 250;
+          const margin = { top: 28, right: 32, bottom: 26, left: 132 };
+          const w = Math.max(width - margin.left - margin.right, 120);
+          const h = height - margin.top - margin.bottom;
+
+          const dark = isDarkMode();
+          const textColor = dark ? '#cbd5e1' : '#334155';
+          const gridColor = dark ? '#1e293b' : '#e2e8f0';
+
+          const svg = d3.select(container).append('svg')
+            .attr('width', width).attr('height', height);
+          const g = svg.append('g').attr('transform', `translate(${margin.left},${margin.top})`);
+
+          const y = d3.scaleBand().domain(ACH_SCORES.map(d => d.name)).range([0, h]).padding(0.32);
+          const x = d3.scaleLinear().domain([-20, 24]).range([0, w]);
+
+          // Grid lines
+          g.append('g').selectAll('line').data([-15, -10, -5, 0, 5, 10, 15, 20]).enter()
+            .append('line')
+            .attr('x1', d => x(d)).attr('x2', d => x(d))
+            .attr('y1', 0).attr('y2', h)
+            .attr('stroke', d => d === 0 ? (dark ? '#64748b' : '#94a3b8') : gridColor)
+            .attr('stroke-width', d => d === 0 ? 1.5 : 1)
+            .attr('stroke-dasharray', d => d === 0 ? 'none' : '3,3');
+
+          // Top axis labels
+          g.append('text').attr('x', x(-10)).attr('y', -10).attr('text-anchor', 'middle')
+            .attr('fill', '#ef4444').attr('font-size', 10).attr('font-weight', 700).text('← Yanlışlama Cezası');
+          g.append('text').attr('x', x(11)).attr('y', -10).attr('text-anchor', 'middle')
+            .attr('fill', '#10b981').attr('font-size', 10).attr('font-weight', 700).text('Destek Puanı →');
+
+          // Penalty bars (left of 0)
+          g.selectAll('.bar-pen').data(ACH_SCORES).enter().append('rect')
+            .attr('x', d => x(-d.penalty))
+            .attr('y', d => y(d.name))
+            .attr('width', d => Math.max(0, x(0) - x(-d.penalty)))
+            .attr('height', y.bandwidth())
+            .attr('rx', 6)
+            .attr('fill', '#ef4444')
+            .attr('opacity', 0.88)
+            .on('mousemove', (e, d) => showTooltip(e, `<div class="font-bold text-rose-400">${d.name}</div><div class="mt-1">Yanlışlama Cezası: <strong>${d.penalty}</strong> (${d.inconsistent} tutarsız kanıt)</div>`))
+            .on('mouseleave', hideTooltip);
+
+          // Support bars (right of 0)
+          g.selectAll('.bar-sup').data(ACH_SCORES).enter().append('rect')
+            .attr('x', x(0))
+            .attr('y', d => y(d.name))
+            .attr('width', d => Math.max(0, x(d.support) - x(0)))
+            .attr('height', y.bandwidth())
+            .attr('rx', 6)
+            .attr('fill', d => d.color)
+            .attr('opacity', 0.9)
+            .on('mousemove', (e, d) => showTooltip(e, `<div class="font-bold" style="color:${d.color}">${d.name}</div><div class="mt-1">Destek Puanı: <strong>+${d.support}</strong> • Durum: <strong>${d.status}</strong></div>`))
+            .on('mouseleave', hideTooltip);
+
+          // Value Labels
+          g.selectAll('.lbl-pen').data(ACH_SCORES).enter().append('text')
+            .attr('x', d => d.penalty > 0 ? x(-d.penalty) - 6 : x(0) - 6)
+            .attr('y', d => y(d.name) + y.bandwidth() / 2 + 4)
+            .attr('text-anchor', 'end')
+            .attr('font-family', 'JetBrains Mono, monospace').attr('font-size', 11).attr('font-weight', 700)
+            .attr('fill', d => d.penalty === 0 ? '#10b981' : '#ef4444')
+            .text(d => d.penalty === 0 ? '0' : `-${d.penalty}`);
+
+          g.selectAll('.lbl-sup').data(ACH_SCORES).enter().append('text')
+            .attr('x', d => x(d.support) + 6)
+            .attr('y', d => y(d.name) + y.bandwidth() / 2 + 4)
+            .attr('text-anchor', 'start')
+            .attr('font-family', 'JetBrains Mono, monospace').attr('font-size', 11).attr('font-weight', 700)
+            .attr('fill', textColor)
+            .text(d => `+${d.support}`);
+
+          // Y-Axis Labels
+          g.append('g').call(d3.axisLeft(y).tickSize(0).tickPadding(10))
+            .call(ax => ax.select('.domain').remove())
+            .selectAll('text').attr('fill', textColor).attr('font-size', 11).attr('font-weight', 600);
+
+          // X-Axis bottom
+          g.append('g').attr('transform', `translate(0,${h})`)
+            .call(d3.axisBottom(x).ticks(5).tickFormat(d => Math.abs(d)))
+            .call(ax => ax.select('.domain').attr('stroke', gridColor))
+            .selectAll('text').attr('fill', dark ? '#94a3b8' : '#64748b').attr('font-size', 10);
+        } catch (err) {
+          console.error('ACH Chart Error:', err);
+        }
+      }
+
+      function renderEvidenceInspector(code) {
+        const ev = EVIDENCE_LIST.find(e => e.code === code) || EVIDENCE_LIST[0];
+        selectedEvidenceCode = ev.code;
+        const wrap = document.getElementById('evidence-inspector');
+        if (!wrap) return;
+
+        wrap.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="rounded-lg bg-sky-600 px-2.5 py-1 text-xs font-mono font-bold text-white">${ev.code}</span>
+              <span class="text-xs font-mono text-slate-500 dark:text-slate-400">${ev.date}</span>
+            </div>
+            ${epistemicBadgeHTML(ev.tag)}
+          </div>
+          <div>
+            <h3 class="text-lg font-bold leading-snug">${ev.title}</h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${ev.detail}</p>
+          </div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 p-3.5 space-y-2">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Birincil / Teyitli Kaynaklar</div>
+            <div class="text-xs font-mono text-slate-700 dark:text-slate-200">${ev.sources}</div>
+          </div>
+          <div class="grid grid-cols-3 gap-2 pt-1">
+            <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-2.5 text-center">
+              <div class="text-[10px] text-slate-500 mb-1 font-semibold">H0 (Saf Savunma)</div>
+              ${badgeHTML(ev.h0)}
+            </div>
+            <div class="rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-2.5 text-center">
+              <div class="text-[10px] text-emerald-600 dark:text-emerald-400 mb-1 font-semibold">H1 (Kör Nokta)</div>
+              ${badgeHTML(ev.h1)}
+            </div>
+            <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-2.5 text-center">
+              <div class="text-[10px] text-slate-500 mb-1 font-semibold">H2 (Sermaye Parkı)</div>
+              ${badgeHTML(ev.h2)}
+            </div>
+          </div>
+        `;
+
+        // Highlight active row in table
+        document.querySelectorAll('#ach-table-body tr').forEach(tr => {
+          const isSel = tr.dataset.code === ev.code;
+          tr.classList.toggle('bg-sky-500/10', isSel);
+        });
+      }
+
+      function renderACHTable() {
+        const tbody = document.getElementById('ach-table-body');
+        if (!tbody) return;
+        const filtered = EVIDENCE_LIST.filter(ev => {
+          if (activeACHFilter === 'VERIFIED') return ev.tag === 'VERIFIED';
+          if (activeACHFilter === 'H2_REFUTE') return ['I', 'II', 'VETO'].includes(ev.h2);
+          if (activeACHFilter === 'H0_REFUTE') return ['I', 'II', 'VETO'].includes(ev.h0);
+          return true;
+        });
+
+        tbody.innerHTML = filtered.map(ev => `
+          <tr data-code="${ev.code}" class="cursor-pointer hover:bg-slate-100/80 dark:hover:bg-slate-800/60 transition ${ev.code === selectedEvidenceCode ? 'bg-sky-500/10' : ''}">
+            <td class="py-3 px-4 whitespace-nowrap">
+              <div class="font-mono font-bold text-sky-600 dark:text-sky-400">${ev.code}</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">${ev.date}</div>
+            </td>
+            <td class="py-3 px-4">
+              <div class="font-semibold text-slate-900 dark:text-slate-100">${ev.title}</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-1">${ev.sources}</div>
+            </td>
+            <td class="py-3 px-3 text-center whitespace-nowrap">${epistemicBadgeHTML(ev.tag)}</td>
+            <td class="py-3 px-3 text-center">${badgeHTML(ev.h0)}</td>
+            <td class="py-3 px-3 text-center">${badgeHTML(ev.h1)}</td>
+            <td class="py-3 px-3 text-center">${badgeHTML(ev.h2)}</td>
+          </tr>
+        `).join('');
+
+        tbody.querySelectorAll('tr').forEach(tr => {
+          tr.addEventListener('click', () => renderEvidenceInspector(tr.dataset.code));
+        });
+      }
+
+      // =========================================================================
+      // 4. SECTION 3: DUAL-TRACK SYNCHRONIZED TIMELINE (D3 SVG)
+      // =========================================================================
+      let selectedTimelineId = 't5';
+
+      function renderTimelineDetail(id) {
+        const ev = TIMELINE_EVENTS.find(e => e.id === id) || TIMELINE_EVENTS[0];
+        selectedTimelineId = ev.id;
+        const box = document.getElementById('timeline-detail');
+        if (!box) return;
+        const trackLabel = ev.track === 'top'
+          ? '<span class="rounded-md bg-sky-500/15 px-2 py-0.5 text-[10px] font-mono font-bold text-sky-600 dark:text-sky-400">ÜST KULVAR: DSRB JEOPOLİTİK SÜRECİ</span>'
+          : '<span class="rounded-md bg-rose-500/15 px-2 py-0.5 text-[10px] font-mono font-bold text-rose-600 dark:text-rose-400">ALT KULVAR: TÜRKİYE FON & E-PARA KRİZİ</span>';
+
+        box.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-mono text-xs font-bold px-2 py-0.5 rounded-md bg-slate-200 dark:bg-slate-800">${ev.date}</span>
+              ${trackLabel}
+            </div>
+            ${epistemicBadgeHTML(ev.tag)}
+          </div>
+          <h4 class="text-base font-bold">${ev.title}</h4>
+          <p class="mt-1 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${ev.desc}</p>
+        `;
+
+        // Update node highlight rings
+        d3.selectAll('.tl-node-ring').attr('opacity', function () {
+          return this.dataset.id === ev.id ? 1 : 0;
+        });
+      }
+
+      function renderTimeline() {
+        try {
+          const wrap = document.getElementById('timeline-svg-wrap');
+          if (!wrap) return;
+          wrap.innerHTML = '';
+          const width = Math.max(wrap.clientWidth, 860);
+          const height = 270;
+          const padX = 56;
+          const topY = 82;
+          const midY = 138;
+          const botY = 194;
+
+          const dark = isDarkMode();
+          const lineCol = dark ? '#334155' : '#cbd5e1';
+          const textCol = dark ? '#e2e8f0' : '#1e293b';
+          const subCol = dark ? '#94a3b8' : '#64748b';
+
+          const xScale = d3.scaleLinear().domain([0, 12]).range([padX, width - padX]);
+          const svg = d3.select(wrap).append('svg').attr('width', width).attr('height', height);
+
+          // Track labels
+          svg.append('text').attr('x', 14).attr('y', topY - 46).attr('fill', '#38bdf8').attr('font-size', 11).attr('font-weight', 700).text('DSRB KURUMSAL TAKVİMİ (2019 → 2027)');
+          svg.append('text').attr('x', 14).attr('y', botY + 58).attr('fill', '#f43f5e').attr('font-size', 11).attr('font-weight', 700).text('TÜRKİYE FON & E-PARA KRİZİ (2026)');
+
+          // Horizontal rails
+          svg.append('line').attr('x1', padX).attr('x2', width - padX).attr('y1', topY).attr('y2', topY).attr('stroke', '#0284c7').attr('stroke-width', 3).attr('opacity', 0.45);
+          svg.append('line').attr('x1', xScale(2)).attr('x2', xScale(10.5)).attr('y1', botY).attr('y2', botY).attr('stroke', '#e11d48').attr('stroke-width', 3).attr('opacity', 0.45);
+          svg.append('line').attr('x1', padX).attr('x2', width - padX).attr('y1', midY).attr('y2', midY).attr('stroke', lineCol).attr('stroke-dasharray', '4,4');
+
+          // Vertical coincidence connector (13 July 2026)
+          svg.append('line')
+            .attr('x1', xScale(6)).attr('x2', xScale(6))
+            .attr('y1', topY + 10).attr('y2', botY - 10)
+            .attr('stroke', '#f59e0b').attr('stroke-width', 2).attr('stroke-dasharray', '3,3');
+          svg.append('rect')
+            .attr('x', xScale(6) - 54).attr('y', midY - 11).attr('width', 108).attr('height', 22).attr('rx', 6)
+            .attr('fill', dark ? '#451a03' : '#fef3c7').attr('stroke', '#f59e0b');
+          svg.append('text')
+            .attr('x', xScale(6)).attr('y', midY + 4).attr('text-anchor', 'middle')
+            .attr('fill', dark ? '#fcd34d' : '#b45309').attr('font-size', 10).attr('font-weight', 700)
+            .text('13 Tem Tesadüfü');
+
+          // Delta bracket: 13 July -> 17 Sep (66 days)
+          svg.append('line').attr('x1', xScale(6)).attr('x2', xScale(9)).attr('y1', midY).attr('y2', midY).attr('stroke', '#10b981').attr('stroke-width', 2);
+          svg.append('rect')
+            .attr('x', (xScale(6) + xScale(9)) / 2 - 44).attr('y', midY - 11).attr('width', 88).attr('height', 22).attr('rx', 6)
+            .attr('fill', dark ? '#064e3b' : '#d1fae5').attr('stroke', '#10b981');
+          svg.append('text')
+            .attr('x', (xScale(6) + xScale(9)) / 2).attr('y', midY + 4).attr('text-anchor', 'middle')
+            .attr('fill', dark ? '#6ee7b7' : '#047857').attr('font-size', 10).attr('font-weight', 700)
+            .text('66 Gün Fark');
+
+          // VETO barrier before 2027
+          svg.append('line').attr('x1', xScale(11.5)).attr('x2', xScale(11.5)).attr('y1', 30).attr('y2', height - 20)
+            .attr('stroke', '#ef4444').attr('stroke-width', 1.5).attr('stroke-dasharray', '4,4');
+          svg.append('text').attr('x', xScale(11.5) - 6).attr('y', midY + 4).attr('text-anchor', 'end')
+            .attr('fill', '#ef4444').attr('font-size', 9.5).attr('font-weight', 700).text('VETO →');
+
+          // Event Nodes
+          const nodes = svg.selectAll('.tl-node').data(TIMELINE_EVENTS).enter().append('g')
+            .attr('class', 'tl-node cursor-pointer')
+            .attr('transform', d => `translate(${xScale(d.x)}, ${d.track === 'top' ? topY : botY})`)
+            .on('click', (_, d) => renderTimelineDetail(d.id))
+            .on('mousemove', (e, d) => showTooltip(e, `<div class="font-bold">${d.date} — ${d.title}</div><div class="mt-1 text-slate-500 dark:text-slate-300">Detay için tıklayın</div>`))
+            .on('mouseleave', hideTooltip);
+
+          // Selection ring
+          nodes.append('circle')
+            .attr('class', 'tl-node-ring')
+            .attr('data-id', d => d.id)
+            .attr('r', 13)
+            .attr('fill', 'none')
+            .attr('stroke', d => d.highlight ? '#f59e0b' : (d.track === 'top' ? '#38bdf8' : '#f43f5e'))
+            .attr('stroke-width', 2.5)
+            .attr('opacity', d => d.id === selectedTimelineId ? 1 : 0);
+
+          // Main dot
+          nodes.append('circle')
+            .attr('r', d => d.highlight ? 8 : 6.5)
+            .attr('fill', d => d.highlight ? '#f59e0b' : (d.track === 'top' ? '#0ea5e9' : '#f43f5e'))
+            .attr('stroke', dark ? '#0f172a' : '#ffffff')
+            .attr('stroke-width', 2);
+
+          // Date label
+          nodes.append('text')
+            .attr('y', d => d.track === 'top' ? -24 : 26)
+            .attr('text-anchor', 'middle')
+            .attr('font-family', 'JetBrains Mono, monospace')
+            .attr('font-size', 9.5).attr('font-weight', 700)
+            .attr('fill', d => d.highlight ? '#f59e0b' : subCol)
+            .text(d => d.date);
+
+          // Short Title
+          nodes.append('text')
+            .attr('y', d => d.track === 'top' ? -13 : 39)
+            .attr('text-anchor', 'middle')
+            .attr('font-size', 10).attr('font-weight', 600)
+            .attr('fill', textCol)
+            .text(d => d.title.length > 20 ? d.title.slice(0, 19) + '…' : d.title);
+
+          renderTimelineDetail(selectedTimelineId);
+        } catch (err) {
+          console.error('Timeline Error:', err);
+        }
+      }
+
+      // =========================================================================
+      // 5. SECTION 4: SCALE COMPARISON, NHN & INVESTOR DONUT CHARTS
+      // =========================================================================
+      let scaleMode = 'linear'; // 'linear' | 'log'
+
+      function renderScaleChart() {
+        try {
+          const container = document.getElementById('chart-scale-comparison');
+          if (!container) return;
+          container.innerHTML = '';
+
+          const width = container.clientWidth || 720;
+          const height = 380;
+          const isMobile = width < 560;
+          const margin = { top: 14, right: 64, bottom: 32, left: isMobile ? 145 : 235 };
+          const w = Math.max(width - margin.left - margin.right, 100);
+          const h = height - margin.top - margin.bottom;
+
+          const dark = isDarkMode();
+          const textCol = dark ? '#e2e8f0' : '#1e293b';
+          const gridCol = dark ? '#1e293b' : '#e2e8f0';
+          const catColors = { rumor: '#f43f5e', dsrb: '#0ea5e9', macro: '#f59e0b', forensic: '#10b981' };
+
+          const svg = d3.select(container).append('svg').attr('width', width).attr('height', height);
+          const g = svg.append('g').attr('transform', `translate(${margin.left},${margin.top})`);
+
+          const y = d3.scaleBand().domain(SCALE_DATA.map(d => d.label)).range([0, h]).padding(0.26);
+          const x = scaleMode === 'log'
+            ? d3.scaleLog().domain([0.1, 250]).range([0, w]).clamp(true)
+            : d3.scaleLinear().domain([0, 215]).range([0, w]);
+
+          // Grid lines
+          const ticks = scaleMode === 'log' ? [0.1, 1, 10, 50, 200] : [0, 50, 100, 150, 200];
+          g.append('g').selectAll('line').data(ticks).enter().append('line')
+            .attr('x1', d => x(d)).attr('x2', d => x(d))
+            .attr('y1', 0).attr('y2', h)
+            .attr('stroke', gridCol).attr('stroke-dasharray', '3,3');
+
+          // Bars
+          g.selectAll('.sbar').data(SCALE_DATA).enter().append('rect')
+            .attr('x', 0)
+            .attr('y', d => y(d.label))
+            .attr('height', y.bandwidth())
+            .attr('rx', 6)
+            .attr('fill', d => catColors[d.cat])
+            .attr('opacity', 0.9)
+            .attr('width', 0)
+            .on('mousemove', (e, d) => {
+              showTooltip(e, `<div class="font-bold" style="color:${catColors[d.cat]}">${d.label}</div>
+                <div class="mt-1 font-mono text-sm font-bold">${d.value} Milyar $</div>
+                <div class="mt-1 text-slate-600 dark:text-slate-300">${d.note}</div>`);
+            })
+            .on('mouseleave', hideTooltip)
+            .transition().duration(550)
+            .attr('width', d => Math.max(4, x(d.value)));
+
+          // Value labels
+          g.selectAll('.sval').data(SCALE_DATA).enter().append('text')
+            .attr('x', d => Math.max(4, x(d.value)) + 8)
+            .attr('y', d => y(d.label) + y.bandwidth() / 2 + 4)
+            .attr('font-family', 'JetBrains Mono, monospace').attr('font-size', 11).attr('font-weight', 700)
+            .attr('fill', textCol)
+            .text(d => d.value < 1 ? `${Math.round(d.value * 1000)} Mn $` : `${d.value} Mr $`);
+
+          // Y Axis
+          g.append('g').call(d3.axisLeft(y).tickSize(0).tickPadding(10))
+            .call(ax => ax.select('.domain').remove())
+            .selectAll('text')
+            .attr('fill', textCol)
+            .attr('font-size', isMobile ? 9.5 : 11)
+            .attr('font-weight', 500)
+            .text(d => isMobile && d.length > 22 ? d.slice(0, 21) + '…' : d);
+
+          // X Axis
+          g.append('g').attr('transform', `translate(0,${h})`)
+            .call(d3.axisBottom(x).tickValues(ticks).tickFormat(d => d + ' Mr $'))
+            .call(ax => ax.select('.domain').attr('stroke', gridCol))
+            .selectAll('text').attr('fill', dark ? '#94a3b8' : '#64748b').attr('font-size', 10);
+        } catch (err) {
+          console.error('Scale Chart Error:', err);
+        }
+      }
+
+      function renderNHNChart() {
+        try {
+          const container = document.getElementById('chart-nhn');
+          if (!container) return;
+          container.innerHTML = '';
+
+          const width = container.clientWidth || 500;
+          const height = 250;
+          const margin = { top: 20, right: 16, bottom: 32, left: 46 };
+          const w = Math.max(width - margin.left - margin.right, 100);
+          const h = height - margin.top - margin.bottom;
+
+          const dark = isDarkMode();
+          const gridCol = dark ? '#1e293b' : '#e2e8f0';
+          const textCol = dark ? '#cbd5e1' : '#334155';
+
+          const svg = d3.select(container).append('svg').attr('width', width).attr('height', height);
+          const g = svg.append('g').attr('transform', `translate(${margin.left},${margin.top})`);
+
+          const x = d3.scaleBand().domain(NHN_DATA.map(d => d.year)).range([0, w]).padding(0.32);
+          const y = d3.scaleLinear().domain([-14, 26]).range([h, 0]);
+
+          // Horizontal grid & zero line
+          g.append('g').selectAll('line').data([-10, 0, 10, 20]).enter().append('line')
+            .attr('x1', 0).attr('x2', w)
+            .attr('y1', d => y(d)).attr('y2', d => y(d))
+            .attr('stroke', d => d === 0 ? (dark ? '#64748b' : '#94a3b8') : gridCol)
+            .attr('stroke-width', d => d === 0 ? 1.5 : 1)
+            .attr('stroke-dasharray', d => d === 0 ? 'none' : '3,3');
+
+          // Bars
+          g.selectAll('.nhn-bar').data(NHN_DATA).enter().append('rect')
+            .attr('x', d => x(d.year))
+            .attr('y', d => d.val >= 0 ? y(d.val) : y(0))
+            .attr('width', x.bandwidth())
+            .attr('height', d => Math.abs(y(d.val) - y(0)))
+            .attr('rx', 5)
+            .attr('fill', d => d.val >= 0 ? '#10b981' : '#f43f5e')
+            .attr('opacity', 0.88)
+            .on('mousemove', (e, d) => showTooltip(e, `<div class="font-bold">${d.year} TCMB NHN</div><div class="font-mono mt-1">${d.val > 0 ? '+' : ''}${d.val} Milyar $</div>`))
+            .on('mouseleave', hideTooltip);
+
+          // Labels
+          g.selectAll('.nhn-lbl').data(NHN_DATA).enter().append('text')
+            .attr('x', d => x(d.year) + x.bandwidth() / 2)
+            .attr('y', d => d.val >= 0 ? y(d.val) - 6 : y(d.val) + 14)
+            .attr('text-anchor', 'middle')
+            .attr('font-family', 'JetBrains Mono, monospace').attr('font-size', 10.5).attr('font-weight', 700)
+            .attr('fill', d => d.val >= 0 ? '#10b981' : '#f43f5e')
+            .text(d => (d.val > 0 ? '+' : '') + d.val);
+
+          g.append('g').attr('transform', `translate(0,${h})`).call(d3.axisBottom(x).tickSize(0).tickPadding(8))
+            .call(ax => ax.select('.domain').remove())
+            .selectAll('text').attr('fill', textCol).attr('font-size', 10.5).attr('font-weight', 600);
+
+          g.append('g').call(d3.axisLeft(y).ticks(5).tickFormat(d => d + '$'))
+            .call(ax => ax.select('.domain').remove())
+            .selectAll('text').attr('fill', dark ? '#94a3b8' : '#64748b').attr('font-size', 10);
+        } catch (err) {
+          console.error('NHN Chart Error:', err);
+        }
+      }
+
+      function renderInvestorDonut() {
+        try {
+          const container = document.getElementById('chart-investors');
+          if (!container) return;
+          container.innerHTML = '';
+
+          const size = 200;
+          const radius = size / 2 - 10;
+          const dark = isDarkMode();
+          const data = [
+            { label: 'Net Anaparası Ödenen', value: 371021, color: '#10b981' },
+            { label: 'Kalan Bakiye Alacaklısı', value: 84737, color: '#f59e0b' }
+          ];
+
+          const svg = d3.select(container).append('svg').attr('width', size).attr('height', size)
+            .append('g').attr('transform', `translate(${size / 2},${size / 2})`);
+
+          const pie = d3.pie().value(d => d.value).sort(null);
+          const arc = d3.arc().innerRadius(radius * 0.62).outerRadius(radius).cornerRadius(6).padAngle(0.03);
+
+          svg.selectAll('path').data(pie(data)).enter().append('path')
+            .attr('d', arc)
+            .attr('fill', d => d.data.color)
+            .attr('opacity', 0.92)
+            .on('mousemove', (e, d) => {
+              const pct = ((d.data.value / 455758) * 100).toFixed(1);
+              showTooltip(e, `<div class="font-bold" style="color:${d.data.color}">${d.data.label}</div><div class="font-mono mt-1">${d.data.value.toLocaleString('tr-TR')} kişi (%${pct})</div>`);
+            })
+            .on('mouseleave', hideTooltip);
+
+          svg.append('text').attr('text-anchor', 'middle').attr('y', -4)
+            .attr('font-family', 'JetBrains Mono, monospace').attr('font-size', 18).attr('font-weight', 800)
+            .attr('fill', dark ? '#f8fafc' : '#0f172a').text('455.758');
+          svg.append('text').attr('text-anchor', 'middle').attr('y', 14)
+            .attr('font-size', 10).attr('font-weight', 600)
+            .attr('fill', dark ? '#94a3b8' : '#64748b').text('Tekil Yatırımcı');
+        } catch (err) {
+          console.error('Donut Error:', err);
+        }
+      }
+
+      // =========================================================================
+      // 6. SECTION 5: INTERACTIVE FORCE-DIRECTED NETWORK GRAPH (Aktör Ağı Analizi)
+      // =========================================================================
+      let networkSim = null;
+      let activeNetworkGroup = 'ALL';
+
+      function renderNodeDossier(node) {
+        const box = document.getElementById('node-dossier');
+        if (!box || !node) return;
+        const groupColors = {
+          DSRB: 'text-sky-600 dark:text-sky-400 bg-sky-500/15 border-sky-500/30',
+          LUX: 'text-purple-600 dark:text-purple-400 bg-purple-500/15 border-purple-500/30',
+          DEFENSE: 'text-amber-600 dark:text-amber-400 bg-amber-500/15 border-amber-500/30',
+          CRISIS: 'text-rose-600 dark:text-rose-400 bg-rose-500/15 border-rose-500/30'
+        };
+        const groupNames = {
+          DSRB: 'DSRB Egemen & Kurumsal Küme',
+          LUX: 'Lüksemburg / Offshore Risk Yüzeyi',
+          DEFENSE: 'Savunma KOBİ Kesişimi (Kanal 2)',
+          CRISIS: 'Türkiye Fon & E-Para Krizi Kümesi'
+        };
+
+        // Find connected links
+        const connected = NETWORK_LINKS.filter(l => {
+          const sId = typeof l.source === 'object' ? l.source.id : l.source;
+          const tId = typeof l.target === 'object' ? l.target.id : l.target;
+          return sId === node.id || tId === node.id;
+        });
+
+        box.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="rounded-md border px-2 py-0.5 text-[10px] font-mono font-bold ${groupColors[node.group]}">${groupNames[node.group]}</span>
+            ${epistemicBadgeHTML(node.tag)}
+          </div>
+          <div>
+            <h3 class="text-lg font-extrabold">${node.label}</h3>
+            <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-0.5">${node.role}</div>
+            <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${node.details}</p>
+          </div>
+          <div class="space-y-1.5 pt-1">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Doğrulanan Bağlantılar (${connected.length})</div>
+            <div class="space-y-1.5 max-h-44 overflow-y-auto pr-1">
+              ${connected.map(l => {
+                const sId = typeof l.source === 'object' ? l.source.id : l.source;
+                const tId = typeof l.target === 'object' ? l.target.id : l.target;
+                const otherId = sId === node.id ? tId : sId;
+                const otherNode = NETWORK_NODES.find(n => n.id === otherId);
+                const badgeCol = l.type === 'veto' ? 'text-rose-500 font-bold' : (l.type === 'bridge' ? 'text-amber-500 font-semibold' : 'text-slate-500 dark:text-slate-400');
+                return `<div class="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 px-2.5 py-1.5 text-xs flex items-center justify-between gap-2">
+                  <span class="font-medium truncate">${otherNode ? otherNode.label : otherId}</span>
+                  <span class="text-[10px] font-mono shrink-0 ${badgeCol}">${l.label}</span>
+                </div>`;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderNetworkGraph() {
+        try {
+          const container = document.getElementById('network-graph');
+          if (!container) return;
+          container.innerHTML = '';
+
+          const width = container.clientWidth || 720;
+          const height = 500;
+          const dark = isDarkMode();
+
+          // Deep clone so simulation can mutate cleanly
+          const nodes = NETWORK_NODES.map(d => ({ ...d }));
+          const links = NETWORK_LINKS.map(d => ({ ...d }));
+
+          // Assign cluster anchor X/Y targets for crisp spatial readability
+          const anchors = {
+            DSRB: { x: width * 0.22, y: height * 0.28 },
+            LUX: { x: width * 0.56, y: height * 0.28 },
+            DEFENSE: { x: width * 0.54, y: height * 0.74 },
+            CRISIS: { x: width * 0.22, y: height * 0.75 }
+          };
+
+          const groupFill = { DSRB: '#0ea5e9', LUX: '#a855f7', DEFENSE: '#f59e0b', CRISIS: '#f43f5e' };
+
+          const svg = d3.select(container).append('svg').attr('width', width).attr('height', height);
+
+          // Background zone boxes for visual storytelling
+          const zones = [
+            { x: 14, y: 14, w: width * 0.40, h: height * 0.43, title: 'DSRB EGEMEN KÜMESİ', col: '#0ea5e9' },
+            { x: width * 0.44, y: 14, w: width * 0.54, h: height * 0.43, title: 'H1 KÖPRÜSÜ 1: LÜKSEMBURG & OFFSHORE ALTYAPISI', col: '#a855f7' },
+            { x: 14, y: height * 0.52, w: width * 0.40, h: height * 0.45, title: 'TR FON & E-PARA KRİZİ KÜMESİ', col: '#f43f5e' },
+            { x: width * 0.44, y: height * 0.52, w: width * 0.54, h: height * 0.45, title: 'H1 KÖPRÜSÜ 2: SAVUNMA KOBİ TEDARİK ZİNCİRİ', col: '#f59e0b' }
+          ];
+
+          svg.selectAll('.zone-box').data(zones).enter().append('rect')
+            .attr('x', d => d.x).attr('y', d => d.y).attr('width', d => d.w).attr('height', d => d.h)
+            .attr('rx', 14)
+            .attr('fill', d => d.col).attr('fill-opacity', dark ? 0.05 : 0.04)
+            .attr('stroke', d => d.col).attr('stroke-opacity', 0.22).attr('stroke-dasharray', '4,4');
+
+          svg.selectAll('.zone-lbl').data(zones).enter().append('text')
+            .attr('x', d => d.x + 12).attr('y', d => d.y + 18)
+            .attr('font-family', 'JetBrains Mono, monospace').attr('font-size', 9.5).attr('font-weight', 700)
+            .attr('fill', d => d.col).attr('opacity', 0.85)
+            .text(d => d.title);
+
+          // Links
+          const link = svg.append('g').selectAll('line').data(links).enter().append('line')
+            .attr('stroke', d => {
+              if (d.type === 'veto') return '#ef4444';
+              if (d.type === 'bridge') return '#f59e0b';
+              if (d.type === 'risk') return '#a855f7';
+              if (d.type === 'crisis') return '#fb7185';
+              return '#38bdf8';
+            })
+            .attr('stroke-width', d => d.type === 'bridge' || d.type === 'veto' ? 2.5 : 1.6)
+            .attr('stroke-dasharray', d => d.type === 'veto' ? '6,5' : (d.type === 'risk' ? '3,3' : 'none'))
+            .attr('stroke-opacity', 0.72)
+            .on('mousemove', (e, d) => showTooltip(e, `<div class="font-bold">${d.label}</div>`))
+            .on('mouseleave', hideTooltip);
+
+          // VETO badge along DSRB <-> TERA line
+          const vetoLabel = svg.append('g').attr('pointer-events', 'none');
+          vetoLabel.append('rect').attr('width', 114).attr('height', 18).attr('rx', 5).attr('x', -57).attr('y', -9)
+            .attr('fill', '#dc2626');
+          vetoLabel.append('text').attr('text-anchor', 'middle').attr('y', 3.5)
+            .attr('fill', '#ffffff').attr('font-family', 'JetBrains Mono, monospace').attr('font-size', 9).attr('font-weight', 700)
+            .text('✕ BAĞ BULUNAMADI');
+
+          // Nodes
+          const node = svg.append('g').selectAll('g').data(nodes).enter().append('g')
+            .attr('class', 'cursor-pointer')
+            .call(d3.drag()
+              .on('start', (e, d) => { if (!e.active) networkSim.alphaTarget(0.3).restart(); d.fx = d.x; d.fy = d.y; })
+              .on('drag', (e, d) => { d.fx = Math.max(24, Math.min(width - 24, e.x)); d.fy = Math.max(24, Math.min(height - 24, e.y)); })
+              .on('end', (e, d) => { if (!e.active) networkSim.alphaTarget(0); d.fx = null; d.fy = null; })
+            )
+            .on('click', (_, d) => {
+              renderNodeDossier(d);
+              node.select('circle').attr('stroke-width', n => n.id === d.id ? 4 : 2);
+            })
+            .on('mousemove', (e, d) => showTooltip(e, `<div class="font-bold" style="color:${groupFill[d.group]}">${d.label}</div><div class="mt-0.5 text-slate-600 dark:text-slate-300">${d.role}</div>`))
+            .on('mouseleave', hideTooltip);
+
+          node.append('circle')
+            .attr('r', d => d.r)
+            .attr('fill', d => groupFill[d.group])
+            .attr('fill-opacity', 0.9)
+            .attr('stroke', dark ? '#0f172a' : '#ffffff')
+            .attr('stroke-width', 2);
+
+          node.append('text')
+            .attr('y', d => d.r + 13)
+            .attr('text-anchor', 'middle')
+            .attr('font-size', 10)
+            .attr('font-weight', 600)
+            .attr('fill', dark ? '#e2e8f0' : '#0f172a')
+            .text(d => d.label);
+
+          // Apply group filter opacity
+          function applyNetworkFilter() {
+            node.transition().duration(250).attr('opacity', d => activeNetworkGroup === 'ALL' || d.group === activeNetworkGroup ? 1 : 0.16);
+            link.transition().duration(250).attr('stroke-opacity', l => {
+              if (activeNetworkGroup === 'ALL') return 0.72;
+              return (l.source.group === activeNetworkGroup || l.target.group === activeNetworkGroup) ? 0.85 : 0.08;
+            });
+          }
+
+          window.__applyNetworkFilter = applyNetworkFilter;
+
+          networkSim = d3.forceSimulation(nodes)
+            .force('link', d3.forceLink(links).id(d => d.id).distance(d => d.type === 'veto' ? 210 : 105).strength(d => d.type === 'veto' ? 0.05 : 0.45))
+            .force('charge', d3.forceManyBody().strength(-320))
+            .force('x', d3.forceX(d => anchors[d.group].x).strength(0.32))
+            .force('y', d3.forceY(d => anchors[d.group].y).strength(0.38))
+            .force('collide', d3.forceCollide(d => d.r + 22))
+            .on('tick', () => {
+              nodes.forEach(d => {
+                d.x = Math.max(38, Math.min(width - 38, d.x));
+                d.y = Math.max(38, Math.min(height - 32, d.y));
+              });
+              link.attr('x1', d => d.source.x).attr('y1', d => d.source.y)
+                  .attr('x2', d => d.target.x).attr('y2', d => d.target.y);
+              node.attr('transform', d => `translate(${d.x},${d.y})`);
+
+              const vetoEdge = links.find(l => l.type === 'veto');
+              if (vetoEdge) {
+                vetoLabel.attr('transform', `translate(${(vetoEdge.source.x + vetoEdge.target.x) / 2},${(vetoEdge.source.y + vetoEdge.target.y) / 2})`);
+              }
+            });
+
+          applyNetworkFilter();
+          renderNodeDossier(nodes.find(n => n.id === 'DSRB'));
+        } catch (err) {
+          console.error('Network Graph Error:', err);
+        }
+      }
+
+      // =========================================================================
+      // 7. SECTION 6: 4 CHANNELS & 7 DATA GAPS RENDERING
+      // =========================================================================
+      function renderChannels() {
+        const container = document.getElementById('channels-container');
+        if (!container) return;
+        const barColors = { rose: 'bg-rose-500', amber: 'bg-amber-500', sky: 'bg-sky-500', emerald: 'bg-emerald-500' };
+        const badgeColors = {
+          rose: 'bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-500/30',
+          amber: 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30',
+          sky: 'bg-sky-500/15 text-sky-600 dark:text-sky-400 border-sky-500/30',
+          emerald: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30'
+        };
+
+        container.innerHTML = CHANNELS.map(ch => `
+          <div class="rounded-2xl border border-slate-200 dark:border-intel-border bg-white dark:bg-intel-card p-5 shadow-sm flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-mono font-bold text-slate-500 dark:text-slate-400">${ch.id.toUpperCase()}</span>
+                <span class="rounded-md border px-2 py-0.5 text-[10px] font-mono font-bold ${badgeColors[ch.riskColor]}">RİSK: ${ch.risk}</span>
+              </div>
+              <h3 class="text-base font-bold leading-snug">${ch.title}</h3>
+              <div>
+                <div class="flex justify-between text-[11px] font-mono mb-1">
+                  <span class="text-slate-500 dark:text-slate-400">${ch.verdict}</span>
+                  <span class="font-bold">${ch.riskPct}%</span>
+                </div>
+                <div class="h-2 w-full rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                  <div class="h-full rounded-full ${barColors[ch.riskColor]}" style="width: ${ch.riskPct}%"></div>
+                </div>
+              </div>
+              <ul class="space-y-2 text-xs text-slate-600 dark:text-slate-300 leading-relaxed pt-1">
+                ${ch.points.map(p => `<li class="flex items-start gap-2"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${barColors[ch.riskColor]}"></span><span>${p}</span></li>`).join('')}
+              </ul>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      function renderDataGaps() {
+        const container = document.getElementById('gaps-container');
+        if (!container) return;
+        container.innerHTML = DATA_GAPS.map(g => `
+          <button type="button" data-query="${g.query.replace(/"/g, '&quot;')}" class="gap-copy-card text-left rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 p-4 hover:border-purple-500/60 hover:bg-purple-500/5 transition group">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-xs font-mono font-bold text-purple-600 dark:text-purple-400">BOŞLUK #${g.num} • VERİ YOK</span>
+              <span class="text-[10px] font-mono text-slate-400 group-hover:text-purple-400 transition">OSINT Sorgusunu Kopyala ⧉</span>
+            </div>
+            <div class="text-sm font-bold">${g.title}</div>
+            <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">${g.desc}</p>
+            <div class="mt-2 rounded-lg bg-slate-200/70 dark:bg-slate-950 px-2.5 py-1.5 text-[10px] font-mono text-slate-600 dark:text-slate-400 truncate">${g.query}</div>
+          </button>
+        `).join('');
+
+        container.querySelectorAll('.gap-copy-card').forEach(btn => {
+          btn.addEventListener('click', () => {
+            copyTextSafe(btn.dataset.query, 'Döngü 2 OSINT sorgusu kopyalandı');
+          });
+        });
+      }
+
+      // =========================================================================
+      // 8. EVENT BINDINGS & RESPONSIVE REDRAW
+      // =========================================================================
+      function redrawAllCharts() {
+        renderACHChart();
+        renderTimeline();
+        renderScaleChart();
+        renderNHNChart();
+        renderInvestorDonut();
+        renderNetworkGraph();
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        // Initial Render
+        renderACHTable();
+        renderEvidenceInspector('E3');
+        renderChannels();
+        renderDataGaps();
+        redrawAllCharts();
+
+        // Theme toggle
+        document.getElementById('btn-theme-toggle')?.addEventListener('click', () => {
+          document.documentElement.classList.toggle('dark');
+          redrawAllCharts();
+        });
+
+        // Copy Executive Summary button
+        document.getElementById('btn-copy-summary')?.addEventListener('click', () => {
+          const summary = [
+            'DSRB (100 Mr €) × Türkiye Fon Krizi — Döngü 1 OSINT Özeti (1 Aralık 2026)',
+            '• ACH Sıralaması: H1 (Yapısal Kör Nokta: 0 Ceza / +21 Destek — BİRİNCİL) > H0 (Saf Savunma: 6 Ceza / +14) > H2 (Sermaye Parkı: 17 Ceza — VETO).',
+            '• Doğrudan aktör/sermaye bağı: BAĞ BULUNAMADI. DSRB mevduat almaz, 2027 öncesi faaliyet yok, ilk peşin taahhüt ~4 Mr €.',
+            '• Ölçek Denetimi: "200 Mr $" iddiası BIST kâğıt değer kaybıdır (173,5 Mr $). 131 fon ~18,3 Mr $, MASAK doğrudan yurt dışı virman 8,3 Mr TL (~164 Mn $), 9 ülkede dondurulan ~13 Mr TL (~257 Mn $).',
+            '• H1 Kanıtları: Pusula → Edmond de Rothschild (Lux) 2,931 Mr TL THYAO virmanı; Lux/CH AMC sertifika kamuflajı; TEHOL → Best Grup Savunma (%70, 17,5 Mn $); Clearstream omnibus & Md. 346 TFEU kör noktaları.'
+          ].join('\n');
+          copyTextSafe(summary, 'Yönetici özeti panoya kopyalandı');
+        });
+
+        // ACH Filter Buttons
+        document.querySelectorAll('.ach-filter-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            activeACHFilter = btn.dataset.filter;
+            document.querySelectorAll('.ach-filter-btn').forEach(b => {
+              const active = b === btn;
+              b.className = active
+                ? 'ach-filter-btn rounded-xl bg-sky-600 px-3 py-1.5 text-xs font-semibold text-white transition'
+                : 'ach-filter-btn rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-intel-card px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:border-sky-500 transition';
+            });
+            renderACHTable();
+          });
+        });
+
+        // Scale Mode Toggle (Linear / Log)
+        const btnLin = document.getElementById('btn-scale-linear');
+        const btnLog = document.getElementById('btn-scale-log');
+        btnLin?.addEventListener('click', () => {
+          scaleMode = 'linear';
+          btnLin.className = 'rounded-lg bg-sky-600 px-3 py-1.5 text-white transition';
+          btnLog.className = 'rounded-lg px-3 py-1.5 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition';
+          renderScaleChart();
+        });
+        btnLog?.addEventListener('click', () => {
+          scaleMode = 'log';
+          btnLog.className = 'rounded-lg bg-sky-600 px-3 py-1.5 text-white transition';
+          btnLin.className = 'rounded-lg px-3 py-1.5 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition';
+          renderScaleChart();
+        });
+
+        // Network Cluster Filter Buttons
+        document.querySelectorAll('.net-filter-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            activeNetworkGroup = btn.dataset.group;
+            document.querySelectorAll('.net-filter-btn').forEach(b => {
+              const active = b === btn;
+              b.className = active
+                ? 'net-filter-btn rounded-xl bg-sky-600 px-3 py-1.5 text-xs font-semibold text-white transition'
+                : 'net-filter-btn rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-intel-card px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 transition';
+            });
+            if (window.__applyNetworkFilter) window.__applyNetworkFilter();
+          });
+        });
+
+        // Reset network layout
+        document.getElementById('btn-reset-network')?.addEventListener('click', () => {
+          renderNetworkGraph();
+        });
+
+        // Debounced responsive resize redraw
+        let resizeTimer;
+        window.addEventListener('resize', () => {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(redrawAllCharts, 220);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
