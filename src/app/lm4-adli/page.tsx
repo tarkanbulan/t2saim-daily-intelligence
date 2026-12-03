@@ -1,6 +1,8 @@
 import { getLatestLm4Telemetry } from "@/lib/lm4";
 import { Activity, ExternalLink, FileCheck2, Radio, ShieldAlert } from "lucide-react";
 
+export const dynamic = "force-dynamic";
+
 export default function Lm4AdliPage() {
   const data = getLatestLm4Telemetry();
 
@@ -95,6 +97,37 @@ export default function Lm4AdliPage() {
               {data.lm4_lf_scan.lexicons_loaded.join(", ")}
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* 20 Kriterli Günlük Yapay Gündem & Medya Çerçeveleme Radarı (04.12.2026) */}
+      <section className="bg-white border border-[#e2dfd7] border-l-4 border-l-[#8b1e3f] rounded-xl p-5 sm:p-7 shadow-sm space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div className="inline-flex items-center gap-2 text-xs font-mono text-[#8b1e3f] font-bold">
+              <ShieldAlert className="w-4 h-4" />
+              <span>GÜNLÜK MEDYA &amp; SÖYLEM RADARI · 04.12.2026 (02:27 UTC+3)</span>
+            </div>
+            <h2 className="font-serif-editorial text-xl sm:text-2xl font-bold text-[#121417] mt-1">
+              20 Kriterli Yapay Gündem Yaratma Puanlama Raporu (68 / 100)
+            </h2>
+          </div>
+          <a
+            href="/special/yapay-gundem-medya-radari-2026-12-04.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#1e3a5f] text-white text-xs font-semibold hover:bg-[#162c48] transition-colors"
+          >
+            <span>Tam Ekran Aç (Mobil / Light-Dark)</span>
+            <ExternalLink className="w-3.5 h-3.5" />
+          </a>
+        </div>
+        <div className="w-full rounded-lg overflow-hidden border border-[#e2dfd7] bg-[#faf9f6]">
+          <iframe
+            src="/special/yapay-gundem-medya-radari-2026-12-04.html"
+            title="20 Kriterli Medya ve Sosyal Medya Gündem Radarı (04.12.2026)"
+            className="w-full h-[780px] border-0"
+          />
         </div>
       </section>
 
