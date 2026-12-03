@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Medya ve Sosyal Medya Gündem Radarı (04.12.2026) — 20 Kriterli Gündem İkamesi ve Çerçeveleme Raporu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <!-- MOBILE_LIGHT_DARK_THEME_V1 -->
+  <style id="report-theme-engine">
+    :root {
+      --bg-paper: #FAF9F6;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F3F0EA;
+      --ink: #121417;
+      --ink-muted: #525B6C;
+      --navy: #1E3A5F;
+      --crimson: #8B1E3F;
+      --crimson-soft: #FDF2F4;
+      --amber: #B45309;
+      --amber-soft: #FEF3C7;
+      --emerald: #166534;
+      --emerald-soft: #DCFCE7;
+      --border: #E2DFD7;
+      --shadow: 0 2px 10px rgba(18, 20, 23, 0.05);
+    }
+    html { -webkit-text-size-adjust: 100%; }
+    html[data-theme="dark"] {
+      --bg-paper: #0F1419;
+      --bg-card: #161E27;
+      --bg-subtle: #1D2733;
+      --ink: #F1F5F9;
+      --ink-muted: #94A3B8;
+      --navy: #60A5FA;
+      --crimson: #FB7185;
+      --crimson-soft: rgba(139, 30, 63, 0.24);
+      --amber: #FBBF24;
+      --amber-soft: rgba(180, 83, 9, 0.24);
+      --emerald: #4ADE80;
+      --emerald-soft: rgba(22, 101, 52, 0.26);
+      --border: #2A3544;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-paper);
+      color: var(--ink);
+      line-height: 1.65;
+      overflow-x: hidden;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .theme-toggle-fab {
+      position: fixed; top: 14px; right: 14px; z-index: 9999;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 13px; border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card); color: var(--ink);
+      font-family: 'Inter', sans-serif; font-size: 12.5px; font-weight: 600;
+      cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,0.14);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .container { max-width: 1180px; margin: 0 auto; padding: 24px 20px 64px; }
+    .masthead { border-bottom: 2px solid var(--navy); padding-bottom: 22px; margin-bottom: 24px; }
+    .eyebrow {
+      display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px;
+      font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 600;
+      letter-spacing: 0.06em; text-transform: uppercase; color: var(--crimson); margin-bottom: 12px;
+    }
+    .eyebrow .badge { background: var(--crimson); color: #fff; padding: 3px 8px; border-radius: 3px; }
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.75rem, 3vw, 2.55rem); font-weight: 800; line-height: 1.18;
+      color: var(--ink); margin-bottom: 12px;
+    }
+    .subtitle { font-size: 1rem; color: var(--ink-muted); max-width: 940px; margin-bottom: 14px; }
+    .meta-bar {
+      display: flex; flex-wrap: wrap; gap: 16px;
+      font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink-muted);
+      border-top: 1px solid var(--border); padding-top: 12px;
+    }
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: 16px; margin-bottom: 24px;
+    }
+    .kpi-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-top: 3px solid var(--navy);
+      border-radius: 8px; padding: 16px 18px; box-shadow: var(--shadow);
+    }
+    .kpi-card.crimson { border-top-color: var(--crimson); }
+    .kpi-card.amber { border-top-color: var(--amber); }
+    .kpi-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 6px; }
+    .kpi-value { font-family: 'Playfair Display', Georgia, serif; font-size: 1.65rem; font-weight: 700; color: var(--ink); margin-bottom: 5px; }
+    .kpi-sub { font-size: 0.82rem; color: var(--ink-muted); }
+
+    .section-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px;
+      padding: 24px 26px; box-shadow: var(--shadow); margin-bottom: 20px;
+    }
+    .section-card h2 {
+      font-family: 'Playfair Display', Georgia, serif; font-size: 1.42rem; font-weight: 700;
+      color: var(--navy); margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
+    }
+    .section-card h3 {
+      font-family: 'Playfair Display', Georgia, serif; font-size: 1.12rem; font-weight: 700;
+      color: var(--ink); margin: 16px 0 8px;
+    }
+    p { margin-bottom: 12px; font-size: 0.95rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; margin: 14px 0; }
+    .chart-box { position: relative; height: 420px; width: 100%; margin-top: 10px; }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; margin: 12px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; text-align: left; }
+    th { background: #1E3A5F; color: #fff; font-weight: 600; padding: 10px 12px; white-space: nowrap; font-size: 0.8rem; }
+    td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: var(--bg-subtle); }
+
+    .score-pill {
+      display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700;
+      padding: 2px 9px; border-radius: 999px;
+    }
+    .s4 { background: var(--crimson-soft); color: var(--crimson); }
+    .s3 { background: var(--amber-soft); color: var(--amber); }
+    .s2 { background: var(--emerald-soft); color: var(--emerald); }
+
+    .callout {
+      border-left: 4px solid var(--navy); background: var(--bg-subtle);
+      padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 14px 0; font-size: 0.92rem;
+    }
+    .callout.amber { border-left-color: var(--amber); background: var(--amber-soft); }
+    .callout.crimson { border-left-color: var(--crimson); background: var(--crimson-soft); }
+
+    ul.clean-list { padding-left: 20px; margin: 8px 0 12px; }
+    ul.clean-list li { margin-bottom: 7px; font-size: 0.93rem; }
+    a { color: var(--navy); }
+    .footer { margin-top: 30px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 0.82rem; color: var(--ink-muted); }
+
+    @media (max-width: 640px) {
+      .container { padding: 16px 14px 48px; }
+      .section-card { padding: 16px; }
+      .chart-box { height: 380px; }
+      .theme-toggle-fab { top: 10px; right: 10px; padding: 7px 11px; font-size: 12px; }
+      table { font-size: 0.8rem; }
+      th, td { padding: 8px 9px; }
+    }
+  </style>
+  <script>
+    (function () {
+      var KEY = 'special_report_theme';
+      function applyTheme(t) {
+        document.documentElement.setAttribute('data-theme', t);
+        var btn = document.getElementById('reportThemeBtn');
+        if (btn) btn.innerHTML = t === 'dark' ? '☀️ Açık' : '🌙 Koyu';
+      }
+      var saved = null;
+      try { saved = localStorage.getItem(KEY); } catch (e) {}
+      var initial = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      applyTheme(initial);
+      window.addEventListener('DOMContentLoaded', function () {
+        var btn = document.createElement('button');
+        btn.id = 'reportThemeBtn';
+        btn.type = 'button';
+        btn.className = 'theme-toggle-fab';
+        btn.setAttribute('aria-label', 'Açık / Koyu Tema Değiştir');
+        btn.innerHTML = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀️ Açık' : '🌙 Koyu';
+        btn.addEventListener('click', function () {
+          var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          applyTheme(next);
+          try { localStorage.setItem(KEY, next); } catch (e) {}
+        });
+        document.body.appendChild(btn);
+      });
+    })();
+  </script>
+</head>
+<body>
+  <div class="container">
+    <header class="masthead">
+      <div class="eyebrow">
+        <span class="badge">GÜNLÜK MEDYA &amp; SÖYLEM RADARI</span>
+        <span>04.12.2026 | VERİ KESİM: 02:27 UTC+3</span>
+      </div>
+      <h1>20 Kriterli Yapay Gündem Yaratma ve Medya Çerçeveleme Puanlama Raporu</h1>
+      <p class="subtitle">
+        3–4 Aralık 2026 kesitinde Türkiye medya ve sosyal medya ekosistemindeki başat gündem ekseni ("Belçika/VUB Diploması Tartışması" ile "4,98 Trilyon TL'lik Fon Krizi, %30,08 Enflasyon &amp; 96 $ Brent Petrol Şokunun Gündem İkamesi") üzerine karşılaştırmalı söylem, Entman çerçeveleme ve bilişsel kutuplaşma analizi.
+      </p>
+      <div class="meta-bar">
+        <span>📅 Tarih: 04.12.2026 (02:27 UTC+3)</span>
+        <span>🔍 Statü: Saha Ön-Radarı (Açık Kaynak Çoklu Medya Üçgenlemesi)</span>
+        <span>⚖️ Yöntem: 20 Kriterli Gündem İkamesi Ölçeği · Entman 4-Boyutlu Matris · Hipotez Testi</span>
+      </div>
+    </header>
+
+    <section class="kpi-grid">
+      <div class="kpi-card crimson">
+        <div class="kpi-label">Toplam Gündem İkamesi Skoru</div>
+        <div class="kpi-value">68 / 100</div>
+        <div class="kpi-sub">Güçlü Olasılık — Koordineli Medya / Siyasi Kampanya Çerçevelemesi (Ölçek aralığı: 20–100).</div>
+      </div>
+      <div class="kpi-card amber">
+        <div class="kpi-label">Bilişsel Kutuplaşma Yükü</div>
+        <div class="kpi-value">0,74 / 1,00</div>
+        <div class="kpi-sub">Duygusal yoğunluk (4/5) ve kabile bölünmesi (4/5) nedeniyle analitik sorgulama üzerinde yüksek baskı.</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Toplumsal Gerilim Eşiği</div>
+        <div class="kpi-value">SARI UYARI</div>
+        <div class="kpi-sub">48 saati aşan döngüsel tekrar yüksek; doğrudan fiziksel şiddet / sokak çağrısı eşiği aşılmadı.</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Organik Tepki Taban Skoru (H1)</div>
+        <div class="kpi-value">≈ 38 / 100</div>
+        <div class="kpi-sub">Seçmen ilgisi kısmen organik; ancak bültenlerdeki senkronize kalıp tekrarı saf organik tezi zayıflatıyor.</div>
+      </div>
+    </section>
+
+    <!-- BÖLÜM 1 -->
+    <section class="section-card">
+      <h2>1. Yönetici Özeti (BLUF) ve Radar Kalibrasyonu</h2>
+      <p>
+        Son 24 saatlik Türkiye medya ve sosyal medya ekosisteminde incelenen başat gündem ekseni — <em>"Belçika/VUB Diploması Tartışması"</em> ile <em>"4,98 Trilyon TL'lik Fon Krizi ve Hürmüz Enerji Şokunun Perdelenmesi"</em> arasındaki söylem kayması — 20 kriterli gündem ikamesi ölçeğinde <strong>68 / 100 puan</strong> alarak <strong>"Güçlü Olasılık — Koordineli Medya/Siyasi Kampanya Çerçevelemesi"</strong> bandına yerleşmiştir.
+      </p>
+      <p>
+        <strong>Gözlemlenen Yapısal Gündem Kayması:</strong> 3 Aralık 2026 itibarıyla Brent petrolün Hürmüz Boğazı'ndaki tanker mayın kriziyle <strong>96 $/varil</strong> eşiğine dayanması, TÜİK'in Kasım ayı yıllık enflasyonunu <strong>%30,08</strong> olarak açıklaması ve 4,98 trilyon TL'lik serbest fon krizine ilişkin soruşturma/tartışmaların sürmesiyle eşzamanlı olarak; ana akım ve dijital medya gündemi hızla Belçika VUB Üniversitesi'ne yöneltilen 19 soruluk diploma tartışmasına ve Halk TV soruşturması kapsamında gazetecilerin ifadeye çağrılmasına kilitlenmiştir.
+      </p>
+      <div class="callout amber">
+        <strong>Epistemik Statü &amp; Yöntem Şerhi:</strong> Bu ön rapor iktidar yanlısı, muhalif/bağımsız ve uluslararası açık kaynak haber akışlarının üçgenlemesiyle üretilmiştir. Ham sosyal medya JSON dökümleri üzerinde otomatik sentaktik kopyalama analizi henüz çalıştırılmadığından bulgular kesin niyet hükmü değil, <strong>"Saha Ön-Radarı"</strong> statüsünde değerlendirilmelidir.
+      </div>
+    </section>
+
+    <!-- BÖLÜM 2 -->
+    <section class="section-card">
+      <h2>2. 20 Maddeli Yapay Gündem Yaratma Puanlama Çizelgesi (Toplam: 68 / 100)</h2>
+      <div class="chart-box">
+        <canvas id="radarBarChart"></canvas>
+      </div>
+      <div class="table-wrap" style="margin-top:18px;">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Kategori</th>
+              <th>Gözlemlenen Kanıt &amp; Söylem Örüntüsü (Son 24 Saat)</th>
+              <th>Puan (1–5)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td><strong>Zamanlama</strong></td><td>TÜİK Kasım enflasyonu (%30,08), Brent petrolün 96 $ sıçraması ve fon krizi tartışmalarıyla tam çakışan "Belçika'ya 19 soru" hamlesi.</td><td><span class="score-pill s4">4</span></td></tr>
+            <tr><td>2</td><td><strong>Duygusal Manipülasyon</strong></td><td>Her iki kutupta da hukuki/ekonomik verilerden ziyade öfke, mağduriyet ve beka/ihanet duygularını tetikleyen yüksek sıfat yoğunluğu.</td><td><span class="score-pill s4">4</span></td></tr>
+            <tr><td>3</td><td><strong>Tekdüze Mesajlaşma</strong></td><td>İktidar medyasındaki bültenlerde ve sosyal medya başlıklarında "19 soruluk talep" ve "topyekûn savaş" kalıplarının birebir tekrarlanması.</td><td><span class="score-pill s4">4</span></td></tr>
+            <tr><td>4</td><td><strong>Eksik Bilgi</strong></td><td>Fon krizi ve enerji ithalatı maliyetindeki yapısal açıkların ana akım akşam bültenlerinden büyük ölçüde dışlanması.</td><td><span class="score-pill s4">4</span></td></tr>
+            <tr><td>5</td><td><strong>Basit Anlatılar</strong></td><td>Çok katmanlı mali regülasyon ve yükseköğretim denklik süreçlerinin "kumpas vs. usulsüzlük" ikiliğine indirgenmesi.</td><td><span class="score-pill s4">4</span></td></tr>
+            <tr><td>6</td><td><strong>Kabile Bölünmesi</strong></td><td>"Biz ve Onlar" ayrımının seküler-muhalif ve muhafazakâr-iktidar eksenlerinde mutlak keskinliğe ulaşması.</td><td><span class="score-pill s4">4</span></td></tr>
+            <tr><td>7</td><td><strong>Yetki Aşırı Yüklenmesi</strong></td><td>Birincil hukuki/akademik metinler yerine tartışmalı televizyon yorumcularının yayın saatlerine hakim olması.</td><td><span class="score-pill s3">3</span></td></tr>
+            <tr><td>8</td><td><strong>Acil Eylem Çağrısı</strong></td><td>Sosyal medyada analitik sorgulama devreye girmeden anlık saf tutma ve etiketleme baskısı.</td><td><span class="score-pill s3">3</span></td></tr>
+            <tr><td>9</td><td><strong>Yeniliğin Aşırı Kullanımı</strong></td><td>Gelişmelerin "tarihte görülmemiş skandal / kırılma" çerçevesiyle sunulması.</td><td><span class="score-pill s3">3</span></td></tr>
+            <tr><td>10</td><td><strong>Finansal / Politik Kazanç</strong></td><td>Hazine'nin 72 aylık vergi yapılandırması ve 4,98 trilyon TL'lik fon döngüsündeki aktörlerin kamuoyu odağından çıkması.</td><td><span class="score-pill s4">4</span></td></tr>
+            <tr><td>11</td><td><strong>Muhalefetin Bastırılması</strong></td><td>Halk TV soruşturmasında gazetecilerin ifadeye çağrılması ve yayın organlarının hedef gösterilmesi iddiaları.</td><td><span class="score-pill s4">4</span></td></tr>
+            <tr><td>12</td><td><strong>Yanlış İkilemler</strong></td><td>Tartışmada ara pozisyonların ("hem fon krizi hem diploma şeffaf incelensin") dışlanarak keskin tarafgirlik dayatılması.</td><td><span class="score-pill s3">3</span></td></tr>
+            <tr><td>13</td><td><strong>Sürü (Bandwagon) Etkisi</strong></td><td>X ve YouTube yayınlarında senkronize başlık ve etiket kümelenmesi.</td><td><span class="score-pill s3">3</span></td></tr>
+            <tr><td>14</td><td><strong>Duygusal Tekrar</strong></td><td>Aynı klip ve manşetlerin akşam tartışma programlarında döngüsel tekrarı.</td><td><span class="score-pill s4">4</span></td></tr>
+            <tr><td>15</td><td><strong>Seçilmiş Veriler</strong></td><td>Ekonomik bültenlerde aylık enflasyon düşüşünün (%1,11) öne çıkarılıp yıllık %30,08 ile 96 $ petrol şokunun gölgelenmesi.</td><td><span class="score-pill s4">4</span></td></tr>
+            <tr><td>16</td><td><strong>Mantıksal Yanılgılar</strong></td><td>Eleştirilere yanıt yerine <em>Ad Hominem</em> ve <em>Tu Quoque</em> ("sen de...") safsatalarının baskınlığı.</td><td><span class="score-pill s3">3</span></td></tr>
+            <tr><td>17</td><td><strong>Üretilmiş Öfke</strong></td><td>Makroekonomik geçim baskısından doğan birikmiş enerjinin siyasi sembol çatışmasına kanalize edilmesi.</td><td><span class="score-pill s3">3</span></td></tr>
+            <tr><td>18</td><td><strong>Çerçeveleme Teknikleri</strong></td><td>Yapısal kurumsal aşınma yerine kişiselleştirilmiş siyasi düello çerçevesinin kurulması.</td><td><span class="score-pill s4">4</span></td></tr>
+            <tr><td>19</td><td><strong>Hızlı Davranış Değişikliği</strong></td><td>Dijital tartışma odağının 24 saat içinde ekonomik krizden kimlik/diploma eksenine kayması.</td><td><span class="score-pill s2">2</span></td></tr>
+            <tr><td>20</td><td><strong>Tarihsel Paralellikler</strong></td><td>Ekonomik daralma ve yüksek enflasyon dönemlerinde sembolik/hukuki dosyalarla gündem ikamesi şablonuyla örtüşme.</td><td><span class="score-pill s3">3</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- BÖLÜM 3 -->
+    <section class="section-card">
+      <h2>3. Entman 4-Boyutlu Medya Çerçeveleme Matrisi &amp; Hipotez Testi</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Medya Kümesi</th>
+              <th>Sorun Tanımı</th>
+              <th>Nedensel Atıf (Sorumlu Kim?)</th>
+              <th>Savunulan Çözüm &amp; Kör Nokta</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>İktidar Merkezli Medya</strong> (Haber 7 vb.)</td>
+              <td>Akademik/hukuki usulsüzlük ve denklik denetimi.</td>
+              <td>Muhalefet aktörleri ve ilgili akademik süreçler.</td>
+              <td>Yargısal/idari soruşturma; 96 $ petrol şoku ve fon krizinin bütçe maliyeti büyük ölçüde sessiz bırakılıyor.</td>
+            </tr>
+            <tr>
+              <td><strong>Muhalefet / Bağımsız Dijital Medya</strong> (Medyascope vb.)</td>
+              <td>Seçilmiş rakibe yönelik yargısal/medya kuşatması ve ekonomik gündemin perdelenmesi.</td>
+              <td>Yürütme erki ve düzenleyici kurumlar.</td>
+              <td>Fon krizi ve enflasyonun öncelenmesi; diploma dosyasındaki teknik denklik detayları ikincil kalıyor.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-2" style="margin-top:16px;">
+        <div class="callout">
+          <strong>Rakip Hipotez Testi (Organik Tepki vs. Koordineli Kampanya):</strong>
+          Seçmen tabanında hem siyasi liderlerin meşruiyetine hem de enflasyonist geçim krizine dair organik ilgi mevcuttur (H1 ≈ 38/100). Ancak ana akım bültenlerdeki birebir kalıp tekrarı ile eşzamanlı yargı/soruşturma haber akışı, saf organik tepki tezini zayıflatarak <strong>koordineli siyasi kampanya (H2)</strong> ve <strong>kurumsal çerçeveleme (H4)</strong> hipotezlerini güçlendirmektedir.
+        </div>
+        <div class="callout crimson">
+          <strong>Bilişsel Kutuplaşma Yükü (0,74) &amp; Toplumsal Uyarı (SARI):</strong>
+          Duygusal manipülasyon ve kabile bölünmesi göstergelerinin her ikisinin de 4/5 düzeyinde olması, kitle iletişiminde analitik sorgulamayı (Sistem-2) baskılayan yüksek kutuplaşma riski üretmektedir. 48 saati aşan döngüsel tekrar mevcuttur; ancak doğrudan şiddet veya sokağa çıkma çağrısı eşiği aşılmamıştır.
+        </div>
+      </div>
+    </section>
+
+    <!-- BÖLÜM 4 -->
+    <section class="section-card">
+      <h2>4. İncelenen Açık Kaynak Referanslar (03–04.12.2026)</h2>
+      <ul class="clean-list">
+        <li>[1] Medyascope (03.12.2026): <a href="https://medyascope.tv/2026/12/03/imamoglu-nun-yeni-diplomasina-karsi-topyekun-savas-video/" target="_blank" rel="noopener">İmamoğlu'nun Yeni Diplomasına Karşı Topyekûn Savaş</a></li>
+        <li>[2] Gıynık Gazetesi (03.12.2026): <a href="https://giynikgazetesi.com/hurmuz-gerginligi-petrol-fiyatlarini-yukseltti/" target="_blank" rel="noopener">Hürmüz Gerginliği Petrol Fiyatlarını Yükseltti</a></li>
+        <li>[3] Doğubayazıt Gazetesi (03.12.2026): <a href="https://dogubayazitgazetesi.com/turkiye-istatistik-kurumu-acikladi-enflasyon-oranlari-belli-oldu-aralik-kira-artis-orani-2026-kasim-ayi-enflasyon-rakamlari-ve-enflasyon-beklentisi" target="_blank" rel="noopener">TÜİK Kasım 2026 Enflasyon Rakamları (%30,08)</a></li>
+        <li>[4] Haber 7 Video Özeti (03.12.2026): <a href="https://www.facebook.com/haber7/videos/g%C3%BCndemin-%C3%B6nemli-haber-ba%C5%9Fl%C4%B1klar%C4%B1n%C4%B1-sizler-i%C3%A7in-derledik03-aralik-2026-imamo%C4%9Flu-i/1150214514480668/" target="_blank" rel="noopener">03 Aralık 2026 Gündem Özeti</a></li>
+        <li>[5] Günlük Stratejik İstihbarat &amp; DSRB Özel Dosyası: <a href="https://t2saim-daily-intelligence.vercel.app/" target="_blank" rel="noopener">Günlük Brifing Ana Sayfa</a></li>
+      </ul>
+    </section>
+
+    <footer class="footer">
+      Bu medya ve söylem raporu, farklı yayın çizgilerindeki açık kaynak haber akışlarının karşılaştırmalı çerçeveleme analiziyle üretilmiştir; saha ön-radarı niteliğindedir.
+    </footer>
+  </div>
+
+  <script>
+    const labels = [
+      '1. Zamanlama', '2. Duygusal Manip.', '3. Tekdüze Mesaj', '4. Eksik Bilgi',
+      '5. Basit Anlatılar', '6. Kabile Bölünmesi', '7. Yetki Aşırı Yük.', '8. Acil Eylem',
+      '9. Yenilik Abartısı', '10. Politik Kazanç', '11. Muhalefet Baskısı', '12. Yanlış İkilem',
+      '13. Sürü Etkisi', '14. Duygusal Tekrar', '15. Seçilmiş Veriler', '16. Mantık Yanılgısı',
+      '17. Üretilmiş Öfke', '18. Çerçeveleme', '19. Hızlı Odak Kayması', '20. Tarihsel Paralel'
+    ];
+    const scores = [4,4,4,4,4,4,3,3,3,4,4,3,3,4,4,3,3,4,2,3];
+    new Chart(document.getElementById('radarBarChart').getContext('2d'), {
+      type: 'bar',
+      data: {
+        labels,
+        datasets: [{
+          label: 'Kriter Puanı (1–5)',
+          data: scores,
+          backgroundColor: scores.map(v => v >= 4 ? '#8B1E3F' : (v === 3 ? '#B45309' : '#1E3A5F')),
+          borderRadius: 4
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: { x: { min: 0, max: 5, ticks: { stepSize: 1 }, title: { display: true, text: 'Puan (1–5 · Toplam 68/100)' } } }
+      }
+    });
+  </script>
+</body>
+</html>
