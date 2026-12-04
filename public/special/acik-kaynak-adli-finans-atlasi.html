@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Küresel Açık Kaynak Adli Finans ve Şeffaflık Veritabanları Atlası (Dünya Haritalı)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <!-- MOBILE_LIGHT_DARK_THEME_V1 -->
+  <style id="report-theme-engine">
+    :root {
+      --bg-paper: #FAF9F6;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F3F0EA;
+      --ink: #121417;
+      --ink-muted: #525B6C;
+      --navy: #1E3A5F;
+      --crimson: #8B1E3F;
+      --crimson-soft: #FDF2F4;
+      --amber: #B45309;
+      --amber-soft: #FEF3C7;
+      --emerald: #166534;
+      --emerald-soft: #DCFCE7;
+      --border: #E2DFD7;
+      --shadow: 0 2px 10px rgba(18, 20, 23, 0.05);
+    }
+    html { -webkit-text-size-adjust: 100%; }
+    html[data-theme="dark"] {
+      --bg-paper: #0F1419;
+      --bg-card: #161E27;
+      --bg-subtle: #1D2733;
+      --ink: #F1F5F9;
+      --ink-muted: #94A3B8;
+      --navy: #60A5FA;
+      --crimson: #FB7185;
+      --crimson-soft: rgba(139, 30, 63, 0.24);
+      --amber: #FBBF24;
+      --amber-soft: rgba(180, 83, 9, 0.24);
+      --emerald: #4ADE80;
+      --emerald-soft: rgba(22, 101, 52, 0.26);
+      --border: #2A3544;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-paper);
+      color: var(--ink);
+      line-height: 1.65;
+      overflow-x: hidden;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .theme-toggle-fab {
+      position: fixed; top: 14px; right: 14px; z-index: 9999;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 13px; border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card); color: var(--ink);
+      font-family: 'Inter', sans-serif; font-size: 12.5px; font-weight: 600;
+      cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,0.14);
+    }
+    .container { max-width: 1220px; margin: 0 auto; padding: 24px 20px 64px; }
+    .masthead { border-bottom: 2px solid var(--navy); padding-bottom: 22px; margin-bottom: 24px; }
+    .eyebrow {
+      display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px;
+      font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 600;
+      letter-spacing: 0.06em; text-transform: uppercase; color: var(--crimson); margin-bottom: 12px;
+    }
+    .eyebrow .badge { background: var(--crimson); color: #fff; padding: 3px 8px; border-radius: 3px; }
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.8rem, 3vw, 2.55rem); font-weight: 800; line-height: 1.18;
+      color: var(--ink); margin-bottom: 12px;
+    }
+    .subtitle { font-size: 1rem; color: var(--ink-muted); max-width: 960px; margin-bottom: 14px; }
+    .section-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px;
+      padding: 22px 24px; box-shadow: var(--shadow); margin-bottom: 22px;
+    }
+    .section-card h2 {
+      font-family: 'Playfair Display', Georgia, serif; font-size: 1.4rem; font-weight: 700;
+      color: var(--navy); margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
+    }
+    #worldMap { width: 100%; height: 470px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; align-items: center; }
+    .filter-btn {
+      font-family: 'Inter', sans-serif; font-size: 0.85rem; font-weight: 600;
+      padding: 7px 14px; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--bg-subtle); color: var(--ink); cursor: pointer;
+    }
+    .filter-btn.active { background: #1E3A5F; color: #fff; border-color: #1E3A5F; }
+    .search-input {
+      margin-left: auto; min-width: 240px; padding: 8px 12px; border-radius: 6px;
+      border: 1px solid var(--border); background: var(--bg-paper); color: var(--ink); font-size: 0.88rem;
+    }
+    .cards-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px;
+    }
+    .db-card {
+      background: var(--bg-subtle); border: 1px solid var(--border); border-top: 3px solid var(--navy);
+      border-radius: 8px; padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .db-card.leak { border-top-color: var(--crimson); }
+    .db-card.registry { border-top-color: var(--amber); }
+    .db-card.official { border-top-color: var(--emerald); }
+    .tag {
+      display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700;
+      padding: 2px 7px; border-radius: 4px; margin-bottom: 8px; text-transform: uppercase;
+    }
+    .tag-leak { background: var(--crimson-soft); color: var(--crimson); }
+    .tag-registry { background: var(--amber-soft); color: var(--amber); }
+    .tag-official { background: var(--emerald-soft); color: var(--emerald); }
+    .db-card h3 { font-family: 'Playfair Display', serif; font-size: 1.12rem; margin-bottom: 6px; color: var(--ink); }
+    .db-card p { font-size: 0.88rem; color: var(--ink-muted); margin-bottom: 12px; }
+    .db-foot {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 0.8rem; font-family: 'JetBrains Mono', monospace;
+      border-top: 1px dashed var(--border); padding-top: 10px;
+    }
+    .db-foot a { color: var(--navy); font-weight: 700; text-decoration: none; }
+    .db-foot a:hover { text-decoration: underline; }
+    .footer { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 0.82rem; color: var(--ink-muted); }
+    @media (max-width: 640px) {
+      .container { padding: 16px 14px 48px; }
+      .section-card { padding: 15px; }
+      #worldMap { height: 340px; }
+      .search-input { width: 100%; margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="masthead">
+      <div class="eyebrow">
+        <span class="badge">AÇIK KAYNAK ARAŞTIRMA MERKEZİ</span>
+        <span>KÜRESEL ADLİ FİNANS &amp; ŞEFFAFLIK VERİTABANLARI ATLASI</span>
+      </div>
+      <h1>Panama Papers'tan Resmî Sicillere: Küresel Açık Kaynak Adli Finans Veritabanları Atlası</h1>
+      <p class="subtitle">
+        Araştırmacılar, gazeteciler ve finansal analistler için küresel ölçekte kamuya açık 16 birincil veri merkezinin (offshore sızıntı arşivleri, ticaret sicilleri, bilgi edinme platformları ve uluslararası düzenleyici veri kapıları) etkileşimli dünya haritası ve doğrudan erişim rehberi.
+      </p>
+    </header>
+
+    <section class="section-card">
+      <h2>1. Küresel Veri Merkezleri Etkileşimli Dünya Haritası</h2>
+      <p style="font-size:0.9rem; color:var(--ink-muted); margin-bottom:10px;">
+        Haritadaki noktalara tıklayarak veya üzerine gelerek ilgili platformun merkezini, kapsamını ve kategorisini inceleyebilirsiniz. Renkler: <strong style="color:#8B1E3F;">Kırmızı = Sızıntı &amp; Araştırmacı Gazetecilik</strong> · <strong style="color:#B45309;">Amber = Ticaret Sicili &amp; Şeffaflık</strong> · <strong style="color:#166534;">Yeşil = Resmî Düzenleyici &amp; Uluslararası Veri</strong>.
+      </p>
+      <div id="worldMap"></div>
+    </section>
+
+    <section class="section-card">
+      <h2>2. Kategori Filtreli Veritabanı Dizini (16 Birincil Platform)</h2>
+      <div class="controls">
+        <button class="filter-btn active" data-cat="ALL">Tümü (16)</button>
+        <button class="filter-btn" data-cat="leak">Offshore &amp; Sızıntı (5)</button>
+        <button class="filter-btn" data-cat="registry">Ticaret Sicili &amp; Şeffaflık (4)</button>
+        <button class="filter-btn" data-cat="official">Resmî &amp; Uluslararası Kurum (7)</button>
+        <input type="text" id="dbSearch" class="search-input" placeholder="Platform, ülke veya alan ara (ör. Panama, SPK, Lüksemburg)..." />
+      </div>
+      <div class="cards-grid" id="dbGrid"></div>
+    </section>
+
+    <footer class="footer">
+      Bu atlas yalnızca yasal olarak kamuya açık (OSINT) şeffaflık platformları, araştırmacı gazetecilik arşivleri ve resmî kurum veri portallarını derler.
+    </footer>
+  </div>
+
+  <script>
+    const DATABASES = [
+      { name: "ICIJ Offshore Leaks Database", cat: "leak", catLabel: "Offshore & Sızıntı", city: "Washington, ABD (Küresel)", lat: 38.90, lon: -77.04, desc: "Panama Papers, Pandora Papers, Paradise Papers ve Bahamas Leaks kapsamındaki 800.000+ offshore şirket ve yönetici ağının resmi aranabilir veritabanı.", url: "https://offshoreleaks.icij.org/" },
+      { name: "OCCRP Aleph", cat: "leak", catLabel: "Offshore & Sızıntı", city: "Amsterdam / Saraybosna (Küresel)", lat: 52.37, lon: 4.89, desc: "Organize suç, yolsuzluk, kamu ihaleleri, mahkeme kararları ve şirket sızıntılarını araştırmacılar için çapraz sorgulanabilir hale getiren küresel arşiv.", url: "https://aleph.occrp.org/" },
+      { name: "Distributed Denial of Secrets (DDoSec)", cat: "leak", catLabel: "Offshore & Sızıntı", city: "Küresel / Offshore Arşiv", lat: 51.50, lon: -0.12, desc: "Vergi cennetleri (Havens & Offshores), kamu kurumları ve oligark ağlarına ilişkin kamuya açılmış büyük ölçekli sızıntı kütüphanesi.", url: "https://ddosecrets.com/" },
+      { name: "CuraçaoFiles", cat: "leak", catLabel: "Offshore & Sızıntı", city: "Willemstad, Curaçao", lat: 12.17, lon: -68.99, desc: "Offshore çevrimiçi kumar/bahis lisanslama ekosistemi, alt-lisans ağları ve ödeme sağlayıcılarına odaklanan araştırmacı veri projesi.", url: "https://curacaofiles.com/" },
+      { name: "WikiLeaks Public Library", cat: "leak", catLabel: "Offshore & Sızıntı", city: "Reykjavik / Küresel", lat: 64.15, lon: -21.94, desc: "Diplomatik yazışmalar, ticaret anlaşması taslakları ve kamusal arşiv belgelerinin tarihsel arama motoru.", url: "https://wikileaks.org/" },
+      { name: "OpenCorporates", cat: "registry", catLabel: "Ticaret Sicili & Şeffaflık", city: "Londra, BK (140+ Yargı Alanı)", lat: 51.52, lon: -0.09, desc: "Dünyanın en büyük açık şirket veritabanı; 200 milyondan fazla tüzel kişiliğin resmi ticaret sicili ve yönetici kayıtlarını tek çatıda sunar.", url: "https://opencorporates.com/" },
+      { name: "OpenSanctions", cat: "registry", catLabel: "Ticaret Sicili & Şeffaflık", city: "Berlin, Almanya (Küresel)", lat: 52.52, lon: 13.40, desc: "Uluslararası yaptırım listeleri (OFAC, AB, BM), siyasi nüfuz sahibi kişiler (PEP) ve adli suç kayıtlarını birleştiren açık veri grafı.", url: "https://www.opensanctions.org/" },
+      { name: "FragDenStaat (IFG Şeffaflık)", cat: "registry", catLabel: "Ticaret Sicili & Şeffaflık", city: "Berlin, Almanya", lat: 52.49, lon: 13.38, desc: "Almanya Bilgi Edinme Yasası (IFG) aracılığıyla kamu kurumlarından yasal yolla edinilen belgeleri kamuya açan şeffaflık platformu.", url: "https://fragdenstaat.de/" },
+      { name: "Basel AML Index (Governance)", cat: "registry", catLabel: "Ticaret Sicili & Şeffaflık", city: "Basel, İsviçre", lat: 47.56, lon: 7.59, desc: "177 ülkenin kara para aklama ve terör finansmanı riskini FATF, şeffaflık, yolsuzluk ve hukuk devleti göstergeleriyle ölçen bağımsız endeks.", url: "https://index.baselgovernance.org/" },
+      { name: "SPK, KAP & Resmî Gazete", cat: "official", catLabel: "Resmî & Uluslararası", city: "Ankara / İstanbul, Türkiye", lat: 39.93, lon: 32.86, desc: "Türkiye sermaye piyasası bültenleri, serbest fon/tasfiye kararları, şirket ortaklık bildirimleri ve kanun/kararname birincil kaynakları.", url: "https://spk.gov.tr/" },
+      { name: "Eurostat & AB AMLA/AMLR", cat: "official", catLabel: "Resmî & Uluslararası", city: "Lüksemburg / Frankfurt, AB", lat: 49.61, lon: 6.13, desc: "Avrupa Birliği ödemeler dengesi, kamu borcu/bütçe açığı istatistikleri ve 2024/1624 AMLR + Frankfurt AMLA mevzuat portalı.", url: "https://ec.europa.eu/eurostat" },
+      { name: "FINTRAC & Kanada Maliye", cat: "official", catLabel: "Resmî & Uluslararası", city: "Ottawa, Kanada", lat: 45.42, lon: -75.70, desc: "Kanada mali istihbarat birimi idari para cezaları, MSB kayıt iptalleri ve DSRB kuruluş bildirilerinin resmî kaynağı.", url: "https://fintrac-canafe.canada.ca/" },
+      { name: "UNODC Data Portal", cat: "official", catLabel: "Resmî & Uluslararası", city: "Viyana, Avusturya", lat: 48.21, lon: 16.37, desc: "Birleşmiş Milletler küresel uyuşturucu yakalamaları, yasa dışı finansal akımlar (SDG 16.4.1) ve organize suç istatistikleri.", url: "https://data.unodc.org/" },
+      { name: "EUDA (Avrupa Uyuşturucu Ajansı)", cat: "official", catLabel: "Resmî & Uluslararası", city: "Lizbon, Portekiz", lat: 38.72, lon: -9.14, desc: "Avrupa limanlarındaki (Antwerp, Rotterdam, Algeciras, Pire, Köstence) narkotik yakalama ve pazar analizleri.", url: "https://www.euda.europa.eu/data/stats_en" },
+      { name: "FATF / MONEYVAL", cat: "official", catLabel: "Resmî & Uluslararası", city: "Paris / Strazburg, Fransa", lat: 48.86, lon: 2.35, desc: "Ülkelerin kara para aklamayla mücadele teknik uyum (40 Tavsiye) ve fiili etkinlik (11 Acil Çıktı) değerlendirme raporları.", url: "https://www.fatf-gafi.org/" },
+      { name: "BIS & IMF Data Portal", cat: "official", catLabel: "Resmî & Uluslararası", city: "Basel / Washington", lat: 38.90, lon: -77.04, desc: "Uluslararası Ödemeler Bankası (BIS) sınır ötesi bankacılık istatistikleri (LBS) ve IMF Madde IV ülke raporları.", url: "https://data.bis.org/topics/LBS" }
+    ];
+
+    function renderCards() {
+      const activeCat = document.querySelector('.filter-btn.active').dataset.cat;
+      const q = document.getElementById('dbSearch').value.toLowerCase().trim();
+      const grid = document.getElementById('dbGrid');
+      const filtered = DATABASES.filter(d => (activeCat === 'ALL' || d.cat === activeCat) && (!q || (d.name + d.city + d.desc).toLowerCase().includes(q)));
+      grid.innerHTML = filtered.map(d => `
+        <div class="db-card ${d.cat}">
+          <div>
+            <span class="tag tag-${d.cat}">${d.catLabel}</span>
+            <h3>${d.name}</h3>
+            <p>${d.desc}</p>
+          </div>
+          <div class="db-foot">
+            <span>📍 ${d.city}</span>
+            <a href="${d.url}" target="_blank" rel="noopener">Kaynağa Git ↗</a>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderMap() {
+      const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      const groups = [
+        { cat: 'leak', name: 'Offshore & Sızıntı', color: '#8B1E3F' },
+        { cat: 'registry', name: 'Ticaret Sicili & Şeffaflık', color: '#B45309' },
+        { cat: 'official', name: 'Resmî & Uluslararası Kurum', color: '#166534' }
+      ];
+      const traces = groups.map(g => {
+        const pts = DATABASES.filter(d => d.cat === g.cat);
+        return {
+          type: 'scattergeo',
+          mode: 'markers',
+          name: g.name,
+          lat: pts.map(p => p.lat),
+          lon: pts.map(p => p.lon),
+          text: pts.map(p => `<b>${p.name}</b><br>${p.city}<br>${p.desc.slice(0, 95)}...`),
+          hoverinfo: 'text',
+          marker: { size: 12, color: g.color, line: { width: 1.5, color: dark ? '#0F1419' : '#FFFFFF' } }
+        };
+      });
+      const layout = {
+        paper_bgcolor: dark ? '#161E27' : '#FFFFFF',
+        plot_bgcolor: dark ? '#161E27' : '#FFFFFF',
+        font: { family: 'Inter, sans-serif', color: dark ? '#F1F5F9' : '#121417' },
+        margin: { t: 10, b: 10, l: 0, r: 0 },
+        legend: { orientation: 'h', y: -0.04, x: 0.5, xanchor: 'center' },
+        geo: {
+          projection: { type: 'natural earth' },
+          showland: true,
+          landcolor: dark ? '#1D2733' : '#EFECE4',
+          showocean: true,
+          oceancolor: dark ? '#0F1419' : '#F8FAFC',
+          showcountries: true,
+          countrycolor: dark ? '#334155' : '#CBD5E1',
+          bgcolor: dark ? '#161E27' : '#FFFFFF'
+        }
+      };
+      Plotly.newPlot('worldMap', traces, layout, { responsive: true, displayModeBar: false });
+    }
+
+    // Theme Engine + Plotly Sync
+    (function () {
+      var KEY = 'special_report_theme';
+      function applyTheme(t) {
+        document.documentElement.setAttribute('data-theme', t);
+        var btn = document.getElementById('reportThemeBtn');
+        if (btn) btn.innerHTML = t === 'dark' ? '☀️ Açık' : '🌙 Koyu';
+        if (typeof Plotly !== 'undefined' && document.getElementById('worldMap')) renderMap();
+      }
+      var saved = null;
+      try { saved = localStorage.getItem(KEY); } catch (e) {}
+      var initial = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', initial);
+      window.addEventListener('DOMContentLoaded', function () {
+        var btn = document.createElement('button');
+        btn.id = 'reportThemeBtn';
+        btn.type = 'button';
+        btn.className = 'theme-toggle-fab';
+        btn.innerHTML = initial === 'dark' ? '☀️ Açık' : '🌙 Koyu';
+        btn.addEventListener('click', function () {
+          var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          applyTheme(next);
+          try { localStorage.setItem(KEY, next); } catch (e) {}
+        });
+        document.body.appendChild(btn);
+        renderCards();
+        renderMap();
+      });
+    })();
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderCards();
+      });
+    });
+    document.getElementById('dbSearch').addEventListener('input', renderCards);
+  </script>
+</body>
+</html>

@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Küresel Gölge Ekonomi, Narko-Finans Koridorları ve Kurumsal Rejim Atlası (Dünya Haritalı)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <!-- MOBILE_LIGHT_DARK_THEME_V1 -->
+  <style id="report-theme-engine">
+    :root {
+      --bg-paper: #FAF9F6;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F3F0EA;
+      --ink: #121417;
+      --ink-muted: #525B6C;
+      --navy: #1E3A5F;
+      --crimson: #8B1E3F;
+      --crimson-soft: #FDF2F4;
+      --amber: #B45309;
+      --amber-soft: #FEF3C7;
+      --emerald: #166534;
+      --emerald-soft: #DCFCE7;
+      --border: #E2DFD7;
+      --shadow: 0 2px 10px rgba(18, 20, 23, 0.05);
+    }
+    html { -webkit-text-size-adjust: 100%; }
+    html[data-theme="dark"] {
+      --bg-paper: #0F1419;
+      --bg-card: #161E27;
+      --bg-subtle: #1D2733;
+      --ink: #F1F5F9;
+      --ink-muted: #94A3B8;
+      --navy: #60A5FA;
+      --crimson: #FB7185;
+      --crimson-soft: rgba(139, 30, 63, 0.24);
+      --amber: #FBBF24;
+      --amber-soft: rgba(180, 83, 9, 0.24);
+      --emerald: #4ADE80;
+      --emerald-soft: rgba(22, 101, 52, 0.26);
+      --border: #2A3544;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-paper);
+      color: var(--ink);
+      line-height: 1.65;
+      overflow-x: hidden;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .theme-toggle-fab {
+      position: fixed; top: 14px; right: 14px; z-index: 9999;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 13px; border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card); color: var(--ink);
+      font-family: 'Inter', sans-serif; font-size: 12.5px; font-weight: 600;
+      cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,0.14);
+    }
+    .container { max-width: 1220px; margin: 0 auto; padding: 24px 20px 64px; }
+    .masthead { border-bottom: 2px solid var(--navy); padding-bottom: 22px; margin-bottom: 24px; }
+    .eyebrow {
+      display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px;
+      font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 600;
+      letter-spacing: 0.06em; text-transform: uppercase; color: var(--crimson); margin-bottom: 12px;
+    }
+    .eyebrow .badge { background: var(--crimson); color: #fff; padding: 3px 8px; border-radius: 3px; }
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.8rem, 3vw, 2.55rem); font-weight: 800; line-height: 1.18;
+      color: var(--ink); margin-bottom: 12px;
+    }
+    .subtitle { font-size: 1rem; color: var(--ink-muted); max-width: 960px; margin-bottom: 14px; }
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px; margin-bottom: 24px;
+    }
+    .kpi-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-top: 3px solid var(--navy);
+      border-radius: 8px; padding: 16px 18px; box-shadow: var(--shadow);
+    }
+    .kpi-card.crimson { border-top-color: var(--crimson); }
+    .kpi-card.amber { border-top-color: var(--amber); }
+    .kpi-card.emerald { border-top-color: var(--emerald); }
+    .kpi-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 6px; }
+    .kpi-value { font-family: 'Playfair Display', Georgia, serif; font-size: 1.55rem; font-weight: 700; color: var(--ink); margin-bottom: 5px; }
+    .kpi-sub { font-size: 0.82rem; color: var(--ink-muted); }
+
+    .section-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px;
+      padding: 22px 24px; box-shadow: var(--shadow); margin-bottom: 22px;
+    }
+    .section-card h2 {
+      font-family: 'Playfair Display', Georgia, serif; font-size: 1.42rem; font-weight: 700;
+      color: var(--navy); margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
+    }
+    #choroplethMap { width: 100%; height: 480px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-top: 14px; }
+    .corridor-card {
+      background: var(--bg-subtle); border: 1px solid var(--border); border-top: 3px solid var(--crimson);
+      border-radius: 8px; padding: 16px 18px;
+    }
+    .corridor-card h3 { font-family: 'Playfair Display', serif; font-size: 1.12rem; margin-bottom: 8px; color: var(--ink); }
+    .corridor-card p { font-size: 0.88rem; color: var(--ink-muted); margin-bottom: 8px; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; margin-top: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; text-align: left; }
+    th { background: #1E3A5F; color: #fff; font-weight: 600; padding: 10px 12px; white-space: nowrap; font-size: 0.8rem; }
+    td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: var(--bg-subtle); }
+    .pill {
+      display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700;
+      padding: 2px 7px; border-radius: 4px; white-space: nowrap;
+    }
+    .p-crisis { background: var(--crimson-soft); color: var(--crimson); }
+    .p-hub { background: var(--amber-soft); color: var(--amber); }
+    .p-drain { background: #E0F2FE; color: #0369A1; }
+    .p-eq { background: var(--emerald-soft); color: var(--emerald); }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .filter-btn {
+      font-family: 'Inter', sans-serif; font-size: 0.84rem; font-weight: 600;
+      padding: 7px 13px; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--bg-subtle); color: var(--ink); cursor: pointer;
+    }
+    .filter-btn.active { background: #1E3A5F; color: #fff; border-color: #1E3A5F; }
+    .footer { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 0.82rem; color: var(--ink-muted); }
+    @media (max-width: 640px) {
+      .container { padding: 16px 14px 48px; }
+      .section-card { padding: 15px; }
+      #choroplethMap { height: 340px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="masthead">
+      <div class="eyebrow">
+        <span class="badge">KÜRESEL GÖLGE EKONOMİ ATLASI</span>
+        <span>PARALEL FİNANS, NARKO-KORİDORLAR &amp; KURUMSAL REJİM HARİTASI</span>
+      </div>
+      <h1>Buzdağının Altı: Küresel Gölge Ekonomi, Offshore Merkezleri ve Kurumsal Kırılganlık Atlası</h1>
+      <p class="subtitle">
+        Resmî makroekonomik göstergelerin ardındaki paralel finansal akışları — yasa dışı bahis, narkotik transit koridorları, gayrimenkul entegrasyonu ve offshore merkezlerini — 4 sistematik rejim sınıfı altında haritalayan karşılaştırmalı adli finans incelemesi.
+      </p>
+    </header>
+
+    <section class="kpi-grid">
+      <div class="kpi-card crimson">
+        <div class="kpi-label">Rejim 1 · Kurumsal Kırılganlık</div>
+        <div class="kpi-value">Devlet Ele Geçirme Riski</div>
+        <div class="kpi-sub">Kamu bütçesi, yargı ve lobi ağlarının kayıt dışı fon ve çıkar şebekelerince baskılandığı yüksek kırılganlık kümesi.</div>
+      </div>
+      <div class="kpi-card amber">
+        <div class="kpi-label">Rejim 2 · Güvenli Liman</div>
+        <div class="kpi-value">Offshore &amp; Aklama Merkezi</div>
+        <div class="kpi-sub">Şirket gizliliği, vergi muafiyeti ve dev fon hacmiyle küresel sermayenin son entegrasyon durakları (İsviçre, Lüksemburg, BAE, Singapur, Panama).</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Rejim 3 · Transit &amp; Sızıntı</div>
+        <div class="kpi-value">Kronik Gölge Sızıntı</div>
+        <div class="kpi-sub">Kurumsal yapısını koruyan ancak liman lojistiği, vergi yükü veya altın vize/emlak kanallarıyla kronik sızıntı yaşayan ekonomiler.</div>
+      </div>
+      <div class="kpi-card emerald">
+        <div class="kpi-label">Rejim 4 · Yüksek Uyum</div>
+        <div class="kpi-value">Düzenleyici Denge</div>
+        <div class="kpi-sub">Güçlü FIU/müsadere icrası, düşük kayıt dışılık ve şeffaf gerçek faydalanıcı (UBO) denetimi sağlayan yüksek denge ülkeleri.</div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>1. Küresel Gölge Ekonomi ve Kurumsal Rejim Dünya Haritası</h2>
+      <p style="font-size:0.9rem; color:var(--ink-muted); margin-bottom:10px;">
+        Haritada 24 odak ülke 4 kurumsal rejim kategorisinde renklendirilmiştir. Ülkelerin üzerine gelerek temel adli finans kanallarını, liman/offshore düğümlerini ve yapısal risk profilini inceleyebilirsiniz.
+      </p>
+      <div id="choroplethMap"></div>
+    </section>
+
+    <section class="section-card">
+      <h2>2. Üç Stratejik Adli Koridor: İber Yarımadası ve Türkiye Üçgeni</h2>
+      <div class="grid-3">
+        <div class="corridor-card">
+          <h3>A) İspanya — Galiçya, Algeciras &amp; Costa del Sol</h3>
+          <p><strong>Lojistik Kapı:</strong> Latin Amerika kokaininin Avrupa girişinde Galiçya kıyıları ve Algeciras konteyner limanı (2024 EUDA verisinde İspanya 124 ton ile AB-27 lideri); Fas kaynaklı reçine esrar ise Cebelitarık hattından akmaktadır.</p>
+          <p><strong>Entegrasyon:</strong> Nakit gelirler Costa del Sol (Marbella/Malaga) otel, eğlence ve lüks inşaat zincirleri ile ticaret bazlı aklama (TBML) faturaları üzerinden sisteme sokulmaktadır.</p>
+        </div>
+        <div class="corridor-card">
+          <h3>B) Portekiz — Lizbon, Setúbal &amp; Emlak/Kripto Kanalı</h3>
+          <p><strong>Alternatif Atlantik Kapısı:</strong> İspanya polisinde yoğunlaşan baskı sonrası Setúbal ve Lizbon limanları derin deniz giriş koridoruna dönüştü (2024'te 23 ton kokain yakalaması).</p>
+          <p><strong>Entegrasyon:</strong> Uzun yıllar uygulanan gayrimenkul karşılığı oturum izni (Altın Vize) ve vergi boşlukları, uluslararası şebekelerin Lizbon ve Algarve konut piyasasında varlık park etmesine zemin hazırladı.</p>
+        </div>
+        <div class="corridor-card">
+          <h3>C) Türkiye — Balkan/Mersin Hattı, Bahis &amp; TRC-20 Ağı</h3>
+          <p><strong>Çoklu Kavşak:</strong> Mersin/Kocaeli limanları (kokain), Balkan kara hattı (eroin) ve doğu sınırı (metamfetamin) kesişiminde yer alır.</p>
+          <p><strong>Dijital Katman:</strong> Yasa dışı bahis gelirleri kiralık hesaplar, e-para kuruluşları ve Tron (TRC-20) USDT transferleriyle saniyeler içinde sınır dışına taşınmakta; 2021–2026 serbest fon patlaması ve Net Hata Noksan dalgalanmasıyla birleşmektedir.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>3. 24 Odak Ülke Karşılaştırmalı Rejim &amp; Kanal Matrisi</h2>
+      <div class="controls">
+        <button class="filter-btn active" data-reg="ALL">Tümü (24 Ülke)</button>
+        <button class="filter-btn" data-reg="1">Yüksek Kurumsal Kırılganlık</button>
+        <button class="filter-btn" data-reg="2">Offshore &amp; Aklama Merkezi</button>
+        <button class="filter-btn" data-reg="3">Kronik Gölge Sızıntı</button>
+        <button class="filter-btn" data-reg="4">Düzenleyici Denge</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Ülke</th>
+              <th>Sistemik Rejim</th>
+              <th>Başat Adli Kanal / Lojistik Düğüm</th>
+              <th>Kurumsal &amp; Makro Risk Notu</th>
+            </tr>
+          </thead>
+          <tbody id="regimeBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <strong>Metodolojik Şeffaflık Notu:</strong> Bu atlas sentetik veya simüle sayısal tahmin içermez; sınıflandırmalar UNODC, EUDA, FATF/MONEYVAL, IMF ve Basel AML Index'in kamuya açık yapısal raporlarına ve birincil adli tipoloji bulgularına dayanır.
+    </footer>
+  </div>
+
+  <script>
+    const COUNTRIES = [
+      { iso: "TUR", name: "Türkiye", reg: 1, regLabel: "Yüksek Kurumsal Kırılganlık", channel: "Mersin/Kocaeli limanları, yasa dışı bahis, e-para, TRC-20 USDT, serbest fonlar", note: "Basel AML 5,65 (#62); 8 Varlık Barışı serisi ve yüksek NHN oynaklığı." },
+      { iso: "GBR", name: "Birleşik Krallık", reg: 1, regLabel: "Yüksek Kurumsal Kırılganlık", channel: "City of London, Companies House, BVI/Jersey/Cebelitarık offshore ağı", note: "Küresel oligark ve emlak entegrasyonu (Londra lüks konut piyasası)." },
+      { iso: "RUS", name: "Rusya", reg: 1, regLabel: "Yüksek Kurumsal Kırılganlık", channel: "Yaptırım delme, gölge filo, kripto OTC ve oligark holdingleri", note: "FATF üyeliği askıda; yüksek devlet-oligark iç içeliği." },
+      { iso: "MEX", name: "Meksika", reg: 1, regLabel: "Yüksek Kurumsal Kırılganlık", channel: "Kartel narko-ekonomisi, TBML ve sınır ötesi nakit/kripto akışı", note: "Geniş kayıt dışı nakit tabanı ve bölgesel güvenlik kırılganlığı." },
+      { iso: "BRA", name: "Brezilya", reg: 1, regLabel: "Yüksek Kurumsal Kırılganlık", channel: "Santos/Paranaguá limanları, PCC Avrupa kokain ihracatı", note: "Güney Amerika–Avrupa (Antwerp, Lizbon, Mersin) ana çıkış düğümü." },
+      { iso: "EGY", name: "Mısır", reg: 1, regLabel: "Yüksek Kurumsal Kırılganlık", channel: "Paralel döviz piyasası, kayıt dışı ticaret ve inşaat rantı", note: "Yüksek dış finansman baskısı ve geniş kayıt dışı ekonomi." },
+      { iso: "UKR", name: "Ukrayna", reg: 1, regLabel: "Yüksek Kurumsal Kırılganlık", channel: "Savaş tedarik yolsuzluğu, lisanssız kripto, yerli sentetik üretimi", note: "Basel AML 5,38 (#81); IMF'ye göre savaş dönemi yüksek kayıt dışılık." },
+      { iso: "ALB", name: "Arnavutluk", reg: 1, regLabel: "Yüksek Kurumsal Kırılganlık", channel: "Dıraç limanı, kıyı inşaatı/emlak rantı, Batı Balkan kokain ağları", note: "Yüksek avrolaşma; SPAK kıyı/narkotik operasyonları." },
+      { iso: "CHE", name: "İsviçre", reg: 2, regLabel: "Offshore & Aklama Merkezi", channel: "Özel bankacılık, serbest limanlar, kıymetli maden/saat ticareti", note: "1 Ekim 2026 Revize AMLA ve federal UBO siciliyle gizlilik primi daralıyor." },
+      { iso: "LUX", name: "Lüksemburg", reg: 2, regLabel: "Offshore & Aklama Merkezi", channel: "€6,7 Trilyon yatırım fonu, SOPARFI/SPF holding yapıları, Freeport", note: "FSI #7; CJEU sonrası kapalı kamusal RBE erişimi." },
+      { iso: "ARE", name: "Birleşik Arap Emirlikleri", reg: 2, regLabel: "Offshore & Aklama Merkezi", channel: "Dubai lüks gayrimenkul, altın/OTC kripto masaları, serbest bölgeler", note: "Küresel sermaye ve yüksek riskli akımların ana entegrasyon merkezi." },
+      { iso: "SGP", name: "Singapur", reg: 2, regLabel: "Offshore & Aklama Merkezi", channel: "Asya aile ofisleri (VCC), ticaret finansmanı ve dijital varlıklar", note: "Yüksek regülasyon görünümüne karşın dev sınır ötesi servet akışı." },
+      { iso: "PAN", name: "Panama", reg: 2, regLabel: "Offshore & Aklama Merkezi", channel: "Offshore şirket kuruluşu, denizcilik bayrağı ve kanal lojistiği", note: "Tarihsel offshore paravan şirket merkezi (Panama Papers)." },
+      { iso: "ESP", name: "İspanya", reg: 3, regLabel: "Kronik Gölge Sızıntı", channel: "Algeciras/Galiçya kokain girişi, Costa del Sol otel/inşaat TBML", note: "EUDA 2024: 124 ton kokain yakalamasıyla AB-27'de 1. sırada." },
+      { iso: "PRT", name: "Portekiz", reg: 3, regLabel: "Kronik Gölge Sızıntı", channel: "Lizbon/Setúbal limanları, Altın Vize gayrimenkul ve kripto girişi", note: "EUDA 2024: 23 ton kokain; Güney Amerika–Avrupa ikincil kapısı." },
+      { iso: "BEL", name: "Belçika", reg: 3, regLabel: "Kronik Gölge Sızıntı", channel: "Antwerp Limanı (44–116t kokain), elmas ticareti, denetimsiz VASP", note: "FATF 5. Tur Enhanced Follow-Up; R.15 (Sanal Varlıklar) Uyumsuz (NC)." },
+      { iso: "NLD", name: "Hollanda", reg: 3, regLabel: "Kronik Gölge Sızıntı", channel: "Rotterdam Limanı (37,6t kokain), holding/vergi geçiş yapıları", note: "Avrupa'nın en büyük konteyner lojistik ve sentetik üretim düğümü." },
+      { iso: "GRC", name: "Yunanistan", reg: 3, regLabel: "Kronik Gölge Sızıntı", channel: "Pire Limanı (EPPO Calypso €800M), Golden Visa, €1,8 Mr yasa dışı bahis", note: "AB'nin en yüksek kamu borcu (%140,8) ve Akdeniz transit baskısı." },
+      { iso: "ROU", name: "Romanya", reg: 3, regLabel: "Kronik Gölge Sızıntı", channel: "Köstence Limanı, ONJN online kumar açıkları, AB ihale yolsuzluğu", note: "EPPO 2025: €6,05 Mr zarar; DNA fiili müsadere tahsilatı %0,2." },
+      { iso: "DEU", name: "Almanya", reg: 3, regLabel: "Kronik Gölge Sızıntı", channel: "Nakit yoğun emlak/otomotiv ticareti, Hamburg Limanı (23,8t kokain)", note: "Frankfurt AMLA merkezi 2028'de doğrudan denetime başlıyor." },
+      { iso: "FRA", name: "Fransa", reg: 3, regLabel: "Kronik Gölge Sızıntı", channel: "Le Havre/Marsilya limanları (53,5t kokain), nakit/hawala ağları", note: "Güçlü FATF icrasına (23/33) karşın artan liman baskısı." },
+      { iso: "CAN", name: "Kanada", reg: 3, regLabel: "Kronik Gölge Sızıntı", channel: "Vancouver emlak ('Snow Washing'), kripto ATM (%13,5 küresel pay)", note: "FINTRAC 2025–26: $247M+ rekor ceza ve 161 MSB iptali." },
+      { iso: "LVA", name: "Letonya", reg: 4, regLabel: "Düzenleyici Denge", channel: "2018 sonrası köklü bankacılık reformu; >€3 Mr dondurma / >€300M müsadere", note: "MONEYVAL 6. Tur (Şub 2026): 26/33 (%78,8) ile Avrupa'nın en yüksek AML puanı." },
+      { iso: "FIN", name: "Finlandiya", reg: 4, regLabel: "Düzenleyici Denge", channel: "Yüksek dijital kayıtlılık, düşük nakit kullanımı ve şeffaf sicil", note: "Düşük kayıt dışı ekonomi ve yüksek hukuk devleti endeksi." }
+    ];
+
+    function renderTable() {
+      const reg = document.querySelector('.filter-btn.active').dataset.reg;
+      const filtered = COUNTRIES.filter(c => reg === 'ALL' || String(c.reg) === reg);
+      const cls = { 1: 'p-crisis', 2: 'p-hub', 3: 'p-drain', 4: 'p-eq' };
+      document.getElementById('regimeBody').innerHTML = filtered.map(c => `
+        <tr>
+          <td><strong>${c.name}</strong> <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-muted);">(${c.iso})</span></td>
+          <td><span class="pill ${cls[c.reg]}">${c.regLabel}</span></td>
+          <td>${c.channel}</td>
+          <td>${c.note}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderMap() {
+      const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      const trace = {
+        type: 'choropleth',
+        locations: COUNTRIES.map(c => c.iso),
+        z: COUNTRIES.map(c => c.reg),
+        text: COUNTRIES.map(c => `<b>${c.name}</b><br>Rejim: ${c.regLabel}<br>Kanal: ${c.channel}<br>Not: ${c.note}`),
+        hoverinfo: 'text',
+        colorscale: [
+          [0.00, '#8B1E3F'], [0.33, '#B45309'], [0.66, '#1E3A5F'], [1.00, '#166534']
+        ],
+        zmin: 1,
+        zmax: 4,
+        colorbar: {
+          title: 'Rejim',
+          tickvals: [1, 2, 3, 4],
+          ticktext: ['1: Kırılganlık', '2: Offshore Hub', '3: Gölge Sızıntı', '4: Denge'],
+          thickness: 14,
+          len: 0.65
+        },
+        marker: { line: { color: dark ? '#0F1419' : '#FFFFFF', width: 0.8 } }
+      };
+      const layout = {
+        paper_bgcolor: dark ? '#161E27' : '#FFFFFF',
+        plot_bgcolor: dark ? '#161E27' : '#FFFFFF',
+        font: { family: 'Inter, sans-serif', color: dark ? '#F1F5F9' : '#121417' },
+        margin: { t: 10, b: 10, l: 0, r: 0 },
+        geo: {
+          projection: { type: 'natural earth' },
+          showland: true,
+          landcolor: dark ? '#1D2733' : '#EFECE4',
+          showocean: true,
+          oceancolor: dark ? '#0F1419' : '#F8FAFC',
+          showcountries: true,
+          countrycolor: dark ? '#334155' : '#CBD5E1',
+          bgcolor: dark ? '#161E27' : '#FFFFFF'
+        }
+      };
+      Plotly.newPlot('choroplethMap', [trace], layout, { responsive: true, displayModeBar: false });
+    }
+
+    // Theme Engine + Plotly Sync
+    (function () {
+      var KEY = 'special_report_theme';
+      function applyTheme(t) {
+        document.documentElement.setAttribute('data-theme', t);
+        var btn = document.getElementById('reportThemeBtn');
+        if (btn) btn.innerHTML = t === 'dark' ? '☀️ Açık' : '🌙 Koyu';
+        if (typeof Plotly !== 'undefined' && document.getElementById('choroplethMap')) renderMap();
+      }
+      var saved = null;
+      try { saved = localStorage.getItem(KEY); } catch (e) {}
+      var initial = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', initial);
+      window.addEventListener('DOMContentLoaded', function () {
+        var btn = document.createElement('button');
+        btn.id = 'reportThemeBtn';
+        btn.type = 'button';
+        btn.className = 'theme-toggle-fab';
+        btn.innerHTML = initial === 'dark' ? '☀️ Açık' : '🌙 Koyu';
+        btn.addEventListener('click', function () {
+          var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          applyTheme(next);
+          try { localStorage.setItem(KEY, next); } catch (e) {}
+        });
+        document.body.appendChild(btn);
+        renderTable();
+        renderMap();
+      });
+    })();
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderTable();
+      });
+    });
+  </script>
+</body>
+</html>
