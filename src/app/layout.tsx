@@ -51,6 +51,12 @@ export default function RootLayout({
                 LM-4 Adli Medya
               </Link>
               <Link
+                href="/yaptirim-radari"
+                className="px-3 py-1.5 rounded-lg bg-[#fef3c7] hover:bg-[#fde68a] text-[#92400e] border border-[#fcd34d] font-semibold transition-colors"
+              >
+                Yaptırım Radarı
+              </Link>
+              <Link
                 href="/ews-takvim"
                 className="px-3 py-1.5 rounded-lg bg-[#1e3a5f] hover:bg-[#162c48] text-white font-semibold transition-colors"
               >
