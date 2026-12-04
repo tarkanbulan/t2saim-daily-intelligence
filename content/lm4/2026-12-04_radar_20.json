@@ -1,176 +1,181 @@
 {
   "date": "2026-12-04",
-  "cutoff_tr": "04.12.2026 03:09 UTC+3",
-  "focus_axis": "Kasım ayı TÜİK enflasyon verileri (%1,11 aylık / %30,08 yıllık), kira artış tavanı ve 72 aylık vergi yapılandırması tartışmaları ile Hürmüz Boğazı'ndaki tanker krizinin tetiklediği 96 dolar petrol şoku ve TCMB faiz patikası arasındaki gündem ikamesi",
-  "bluf": "Türkiye medya gündemi son 24 saatte ağırlıklı olarak TÜİK'in açıkladığı Kasım enflasyonu (%30,08), kira zam tavanı (%31,13), Hazine'nin %18 tecil faizli 72 ay kamu borcu yapılandırma tebliği ve mevsimsel kar tatili haberlerine odaklanmıştır. Buna karşın, Hürmüz Boğazı'ndaki mayın krizinin petrolü 96 dolara yükselterek OVP enerji çıpasını kırması ve TCMB'nin 10 Aralık'ta faiz indirimini dondurma zorunluluğu ana akım ekonomi yayınlarında tali bir dış haber olarak çerçevelenmektedir.",
-  "band_label": "Orta-Güçlü Olasılık — Gündem İkamesi & Çerçeveleme",
-  "cognitive_load": 0.67,
-  "alert_level": "SARI UYARI",
-  "alert_note": "Makroekonomik enerji şoku riskleri yerini haneleri doğrudan ilgilendiren mikro veri akışına (kira, vergi taksiti, tatil) bırakarak kamuoyundaki algısal yükü dağıtmaktadır.",
-  "organic_h1_score": 38,
-  "stronger_hypotheses": "H4 (Kurumsal ve Rutin Editoryal Çerçeveleme) ile H2 (Ekonomi Yönetimi Odaklı Koordineli İletişim Stratejisi)",
+  "cutoff_tr": "04.12.2026 18:16 UTC+3",
+  "focus_axis": "TBMM İzleme Komisyonu'nun ilk toplantısı ve meteorolojik kar alarmları eksenli konsolidasyon anlatısı ile Kasım TÜFE'sinin %30 eşiğini aşması ve yaklaşan Asgari Ücret Komisyonu gerilimi arasındaki gündem ikamesi.",
+  "bluf": "Son 24 saatte Türkiye kamuoyu gündemi, yasama organındaki İzleme Komisyonu'nun göreve başlaması ve yurt genelindeki dondurucu hava dalgası manşetleriyle meşgul edilirken; manşet enflasyonun yıllık bazda %30,08'e tırmanması, TCMB rezerv kaybı ve Hürmüz kaynaklı akaryakıt maliyeti baskısı ikincil plana itilmiştir. İktidar blokuna yakın medya mecraları aylık bazdaki %1,11'lik yavaşlamayı ve kira zam tavanını öne çıkararak dezenflasyon söylemini korumaya çalışırken, bağımsız/muhalif dijital mecralar 9 Aralık Asgari Ücret Tespit Komisyonu öncesinde alım gücü erozyonuna ve açlık sınırına odaklanmaktadır.",
+  "band_label": "Güçlü Olasılık — Gündem İkamesi & Çerçeveleme",
+  "cognitive_load": 0.72,
+  "alert_level": "TURUNCU UYARI",
+  "alert_note": "Aralık ayı bütçe ve asgari ücret maratonu öncesinde, enflasyon çıpalarının kırılmasına karşı siyasal/kurumsal normalleşme temaları üzerinden yüksek yoğunluklu dikkat dağıtma dinamiği gözlenmektedir.",
+  "organic_h1_score": 34,
+  "stronger_hypotheses": "H4 (Ekonomi Yönetiminin Dezenflasyon Anlatısını Koruma Amaçlı Kurumsal Çerçeveleme) ve H2 (Siyasal Elitlerin Yasama Merkezli Bütünleşme Gündemiyle Fiyat Baskısını Ötelemesi)",
   "items": [
     {
       "id": 1,
       "category": "Zamanlama",
-      "evidence": "TÜİK Kasım enflasyonu ve Resmî Gazete'deki 72 aylık yapılandırma tebliğinin, Hürmüz'deki arz şoku ve petrolün 96 dolara fırladığı günle eşzamanlı olarak manşetleri tamamen kaplaması.",
-      "score": 4
+      "evidence": "TÜİK'in yıllık TÜFE'yi %30,08 olarak açıklamasının hemen ertesinde TBMM İzleme Komisyonu'nun ilk toplantısının 'tarihi milat' diliyle manşetlere çekilmesi.",
+      "score": 5
     },
     {
       "id": 2,
       "category": "Duygusal Manipülasyon",
-      "evidence": "Geniş kitleleri ilgilendiren kira artış tavanı ve kar tatili haberlerinin kaygı/rahatlama ikileminde öne çıkarılarak yapısal maliyet baskılarının gölgelenmesi.",
-      "score": 3
+      "evidence": "Ekonomik daralma ve reel ücret kayıpları yerine 'tarihi birliktelik' ve 'terörsüz Türkiye' gibi yüksek duygusal çağrışımlı ulusal mutabakat vurgularının ön plana sürülmesi.",
+      "score": 4
     },
     {
       "id": 3,
       "category": "Tekdüze Mesajlaşma",
-      "evidence": "Ekonomi yönetiminin 'aylık bazda dezenflasyon eğilimi sürüyor' ve 'mükellefe tarihi kolaylık' temalarının ana akım ekonomi bültenlerinde yeknesak biçimde işlenmesi.",
+      "evidence": "İktidara yakın haber ajansları ve gazetelerin enflasyon haberlerinde eş zamanlı olarak 'aylık bazda son beş ayın en düşük artışı (%1,11)' ifadesini manşet çıpası yapması.",
       "score": 4
     },
     {
       "id": 4,
       "category": "Eksik Bilgi",
-      "evidence": "Petrol fiyatlarındaki 96 dolarlık seviyenin Türkiye'nin cari açığı, enerji ithalat faturası ve 10 Aralık TCMB faiz kararı üzerindeki doğrudan kısıtlayıcı etkisine bültenlerde yer verilmemesi.",
+      "evidence": "Enflasyon haberlerinde Hürmüz Boğazı'ndaki mayın krizinin akaryakıt ve enerji ithalat faturasına getireceği yapısal maliyet artışının görmezden gelinmesi.",
       "score": 4
     },
     {
       "id": 5,
       "category": "Basit Anlatılar",
-      "evidence": "Yapılandırma paketinin 'borçlara 6 yıl vade ve düşük faiz müjdesi' olarak basitleştirilmesi, teminat şartları ve ÖTV kapsam dışılığı gibi teknik zorlukların ötelenmesi.",
+      "evidence": "Enflasyonist katılığın yalnızca dönemsel gıda ve mevsimsel koşullara bağlanarak para politikasındaki rezerv erimesi ve kur baskısı dinamiklerinin basitleştirilmesi.",
       "score": 3
     },
     {
       "id": 6,
       "category": "Kabile Bölünmesi",
-      "evidence": "Enflasyon oranının %30 eşiğini aşması üzerinden iktidar ve muhalefet çevreleri arasında 'başarı vs. çöküş' kutuplaşmasının yeniden üretilmesi.",
+      "evidence": "Asgari ücret müzakereleri öncesi TÜRK-İŞ'in komisyona katılıp katılmayacağı tartışmasının sendikal hak arayışından ziyade siyasi kutuplaşma merceğinden sunulması.",
       "score": 3
     },
     {
       "id": 7,
       "category": "Yetki Aşırı Yüklenmesi",
-      "evidence": "Resmi tebliğler ve kurum açıklamalarının (TÜİK, Gelir İdaresi, Bakanlıklar) teknik veri bombardımanı ile sorgulanamaz kesinlikler olarak sunulması.",
+      "evidence": "Resmi verilerdeki OVP hedef sapmasının (%28,4 vs %30,08) bakanlık ve Merkez Bankası sözcülerinin teknik açıklamalarıyla 'kontrol altında' olduğu algısının pekiştirilmesi.",
       "score": 4
     },
     {
       "id": 8,
       "category": "Acil Eylem Çağrısı",
-      "evidence": "Vergi yapılandırması için 5 Şubat 2027 son başvuru tarihinin erken vurgulanarak borçlu mükelleflerde başvuru telaşı oluşturulması.",
-      "score": 2
+      "evidence": "Meteoroloji ve yerel yönetimlerin peş peşe yayımladığı sarı kodlu kutup soğuğu ve kar uyarılarıyla acil güvenlik/önlem refleksinin tetiklenmesi.",
+      "score": 3
     },
     {
       "id": 9,
       "category": "Yeniliğin Aşırı Kullanımı",
-      "evidence": "Mevcut 6183 sayılı kanun uygulamasının 'yeni vergi reformu/tarihi taksit dönemi' etiketiyle ambalajlanması.",
-      "score": 3
+      "evidence": "Meclis çatısı altında yeni kurulan İzleme Komisyonu'nun ilk toplantısının 'cumhuriyet tarihinin en yeni ve özgün modeli' şeklinde yoğun bir sembolizmle işlenmesi.",
+      "score": 4
     },
     {
       "id": 10,
       "category": "Finansal / Politik Kazanç",
-      "evidence": "Bütçe nakit dengesini yıl sonu öncesi rahatlatmak amacıyla yapılandırma tahsilatlarının teşvik edilmesi ve siyasi rahatlama üretilmesi.",
-      "score": 4
+      "evidence": "9 Aralık Asgari Ücret Tespit Komisyonu öncesinde beklentilerin OVP hedefi olan %28–30 bandına çıpalanarak bütçe üzerindeki ücret baskısının sınırlandırılmak istenmesi.",
+      "score": 5
     },
     {
       "id": 11,
       "category": "Muhalefetin Bastırılması",
-      "evidence": "Muhalefet partilerinin TBMM bütçe öncesi hayat pahalılığı ve asgari ücret basın toplantılarının ana akım kanallarda alt bantlarla sınırlandırılması.",
-      "score": 3
+      "evidence": "Muhalefet partilerinin TBMM'deki enflasyon ve bütçe basın toplantılarının ana akım bültenlerde minimum süreyle sınırlandırılması.",
+      "score": 4
     },
     {
       "id": 12,
       "category": "Yanlış İkilemler",
-      "evidence": "'Ya yapılandırmadan yararlanırsınız ya da ağır icra takibatına uğrarsınız' çerçevesinin kamuoyu nezdinde yerleştirilmesi.",
-      "score": 3
+      "evidence": "Kamuoyuna ücret artış taleplerinin ya dezenflasyonu çökerteceği ya da işsizliği patlatacağı şeklinde ikili bir açmaz olarak sunulması.",
+      "score": 4
     },
     {
       "id": 13,
       "category": "Sürü (Bandwagon) Etkisi",
-      "evidence": "'Milyonlarca borçlu başvuru için sıraya giriyor' ve 'piyasa dezenflasyonu satın aldı' algısının köpürtülmesi.",
+      "evidence": "Uluslararası derecelendirme ve finans kuruluşlarının Türk bankacılık sektörüne dönük olumlu raporlarının 'piyasada tam güven sağlandı' algısıyla yaygınlaştırılması.",
       "score": 3
     },
     {
       "id": 14,
       "category": "Duygusal Tekrar",
-      "evidence": "Kira zam oranının her ay düzenli bir geçim stresi tetikleyicisi olarak sosyal medyada döngüsel infial üretmesi.",
-      "score": 3
+      "evidence": "Milli birlik, beraberlik ve toplumsal bütünleşme kavramlarının Meclis tutanakları ve haber bültenlerinde sürekli yinelenmesi.",
+      "score": 4
     },
     {
       "id": 15,
       "category": "Seçilmiş Veriler",
-      "evidence": "Yıllık enflasyonun %30,08'e yükselmesi yerine aylık artışın %1,11'e gerilediğinin ve çekirdek enflasyondaki yavaşlamanın ön plana çıkarılması.",
-      "score": 4
+      "evidence": "Yıllık TÜFE'nin %30,08'e fırlaması yerine 'mevsim etkisinden arındırılmış TÜFE'nin %2,14'ten %1,71'e gerilediği' bilgisinin manşetlere çekilmesi.",
+      "score": 5
     },
     {
       "id": 16,
       "category": "Mantıksal Yanılgılar",
-      "evidence": "Aylık hız kesilmesinin doğrudan alım gücünde iyileşme anlamına geldiği yanılgısının dolaşıma sokulması.",
-      "score": 3
+      "evidence": "Aylık bazda fiyat artış hızının yavaşlamasının fiili olarak fiyatların ve hayat pahalılığının düştüğü algısıyla özdeşleştirilmesi.",
+      "score": 4
     },
     {
       "id": 17,
       "category": "Üretilmiş Öfke",
-      "evidence": "Ev sahibi-kiracı geriliminin ve adli yargı atamaları etrafındaki bürokratik tartışmaların sosyal medya etkileşimini domine etmesi.",
-      "score": 2
+      "evidence": "Sosyal medyada döviz ve kripto piyasasındaki küresel sarsıntıların spekülatörler üzerinden hedefe konarak makroekonomik zafiyetlerin dışsallaştırılması.",
+      "score": 3
     },
     {
       "id": 18,
       "category": "Çerçeveleme Teknikleri",
-      "evidence": "Makro jeopolitik risklerin (Hürmüz enerji şoku, Suriye borç krizi) izole 'dış politika' kategorisine hapsedilerek iç iktisadi tablodan koparılması.",
-      "score": 4
+      "evidence": "Enflasyon verisinin bir yoksullaşma tablosundan ziyade 'emekli ve memurun 5 aylık zam farkı kesinleşti' ve 'kira tavanı belirlendi' kazanç çerçevesine oturtulması.",
+      "score": 5
     },
     {
       "id": 19,
       "category": "Hızlı Davranış Değişikliği",
-      "evidence": "Borçluların tecil başvurusu yapması ve kira sözleşmelerinin derhal %31,13 tavanına göre revize edilmesi yönünde pratik yönlendirme.",
-      "score": 2
+      "evidence": "Yurt genelinde kar tatili ve dondurucu hava ikazlarıyla tüketicinin acil kış hazırlığı ve güvenlik odağına yönlendirilmesi.",
+      "score": 3
     },
     {
       "id": 20,
       "category": "Tarihsel Paralellikler",
-      "evidence": "Geçmiş af ve yapılandırma dönemleri ile karşılaştırmalar yapılarak mali disiplin kararlılığının 'bu kez tavizsiz' olduğu vurgusu.",
-      "score": 3
+      "evidence": "TBMM İzleme Komisyonu'nun çalışmalarının Cumhuriyet'in kurucu Meclis mutabakatlarıyla kıyaslanarak tarihsel bir misyon atfedilmesi.",
+      "score": 4
     }
   ],
   "entman": [
     {
       "cluster": "İktidar Merkezli Medya",
-      "problem": "Enflasyonda baz etkisi kaynaklı yıllık %30,08'lik sınırlı artış ve mükelleflerin yüksek faiz ortamında biriken kamu borç yükü.",
-      "attribution": "Küresel maliyet baskılarına rağmen ekonomi programının eşgüdümle sürdürülmesi ve dezenflasyonun aylık %1,11 ile korunması.",
-      "solution_and_blindspot": "Çözüm olarak %18 tecil faizli 72 ay vade ve bütçe disiplini sunulurken; Hürmüz krizinin Brent petrolü 96 dolara çıkarmasıyla TCMB'nin faiz indirimlerini askıya alma mecburiyeti ve enerji faturası riski görünmez kılınmaktadır."
+      "problem": "Kasım enflasyonunun aylık bazda ivme kaybetmesine karşın gıda kaynaklı dönemsel oynaklık göstermesi ve mevsimsel kış şartlarının getirdiği zorluklar.",
+      "attribution": "Küresel emtia fiyatlarındaki jeopolitik belirsizlikler, aracı maliyetleri ve kış koşullarının ulaştırma/gıda tedarikine olumsuz etkisi.",
+      "solution_and_blindspot": "Çözüm: Maliye ve para politikasındaki sıkı duruşun korunması, TBMM merkezli milli dayanışma sürecinin güçlendirilmesi. Kör Nokta: Yıllık TÜFE'nin %30 çıpasını aşarak OVP hedefini kırması, TCMB rezervlerindeki erime ve Hürmüz Boğazı enerji arz şoku maliyeti."
     },
     {
       "cluster": "Muhalefet / Bağımsız Dijital Medya",
-      "problem": "Yıllık enflasyonun yeniden %30 eşiğini aşması, kira tavanının %31,13'e fırlaması ve reel sektörün %18 faizli borç taksitlendirmesini dahi karşılayamayacak likidite darboğazında olması.",
-      "attribution": "Sıkı para politikasının faturasının dar gelirliye ve esnafa kesilmesi, kamunun borç yapılandırması adı altında ek faiz geliri hedeflemesi.",
-      "solution_and_blindspot": "Çözüm olarak gerçek bir vergi affı ve kapsamlı maaş zamları talep edilirken; jeopolitik gerilimlerin Türkiye'nin dış ticaret açığı ve faiz marjı üzerindeki nesnel kısıtları göz ardı edilmektedir."
+      "problem": "Yıllık enflasyonun yeniden %30 üzerine çıkmasıyla açlık sınırının (38.000 TL) altında ezilen ücretlilerin ve emeklilerin derinleşen geçim krizi.",
+      "attribution": "Yanlış makroekonomik politikalar, dezenflasyon faturasının sabit gelirlilere kesilmesi ve şeffaf olmayan TÜİK verileri.",
+      "solution_and_blindspot": "Çözüm: Asgari ücretin gerçekleşen enflasyon ve refah payı gözetilerek en az %40 üzerinde artırılması ve gelir adaleti. Kör Nokta: Ücret-fiyat sarmalının tetikleyeceği ikinci tur enflasyonist riskler ve Hürmüz krizinin dışsal maliyet etkileri."
     }
   ],
   "sources": [
     {
+      "title": "Kasım enflasyonu açıklandı",
+      "publisher": "TRT Haber",
+      "url": "https://www.trthaber.com/haber/ekonomi/kasim-enflasyonu-aciklandi-923184.html"
+    },
+    {
       "title": "Kasım'da aylık enflasyon yüzde 1,11 oldu",
       "publisher": "Bloomberg HT",
-      "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEuQjKAaSLRmQjg67ydNG98KsGsVsM_XReYPR54-seNffesgeOPUfVPa3Bsm9a6qBeVHlCCY7QajCPqD3XC2QglfJ-MrRoL9B5uiYxj-Lv3gqXeugqA0kVoXGzOP6zmxdOWBRITvybMxPUWv0rwhW6I3CPXXE88Bkvojenid6s="
+      "url": "https://www.bloomberght.com/kasim-da-aylik-enflasyon-yuzde-1-11-oldu-3765103"
     },
     {
-      "title": "Yapılandırmada oran düştü ama maliyet hâlâ yüksek",
-      "publisher": "Ekonomim",
-      "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFo0nSx7QwPVMjKMvkUWq6yIDduD4IxV1PT003twgL6Gr1XtroeqXh9MB-YIwhYtalH5oAobElS67ckFh7dqgLfiul1exTt2W6G0PhrC3ZPEhyCjiSFNIYCS_TBwbKAk_zi-xIXjSSLIVsDSFKiwGtdIfzH1uH5kgwRWVL58KYcywrriB05lh-dDiQaYvuzLVQskv9jChU="
-    },
-    {
-      "title": "Son dakika... Aralık ayı kira zam oranı belli oldu",
+      "title": "TBMM Başkanı Numan Kurtulmuş: 'Tarihi bir kapı aralandı'",
       "publisher": "Sözcü Gazetesi",
-      "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF7LR-IVqIBxoR85xnTSZ8TBZl_u_aYOu8V_g-mV8M2bRo3aGe_F51N0CIYJmkgYLR4lccWYVq_EI635W5FwX-x8SnwPymcIs1ywRzMo6PhquhUit9yyHIUoDp_feE2yNZIF79vFA1TQZ8B6LMosJR2bI6eo4b6IenBwekmQBLdoqayGT3tFnrpFkM="
+      "url": "https://www.sozcu.com.tr/tbmm-baskani-numan-kurtulmus-tarihi-bir-kapi-aralandi-p278065"
     },
     {
-      "title": "Hakim ve savcı atama kararları Resmi Gazete'de! 4 Aralık 2026 İşte hâkim ve savcıların yeni görev yerleri",
-      "publisher": "Habertürk",
-      "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEGY2NF4tjs5EDWi-cdnJ81VJcMiusu8x_9BH3eygcXTyz8ojWAjXGWHZmSgNhX5-fDoL-DI0jomge6rquVFN-v51yQjsfl85YOiQW5zPE3DkhlmSBGOA6hsga-5YHSXBJRhD258tA22-OTIj637lC_brRIXvwnGr5t23xD0ywnqqgmR4p9gvza0PaNDey8wcFfv-T8Eq2AgdG1DxIGWcB4j8HbxIi3XJRbpoCryUughPtA9TmHtryeHGXDtKOv7dhVcnj6mbYhoqxYxU8="
+      "title": "Ömer Çelik'ten İzleme Komisyonu mesajı: TBMM için yeni bir kazanım",
+      "publisher": "Hürriyet",
+      "url": "https://www.hurriyet.com.tr/gundem/omer-celikten-izleme-komisyonu-mesaji-tbmm-icin-yeni-bir-kazanim-43033504"
     },
     {
-      "title": "TBMM'de bugün hangi partiler açıklama yapacak? 4 Aralık 2026 siyasi gündemi",
-      "publisher": "Haberton",
-      "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFfA41fk-P5ntwveZHrOag1kw0ZHmSrxm3v6NvJ5qfm13RZLVFkYAXAKgJFjHX6WUMDZxPl8NYHUmguFR2pX-1z9_fh_TFltMFrwEA8aC-HndzzqMSjl895pkdoc87DcUnAhkBfy2RXSSFcpZAIkzwA2Tu4l7Z1s2kEFA94jh27XoBJYC_JAS44hHpjTM5ZnUmbr1bmUg=="
+      "title": "Asgari Ücret Tespit Komisyonu ilk toplantısını 9 Aralık'ta yapacak",
+      "publisher": "Anadolu Ajansı",
+      "url": "https://www.aa.com.tr/tr/ekonomi/asgari-ucret-tespit-komisyonu-ilk-toplantisini-9-aralikta-yapacak/3763784"
+    },
+    {
+      "title": "Mevsim etkisinden arındırılmış enflasyonda gerileme",
+      "publisher": "Bloomberg HT",
+      "url": "https://www.bloomberght.com/mevsim-etkisinden-arindirilmis-enflasyonda-gerileme-3765176"
     }
   ],
-  "total_score": 64
+  "total_score": 78
 }
