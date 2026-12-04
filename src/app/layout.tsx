@@ -57,6 +57,12 @@ export default function RootLayout({
                 Yaptırım Radarı
               </Link>
               <Link
+                href="/bogaz-radari"
+                className="px-3 py-1.5 rounded-lg bg-[#e0f2fe] hover:bg-[#bae6fd] text-[#075985] border border-[#7dd3fc] font-semibold transition-colors"
+              >
+                Boğaz Radarı
+              </Link>
+              <Link
                 href="/ews-takvim"
                 className="px-3 py-1.5 rounded-lg bg-[#1e3a5f] hover:bg-[#162c48] text-white font-semibold transition-colors"
               >

@@ -112,6 +112,24 @@ FEEDS = [
         "url": "https://usdtbanlist.com/latest-tron-blacklist-events",
         "kind": "usdt_html",
     },
+    {
+        "id": "tr-legal-en",
+        "name": "Türkiye Uluslararası Mahkeme & Tahkim (Halkbank / ICSID / DOJ / ECHR)",
+        "vector": "A",
+        "vectorLabel": "Türkiye Hukuk, Tahkim & Soruşturma",
+        "agency": "Uluslararası Hukuk & Tahkim Radarı",
+        "url": "https://news.google.com/rss/search?q=(Halkbank+OR+ICSID+OR+arbitration+OR+OFAC+OR+ECHR+OR+DOJ)+(Turkey+OR+Turkiye)+when:14d&hl=en-US&gl=US&ceid=US:en",
+        "kind": "rss_tr_legal",
+    },
+    {
+        "id": "tr-legal-tr",
+        "name": "Türkiye Mahkeme, Tahkim, MASAK & Soruşturma (TR)",
+        "vector": "A",
+        "vectorLabel": "Türkiye Hukuk, Tahkim & Soruşturma",
+        "agency": "Türkiye Hukuk & Soruşturma Radarı",
+        "url": "https://news.google.com/rss/search?q=(Halkbank+OR+tahkim+OR+ICSID+OR+A%C4%B0HM+OR+MASAK+OR+soru%C5%9Fturma+OR+OFAC)+T%C3%BCrkiye+when:14d&hl=tr&gl=TR&ceid=TR:tr",
+        "kind": "rss_tr_legal",
+    },
 ]
 
 
@@ -320,6 +338,15 @@ def run(push: bool = True):
                 fetched = parse_rss(raw, feed, filter_sanctions=True)
             elif kind == "rss":
                 fetched = parse_rss(raw, feed, filter_sanctions=False)
+            elif kind == "rss_tr_legal":
+                fetched = parse_rss(raw, feed, filter_sanctions=False)
+                for it in fetched:
+                    it["country"] = "Türkiye"
+                    it["iso3"] = "TUR"
+                    it["lat"] = 39.9334
+                    it["lon"] = 32.8597
+                    if "Türkiye Hukuk & Tahkim" not in it["entities"]:
+                        it["entities"].append("Türkiye Hukuk & Tahkim")
             elif kind == "usdt_html":
                 fetched = parse_usdt_html(raw, feed)
             if not fetched:

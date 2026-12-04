@@ -42,7 +42,7 @@ export default function InterdictionRadarClient({
 }: {
   data: InterdictionPayload;
 }) {
-  const [vectorFilter, setVectorFilter] = useState<"ALL" | VectorType>("ALL");
+  const [vectorFilter, setVectorFilter] = useState<"ALL" | VectorType | "TR_LEGAL">("ALL");
   const [countryFilter, setCountryFilter] = useState<string>("ALL");
   const [query, setQuery] = useState("");
   const [darkMap, setDarkMap] = useState(false);
@@ -93,7 +93,13 @@ export default function InterdictionRadarClient({
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return data.alerts.filter((a) => {
-      if (vectorFilter !== "ALL" && a.vector !== vectorFilter) return false;
+      if (vectorFilter === "TR_LEGAL") {
+        const hayTr = `${a.country} ${a.vectorLabel} ${a.title} ${a.summary} ${a.entities.join(" ")}`.toLowerCase();
+        const isTr = a.iso3 === "TUR" || hayTr.includes("türkiye") || hayTr.includes("turkey") || hayTr.includes("halkbank") || hayTr.includes("masak") || hayTr.includes("tahkim") || hayTr.includes("icsid");
+        if (!isTr) return false;
+      } else if (vectorFilter !== "ALL" && a.vector !== vectorFilter) {
+        return false;
+      }
       if (countryFilter !== "ALL" && a.country !== countryFilter) return false;
       if (!q) return true;
       const hay = [
@@ -277,20 +283,26 @@ export default function InterdictionRadarClient({
       {/* Filters */}
       <div className="mt-5 flex flex-col sm:flex-row flex-wrap gap-2.5 items-stretch sm:items-center justify-between">
         <div className="flex flex-wrap gap-1.5">
-          {(["ALL", "A", "B", "C"] as const).map((v) => (
+          {(["ALL", "TR_LEGAL", "A", "B", "C"] as const).map((v) => (
             <button
               key={v}
               type="button"
               onClick={() => setVectorFilter(v)}
               className={`px-3 py-1.5 rounded-lg text-xs font-mono font-semibold border transition-colors ${
                 vectorFilter === v
-                  ? "bg-[#1e3a5f] text-white border-[#1e3a5f]"
+                  ? v === "TR_LEGAL"
+                    ? "bg-[#8b1e3f] text-white border-[#8b1e3f]"
+                    : "bg-[#1e3a5f] text-white border-[#1e3a5f]"
                   : darkMap
                   ? "bg-[#111827] border-[#334155] text-[#cbd5e1] hover:bg-[#1e293b]"
                   : "bg-[#f8fafc] border-[#cbd5e1] text-[#334155] hover:bg-[#f1f5f9]"
               }`}
             >
-              {v === "ALL" ? "Tümü" : `Vektör ${v}`}
+              {v === "ALL"
+                ? "Tümü"
+                : v === "TR_LEGAL"
+                ? "🇹🇷 Türkiye Hukuk, Tahkim & Halkbank"
+                : `Vektör ${v}`}
             </button>
           ))}
         </div>
