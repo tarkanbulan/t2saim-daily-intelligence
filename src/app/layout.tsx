@@ -63,6 +63,12 @@ export default function RootLayout({
                 Boğaz Radarı
               </Link>
               <Link
+                href="/catisma-haritasi"
+                className="px-3 py-1.5 rounded-lg bg-[#fee2e2] hover:bg-[#fecaca] text-[#991b1b] border border-[#fca5a5] font-semibold transition-colors"
+              >
+                Çatışma Haritası
+              </Link>
+              <Link
                 href="/ews-takvim"
                 className="px-3 py-1.5 rounded-lg bg-[#1e3a5f] hover:bg-[#162c48] text-white font-semibold transition-colors"
               >
