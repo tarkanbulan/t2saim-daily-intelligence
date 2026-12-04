@@ -1,15 +1,15 @@
 {
   "schemaVersion": "1.0",
-  "updatedAtUtc": "2026-12-04T00:32:00Z",
-  "updatedAtTsi": "04.12.2026 03:32 UTC+3",
+  "updatedAtUtc": "2026-12-04T00:40:07Z",
+  "updatedAtTsi": "04.12.2026 03:40 UTC+3",
   "generator": "gcp-free-tier-interdiction-radar",
   "scheduleTsi": "Her gün 08:00 TSİ (05:00 UTC)",
   "summary": {
-    "totalAlerts": 11,
-    "vectorA": 10,
-    "vectorB": 1,
-    "vectorC": 0,
-    "countriesCovered": 10
+    "totalAlerts": 25,
+    "vectorA": 18,
+    "vectorB": 6,
+    "vectorC": 1,
+    "countriesCovered": 14
   },
   "feeds": [
     {
@@ -17,31 +17,47 @@
       "name": "US Treasury / OFAC Recent Actions",
       "vector": "A",
       "url": "https://ofac.treasury.gov/recent-actions",
-      "status": "seeded",
-      "itemsFetched": 0
+      "status": "ok",
+      "itemsFetched": 6
     },
     {
       "id": "fincen-press",
       "name": "FinCEN Press Releases & Section 311/9714",
       "vector": "A",
       "url": "https://www.fincen.gov/news-room/news-releases",
-      "status": "seeded",
+      "status": "err:HTTPError",
+      "itemsFetched": 0
+    },
+    {
+      "id": "unsc-sanctions",
+      "name": "BM Güvenlik Konseyi Yaptırım Akışı",
+      "vector": "A",
+      "url": "https://news.un.org/feed/subscribe/en/news/topic/peace-and-security/feed/rss.xml",
+      "status": "ok",
+      "itemsFetched": 2
+    },
+    {
+      "id": "icij-feed",
+      "name": "ICIJ Investigative Feed",
+      "vector": "B",
+      "url": "https://www.icij.org/feed/",
+      "status": "ok",
+      "itemsFetched": 5
+    },
+    {
+      "id": "occrp-feed",
+      "name": "OCCRP Investigative Feed",
+      "vector": "B",
+      "url": "https://www.occrp.org/en/rss.xml",
+      "status": "err:HTTPError",
       "itemsFetched": 0
     },
     {
       "id": "ddosecrets",
       "name": "Distributed Denial of Secrets (DDoSecrets)",
       "vector": "B",
-      "url": "https://ddosecrets.com/",
-      "status": "seeded",
-      "itemsFetched": 0
-    },
-    {
-      "id": "icij-occrp",
-      "name": "ICIJ & OCCRP Investigative Feeds",
-      "vector": "B",
-      "url": "https://www.icij.org/feed/",
-      "status": "seeded",
+      "url": "https://ddosecrets.com/feed.xml",
+      "status": "err:URLError",
       "itemsFetched": 0
     },
     {
@@ -49,27 +65,72 @@
       "name": "Kamusal TRC-20 / USDT Kara Liste Takibi",
       "vector": "C",
       "url": "https://usdtbanlist.com/latest-tron-blacklist-events",
-      "status": "seeded",
-      "itemsFetched": 0
+      "status": "ok",
+      "itemsFetched": 1
     }
   ],
   "alerts": [
     {
-      "id": "fincen-2026-12-02-ubl-uae",
+      "id": "usdt-trc20-a2c14989b3",
+      "date": "2026-12-04",
+      "vector": "C",
+      "vectorLabel": "Zincir İçi / TRC-20 Kara Liste",
+      "severity": "high",
+      "agency": "Tron / Tether Public Blacklist",
+      "title": "Kamusal TRC-20 USDT Kara Liste Güncellemesi (100 adres görüntülendi)",
+      "summary": "usdtbanlist.com kamusal akışında 100 Tron TRC-20 kara liste adresi tespit edildi. Örnek düğümler: TJKdNVQfsHGVTU8zSfHyoZkd4xRLSH4YzV, TCaASkTicqNzPbQK45nTAZ3aQPPzJx7V94, TKVtnBTNKDS7g1TGEt32Q4cxjVgRwKqyNC, TKQpdR6pHHipv5UGmXGWLhQVJ8ZcU8kffs.",
+      "country": "Küresel / Zincir İçi",
+      "iso3": "USA",
+      "lat": 22.3193,
+      "lon": 114.1694,
+      "entities": [
+        "TJKdNVQfsHGVTU8zSfHyoZkd4xRLSH4YzV",
+        "TCaASkTicqNzPbQK45nTAZ3aQPPzJx7V94",
+        "TKVtnBTNKDS7g1TGEt32Q4cxjVgRwKqyNC",
+        "TKQpdR6pHHipv5UGmXGWLhQVJ8ZcU8kffs"
+      ],
+      "sourceName": "usdtbanlist.com",
+      "sourceUrl": "https://usdtbanlist.com/latest-tron-blacklist-events"
+    },
+    {
+      "id": "unsc-sanctions-6d2f0e3716",
+      "date": "2026-12-03",
+      "vector": "A",
+      "vectorLabel": "Resmi Yaptırım & Statü",
+      "severity": "high",
+      "agency": "BM Güvenlik Konseyi",
+      "title": "Security Council LIVE: Protecting seafarers caught in the crossfire",
+      "summary": "From the Strait of Hormuz to the Red Sea and the Black Sea, attacks on commercial ships have killed and injured seafarers while disruptions to shipping have left thousands stranded in conflict-affected waters and shaken the trade that carries the world’s food and energy. At a high-level open debate under the presidential gavel of Liberia on Thursday, the Security Council is examining how to better protect civilian se...",
+      "country": "Küresel / Çoklu Bölge",
+      "iso3": "USA",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "entities": [
+        "BM Güvenlik Konseyi",
+        "Küresel / Çoklu Bölge"
+      ],
+      "sourceName": "BM Güvenlik Konseyi Yaptırım Akışı",
+      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1168924"
+    },
+    {
+      "id": "unsc-sanctions-7713871f94",
       "date": "2026-12-02",
       "vector": "A",
       "vectorLabel": "Resmi Yaptırım & Statü",
-      "severity": "critical",
-      "agency": "US FinCEN / US Treasury",
-      "title": "FinCEN, Pakistan Merkezli United Bank Limited'in BAE Şubelerine Section 311 Kesinti Kuralı Önerdi ($775M+ İran Gölge Bankacılığı)",
-      "summary": "FinCEN, USA PATRIOT Act Section 311 kapsamında United Bank Limited UAE (UBL Digital Bank) şubelerini birincil kara para aklama endişesi taşıyan yabancı finans kurumu ilan ederek ABD muhabir bankacılığından kesmeyi önerdi. Ocak 2024'ten bu yana 18 paravan şirket üzerinden 775 milyon doların üzerinde İran bağlantılı gölge bankacılık akışı tespit edildi; kural 30 günlük kamuoyu yorum sürecine açıldı.",
-      "country": "Birleşik Arap Emirlikleri",
-      "iso3": "ARE",
-      "lat": 25.2048,
-      "lon": 55.2708,
-      "entities": ["United Bank Limited UAE", "UBL Digital Bank", "Omer Farooq Butt", "Mohammad Hossein Shamkhani"],
-      "sourceName": "US Treasury / FinCEN",
-      "sourceUrl": "https://www.fincen.gov/news-room/news-releases"
+      "severity": "high",
+      "agency": "BM Güvenlik Konseyi",
+      "title": "Security Council LIVE: Yemen’s renewed war drives record hunger and mass displacement",
+      "summary": "The relative calm that followed Yemen’s 2022 truce has collapsed. Renewed fighting, economic freefall and shrinking aid budgets are pushing needs ever higher. The Security Council is in session to discuss the faltering peace effort and a humanitarian crisis that aid agencies warn is getting worse by the week. Follow below for live coverage.",
+      "country": "Kızıldeniz / Yemen",
+      "iso3": "YEM",
+      "lat": 15.3694,
+      "lon": 44.191,
+      "entities": [
+        "BM Güvenlik Konseyi",
+        "Kızıldeniz / Yemen"
+      ],
+      "sourceName": "BM Güvenlik Konseyi Yaptırım Akışı",
+      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1168917"
     },
     {
       "id": "ofac-2026-12-02-dubai-iran",
@@ -84,9 +145,94 @@
       "iso3": "ARE",
       "lat": 24.4539,
       "lon": 54.3773,
-      "entities": ["Omer Farooq Butt", "Dubai Front Network"],
+      "entities": [
+        "Omer Farooq Butt",
+        "Dubai Front Network"
+      ],
       "sourceName": "US OFAC Recent Actions",
       "sourceUrl": "https://ofac.treasury.gov/recent-actions"
+    },
+    {
+      "id": "ofac-0ead6dd609",
+      "date": "2026-12-02",
+      "vector": "A",
+      "vectorLabel": "Resmi Yaptırım & Statü",
+      "severity": "critical",
+      "agency": "US OFAC",
+      "title": "Iran-related Designation",
+      "summary": "US OFAC Resmi Güncelleme (2026-12-02): Iran-related Designation",
+      "country": "İran",
+      "iso3": "IRN",
+      "lat": 35.6892,
+      "lon": 51.389,
+      "entities": [
+        "US OFAC",
+        "İran"
+      ],
+      "sourceName": "US OFAC Recent Actions",
+      "sourceUrl": "https://ofac.treasury.gov/recent-actions/20261202"
+    },
+    {
+      "id": "icij-feed-d034542a29",
+      "date": "2026-12-02",
+      "vector": "B",
+      "vectorLabel": "Büyük Veri Sızıntısı & Araştırma",
+      "severity": "high",
+      "agency": "ICIJ",
+      "title": "Bahamas bank chair helped Kuwaiti official hide $31.5M in bribes, UK civil court finds",
+      "summary": "A previously unreported judgment includes a critical assessment of Deltec Bank Chair Jean Chalopin, a French entrepreneur who was called as a witness in the civil suit.",
+      "country": "Birleşik Krallık",
+      "iso3": "GBR",
+      "lat": 51.5074,
+      "lon": -0.1278,
+      "entities": [
+        "ICIJ",
+        "Birleşik Krallık"
+      ],
+      "sourceName": "ICIJ Investigative Feed",
+      "sourceUrl": "https://www.icij.org/news/2026/12/bahamas-bank-chair-helped-kuwaiti-official-hide-31-5m-in-bribes-uk-civil-court-finds/"
+    },
+    {
+      "id": "fincen-2026-12-02-ubl-uae",
+      "date": "2026-12-02",
+      "vector": "A",
+      "vectorLabel": "Resmi Yaptırım & Statü",
+      "severity": "critical",
+      "agency": "US FinCEN / US Treasury",
+      "title": "FinCEN, Pakistan Merkezli United Bank Limited'in BAE Şubelerine Section 311 Kesinti Kuralı Önerdi ($775M+ İran Gölge Bankacılığı)",
+      "summary": "FinCEN, USA PATRIOT Act Section 311 kapsamında United Bank Limited UAE (UBL Digital Bank) şubelerini birincil kara para aklama endişesi taşıyan yabancı finans kurumu ilan ederek ABD muhabir bankacılığından kesmeyi önerdi. Ocak 2024'ten bu yana 18 paravan şirket üzerinden 775 milyon doların üzerinde İran bağlantılı gölge bankacılık akışı tespit edildi; kural 30 günlük kamuoyu yorum sürecine açıldı.",
+      "country": "Birleşik Arap Emirlikleri",
+      "iso3": "ARE",
+      "lat": 25.2048,
+      "lon": 55.2708,
+      "entities": [
+        "United Bank Limited UAE",
+        "UBL Digital Bank",
+        "Omer Farooq Butt",
+        "Mohammad Hossein Shamkhani"
+      ],
+      "sourceName": "US Treasury / FinCEN",
+      "sourceUrl": "https://www.fincen.gov/news-room/news-releases"
+    },
+    {
+      "id": "icij-feed-a3c169f339",
+      "date": "2026-11-30",
+      "vector": "B",
+      "vectorLabel": "Büyük Veri Sızıntısı & Araştırma",
+      "severity": "high",
+      "agency": "ICIJ",
+      "title": "North Koreans infiltrated Canadian workforce in weapons financing scheme, CBC documentary finds",
+      "summary": "In a new investigative documentary, ICIJ media partner CBC News explores the long reach of a fraud plaguing employers throughout the world.",
+      "country": "Kuzey Kore",
+      "iso3": "PRK",
+      "lat": 39.0392,
+      "lon": 125.7625,
+      "entities": [
+        "ICIJ",
+        "Kuzey Kore"
+      ],
+      "sourceName": "ICIJ Investigative Feed",
+      "sourceUrl": "https://www.icij.org/news/2026/11/north-koreans-infiltrated-canadian-workforce-as-part-of-weapons-financing-scheme-cbc-documentary-finds/"
     },
     {
       "id": "unsc-2026-11-25-aegean",
@@ -101,9 +247,71 @@
       "iso3": "LBY",
       "lat": 32.8872,
       "lon": 13.1913,
-      "entities": ["Vessel Aegean"],
+      "entities": [
+        "Vessel Aegean"
+      ],
       "sourceName": "UN Security Council",
       "sourceUrl": "https://main.un.org/securitycouncil/en/sanctions/information"
+    },
+    {
+      "id": "icij-feed-5d0192b218",
+      "date": "2026-11-25",
+      "vector": "B",
+      "vectorLabel": "Büyük Veri Sızıntısı & Araştırma",
+      "severity": "high",
+      "agency": "ICIJ",
+      "title": "Statement: ICIJ battles to protect source behind Pornhub documents story",
+      "summary": "After Aylo, Pornhub's parent company, sought to restrain us from publishing a story based on court records, ICIJ prevailed. Now a federal judge has ordered us to explain why we shouldn't be forced to reveal our source.",
+      "country": "Küresel / Çoklu Bölge",
+      "iso3": "USA",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "entities": [
+        "ICIJ",
+        "Küresel / Çoklu Bölge"
+      ],
+      "sourceName": "ICIJ Investigative Feed",
+      "sourceUrl": "https://www.icij.org/inside-icij/2026/11/statement-icij-battles-to-protect-source-behind-pornhub-documents-story/"
+    },
+    {
+      "id": "icij-feed-19f0422dbb",
+      "date": "2026-11-25",
+      "vector": "B",
+      "vectorLabel": "Büyük Veri Sızıntısı & Araştırma",
+      "severity": "high",
+      "agency": "ICIJ",
+      "title": "New study shows proposed UN tax convention could see countries recover nearly $400B in taxes",
+      "summary": "Research by advocacy group Tax Justice Network found that the regions that stand to gain the most in taxes lost to profit shifting, like the EU and the UK, are those most opposed.",
+      "country": "Küresel / Çoklu Bölge",
+      "iso3": "USA",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "entities": [
+        "ICIJ",
+        "Küresel / Çoklu Bölge"
+      ],
+      "sourceName": "ICIJ Investigative Feed",
+      "sourceUrl": "https://www.icij.org/news/2026/11/new-study-shows-proposed-un-tax-convention-could-see-countries-recover-nearly-400-billion-in-taxes/"
+    },
+    {
+      "id": "ofac-ae98021b8c",
+      "date": "2026-11-23",
+      "vector": "A",
+      "vectorLabel": "Resmi Yaptırım & Statü",
+      "severity": "critical",
+      "agency": "US OFAC",
+      "title": "Iran-related Designations",
+      "summary": "US OFAC Resmi Güncelleme (2026-11-23): Iran-related Designations",
+      "country": "İran",
+      "iso3": "IRN",
+      "lat": 35.6892,
+      "lon": 51.389,
+      "entities": [
+        "US OFAC",
+        "İran"
+      ],
+      "sourceName": "US OFAC Recent Actions",
+      "sourceUrl": "https://ofac.treasury.gov/recent-actions/20261123"
     },
     {
       "id": "fincen-2026-11-23-iran-15b",
@@ -118,7 +326,9 @@
       "iso3": "IRN",
       "lat": 35.6892,
       "lon": 51.389,
-      "entities": ["Iranian Shadow Banking Network (24+ Nodes)"],
+      "entities": [
+        "Iranian Shadow Banking Network (24+ Nodes)"
+      ],
       "sourceName": "US Treasury / FinCEN",
       "sourceUrl": "https://ofac.treasury.gov/recent-actions"
     },
@@ -135,9 +345,71 @@
       "iso3": "IRN",
       "lat": 32.4279,
       "lon": 53.688,
-      "entities": ["Iranian Oil & Aviation Insiders (4)"],
+      "entities": [
+        "Iranian Oil & Aviation Insiders (4)"
+      ],
       "sourceName": "US OFAC Recent Actions",
       "sourceUrl": "https://ofac.treasury.gov/recent-actions"
+    },
+    {
+      "id": "ofac-b4fc29c4eb",
+      "date": "2026-11-20",
+      "vector": "A",
+      "vectorLabel": "Resmi Yaptırım & Statü",
+      "severity": "critical",
+      "agency": "US OFAC",
+      "title": "Iran Designations; Issuance of Cuba Frequently Asked Questions",
+      "summary": "US OFAC Resmi Güncelleme (2026-11-20): Iran Designations; Issuance of Cuba Frequently Asked Questions",
+      "country": "İran",
+      "iso3": "IRN",
+      "lat": 35.6892,
+      "lon": 51.389,
+      "entities": [
+        "US OFAC",
+        "İran"
+      ],
+      "sourceName": "US OFAC Recent Actions",
+      "sourceUrl": "https://ofac.treasury.gov/recent-actions/20261120"
+    },
+    {
+      "id": "icij-feed-9a36815d7f",
+      "date": "2026-11-20",
+      "vector": "B",
+      "vectorLabel": "Büyük Veri Sızıntısı & Araştırma",
+      "severity": "high",
+      "agency": "ICIJ",
+      "title": "Medical device makers have gotten worse at disclosing when their products harm people, new study finds. The FDA let them.",
+      "summary": "The agency allowed some companies to send in “incomplete, inaccurate, and delayed” information, resulting in an undercount of at least 12,000 adverse events, researchers said.",
+      "country": "Küresel / Çoklu Bölge",
+      "iso3": "USA",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "entities": [
+        "ICIJ",
+        "Küresel / Çoklu Bölge"
+      ],
+      "sourceName": "ICIJ Investigative Feed",
+      "sourceUrl": "https://www.icij.org/investigations/implant-files/medical-device-makers-have-gotten-worse-at-disclosing-when-their-products-harm-people-new-study-finds-the-fda-let-them/"
+    },
+    {
+      "id": "ofac-a467bdf093",
+      "date": "2026-11-19",
+      "vector": "A",
+      "vectorLabel": "Resmi Yaptırım & Statü",
+      "severity": "critical",
+      "agency": "US OFAC",
+      "title": "Counter Narcotics Designations; Cyber-related Designations; Issuance of Illicit Drugs General License; Issuance of Amended Russia-related General License and Frequently Asked Questions",
+      "summary": "US OFAC Resmi Güncelleme (2026-11-19): Counter Narcotics Designations; Cyber-related Designations; Issuance of Illicit Drugs General License; Issuance of Amended Russia-related General License and Frequently Asked Questions",
+      "country": "Rusya",
+      "iso3": "RUS",
+      "lat": 55.7558,
+      "lon": 37.6173,
+      "entities": [
+        "US OFAC",
+        "Rusya"
+      ],
+      "sourceName": "US OFAC Recent Actions",
+      "sourceUrl": "https://ofac.treasury.gov/recent-actions/20261119"
     },
     {
       "id": "ofac-2026-11-19-ndrangheta-comanchero",
@@ -152,9 +424,32 @@
       "iso3": "CAN",
       "lat": 43.6532,
       "lon": -79.3832,
-      "entities": ["'Ndrangheta Canada Network", "Comanchero OMG"],
+      "entities": [
+        "'Ndrangheta Canada Network",
+        "Comanchero OMG"
+      ],
       "sourceName": "US OFAC Recent Actions",
       "sourceUrl": "https://ofac.treasury.gov/recent-actions"
+    },
+    {
+      "id": "ofac-c8401b2f2a",
+      "date": "2026-11-18",
+      "vector": "A",
+      "vectorLabel": "Resmi Yaptırım & Statü",
+      "severity": "critical",
+      "agency": "US OFAC",
+      "title": "Counter Terrorism Designations",
+      "summary": "US OFAC Resmi Güncelleme (2026-11-18): Counter Terrorism Designations",
+      "country": "Küresel / Çoklu Bölge",
+      "iso3": "USA",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "entities": [
+        "US OFAC",
+        "Küresel / Çoklu Bölge"
+      ],
+      "sourceName": "US OFAC Recent Actions",
+      "sourceUrl": "https://ofac.treasury.gov/recent-actions/20261118"
     },
     {
       "id": "ofac-2026-11-18-istanbul-sankari-gold",
@@ -169,26 +464,14 @@
       "iso3": "TUR",
       "lat": 41.0082,
       "lon": 28.9784,
-      "entities": ["Sankari Gold Kuyumculuk", "Gold Global Company", "Hassan Khechen", "Wa Ta'awanu Association"],
+      "entities": [
+        "Sankari Gold Kuyumculuk",
+        "Gold Global Company",
+        "Hassan Khechen",
+        "Wa Ta'awanu Association"
+      ],
       "sourceName": "US OFAC Counter Terrorism Designations",
       "sourceUrl": "https://ofac.treasury.gov/recent-actions"
-    },
-    {
-      "id": "ddosecrets-2026-11-13-rosstat-samoa",
-      "date": "2026-11-13",
-      "vector": "B",
-      "vectorLabel": "Büyük Veri Sızıntısı",
-      "severity": "critical",
-      "agency": "DDoSecrets",
-      "title": "DDoSecrets, 3 TB+ 'Rosstat SED' (Rusya) ve 85.000+ E-Postalık Samoa Maliye Bakanlığı Sızıntılarını Yayımladı",
-      "summary": "Distributed Denial of Secrets (DDoSecrets), Rusya Federal İstatistik Servisi'nin (Rosstat) 3 TB'ı aşan elektronik belge arşivini ve Pasifik offshore kayıtlarıyla kesişen Samoa Maliye Bakanlığı'na ait 85.000+ kurum içi e-postayı araştırmacıların erişimine açtı.",
-      "country": "Rusya",
-      "iso3": "RUS",
-      "lat": 55.7558,
-      "lon": 37.6173,
-      "entities": ["Rosstat SED (3 TB+)", "Samoa Ministry of Finance (85K+ emails)"],
-      "sourceName": "DDoSecrets",
-      "sourceUrl": "https://ddosecrets.com/"
     },
     {
       "id": "us-2026-11-13-guatemala-cartels",
@@ -203,9 +486,53 @@
       "iso3": "GTM",
       "lat": 14.6349,
       "lon": -90.5069,
-      "entities": ["Los Lorenzana", "Los Mendoza", "Los Huistas"],
+      "entities": [
+        "Los Lorenzana",
+        "Los Mendoza",
+        "Los Huistas"
+      ],
       "sourceName": "US OFAC Recent Actions",
       "sourceUrl": "https://ofac.treasury.gov/recent-actions"
+    },
+    {
+      "id": "ofac-eb69c53828",
+      "date": "2026-11-13",
+      "vector": "A",
+      "vectorLabel": "Resmi Yaptırım & Statü",
+      "severity": "critical",
+      "agency": "US OFAC",
+      "title": "Counter Narcotics and Counter Terrorism Designations",
+      "summary": "US OFAC Resmi Güncelleme (2026-11-13): Counter Narcotics and Counter Terrorism Designations",
+      "country": "Küresel / Çoklu Bölge",
+      "iso3": "USA",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "entities": [
+        "US OFAC",
+        "Küresel / Çoklu Bölge"
+      ],
+      "sourceName": "US OFAC Recent Actions",
+      "sourceUrl": "https://ofac.treasury.gov/recent-actions/20261113"
+    },
+    {
+      "id": "ddosecrets-2026-11-13-rosstat-samoa",
+      "date": "2026-11-13",
+      "vector": "B",
+      "vectorLabel": "Büyük Veri Sızıntısı",
+      "severity": "critical",
+      "agency": "DDoSecrets",
+      "title": "DDoSecrets, 3 TB+ 'Rosstat SED' (Rusya) ve 85.000+ E-Postalık Samoa Maliye Bakanlığı Sızıntılarını Yayımladı",
+      "summary": "Distributed Denial of Secrets (DDoSecrets), Rusya Federal İstatistik Servisi'nin (Rosstat) 3 TB'ı aşan elektronik belge arşivini ve Pasifik offshore kayıtlarıyla kesişen Samoa Maliye Bakanlığı'na ait 85.000+ kurum içi e-postayı araştırmacıların erişimine açtı.",
+      "country": "Rusya",
+      "iso3": "RUS",
+      "lat": 55.7558,
+      "lon": 37.6173,
+      "entities": [
+        "Rosstat SED (3 TB+)",
+        "Samoa Ministry of Finance (85K+ emails)"
+      ],
+      "sourceName": "DDoSecrets",
+      "sourceUrl": "https://ddosecrets.com/"
     },
     {
       "id": "fincen-2026-11-10-mexc-9714a",
@@ -220,7 +547,11 @@
       "iso3": "SYC",
       "lat": -4.6796,
       "lon": 55.492,
-      "entities": ["MEXC Global", "Garantex", "Grinex"],
+      "entities": [
+        "MEXC Global",
+        "Garantex",
+        "Grinex"
+      ],
       "sourceName": "US FinCEN Section 9714(a)",
       "sourceUrl": "https://www.fincen.gov/news-room/news-releases"
     },
@@ -237,7 +568,9 @@
       "iso3": "KHM",
       "lat": 11.5564,
       "lon": 104.9282,
-      "entities": ["Prince Group Network (41 Entities)"],
+      "entities": [
+        "Prince Group Network (41 Entities)"
+      ],
       "sourceName": "US OFAC Recent Actions",
       "sourceUrl": "https://ofac.treasury.gov/recent-actions"
     }
