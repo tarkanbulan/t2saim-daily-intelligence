@@ -124,10 +124,22 @@ function buildFallbackAnswer(hits: { chunk: IndexChunk; score: number }[]): stri
   );
 }
 
-async function callExternalLlm(question: string, hits: { chunk: IndexChunk; score: number }[]): Promise<{ answer: string; mode: string } | null> {
-  const nvidiaKey = (process.env.NVIDIA_API_KEY || "").trim();
-  const customUrl = (process.env.DZV_OPENAI_BASE_URL || "").trim();
-  const customKey = (process.env.DZV_OPENAI_API_KEY || "").trim();
+function cleanEnvKey(raw: string | undefined): string {
+  if (!raw) return "";
+  let v = raw.trim().replace(/^['"]+|['"]+$/g, "");
+  if (/^[A-Z0-9_]+=/i.test(v)) {
+    v = v.replace(/^[A-Z0-9_]+=/i, "").trim().replace(/^['"]+|['"]+$/g, "");
+  }
+  return v;
+}
+
+async function callExternalLlm(
+  question: string,
+  hits: { chunk: IndexChunk; score: number }[]
+): Promise<{ answer: string; mode: string; diag: string }> {
+  const nvidiaKey = cleanEnvKey(process.env.NVIDIA_API_KEY || process.env.NVIDIA_NIM_API_KEY);
+  const customUrl = cleanEnvKey(process.env.DZV_OPENAI_BASE_URL);
+  const customKey = cleanEnvKey(process.env.DZV_OPENAI_API_KEY);
 
   let endpoint = "";
   let apiKey = "";
@@ -137,17 +149,17 @@ async function callExternalLlm(question: string, hits: { chunk: IndexChunk; scor
   if (nvidiaKey) {
     endpoint = "https://integrate.api.nvidia.com/v1/chat/completions";
     apiKey = nvidiaKey;
-    model = (process.env.NVIDIA_NIM_MODEL || "nvidia/nemotron-3.5-bolt-e4b").trim();
+    model = cleanEnvKey(process.env.NVIDIA_NIM_MODEL) || "nvidia/nemotron-3.5-bolt-e4b";
     modeLabel = "nim";
   } else if (customUrl && customKey) {
     endpoint = customUrl.endsWith("/chat/completions")
       ? customUrl
       : customUrl.replace(/\/$/, "") + "/chat/completions";
     apiKey = customKey;
-    model = (process.env.DZV_MODEL || "nvidia/nemotron-3.5-bolt-e4b").trim();
+    model = cleanEnvKey(process.env.DZV_MODEL) || "nvidia/nemotron-3.5-bolt-e4b";
     modeLabel = "custom";
   } else {
-    return null;
+    return { answer: "", mode: "", diag: "no-key" };
   }
 
   const contextBlock = hits
@@ -190,16 +202,16 @@ async function callExternalLlm(question: string, hits: { chunk: IndexChunk; scor
       signal: controller.signal,
     });
 
-    if (!res.ok) return null;
+    if (!res.ok) return { answer: "", mode: "", diag: `upstream-${res.status}` };
     const data = await res.json();
     const raw = (data?.choices?.[0]?.message?.content || "").trim();
-    if (!raw) return null;
+    if (!raw) return { answer: "", mode: "", diag: "empty-content" };
 
     // Post-inference leak scrubber
     const cleaned = raw.replace(OUTPUT_LEAK_RE, "").replace(/\s{2,}/g, " ").trim();
-    return { answer: cleaned || buildFallbackAnswer(hits), mode: modeLabel };
+    return { answer: cleaned || buildFallbackAnswer(hits), mode: modeLabel, diag: "ok" };
   } catch {
-    return null;
+    return { answer: "", mode: "", diag: "fetch-err" };
   } finally {
     clearTimeout(timer);
   }
@@ -274,19 +286,25 @@ export async function POST(req: NextRequest) {
     }
 
     const llmRes = await callExternalLlm(rawQ, hits);
-    if (llmRes) {
-      return NextResponse.json({
-        answer: llmRes.answer,
-        sources: uniqueSources.slice(0, 4),
-        mode: llmRes.mode,
-      });
+    if (llmRes.answer) {
+      return NextResponse.json(
+        {
+          answer: llmRes.answer,
+          sources: uniqueSources.slice(0, 4),
+          mode: llmRes.mode,
+        },
+        { headers: { "X-DZV-Diag": llmRes.diag } }
+      );
     }
 
-    return NextResponse.json({
-      answer: buildFallbackAnswer(hits),
-      sources: uniqueSources.slice(0, 4),
-      mode: "published-search",
-    });
+    return NextResponse.json(
+      {
+        answer: buildFallbackAnswer(hits),
+        sources: uniqueSources.slice(0, 4),
+        mode: "published-search",
+      },
+      { headers: { "X-DZV-Diag": llmRes.diag } }
+    );
   } catch {
     return NextResponse.json(
       { answer: "Yanıt oluşturulurken geçici bir hata oluştu. Lütfen tekrar deneyin.", sources: [] },
