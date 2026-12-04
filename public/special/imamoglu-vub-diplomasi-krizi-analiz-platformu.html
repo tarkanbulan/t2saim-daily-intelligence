@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>İmamoğlu VUB Diploması Krizi: Bütüncül Karar Destek ve Analiz Platformu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    .chart-container {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 310px;
+      max-height: 400px;
+    }
+    @media (min-width: 768px) {
+      .chart-container {
+        height: 350px;
+      }
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* === MOBILE-FIRST & LIGHT/DARK THEME LAYER === */
+    :root {
+      color-scheme: light;
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+    }
+    html[data-theme="dark"] body {
+      background-color: #0b1120 !important;
+      color: #e2e8f0 !important;
+    }
+    html[data-theme="dark"] header {
+      background-color: rgba(15, 23, 42, 0.94) !important;
+      border-color: #1e293b !important;
+    }
+    html[data-theme="dark"] .bg-white {
+      background-color: #111827 !important;
+    }
+    html[data-theme="dark"] .bg-stone-50,
+    html[data-theme="dark"] .bg-stone-50\/95 {
+      background-color: #0f172a !important;
+    }
+    html[data-theme="dark"] .bg-stone-100 {
+      background-color: #1e293b !important;
+    }
+    html[data-theme="dark"] .bg-stone-200 {
+      background-color: #334155 !important;
+    }
+    html[data-theme="dark"] .bg-blue-50 {
+      background-color: rgba(30, 58, 138, 0.28) !important;
+    }
+    html[data-theme="dark"] .bg-amber-50,
+    html[data-theme="dark"] .bg-amber-50\/70 {
+      background-color: rgba(120, 53, 15, 0.25) !important;
+    }
+    html[data-theme="dark"] .bg-rose-50 {
+      background-color: rgba(136, 19, 55, 0.25) !important;
+    }
+    html[data-theme="dark"] .bg-emerald-50 {
+      background-color: rgba(6, 78, 59, 0.28) !important;
+    }
+    html[data-theme="dark"] .border-stone-200,
+    html[data-theme="dark"] .border-stone-300 {
+      border-color: #334155 !important;
+    }
+    html[data-theme="dark"] .border-blue-200 {
+      border-color: #1d4ed8 !important;
+    }
+    html[data-theme="dark"] .border-amber-200 {
+      border-color: #b45309 !important;
+    }
+    html[data-theme="dark"] .text-slate-900,
+    html[data-theme="dark"] .text-slate-800 {
+      color: #f1f5f9 !important;
+    }
+    html[data-theme="dark"] .text-slate-700 {
+      color: #cbd5e1 !important;
+    }
+    html[data-theme="dark"] .text-slate-600,
+    html[data-theme="dark"] .text-slate-500 {
+      color: #94a3b8 !important;
+    }
+    html[data-theme="dark"] .text-blue-950,
+    html[data-theme="dark"] .text-blue-900 {
+      color: #93c5fd !important;
+    }
+    html[data-theme="dark"] .text-amber-950,
+    html[data-theme="dark"] .text-amber-900,
+    html[data-theme="dark"] .text-amber-800 {
+      color: #fcd34d !important;
+    }
+    html[data-theme="dark"] .text-rose-800,
+    html[data-theme="dark"] .text-rose-700 {
+      color: #fda4af !important;
+    }
+    html[data-theme="dark"] input,
+    html[data-theme="dark"] select {
+      background-color: #0f172a !important;
+      color: #f1f5f9 !important;
+      border-color: #334155 !important;
+    }
+    html[data-theme="dark"] table th,
+    html[data-theme="dark"] table td {
+      border-color: #334155 !important;
+    }
+    .wa-card-preview-wrap {
+      aspect-ratio: 9 / 16;
+      max-width: 240px;
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 18px 40px -12px rgba(15, 23, 42, 0.45);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+    }
+    .wa-card-preview-wrap canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    @media (max-width: 640px) {
+      .wa-card-preview-wrap {
+        max-width: 210px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+  </style>
+</head>
+<body class="bg-stone-50 text-slate-800 antialiased selection:bg-blue-900 selection:text-white">
+
+  <header class="sticky top-0 z-50 bg-stone-50/95 backdrop-blur border-b border-stone-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-2">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-blue-950 text-amber-400 font-bold text-sm">⚖️</span>
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-blue-900 block">Stratejik Hukuk & Politika Analizi</span>
+              <h1 class="text-sm sm:text-base font-bold text-slate-900 leading-tight">VUB Diploması Krizi (2025 – 4 Aralık 2026)</h1>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <a href="#whatsapp-kart" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white transition" title="9:16 WhatsApp Durum Kartı Oluştur">📲 <span class="hidden sm:inline">WhatsApp Kartı</span></a>
+            <button id="reportThemeBtn" type="button" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-stone-200 hover:bg-stone-300 text-slate-800 transition" aria-label="Tema Değiştir" title="Açık / Koyu Tema">🌙 <span class="hidden sm:inline">Koyu</span></button>
+          </div>
+        </div>
+        <nav class="flex items-center gap-1 sm:gap-2 overflow-x-auto no-scrollbar pb-1 md:pb-0" aria-label="Bölüm Navigasyonu">
+          <a href="#ozet" data-nav="ozet" class="nav-link whitespace-nowrap px-3 py-1.5 rounded-md text-xs sm:text-sm font-medium bg-blue-950 text-white transition">Yönetici Özeti</a>
+          <a href="#kronoloji" data-nav="kronoloji" class="nav-link whitespace-nowrap px-3 py-1.5 rounded-md text-xs sm:text-sm font-medium text-slate-700 hover:bg-stone-200 transition">Kronoloji & 19 İstinabe</a>
+          <a href="#mevzuat" data-nav="mevzuat" class="nav-link whitespace-nowrap px-3 py-1.5 rounded-md text-xs sm:text-sm font-medium text-slate-700 hover:bg-stone-200 transition">Karşılaştırmalı Hukuk</a>
+          <a href="#ach" data-nav="ach" class="nav-link whitespace-nowrap px-3 py-1.5 rounded-md text-xs sm:text-sm font-medium text-slate-700 hover:bg-stone-200 transition">Hipotez Matrisi</a>
+          <a href="#senaryo" data-nav="senaryo" class="nav-link whitespace-nowrap px-3 py-1.5 rounded-md text-xs sm:text-sm font-medium text-slate-700 hover:bg-stone-200 transition">LAMP & Karşı-Olgu</a>
+          <a href="#bilanco" data-nav="bilanco" class="nav-link whitespace-nowrap px-3 py-1.5 rounded-md text-xs sm:text-sm font-medium text-slate-700 hover:bg-stone-200 transition">Makro Bilanço & Radar</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-14">
+
+    <section id="ozet" class="scroll-mt-24 space-y-6">
+      <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-900 border border-blue-200">Kesit Tarihi: 4 Aralık 2026</span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-900 border border-amber-200">Çok Katmanlı Uyuşmazlık Analizi</span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-stone-100 text-slate-700 border border-stone-200">YÖK Bireysel Denklik Başvurusu: Mevcut Değil</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-3">
+          Ekrem İmamoğlu'nun Belçika (VUB) Diploması Krizi: Hukuki, Akademik, Diplomatik ve Makroekonomik Bütüncül Analiz
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+          Bu etkileşimli karar destek platformu, 23 Mart 2025'ten bu yana tutuklu bulunan İBB Başkanı ve YENİ Parti Cumhurbaşkanı adayı Ekrem İmamoğlu'nun 1994 tarihli İstanbul Üniversitesi (İÜ) diplomasının Danıştay 8. Dairesi tarafından kesin olarak iptal edilmesinin ardından, 30 Kasım 2026'da açıklanan Brüksel Özgür Üniversitesi (<strong>Vrije Universiteit Brussel — VUB</strong>) <em>Business Economics</em> lisans diplomasının ürettiği çok boyutlu krizi yapılandırılmış analitik yöntemlerle incelemektedir. Aşağıdaki temel göstergeler, iki farklı yükseköğretim ve anayasa düzeni arasındaki yapısal çatışmanın çekirdeğini özetlemektedir.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+          <div class="bg-stone-50 border border-stone-200 rounded-xl p-4">
+            <div class="flex items-center justify-between text-xs font-semibold text-slate-500 uppercase mb-1">
+              <span>VUB Kredi Dağılımı</span>
+              <span>🎓</span>
+            </div>
+            <div class="text-2xl font-bold text-blue-950">144 / 36 AKTS</div>
+            <p class="text-xs text-slate-600 mt-1">180 AKTS'nin <strong>%80'i</strong> muafiyet (EVK/EVC), <strong>%20'si</strong> (6 ders/tez) el yazısıyla tamamlandı.</p>
+          </div>
+          <div class="bg-stone-50 border border-stone-200 rounded-xl p-4">
+            <div class="flex items-center justify-between text-xs font-semibold text-slate-500 uppercase mb-1">
+              <span>YÖK Denklik Eşiği</span>
+              <span>⚖️</span>
+            </div>
+            <div class="text-2xl font-bold text-amber-800">Min. %70 Şartı</div>
+            <p class="text-xs text-slate-600 mt-1">Yönetmelik m. 7: Kredinin <strong>%70'i</strong> yeni kurumda ve sürenin <strong>%70'i</strong> ülkede geçirilmeli.</p>
+          </div>
+          <div class="bg-stone-50 border border-stone-200 rounded-xl p-4">
+            <div class="flex items-center justify-between text-xs font-semibold text-slate-500 uppercase mb-1">
+              <span>Adli & Akademik Tepki</span>
+              <span>🌐</span>
+            </div>
+            <div class="text-2xl font-bold text-slate-900">19 Soru | 3 Üniversite</div>
+            <p class="text-xs text-slate-600 mt-1">Belçika'ya 7 sayfalık istinabe; ODTÜ, Boğaziçi ve GSÜ ikili iş birliklerini askıya aldı.</p>
+          </div>
+          <div class="bg-stone-50 border border-stone-200 rounded-xl p-4">
+            <div class="flex items-center justify-between text-xs font-semibold text-slate-500 uppercase mb-1">
+              <span>Makro & Piyasa Riski</span>
+              <span>📈</span>
+            </div>
+            <div class="text-2xl font-bold text-rose-800">281 bps CDS</div>
+            <p class="text-xs text-slate-600 mt-1">Eylül başındaki 218 bps'ten yükseliş; Kasım TÜFE <strong>%30,08</strong>; 9A UDY <strong>-%25</strong> (8,4 mlr $).</p>
+          </div>
+        </div>
+
+        <div class="mt-6 p-4 rounded-xl bg-amber-50/70 border border-amber-200 text-xs sm:text-sm text-amber-950 flex items-start gap-3">
+          <span class="text-base leading-none mt-0.5">⚠️</span>
+          <div>
+            <strong>Temel Analitik Çekince:</strong> İmamoğlu'nun cumhurbaşkanlığı adaylığı önündeki tek hukuki değişken diploma yeterliliği değildir. Yargıtay 4. Ceza Dairesi önündeki "Ahmak davası" ile 18 Kasım 2026'da Ankara 26. Asliye Ceza Mahkemesi'nin kurultay davasında verdiği 2 yıl 1 ay hapis ve siyasi yasak kararının kesinleşme ihtimali, VUB diplomasının tek başına adaylığı güvence altına alamayacağını göstermektedir.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="whatsapp-kart" class="scroll-mt-24">
+      <div class="bg-white border border-stone-200 rounded-2xl p-5 sm:p-7 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-5">
+          <div>
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">📲 WhatsApp Durum &amp; Paylaşım Stüdyosu</span>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900 mt-1.5">9:16 WhatsApp Durum Kartı Oluşturucu (1080×1920 PNG)</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">Doğrulanmış verilerle tek tıkla 1080×1920 dikey PNG kartı üretin, özet metni kopyalayın veya doğrudan WhatsApp'ta paylaşın.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="wa-preset-buttons">
+            <button type="button" data-preset="ozet" class="wa-preset-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-950 text-white transition">1. Bütüncül Özet</button>
+            <button type="button" data-preset="hukuk" class="wa-preset-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-100 text-slate-700 hover:bg-stone-200 transition">2. VUB vs. YÖK</button>
+            <button type="button" data-preset="makro" class="wa-preset-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-100 text-slate-700 hover:bg-stone-200 transition">3. Makro &amp; CDS</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+          <div class="md:col-span-4 flex flex-col items-center">
+            <div class="wa-card-preview-wrap">
+              <canvas id="waStatusCanvas" width="1080" height="1920" aria-label="WhatsApp 9:16 Durum Kartı Önizleme"></canvas>
+            </div>
+            <span class="text-[11px] text-slate-500 mt-2">Canlı Önizleme · 1080×1920 px (9:16)</span>
+          </div>
+
+          <div class="md:col-span-8 flex flex-col gap-4">
+            <div class="bg-stone-50 border border-stone-200 rounded-xl p-4">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Paylaşım Metni Önizleme</span>
+                <span id="waPresetBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded bg-blue-50 text-blue-900 border border-blue-200">Bütüncül Özet</span>
+              </div>
+              <pre id="waShareTextPreview" class="text-xs sm:text-sm text-slate-700 whitespace-pre-wrap font-sans leading-relaxed"></pre>
+            </div>
+
+            <div class="flex flex-wrap gap-2.5">
+              <button id="waDownloadBtn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition">
+                ⬇️ 9:16 PNG Kartı İndir
+              </button>
+              <button id="waCopyBtn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-blue-950 hover:bg-blue-900 text-white shadow-sm transition">
+                📋 WhatsApp Metnini Kopyala
+              </button>
+              <a id="waDirectShareLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-stone-100 hover:bg-stone-200 text-slate-900 border border-stone-300 transition">
+                💬 WhatsApp'ta Aç
+              </a>
+            </div>
+            <p id="waActionStatus" class="text-xs font-medium text-emerald-700 min-h-[18px]" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="kronoloji" class="scroll-mt-24 space-y-6">
+      <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 shadow-sm">
+        <div class="mb-6">
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-900">Bölüm 1 • Olgusal Süreç ve Soruşturma Dosyası</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">Çift Kulvarlı Kronoloji (2025 – 4 Aralık 2026) ve 19 Başlıklı Adli İstinabe</h2>
+          <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+            Bu bölümde Türkiye içindeki idari iptal ve yargı süreçleri ile Brüksel'de gizlilik içinde yürütülen akademik tamamlama takvimini eşzamanlı olarak filtreleyebilir, sağ panelde ise Ankara Cumhuriyet Başsavcılığı'nın 3 Aralık 2026'da Belçika'ya gönderdiği 19 başlıklı adli istinabe talebinin her bir maddesini ve istenen belgeleri inceleyebilirsiniz.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 flex flex-col">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <h3 class="text-base font-bold text-slate-900">📅 Etkileşimli Olay Zaman Çizelgesi</h3>
+              <div class="flex flex-wrap gap-1.5" id="timeline-filters">
+                <button data-track="all" class="tl-btn px-2.5 py-1 rounded-md text-xs font-semibold bg-blue-950 text-white">Tümü</button>
+                <button data-track="tr" class="tl-btn px-2.5 py-1 rounded-md text-xs font-semibold bg-stone-100 text-slate-700 hover:bg-stone-200">İç Hukuk & Yargı</button>
+                <button data-track="be" class="tl-btn px-2.5 py-1 rounded-md text-xs font-semibold bg-stone-100 text-slate-700 hover:bg-stone-200">VUB & Belçika</button>
+                <button data-track="dip" class="tl-btn px-2.5 py-1 rounded-md text-xs font-semibold bg-stone-100 text-slate-700 hover:bg-stone-200">YÖK & Diplomasi</button>
+              </div>
+            </div>
+            <div id="timeline-container" class="space-y-3 max-h-[540px] overflow-y-auto pr-1"></div>
+          </div>
+
+          <div class="lg:col-span-5 flex flex-col bg-stone-50 border border-stone-200 rounded-xl p-4 sm:p-5">
+            <div class="mb-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-base font-bold text-slate-900">🔍 Belçika'ya 19 Başlıklı İstinabe</h3>
+                <span class="text-xs font-semibold px-2 py-0.5 rounded bg-blue-100 text-blue-900">3 Ara 2026</span>
+              </div>
+              <p class="text-xs text-slate-600 mt-1">TCK m. 204 soruşturması kapsamında 6706 s. Kanun uyarınca VUB'den onaylı belge istenen 19 başlığı arayın veya filtreleyin.</p>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2 mb-3">
+              <input type="text" id="istinabe-search" placeholder="Soru ara (örn. 10 yıl, tez, el yazısı, log)..." class="w-full px-3 py-1.5 text-xs bg-white border border-stone-300 rounded-lg focus:outline-none focus:border-blue-900" />
+              <select id="istinabe-cat" class="px-2.5 py-1.5 text-xs bg-white border border-stone-300 rounded-lg focus:outline-none focus:border-blue-900">
+                <option value="all">Tüm Başlıklar (19)</option>
+                <option value="muafiyet">İÜ Geçmişi & Muafiyet (1–7)</option>
+                <option value="basvuru">Başvuru, Dil & Devam (8–11)</option>
+                <option value="sinav">Ödev, Sınav, Tez & Cezaevi (12–16)</option>
+                <option value="sistem">Sistem Logları & Muhafaza (17–19)</option>
+              </select>
+            </div>
+            <div id="istinabe-list" class="space-y-2.5 max-h-[430px] overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="mevzuat" class="scroll-mt-24 space-y-6">
+      <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 shadow-sm">
+        <div class="mb-6">
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-900">Bölüm 2 • Karşılaştırmalı Hukuk ve Akademik Denetim</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">Belçika (CHO / VUB OER) vs. Türkiye (YÖK / CTE / YSK) ve Uluslararası Emsaller</h2>
+          <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+            Krizin özünde iki hukuk düzeninin yapısal uyumsuzluğu yatmaktadır. Aşağıdaki grafik VUB mezuniyet parametreleri ile Türkiye'deki YÖK Denklik Yönetmeliği'nin emredici oranlarını karşılaştırırken; alttaki normatif matris ve uluslararası emsal seçici, doktriner görüş ayrılıklarını ve küresel örnekleri detaylandırmaktadır.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center mb-8">
+          <div class="lg:col-span-7 bg-stone-50 border border-stone-200 rounded-xl p-4 sm:p-5 flex flex-col">
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-1">📊 Nicel Kriter Çatışması: VUB Gerçekleşen vs. YÖK Zorunlu Eşikleri (%)</h3>
+            <p class="text-xs text-slate-500 mb-3">YÖK Denklik Yönetmeliği m. 7 ve m. 7/6-b ile İmamoğlu'nun VUB mezuniyet verilerinin oransal kıyası</p>
+            <div class="chart-container">
+              <canvas id="regulatoryChart"></canvas>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-3">
+            <div class="p-4 rounded-xl bg-blue-50/60 border border-blue-200">
+              <h4 class="text-sm font-bold text-blue-950 mb-1">🇧🇪 Belçika / Flaman Hukuku Neden İzin Verdi?</h4>
+              <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-4">
+                <li><strong>CHO m. II.241–245 (EVK/EVC):</strong> Önceki öğrenim kazanımlarına muafiyette <strong>kanuni bir üst yüzde sınırı yoktur</strong> (%80 / 144 AKTS mümkün).</li>
+                <li><strong>5 Yıl vs. 10 Yıl Ayrımı:</strong> Kanunda 5 yıl sonrası için yalnızca Dekanlığa <em>takdiri</em> fark dersi isteme yetkisi vardır; ancak Solvay Fakülte Kılavuzu'nda <em>"10 yıldan eski dersler işleme alınmaz"</em> hükmü yer almaktadır (istisna gerekçesi açıklanmadı).</li>
+                <li><strong>VUB OER m. 15, 88, 106:</strong> Mücbir sebep/tutukluluk halinde bireysel yazılı ödev ve el yazısı sınav uyarlamasına izin verir (Open University UK & Avrupa Konseyi emsalleri).</li>
+              </ul>
+            </div>
+            <div class="p-4 rounded-xl bg-amber-50/60 border border-amber-200">
+              <h4 class="text-sm font-bold text-amber-950 mb-1">🇹🇷 Türkiye Mevzuatı Neden Engel Çıkarıyor?</h4>
+              <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-4">
+                <li><strong>Tanıma ≠ Denklik (m. 3/1-ı vs. 3/1-e):</strong> 30.11.2026 tarihli YÖK belgesi kurumu tanır, ancak <em>"denklik belgesi yerine geçmez"</em> şerhi taşır.</li>
+                <li><strong>İlk 400 İstisnası Yetmiyor:</strong> İlk 400 kuralı yalnızca SYBS sınavını kaldırır; <strong>%70 kurumda kredi</strong>, <strong>%70 ülkede bulunma</strong> ve <strong>YDS min. 60</strong> şartlarını ortadan kaldırmaz.</li>
+                <li><strong>Dışarıdan Eğitim Yasağı (m. 7/6-b):</strong> Eşzamanlı (canlı) ders içermeyen eğitim diplomaları doğrudan reddedilir.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-8">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 class="text-base font-bold text-slate-900">⚖️ Altı Eksende Normatif ve Doktriner Çatışma Denetimi</h3>
+            <div class="flex flex-wrap gap-1.5" id="law-tabs">
+              <button data-law="all" class="law-tab-btn px-3 py-1 rounded-md text-xs font-semibold bg-blue-950 text-white">Tüm Eksenler (6)</button>
+              <button data-law="yok" class="law-tab-btn px-3 py-1 rounded-md text-xs font-semibold bg-stone-100 text-slate-700 hover:bg-stone-200">YÖK & Akademik</button>
+              <button data-law="ysk" class="law-tab-btn px-3 py-1 rounded-md text-xs font-semibold bg-stone-100 text-slate-700 hover:bg-stone-200">Anayasa, YSK & Ceza</button>
+            </div>
+          </div>
+          <div id="law-matrix-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+
+        <div class="bg-stone-50 border border-stone-200 rounded-xl p-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">🌍 Karşılaştırmalı Uluslararası Emsaller: Diploma ve Seçilme Yeterliliği Krizleri</h3>
+              <p class="text-xs text-slate-600">Benzer uyuşmazlıkların yaşandığı dört ülkedeki yargısal mekanizmalar ve siyasi sonuçları incelemek için bir vaka seçin.</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5" id="precedent-buttons"></div>
+          </div>
+          <div id="precedent-detail" class="bg-white border border-stone-200 rounded-xl p-4 sm:p-5"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ach" class="scroll-mt-24 space-y-6">
+      <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 shadow-sm">
+        <div class="mb-6">
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-900">Bölüm 3 • Yapılandırılmış Analitik Teknik (Rakip Hipotezler)</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">Rakip Hipotezler Analizi ve Birincil Kanıt Çürütme Matrisi</h2>
+          <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+            Doğrulama yanlılığını önlemek amacıyla dört rakip hipotez (<strong>H1–H4</strong>), 14 birincil kanıt kümesine (<strong>K1–K14</strong>) karşı <em>tutarsızlık (çürütme) testiyle</em> sınanmıştır. Hipotez kartlarına tıklayarak her bir tezin hangi kanıtlarla desteklendiğini veya çürütüldüğünü filtreleyebilir, grafikte genel tutarlılık dağılımını görebilirsiniz.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6" id="hypothesis-cards"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center mb-6">
+          <div class="lg:col-span-6 bg-stone-50 border border-stone-200 rounded-xl p-4 flex flex-col">
+            <h3 class="text-sm font-bold text-slate-900 mb-1">📊 Kanıt Tutarlılık ve Çürütme Dağılımı (14 Olgu)</h3>
+            <p class="text-xs text-slate-500 mb-2">Çürütme (Çelişir) sütunu yüksek olan hipotezler tek başına açıklamakta yetersizdir.</p>
+            <div class="chart-container">
+              <canvas id="achChart"></canvas>
+            </div>
+          </div>
+          <div class="lg:col-span-6 bg-blue-950 text-stone-100 rounded-xl p-5 sm:p-6 space-y-3">
+            <div class="inline-block px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-300 text-xs font-semibold border border-amber-400/30">Tanısal Sentez</div>
+            <h3 class="text-lg font-bold text-white">Tek Boyutlu Açıklamalar Neden Çürütülüyor?</h3>
+            <p class="text-xs sm:text-sm text-stone-300 leading-relaxed">
+              <strong>H1</strong>'in <em>"belgenin sahte olduğu"</em> iddiası, K3 (VUB Rektörlüğü ve Bakan Demir'in resmi apostil teyidi) ve K10 (Prof. Dr. İzzet Özgenç'in usul itirazı) ile çürütülmektedir; ancak <strong>H1</strong>'in <em>"YÖK denklik engeli ve 10 yıl kuralı şeffaflık açığı"</em> yönü K5 ve K7 ile güçlüdür.
+            </p>
+            <p class="text-xs sm:text-sm text-stone-300 leading-relaxed">
+              <strong>H2</strong>, ön seçim arifesinde hızlandırılmış İÜ iptali (K1) ve YÖK'ün ilk 400 duyurusunu gece kaldırmasıyla (K8) tahkim edilse de; iç hukuk engelleri (K7) ve devam eden siyasi yasak davaları nedeniyle adaylığı tek başına güvence altına alamamaktadır.
+            </p>
+            <p class="text-xs sm:text-sm text-amber-200 leading-relaxed font-medium">
+              Buna karşılık <strong>H3 (Çift Kutuplu Siyasi Konsolidasyon & Gündem İkamesi)</strong> ve <strong>H4 (Uluslararası Hukuk & Akademik Diplomasi Kilitlenmesi)</strong> hiçbir birincil kanıtla doğrudan çelişmemektedir.
+            </p>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 class="text-base font-bold text-slate-900">🧪 Kanıt Bazlı Çürütme Matrisi (K1 – K14)</h3>
+            <div class="flex flex-wrap gap-1.5" id="ach-filter-btns">
+              <button data-achfilter="all" class="ach-f-btn px-2.5 py-1 rounded text-xs font-semibold bg-blue-950 text-white">Tüm Kanıtlar (14)</button>
+              <button data-achfilter="refute-h1" class="ach-f-btn px-2.5 py-1 rounded text-xs font-semibold bg-stone-100 text-slate-700 hover:bg-stone-200">H1'i Çürütenler</button>
+              <button data-achfilter="refute-h2" class="ach-f-btn px-2.5 py-1 rounded text-xs font-semibold bg-stone-100 text-slate-700 hover:bg-stone-200">H2'yi Çürütenler</button>
+              <button data-achfilter="support-h3h4" class="ach-f-btn px-2.5 py-1 rounded text-xs font-semibold bg-stone-100 text-slate-700 hover:bg-stone-200">H3 & H4'ü Destekleyenler</button>
+            </div>
+          </div>
+          <div class="overflow-x-auto border border-stone-200 rounded-xl">
+            <table class="min-w-full divide-y divide-stone-200 text-xs">
+              <thead class="bg-stone-100 text-slate-700 font-bold">
+                <tr>
+                  <th class="px-3 py-3 text-left w-2/5">Kanıt Kodu ve Birincil Olgu</th>
+                  <th class="px-2 py-3 text-center">H1 (Usul & YÖK)</th>
+                  <th class="px-2 py-3 text-center">H2 (Özerklik & Hak)</th>
+                  <th class="px-2 py-3 text-center">H3 (Siyasi İkame)</th>
+                  <th class="px-2 py-3 text-center">H4 (Diplomasi Kilidi)</th>
+                </tr>
+              </thead>
+              <tbody id="ach-table-body" class="divide-y divide-stone-200 bg-white"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="senaryo" class="scroll-mt-24 space-y-6">
+      <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 shadow-sm">
+        <div class="mb-6">
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-900">Bölüm 4 • LAMP Senaryo Analizi ve Karşı-Olgusal Modelleme</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">Kilit Aktörlerin Hamle Haritası, Dört Gelecek Yolu ve Alternatif Gerçeklikler</h2>
+          <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+            <strong>LAMP (Lockwood Analytical Method for Planning)</strong> çerçevesinde beş aktör kümesinin çıkar ve kısıtlarını inceleyebilir, yapay olasılık yüzdeleri yerine somut tetikleyici eşiklerle tanımlanan dört gelecek yolunu ve üç karşı-olgusal (counterfactual) senaryoyu etkileşimli olarak karşılaştırabilirsiniz.
+          </p>
+        </div>
+
+        <div class="mb-8 bg-stone-50 border border-stone-200 rounded-xl p-5">
+          <h3 class="text-base font-bold text-slate-900 mb-3">🎭 Beş Kilit Aktör Kümesi: Çıkar, Kısıt ve Eylem Repertuvarı</h3>
+          <div class="flex flex-wrap gap-2 mb-4" id="actor-tabs"></div>
+          <div id="actor-panel" class="bg-white border border-stone-200 rounded-xl p-4 sm:p-5"></div>
+        </div>
+
+        <div class="mb-8">
+          <h3 class="text-base font-bold text-slate-900 mb-3">🧭 Dört Somut Senaryo Yolu ve Kesin Tetikleyici Dönüm Noktaları</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="scenario-cards"></div>
+        </div>
+
+        <div class="bg-stone-50 border border-stone-200 rounded-xl p-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">🔀 Alternatif Gerçeklikler (Karşı-Olgusal Analiz)</h3>
+              <p class="text-xs text-slate-600">Kritik karar düğümleri farklı işleseydi sürecin nasıl şekilleneceğini görmek için bir senaryo seçin.</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5" id="cf-buttons">
+              <button data-cf="A" class="cf-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-950 text-white">(A) VUB Hiç Alınmasaydı</button>
+              <button data-cf="B" class="cf-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-stone-300 text-slate-700 hover:bg-stone-100">(B) Önce Sessizce YÖK'e Sunulsaydı</button>
+              <button data-cf="C" class="cf-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-stone-300 text-slate-700 hover:bg-stone-100">(C) İÜ İptali 2025'te Kesinleşseydi</button>
+            </div>
+          </div>
+          <div id="cf-panel" class="bg-white border border-stone-200 rounded-xl p-4 sm:p-5"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="bilanco" class="scroll-mt-24 space-y-6">
+      <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 shadow-sm">
+        <div class="mb-6">
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-900">Bölüm 5 • Makroekonomik, Diplomatik Bilanço ve İzleme Radarı</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">Türkiye'ye Ne Getirir, Ne Götürür? ve 30–90 Günlük Göstergeler</h2>
+          <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+            Krizin Türkiye ekonomisi, yatırım öngörülebilirliği ve Avrupa Birliği araştırma fonları üzerindeki maliyetini inceleyin; ardından Aralık 2026 – Mart 2027 penceresinde hangi senaryonun gerçekleşeceğini gösterecek 10 somut izleme göstergesini filtreleyin.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center mb-8">
+          <div class="lg:col-span-7 bg-stone-50 border border-stone-200 rounded-xl p-4 sm:p-5 flex flex-col">
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-1">📉 Türkiye 5 Yıllık USD CDS Risk Primi Seyri (Eylül – 4 Aralık 2026)</h3>
+            <p class="text-xs text-slate-500 mb-3">Bölgesel enerji şoku, fon tasfiyeleri, enflasyon katılığı ve siyasi-diplomatik gerilim bileşimi (baz puan)</p>
+            <div class="chart-container">
+              <canvas id="cdsChart"></canvas>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-3">
+            <div class="p-4 rounded-xl bg-stone-50 border border-stone-200">
+              <h4 class="text-sm font-bold text-slate-900 mb-1.5">💼 Makroekonomik & Yatırım İklimi Etkisi</h4>
+              <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-4">
+                <li><strong>Enflasyon & Faiz:</strong> Kasım 2026 yıllık TÜFE <strong>%30,08</strong>'e çıktı; TCMB'nin 10 Aralık'ta <strong>%36</strong> politika faizini koruması bekleniyor.</li>
+                <li><strong>UDY ve Sermaye Piyasası:</strong> İlk 9 ayda UDY yıllık <strong>%25 düşüşle 8,4 milyar $</strong> (ilk yarıda %52'si AB kaynaklı); 131 fonun tasfiyesi 455 bin+ yatırımcıyı etkiledi.</li>
+                <li><strong>Kurumsal Öngörülebilirlik:</strong> 31 yıllık diplomanın geriye dönük iptali ve YÖK'ün ilk 400 duyurusunu gece kaldırması AB sermayesi nezdinde <em>idari istikrar</em> riskini artırıyor.</li>
+              </ul>
+            </div>
+            <div class="p-4 rounded-xl bg-blue-50/60 border border-blue-200">
+              <h4 class="text-sm font-bold text-blue-950 mb-1.5">🇪🇺 Tehlikedeki AB Horizon Europe & Bilim Ağları</h4>
+              <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-4">
+                <li><strong>REACtOE Projesi (101311141):</strong> ~<strong>5 milyon €</strong> bütçeli, 1 Ocak 2027'de başlayacak projenin koordinatörü <strong>ODTÜ</strong>, mentör üniversitelerinden biri <strong>VUB</strong>.</li>
+                <li><strong>Social Sciences for Democracy (101119678):</strong> Koordinatör <strong>VUB</strong>; <strong>Boğaziçi Üniversitesi</strong> 139.862,50 € hibe ile katılımcı.</li>
+                <li><strong>Lizbon Sözleşmesi Riski:</strong> VUB'nin tanınırlığının kaldırılması 1997 Lizbon Tanıma Sözleşmesi ihlali ve mevcut Türk mezunların hak kaybı riskini doğurur.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">📡 Önümüzdeki 30–90 Günde İzlenecek 10 Somut Gösterge (Aralık 2026 – Mart 2027)</h3>
+              <p class="text-xs text-slate-600">Erken uyarı eşiklerini alana göre filtreleyin.</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5" id="radar-filters">
+              <button data-radar="all" class="radar-btn px-2.5 py-1 rounded text-xs font-semibold bg-blue-950 text-white">Tümü (10)</button>
+              <button data-radar="yargi" class="radar-btn px-2.5 py-1 rounded text-xs font-semibold bg-stone-100 text-slate-700 hover:bg-stone-200">Yargı & Ceza</button>
+              <button data-radar="ekonomi" class="radar-btn px-2.5 py-1 rounded text-xs font-semibold bg-stone-100 text-slate-700 hover:bg-stone-200">Ekonomi & Piyasa</button>
+              <button data-radar="ab" class="radar-btn px-2.5 py-1 rounded text-xs font-semibold bg-stone-100 text-slate-700 hover:bg-stone-200">Belçika & AB</button>
+              <button data-radar="siyaset" class="radar-btn px-2.5 py-1 rounded text-xs font-semibold bg-stone-100 text-slate-700 hover:bg-stone-200">YÖK & Siyaset</button>
+            </div>
+          </div>
+          <div id="radar-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-stone-900 text-stone-400 py-8 mt-12 border-t border-stone-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div>
+        <span class="font-semibold text-stone-200">Ekrem İmamoğlu Belçika (VUB) Diploması Krizi — Bütüncül Analiz Platformu</span>
+        <p class="mt-1">Kaynak Rapor Kesit Tarihi: 4 Aralık 2026 • Yöntemler: Karşılaştırmalı Hukuk Denetimi, Rakip Hipotezler Analizi, Senaryo Analizi ve Karşı-Olgusal Modelleme.</p>
+      </div>
+      <div class="text-stone-400">
+        Doğrulanamayan veriler açıkça işaretlenmiştir • Yapay olasılık yüzdesi kullanılmamıştır.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const timelineData = [
+      { date: "2020 & 2024", track: "tr", title: "İÜ'nün Önceki Uygunluk Yanıtları", desc: "İstanbul Üniversitesi idaresi, 1990 yatay geçiş ve 1994 mezuniyet işleminin dönemin mevzuatına uygun olduğuna dair yazılı yanıtlar verdi." },
+      { date: "22 Şub – 18 Mar 2025", track: "tr", title: "Soruşturma ve 1994 İÜ Diplomasının İptali", desc: "İstanbul Cumhuriyet Başsavcılığı'nın yazıları sonrası İÜ Yönetim Kurulu, gözaltından 1 gün ve ön seçimden 5 gün önce (18 Mart) İmamoğlu dahil 28 kişinin diplomasını 'yokluk ve açık hata' gerekçesiyle iptal etti." },
+      { date: "23 Mar 2025", track: "tr", title: "Silivri Cezaevi Tutukluluğu Başladı", desc: "İmamoğlu Marmara Kapalı Ceza İnfaz Kurumu'na konuldu. CTE kayıtlarına göre bu tarihten itibaren resmi eğitim veya bilgisayar odası başvurusu yapılmadı." },
+      { date: "5 Ağu 2025", track: "tr", title: "Mezuniyet Kayıtlarının Silinmesi", desc: "1994 lisans mezuniyeti kayıtları İstanbul Üniversitesi veri tabanından ve e-Devlet sisteminden silindi." },
+      { date: "10 – 24 Eyl 2025", track: "be", title: "VUB Başvurusu ve Kayıt (144 AKTS Muafiyet)", desc: "İmamoğlu VUB Business Economics (180 AKTS) lisans programına kaydoldu. VUB, önceki öğreniminden 144 AKTS (%80) muafiyet tanıdı; kalan 36 AKTS (6 ders/tez) el yazısıyla yürütüldü." },
+      { date: "23 Oca & 13 May 2026", track: "tr", title: "İdare Mahkemesi ve İstinaf Ret Kararları", desc: "İstanbul 5. İdare Mahkemesi ve İstanbul BİM 7. İdari Dava Dairesi iptal davasını oybirliğiyle reddetti." },
+      { date: "2 Tem 2026", track: "be", title: "VUB'den Resmî Mezuniyet", desc: "İmamoğlu 36 AKTS'lik kalan dersleri ve bitirme tezini tamamlayarak Belçika'da Business Economics lisans derecesini aldı; karar yaklaşık 5 ay kamuoyuna açıklanmadı." },
+      { date: "24 Tem 2026", track: "tr", title: "YENİ Parti'nin Kuruluşu", desc: "21 Mayıs 2026'daki kurultay mutlak butlan kararının ardından Özgür Özel liderliğinde 91 milletvekiliyle YENİ Parti kuruldu." },
+      { date: "22 Eki & 25 Kas 2026", track: "tr", title: "Danıştay 8. Dairesi İptali Kesinleştirdi", desc: "Danıştay 8. Dairesi (E. 2026/3632) kontenjan (3 yerine 48) ve kütük defteri değişiklikleri gerekçesiyle iptali oybirliğiyle onadı; 34 sayfalık karar 25 Kasım'da UYAP'a yüklendi." },
+      { date: "25 – 26 Kas 2026", track: "tr", title: "Noter Tasdiki ve AYM Tutukluluk Ret Kararı", desc: "Belçika apostilli VUB diploması 25 Kasım'da Ankara 20. Noterliği'nde onaylandı. 26 Kasım'da AYM Genel Kurulu tutukluluk başvurusunu 14-1 oyla reddetti." },
+      { date: "30 Kas 2026", track: "dip", title: "Diploma Açıklandı, YÖK Belgesi ve Sahtecilik Soruşturması", desc: "Diploma kamuoyuna duyuruldu. YÖK 'Tanınan okullar listesinde mevcuttur / Denklik yerine geçmez' belgesi verdi; aynı gece 'ilk 400 doğrudan denklik' duyurusunu siteden kaldırdı. Ankara Başsavcılığı TCK m. 204 soruşturması açtı." },
+      { date: "1 – 3 Ara 2026", track: "dip", title: "Zuhal Demir Açıklaması, Üniversite Askıya Almaları ve 19 İstinabe", desc: "Flaman Bakan Demir VUB'yi savundu. ODTÜ, Boğaziçi ve GSÜ VUB ile iş birliklerini askıya aldı. 3 Aralık'ta Ankara Başsavcılığı Belçika'ya 19 başlıklı adli istinabe gönderdi." }
+    ];
+
+    const istinabeData = [
+      { no: 1, cat: "muafiyet", q: "VUB'nin İÜ'deki yatay geçiş ve mezuniyet iptalinden haberdar olup olmadığı", doc: "Öğrenildiyse tarihi ve kaynağına ilişkin resmi kayıtlar" },
+      { no: 2, cat: "muafiyet", q: "İptal edilen eğitim sürecindeki ders ve kredilerin geçerli sayılmasının hukuki/akademik gerekçeleri", doc: "İlgili mevzuat hükümleri ve kurul kararları" },
+      { no: 3, cat: "muafiyet", q: "İstanbul Üniversitesi ve YÖK ile geçmişte yapılmış yazışmaların varlığı", doc: "Varsa tüm resmi yazışma örnekleri" },
+      { no: 4, cat: "muafiyet", q: "144 AKTS'lik ders muafiyetinin dayanağı, kararı alan kişiler ve yönetmelik maddesi", doc: "Muafiyete esas alınan tüm akademik belgeler ve komisyon kararı" },
+      { no: 5, cat: "muafiyet", q: "Geçmiş derslerin güncel müfredata eşdeğer sayılma yöntemi ve fiili/muaf kredi dökümü", doc: "Onaylı transkript, akademik değerlendirme raporları, diploma ve mezuniyet kararı" },
+      { no: 6, cat: "muafiyet", q: "VUB akademik kılavuzundaki 10 yıllık ders muafiyet sınırının 2025'te yürürlükte olup olmadığı", doc: "2025–2026 dönemi yürürlükteki kılavuz ve yönetmelik metinleri" },
+      { no: 7, cat: "muafiyet", q: "10 yıldan eski derslerin kabul gerekçesi ve İmamoğlu'na istisna tanınıp tanınmadığı", doc: "İstisnayı onaylayan makamın kararı ve dayanak düzenleme" },
+      { no: 8, cat: "basvuru", q: "Üniversiteye başvurunun bizzat İmamoğlu tarafından mı yoksa üçüncü kişilerce mi yapıldığı", doc: "Başvuru formu, vekalet/aracı kayıtları ve başvuru logları" },
+      { no: 9, cat: "basvuru", q: "İngilizce dil yeterlilik şartının nasıl karşılandığı, sınava girip girmediği veya muafiyet dayanağı", doc: "Dil sınav sonucu veya muafiyet belgesi" },
+      { no: 10, cat: "basvuru", q: "Muafiyet dışı 6 dersin tamamlanma yöntemi, devam şartı ve kişiye özel çalışma planı", doc: "Fiziki ve elektronik ders katılım/devam kayıtları" },
+      { no: 11, cat: "basvuru", q: "Sınav ve grup çalışmalarının bireysel ödeve dönüştürülmesini kimin talep edip onayladığı", doc: "Onay kararı, yönetmelik dayanağı ve akademik eşdeğerlik güvencesi açıklaması" },
+      { no: 12, cat: "sinav", q: "Ödev, proje ve tezin bizzat İmamoğlu tarafından yazıldığının doğrulanması; 3. kişi müdahalesi incelemesi", doc: "El yazısı asıllar, intihal/özgünlük raporları, elektronik dosya zaman damgaları" },
+      { no: 13, cat: "sinav", q: "Ödev ve tezin cezaevine/üniversiteye iletilme kanalları ve aracıların rolü", doc: "Teslim/gönderim tutanakları ve ilgili yazışmalar" },
+      { no: 14, cat: "sinav", q: "Sınavlara bizzat katılım, kimlik doğrulama yöntemi, notlar ve sınavsız geçilen ders olup olmadığı", doc: "Sınav soruları, cevap kağıtları ve elektronik sınav logları" },
+      { no: 15, cat: "sinav", q: "Tez danışmanı kimliği, tez savunmasının zorunluluğu ve yöntemi (yapılmadıysa gerekçesi)", doc: "Tez taslakları, şahsen hazırlama doğrulama belgeleri ve danışman yazışmaları" },
+      { no: 16, cat: "sinav", q: "Tutuklu/hükümlü öğrenciler için özel VUB düzenlemesi ve geçmiş emsallerle uyum", doc: "Emsal uygulama kayıtları ve varsa farklılıkların hukuki dayanağı" },
+      { no: 17, cat: "sistem", q: "Kayıt, muafiyet, not ve mezuniyet verilerini sisteme kimin ne zaman girdiği; sonradan değişiklik olup olmadığı", doc: "Kullanıcı kimlikleri (ID), işlem tarihçeleri ve değişiklik gerekçeleri" },
+      { no: 18, cat: "sistem", q: "VUB'nin 'akademik şartların değişmediği' yönündeki basın açıklamalarının somut dayanakları", doc: "Kurum içi inceleme tutanakları ve dayanak belgeler" },
+      { no: 19, cat: "sistem", q: "Tüm fiziki/dijital kayıtların muhafazası ve sunulamayan belgelerin akıbeti", doc: "Eksik belge varsa hiç üretilmediği mi yoksa silindiği/değiştirildiği/imha edildiği açıklaması" }
+    ];
+
+    const lawMatrixData = [
+      { group: "yok", title: "1. Kurumsal Tanıma vs. Bireysel Denklik", be: "NVAO akreditasyonlu Flaman kamu destekli üniversitesi; 2025 kayıt yılında QS (#278/#294), THE (201–250) ve ARWU (301–400) ilk 400'de.", tr: "YÖK 30.11.2026 tarihli belge ile kurumu tanıdı; ancak Yönetmelik m. 3/1-ı uyarınca 'Bu belge denklik belgesi (m. 3/1-e) yerine geçmez' şerhi koydu.", conflict: "Tanıma okulu onaylar, denklik diplomayı eşdeğer kılar. İlk 400 kuralı yalnızca SYBS sınav muafiyeti sağlar; diğer m. 7 şartlarını kaldırmaz." },
+      { group: "yok", title: "2. Kredi Transferi ve Muafiyet Oranı", be: "CHO m. II.241 ve VUB OER m. 82 uyarınca EVK/EVC muafiyetinde kanuni üst sınır yok (%80 / 144 AKTS muafiyet verildi).", tr: "Denklik Yönetmeliği m. 7/1-ç ve m. 7/6-a: Kredi transferinde toplam kredinin en az %70'i diplomayı veren kurumda tamamlanmalıdır.", conflict: "İmamoğlu VUB'de 180 AKTS'nin yalnızca %20'sini (36 AKTS) tamamladı; ayrıca 144 AKTS'nin dayanağı olan İÜ diploması Türkiye'de iptal edildi." },
+      { group: "yok", title: "3. Fiziki Bulunma ve Eğitim Türü", be: "Tutukluluk (bijzondere omstandigheden - OER m. 15/88/106) nedeniyle yüz yüze sınav/grup ödevi yerine bireysel el yazısı ödev meşru.", tr: "Örgün eğitimde her dönem sürenin en az %70'i ülkede geçirilmeli (m. 7); uzaktan öğretim canlı ders içermeli; 'dışarıdan eğitim' reddedilir (m. 7/6-b).", conflict: "İmamoğlu Belçika'da %0 süre bulundu ve canlı çevrimiçi ders almadı; YÖK nezdinde doğrudan 'dışarıdan eğitim' ret engeli mevcut." },
+      { group: "yok", title: "4. Yabancı Dil Şartı ve 10 Yıl Kuralı", be: "CHO m. II.225 §3'te 5 yıl sonrası için takdiri fark dersi yetkisi var; ancak Solvay Kılavuzu '10 yıldan eski dersler işleme alınmaz' diyor.", tr: "Eğitim dilinde YDS veya eşdeğer sınavdan en az 60 puan ispatı şarttır; eksiklikte doğrudan denklik kapanır, münferit incelemeye geçilir.", conflict: "31–35 yıllık dersler için Solvay kılavuzundaki 10 yıl kuralına nasıl istisna tanındığı ve güncel dil sınav belgesi varlığı belirsizdir." },
+      { group: "ysk", title: "5. Ceza İnfaz Kurumu Bildirim Zorunluluğu", be: "Üniversite öğrenci mahremiyeti ve el yazısı kimlik kontrolü ile yetinir; cezaevi idaresinden ön izin aramaz.", tr: "Bakan Gürlek ve CTE (5275 s. Kanun m. 75–76): Eğitim başvurusu ve evrak 'görüldü' kaydı zorunludur; Silivri'de hiçbir kayıt yoktur.", conflict: "Prof. Dr. Tolga Şirin'e göre 5275 s. Kanun m. 76/116 yurt dışı üniversite kaydı bildirimi zorunluluğu getirmez; yürütme ise evrak akışını gayriresmî sayıyor." },
+      { group: "ysk", title: "6. Cumhurbaşkanı Seçilme Şartı (Anayasa m. 101)", be: "EQF Seviye 6 geçerli Bachelor of Science diploması ve Belçika apostili ile Ankara 20. Noter çevirisi üretilmiştir.", tr: "Anayasa m. 101/1 ('yükseköğrenim yapmış') ve YSK 2023/111 ('onaylı diploma örneği'); yabancı denklik belgesi metinde açıkça yazılı değil.", conflict: "Doktrin ikiye bölünmüş durumda: Prof. Şirin (YSK 2023/315 uyarınca noter onaylı suret yeterli) vs. Prof. Ulusoy/Karasu/Çavuşoğlu (YÖK denkliği olmadan resmi sonuç doğmaz). Nihai hakem YSK (Anayasa m. 79)." }
+    ];
+
+    const precedentData = [
+      { id: "ng", country: "🇳🇬 Nijerya (2023–2026)", actor: "Başkan Bola Ahmed Tinubu — 1979 Chicago State University (CSU) Diploması", mech: "Muhalefet lideri Atiku Abubakar ABD federal mahkemesinde (28 U.S.C. § 1782) CSU'yu kayıtları açıklamaya zorladı; Nijerya Yüksek Mahkemesi dosyayı inceledi.", outcome: "CSU mezuniyeti doğruladı ancak seçim kuruluna sunulan sureti üstlenmedi; Yüksek Mahkeme usulden itirazı reddedip seçimi onadı, fakat kriz Temmuz 2026'da 2027 seçimleri için yeni davalarla sürdü.", lesson: "Yabancı üniversitelerin başka bir ülkedeki başkanlık yarışı nedeniyle adli/diplomatik baskı altına girmesi kurumsal direnç ve sınır-ötesi hukuk uyuşmazlığı üretir." },
+      { id: "pk", country: "🇵🇰 Pakistan (2002–2024)", actor: "Nawaz Sharif ve Onlarca Milletvekili — Lisans Diploması & Anayasa m. 62(1)(f)", mech: "2002 LFO lisans şartı ve Anayasa m. 62(1)(f) ('sadiq and ameen') kapsamında Yüksek Mahkeme Sami Ullah Baloch (2018) kararıyla diskalifikasyonu ömür boyu yasağa çevirdi.", outcome: "Geniş çaplı siyasi tasfiyeler ve kurumsal istikrarsızlık doğdu; Yüksek Mahkeme Ocak 2024'te kendi içtihadını bozarak ömür boyu siyaset yasağını kaldırdı.", lesson: "Diploma ve dürüstlük kriterlerinin siyasi tasfiye aracına dönüşmesi yüksek yargıda uzun vadeli içtihat zikzakları ve meşruiyet aşınması yaratır." },
+      { id: "ve", country: "🇻🇪 Venezuela (2023–2026)", actor: "Muhalefet Ön Seçim Galibi María Corina Machado — 15 Yıllık İdari Yasak", mech: "Amerikalılar Arası İHM'nin López Mendoza ve Petro Urrego içtihatlarına rağmen Yüksek Adalet Mahkemesi (TSJ) Ocak 2024'te Sayıştay yasağını onadı.", outcome: "Muhalefet 'yedek aday' (Edmundo González) göstermek zorunda kaldı; seçim sonrası ağır meşruiyet krizi ve Ekim 2026 geçiş müzakereleri yaşandı.", lesson: "Popüler adayın idari/yargısal kararla yarış dışı bırakılması muhalefeti 'yedek aday' formülüne iter; geçişin zamanlaması seçim kaderini belirler." },
+      { id: "sn", country: "🇸🇳 Senegal (2024–2026)", actor: "Tutuklu Muhalefet Lideri Ousmane Sonko — Aday Listesi Dışı Bırakılma", mech: "Anayasa Konseyi Ocak 2024'te mahkûmiyet gerekçesiyle Sonko'yu kesin listeden eledi; iktidarın seçimi erteleme girişimini ise iptal etti.", outcome: "Muhalefet cezaevindeki 'vekil aday' Bassirou Diomaye Faye ile Mart 2024 seçimini ilk turda %54 ile kazandı; Nisan 2026'da seçim kanunu değiştirildi.", lesson: "Cezaevindeki liderin yerine bölünmeden çıkarılan 'vekil aday' (proxy) stratejisi sandıkta yüksek konsolidasyon üretebilir." }
+    ];
+
+    const hypothesesData = [
+      { id: "H1", code: "H1", title: "Usul Eksikliği & YÖK Denklik Engeli", summary: "31–35 yıllık iptal edilmiş derslerden %80 muafiyet, 10 yıl kuralı ve YÖK'ün %70 bulunma/kredi şartları nedeniyle diploma iç hukukta geçersiz kalacaktır.", badge: "Kısmen Destekli / Sahtecilik Çürütüldü", color: "border-amber-300 bg-amber-50/40" },
+      { id: "H2", code: "H2", title: "Avrupa Akademik Özerkliği & Savunma", summary: "1994 İÜ iptali siyasi müdahaledir; VUB diploması Flaman kanunları ve tutuklu eğitim emsalleriyle kazanılmış meşru bir anayasal savunma hamlesidir.", badge: "Kısmen Destekli / Adaylık Etkisi Zayıf", color: "border-blue-300 bg-blue-50/40" },
+      { id: "H3", code: "H3", title: "Çift Kutuplu Konsolidasyon & Gündem İkamesi", summary: "İktidar 'dış müdahale', muhalefet ise taban mobilizasyonu için krizi araçsallaştırmakta; 131 fon soruşturması ve %30,08 enflasyon gündemi örtülmektedir.", badge: "Güçlü • Doğrudan Çelişki Yok", color: "border-emerald-300 bg-emerald-50/40" },
+      { id: "H4", code: "H4", title: "Uluslararası Hukuk & Diplomasi Kilitlenmesi", summary: "İç hukuktaki seçilme yeterliliği tartışması; 19 başlıklı istinabe ve üniversite askıya almalarıyla özerk bir sınır-ötesi krize dönüşmüştür.", badge: "Güçlü • Doğrudan Çelişki Yok", color: "border-indigo-300 bg-indigo-50/40" }
+    ];
+
+    const achEvidenceData = [
+      { code: "K1", text: "İÜ diplomasının 2020 ve 2024 uygunluk yazılarına rağmen gözaltından 1 gün önce (18.03.2025) 3 haftada iptali", h1: "Belirsiz", h2: "Destekler", h3: "Destekler", h4: "Belirsiz" },
+      { code: "K2", text: "Danıştay 8. Dairesi'nin 34 sayfalık kararındaki kontenjan (3 yerine 48) ve kütük defteri değişikliği tespitleri", h1: "Destekler", h2: "Çelişir", h3: "Belirsiz", h4: "Belirsiz" },
+      { code: "K3", text: "VUB Rektörlüğü ve Flaman Eğitim Bakanı Zuhal Demir'in mezuniyeti, el yazısı sınavları ve apostili resmen teyit etmesi", h1: "Çelişir", h2: "Destekler", h3: "Belirsiz", h4: "Destekler" },
+      { code: "K4", text: "Flaman CHO m. II.241'in EVK/EVC muafiyetinde üst yüzde sınırı koymaması ve OER m. 15/88/106'nın tutuklu sınav uyarlamasına izin vermesi", h1: "Çelişir", h2: "Destekler", h3: "Belirsiz", h4: "Belirsiz" },
+      { code: "K5", text: "VUB Solvay Fakülte Muafiyet Kılavuzu'nda '10 yıldan eski derslerin işleme alınmayacağı' kuralı ve 5 ders/tez detayının açıklanmaması", h1: "Destekler", h2: "Çelişir", h3: "Belirsiz", h4: "Destekler" },
+      { code: "K6", text: "CTE ve Bakan Gürlek'in Marmara Cezaevi'nde eğitim başvurusu ve 'görüldü' kaydı olmadığını açıklaması vs. Özel'in ödevleri taşıdığı beyanı", h1: "Destekler", h2: "Çelişir", h3: "Destekler", h4: "Destekler" },
+      { code: "K7", text: "YÖK Denklik Yönetmeliği m. 7 (%70 kredi ve %70 ülkede bulunma) ile m. 7/6-b (canlı derssiz dışarıdan eğitimin reddi) hükümleri", h1: "Destekler", h2: "Çelişir", h3: "Belirsiz", h4: "Belirsiz" },
+      { code: "K8", text: "YÖK'ün 30.11.2026'da 'Tanınan okullar / Denklik yerine geçmez' belgesi verirken aynı gece 'ilk 400 doğrudan denklik' sayfasını kaldırması", h1: "Destekler", h2: "Destekler", h3: "Destekler", h4: "Belirsiz" },
+      { code: "K9", text: "Anayasa m. 101 ve YSK 2023/111 kararında yabancı diploma için YÖK denkliği şartının açıkça yazmaması; YSK 2023/315 noter onaylı suret içtihadı", h1: "Çelişir", h2: "Destekler", h3: "Belirsiz", h4: "Belirsiz" },
+      { code: "K10", text: "Prof. Dr. İzzet Özgenç'in YÖK suç duyurusu olmadan Başsavcılığın re'sen sahtecilik soruşturması açmasını 'hukuken kabul edilemez' bulması", h1: "Çelişir", h2: "Destekler", h3: "Destekler", h4: "Destekler" },
+      { code: "K11", text: "2 Temmuz 2026'da alınan diplomanın yaklaşık 5 ay bekletilip Danıştay onaması, 131 fon soruşturması ve Kasım TÜFE (%30,08) haftasında açıklanması", h1: "Belirsiz", h2: "Belirsiz", h3: "Destekler", h4: "Belirsiz" },
+      { code: "K12", text: "CHP lideri Kılıçdaroğlu'nun 'Aday tartışmak Erdoğan'a yarar, fon gündemini örter' eleştirisi ve parti içi istişare gerilimleri", h1: "Belirsiz", h2: "Çelişir", h3: "Destekler", h4: "Belirsiz" },
+      { code: "K13", text: "Ankara Başsavcılığı'nın Belçika'ya 19 başlıklı adli istinabe göndermesi ve Bakan Demir ile Cumhurbaşkanı Erdoğan arasındaki sert açıklamalar", h1: "Destekler", h2: "Belirsiz", h3: "Destekler", h4: "Destekler" },
+      { code: "K14", text: "ODTÜ, Boğaziçi ve Galatasaray'ın VUB iş birliklerini askıya alması; OMÜ ve Ordu Üni.'nin birebir aynı metni yayımlaması; Horizon Europe riski", h1: "Belirsiz", h2: "Destekler", h3: "Destekler", h4: "Destekler" }
+    ];
+
+    const actorsData = [
+      { id: "yok_ysk", name: "1. YÖK ve YSK", interests: "Kurumsal yetki alanını korumak; yürütme ve yargı kararlarıyla çelişmeyen, şekli mevzuata dayalı savunulabilir karar üretmek.", constraints: "YÖK: Denklik Yönetmeliği m. 7/10 emredici hükümleri ve Lizbon Tanıma Sözleşmesi. YSK: Anayasa m. 79 (kesin karar), m. 101 lafzı ve 2023/111 ile 2023/315 emsalleri.", moves: "YÖK: Başvuru gelirse m. 7/6-b ve %70 kuralından reddetmek; başvuru gelmezse YSK görüş sorduğunda 'denkliği yoktur' yazısı vermek. YSK: Adaylık aşamasında yabancı diplomalar için YÖK denklik belgesini zorunlu ek belge ilan etmek." },
+      { id: "yargi", name: "2. Türk Yargısı", interests: "Kesinleşen Danıştay 8. Dairesi iptal kararının hukuki sonuçlarını muhafaza etmek ve TCK m. 204 / Seçim Kanunu dosyalarını yürütmek.", constraints: "Belçika makamlarının adli istinabeye yanıt vermeme/geciktirme ihtimali; AYM'nin 26.11.2026'da tutuklulukta 14–1 ret veren Genel Kurul dengesi.", moves: "25 Aralık 2026'daki İstanbul 59. Asliye Ceza duruşmasında Danıştay kararını esas almak; Yargıtay 4. CD ('Ahmak davası') veya İstinaf'ta ('Kurultay davası') siyasi yasağı kesinleştirmek." },
+      { id: "belcika", name: "3. Belçika & VUB", interests: "VUB'nin uluslararası akademik itibarını, kurumsal özerkliğini ve Flaman yükseköğretim sisteminin güvenilirliğini savunmak.", constraints: "Avrupa Adli Yardım Sözleşmesi m. 2(a)–(b) (siyasi suç/egemenlik istisnası); AB kişisel verilerin korunması (GDPR) ve Flaman OER gizlilik kuralları.", moves: "SPF Justice üzerinden istinabe talebini 'siyasi nitelikli kovuşturma / akademik özerklik' gerekçesiyle kısmen veya tamamen reddetmek ya da yalnızca diploma/apostil gerçekliğini teyit etmek." },
+      { id: "siyaset", name: "4. İktidar & Muhalefet", interests: "İktidar: 'Dış müdahale ve şaibeli diploma' söylemiyle muhalefeti yıpratmak. YENİ Parti: İmamoğlu'nun adaylık iddiasını canlı tutmak. CHP/Diğer: 'B planı' adaylığını korumak.", constraints: "İktidar: Enflasyon (%30,08), asgari ücret ve fon soruşturması baskısı. YENİ Parti: Seçime girme yeterliliği takvimi, parti içi istişare eleştirileri ve siyasi yasak riski.", moves: "İktidar: YÖK denkliği ve cezaevi kayıtsızlığını öne çıkarmak. YENİ Parti: YÖK'e başvurmadan diplomayı doğrudan YSK'ya taşımak; bloke edilirse 'sandıktan kaçış' kampanyasıyla vekil adaya yönelmek." },
+      { id: "akademi", name: "5. Akademik Ağlar", interests: "Rektörlükler: Ankara'nın resmi tutumuyla uyumlu kurumsal pozisyon almak. Akademisyen/Mezunlar: AB araştırma fonlarını ve değişim ağlarını korumak.", constraints: "Çok taraflı Horizon Europe Hibe Sözleşmeleri (101311141 ve 101119678) altındaki bağlayıcı hukuki ve mali yükümlülükler.", moves: "İkili Erasmus değişimlerini askıda tutarken, AB Komisyonu yaptırımlarından kaçınmak için çok taraflı Horizon Europe projelerinde teknik iş birliğini sessizce sürdürmek veya konsorsiyum krizi yaşamak." }
+    ];
+
+    const scenariosData = [
+      { path: "Senaryo Yolu I", title: "İdari/Seçimsel Blokaj ve 'Vekil Aday' Geçişi", summary: "YENİ Parti YÖK'e başvurmadan diplomayı YSK'ya taşır; ancak YSK YÖK denkliğini şart koşar veya Yargıtay/İstinaf siyasi yasağı kesinleştirir. Muhalefet Senegal-2024 / Venezuela-2024 örneklerindeki gibi ortak/vekil adaya yönelir.", triggers: ["25 Aralık 2026 İstanbul 59. Asliye Ceza duruşmasında mahkûmiyet veya Yargıtay 4. CD onaması", "YSK'nın adaylık kılavuzuna 'yurt dışı diplomalar için YÖK denklik belgesi' şartı eklemesi", "Özgür Özel, Mansur Yavaş veya üçüncü bir isim etrafında 'vekil aday' müzakerelerinin başlaması"] },
+      { path: "Senaryo Yolu II", title: "Adli Yardımlaşma Reddi ve Diplomatik Kilitlenme ('Dondurulmuş Kriz')", summary: "Belçika Adalet Bakanlığı (SPF Justice), 19 başlıklı istinabe talebini Avrupa Adli Yardım Sözleşmesi m. 2(a)–(b) uyarınca reddeder; YÖK'ün VUB'yi kara listeye alma tartışması ve AB nezdinde Lizbon Sözleşmesi krizi başlar.", triggers: ["Brüksel'den istinabe talebine 'siyasi suç / egemenlik / GDPR' gerekçeli resmi ret notası gelmesi", "Ankara'daki TCK m. 204 soruşturmasının belge temin edilemediği için sürüncemede kalması", "YÖK'ün VUB'nin tanınırlığını kaldırması ve Avrupa kurumlarının Lizbon Sözleşmesi incelemesi başlatması"] },
+      { path: "Senaryo Yolu III", title: "Kontrollü Kurumsal Ayrışma (İkili Askıya Alma, Çok Taraflı Pragmatizm)", summary: "Kriz iç siyasette yüksek perdeden sürerken, Türkiye ve AB kurumları bilimsel ve ekonomik maliyeti sınırlamak üzere örtük bir kompartımantasyona gider; askıya almalar ikili protokollerle sınırlı kalır.", triggers: ["1 Ocak 2027'de başlayacak ~5 milyon €'luk ODTÜ-VUB Horizon Europe REACtOE projesinin kesintisiz yürümesi", "YÖK'ün VUB'nin 'tanınan okullar' statüsünü koruyarak uyuşmazlığı bireysel denklik sınırında tutması", "Çok taraflı AB konsorsiyumlarında teknik iş birliğinin sessizce devam etmesi"] },
+      { path: "Senaryo Yolu IV", title: "Yüksek Yargı (AYM veya YSK) Üzerinden Anayasal Açılım", summary: "AYM 1994 İÜ diplomasının 31 yıl sonra iptalinde 'hukuki güvenlik' ihlali bulur veya YSK Anayasa m. 101'i lafzi yorumlayarak YÖK denkliği aramaksızın apostilli VUB diplomasını kabul eder (kesinleşmiş siyasi yasak yoksa).", triggers: ["AYM'nin İÜ diploma iptali başvurusunu öncelikli gündeme alıp ihlal kararı vermesi", "Yargıtay 4. CD'nin 'Ahmak davası' mahkûmiyetini bozması", "YSK'nın geçici aday listesine İmamoğlu'nu dahil edip itirazları Anayasa m. 101 lafzıyla reddetmesi"] }
+    ];
+
+    const counterfactualData = {
+      A: {
+        title: "Alternatif Gerçeklik (A): VUB Diploması Hiç Alınmasaydı Süreç Nasıl Şekillenirdi?",
+        legal: "22 Ekim 2026 tarihli Danıştay 8. Dairesi onama kararının 25 Kasım 2026'da UYAP'a yüklenmesiyle İmamoğlu'nun yükseköğrenim şartını kaybettiği iç hukukta kesinleşmiş olacaktı. AYM ve AİHM süreçlerinin ortalama en az 2 yıl sürdüğü dikkate alındığında, 2027 sonu veya 2028 başındaki seçimde adaylık ihtimali yükseköğrenim yönünden kapanacaktı.",
+        political: "Muhalefet cephesinde —özellikle YENİ Parti içinde Özgür Özel veya Mansur Yavaş'ın adaylığı ile CHP kurultay dengeleri etrafında— 'alternatif aday' tartışması Aralık 2026 başında doğrudan başlayacaktı.",
+        macro: "Ankara–Brüksel diplomatik gerilimi, 19 soruluk istinabe ve ODTÜ/Boğaziçi/GSÜ akademik boykotları hiç yaşanmayacak; Aralık 2026 başında Türkiye'nin birincil gündemini kesintisiz biçimde 455 bin+ yatırımcıyı etkileyen 131 fonluk sermaye piyasası soruşturması, %30,08 enflasyon ve 9 Aralık asgari ücret pazarlığı oluşturacaktı."
+      },
+      B: {
+        title: "Alternatif Gerçeklik (B): Diploma Kamuoyuna Açıklanmadan Önce Sessizce YÖK Denkliğine Sunulsaydı?",
+        legal: "Prof. Dr. İzzet Özgenç'in vurguladığı yasal inceleme sırası izlenmiş olacağından ve VUB diplomayı resmi ENIC-NARIC kanallarından doğrulayacağından, Ankara Başsavcılığı'nın 'resmî belgede sahtecilik' (TCK m. 204) soruşturması açma zemini büyük ölçüde ortadan kalkardı.",
+        political: "YÖK Denklik Komisyonu başvuruyu incelemeye alır ve Yönetmelik m. 7 (%70 kredi/ülkede bulunma) ile m. 7/6-b (dışarıdan eğitim yasağı) uyarınca idari bir kararla reddederdi. Ortada somut bir 'YÖK denklik reddi' işlemi bulunacağı için YENİ Parti'nin 'YÖK'ü devre dışı bırakıp doğrudan YSK'ya sunma' stratejik belirsizlik alanı kapanmış olurdu.",
+        macro: "Süreç dış politika krizine ve üniversiteler arası ikili boykotlara dönüşmeden, Ankara İdare Mahkemesi'nde 60 gün içinde açılacak teknik bir idari yargı davası sınırında kalırdı."
+      },
+      C: {
+        title: "Alternatif Gerçeklik (C): 1994 İÜ İptali Tamamen İç Hukukta 2025 İçinde Hızlıca Karara Bağlansaydı?",
+        legal: "18 Mart 2025 iptal kararının ardından ilk derece, istinaf, Danıştay ve AYM bireysel başvuru süreçleri 20 ayı aşmak yerine 2025 içinde hızlandırılmış yargılamayla kesinleşseydi, uyuşmazlığın uluslararasılaşma zemini daralırdı.",
+        political: "AYM 'idari istikrar ve seçilme hakkı ihlali' verseydi Belçika diplomasına hiç ihtiyaç duyulmazdı; tersine Danıştay gerekçesini 2025'te kesinleştirseydi muhalefet adaylık stratejisini 2026 sonuna sarkan belirsizliklere bağlamazdı.",
+        macro: "Türk yükseköğretim kurumları Avrupa'daki ortaklarıyla kurumsal askıya alma krizine girmez, Horizon Europe projeleri ve diplomatik kanallar iç siyaset geriliminden yalıtılmış kalırdı."
+      }
+    };
+
+    const radarData = [
+      { id: "G1", date: "8–10 Ara 2026", cat: "ekonomi", title: "İmamoğlu Duruşması, Asgari Ücret & TCMB PPK", detail: "8 Ara duruşma, 9 Ara Asgari Ücret 1. Toplantısı ve 10 Ara TCMB PPK (%36 politika faizi) kararı ile siyasi-ekonomik gündem dengesi." },
+      { id: "G2", date: "Aralık 2026 Sonu", cat: "yargi", title: "AYM Bireysel Başvuru Kaydı (İÜ Diploması)", detail: "Danıştay 8. Dairesi'nin 25 Kasım'da UYAP'a yüklenen kararına karşı AYM bireysel başvurusunun kayda girip öncelikli inceleme alıp almayacağı." },
+      { id: "G3", date: "25 Ara 2026", cat: "yargi", title: "İstanbul 59. Asliye Ceza Mahkemesi Duruşması", detail: "İÜ diploması ceza davasında Danıştay onaması sonrasında mahkemenin TCK m. 204 ve TCK m. 53 (siyasi yasak) yönünden hüküm kurma eğilimi." },
+      { id: "G4", date: "Ara 2026 – Şub 2027", cat: "ab", title: "Belçika Adalet Bakanlığı (SPF Justice) İstinabe Yanıtı", detail: "3 Aralık tarihli 19 başlıklı adli istinabe talebine Sözleşme m. 2(a)–(b) kapsamında ret mi, kısmi teyit mi yoksa tam dosya teslimi mi yapılacağı." },
+      { id: "G5", date: "1 & 29–30 Oca 2027", cat: "ab", title: "ODTÜ – VUB Horizon Europe REACtOE Projesi Açılışı", detail: "İkili askıya alma kararının ~5 milyon avroluk AB konsorsiyumuna (101311141) yansıtılıp yansıtılmayacağı (Senaryo II vs. Senaryo III ayrımı)." },
+      { id: "G6", date: "Oca – Mar 2027", cat: "siyaset", title: "YÖK Genel Kurulu ve YENİ Parti Stratejisi", detail: "VUB'nin 'tanınan okullar' listesindeki statüsünün korunup korunmayacağı ve YENİ Parti'nin YÖK'e başvurmama stratejisini sürdürüp sürdürmeyeceği." },
+      { id: "G7", date: "Oca – Mar 2027", cat: "yargi", title: "Yargıtay 4. CD ('Ahmak') ve İstinaf ('Kurultay')", detail: "İmamoğlu hakkındaki siyasi yasak kararlarından herhangi birinin kesinleşip VUB diploması tartışmasını hukuken konusuz bırakıp bırakmayacağı." },
+      { id: "G8", date: "Oca – Mar 2027", cat: "siyaset", title: "Yargıtay CHP Kurultay Dosyası ve Muhalefet B Planı", detail: "CHP 38. Kurultay mutlak butlan dosyası ile YENİ Parti'nin seçime girme yeterliliği ve olası 'vekil/ortak aday' hazırlıkları." },
+      { id: "G9", date: "Oca – Mar 2027", cat: "ab", title: "Avrupa Komisyonu, EUA ve ENIC-NARIC Duyuruları", detail: "Türk üniversitelerinin ikili/Erasmus askıya alma kararlarına karşı Brüksel'den resmi akademik özgürlük veya Lizbon Sözleşmesi incelemesi gelip gelmeyeceği." },
+      { id: "G10", date: "30–90 Gün Sürekli", cat: "ekonomi", title: "Türkiye 5 Yıllık USD CDS Primi ve UDY Akımları", detail: "CDS priminin 300 baz puan psikolojik eşiğini aşıp aşmayacağı ve AB kaynaklı doğrudan yatırımlarda yeni tasfiye kalemlerinin oluşup oluşmayacağı." }
+    ];
+
+    function wrapLabel(label, maxLen = 16) {
+      if (label.length <= maxLen) return label;
+      const words = label.split(" ");
+      const lines = [];
+      let current = "";
+      for (const word of words) {
+        if ((current + (current ? " " : "") + word).length <= maxLen) {
+          current += (current ? " " : "") + word;
+        } else {
+          if (current) lines.push(current);
+          current = word;
+        }
+      }
+      if (current) lines.push(current);
+      return lines;
+    }
+
+    function renderTimeline(track = "all") {
+      const container = document.getElementById("timeline-container");
+      const filtered = track === "all" ? timelineData : timelineData.filter(item => item.track === track);
+      const badgeMap = {
+        tr: { label: "İç Hukuk & Yargı", cls: "bg-amber-100 text-amber-900" },
+        be: { label: "VUB & Belçika", cls: "bg-blue-100 text-blue-900" },
+        dip: { label: "YÖK & Diplomasi", cls: "bg-indigo-100 text-indigo-900" }
+      };
+      container.innerHTML = filtered.map(item => `
+        <div class="p-3.5 rounded-xl border border-stone-200 bg-stone-50/70 hover:bg-white transition">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+            <span class="text-xs font-bold text-blue-950">${item.date}</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded ${badgeMap[item.track].cls}">${badgeMap[item.track].label}</span>
+          </div>
+          <h4 class="text-sm font-bold text-slate-900">${item.title}</h4>
+          <p class="text-xs text-slate-600 mt-1 leading-relaxed">${item.desc}</p>
+        </div>
+      `).join("");
+    }
+
+    function renderIstinabe() {
+      const query = document.getElementById("istinabe-search").value.toLowerCase().trim();
+      const cat = document.getElementById("istinabe-cat").value;
+      const container = document.getElementById("istinabe-list");
+      const filtered = istinabeData.filter(item => {
+        const matchCat = cat === "all" || item.cat === cat;
+        const matchQ = !query || item.q.toLowerCase().includes(query) || item.doc.toLowerCase().includes(query) || String(item.no) === query;
+        return matchCat && matchQ;
+      });
+      if (!filtered.length) {
+        container.innerHTML = `<div class="p-4 text-center text-xs text-slate-500 bg-white rounded-lg border border-stone-200">Aramanızla eşleşen istinabe başlığı bulunamadı.</div>`;
+        return;
+      }
+      container.innerHTML = filtered.map(item => `
+        <div class="p-3 rounded-lg bg-white border border-stone-200">
+          <div class="flex items-start gap-2">
+            <span class="inline-flex items-center justify-center w-5 h-5 rounded bg-blue-950 text-white text-[11px] font-bold shrink-0 mt-0.5">${item.no}</span>
+            <div>
+              <p class="text-xs font-bold text-slate-900 leading-snug">${item.q}</p>
+              <p class="text-[11px] text-slate-500 mt-1"><strong>Talep Edilen Belge:</strong> ${item.doc}</p>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderLawMatrix(group = "all") {
+      const container = document.getElementById("law-matrix-container");
+      const filtered = group === "all" ? lawMatrixData : lawMatrixData.filter(item => item.group === group);
+      container.innerHTML = filtered.map(item => `
+        <div class="p-4 rounded-xl border border-stone-200 bg-stone-50/60 flex flex-col justify-between space-y-2.5">
+          <div>
+            <h4 class="text-sm font-bold text-slate-900 mb-2">${item.title}</h4>
+            <div class="space-y-1.5 text-xs">
+              <p class="text-slate-700"><span class="font-bold text-blue-900">🇧🇪 Belçika / VUB:</span> ${item.be}</p>
+              <p class="text-slate-700"><span class="font-bold text-amber-800">🇹🇷 Türkiye Mevzuatı:</span> ${item.tr}</p>
+            </div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-white border border-stone-200 text-xs text-slate-800">
+            <span class="font-bold text-slate-900">⚡ Somut Uyuşmazlık:</span> ${item.conflict}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderPrecedents(selectedId = "ng") {
+      const btnContainer = document.getElementById("precedent-buttons");
+      const detailContainer = document.getElementById("precedent-detail");
+      btnContainer.innerHTML = precedentData.map(p => `
+        <button data-prec="${p.id}" class="prec-btn px-2.5 py-1 rounded-md text-xs font-semibold transition ${p.id === selectedId ? "bg-blue-950 text-white" : "bg-white border border-stone-300 text-slate-700 hover:bg-stone-100"}">
+          ${p.country}
+        </button>
+      `).join("");
+      const active = precedentData.find(p => p.id === selectedId) || precedentData[0];
+      detailContainer.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <h4 class="text-sm sm:text-base font-bold text-slate-900">${active.country} — ${active.actor}</h4>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs mt-3">
+          <div class="p-3 rounded-lg bg-stone-50 border border-stone-200">
+            <span class="font-bold text-slate-900 block mb-1">Yargısal / İdari Mekanizma</span>
+            <p class="text-slate-600 leading-relaxed">${active.mech}</p>
+          </div>
+          <div class="p-3 rounded-lg bg-stone-50 border border-stone-200">
+            <span class="font-bold text-slate-900 block mb-1">Hukuki ve Siyasi Sonuçlar</span>
+            <p class="text-slate-600 leading-relaxed">${active.outcome}</p>
+          </div>
+          <div class="p-3 rounded-lg bg-blue-50/70 border border-blue-200">
+            <span class="font-bold text-blue-950 block mb-1">Türkiye İçin Analitik Ders</span>
+            <p class="text-slate-700 leading-relaxed">${active.lesson}</p>
+          </div>
+        </div>
+      `;
+      document.querySelectorAll(".prec-btn").forEach(btn => {
+        btn.addEventListener("click", () => renderPrecedents(btn.dataset.prec));
+      });
+    }
+
+    function renderHypotheses() {
+      const container = document.getElementById("hypothesis-cards");
+      container.innerHTML = hypothesesData.map(h => `
+        <div class="p-4 rounded-xl border ${h.color}">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-sm font-extrabold text-slate-900">${h.code}</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-white/80 text-slate-800 border border-stone-200">${h.badge}</span>
+          </div>
+          <h4 class="text-xs sm:text-sm font-bold text-slate-900 mb-1">${h.title}</h4>
+          <p class="text-xs text-slate-600 leading-relaxed">${h.summary}</p>
+        </div>
+      `).join("");
+    }
+
+    function statusBadge(val) {
+      if (val === "Destekler") return `<span class="inline-block px-2 py-0.5 rounded font-semibold bg-emerald-100 text-emerald-900">Destekler</span>`;
+      if (val === "Çelişir") return `<span class="inline-block px-2 py-0.5 rounded font-semibold bg-rose-100 text-rose-900">Çelişir</span>`;
+      return `<span class="inline-block px-2 py-0.5 rounded font-medium bg-stone-100 text-slate-500">Belirsiz</span>`;
+    }
+
+    function renderAchTable(filter = "all") {
+      const tbody = document.getElementById("ach-table-body");
+      let rows = achEvidenceData;
+      if (filter === "refute-h1") rows = achEvidenceData.filter(r => r.h1 === "Çelişir");
+      if (filter === "refute-h2") rows = achEvidenceData.filter(r => r.h2 === "Çelişir");
+      if (filter === "support-h3h4") rows = achEvidenceData.filter(r => r.h3 === "Destekler" || r.h4 === "Destekler");
+      tbody.innerHTML = rows.map(r => `
+        <tr class="hover:bg-stone-50">
+          <td class="px-3 py-2.5 text-slate-800"><strong class="text-blue-950">${r.code}:</strong> ${r.text}</td>
+          <td class="px-2 py-2.5 text-center">${statusBadge(r.h1)}</td>
+          <td class="px-2 py-2.5 text-center">${statusBadge(r.h2)}</td>
+          <td class="px-2 py-2.5 text-center">${statusBadge(r.h3)}</td>
+          <td class="px-2 py-2.5 text-center">${statusBadge(r.h4)}</td>
+        </tr>
+      `).join("");
+    }
+
+    function renderActors(selectedId = "yok_ysk") {
+      const tabs = document.getElementById("actor-tabs");
+      const panel = document.getElementById("actor-panel");
+      tabs.innerHTML = actorsData.map(a => `
+        <button data-actor="${a.id}" class="actor-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition ${a.id === selectedId ? "bg-blue-950 text-white" : "bg-white border border-stone-300 text-slate-700 hover:bg-stone-100"}">
+          ${a.name}
+        </button>
+      `).join("");
+      const active = actorsData.find(a => a.id === selectedId) || actorsData[0];
+      panel.innerHTML = `
+        <h4 class="text-sm sm:text-base font-bold text-slate-900 mb-3">${active.name}</h4>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="p-3 rounded-lg bg-stone-50 border border-stone-200">
+            <span class="font-bold text-blue-950 block mb-1">🎯 Temel Stratejik Çıkarlar</span>
+            <p class="text-slate-700 leading-relaxed">${active.interests}</p>
+          </div>
+          <div class="p-3 rounded-lg bg-stone-50 border border-stone-200">
+            <span class="font-bold text-amber-900 block mb-1">🧱 Kurumsal ve Hukuki Kısıtlar</span>
+            <p class="text-slate-700 leading-relaxed">${active.constraints}</p>
+          </div>
+          <div class="p-3 rounded-lg bg-blue-50/60 border border-blue-200">
+            <span class="font-bold text-slate-900 block mb-1">♟️ Olası Eylem ve Hamle Seti</span>
+            <p class="text-slate-700 leading-relaxed">${active.moves}</p>
+          </div>
+        </div>
+      `;
+      document.querySelectorAll(".actor-btn").forEach(btn => {
+        btn.addEventListener("click", () => renderActors(btn.dataset.actor));
+      });
+    }
+
+    function renderScenarios() {
+      const container = document.getElementById("scenario-cards");
+      container.innerHTML = scenariosData.map(s => `
+        <div class="p-4 sm:p-5 rounded-xl border border-stone-200 bg-stone-50/70 flex flex-col justify-between space-y-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-blue-900">${s.path}</span>
+            <h4 class="text-sm sm:text-base font-bold text-slate-900 mt-0.5">${s.title}</h4>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${s.summary}</p>
+          </div>
+          <div class="p-3 rounded-lg bg-white border border-stone-200">
+            <span class="text-[11px] font-bold text-amber-900 uppercase block mb-1">Kesin Tetikleyici Dönüm Noktaları</span>
+            <ul class="text-xs text-slate-700 space-y-1 list-disc pl-4">
+              ${s.triggers.map(t => `<li>${t}</li>`).join("")}
+            </ul>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderCounterfactual(key = "A") {
+      const panel = document.getElementById("cf-panel");
+      const data = counterfactualData[key];
+      panel.innerHTML = `
+        <h4 class="text-sm sm:text-base font-bold text-slate-900 mb-3">${data.title}</h4>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="p-3 rounded-lg bg-stone-50 border border-stone-200">
+            <span class="font-bold text-blue-950 block mb-1">⚖️ Hukuki ve Yargısal Yörünge</span>
+            <p class="text-slate-700 leading-relaxed">${data.legal}</p>
+          </div>
+          <div class="p-3 rounded-lg bg-stone-50 border border-stone-200">
+            <span class="font-bold text-amber-900 block mb-1">🏛️ Siyasi ve Adaylık Etkisi</span>
+            <p class="text-slate-700 leading-relaxed">${data.political}</p>
+          </div>
+          <div class="p-3 rounded-lg bg-stone-50 border border-stone-200">
+            <span class="font-bold text-emerald-900 block mb-1">📊 Gündem ve Diplomatik Sonuç</span>
+            <p class="text-slate-700 leading-relaxed">${data.macro}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderRadar(cat = "all") {
+      const grid = document.getElementById("radar-grid");
+      const filtered = cat === "all" ? radarData : radarData.filter(r => r.cat === cat);
+      const catNames = { yargi: "Yargı & Ceza", ekonomi: "Ekonomi & Piyasa", ab: "Belçika & AB", siyaset: "YÖK & Siyaset" };
+      grid.innerHTML = filtered.map(r => `
+        <div class="p-3.5 rounded-xl border border-stone-200 bg-stone-50/70 flex items-start gap-3">
+          <span class="inline-flex items-center justify-center px-2 py-1 rounded bg-blue-950 text-white text-xs font-bold shrink-0">${r.id}</span>
+          <div class="w-full">
+            <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
+              <span class="text-xs font-bold text-amber-900">${r.date}</span>
+              <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-white border border-stone-200 text-slate-600">${catNames[r.cat]}</span>
+            </div>
+            <h4 class="text-xs sm:text-sm font-bold text-slate-900">${r.title}</h4>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">${r.detail}</p>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function initCharts() {
+      const ctxReg = document.getElementById("regulatoryChart").getContext("2d");
+      const regLabels = [
+        "Kurumda Tamamlanan Kredi Oranı",
+        "İlgili Ülkede Fiziki Bulunma Süresi",
+        "Eşzamanlı Canlı Ders Katılımı",
+        "Önceki Öğrenim Muafiyet Oranı"
+      ].map(l => wrapLabel(l, 18));
+
+      new Chart(ctxReg, {
+        type: "bar",
+        data: {
+          labels: regLabels,
+          datasets: [
+            {
+              label: "İmamoğlu VUB Gerçekleşen (%)",
+              data: [20, 0, 0, 80],
+              backgroundColor: "#1e3a8a",
+              borderRadius: 6
+            },
+            {
+              label: "YÖK Denklik Yönetmeliği Şartı (%)",
+              data: [70, 70, 100, 30],
+              backgroundColor: "#b45309",
+              borderRadius: 6
+            }
+          ]
+        },
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } },
+            tooltip: {
+              callbacks: {
+                afterBody: (items) => {
+                  const idx = items[0].dataIndex;
+                  const notes = [
+                    "YÖK m. 7/1-ç: Kredinin en az %70'i diplomayı veren kurumda alınmalı (VUB: 36/180 AKTS = %20).",
+                    "YÖK m. 7: Öğrenim süresinin en az %70'i ilgili ülkede pasaport kayıtlı geçirilmeli (VUB: %0).",
+                    "YÖK m. 7/6-b: Eşzamanlı canlı ders içermeyen 'dışarıdan eğitim' doğrudan reddedilir.",
+                    "YÖK kredi transfer tavanı %30 iken Belçika CHO m. II.241 üst sınır koymaz (VUB: 144/180 AKTS = %80)."
+                  ];
+                  return "\n" + notes[idx];
+                }
+              }
+            }
+          },
+          scales: {
+            x: { min: 0, max: 100, ticks: { callback: v => "%" + v, font: { size: 11 } }, grid: { color: "#e7e5e4" } },
+            y: { ticks: { font: { size: 11 } }, grid: { display: false } }
+          }
+        }
+      });
+
+      const ctxAch = document.getElementById("achChart").getContext("2d");
+      const achLabels = [
+        "H1: Usul & YÖK Engeli",
+        "H2: Özerklik & Savunma",
+        "H3: Siyasi İkame",
+        "H4: Diplomasi Kilidi"
+      ].map(l => wrapLabel(l, 16));
+
+      new Chart(ctxAch, {
+        type: "bar",
+        data: {
+          labels: achLabels,
+          datasets: [
+            { label: "Destekler", data: [6, 7, 7, 6], backgroundColor: "#0f766e", borderRadius: 4 },
+            { label: "Çelişir (Çürütme)", data: [4, 5, 0, 0], backgroundColor: "#be123c", borderRadius: 4 },
+            { label: "Belirsiz", data: [4, 2, 7, 8], backgroundColor: "#a8a29e", borderRadius: 4 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } },
+            tooltip: { mode: "index", intersect: false }
+          },
+          scales: {
+            x: { stacked: true, ticks: { font: { size: 11 } }, grid: { display: false } },
+            y: { stacked: true, max: 14, ticks: { stepSize: 2, font: { size: 11 } }, grid: { color: "#e7e5e4" } }
+          }
+        }
+      });
+
+      const ctxCds = document.getElementById("cdsChart").getContext("2d");
+      const cdsLabels = [
+        "Eylül 2026 Başı",
+        "Kasım 2026 Ortası",
+        "30 Kasım 2026 (Diploma)",
+        "3–4 Aralık 2026 (İstinabe)"
+      ].map(l => wrapLabel(l, 16));
+
+      new Chart(ctxCds, {
+        type: "line",
+        data: {
+          labels: cdsLabels,
+          datasets: [
+            {
+              label: "Türkiye 5Y USD CDS (Baz Puan)",
+              data: [218, 252, 268, 281.25],
+              borderColor: "#1e3a8a",
+              backgroundColor: "rgba(30, 58, 138, 0.12)",
+              fill: true,
+              tension: 0.3,
+              pointRadius: 5,
+              pointBackgroundColor: "#b45309"
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } },
+            tooltip: {
+              callbacks: {
+                afterLabel: (ctx) => {
+                  const notes = [
+                    "Eylül başı baz seviye: 218 bps",
+                    "Enerji şoku, fon tasfiyeleri ve enflasyon katılığı baskısı",
+                    "30 Kasım: 268 bps (VUB diploması & YÖK belgesi günü)",
+                    "3–4 Aralık: 280,34 – 282,16 bps bandı (TÜFE %30,08 & 19 İstinabe)"
+                  ];
+                  return notes[ctx.dataIndex];
+                }
+              }
+            }
+          },
+          scales: {
+            y: { min: 200, max: 310, ticks: { callback: v => v + " bps", font: { size: 11 } }, grid: { color: "#e7e5e4" } },
+            x: { ticks: { font: { size: 11 } }, grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    function bindGroupButtons(selector, activeCls, inactiveCls, callback) {
+      const buttons = document.querySelectorAll(selector);
+      buttons.forEach(btn => {
+        btn.addEventListener("click", () => {
+          buttons.forEach(b => {
+            b.className = b.className.replace(activeCls, "").trim() + " " + inactiveCls;
+          });
+          btn.className = btn.className.replace(inactiveCls, "").trim() + " " + activeCls;
+          callback(btn);
+        });
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderTimeline("all");
+      renderIstinabe();
+      renderLawMatrix("all");
+      renderPrecedents("ng");
+      renderHypotheses();
+      renderAchTable("all");
+      renderActors("yok_ysk");
+      renderScenarios();
+      renderCounterfactual("A");
+      renderRadar("all");
+      initCharts();
+
+      bindGroupButtons(".tl-btn", "bg-blue-950 text-white", "bg-stone-100 text-slate-700 hover:bg-stone-200", btn => {
+        renderTimeline(btn.dataset.track);
+      });
+
+      document.getElementById("istinabe-search").addEventListener("input", renderIstinabe);
+      document.getElementById("istinabe-cat").addEventListener("change", renderIstinabe);
+
+      bindGroupButtons(".law-tab-btn", "bg-blue-950 text-white", "bg-stone-100 text-slate-700 hover:bg-stone-200", btn => {
+        renderLawMatrix(btn.dataset.law);
+      });
+
+      bindGroupButtons(".ach-f-btn", "bg-blue-950 text-white", "bg-stone-100 text-slate-700 hover:bg-stone-200", btn => {
+        renderAchTable(btn.dataset.achfilter);
+      });
+
+      bindGroupButtons(".cf-btn", "bg-blue-950 text-white", "bg-white border border-stone-300 text-slate-700 hover:bg-stone-100", btn => {
+        renderCounterfactual(btn.dataset.cf);
+      });
+
+      bindGroupButtons(".radar-btn", "bg-blue-950 text-white", "bg-stone-100 text-slate-700 hover:bg-stone-200", btn => {
+        renderRadar(btn.dataset.radar);
+      });
+
+      const navLinks = document.querySelectorAll(".nav-link");
+      navLinks.forEach(link => {
+        link.addEventListener("click", () => {
+          navLinks.forEach(l => {
+            l.classList.remove("bg-blue-950", "text-white");
+            l.classList.add("text-slate-700");
+          });
+          link.classList.add("bg-blue-950", "text-white");
+          link.classList.remove("text-slate-700");
+        });
+      });
+    });
+
+    // === THEME TOGGLE (LIGHT / DARK) ===
+    (function initReportTheme() {
+      const STORAGE_KEY = "report-theme-vub-v1";
+      const root = document.documentElement;
+      const btn = document.getElementById("reportThemeBtn");
+
+      function applyTheme(theme) {
+        root.setAttribute("data-theme", theme);
+        if (btn) {
+          btn.innerHTML = theme === "dark"
+            ? '☀️ <span class="hidden sm:inline">Açık</span>'
+            : '🌙 <span class="hidden sm:inline">Koyu</span>';
+        }
+      }
+
+      let initial = "light";
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved === "dark" || saved === "light") {
+          initial = saved;
+        } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          initial = "dark";
+        }
+      } catch (e) {}
+      applyTheme(initial);
+
+      if (btn) {
+        btn.addEventListener("click", () => {
+          const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          applyTheme(next);
+          try { localStorage.setItem(STORAGE_KEY, next); } catch (e) {}
+        });
+      }
+    })();
+
+    // === WHATSAPP 9:16 (1080x1920) STATUS CARD GENERATOR ===
+    (function initWhatsappStudio() {
+      const LIVE_URL = "https://t2saim-daily-intelligence.vercel.app/ozel-konular/imamoglu-vub-diplomasi-krizi-analiz-platformu";
+      const PRESETS = {
+        ozet: {
+          badge: "Bütüncül Özet",
+          eyebrow: "STRATEJİK HUKUK & POLİTİKA ANALİZİ · 4 ARALIK 2026",
+          title: "İmamoğlu VUB Diploması Krizi",
+          subtitle: "Belçika (CHO) ile Türkiye (YÖK) Arasındaki Çok Katmanlı Çatışma",
+          accent: "#f59e0b",
+          kpis: [
+            { label: "VUB KREDİ DAĞILIMI", value: "144 / 36 AKTS", sub: "%80 muafiyet (EVK/EVC) · %20 (6 ders/tez)" },
+            { label: "YÖK DENKLİK EŞİĞİ", value: "Min. %70", sub: "Yönetmelik m.7: Kredi & fiziki ikamet şartı" },
+            { label: "ADLİ & AKADEMİK TEPKİ", value: "19 Soru | 3 Üni.", sub: "Belçika'ya istinabe · ODTÜ, Boğaziçi, GSÜ askısı" },
+            { label: "MAKRO RİSK PRİMİ", value: "281 bps CDS", sub: "Eylül 218 bps → 281 bps · TÜFE %30,08" }
+          ],
+          note: "YÖK bireysel denklik başvurusu mevcut değil. Yargıtay ve kurultay davası adaylık üzerinde bağımsız belirleyici.",
+          shareText:
+            "⚖️ İmamoğlu VUB Diploması Krizi — Bütüncül Analiz (4 Aralık 2026)\n\n" +
+            "• VUB Kredi: 144/36 AKTS (%80 EVK/EVC muafiyeti, %20 tamamlama)\n" +
+            "• YÖK Eşiği: Yönetmelik m.7 min. %70 kredi & fiziki ikamet şartı\n" +
+            "• Adli/Akademik: Belçika'ya 19 başlıklı istinabe; ODTÜ, Boğaziçi ve GSÜ iş birliği askısı\n" +
+            "• Makro Risk: 5Y CDS 218 → 281 bps | Kasım TÜFE %30,08 | 9A UDY -%25\n\n" +
+            "İnteraktif platform & tüm kaynaklar:\n" + LIVE_URL
+        },
+        hukuk: {
+          badge: "VUB vs. YÖK Çatışması",
+          eyebrow: "KARŞILAŞTIRMALI HUKUK DENETİMİ · 4 ARALIK 2026",
+          title: "İki Hukuk Düzeninin Çarpışması",
+          subtitle: "Flaman Codex Hoger Onderwijs vs. YÖK Denklik Yönetmeliği",
+          accent: "#38bdf8",
+          kpis: [
+            { label: "VUB MUAFİYET ORANI", value: "%80 (144 AKTS)", sub: "İÜ transkripti + profesyonel deneyim (EVK/EVC)" },
+            { label: "FİZİKİ İKAMET FARKI", value: "%0 vs. %70", sub: "VUB uzaktan/el yazısı; YÖK %70 ülkede kalış arar" },
+            { label: "ADLİ İSTİNABE", value: "19 Başlık / 7 Syf", sub: "3 Aralık 2026 · TCK m.204 kapsamında belge talebi" },
+            { label: "DENKLİK DURUMU", value: "Başvuru Yok", sub: "YÖK bireysel denklik başvurusu henüz yapılmadı" }
+          ],
+          note: "VUB diploması Flaman yükseköğretim hukukuna göre düzenlendi; Türkiye'de seçilme yeterliliği YSK & YÖK ekseninde tartışılıyor.",
+          shareText:
+            "🎓 VUB vs. YÖK: İki Hukuk Düzeninin Çarpışması (4 Aralık 2026)\n\n" +
+            "• VUB: 180 AKTS'nin %80'i (144 AKTS) EVK/EVC muafiyeti, %20'si (36 AKTS) tamamlama\n" +
+            "• YÖK m.7: Yeni kurumda min. %70 kredi ve eğitim süresinin %70'inde fiziki ikamet\n" +
+            "• 3 Aralık: Ankara Başsavcılığı'ndan Belçika'ya 19 başlıklı adli istinabe\n\n" +
+            "Etkileşimli hukuk matrisi:\n" + LIVE_URL
+        },
+        makro: {
+          badge: "Makro & CDS Radarı",
+          eyebrow: "MAKROEKONOMİK BİLANÇO & 30-90 GÜN RADARI · 4 ARA 2026",
+          title: "Kurumsal Krizin Makro Faturası",
+          subtitle: "Risk Primi, Doğrudan Yatırım ve AB-Türkiye Akademik Hattı",
+          accent: "#fb7185",
+          kpis: [
+            { label: "TÜRKİYE 5Y USD CDS", value: "281 bps", sub: "Eylül başındaki 218 bps seviyesinden +63 bps artış" },
+            { label: "KASIM 2026 TÜFE", value: "%30,08", sub: "Siyasi belirsizlik döneminde dezenflasyon baskısı" },
+            { label: "9 AYLIK UDY AKIŞI", value: "8,4 Mlr $ (-%25)", sub: "Doğrudan yabancı yatırımlarda yıllık daralma" },
+            { label: "AKADEMİK ASKI", value: "3 Üniversite", sub: "ODTÜ, Boğaziçi ve GSÜ VUB anlaşmalarını askıya aldı" }
+          ],
+          note: "Önümüzdeki 30–90 günde Belçika adli yanıtı, Yargıtay takvimi ve AB/Erasmus+ açıklamaları kritik eşik olacak.",
+          shareText:
+            "📉 VUB Diploması Krizinin Makro Bilançosu (4 Aralık 2026)\n\n" +
+            "• 5Y USD CDS: 218 bps → 281 bps (+63 bps)\n" +
+            "• Kasım TÜFE: %30,08 | 9A UDY: 8,4 Mlr $ (-%25)\n" +
+            "• Akademik Etki: ODTÜ, Boğaziçi ve GSÜ VUB ile ikili iş birliklerini askıya aldı\n\n" +
+            "30–90 günlük gösterge radarı:\n" + LIVE_URL
+        }
+      };
+
+      let currentKey = "ozet";
+      const canvas = document.getElementById("waStatusCanvas");
+      const previewEl = document.getElementById("waShareTextPreview");
+      const badgeEl = document.getElementById("waPresetBadge");
+      const shareLink = document.getElementById("waDirectShareLink");
+      const statusEl = document.getElementById("waActionStatus");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+
+      function drawRoundedRect(c, x, y, w, h, r) {
+        c.beginPath();
+        c.moveTo(x + r, y);
+        c.lineTo(x + w - r, y);
+        c.quadraticCurveTo(x + w, y, x + w, y + r);
+        c.lineTo(x + w, y + h - r);
+        c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        c.lineTo(x + r, y + h);
+        c.quadraticCurveTo(x, y + h, x, y + h - r);
+        c.lineTo(x, y + r);
+        c.quadraticCurveTo(x, y, x + r, y);
+        c.closePath();
+      }
+
+      function wrapText(c, text, x, y, maxW, lineH, maxLines) {
+        const words = text.split(" ");
+        let line = "";
+        let lines = 0;
+        for (let i = 0; i < words.length; i++) {
+          const test = line ? line + " " + words[i] : words[i];
+          if (c.measureText(test).width > maxW && line) {
+            c.fillText(line, x, y + lines * lineH);
+            line = words[i];
+            lines++;
+            if (maxLines && lines >= maxLines) return y + lines * lineH;
+          } else {
+            line = test;
+          }
+        }
+        if (line) {
+          c.fillText(line, x, y + lines * lineH);
+          lines++;
+        }
+        return y + lines * lineH;
+      }
+
+      function renderCard(key) {
+        currentKey = key;
+        const p = PRESETS[key] || PRESETS.ozet;
+        const W = 1080, H = 1920;
+
+        // Background gradient
+        const bg = ctx.createLinearGradient(0, 0, W, H);
+        bg.addColorStop(0, "#0b132b");
+        bg.addColorStop(0.52, "#111c3a");
+        bg.addColorStop(1, "#090d1a");
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        // Subtle accent glow top-right
+        const glow = ctx.createRadialGradient(W * 0.85, 180, 20, W * 0.85, 180, 520);
+        glow.addColorStop(0, p.accent + "33");
+        glow.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, W, 760);
+
+        // Top accent bar
+        ctx.fillStyle = p.accent;
+        ctx.fillRect(72, 86, 130, 10);
+
+        // Eyebrow
+        ctx.fillStyle = p.accent;
+        ctx.font = "700 26px system-ui, -apple-system, Segoe UI, sans-serif";
+        ctx.fillText(p.eyebrow, 72, 148);
+
+        // Main Title
+        ctx.fillStyle = "#f8fafc";
+        ctx.font = "800 66px system-ui, -apple-system, Segoe UI, sans-serif";
+        const afterTitle = wrapText(ctx, p.title, 72, 240, W - 144, 78, 3);
+
+        // Subtitle
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = "500 34px system-ui, -apple-system, Segoe UI, sans-serif";
+        const afterSub = wrapText(ctx, p.subtitle, 72, afterTitle + 20, W - 144, 46, 3);
+
+        // KPI Cards (4 stacked cards)
+        let cardY = Math.max(afterSub + 46, 510);
+        const cardH = 228;
+        const cardGap = 28;
+        p.kpis.forEach((k) => {
+          drawRoundedRect(ctx, 72, cardY, W - 144, cardH, 26);
+          ctx.fillStyle = "rgba(30, 41, 59, 0.78)";
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = "rgba(148, 163, 184, 0.25)";
+          ctx.stroke();
+
+          // Left accent stripe
+          drawRoundedRect(ctx, 72, cardY, 12, cardH, 6);
+          ctx.fillStyle = p.accent;
+          ctx.fill();
+
+          ctx.fillStyle = "#94a3b8";
+          ctx.font = "700 24px system-ui, -apple-system, Segoe UI, sans-serif";
+          ctx.fillText(k.label, 118, cardY + 58);
+
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "800 54px system-ui, -apple-system, Segoe UI, sans-serif";
+          ctx.fillText(k.value, 118, cardY + 132);
+
+          ctx.fillStyle = "#cbd5e1";
+          ctx.font = "500 28px system-ui, -apple-system, Segoe UI, sans-serif";
+          wrapText(ctx, k.sub, 118, cardY + 184, W - 210, 34, 2);
+
+          cardY += cardH + cardGap;
+        });
+
+        // Analytical Note Box
+        const noteY = cardY + 16;
+        drawRoundedRect(ctx, 72, noteY, W - 144, 178, 22);
+        ctx.fillStyle = "rgba(245, 158, 11, 0.12)";
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "rgba(245, 158, 11, 0.45)";
+        ctx.stroke();
+
+        ctx.fillStyle = "#fde68a";
+        ctx.font = "600 27px system-ui, -apple-system, Segoe UI, sans-serif";
+        wrapText(ctx, "⚖️ " + p.note, 108, noteY + 58, W - 216, 40, 3);
+
+        // Footer bar
+        ctx.strokeStyle = "rgba(148, 163, 184, 0.28)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(72, H - 150);
+        ctx.lineTo(W - 72, H - 150);
+        ctx.stroke();
+
+        ctx.fillStyle = "#f8fafc";
+        ctx.font = "700 28px system-ui, -apple-system, Segoe UI, sans-serif";
+        ctx.fillText("GÜNLÜK STRATEJİK ANALİZ · ÖZEL DOSYA", 72, H - 96);
+
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "500 24px system-ui, -apple-system, Segoe UI, sans-serif";
+        ctx.fillText("t2saim-daily-intelligence.vercel.app/ozel-konular/imamoglu-vub-diplomasi-krizi-analiz-platformu", 72, H - 54);
+
+        // Update UI text + wa.me link
+        if (previewEl) previewEl.textContent = p.shareText;
+        if (badgeEl) badgeEl.textContent = p.badge;
+        if (shareLink) shareLink.href = "https://wa.me/?text=" + encodeURIComponent(p.shareText);
+      }
+
+      document.querySelectorAll(".wa-preset-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".wa-preset-btn").forEach((b) => {
+            b.className = "wa-preset-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-100 text-slate-700 hover:bg-stone-200 transition";
+          });
+          btn.className = "wa-preset-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-950 text-white transition";
+          renderCard(btn.dataset.preset);
+        });
+      });
+
+      const dlBtn = document.getElementById("waDownloadBtn");
+      if (dlBtn) {
+        dlBtn.addEventListener("click", () => {
+          try {
+            const url = canvas.toDataURL("image/png");
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "imamoglu-vub-whatsapp-durum-" + currentKey + ".png";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            if (statusEl) statusEl.textContent = "✅ 1080×1920 PNG kartı indirildi (imamoglu-vub-whatsapp-durum-" + currentKey + ".png).";
+          } catch (e) {
+            if (statusEl) statusEl.textContent = "⚠️ İndirme sırasında tarayıcı kısıtı oluştu.";
+          }
+        });
+      }
+
+      const copyBtn = document.getElementById("waCopyBtn");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", async () => {
+          const txt = (PRESETS[currentKey] || PRESETS.ozet).shareText;
+          try {
+            await navigator.clipboard.writeText(txt);
+            if (statusEl) statusEl.textContent = "✅ WhatsApp paylaşım metni panoya kopyalandı.";
+          } catch (e) {
+            const ta = document.createElement("textarea");
+            ta.value = txt;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+            if (statusEl) statusEl.textContent = "✅ WhatsApp paylaşım metni panoya kopyalandı.";
+          }
+        });
+      }
+
+      renderCard("ozet");
+    })();
+
+  </script>
+</body>
+</html>
