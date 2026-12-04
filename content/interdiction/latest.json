@@ -1,15 +1,15 @@
 {
   "schemaVersion": "1.0",
-  "updatedAtUtc": "2026-12-04T00:40:07Z",
-  "updatedAtTsi": "04.12.2026 03:40 UTC+3",
+  "updatedAtUtc": "2026-12-04T00:49:25Z",
+  "updatedAtTsi": "04.12.2026 03:49 UTC+3",
   "generator": "gcp-free-tier-interdiction-radar",
   "scheduleTsi": "Her gün 08:00 TSİ (05:00 UTC)",
   "summary": {
-    "totalAlerts": 25,
-    "vectorA": 18,
-    "vectorB": 6,
-    "vectorC": 1,
-    "countriesCovered": 14
+    "totalAlerts": 37,
+    "vectorA": 26,
+    "vectorB": 9,
+    "vectorC": 2,
+    "countriesCovered": 20
   },
   "feeds": [
     {
@@ -93,6 +93,27 @@
       "sourceUrl": "https://usdtbanlist.com/latest-tron-blacklist-events"
     },
     {
+      "id": "us-doj-2026-12-03-guatemala-mayor",
+      "date": "2026-12-03",
+      "vector": "A",
+      "vectorLabel": "Narkotrafik & Kamu Nüfuzu Davası",
+      "severity": "high",
+      "agency": "ABD Adalet Bakanlığı (DOJ) / FBI",
+      "title": "Guatemala Belediye Başkanına 250 kg+ Kokain Sevkiyatı Komplosundan 80 Ay Hapis Cezası",
+      "summary": "ABD DOJ ve FBI dosyasında, kamu görevi nüfuzuyla Guatemala çıkışlı 250 kg üzeri kokain sevkiyatlarını koruyan eski belediye başkanı 80 ay hapis cezasına çarptırıldı.",
+      "country": "Guatemala",
+      "iso3": "GTM",
+      "lat": 14.6349,
+      "lon": -90.5069,
+      "entities": [
+        "DOJ / FBI",
+        "Guatemala → ABD",
+        "250 kg+ Kokain"
+      ],
+      "sourceName": "US Department of Justice",
+      "sourceUrl": "https://www.justice.gov/opa/pr/corrupt-guatemalan-mayor-sentenced-drug-trafficking-conspiracy-part-homeland-security-task"
+    },
+    {
       "id": "unsc-sanctions-6d2f0e3716",
       "date": "2026-12-03",
       "vector": "A",
@@ -111,6 +132,27 @@
       ],
       "sourceName": "BM Güvenlik Konseyi Yaptırım Akışı",
       "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1168924"
+    },
+    {
+      "id": "eu-europol-2026-12-03-eastern-balkans",
+      "date": "2026-12-03",
+      "vector": "A",
+      "vectorLabel": "Balkan Koridoru & Kripto Cüzdan",
+      "severity": "high",
+      "agency": "Europol / Bulgaristan Organize Suç",
+      "title": "Europol Doğu Balkanlar Görev Gücü: 136 Gözaltı, Uyuşturucu ve Kripto Cüzdanlara El Konuldu",
+      "summary": "Bulgaristan liderliğinde Yunanistan, Romanya, Moldova ve Sırbistan hattında 13 Yüksek Değerli Hedef içeren ağa yönelik operasyonda uyuşturucu, nakit ve kripto para cüzdanlarına el konuldu.",
+      "country": "Bulgaristan / Doğu Balkanlar",
+      "iso3": "BGR",
+      "lat": 42.6977,
+      "lon": 23.3219,
+      "entities": [
+        "Europol Balkan Taskforce",
+        "136 Gözaltı",
+        "Kripto Cüzdanlar"
+      ],
+      "sourceName": "Europol",
+      "sourceUrl": "https://www.europol.europa.eu/media-press/newsroom/news/bulgarian-led-europol-taskforce-leads-to-136-arrests-for-migrant-smuggling-across-eastern-balkans"
     },
     {
       "id": "unsc-sanctions-7713871f94",
@@ -215,6 +257,27 @@
       "sourceUrl": "https://www.fincen.gov/news-room/news-releases"
     },
     {
+      "id": "es-elpais-2026-12-01-barcelona-port",
+      "date": "2026-12-01",
+      "vector": "B",
+      "vectorLabel": "Liman Sızma Ağı (Bağımsız Basın)",
+      "severity": "high",
+      "agency": "El País (Mossos / Guardia Civil / Gümrük)",
+      "title": "Barselona Limanı Kokain Sızma Operasyonu: 39 Gözaltı (Panama Hattı, Bağlantılı 7 Ton)",
+      "summary": "Panama çıkışlı kokain sevkiyatlarına yönelik Barselona Limanı içi istifçi/liman sızma ağına karşı ~1.000 polisle düzenlenen operasyonda 39 şüpheli gözaltına alındı.",
+      "country": "İspanya",
+      "iso3": "ESP",
+      "lat": 41.3874,
+      "lon": 2.1686,
+      "entities": [
+        "Barselona Limanı",
+        "Panama → İspanya",
+        "39 Gözaltı"
+      ],
+      "sourceName": "El País",
+      "sourceUrl": "https://elpais.com/espana/catalunya/2026-12-01/un-millar-de-policias-actuan-en-operativo-contra-el-trafico-de-cocaina-con-epicentro-en-barcelona.html"
+    },
+    {
       "id": "icij-feed-a3c169f339",
       "date": "2026-11-30",
       "vector": "B",
@@ -233,6 +296,90 @@
       ],
       "sourceName": "ICIJ Investigative Feed",
       "sourceUrl": "https://www.icij.org/news/2026/11/north-koreans-infiltrated-canadian-workforce-as-part-of-weapons-financing-scheme-cbc-documentary-finds/"
+    },
+    {
+      "id": "tr-icisleri-2026-11-29-mersin-136kg",
+      "date": "2026-11-29",
+      "vector": "A",
+      "vectorLabel": "Narkotrafik Yakalama & Rota",
+      "severity": "critical",
+      "agency": "T.C. İçişleri Bakanlığı (Jandarma / Sahil Güvenlik)",
+      "title": "Mersin Taşucu Limanı: Brezilya Çıkışlı Gemide 136 kg Kokain Yakalandı (~600 Milyon TL)",
+      "summary": "Brezilya çıkışlı Kamerun bayraklı geminin balast boşluğuna halatla bağlanmış halde yaklaşık 600 milyon TL piyasa değerinde 136 kg kokain ele geçirildi; 4 şüpheli yakalandı. Rota: Brezilya → Deniz yolu → Mersin/Taşucu.",
+      "country": "Türkiye",
+      "iso3": "TUR",
+      "lat": 36.3167,
+      "lon": 33.8833,
+      "entities": [
+        "Mersin / Taşucu",
+        "Brezilya → Türkiye Rotası",
+        "136 kg Kokain"
+      ],
+      "sourceName": "T.C. İçişleri Bakanlığı",
+      "sourceUrl": "https://www.icisleri.gov.tr/mersinde-uluslararasi-uyusturucu-madde-ticaretine-yonelik-duzenlenen-ortak-operasyonda-136-kilogram-kokain-ele-gecirildi"
+    },
+    {
+      "id": "tr-icisleri-2026-11-27-73il-2761kg",
+      "date": "2026-11-27",
+      "vector": "A",
+      "vectorLabel": "Narkotrafik Yakalama & Rota",
+      "severity": "critical",
+      "agency": "T.C. İçişleri Bakanlığı (EGM Narkotik)",
+      "title": "Türkiye 73 İl Narkotik Operasyonu: 2 Ton 761 kg Uyuşturucu ve 1.918.300 Hap Ele Geçirildi",
+      "summary": "Son 2 haftada İstanbul, Mersin, Edirne, Ağrı, Hakkari, Hatay, İzmir ve Kocaeli dahil 73 ilde düzenlenen operasyonlarda 2 ton 761 kg 598 g uyuşturucu madde, 1.918.300 hap ele geçirildi; 1.870 şüpheliden 1.017 kişi tutuklandı.",
+      "country": "Türkiye",
+      "iso3": "TUR",
+      "lat": 39.9334,
+      "lon": 32.8597,
+      "entities": [
+        "EGM Narkotik",
+        "73 İl",
+        "2.761 kg Madde / 1,91M Hap"
+      ],
+      "sourceName": "T.C. İçişleri Bakanlığı",
+      "sourceUrl": "https://www.icisleri.gov.tr/73-ilde-son-2-haftada-duzenlenen-uyusturucu-operasyonlarinda-2-ton-761-kilogram-598-gram-uyusturucu-madde-ele-gecirildi"
+    },
+    {
+      "id": "es-guardiacivil-2026-11-27-cantabizk",
+      "date": "2026-11-27",
+      "vector": "A",
+      "vectorLabel": "Kara Para Aklama & Mal Varlığı Blokesi",
+      "severity": "critical",
+      "agency": "İspanya Guardia Civil",
+      "title": "İspanya Operación Cantabizk: 391.645 € Nakit, 200 Bin € Banka ve ~3,6 Milyon € Varlık Blokesi",
+      "summary": "Barselona–Cantabria–Bizkaia koridorunda çökertilen narkotik ve kara para aklama şebekesinde gizli bölmeli araçlar, lüks saatler, 391.645 EUR nakit ele geçirildi; 200.000 EUR banka hesabı ve ~3,6 milyon EUR taşınır varlık bloke edildi.",
+      "country": "İspanya",
+      "iso3": "ESP",
+      "lat": 43.263,
+      "lon": -2.935,
+      "entities": [
+        "Operación Cantabizk",
+        "3,6M EUR Bloke",
+        "Bizkaia / Barselona"
+      ],
+      "sourceName": "Guardia Civil",
+      "sourceUrl": "https://web.guardiacivil.es/es/destacados/noticias/Seis-detenidos-y-mas-de-medio-millon-de-euros-intervenidos-en-una-operacion-contra-el-trafico-de-drogas-en-Bizkaia-Cantabria-y-Barcelona/"
+    },
+    {
+      "id": "es-interior-2026-11-26-cadiz-1823kg",
+      "date": "2026-11-26",
+      "vector": "A",
+      "vectorLabel": "Narkotrafik Yakalama & Rota",
+      "severity": "critical",
+      "agency": "İspanya İçişleri Bakanlığı (Policía Nacional & Guardia Civil)",
+      "title": "Cádiz (Luna Llena-Manantia): Yeraltı Zulalarında 1.823 kg Kokain ve 171.300 € Nakit",
+      "summary": "Atlantik / Guadalquivir Nehri ağzından Cádiz ve Sevilla hattına uzanan koridorda yeraltı sığınaklarında (zulos subterráneos) 1.823 kg kokain, 35 kg+ esrar ve 171.300 EUR nakit ele geçirildi.",
+      "country": "İspanya",
+      "iso3": "ESP",
+      "lat": 36.5271,
+      "lon": -6.2886,
+      "entities": [
+        "Cádiz / Guadalquivir",
+        "1.823 kg Kokain",
+        "Luna Llena-Manantia"
+      ],
+      "sourceName": "İspanya İçişleri Bakanlığı",
+      "sourceUrl": "https://www.interior.gob.es/opencms/es/detalle/articulo/Desarticulada-una-red-de-narcotrafico-en-Cadiz-con-mas-de-1.800-kilos-de-cocaina-ocultos-en-zulos-subterraneos/"
     },
     {
       "id": "unsc-2026-11-25-aegean",
@@ -294,6 +441,90 @@
       "sourceUrl": "https://www.icij.org/news/2026/11/new-study-shows-proposed-un-tax-convention-could-see-countries-recover-nearly-400-billion-in-taxes/"
     },
     {
+      "id": "eu-europol-2026-11-25-atlantic-11t",
+      "date": "2026-11-25",
+      "vector": "A",
+      "vectorLabel": "Narkotrafik Yakalama & Paravan Şirket",
+      "severity": "critical",
+      "agency": "Avrupa Komisyonu (DG HOME) / Europol",
+      "title": "Europol Atlantik Hattı: 11 Ton Kokain, 8,5 Ton Esrar ve 20.000+ Litre Kimyasal Öncül",
+      "summary": "Ekvador/Peru çıkışlı, Portekiz–İspanya–Antwerp–Hollanda–BAE hattında İsviçre ve Hollanda paravan şirketleriyle yürütülen 3 aşamalı deniz transferinde 11 ton kokain ve 8,5 ton esrar yakalandı.",
+      "country": "Belçika / AB Koridoru",
+      "iso3": "BEL",
+      "lat": 51.2194,
+      "lon": 4.4025,
+      "entities": [
+        "Europol",
+        "11 Ton Kokain",
+        "İsviçre/Hollanda Paravan Şirketler"
+      ],
+      "sourceName": "European Commission DG HOME",
+      "sourceUrl": "https://home-affairs.ec.europa.eu/news/europol-connects-police-across-borders-tackle-drug-trafficking-2026-11-25_en"
+    },
+    {
+      "id": "ec-insightcrime-2026-11-25-tiguerones",
+      "date": "2026-11-25",
+      "vector": "B",
+      "vectorLabel": "Kartel Lideri İadesi (InSight Crime)",
+      "severity": "high",
+      "agency": "InSight Crime",
+      "title": "Los Tiguerones Lideri 'El Negro Willy' İspanya'dan Ekvador'a Sınır Dışı Edildi",
+      "summary": "Ekvador çıkışlı Avrupa kokain koridorunun kilit aktörlerinden Los Tiguerones (FTO) lideri William Joffre Alcívar Bautista İspanya tarafından Guayaquil'e teslim edildi.",
+      "country": "Ekvador",
+      "iso3": "ECU",
+      "lat": -2.1894,
+      "lon": -79.8891,
+      "entities": [
+        "Los Tiguerones",
+        "Guayaquil ↔ İspanya"
+      ],
+      "sourceName": "InSight Crime",
+      "sourceUrl": "https://insightcrime.org/ecuador-organized-crime-news/william-joffre-alcivar-bautista-alias-willy/"
+    },
+    {
+      "id": "tr-ticaret-2026-11-24-gurbulak-kapikule-465kg",
+      "date": "2026-11-24",
+      "vector": "A",
+      "vectorLabel": "Narkotrafik Yakalama & Rota",
+      "severity": "high",
+      "agency": "T.C. Ticaret Bakanlığı (Gümrükler Muhafaza)",
+      "title": "Gürbulak, Kapıkule ve Hamzabeyli Sınır Kapılarında 465 kg Uyuşturucu Yakalandı",
+      "summary": "Doğu ve Batı kara sınır hattında üç ayrı operasyonda 121,4 kg metamfetamin (Gürbulak tanker gizlemesi) ve 344 kg 88 g esrar olmak üzere toplam 465 kg 88 g uyuşturucu ele geçirildi.",
+      "country": "Türkiye",
+      "iso3": "TUR",
+      "lat": 39.4139,
+      "lon": 44.3775,
+      "entities": [
+        "Gürbulak",
+        "Kapıkule",
+        "Hamzabeyli",
+        "121,4 kg Metamfetamin"
+      ],
+      "sourceName": "T.C. Ticaret Bakanlığı",
+      "sourceUrl": "https://ticaret.gov.tr/haberler/ticaret-bakanligi-gumrukler-muhafaza-ekipleri-uc-ayri-operasyonla-465-kiloyu-asan-uyusturucu-madde-ele-gecirdi"
+    },
+    {
+      "id": "us-doj-2026-11-23-mexico-crypto-laundering",
+      "date": "2026-11-23",
+      "vector": "C",
+      "vectorLabel": "Kripto & Banka Kara Para Aklama",
+      "severity": "critical",
+      "agency": "ABD Adalet Bakanlığı (DOJ) / DEA / IRS-CI",
+      "title": "ABD DOJ: Milyonlarca Dolarlık Narkotik Gelirini Kripto ve Havale ile Meksika'ya Aklayan 3 Komisyoncu Suçunu Kabul Etti",
+      "summary": "ABD şehirlerinde toplanan fentanil, kokain, eroin ve metamfetamin nakit gelirlerini komisyon karşılığı kripto para ve banka havaleleriyle Meksika kartellerine aktaran 3 Meksika vatandaşı suçunu kabul etti.",
+      "country": "Meksika / ABD",
+      "iso3": "MEX",
+      "lat": 19.4326,
+      "lon": -99.1332,
+      "entities": [
+        "DOJ / DEA / IRS-CI",
+        "Kripto Para Komisyoncuları",
+        "ABD → Meksika"
+      ],
+      "sourceName": "US Department of Justice",
+      "sourceUrl": "https://www.justice.gov/opa/pr/3-mexican-nationals-plead-guilty-laundering-millions-dollars-drug-proceeds-united-states"
+    },
+    {
       "id": "ofac-ae98021b8c",
       "date": "2026-11-23",
       "vector": "A",
@@ -331,6 +562,27 @@
       ],
       "sourceName": "US Treasury / FinCEN",
       "sourceUrl": "https://ofac.treasury.gov/recent-actions"
+    },
+    {
+      "id": "sy-afp-2026-11-22-captagon-400m",
+      "date": "2026-11-22",
+      "vector": "B",
+      "vectorLabel": "Orta Doğu Sentetik Akışı (AFP)",
+      "severity": "critical",
+      "agency": "AFP (Suriye Narkotik İdaresi Kaynaklı)",
+      "title": "Suriye: 400 Milyon Captagon Hapı ve 12,2 Ton Esrar İmha Edildi",
+      "summary": "Suriye makamları, oyuncak, nargile ve yalıtım malzemelerine gizlenmiş halde yakalanan 400 milyon adet Captagon hapı, 12,2 ton esrar ve 5,4 milyon narkotik hapın imha edildiğini açıkladı.",
+      "country": "Suriye",
+      "iso3": "SYR",
+      "lat": 33.5138,
+      "lon": 36.2765,
+      "entities": [
+        "400M Captagon",
+        "12,2 Ton Esrar",
+        "Doğu Sınır Koridoru"
+      ],
+      "sourceName": "AFP / Times of Israel",
+      "sourceUrl": "https://www.timesofisrael.com/liveblog_entry/syria-destroys-400-million-captagon-pills-in-major-drug-haul/"
     },
     {
       "id": "ofac-2026-11-21-iran-oil-aviation",
