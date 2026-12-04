@@ -1,0 +1,1643 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Erdoğan Diploma Tartışması (1974–2026): Hukuk, Arşiv ve Kurumsal Simetri Analizi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #FAF9F6;
+      color: #1E293B;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .font-serif-title {
+      font-family: 'Lora', serif;
+    }
+    .chart-container {
+      position: relative;
+      width: 100%;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 300px;
+      max-height: 400px;
+    }
+    @media (min-width: 768px) {
+      .chart-container {
+        height: 350px;
+      }
+    }
+    .nav-pill.active {
+      background-color: #1E3A5F;
+      color: #FFFFFF;
+      border-color: #1E3A5F;
+    }
+    .tab-btn.active {
+      background-color: #1E3A5F;
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(30, 58, 95, 0.2);
+    }
+    .scenario-btn.active {
+      border-color: #1E3A5F;
+      background-color: #F0F4F8;
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* === MOBILE-FIRST & LIGHT/DARK THEME LAYER === */
+    :root { color-scheme: light; }
+    html[data-theme="dark"] { color-scheme: dark; }
+    html[data-theme="dark"] body {
+      background-color: #0b1120 !important;
+      color: #e2e8f0 !important;
+    }
+    html[data-theme="dark"] header {
+      background-color: rgba(15, 23, 42, 0.94) !important;
+      border-color: #1e293b !important;
+    }
+    html[data-theme="dark"] .bg-white { background-color: #111827 !important; }
+    html[data-theme="dark"] .bg-stone-50 { background-color: #0f172a !important; }
+    html[data-theme="dark"] .bg-stone-100 { background-color: #1e293b !important; }
+    html[data-theme="dark"] .bg-stone-200 { background-color: #334155 !important; }
+    html[data-theme="dark"] .bg-emerald-50,
+    html[data-theme="dark"] .bg-emerald-50\/50 { background-color: rgba(6, 78, 59, 0.28) !important; }
+    html[data-theme="dark"] .bg-amber-50,
+    html[data-theme="dark"] .bg-amber-50\/50,
+    html[data-theme="dark"] .bg-amber-100\/80 { background-color: rgba(120, 53, 15, 0.28) !important; }
+    html[data-theme="dark"] .bg-red-50,
+    html[data-theme="dark"] .bg-rose-50 { background-color: rgba(136, 19, 55, 0.25) !important; }
+    html[data-theme="dark"] .bg-blue-50 { background-color: rgba(30, 58, 138, 0.28) !important; }
+    html[data-theme="dark"] .border-stone-200,
+    html[data-theme="dark"] .border-stone-300 { border-color: #334155 !important; }
+    html[data-theme="dark"] .border-emerald-200 { border-color: #047857 !important; }
+    html[data-theme="dark"] .border-amber-200 { border-color: #b45309 !important; }
+    html[data-theme="dark"] .text-slate-900,
+    html[data-theme="dark"] .text-slate-800 { color: #f1f5f9 !important; }
+    html[data-theme="dark"] .text-slate-700,
+    html[data-theme="dark"] .text-stone-700 { color: #cbd5e1 !important; }
+    html[data-theme="dark"] .text-slate-600,
+    html[data-theme="dark"] .text-slate-500 { color: #94a3b8 !important; }
+    html[data-theme="dark"] .text-emerald-950,
+    html[data-theme="dark"] .text-emerald-900,
+    html[data-theme="dark"] .text-emerald-900\/90 { color: #a7f3d0 !important; }
+    html[data-theme="dark"] .text-amber-950,
+    html[data-theme="dark"] .text-amber-900,
+    html[data-theme="dark"] .text-amber-900\/90,
+    html[data-theme="dark"] .text-amber-800 { color: #fde68a !important; }
+    html[data-theme="dark"] .text-red-800,
+    html[data-theme="dark"] .text-red-700 { color: #fda4af !important; }
+    html[data-theme="dark"] .text-\[\#1E3A5F\] { color: #93c5fd !important; }
+    html[data-theme="dark"] .scenario-btn.active { background-color: #1e293b !important; border-color: #60a5fa !important; }
+    html[data-theme="dark"] input, html[data-theme="dark"] select {
+      background-color: #0f172a !important;
+      color: #f1f5f9 !important;
+      border-color: #334155 !important;
+    }
+    .wa-card-preview-wrap {
+      aspect-ratio: 9 / 16;
+      max-width: 240px;
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 18px 40px -12px rgba(15, 23, 42, 0.45);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+    }
+    .wa-card-preview-wrap canvas { width: 100%; height: 100%; display: block; }
+    @media (max-width: 640px) {
+      .wa-card-preview-wrap { max-width: 210px; margin-left: auto; margin-right: auto; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-slate-200 selection:text-slate-900">
+
+  <header class="sticky top-0 z-40 bg-[#FAF9F6]/95 backdrop-blur border-b border-stone-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div class="flex items-start sm:items-center gap-3">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-[#1E3A5F] text-white text-lg font-bold shrink-0">⚖️</span>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-stone-200 text-stone-700">1974–2026 Dosya İncelemesi</span>
+              <span class="text-xs font-medium text-amber-800 bg-amber-100/80 px-2 py-0.5 rounded border border-amber-200">Aralık 2026 Güncel</span>
+              <a href="#whatsapp-kart" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white transition" title="9:16 WhatsApp Durum Kartı Oluştur">📲 WhatsApp Kartı</a>
+              <a href="/special/docs/erdogan-diploma-tartismasi-hukuki-analizi.docx" download class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-md bg-[#1E3A5F] hover:bg-slate-800 text-white transition" title="9.005 kelimelik tam hukuki raporu DOCX olarak indir">📄 Tam Rapor (DOCX)</a>
+              <a href="/ozel-konular/imamoglu-vub-diplomasi-krizi-analiz-platformu" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-md bg-stone-200 hover:bg-stone-300 text-slate-800 transition" title="İmamoğlu VUB Diploması Etkileşimli Analizine Geç">🎓 İmamoğlu VUB Dosyası</a>
+              <button id="reportThemeBtn" type="button" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-md bg-stone-200 hover:bg-stone-300 text-slate-800 transition" aria-label="Tema Değiştir">🌙 Koyu</button>
+            </div>
+            <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-snug mt-0.5">
+              Yükseköğrenim Diploması Tartışması: Arşiv, Anayasa Hukuku ve Kurumsal Simetri
+            </h1>
+          </div>
+        </div>
+        <nav aria-label="Bölüm Navigasyonu" class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0 text-xs sm:text-sm">
+          <a href="#ozet" class="nav-pill active whitespace-nowrap px-3 py-1.5 rounded-full border border-stone-300 font-medium transition">Genel Bakış</a>
+          <a href="#kronoloji" class="nav-pill whitespace-nowrap px-3 py-1.5 rounded-full border border-stone-300 bg-white text-slate-700 hover:bg-stone-100 font-medium transition">1. Kronoloji</a>
+          <a href="#denetim" class="nav-pill whitespace-nowrap px-3 py-1.5 rounded-full border border-stone-300 bg-white text-slate-700 hover:bg-stone-100 font-medium transition">2. Teknik Denetim</a>
+          <a href="#simetri" class="nav-pill whitespace-nowrap px-3 py-1.5 rounded-full border border-stone-300 bg-white text-slate-700 hover:bg-stone-100 font-medium transition">3. Kurumsal Simetri</a>
+          <a href="#ach" class="nav-pill whitespace-nowrap px-3 py-1.5 rounded-full border border-stone-300 bg-white text-slate-700 hover:bg-stone-100 font-medium transition">4. Hipotez Matrisi</a>
+          <a href="#lamp" class="nav-pill whitespace-nowrap px-3 py-1.5 rounded-full border border-stone-300 bg-white text-slate-700 hover:bg-stone-100 font-medium transition">5. LAMP Senaryolar</a>
+          <a href="#bilanco" class="nav-pill whitespace-nowrap px-3 py-1.5 rounded-full border border-stone-300 bg-white text-slate-700 hover:bg-stone-100 font-medium transition">6. Kanıt Bilançosu</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+
+    <section id="ozet" class="scroll-mt-24 space-y-6">
+      <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm">
+        <div class="max-w-4xl">
+          <p class="text-xs font-semibold uppercase tracking-widest text-[#1E3A5F] mb-2">Yönetici Özeti &amp; Metodolojik Çerçeve</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 leading-tight mb-4">
+            İki Farklı Hukuki Düzlem: Anayasal Seçilme Yeterliliği ve İdari Arşiv Şeffaflığı
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            Cumhurbaşkanı Recep Tayyip Erdoğan'ın Şubat 1981 tarihli yükseköğrenim mezuniyeti ve 1 Kasım 1991 düzenleme tarihli Marmara Üniversitesi diploması etrafında 2014–2026 döneminde yürüyen tartışma, Türk kamu hukukunda anayasal seçilme yeterliliği ile idari arşiv şeffaflığı arasındaki gerilimin en kapsamlı uyuşmazlığını oluşturmaktadır. Birincil mevzuat ve arşiv kayıtlarının çapraz denetimi, uyuşmazlığın tek bir blok halinde değil, birbirinden ayrışan <strong>iki ayrı hukuki düzlemde</strong> değerlendirilmesi gerektiğini ortaya koymaktadır.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
+          <div class="rounded-xl border border-emerald-200 bg-emerald-50/50 p-5">
+            <div class="flex items-center gap-2.5 mb-2">
+              <span class="text-lg">✅</span>
+              <h3 class="text-base sm:text-lg font-bold text-emerald-950">1. Düzlem: Eğitim Süresi ve Anayasal Yeterlilik</h3>
+            </div>
+            <p class="text-sm text-emerald-900/90 leading-relaxed mb-3">
+              <strong>7334 sayılı İTİA Kanunu (1959)</strong>, <strong>1076 sayılı Yedek Subaylar Kanunu m. 3</strong> ve <strong>1982 Anayasası m. 101</strong> (2547 s.K. m. 3 çerçevesinde) birlikte incelendiğinde; Aksaray İktisadi ve Ticari İlimler Yüksekokulu / Ticari Bilimler Fakültesi programının 4 yıllık statüde olduğu ve <em>"yükseköğrenim yapmış"</em> şartının karşılandığı yönündeki resmi tez <strong>güçlü bir pozitif hukuk zeminine</strong> dayanmaktadır.
+            </p>
+            <div class="flex flex-wrap gap-1.5 text-xs">
+              <span class="px-2.5 py-1 rounded bg-white text-emerald-900 border border-emerald-200 font-medium">1974 ÜSS Kaydı (No: 2443)</span>
+              <span class="px-2.5 py-1 rounded bg-white text-emerald-900 border border-emerald-200 font-medium">1982 Yedek Subaylık Statüsü</span>
+              <span class="px-2.5 py-1 rounded bg-white text-emerald-900 border border-emerald-200 font-medium">1983 Yıllığı (s. 328)</span>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-amber-200 bg-amber-50/50 p-5">
+            <div class="flex items-center gap-2.5 mb-2">
+              <span class="text-lg">⚠️</span>
+              <h3 class="text-base sm:text-lg font-bold text-amber-950">2. Düzlem: Belge Düzeni ve Arşiv Usulü</h3>
+            </div>
+            <p class="text-sm text-amber-900/90 leading-relaxed mb-3">
+              Şubat 1981 mezuniyetine karşın 20 Temmuz 1982'de kurulan Marmara Üniversitesi adıyla "İşletme Bölümü" diploması verilmesi, YSK'ya asıl yerine disiplin cezasına konu olan <strong>İstanbul 15. Noteri</strong> suretinin sunulması, geçici mezuniyet numaralarındaki <em>"sehven"</em> düzeltmesi (687/678/677) ve 1991 defterinde <strong>22 Mayıs 1997 (4248 s.K.)</strong> öncesi yasak olan <strong>çift soyadlı kadın mezun kayıtları</strong> bağımsız adli incelemeyle giderilmemiş teknik soru işaretleri üretmiştir.
+            </p>
+            <div class="flex flex-wrap gap-1.5 text-xs">
+              <span class="px-2.5 py-1 rounded bg-white text-amber-900 border border-amber-200 font-medium">YSK 2023/315 Şekli İnceleme</span>
+              <span class="px-2.5 py-1 rounded bg-white text-amber-900 border border-amber-200 font-medium">BEDK "Kişisel Veri" Reddi</span>
+              <span class="px-2.5 py-1 rounded bg-white text-amber-900 border border-amber-200 font-medium">İmamoğlu 2025–2026 Asimetrisi</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-6 pt-6 border-t border-stone-200">
+          <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
+            <div class="text-xs text-slate-500 font-medium">İncelenen Zaman Aralığı</div>
+            <div class="text-xl sm:text-2xl font-bold text-[#1E3A5F] mt-1">1974–2026</div>
+            <div class="text-xs text-slate-600 mt-0.5">52 yıllık kurumsal ve hukuki seyir</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
+            <div class="text-xs text-slate-500 font-medium">YSK Oybirliği Ret Kararları</div>
+            <div class="text-xl sm:text-2xl font-bold text-[#1E3A5F] mt-1">2014–2023</div>
+            <div class="text-xs text-slate-600 mt-0.5">298 s.K. m. 112 şekli inceleme</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
+            <div class="text-xs text-slate-500 font-medium">Kanıt ve Hipotez</div>
+            <div class="text-xl sm:text-2xl font-bold text-[#1E3A5F] mt-1">10 Kanıt / 4 Hipotez</div>
+            <div class="text-xs text-slate-600 mt-0.5">Çapraz doğrulama ve çürütme</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
+            <div class="text-xs text-slate-500 font-medium">2026 Simetri Eşiği</div>
+            <div class="text-xl sm:text-2xl font-bold text-red-800 mt-1">İÜ &amp; VUB</div>
+            <div class="text-xs text-slate-600 mt-0.5">31 yıl sonra iptal &amp; 19 soruluk istinabe</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="whatsapp-kart" class="scroll-mt-24">
+      <div class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-7 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-5">
+          <div>
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">📲 WhatsApp Durum &amp; Paylaşım Stüdyosu</span>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900 mt-1.5">9:16 WhatsApp Durum Kartı Oluşturucu (1080×1920 PNG)</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">Doğrulanmış arşiv ve mevzuat bulgularıyla tek tıkla 1080×1920 dikey PNG kartı indirin, metni kopyalayın veya WhatsApp'ta paylaşın.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-preset="ozet" class="wa-preset-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#1E3A5F] text-white transition">1. İki Hukuki Düzlem</button>
+            <button type="button" data-preset="arsiv" class="wa-preset-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-100 text-slate-700 hover:bg-stone-200 transition">2. Arşiv &amp; Usul</button>
+            <button type="button" data-preset="simetri" class="wa-preset-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-100 text-slate-700 hover:bg-stone-200 transition">3. Kurumsal Simetri</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+          <div class="md:col-span-4 flex flex-col items-center">
+            <div class="wa-card-preview-wrap">
+              <canvas id="waStatusCanvas" width="1080" height="1920" aria-label="WhatsApp 9:16 Durum Kartı Önizleme"></canvas>
+            </div>
+            <span class="text-[11px] text-slate-500 mt-2">Canlı Önizleme · 1080×1920 px (9:16)</span>
+          </div>
+
+          <div class="md:col-span-8 flex flex-col gap-4">
+            <div class="bg-stone-50 border border-stone-200 rounded-xl p-4">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Paylaşım Metni Önizleme</span>
+                <span id="waPresetBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded bg-blue-50 text-[#1E3A5F] border border-blue-200">İki Hukuki Düzlem</span>
+              </div>
+              <pre id="waShareTextPreview" class="text-xs sm:text-sm text-slate-700 whitespace-pre-wrap font-sans leading-relaxed"></pre>
+            </div>
+
+            <div class="flex flex-wrap gap-2.5">
+              <button id="waDownloadBtn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition">
+                ⬇️ 9:16 PNG Kartı İndir
+              </button>
+              <button id="waCopyBtn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#1E3A5F] hover:bg-slate-800 text-white shadow-sm transition">
+                📋 WhatsApp Metnini Kopyala
+              </button>
+              <a id="waDirectShareLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-stone-100 hover:bg-stone-200 text-slate-900 border border-stone-300 transition">
+                💬 WhatsApp'ta Aç
+              </a>
+              <a href="/special/docs/erdogan-diploma-tartismasi-hukuki-analizi.docx" download class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 transition">
+                📄 Tam Raporu İndir (DOCX)
+              </a>
+            </div>
+            <p id="waActionStatus" class="text-xs font-medium text-emerald-700 min-h-[18px]" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="kronoloji" class="scroll-mt-24 space-y-6">
+      <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm">
+        <div class="max-w-4xl mb-6">
+          <p class="text-xs font-semibold uppercase tracking-widest text-[#1E3A5F] mb-1">Bölüm 1 • Tarihsel ve Kurumsal Gelişim</p>
+          <h2 class="text-2xl font-bold text-slate-900 mb-3">1974–2026 Kronolojisi ve Kurumsal Dönüşüm Akışı</h2>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+            Bu bölüm, Erdoğan'ın yükseköğrenim kaydından Aralık 2026'daki kurumsal simetri soruşturmalarına uzanan temel olguları kronolojik olarak sunmaktadır. Aşağıdaki dönem filtrelerini kullanarak eğitim/KHK dönüşümünü, 1991–2011 belge düzenlemelerini, YSK/yargı kararlarını ve 2025–2026 gelişmelerini ayrı ayrı inceleyebilirsiniz.
+          </p>
+        </div>
+
+        <div class="bg-stone-50 rounded-xl border border-stone-200 p-5 mb-6">
+          <h3 class="text-sm font-bold text-slate-800 uppercase tracking-wide mb-3">Yasal Kurum Dönüşümü Şeması (1959–1983)</h3>
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-3 items-stretch">
+            <div class="bg-white rounded-lg border border-stone-200 p-3.5 flex flex-col justify-between">
+              <div>
+                <span class="text-xs font-bold text-[#1E3A5F] bg-blue-50 px-2 py-0.5 rounded">1959 &amp; 1971 Mevzuatı</span>
+                <h4 class="font-bold text-sm text-slate-900 mt-2">7334 s.K. &amp; 1472 s.K.</h4>
+                <p class="text-xs text-slate-600 mt-1">Yüksek Ticaret Mektepleri 4 yıllık İTİA'lara dönüştürüldü; 1971'de özel yüksekokullar devletleştirilerek akademilere bağlandı.</p>
+              </div>
+              <div class="text-[11px] font-semibold text-emerald-800 mt-3 pt-2 border-t border-stone-100">Statü: 4 Yıllık Yükseköğretim</div>
+            </div>
+
+            <div class="bg-white rounded-lg border border-stone-200 p-3.5 flex flex-col justify-between">
+              <div>
+                <span class="text-xs font-bold text-[#1E3A5F] bg-blue-50 px-2 py-0.5 rounded">25 Eylül 1974</span>
+                <h4 class="font-bold text-sm text-slate-900 mt-2">Aksaray İTİYO Kaydı</h4>
+                <p class="text-xs text-slate-600 mt-1">1974 ÜSS yerleştirme sonucuyla İstanbul İİTİA'ya bağlı 4 yıllık Aksaray İTİYO'ya <strong>2443</strong> öğrenci numarasıyla kesin kayıt.</p>
+              </div>
+              <div class="text-[11px] font-semibold text-slate-700 mt-3 pt-2 border-t border-stone-100">Bağlı Kurum: İstanbul İİTİA</div>
+            </div>
+
+            <div class="bg-white rounded-lg border border-stone-200 p-3.5 flex flex-col justify-between">
+              <div>
+                <span class="text-xs font-bold text-[#1E3A5F] bg-blue-50 px-2 py-0.5 rounded">1979–Şubat 1981</span>
+                <h4 class="font-bold text-sm text-slate-900 mt-2">Ticari Bilimler Fakültesi</h4>
+                <p class="text-xs text-slate-600 mt-1">Aksaray ve Beyazıt yüksekokulları birleştirilerek 4 yıllık Ticari Bilimler Fakültesi oldu. 03.04.1981'de geçici mezuniyet belgesi verildi.</p>
+              </div>
+              <div class="text-[11px] font-semibold text-slate-700 mt-3 pt-2 border-t border-stone-100">Dekan: Doç. Dr. Sinan Artan</div>
+            </div>
+
+            <div class="bg-white rounded-lg border border-amber-300 p-3.5 flex flex-col justify-between">
+              <div>
+                <span class="text-xs font-bold text-amber-900 bg-amber-100 px-2 py-0.5 rounded">20.07.1982 &amp; 01.11.1991</span>
+                <h4 class="font-bold text-sm text-slate-900 mt-2">41 s. KHK &amp; Marmara İİBF</h4>
+                <p class="text-xs text-slate-600 mt-1">41 s. KHK ve 2809 s.K. m. 14 ile 4 fakülte birleşerek Marmara Üniv. İİBF kuruldu. 1991 diploması İİBF İşletme Bölümü adıyla basıldı.</p>
+              </div>
+              <div class="text-[11px] font-semibold text-amber-800 mt-3 pt-2 border-t border-amber-100">İmzalar: O. Oğuz &amp; Ö. F. Batırel</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div class="flex flex-wrap gap-2" id="timelineFilters">
+            <button data-era="all" class="tab-btn active px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-stone-200 transition">Tümü (16 Olay)</button>
+            <button data-era="egitim" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-stone-100 text-slate-700 hover:bg-stone-200 transition">1974–1983 Eğitim &amp; Askerlik</button>
+            <button data-era="belge" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-stone-100 text-slate-700 hover:bg-stone-200 transition">1991–2014 Diploma &amp; Noter</button>
+            <button data-era="ysk" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-stone-100 text-slate-700 hover:bg-stone-200 transition">2014–2025 YSK, BEDK &amp; Yargı</button>
+            <button data-era="simetri" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-stone-100 text-slate-700 hover:bg-stone-200 transition">2025–2026 İmamoğlu Simetri Testi</button>
+          </div>
+          <span id="timelineCount" class="text-xs font-medium text-slate-500">16 kayıt gösteriliyor</span>
+        </div>
+
+        <div id="timelineContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
+    <section id="denetim" class="scroll-mt-24 space-y-6">
+      <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm">
+        <div class="max-w-4xl mb-6">
+          <p class="text-xs font-semibold uppercase tracking-widest text-[#1E3A5F] mb-1">Bölüm 2 • Çapraz Belge ve Mevzuat İncelemesi</p>
+          <h2 class="text-2xl font-bold text-slate-900 mb-3">Dört Ana Teknik Denetim Başlığı: İtiraz, Resmi Yanıt ve Arşiv Durumu</h2>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+            Tartışmanın teknik çekirdeğini oluşturan dört uyuşmazlık başlığını aşağıdan seçerek hukukçu/muhalefet itirazlarını, Rektörlük/YSK/İletişim Başkanlığı yanıtlarını ve birincil mevzuat ile arşiv doğrulama durumunu üç sütunlu karşılaştırma panelinde inceleyebilirsiniz.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6" id="auditSelector">
+          <button data-pillar="okul" class="tab-btn active text-left p-4 rounded-xl border border-stone-200 transition">
+            <div class="text-xs font-semibold opacity-80">Başlık 2.1</div>
+            <div class="font-bold text-sm mt-1">Okul Adı, Bölüm ve Duplikata Uyumsuzluğu</div>
+          </button>
+          <button data-pillar="statu" class="tab-btn text-left p-4 rounded-xl border border-stone-200 bg-stone-50 text-slate-800 hover:bg-stone-100 transition">
+            <div class="text-xs font-semibold text-slate-500">Başlık 2.2</div>
+            <div class="font-bold text-sm mt-1">3 Yıllık vs. 4 Yıllık Statü ve Anayasa m. 101</div>
+          </button>
+          <button data-pillar="noter" class="tab-btn text-left p-4 rounded-xl border border-stone-200 bg-stone-50 text-slate-800 hover:bg-stone-100 transition">
+            <div class="text-xs font-semibold text-slate-500">Başlık 2.3</div>
+            <div class="font-bold text-sm mt-1">Noter Onaylı Suret (İstanbul 15. Noteri)</div>
+          </button>
+          <button data-pillar="soyadi" class="tab-btn text-left p-4 rounded-xl border border-stone-200 bg-stone-50 text-slate-800 hover:bg-stone-100 transition">
+            <div class="text-xs font-semibold text-slate-500">Başlık 2.4</div>
+            <div class="font-bold text-sm mt-1">Defterde "Çift Soyadı" (4248 s.K.) İddiası</div>
+          </button>
+        </div>
+
+        <div id="auditWorkbench" class="fade-in"></div>
+      </div>
+    </section>
+
+    <section id="simetri" class="scroll-mt-24 space-y-6">
+      <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm">
+        <div class="max-w-4xl mb-6">
+          <p class="text-xs font-semibold uppercase tracking-widest text-[#1E3A5F] mb-1">Bölüm 3 • Karşılaştırmalı İdare ve Seçim Hukuku</p>
+          <h2 class="text-2xl font-bold text-slate-900 mb-3">Kurumsal Simetri Testi: Erdoğan Diploması vs. İmamoğlu İÜ ve VUB Diplomaları</h2>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+            2014–2023 döneminde Erdoğan'ın diploması için uygulanan <em>"şekli inceleme ve kazanılmış hak koruması"</em> standardı, 2025–2026 döneminde İBB Başkanı Ekrem İmamoğlu'nun 1994 tarihli İstanbul Üniversitesi (İÜ) diplomasının 31 yıl sonra iptal edilip Danıştay 8. Dairesi'nce onanması (22 Ekim 2026) ve 2 Temmuz 2026 tarihli Brüksel Özgür Üniversitesi (VUB) diplomasına yönelik 19 soruluk adli istinabe soruşturmasıyla keskin bir asimetri ortaya çıkarmıştır.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center mb-8">
+          <div class="lg:col-span-6 bg-stone-50 rounded-xl border border-stone-200 p-5">
+            <h3 class="text-base font-bold text-slate-900 mb-1">Kurumsal Uygulama Standartları Karşılaştırma Grafiği</h3>
+            <p class="text-xs text-slate-600 mb-4">
+              Raporun dört temel hukuki kriteri üzerinden (1–10 ölçeğinde niteliksel yoğunluk endeksi) iki dosyanın kurumsal muamele farkı gösterilmektedir.
+            </p>
+            <div class="chart-container">
+              <canvas id="symmetryChart"></canvas>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 space-y-3">
+            <div class="p-4 rounded-xl border border-stone-200 bg-white">
+              <div class="flex items-center justify-between mb-1">
+                <h4 class="font-bold text-sm text-[#1E3A5F]">1. Denetim Yoğunluğu: Şekli Karine vs. Geriye Yürüyen Cezaî Denetim</h4>
+                <span class="text-xs font-semibold px-2 py-0.5 rounded bg-red-50 text-red-800 border border-red-200">Yüksek Asimetri</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                YSK 2023/315 kararında noter suretini mutlak karine sayıp resen araştırmayı reddederken; İmamoğlu dosyasında başsavcılık yazılarından 3 hafta sonra 18 Mart 2025'te İÜ diploması iptal edilmiş, VUB diploması tercüme edilir edilmez 3 Aralık 2026'da Belçika'ya 19 soruluk adli istinabe gönderilmiştir.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl border border-stone-200 bg-white">
+              <div class="flex items-center justify-between mb-1">
+                <h4 class="font-bold text-sm text-[#1E3A5F]">2. Hukuki Güvenlik ve "Açık Hata" İstisnası</h4>
+                <span class="text-xs font-semibold px-2 py-0.5 rounded bg-red-50 text-red-800 border border-red-200">İçtihat Kırılması</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                İÜ yönetimi 2020 ve Ekim 2024'te <em>"1990 yatay geçişinde mevzuata aykırılık yok"</em> demişken Mart 2025'te 31 yıllık diplomayı geri almış; Danıştay 8. Dairesi (E. 2026/3632) 3 kişilik kontenjana 48 kişi alınmasını "açık hata" sayarak onamıştır. Prof. Dr. Metin Günday bu kararı idari istikrar ilkesine aykırı bulmuştur.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl border border-stone-200 bg-white">
+              <div class="flex items-center justify-between mb-1">
+                <h4 class="font-bold text-sm text-[#1E3A5F]">3. Yetki Paralelliği ve Doğal Hâkim Güvencesi</h4>
+                <span class="text-xs font-semibold px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200">Usul Tartışması</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Yatay geçişi onaylayan İşletme Fakültesi yerine İÜ Yönetim Kurulu'nun iptal kararı alması; ayrıca İstanbul 5. İdare Mahkemesi heyetinin belge talebinden hemen sonra Haziran 2025'te HSK tarafından değiştirilmesi adil yargılanma eleştirilerine yol açmıştır.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl border border-stone-200 bg-white">
+              <div class="flex items-center justify-between mb-1">
+                <h4 class="font-bold text-sm text-[#1E3A5F]">4. YÖK Denklik Şartı vs. YSK 2023/315 Emsali</h4>
+                <span class="text-xs font-semibold px-2 py-0.5 rounded bg-blue-50 text-blue-900 border border-blue-200">2026–2028 Kilit Sorun</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Prof. Dr. Metin Günday VUB diploması için YÖK Denklik Kurulu'nun %70 yurt dışında bulunma şartını vurgularken; Doç. Dr. Tolga Şirin YSK'nın 2023/315 kararındaki <em>"noter sureti yeterlidir"</em> içtihadının eşit uygulanması gerektiğini belirtmektedir.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-stone-200">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-stone-100 text-slate-800 border-b border-stone-200">
+                <th class="p-3.5 font-bold w-1/5">Karşılaştırma Boyutu</th>
+                <th class="p-3.5 font-bold w-2/5 bg-blue-50/60">Recep Tayyip Erdoğan Dosyası (2014–2026)</th>
+                <th class="p-3.5 font-bold w-2/5 bg-amber-50/60">Ekrem İmamoğlu Dosyası (İÜ 1994 &amp; VUB 2026)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-stone-200 bg-white">
+              <tr>
+                <td class="p-3.5 font-semibold text-slate-900">Üniversite Yönetimi Tavrı</td>
+                <td class="p-3.5 text-slate-700">Marmara Üniv. belgeleri savundu; transkript ve fiziki kütüğü BEDK "kişisel veri" kalkanıyla gizli tuttu.</td>
+                <td class="p-3.5 text-slate-700">İÜ 2020 ve Ekim 2024'te "usulsüzlük yok" dedikten sonra 18.03.2025'te 31 yıllık diplomayı iptal edip veri tabanından sildi.</td>
+              </tr>
+              <tr>
+                <td class="p-3.5 font-semibold text-slate-900">Savcılık ve Ceza Yargısı</td>
+                <td class="p-3.5 text-slate-700">Ankara C. Başsavcılığı takipsizlik (KYOK) verdi (hatta okul adını "İstanbul Üniv." yazdı); ifade özgürlüğü bozma kararları çıktı.</td>
+                <td class="p-3.5 text-slate-700">İstanbul C. Başsavcılığı "resmi belgede sahtecilik" davası açtı; Ankara C. Başsavcılığı VUB diploması için Belçika'ya 19 soruluk istinabe yazdı.</td>
+              </tr>
+              <tr>
+                <td class="p-3.5 font-semibold text-slate-900">Noterlik İşlemi Denetimi</td>
+                <td class="p-3.5 text-slate-700">İstanbul 15. Noterliği sureti geçerli sayıldı; katibi soruşturmayan notere TNB tarafından yalnızca uyarma cezası verildi.</td>
+                <td class="p-3.5 text-slate-700">25.11.2026'da VUB diplomasını tercüme/tasdik eden noter, tercüman ve danışman derhal şüpheli/bilgi sahibi olarak ifadeye çağrıldı.</td>
+              </tr>
+              <tr>
+                <td class="p-3.5 font-semibold text-slate-900">Uluslararası Akademik Etki</td>
+                <td class="p-3.5 text-slate-700">Uluslararası akreditasyon kuruluşlarının doğrudan incelemesine konu olmadı.</td>
+                <td class="p-3.5 text-slate-700">Avrupa akreditasyon kurumu AQAS Mart 2026'da İÜ hakkında resmi inceleme başlattı; AACSB akreditasyonu risk altına girdi.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="ach" class="scroll-mt-24 space-y-6">
+      <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm">
+        <div class="max-w-4xl mb-6">
+          <p class="text-xs font-semibold uppercase tracking-widest text-[#1E3A5F] mb-1">Bölüm 4 • Yapılandırılmış İstihbarat ve Adli Belge Metodolojisi</p>
+          <h2 class="text-2xl font-bold text-slate-900 mb-3">Rakip Hipotezler Analizi Çürütme Matrisi</h2>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+            Yapay olasılık yüzdeleri kullanılmaksızın, dört rakip hipotez (<strong>H1–H4</strong>) on birincil kanıt kalemine (<strong>K1–K10</strong>) karşı tanılayıcı güçleri bakımından sınanmıştır. Grafik üzerinden hipotezlerin kanıt dağılımını görebilir, aşağıdaki filtrelerle belirli bir hipoteze veya kanıt türüne odaklanabilirsiniz.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center mb-6">
+          <div class="lg:col-span-6 bg-stone-50 rounded-xl border border-stone-200 p-5">
+            <h3 class="text-base font-bold text-slate-900 mb-1">Hipotezlerin Birincil Kanıtlarla Uyum ve Çelişki Dağılımı</h3>
+            <p class="text-xs text-slate-600 mb-4">
+              Rakip Hipotezler metodolojisinde belirleyici olan <strong>"Çelişir"</strong> sayısının azlığı ve kanıtların tanılayıcı ayrıştırma gücüdür.
+            </p>
+            <div class="chart-container">
+              <canvas id="achChart"></canvas>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="p-4 rounded-xl border border-stone-200 bg-stone-50">
+              <span class="text-xs font-bold px-2 py-0.5 rounded bg-[#1E3A5F] text-white">H1 Hipotezi</span>
+              <h4 class="font-bold text-sm text-slate-900 mt-2">İdari Geçiş ve Şekli Farklılık</h4>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                1981 mezuniyeti gerçektir; 1982 KHK devri ve 1991/2011 belgeleri geçiş karmaşasından doğan şekli farklılıklardır. <em>(K1–K4 destekler, K5 ve K7 açıklama gerektirir.)</em>
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl border border-amber-200 bg-amber-50/60">
+              <span class="text-xs font-bold px-2 py-0.5 rounded bg-amber-800 text-white">H2 Hipotezi (İkili Sonuç)</span>
+              <h4 class="font-bold text-sm text-slate-900 mt-2">Statü Yetersizliği VEYA Usul/Arşiv Çelişkisi</h4>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                "Okul 3 yıllıktı" alt iddiası K1–K3 ile <strong>çürütülürken</strong>; "kütük ve belgede giderilemeyen usul/arşiv çelişkileri var" alt iddiası K5–K8 ile <strong>güçlü biçimde desteklenir</strong>.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl border border-emerald-200 bg-emerald-50/60">
+              <span class="text-xs font-bold px-2 py-0.5 rounded bg-emerald-800 text-white">H3 Hipotezi</span>
+              <h4 class="font-bold text-sm text-slate-900 mt-2">Kurumsal Kapalılık ve Meşruiyet Aşınması</h4>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                YSK'nın şekli tutumu, BEDK'nin "kişisel veri" engeli ve transkript/kütük kapalılığı tartışmayı 12 yıl boyunca kronikleştirmiştir. <em>(6 kanıt destekler, 0 çelişir.)</em>
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl border border-blue-200 bg-blue-50/60">
+              <span class="text-xs font-bold px-2 py-0.5 rounded bg-blue-900 text-white">H4 Hipotezi</span>
+              <h4 class="font-bold text-sm text-slate-900 mt-2">Karşılıklı Siyasi İşlevselleştirme</h4>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                Özellikle 2025–2026 İmamoğlu süreciyle birlikte diploma başlığı her iki blokça seçmen mobilizasyonu ve meşruiyet aracı olarak kullanılmıştır. <em>(0 çelişir.)</em>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 mb-4" id="achFilters">
+          <span class="text-xs font-semibold text-slate-600 mr-1">Matris Filtresi:</span>
+          <button data-ach="all" class="tab-btn active px-3 py-1.5 rounded-lg text-xs font-medium border border-stone-200 transition">Tüm Kanıtlar (K1–K10)</button>
+          <button data-ach="h1-support" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-stone-100 text-slate-700 hover:bg-stone-200 transition">H1'i Destekleyenler</button>
+          <button data-ach="h2-support" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-stone-100 text-slate-700 hover:bg-stone-200 transition">H2 Usul Çelişkisini Destekleyenler</button>
+          <button data-ach="h2-refute" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-stone-100 text-slate-700 hover:bg-stone-200 transition">H2 "3 Yıllık Okul" İddiasını Çürütenler</button>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-stone-200">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-stone-100 text-slate-800 border-b border-stone-200">
+                <th class="p-3 font-bold">Birincil Kanıt / Olgu</th>
+                <th class="p-3 font-bold text-center">H1 (İdari Geçiş)</th>
+                <th class="p-3 font-bold text-center">H2 (Statü / Usul)</th>
+                <th class="p-3 font-bold text-center">H3 (Kurumsal Kapalılık)</th>
+                <th class="p-3 font-bold text-center">H4 (Siyasi Araç)</th>
+              </tr>
+            </thead>
+            <tbody id="achTableBody" class="divide-y divide-stone-200 bg-white"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="lamp" class="scroll-mt-24 space-y-6">
+      <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm">
+        <div class="max-w-4xl mb-6">
+          <p class="text-xs font-semibold uppercase tracking-widest text-[#1E3A5F] mb-1">Bölüm 5 • Stratejik Öngörü ve Alternatif Gerçeklikler</p>
+          <h2 class="text-2xl font-bold text-slate-900 mb-3">LAMP Senaryo Analizi (2026–2028) ve Karşı-Olgusal Testler</h2>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+            Aralık 2026 itibarıyla 2028 (veya olası erken) cumhurbaşkanlığı seçimi döngüsüne girilirken kilit kurumsal aktörlerin olası hareket tarzları dört odak senaryoda modellenmiştir. Aşağıdan senaryoları seçerek iç hukuk sonuçlarını ve uluslararası gözlemci (AGİT/ODIHR, Venedik Komisyonu, AQAS/AACSB) etkilerini inceleyebilir, alt sekmeden ise iki karşı-olgusal testi değerlendirebilirsiniz.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6" id="scenarioSelector">
+          <button data-sc="S1" class="scenario-btn active text-left p-4 rounded-xl border-2 border-stone-200 transition">
+            <span class="text-xs font-bold text-red-800 bg-red-50 px-2 py-0.5 rounded">Senaryo 1</span>
+            <h3 class="font-bold text-sm text-slate-900 mt-2">Asimetrik Kurumsal Kilitlenme</h3>
+            <p class="text-xs text-slate-500 mt-1">Seçici YÖK denklik bariyeri ve VUB istinabe ablukası</p>
+          </button>
+          <button data-sc="S2" class="scenario-btn text-left p-4 rounded-xl border-2 border-stone-200 bg-white hover:bg-stone-50 transition">
+            <span class="text-xs font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded">Senaryo 2</span>
+            <h3 class="font-bold text-sm text-slate-900 mt-2">Yargısal Simetri ve İçtihat Tutarlılığı</h3>
+            <p class="text-xs text-slate-500 mt-1">AYM hak ihlali veya YSK 2023/315 eşit uygulaması</p>
+          </button>
+          <button data-sc="S3" class="scenario-btn text-left p-4 rounded-xl border-2 border-stone-200 bg-white hover:bg-stone-50 transition">
+            <span class="text-xs font-bold text-blue-800 bg-blue-50 px-2 py-0.5 rounded">Senaryo 3</span>
+            <h3 class="font-bold text-sm text-slate-900 mt-2">Anayasa m. 101 Reformu</h3>
+            <p class="text-xs text-slate-500 mt-1">"Yükseköğrenim yapmış" şartının kaldırılması</p>
+          </button>
+          <button data-sc="S4" class="scenario-btn text-left p-4 rounded-xl border-2 border-stone-200 bg-white hover:bg-stone-50 transition">
+            <span class="text-xs font-bold text-amber-800 bg-amber-50 px-2 py-0.5 rounded">Senaryo 4</span>
+            <h3 class="font-bold text-sm text-slate-900 mt-2">Uluslararası Akademik İzolasyon</h3>
+            <p class="text-xs text-slate-500 mt-1">Belçika'nın istinabe reddi ve AQAS/AACSB askısı</p>
+          </button>
+        </div>
+
+        <div id="scenarioDetail" class="fade-in mb-8"></div>
+
+        <div class="border-t border-stone-200 pt-6">
+          <h3 class="text-lg font-bold text-slate-900 mb-3">Karşı-Olgusal (Counterfactual) Hukuk ve Arşiv Testleri</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="rounded-xl border border-stone-200 bg-stone-50 p-5">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded bg-[#1E3A5F] text-white text-xs font-bold">Test (A)</span>
+                <h4 class="font-bold text-sm sm:text-base text-slate-900">2014'te 100 Emsal Diploma ve Fiziki Kütük Açılsaydı?</h4>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed mb-3">
+                Nisan–Temmuz 2014'te mezun sorgulama sisteminin kapatılması yerine bağımsız bir heyete 1974–1981 öğrenci kütüğü, transkripti, Şubat 1981 Ticari Bilimler mezunu olup 1990–1992 arasında diploma alan <strong>100 emsal mezunun</strong> anonim diplomaları ve 1991 ıslak imzalı asıl açılsaydı:
+              </p>
+              <ul class="text-xs text-slate-600 space-y-1.5 list-disc pl-4">
+                <li><strong>Örtüşme Halinde:</strong> Emsal diplomalarda da "Marmara Üniv. İİBF İşletme" yazdığı ve çift soyadlarının sonradan MERNİS güncellemesi olduğu kanıtlanır, 12 yıllık tartışma 2014 yazında kapanırdı.</li>
+                <li><strong>Çelişki Halinde:</strong> Emsallerde Kadir Sev örneğindeki gibi eski akademi adı yazıyor veya fiziki kütük bulunamıyorsa YSK 6271 s.K. uyarınca maddi tespit yapar ve iktidar 2007 modeline benzer alternatif aday stratejisine yönelirdi.</li>
+              </ul>
+            </div>
+
+            <div class="rounded-xl border border-stone-200 bg-stone-50 p-5">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded bg-[#1E3A5F] text-white text-xs font-bold">Test (B)</span>
+                <h4 class="font-bold text-sm sm:text-base text-slate-900">Anayasa m. 101 ve YSK Denetimi Kanunla Standardize Edilseydi?</h4>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed mb-3">
+                6271 sayılı Cumhurbaşkanı Seçimi Kanunu ve 2547 sayılı Yükseköğretim Kanunu'na üç açık norm eklenseydi kurumsal simetri krizi doğmadan önlenirdi:
+              </p>
+              <ul class="text-xs text-slate-600 space-y-1.5 list-disc pl-4">
+                <li><strong>Norm 1:</strong> Önlisans/lisans kapsamı ve yabancı diplomalarda YÖK denklik koşulunun adaylık öncesi aranıp aranmayacağının açık tanımı.</li>
+                <li><strong>Norm 2:</strong> YSK'nın noter suretiyle yetinmeyip ilgili üniversite senatosundan ıslak imzalı kütük ve transkript teyidini resen getirtip kamuya açıklaması.</li>
+                <li><strong>Norm 3:</strong> Kesinleşmiş ceza mahkemesiyle sabit hile/sahtecilik olmadıkça mezuniyet işlemlerinin 5 yıllık hak düşürücü süreden sonra "açık hata" gerekçesiyle geri alınamaması.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="bilanco" class="scroll-mt-24 space-y-6">
+      <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm">
+        <div class="max-w-4xl mb-6">
+          <p class="text-xs font-semibold uppercase tracking-widest text-[#1E3A5F] mb-1">Bölüm 6 • Kurumsal Güven ve Nihai Kayıt Bilançosu</p>
+          <h2 class="text-2xl font-bold text-slate-900 mb-3">Doğrulanmış Birincil Olgular vs. Kamuya Açık Kaydı Bulunmayan Noktalar</h2>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+            Aralık 2026 itibarıyla birincil mevzuat, YSK/yargı kararları ve resmi arşiv paylaşımlarıyla doğrulanan olgular ile hâlâ kamuya açık birincil resmi kaydı bulunmayan (<strong>"KAMUYA AÇIK RESMİ KAYIT YOK / DOĞRULANAMADI"</strong>) hususlar aşağıda beş kategoride ayrıştırılmıştır.
+          </p>
+        </div>
+
+        <div class="mb-4">
+          <input type="text" id="balanceSearch" placeholder="Bilanço içinde ara (örn: Eyüp Lisesi, transkript, çift soyadı, 1113, YÖK, AQAS)..." class="w-full sm:max-w-md px-4 py-2 rounded-lg border border-stone-300 text-sm focus:outline-none focus:border-[#1E3A5F]">
+        </div>
+
+        <div id="balanceSheetContainer" class="space-y-4"></div>
+
+        <div class="mt-8 p-5 rounded-xl bg-slate-900 text-slate-100">
+          <h3 class="text-base sm:text-lg font-bold text-white mb-2">Kurumsal ve Toplumsal Güven Bilançosu Özeti</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            On iki yıllık süreç üç temel kamusal sütunda aşınma üretmiştir: (1) Cumhurbaşkanının arşiv kayıtlarının "kişisel veri" kalkanıyla kapatılırken seçilmiş İBB Başkanı'nın 31 yıllık diplomasının üç haftada iptal edilip e-Devlet'ten silinmesi <strong>resmi belge ve kazanılmış hak güvencesini</strong>; (2) Rektörlüklerin siyasi takvimlere paralel tutum değişiklikleri AQAS ve AACSB incelemelerinde görüldüğü üzere <strong>üniversite özerkliği ve uluslararası akademik itibarı</strong>; (3) Kararları kesin olan YSK'nın maddi gerçeklik yerine noter sureti şekilciliğini benimsemesi ise <strong>seçim adaletine duyulan güveni</strong> zayıflatmıştır.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-stone-200 bg-white py-6 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <div>Kaynak Rapor: Recep Tayyip Erdoğan'ın Yükseköğrenim Diploması Tartışması (1974–2026) Hukuk ve Arşiv Analizi</div>
+      <div>Veri Standardı: Sentetik tahmin içermez; doğrulanamayan kayıtlar açıkça işaretlenmiştir.</div>
+    </div>
+  </footer>
+
+  <script>
+    const timelineData = [
+      {
+        era: 'egitim',
+        date: '1973 – 25 Eylül 1974',
+        title: 'Lise Mezuniyeti, ÜSS ve Aksaray İTİYO Kesin Kaydı',
+        actor: 'İstanbul İİTİA / Eyüp Lisesi',
+        summary: '1973 İstanbul İmam Hatip Lisesi mezuniyeti sonrası Eyüp Lisesi fark dersleri (fark transkripti kamuya açık değil). 1974 ÜSS ile 4 yıllık Aksaray İTİYO\'ya 2443 numarayla kesin kayıt (25.09.1974).',
+        status: 'mixed'
+      },
+      {
+        era: 'egitim',
+        date: '1979 – 3 Nisan 1981',
+        title: 'Ticari Bilimler Fakültesi Dönüşümü ve Geçici Mezuniyet',
+        actor: 'Dekan Doç. Dr. Sinan Artan',
+        summary: 'Aksaray ve Beyazıt yüksekokulları birleşerek 4 yıllık Ticari Bilimler Fakültesi oldu. Şubat 1981 mezuniyeti üzerine 03.04.1981 tarihli geçici mezuniyet belgesi (No: 440-677/678) ve Rize Askerlik Şubesi yazısı düzenlendi.',
+        status: 'verified'
+      },
+      {
+        era: 'egitim',
+        date: 'Mart 1982 – 1983',
+        title: 'Tuzla/Hasdal Yedek Subaylık ve 1983 Yüksek Ticaretliler Yıllığı',
+        actor: 'MSB / İstanbul Yüksek Ticaretliler',
+        summary: '1076 sayılı Kanun m. 3 (en az 4 yıllık yükseköğretim şartı) uyarınca Tuzla Piyade Okulu ve Hasdal 77. Piyade Alayı\'nda yedek subaylık hizmeti. 1983 yıllığı s. 328\'de mezun kaydı yer aldı.',
+        status: 'verified'
+      },
+      {
+        era: 'egitim',
+        date: '20 Temmuz 1982 & 28 Mart 1983',
+        title: '41 Sayılı KHK ve 2809 Sayılı Kanun ile Marmara Üniversitesi Kuruluşu',
+        actor: 'TBMM / YÖK Teşkilat Mevzuatı',
+        summary: '2547 s.K. Geçici m. 28 uyarınca çıkarılan 41 s. KHK ile İİTİA sona erdirilerek Marmara Üniversitesi kuruldu; 2809 s.K. m. 14 ile dört fakülte birleştirilerek İİBF oluşturuldu.',
+        status: 'verified'
+      },
+      {
+        era: 'belge',
+        date: '1 Kasım 1991',
+        title: 'Marmara Üniversitesi İİBF İşletme Bölümü Diploması Düzenlenmesi',
+        actor: 'Rektör O. Oğuz & Dekan Ö. F. Batırel',
+        summary: 'Geçici mezuniyet belgesinin iadesi üzerine 4694 kütük ve 8345 diploma numarasıyla "Marmara Üniversitesi İİBF İşletme Bölümü" lisans diploması verildi. 1991 aslı bağımsız adli incelemeye sunulmadı.',
+        status: 'mixed'
+      },
+      {
+        era: 'belge',
+        date: '22 Mayıs 1997 (4248 s.K.)',
+        title: 'Kadınlara Çift Soyadı Hakkı Tanıyan Medeni Kanun Değişikliği',
+        actor: 'TBMM / Resmî Gazete (22996)',
+        summary: 'Evli kadının kızlık soyadını eş soyadı önünde kullanması ilk kez 22.05.1997\'de yürürlüğe girdi. Mart 2023\'te paylaşılan 1991 defter sayfasında iki kadın mezunun çift soyadlı görünmesi arşiv tartışması yarattı.',
+        status: 'gap'
+      },
+      {
+        era: 'belge',
+        date: '1 Nisan 2011',
+        title: 'İmzasız İkinci Nüsha ("DUPLİKATA") Düzenlenmesi',
+        actor: 'Marmara Üniversitesi Rektörlüğü',
+        summary: '31.03.2011 tarihli başvuru üzerine ön yüzü imzasız duplikata düzenlendi. Nisan 2014\'te Rektör Zafer Gül bu görseli paylaştı; zayi ilanı ve 2013 öncesi yönerge yayımlanmadı.',
+        status: 'gap'
+      },
+      {
+        era: 'belge',
+        date: '27 Haziran 2014',
+        title: 'İstanbul 15. Noterliği Fotokopi Tasdiki (Yevmiye 1113 / 1103)',
+        actor: 'Katip Emine Seven / Noter Nejla Akgün',
+        summary: 'YSK adaylık dosyası için ıslak imzalı asıl yerine noter tasdikli fotokopi sunuldu. TNB Disiplin Kurulu 23.05.2019\'da katibi soruşturmayan Noter N. Akgün\'e uyarma cezası verdi.',
+        status: 'gap'
+      },
+      {
+        era: 'ysk',
+        date: 'Temmuz 2014 – Haziran 2016',
+        title: 'Mezun Sistemine Erişim Engeli, ÜNİVDER Raporu ve Savcılık KYOK Hatası',
+        actor: 'MÜ / ÜNİVDER / Ankara C. Başsavcılığı',
+        summary: '18.07.2014\'te mezun sorgulama sistemi kapatıldı. ÜNİVDER 1982 öncesi kurum adına vurgu yaptı. Ankara C. Başsavcılığı Temmuz 2016 KYOK kararında sehven "İstanbul Üniversitesi" yazdı.',
+        status: 'gap'
+      },
+      {
+        era: 'ysk',
+        date: '12 Mayıs 2018 & 26 Eylül 2019',
+        title: 'YSK 2018/472 Kararı ve AYM Bireysel Başvuru Reddi',
+        actor: 'YSK / Anayasa Mahkemesi (2015/7352)',
+        summary: 'YSK adaylık itirazlarını oybirliğiyle reddetti. AYM 26.09.2019\'da YSK kararlarının bireysel başvuruya konu olamayacağına hükmetti.',
+        status: 'verified'
+      },
+      {
+        era: 'ysk',
+        date: '2021 – Ocak 2024',
+        title: 'BEDK "Kişisel Veri" ve İdare Mahkemesi "Ehliyet Yokluğu" Kararları',
+        actor: 'BEDK / Ankara 7., 9. ve 14. İdare Mahkemeleri',
+        summary: 'HKP\'nin 4982 s.K. bilgi edinme talepleri BEDK tarafından "özel hayatın gizliliği", idare mahkemelerince "menfaat bağı yokluğu" gerekçesiyle reddedildi; dosya Ocak 2024\'te AYM\'ye taşındı.',
+        status: 'verified'
+      },
+      {
+        era: 'ysk',
+        date: '24–26 Mart 2023 & 30 Mart 2023',
+        title: 'Çoklu Arşiv Paylaşımı, "Sehven" Düzeltmesi ve YSK 2023/315 Kararı',
+        actor: 'İletişim Bşk. / MÜ / YSK',
+        summary: 'Arşiv belgeleri yayımlandı; MÜ ilk duyurudaki "687" numarasının "678" yerine sehven yazıldığını açıkladı. YSK 2023/315 kararıyla noter suretini geçerli sayıp itirazları reddetti.',
+        status: 'mixed'
+      },
+      {
+        era: 'ysk',
+        date: '3 Mart 2025 & 28 Mayıs 2025',
+        title: 'Yargıtay 4. CD ve AYM İfade Özgürlüğü Kararları',
+        actor: 'Yargıtay 4. CD (2025/3876) / AYM (2023/102741)',
+        summary: 'Yargıtay Ergün Poyraz\'a verilen hapis cezasını, AYM ise Eminağaoğlu\'na verilen adli para cezasını siyasi eleştiri sınırları içinde bularak bozdu/ihlal verdi. DMM kararların diplomanın yokluğunu tespit etmediğini açıkladı.',
+        status: 'verified'
+      },
+      {
+        era: 'simetri',
+        date: '18 Mart 2025 & 19 Mart 2025',
+        title: 'İmamoğlu\'nun 31 Yıllık İÜ Diplomasının İptali ve Gözaltı Süreci',
+        actor: 'İstanbul Üniversitesi Yönetim Kurulu / Başsavcılık',
+        summary: 'Başsavcılık yazılarından 3 hafta sonra 18.03.2025\'te İÜ 1994 lisans diplomasını "yokluk ve açık hata" ile iptal etti; ertesi gün İmamoğlu gözaltına alındı ve 23.03.2025\'te tutuklandı.',
+        status: 'verified'
+      },
+      {
+        era: 'simetri',
+        date: '2 Temmuz 2026 & 22 Ekim 2026',
+        title: 'Cezaevinden VUB Diploması ve Danıştay 8. Dairesi Onama Kararı',
+        actor: 'Brüksel Özgür Üniv. (VUB) / Danıştay 8. Dairesi',
+        summary: 'İmamoğlu 02.07.2026\'da Belçika VUB\'dan diploma aldı. Danıştay 8. Dairesi 22.10.2026\'da (E. 2026/3632, K. 2026/6205) İÜ diploma iptalini "açık hata" gerekçesiyle oybirliğiyle onadı.',
+        status: 'verified'
+      },
+      {
+        era: 'simetri',
+        date: '3 Aralık 2026',
+        title: 'VUB Diploması İçin Belçika\'ya 19 Soruluk Adli İstinabe Talebi',
+        actor: 'Ankara Cumhuriyet Başsavcılığı (6706 s.K.)',
+        summary: 'VUB diplomasının noter tercümesi sonrası başlatılan sahtecilik soruşturmasında noter/tercüman ifadeye çağrıldı ve Belçika makamlarına 144 AKTS muafiyeti ve sınavları sorgulayan 19 soruluk istinabe yazıldı.',
+        status: 'verified'
+      }
+    ];
+
+    const auditPillars = {
+      okul: {
+        title: '1. Okul Adı, Bölüm, İmza ve Duplikata Uyumsuzluğu',
+        badge: 'Kısmi Mevzuat Uyumu / Emsal ve Zayi Kaydı Eksik',
+        badgeClass: 'bg-amber-100 text-amber-900 border-amber-300',
+        claim: 'ÜNİVDER (08.06.2016) ve Ömer Faruk Eminağaoğlu, Şubat 1981 mezuniyetli diplomada 20.07.1982\'de kurulan Marmara Üniversitesi ile 1983\'te kanunlaşan İİBF İşletme Bölümü ("İşletmeci" unvanı) yazamayacağını savunmaktadır. Sayıştay denetçisi Kadir Sev\'in 1971 Ankara İTİA mezuniyeti için 1991\'de aldığı diplomada "Gazi Üniversitesi" değil eski kurum adı ("Ankara İTİA") yazmaktadır. Ayrıca geçici mezuniyet numaraları (687/678/677) çelişkilidir ve belgede fotoğraf yoktur.',
+        response: 'Marmara Üniversitesi Rektörlüğü, Şubat 1981\'de okulun Ticari Bilimler Fakültesi olduğunu, 01.11.1991\'de başvuru yapıldığında fakülte İİBF\'ye dönüştüğü için o günkü matbu diploma üzerine Rektör Prof. Dr. Orhan Oğuz ve Dekan Prof. Dr. Ömer Faruk Batırel imzasıyla belge verildiğini açıklamıştır. 2011 belgesi yönerge gereği ön yüzü imzasız duplikatadır; "687" sehven yazılmış olup 677 ve 678 iki ayrı nüshadır.',
+        legislation: '41 s. KHK ve 2809 s.K. m. 14 birleşmeyi; fakülte kayıtları Oğuz ve Batırel\'in 1991\'deki görevlerini doğrulamaktadır. Ancak 1981 Ticari Bilimler mezunu olup 1991\'de diploma alan diğer MÜ mezunlarının emsal diplomaları, 2011 duplikata zayi ilanı ve 2013 öncesi eski yönerge için KAMUYA AÇIK RESMİ KAYIT YOK / DOĞRULANAMADI.'
+      },
+      statu: {
+        title: '2. 3 Yıllık vs. 4 Yıllık Yüksekokul Statüsü ve Anayasa m. 101',
+        badge: 'Pozitif Hukuk Resmi Tezi Güçlü Biçimde Destekler',
+        badgeClass: 'bg-emerald-100 text-emerald-900 border-emerald-300',
+        claim: 'Prof. Dr. Yusuf Halaçoğlu, Prof. Dr. Süheyl Batum, Ömer Faruk Eminağaoğlu ve ÜNİVDER; Aksaray Yüksek Ticaret Okulu\'nun 3 yıllık olduğunu, Anayasa m. 101 için 4 yıllık lisans gerektiğini ve 1750 sayılı Kanun m. 54\'teki 6 yıllık azami öğrenim süresinin (1974–1980) Şubat 1981\'de aşıldığını ileri sürmüştür.',
+        response: 'Rektörlük, 1974\'te kaydolunan Aksaray İTİYO\'nun da mezun olunan Ticari Bilimler Fakültesi\'nin de 4 yıllık olduğunu bildirmiştir. YSK 2023/315 kararında hem diplomanın "dört yıl süreli" olduğunu tespit etmiş hem de Anayasa m. 101\'deki "yükseköğrenim yapmış" şartını 2547 s.K. m. 3\'teki ("en az dört yarı yılı kapsayan eğitim") tanıma bağlamıştır.',
+        legislation: '7334 s.K. (1959) ile İTİA\'ların süresi 4 yıla çıkarılmıştır; İTİA\'lar 1750 s.K.\'ya değil kendi özel kanununa tabidir. 1076 s.K. m. 3 uyarınca Mart 1982\'de Tuzla\'da yedek subaylık yapılması 4 yıllık mezuniyet karinesi oluşturur. Anayasa doktrininde de (Kemal Gözler) m. 101\'in "yükseköğrenim yapmış" ibaresi lafzen karşılanmaktadır.'
+      },
+      noter: {
+        title: '3. Noter Onaylı Suret ve Aslının İbrazı (İstanbul 15. Noterliği)',
+        badge: 'Disiplin Cezası Sabit / Asıl Belge İbrazı Doğrulanamadı',
+        badgeClass: 'bg-red-100 text-red-900 border-red-300',
+        claim: 'YSK\'ya 1991 aslının veya 2011 duplikatasının değil, 1995 suretinden üretilen 27.06.2014 tarihli İstanbul 15. Noterliği fotokopisinin verildiği (1512 s.K. m. 94\'ün dolanıldığı) savunulmuştur. Fotokopiyi Özel Kalem şoförünün vekaletnamesiz götürdüğü, katip Emine Seven\'in aslını görmeden onay verdiği ve soruşturma açmayan Noter Nejla Akgün\'e TNB Disiplin Kurulu\'nca 23.05.2019\'da uyarma cezası verildiği ortaya çıkmıştır.',
+        response: 'YSK 20.06.2019 ve 2023/315 kararlarında; 2023/111 sayılı karar uyarınca onaylı diploma örneğinin yeterli olduğunu, 1512 s.K. gereği noter belgesinin sahteliğinin ancak kesinleşmiş mahkeme kararıyla ispatlanabileceğini ve 298 s.K. m. 112 uyarınca YSK\'nın resen delil araştırma görevi bulunmadığını vurgulamıştır.',
+        legislation: 'TNB\'nin 23.05.2019 uyarma cezası belgenin sahteliğine dair mahkeme ilamı değil, katip hakkında soruşturma açmama disiplin cezasıdır. Ancak soruşturma yapılmadığı için 27.06.2014\'te aslın mı yoksa 1995 suretinin mi sunulduğu ve yevmiye no farkı (YSK kararında 1113, basında 1103) hususunda KAMUYA AÇIK RESMİ KAYIT YOK / DOĞRULANAMADI.'
+      },
+      soyadi: {
+        title: '4. Kütük / Mezuniyet Defterinde "Çift Soyadı" (4248 s.K.) İddiası',
+        badge: '1997 Öncesi Hukuken İmkânsız / Resmi Açıklama Yok',
+        badgeClass: 'bg-red-100 text-red-900 border-red-300',
+        claim: '25 Mart 2023\'te İletişim Başkanı Fahrettin Altun tarafından paylaşılan ve 4694 kütük / 8345 diploma numarasını gösteren 1991 tarihli diploma defteri sayfasında iki kadın mezun (Züleyha Özbayraç Şerifoğlu ve Şengün Ungan Köksal) çift soyadıyla yer almaktadır. Feyzi İşbaşaran ve Ali Mahir Başarır, 1981 ve 1991\'de evli kadının kızlık soyadını kullanmasının yasak olduğunu belirterek defterin sonradan üretildiğini savunmuştur.',
+        response: 'Marmara Üniversitesi Rektörlüğü veya İletişim Başkanlığı tarafından bu iki kadın mezunun çift soyadı kaydına ilişkin doğrudan ve spesifik bir resmi açıklama yayımlanmamıştır (KAMUYA AÇIK RESMİ KAYIT YOK / DOĞRULANAMADI). Dolaylı idari tez, 2000\'lerdeki dijital ÖBS/MERNİS aktarımında güncel nüfus kayıtlarının çekilmiş olmasıdır.',
+        legislation: '743 s. mülga TMK m. 153\'ü değiştiren 14.05.1997 tarihli ve 4248 sayılı Kanun (RG: 22.05.1997 / 22996) ile kadınlara çift soyadı hakkı ilk kez 22 Mayıs 1997\'de tanınmıştır. 1991 tarihli fiziki defterde eşzamanlı yer alması hukuken imkânsızdır; defterin sonradan MERNİS dökümü olup olmadığına dair adli inceleme ve resmi kayıt yoktur.'
+      }
+    };
+
+    const achEvidence = [
+      {
+        code: 'K1',
+        title: '7334 s.K. (1959) ve 1472 s.K. (1971) Mevzuatı: İTİA eğitim süresinin 4 yıl olması',
+        h1: 'Destekler',
+        h2: 'Çelişir',
+        h2Note: '"4 yıl değildi" alt iddiasıyla çelişir',
+        h3: 'Belirsiz',
+        h4: 'Belirsiz'
+      },
+      {
+        code: 'K2',
+        title: '1974 ÜSS Kaydı (No: 2443) ve Dönem Tanıklıkları (R. Sadi No: 2569, öğretim üyeleri)',
+        h1: 'Destekler',
+        h2: 'Çelişir',
+        h2Note: '"Hiç okumadı / 3 yıllıktı" iddiasıyla çelişir',
+        h3: 'Belirsiz',
+        h4: 'Belirsiz'
+      },
+      {
+        code: 'K3',
+        title: 'Mart 1982 Tuzla/Hasdal Yedek Subaylık (1076 s.K. m. 3) ve 1983 Yıllığı (s. 328)',
+        h1: 'Destekler',
+        h2: 'Çelişir',
+        h2Note: '"4 yıl değildi" alt iddiasıyla çelişir',
+        h3: 'Belirsiz',
+        h4: 'Belirsiz'
+      },
+      {
+        code: 'K4',
+        title: '41 s. KHK (1982), 2809 s.K. (1983) ve O. Oğuz ile Ö. F. Batırel\'in Kasım 1991 görevleri',
+        h1: 'Destekler',
+        h2: 'Belirsiz',
+        h2Note: 'Yetkiyi doğrular, belge usulünü tek başına çözmez',
+        h3: 'Belirsiz',
+        h4: 'Belirsiz'
+      },
+      {
+        code: 'K5',
+        title: 'Kadir Sev Emsali (Ankara İTİA / 1991) ve MÜ\'nün 1981 emsal diplomalarını gizli tutması',
+        h1: 'Çelişir',
+        h2: 'Destekler',
+        h2Note: 'Usul/arşiv çelişkisi alt iddiasını destekler',
+        h3: 'Destekler',
+        h4: 'Belirsiz'
+      },
+      {
+        code: 'K6',
+        title: '1991 Diploma Defterinde 22.05.1997 (4248 s.K.) öncesi yasak olan "Çift Soyadı" kaydı',
+        h1: 'Belirsiz',
+        h2: 'Destekler',
+        h2Note: 'Ciddi arşiv çelişkisi alt iddiasını destekler',
+        h3: 'Destekler',
+        h4: 'Destekler'
+      },
+      {
+        code: 'K7',
+        title: 'Geçici Mezuniyet No (687/678/677) düzeltmesi, fotoğraf eksikliği ve DMM "1984" hatası',
+        h1: 'Çelişir',
+        h2: 'Destekler',
+        h2Note: 'Usul/kayıt çelişkisi alt iddiasını destekler',
+        h3: 'Destekler',
+        h4: 'Belirsiz'
+      },
+      {
+        code: 'K8',
+        title: 'İstanbul 15. Noterliği Tasdiki (2014), yevmiye (1113/1103) farkı ve TNB Uyarma Cezası (2019)',
+        h1: 'Belirsiz',
+        h2: 'Destekler',
+        h2Note: 'Usul çelişkisi alt iddiasını destekler',
+        h3: 'Destekler',
+        h4: 'Belirsiz'
+      },
+      {
+        code: 'K9',
+        title: 'YSK (2014–2023), BEDK ("kişisel veri") ve İdare Mahkemesi ("ehliyet yokluğu") kararları',
+        h1: 'Belirsiz',
+        h2: 'Belirsiz',
+        h2Note: 'Maddi gerçeği kapatır',
+        h3: 'Destekler',
+        h4: 'Destekler'
+      },
+      {
+        code: 'K10',
+        title: '2025–2026 İmamoğlu İÜ İptali, VUB 19 Soruluk İstinabesi ve Karşılıklı Siyasi Söylem',
+        h1: 'Belirsiz',
+        h2: 'Belirsiz',
+        h2Note: 'Kurumsal asimetriyi görünür kılar',
+        h3: 'Destekler',
+        h4: 'Destekler'
+      }
+    ];
+
+    const lampScenarios = {
+      S1: {
+        title: 'Senaryo 1: Asimetrik Kurumsal Kilitlenme ve Seçici Yeterlilik Bariyeri',
+        risk: 'Yüksek Anayasal ve Uluslararası Meşruiyet Gerilimi',
+        domestic: 'AYM, İmamoğlu\'nun Danıştay 8. Dairesi kararına (E. 2026/3632) karşı bireysel başvurusunu seçim öncesi sonuçlandırmaz veya reddeder. YÖK Denklik Kurulu, örgün eğitimde %70 yurt dışında bulunma şartını ve Ankara C. Başsavcılığı\'nın 3 Aralık 2026 tarihli 19 soruluk adli istinabe soruşturmasını gerekçe göstererek VUB diplomasına denklik vermez.',
+        yskPosture: 'YSK, 2023/315 kararındaki "noter sureti yeterlidir" standardını yalnızca yurt içi diplomalarla sınırlandırıp yabancı diplomalar için YÖK denkliğini ön koşul sayarak İmamoğlu\'nun adaylığını reddeder; TBMM erken seçim kararıyla Erdoğan\'ın adaylığında ise 2023/315 içtihadını korur.',
+        international: 'AGİT/ODIHR\'ın 2014, 2018 ve 2023 seçim gözlem tavsiyeleri, Avrupa Konseyi İnsan Hakları Komiseri\'nin 10 Temmuz 2026 bildirisi ve Venedik Komisyonu uyarıları doğrudan "ana muhalefet adayının idari diploma bariyeriyle yarış dışı bırakılması" eleştirisine dönüşür.'
+      },
+      S2: {
+        title: 'Senaryo 2: Yargısal Simetri ve İçtihat Tutarlılığı',
+        risk: 'Diploma Krizinin Sönümlenmesi / Ceza Davalarının Sürmesi',
+        domestic: 'AYM, idari istikrar ve kazanılmış hak ilkeleri doğrultusunda (İÜ\'nün 2020 ve Ekim 2024 uygunluk yazılarını esas alarak) 1994 diplomasının 31 yıl sonra iptalinde hak ihlali kararı verir.',
+        yskPosture: 'Alternatif olarak YSK, 2023/315 sayılı yerleşik içtihadındaki "kesinleşmiş mahkeme kararı olmaksızın noter onaylı diploma örneğinin geçerliliği" kuralını VUB diplomasına da eşit biçimde uygular.',
+        international: 'Diploma kaynaklı seçilme yeterliliği asimetrisi giderilir ve uluslararası seçim gözlemcileri nezdinde eşit uygulama mesajı verilir; ancak İmamoğlu hakkındaki diğer ceza yargılamaları ve siyasi yasak davaları ayrı bir engel olarak sürer.'
+      },
+      S3: {
+        title: 'Senaryo 3: Anayasa m. 101\'de Yükseköğrenim Şartının Kaldırılması',
+        risk: 'Yapısal Anayasal Uzlaşı ve Normatif Normalleşme',
+        domestic: 'Olası bir anayasa değişikliği uzlaşısı kapsamında, hem Erdoğan\'ın görev süresi ve diploma tartışmalarını hem de muhalefetin diploma iptali krizini aynı anda aşmak üzere Anayasa m. 101\'deki "yükseköğrenim yapmış" ibaresi metinden çıkarılır.',
+        yskPosture: 'Cumhurbaşkanı seçilme yeterliliği milletvekili seçilme yeterliliğiyle (Anayasa m. 76) uyumlu hale getirilir; YSK ve YÖK üzerindeki diploma denetimi yükü tamamen ortadan kalkar.',
+        international: 'Geçmişte MHP\'li Yusuf Halaçoğlu (2014) ve CHP\'li Murat Emir (2016) tarafından da gündeme getirilen bu adım, AGİT/ODIHR\'ın demokratik katılımı kısıtlayan eğitim şartlarının kaldırılması tavsiyesiyle tam uyum sağlar.'
+      },
+      S4: {
+        title: 'Senaryo 4: Akademik İzolasyon ve Uluslararası İstinabe Krizi',
+        risk: 'Türk Yükseköğretiminin Akreditasyon Kaybı',
+        domestic: 'Ankara C. Başsavcılığı\'nın 3 Aralık 2026 tarihli 19 soruluk adli istinabe talebi, Belçika adli makamları ve VUB Rektörü Jan Danckaert\'ın açıklamaları doğrultusunda "siyasi kovuşturma ve akademik özerkliğe müdahale" gerekçesiyle geri çevrilir.',
+        yskPosture: 'İç yargıda VUB diploması üzerindeki ceza soruşturması ve denklik belirsizliği derinleşir; kurumlar arası yetki çatışması tırmanır.',
+        international: 'İÜ İşletme Fakültesi\'nin 28 diplomayı geriye dönük iptal etmesi üzerine Mart 2026\'da resmi inceleme başlatan Almanya merkezli AQAS ve ABD merkezli AACSB, İÜ\'nün uluslararası akreditasyonunu askıya alarak Türk yükseköğretiminde tanınırlık maliyetine yol açar.'
+      }
+    };
+
+    const balanceSheetData = [
+      {
+        category: '1. Lise, ÜSS ve İlk Kayıt (1973–1974)',
+        verified: '25 Mart 2023\'te paylaşılan 1974 ÜSS yerleştirme sonuç belgesi ve 25 Eylül 1974 tarihli İİTİA Aksaray İTİYO kesin kayıt dilekçesi (Öğrenci No: 2443) mevcuttur. 7334 s.K. (1959) ve 1472 s.K. (1971) uyarınca İTİA yüksekokulları 4 yıllık statüdedir.',
+        unverified: '1973 yılında İstanbul İHL sonrası Eyüp Lisesi\'nde verildiği belirtilen fark derslerine ait transkript, sınav tutanağı veya diploma kütüğü (bilgi edinme talebi reddedilmiştir).'
+      },
+      {
+        category: '2. Öğrenim Süreci, Transkript ve 1981 Mezuniyeti',
+        verified: '3 Nisan 1981 tarihli, Dekan Doç. Dr. Sinan Artan imzalı geçici mezuniyet belgesi (No: 440-677/678; ilk duyuruda sehven 687), Fakülte Sekreteri Kamuran Orhan imzalı 03.04.1981 tarihli Rize Askerlik Şubesi yazısı, Mart 1982 Tuzla/Hasdal yedek subaylık hizmeti (1076 s.K. m. 3) ve 1983 yıllığı (s. 328) kaydı doğrulanmaktadır.',
+        unverified: 'Marmara Üniversitesi\'nin "arşivde muhafaza edilmektedir" dediği 1974–1981 ders dökümü ve başarı notlarını içeren transkript ile öğrenci fişleri; ayrıca TSK/MSB arşivindeki yedek subaylığa esas mezuniyet belgesi sureti.'
+      },
+      {
+        category: '3. 1982 Devri, 1991 Diploma ve 2011 Duplikata',
+        verified: '41 sayılı KHK (RG: 20.07.1982 / 17760) ve 2809 s.K. m. 14 ile İİTİA\'nın MÜ İİBF\'ye dönüştüğü; Prof. Dr. Orhan Oğuz ve Prof. Dr. Ömer Faruk Batırel\'in 1 Kasım 1991\'de Rektör ve İİBF Dekanı oldukları; Yönerge m. 12/3 gereği duplikatanın ön yüzünün imzasız düzenlendiği doğrulanmaktadır.',
+        unverified: '1 Kasım 1991 tarihli ıslak imzalı diplomanın fiziki aslı (bağımsız adli incelemeye sunulmadı); 31.03.2011 tarihli duplikata başvuru dilekçesi, 2013 öncesi eski yönerge ve gazete zayi ilanı; Şubat 1981 Ticari Bilimler mezunu olup 1991\'de diploma alan diğer MÜ mezunlarının emsal diplomaları.'
+      },
+      {
+        category: '4. Lisans Diploma Defteri ve "Çift Soyadı" Kaydı',
+        verified: 'Evli kadının kızlık soyadını eş soyadı önünde kullanma hakkının ilk kez 14.05.1997 tarihli ve 4248 sayılı Kanun (RG: 22.05.1997 / 22996) ile yürürlüğe girdiği; Mart 2023\'te paylaşılan defter sayfasında ise Züleyha Özbayraç Şerifoğlu ve Şengün Ungan Köksal\'ın çift soyadıyla yer aldığı görülmektedir.',
+        unverified: 'Paylaşılan diploma defteri sayfasının 1981/1991 yılına ait orijinal ciltli fiziki kütük mü yoksa 1997 sonrası üretilmiş bir MERNİS/dijital kütük dökümü mü olduğunu gösteren adli belge/mürekkep incelemesi ve resmi üniversite açıklaması.'
+      },
+      {
+        category: '5. Noter Onayı, YSK ve Yargı Kararları (2014–2026)',
+        verified: 'YSK 2018/472 ve 2023/315 ret kararları; TNB Disiplin Kurulu\'nun 23.05.2019\'da Noter Nejla Akgün\'e verdiği uyarma cezası; AYM B. No: 2015/7352 kararı; Yargıtay 4. CD\'nin 03.03.2025 (2025/3876) ifade özgürlüğü bozma kararı; İmamoğlu dosyasında İÜ\'nün 18.03.2025 iptali, Danıştay 8. Dairesi\'nin 22.10.2026 onaması ve VUB diploması için 03.12.2026 tarihli 19 soruluk adli istinabe talebi doğrulanmaktadır.',
+        unverified: '27.06.2014 tarihli İstanbul 15. Noterliği işleminde daireye ıslak imzalı 1991 aslının mı yoksa 1995 suretinin mi ibraz edildiğine dair adli tespit ve yevmiye numarası farklılığının (YSK kararında 1113, basında 1103) resmi yevmiye defteri kaydı; YSK\'nın Ağustos 2014 ret kararının tam sayısı ve AİHM başvurularının nihai akıbeti.'
+      }
+    ];
+
+    function wrapLabel(label, maxLen = 16) {
+      if (label.length <= maxLen) return label;
+      const words = label.split(' ');
+      const lines = [];
+      let currentLine = '';
+      words.forEach(word => {
+        if ((currentLine + ' ' + word).trim().length <= maxLen) {
+          currentLine = (currentLine + ' ' + word).trim();
+        } else {
+          if (currentLine) lines.push(currentLine);
+          currentLine = word;
+        }
+      });
+      if (currentLine) lines.push(currentLine);
+      return lines;
+    }
+
+    function renderTimeline(era = 'all') {
+      const container = document.getElementById('timelineContainer');
+      const countEl = document.getElementById('timelineCount');
+      const filtered = era === 'all' ? timelineData : timelineData.filter(item => item.era === era);
+      countEl.textContent = `${filtered.length} kayıt gösteriliyor`;
+
+      container.innerHTML = filtered.map(item => {
+        let badgeHtml = '';
+        if (item.status === 'verified') {
+          badgeHtml = '<span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200">✅ Birincil Kayıtla Doğrulandı</span>';
+        } else if (item.status === 'gap') {
+          badgeHtml = '<span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-amber-50 text-amber-900 border border-amber-200">⚠️ Arşiv / Usul Boşluğu</span>';
+        } else {
+          badgeHtml = '<span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-blue-50 text-blue-900 border border-blue-200">⚖️ Kısmi Kayıt / Açık Soru</span>';
+        }
+
+        return `
+          <div class="fade-in rounded-xl border border-stone-200 bg-stone-50/60 p-4 flex flex-col justify-between hover:border-stone-300 transition">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-bold text-[#1E3A5F] bg-white px-2.5 py-0.5 rounded border border-stone-200">${item.date}</span>
+                ${badgeHtml}
+              </div>
+              <h3 class="font-bold text-sm sm:text-base text-slate-900 mb-1">${item.title}</h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${item.summary}</p>
+            </div>
+            <div class="text-xs text-slate-500 mt-3 pt-2 border-t border-stone-200/80 font-medium">
+              İlgili Kurum / Aktör: <span class="text-slate-700">${item.actor}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderAuditPillar(key) {
+      const data = auditPillars[key];
+      const container = document.getElementById('auditWorkbench');
+      container.innerHTML = `
+        <div class="rounded-xl border border-stone-200 bg-stone-50 p-5 mb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <h3 class="text-base sm:text-lg font-bold text-slate-900">${data.title}</h3>
+          <span class="text-xs font-bold px-3 py-1 rounded-full border ${data.badgeClass} self-start sm:self-auto">${data.badge}</span>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="rounded-xl border border-red-200 bg-red-50/30 p-5">
+            <div class="text-xs font-bold uppercase tracking-wider text-red-900 mb-2">(a) Muhalefet / Hukukçu İtirazı</div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${data.claim}</p>
+          </div>
+          <div class="rounded-xl border border-blue-200 bg-blue-50/30 p-5">
+            <div class="text-xs font-bold uppercase tracking-wider text-[#1E3A5F] mb-2">(b) Resmi Yanıt (Rektörlük / YSK / DMM)</div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${data.response}</p>
+          </div>
+          <div class="rounded-xl border border-emerald-200 bg-emerald-50/30 p-5">
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-950 mb-2">(c) Birincil Mevzuat ve Arşiv Durumu</div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${data.legislation}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAchTable(filter = 'all') {
+      const tbody = document.getElementById('achTableBody');
+      let rows = achEvidence;
+      if (filter === 'h1-support') {
+        rows = achEvidence.filter(r => r.h1 === 'Destekler');
+      } else if (filter === 'h2-support') {
+        rows = achEvidence.filter(r => r.h2 === 'Destekler');
+      } else if (filter === 'h2-refute') {
+        rows = achEvidence.filter(r => r.h2 === 'Çelişir');
+      }
+
+      const badge = (val) => {
+        if (val === 'Destekler') return '<span class="inline-block px-2 py-0.5 rounded text-xs font-bold bg-emerald-100 text-emerald-900">Destekler</span>';
+        if (val === 'Çelişir') return '<span class="inline-block px-2 py-0.5 rounded text-xs font-bold bg-red-100 text-red-900">Çelişir</span>';
+        return '<span class="inline-block px-2 py-0.5 rounded text-xs font-medium bg-stone-100 text-slate-600">Belirsiz</span>';
+      };
+
+      tbody.innerHTML = rows.map(r => `
+        <tr class="hover:bg-stone-50 transition">
+          <td class="p-3">
+            <div class="font-bold text-slate-900"><span class="text-[#1E3A5F]">${r.code}.</span> ${r.title}</div>
+            <div class="text-xs text-slate-500 mt-0.5">${r.h2Note}</div>
+          </td>
+          <td class="p-3 text-center">${badge(r.h1)}</td>
+          <td class="p-3 text-center">${badge(r.h2)}</td>
+          <td class="p-3 text-center">${badge(r.h3)}</td>
+          <td class="p-3 text-center">${badge(r.h4)}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderScenario(key) {
+      const sc = lampScenarios[key];
+      const container = document.getElementById('scenarioDetail');
+      container.innerHTML = `
+        <div class="rounded-xl border border-stone-200 bg-stone-50 p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-stone-200">
+            <h3 class="text-lg font-bold text-slate-900">${sc.title}</h3>
+            <span class="text-xs font-bold px-3 py-1 rounded-full bg-[#1E3A5F] text-white">${sc.risk}</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-white rounded-lg border border-stone-200 p-4">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">İç Hukuk ve İdari Süreç</div>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${sc.domestic}</p>
+            </div>
+            <div class="bg-white rounded-lg border border-stone-200 p-4">
+              <div class="text-xs font-bold uppercase tracking-wider text-[#1E3A5F] mb-1.5">YSK ve Yüksek Yargı Pozisyonu</div>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${sc.yskPosture}</p>
+            </div>
+            <div class="bg-white rounded-lg border border-stone-200 p-4">
+              <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1.5">Uluslararası Gözlemci ve Akreditasyon Etkisi</div>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${sc.international}</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderBalanceSheet(query = '') {
+      const container = document.getElementById('balanceSheetContainer');
+      const q = query.trim().toLowerCase();
+      const filtered = q
+        ? balanceSheetData.filter(item =>
+            item.category.toLowerCase().includes(q) ||
+            item.verified.toLowerCase().includes(q) ||
+            item.unverified.toLowerCase().includes(q)
+          )
+        : balanceSheetData;
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<div class="p-6 text-center text-sm text-slate-500 bg-stone-50 rounded-xl border border-stone-200">Arama kriterine uygun kayıt bulunamadı.</div>';
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => `
+        <div class="rounded-xl border border-stone-200 overflow-hidden">
+          <div class="bg-stone-100 px-4 py-2.5 font-bold text-sm text-slate-900 border-b border-stone-200">
+            ${item.category}
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-stone-200 bg-white">
+            <div class="p-4">
+              <div class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-900 bg-emerald-50 px-2.5 py-0.5 rounded border border-emerald-200 mb-2">
+                ✅ Doğrulanmış Birincil Olgular
+              </div>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${item.verified}</p>
+            </div>
+            <div class="p-4 bg-amber-50/20">
+              <div class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-950 bg-amber-100 px-2.5 py-0.5 rounded border border-amber-300 mb-2">
+                ❓ KAMUYA AÇIK RESMİ KAYIT YOK / DOĞRULANAMADI
+              </div>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${item.unverified}</p>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function initCharts() {
+      const symCtx = document.getElementById('symmetryChart').getContext('2d');
+      const symLabels = [
+        'İdari ve Cezaî Denetim Yoğunluğu',
+        'Kazanılmış Hak ve Arşiv Koruması',
+        'Soruşturma ve İptal Hızı',
+        'Şekli Yeterlilik ve Noter Esnekliği'
+      ].map(l => wrapLabel(l, 16));
+
+      new Chart(symCtx, {
+        type: 'bar',
+        data: {
+          labels: symLabels,
+          datasets: [
+            {
+              label: 'Erdoğan Dosyası (2014–2023)',
+              data: [2, 9, 2, 9],
+              backgroundColor: '#1E3A5F',
+              borderRadius: 6
+            },
+            {
+              label: 'İmamoğlu İÜ & VUB (2025–2026)',
+              data: [10, 1, 10, 2],
+              backgroundColor: '#B45309',
+              borderRadius: 6
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 10,
+              ticks: {
+                stepSize: 2,
+                font: { size: 11 }
+              },
+              title: {
+                display: true,
+                text: 'Niteliksel Yoğunluk Endeksi (1–10)',
+                font: { size: 11, weight: 'bold' }
+              }
+            },
+            x: {
+              ticks: { font: { size: 11 } }
+            }
+          },
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { font: { size: 11 } }
+            },
+            tooltip: {
+              callbacks: {
+                title: function(items) {
+                  const lbl = items[0].label;
+                  return Array.isArray(lbl) ? lbl.join(' ') : lbl;
+                },
+                label: function(ctx) {
+                  return `${ctx.dataset.label}: ${ctx.parsed.y} / 10`;
+                }
+              }
+            }
+          }
+        }
+      });
+
+      const achCtx = document.getElementById('achChart').getContext('2d');
+      const achLabels = [
+        'H1: İdari Geçiş ve Şekli Fark',
+        'H2: Statü / Usul Çelişkisi',
+        'H3: Kurumsal Kapalılık Krizi',
+        'H4: Siyasi İşlevselleştirme'
+      ].map(l => wrapLabel(l, 16));
+
+      new Chart(achCtx, {
+        type: 'bar',
+        data: {
+          labels: achLabels,
+          datasets: [
+            {
+              label: 'Destekler',
+              data: [4, 4, 6, 3],
+              backgroundColor: '#1E6B52',
+              borderRadius: 4
+            },
+            {
+              label: 'Çelişir',
+              data: [2, 3, 0, 0],
+              backgroundColor: '#991B1B',
+              borderRadius: 4
+            },
+            {
+              label: 'Belirsiz / Dolaylı',
+              data: [4, 3, 4, 7],
+              backgroundColor: '#CBD5E1',
+              borderRadius: 4
+            }
+          ]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: {
+              stacked: true,
+              max: 10,
+              ticks: { stepSize: 2, font: { size: 11 } },
+              title: {
+                display: true,
+                text: 'Birincil Kanıt Kalemi Sayısı (Toplam 10 Kanıt)',
+                font: { size: 11, weight: 'bold' }
+              }
+            },
+            y: {
+              stacked: true,
+              ticks: { font: { size: 11 } }
+            }
+          },
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { font: { size: 11 } }
+            },
+            tooltip: {
+              callbacks: {
+                title: function(items) {
+                  const lbl = items[0].label;
+                  return Array.isArray(lbl) ? lbl.join(' ') : lbl;
+                },
+                label: function(ctx) {
+                  return `${ctx.dataset.label}: ${ctx.parsed.x} kanıt kalemi`;
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderTimeline('all');
+      renderAuditPillar('okul');
+      renderAchTable('all');
+      renderScenario('S1');
+      renderBalanceSheet('');
+      initCharts();
+
+      document.querySelectorAll('#timelineFilters button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#timelineFilters button').forEach(b => {
+            b.classList.remove('active');
+            b.classList.add('bg-stone-100', 'text-slate-700');
+          });
+          btn.classList.add('active');
+          btn.classList.remove('bg-stone-100', 'text-slate-700');
+          renderTimeline(btn.dataset.era);
+        });
+      });
+
+      document.querySelectorAll('#auditSelector button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#auditSelector button').forEach(b => {
+            b.classList.remove('active');
+            b.classList.add('bg-stone-50', 'text-slate-800');
+          });
+          btn.classList.add('active');
+          btn.classList.remove('bg-stone-50', 'text-slate-800');
+          renderAuditPillar(btn.dataset.pillar);
+        });
+      });
+
+      document.querySelectorAll('#achFilters button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#achFilters button').forEach(b => {
+            b.classList.remove('active');
+            b.classList.add('bg-stone-100', 'text-slate-700');
+          });
+          btn.classList.add('active');
+          btn.classList.remove('bg-stone-100', 'text-slate-700');
+          renderAchTable(btn.dataset.ach);
+        });
+      });
+
+      document.querySelectorAll('#scenarioSelector button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#scenarioSelector button').forEach(b => {
+            b.classList.remove('active');
+            b.classList.add('bg-white');
+          });
+          btn.classList.add('active');
+          btn.classList.remove('bg-white');
+          renderScenario(btn.dataset.sc);
+        });
+      });
+
+      document.getElementById('balanceSearch').addEventListener('input', (e) => {
+        renderBalanceSheet(e.target.value);
+      });
+
+      document.querySelectorAll('nav a.nav-pill').forEach(link => {
+        link.addEventListener('click', () => {
+          document.querySelectorAll('nav a.nav-pill').forEach(l => {
+            l.classList.remove('active');
+            l.classList.add('bg-white', 'text-slate-700');
+          });
+          link.classList.add('active');
+          link.classList.remove('bg-white', 'text-slate-700');
+        });
+      });
+    });
+
+    // === THEME TOGGLE ===
+    (function initReportTheme() {
+      const STORAGE_KEY = "report-theme-erdogan-v1";
+      const root = document.documentElement;
+      const btn = document.getElementById("reportThemeBtn");
+      function applyTheme(t) {
+        root.setAttribute("data-theme", t);
+        if (btn) btn.textContent = t === "dark" ? "☀️ Açık" : "🌙 Koyu";
+      }
+      let initial = "light";
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved === "dark" || saved === "light") initial = saved;
+        else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) initial = "dark";
+      } catch (e) {}
+      applyTheme(initial);
+      if (btn) {
+        btn.addEventListener("click", () => {
+          const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          applyTheme(next);
+          try { localStorage.setItem(STORAGE_KEY, next); } catch (e) {}
+        });
+      }
+    })();
+
+    // === WHATSAPP 9:16 (1080x1920) STATUS CARD GENERATOR ===
+    (function initWhatsappStudio() {
+      const LIVE_URL = "https://t2saim-daily-intelligence.vercel.app/ozel-konular/erdogan-diploma-tartismasi-hukuk-ve-arsiv-analizi";
+      const PRESETS = {
+        ozet: {
+          badge: "İki Hukuki Düzlem",
+          eyebrow: "ARŞİV, ANAYASA HUKUKU & KURUMSAL SİMETRİ · ARALIK 2026",
+          title: "Erdoğan Diploma Tartışması (1974–2026)",
+          subtitle: "Anayasal Seçilme Yeterliliği ve İdari Arşiv Şeffaflığı",
+          accent: "#f59e0b",
+          kpis: [
+            { label: "1. DÜZLEM · ANAYASAL ZEMİN", value: "4 Yıllık Statü", sub: "7334 s. İTİA K., 1974 ÜSS (No:2443), 1982 Yedek Subay" },
+            { label: "2. DÜZLEM · ARŞİV & USUL", value: "4 Teknik Soru", sub: "1991 Marmara diploması, 15. Noter, 687/678/677, 1997 kuralı" },
+            { label: "YSK İÇTİHADI (2014–2023)", value: "Oybirliği Ret", sub: "298 s.K. m.112 kapsamında şekli inceleme & YSK 2023/315" },
+            { label: "2026 SİMETRİ EŞİĞİ", value: "İÜ & VUB Testi", sub: "10 birincil kanıt · 4 rakip hipotez · 353 birincil kaynak" }
+          ],
+          note: "Pozitif anayasa hukuku zemini güçlüdür; ancak 1991 belge düzeni ve arşiv erişim kısıtları bağımsız adli incelemeyle giderilmemiştir.",
+          shareText:
+            "⚖️ Erdoğan Diploma Tartışması (1974–2026): Hukuk, Arşiv ve Kurumsal Simetri\n\n" +
+            "• 1. Düzlem (Pozitif Hukuk): 7334 s.K., 1974 ÜSS (No:2443) ve 1982 Yedek Subaylık statüsü 4 yıllık yükseköğrenim tezini destekliyor.\n" +
+            "• 2. Düzlem (Arşiv/Usul): 1991 düzenleme tarihli diploma, İstanbul 15. Noter sureti, 687/678/677 sehven düzeltmesi ve BEDK retleri.\n" +
+            "• 2026 Simetri Eşiği: İÜ (31 yıl sonra iptal) & VUB (19 soruluk istinabe) ile kurumsal standart karşılaştırması.\n\n" +
+            "Etkileşimli platform & tam rapor (DOCX):\n" + LIVE_URL
+        },
+        arsiv: {
+          badge: "Arşiv & Usul Denetimi",
+          eyebrow: "DÖRT TEKNİK DENETİM BAŞLIĞI · 1974–2026",
+          title: "Belge Düzeni ve Arşiv Usulü",
+          subtitle: "İtirazlar, Resmi Yanıtlar ve Kamuya Açık Kayıt Durumu",
+          accent: "#38bdf8",
+          kpis: [
+            { label: "KURUM DÖNÜŞÜMÜ", value: "1974 → 1982", sub: "Aksaray İTİYO → Ticari Bilimler → 41 s. KHK Marmara Üniv." },
+            { label: "NOTER SURETİ", value: "15. Noter Onayı", sub: "YSK'ya asıl yerine disiplin cezasına konu olan suret sunuldu" },
+            { label: "MEZUNİYET NUMARASI", value: "687 / 678 / 677", sub: "Geçici mezuniyet belgelerinde 'sehven' kayıt düzeltmesi" },
+            { label: "1991 DEFTER ANOMALİSİ", value: "1997 (4248 s.K.)", sub: "1991 defterinde 22 Mayıs 1997 öncesi yasak çift soyad kaydı" }
+          ],
+          note: "BEDK 'kişisel veri' gerekçesiyle arşiv erişimini reddetti; bağımsız belge ve kütük incelemesi kamuya açık değildir.",
+          shareText:
+            "🗂️ Erdoğan Diploma Dosyasında 4 Teknik Arşiv Başlığı (1974–2026)\n\n" +
+            "• 1974 Aksaray İTİYO → 1979–81 Ticari Bilimler → 1982 Marmara Üniv. (41 s. KHK)\n" +
+            "• YSK'ya sunulan İstanbul 15. Noter sureti & 687/678/677 sehven düzeltmesi\n" +
+            "• 1991 defterinde 1997 (4248 s.K.) öncesi çift soyadlı kayıt tartışması & BEDK retleri\n\n" +
+            "Etkileşimli arşiv denetim matrisi:\n" + LIVE_URL
+        },
+        simetri: {
+          badge: "Kurumsal Simetri Testi",
+          eyebrow: "KARŞILAŞTIRMALI ANAYASA & İDARE HUKUKU · ARALIK 2026",
+          title: "Erdoğan vs. İmamoğlu: Kurumsal Simetri",
+          subtitle: "YSK, Üniversite Senatoları ve Yargı Standartlarının Karşılaştırması",
+          accent: "#fb7185",
+          kpis: [
+            { label: "ERDOĞAN (2014–2023)", value: "Şekli İnceleme", sub: "YSK 298 s.K. m.112 oybirliği ret · BEDK kişisel veri reddi" },
+            { label: "İMAMOĞLU İÜ (2025–26)", value: "31 Yıl Sonra İptal", sub: "1994 İÜ diploması idari iptal & Danıştay 8. Daire onaması" },
+            { label: "İMAMOĞLU VUB (2026)", value: "19 Soruluk İstinabe", sub: "Belçika'ya adli istinabe · 3 Türk üniversitesinde iş birliği askısı" },
+            { label: "TEMEL TESPİT", value: "Asimetrik Standart", sub: "İki dosyada kurumsal denetim derinliği ve ispat yükü ayrışıyor" }
+          ],
+          note: "Kurumsal simetri testi, idari istikrar (kazanılmış hak) ile mutlak butlan sınırlarının iki dosyada nasıl uygulandığını karşılaştırır.",
+          shareText:
+            "⚖️ Kurumsal Simetri Testi: Erdoğan Diploması vs. İmamoğlu İÜ & VUB (Aralık 2026)\n\n" +
+            "• Erdoğan Dosyası: YSK 2014–2023 oybirliği şekli inceleme, BEDK 'kişisel veri' reddi\n" +
+            "• İmamoğlu Dosyası: 1994 İÜ diplomasının 31 yıl sonra iptali & VUB için 19 başlıklı adli istinabe\n" +
+            "• Her iki dosyanın tam hukuki karşılaştırması ve 2026–2028 senaryoları:\n" + LIVE_URL
+        }
+      };
+
+      let currentKey = "ozet";
+      const canvas = document.getElementById("waStatusCanvas");
+      const previewEl = document.getElementById("waShareTextPreview");
+      const badgeEl = document.getElementById("waPresetBadge");
+      const shareLink = document.getElementById("waDirectShareLink");
+      const statusEl = document.getElementById("waActionStatus");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+
+      function drawRoundedRect(c, x, y, w, h, r) {
+        c.beginPath();
+        c.moveTo(x + r, y);
+        c.lineTo(x + w - r, y);
+        c.quadraticCurveTo(x + w, y, x + w, y + r);
+        c.lineTo(x + w, y + h - r);
+        c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        c.lineTo(x + r, y + h);
+        c.quadraticCurveTo(x, y + h, x, y + h - r);
+        c.lineTo(x, y + r);
+        c.quadraticCurveTo(x, y, x + r, y);
+        c.closePath();
+      }
+
+      function wrapText(c, text, x, y, maxW, lineH, maxLines) {
+        const words = text.split(" ");
+        let line = "", lines = 0;
+        for (let i = 0; i < words.length; i++) {
+          const test = line ? line + " " + words[i] : words[i];
+          if (c.measureText(test).width > maxW && line) {
+            c.fillText(line, x, y + lines * lineH);
+            line = words[i];
+            lines++;
+            if (maxLines && lines >= maxLines) return y + lines * lineH;
+          } else {
+            line = test;
+          }
+        }
+        if (line) { c.fillText(line, x, y + lines * lineH); lines++; }
+        return y + lines * lineH;
+      }
+
+      function renderCard(key) {
+        currentKey = key;
+        const p = PRESETS[key] || PRESETS.ozet;
+        const W = 1080, H = 1920;
+
+        const bg = ctx.createLinearGradient(0, 0, W, H);
+        bg.addColorStop(0, "#0b132b");
+        bg.addColorStop(0.52, "#132240");
+        bg.addColorStop(1, "#090d1a");
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        const glow = ctx.createRadialGradient(W * 0.85, 180, 20, W * 0.85, 180, 520);
+        glow.addColorStop(0, p.accent + "33");
+        glow.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, W, 760);
+
+        ctx.fillStyle = p.accent;
+        ctx.fillRect(72, 86, 130, 10);
+
+        ctx.fillStyle = p.accent;
+        ctx.font = "700 25px system-ui, -apple-system, Segoe UI, sans-serif";
+        ctx.fillText(p.eyebrow, 72, 148);
+
+        ctx.fillStyle = "#f8fafc";
+        ctx.font = "800 62px system-ui, -apple-system, Segoe UI, sans-serif";
+        const afterTitle = wrapText(ctx, p.title, 72, 238, W - 144, 74, 3);
+
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = "500 34px system-ui, -apple-system, Segoe UI, sans-serif";
+        const afterSub = wrapText(ctx, p.subtitle, 72, afterTitle + 18, W - 144, 46, 3);
+
+        let cardY = Math.max(afterSub + 44, 515);
+        const cardH = 226, cardGap = 28;
+        p.kpis.forEach((k) => {
+          drawRoundedRect(ctx, 72, cardY, W - 144, cardH, 26);
+          ctx.fillStyle = "rgba(30, 41, 59, 0.78)";
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = "rgba(148, 163, 184, 0.25)";
+          ctx.stroke();
+
+          drawRoundedRect(ctx, 72, cardY, 12, cardH, 6);
+          ctx.fillStyle = p.accent;
+          ctx.fill();
+
+          ctx.fillStyle = "#94a3b8";
+          ctx.font = "700 24px system-ui, -apple-system, Segoe UI, sans-serif";
+          ctx.fillText(k.label, 118, cardY + 56);
+
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "800 50px system-ui, -apple-system, Segoe UI, sans-serif";
+          ctx.fillText(k.value, 118, cardY + 128);
+
+          ctx.fillStyle = "#cbd5e1";
+          ctx.font = "500 27px system-ui, -apple-system, Segoe UI, sans-serif";
+          wrapText(ctx, k.sub, 118, cardY + 178, W - 210, 34, 2);
+
+          cardY += cardH + cardGap;
+        });
+
+        const noteY = cardY + 14;
+        drawRoundedRect(ctx, 72, noteY, W - 144, 178, 22);
+        ctx.fillStyle = "rgba(245, 158, 11, 0.12)";
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "rgba(245, 158, 11, 0.45)";
+        ctx.stroke();
+
+        ctx.fillStyle = "#fde68a";
+        ctx.font = "600 26px system-ui, -apple-system, Segoe UI, sans-serif";
+        wrapText(ctx, "⚖️ " + p.note, 108, noteY + 56, W - 216, 39, 3);
+
+        ctx.strokeStyle = "rgba(148, 163, 184, 0.28)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(72, H - 150);
+        ctx.lineTo(W - 72, H - 150);
+        ctx.stroke();
+
+        ctx.fillStyle = "#f8fafc";
+        ctx.font = "700 28px system-ui, -apple-system, Segoe UI, sans-serif";
+        ctx.fillText("GÜNLÜK STRATEJİK ANALİZ · ÖZEL DOSYA", 72, H - 96);
+
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "500 23px system-ui, -apple-system, Segoe UI, sans-serif";
+        ctx.fillText("t2saim-daily-intelligence.vercel.app/ozel-konular/erdogan-diploma-tartismasi-hukuk-ve-arsiv-analizi", 72, H - 54);
+
+        if (previewEl) previewEl.textContent = p.shareText;
+        if (badgeEl) badgeEl.textContent = p.badge;
+        if (shareLink) shareLink.href = "https://wa.me/?text=" + encodeURIComponent(p.shareText);
+      }
+
+      document.querySelectorAll(".wa-preset-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".wa-preset-btn").forEach((b) => {
+            b.className = "wa-preset-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-100 text-slate-700 hover:bg-stone-200 transition";
+          });
+          btn.className = "wa-preset-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#1E3A5F] text-white transition";
+          renderCard(btn.dataset.preset);
+        });
+      });
+
+      const dlBtn = document.getElementById("waDownloadBtn");
+      if (dlBtn) {
+        dlBtn.addEventListener("click", () => {
+          const url = canvas.toDataURL("image/png");
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "erdogan-diploma-whatsapp-durum-" + currentKey + ".png";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          if (statusEl) statusEl.textContent = "✅ 1080×1920 PNG kartı indirildi (erdogan-diploma-whatsapp-durum-" + currentKey + ".png).";
+        });
+      }
+
+      const copyBtn = document.getElementById("waCopyBtn");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", async () => {
+          const txt = (PRESETS[currentKey] || PRESETS.ozet).shareText;
+          try {
+            await navigator.clipboard.writeText(txt);
+          } catch (e) {
+            const ta = document.createElement("textarea");
+            ta.value = txt;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+          }
+          if (statusEl) statusEl.textContent = "✅ WhatsApp paylaşım metni panoya kopyalandı.";
+        });
+      }
+
+      renderCard("ozet");
+    })();
+
+  </script>
+</body>
+</html>
