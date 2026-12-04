@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import type { EwsCountryForecast } from "@/lib/ews";
+import type { EwsCountryForecast, EwsOsintPayload } from "@/lib/ews";
 import { Calendar, ChevronDown, ExternalLink, Search } from "lucide-react";
 
 const FLAG_STYLES: Record<
@@ -37,9 +37,11 @@ const FLAG_STYLES: Record<
 export function EwsCalendarClient({
   countries,
   todayStr,
+  osint,
 }: {
   countries: EwsCountryForecast[];
   todayStr: string;
+  osint?: EwsOsintPayload | null;
 }) {
   const [filter, setFilter] = useState<
     "all" | EwsCountryForecast["flagLevel"]
@@ -238,7 +240,8 @@ export function EwsCalendarClient({
                   className="w-full flex items-center justify-between text-xs font-mono font-semibold text-[#1e3a5f] py-1"
                 >
                   <span>
-                    Günlük İzlenen Resmi Kurumlar ({c.institutions.length})
+                    Resmi Kurumlar ({c.institutions.length}) &amp; 📡 Canlı OSINT (
+                    {osint?.byCountry?.[c.iso3]?.length ?? 0})
                   </span>
                   <ChevronDown
                     className={`w-4 h-4 transition-transform ${
@@ -247,20 +250,55 @@ export function EwsCalendarClient({
                   />
                 </button>
 
-                {isOpen && c.institutions.length > 0 && (
-                  <div className="mt-2 space-y-1.5">
-                    {c.institutions.map((inst) => (
-                      <a
-                        key={inst.pillar}
-                        href={inst.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center justify-between gap-2 text-xs p-2 rounded bg-[#faf9f6] hover:bg-[#f0ede4] text-[#1f2937]"
-                      >
-                        <span className="truncate">{inst.name}</span>
-                        <ExternalLink className="w-3.5 h-3.5 shrink-0 text-[#1e3a5f]" />
-                      </a>
-                    ))}
+                {isOpen && (
+                  <div className="mt-2 space-y-3">
+                    {osint?.byCountry?.[c.iso3]?.length ? (
+                      <div className="space-y-1.5">
+                        <div className="flex items-center justify-between text-[11px] font-mono text-[#8b1e3f] font-semibold">
+                          <span>📡 CANLI OSINT RADARI (SON 7 GÜN)</span>
+                          <span className="text-[10px] text-[#64748b]">
+                            {osint.updatedAtTsi}
+                          </span>
+                        </div>
+                        {osint.byCountry[c.iso3].map((sig, idx) => (
+                          <a
+                            key={`${c.iso3}-sig-${idx}`}
+                            href={sig.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="block p-2 rounded border border-[#f5c6d0] bg-[#fdf2f4]/60 hover:bg-[#fbe3e8]/70 text-xs text-[#1f2937]"
+                          >
+                            <div className="flex items-center justify-between gap-2 text-[10px] font-mono text-[#64748b] mb-0.5">
+                              <span className="truncate font-semibold text-[#8b1e3f]">
+                                {sig.source}
+                              </span>
+                              <span className="shrink-0">{sig.date}</span>
+                            </div>
+                            <div className="leading-snug">{sig.title}</div>
+                          </a>
+                        ))}
+                      </div>
+                    ) : null}
+
+                    {c.institutions.length > 0 && (
+                      <div className="space-y-1.5">
+                        <div className="text-[11px] font-mono text-[#1e3a5f] font-semibold">
+                          🏛️ GÜNLÜK İZLENEN RESMİ KURUMLAR ({c.institutions.length})
+                        </div>
+                        {c.institutions.map((inst) => (
+                          <a
+                            key={inst.pillar}
+                            href={inst.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center justify-between gap-2 text-xs p-2 rounded bg-[#faf9f6] hover:bg-[#f0ede4] text-[#1f2937]"
+                          >
+                            <span className="truncate">{inst.name}</span>
+                            <ExternalLink className="w-3.5 h-3.5 shrink-0 text-[#1e3a5f]" />
+                          </a>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 )}
               </div>

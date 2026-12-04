@@ -1,6 +1,31 @@
 import fs from "node:fs";
 import path from "node:path";
 
+export interface EwsOsintSignal {
+  date: string;
+  title: string;
+  source: string;
+  url: string;
+}
+
+export interface EwsOsintPayload {
+  updatedAtTsi: string;
+  scheduleTsi: string;
+  countriesWithSignals: number;
+  totalSignals: number;
+  byCountry: Record<string, EwsOsintSignal[]>;
+}
+
+export function getEwsLiveOsint(): EwsOsintPayload | null {
+  const p = path.join(process.cwd(), "content", "ews", "osint_live.json");
+  if (!fs.existsSync(p)) return null;
+  try {
+    return JSON.parse(fs.readFileSync(p, "utf-8")) as EwsOsintPayload;
+  } catch {
+    return null;
+  }
+}
+
 export interface EwsCountryForecast {
   iso2: string;
   iso3: string;
