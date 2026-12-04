@@ -38,6 +38,21 @@ export interface ChokepointItem {
   trend30: ChokepointDay[];
 }
 
+export interface EnergyFxQuote {
+  symbol: string;
+  label: string;
+  unit: string;
+  price: number;
+  pctChange: number | null;
+}
+
+export interface EnergyFxBand {
+  tcmbDate: string | null;
+  usdTry: number | null;
+  eurTry: number | null;
+  quotes: EnergyFxQuote[];
+}
+
 export interface ChokepointPayload {
   schemaVersion: string;
   source: string;
@@ -46,6 +61,7 @@ export interface ChokepointPayload {
   updatedAtTsi: string;
   latestObservationDate: string;
   scheduleTsi: string;
+  energyFx?: EnergyFxBand;
   summary: {
     totalChokepoints: number;
     criticalStress: number;

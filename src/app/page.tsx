@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { getAllReports } from "@/lib/reports";
-import { getEws23Countries } from "@/lib/ews";
+import { getEws23Countries, getEwsLiveOsint } from "@/lib/ews";
 import { getPublishedSpecialTopics } from "@/lib/specials";
+import { getChokepointRadarData } from "@/lib/chokepoints";
+import { getConflictRadarData } from "@/lib/conflicts";
+import { getInterdictionRadarData } from "@/lib/interdiction";
 import {
   ArchitectureSchema,
   PrioritySignalChart,
@@ -15,6 +18,11 @@ export default function HomePage() {
   const reports = getAllReports();
   const latest = reports[0];
   const ewsCountries = getEws23Countries();
+  const ewsOsint = getEwsLiveOsint();
+  const chokepoints = getChokepointRadarData();
+  const conflicts = getConflictRadarData();
+  const interdiction = getInterdictionRadarData();
+  const hormuz = chokepoints?.chokepoints.find((c) => c.nameEn === "Strait of Hormuz");
   const topRisk = ewsCountries.slice(0, 4);
   const publishedSpecials = getPublishedSpecialTopics();
   const featuredSpecial =
@@ -36,6 +44,71 @@ export default function HomePage() {
 
   return (
     <div className="space-y-8 sm:space-y-10">
+      {/* Tek Bakışta Canlı Komuta Telemetri Şeridi */}
+      <section className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <Link
+          href="/bogaz-radari"
+          className="group rounded-xl border border-[#7dd3fc] bg-[#f0f9ff] hover:bg-[#e0f2fe] p-3.5 transition-colors"
+        >
+          <div className="text-[10px] font-mono uppercase tracking-wider text-[#075985] font-semibold">
+            🌊 BOĞAZ KRİZ RADARI (AIS)
+          </div>
+          <div className="text-lg sm:text-xl font-bold text-[#0c4a6e] mt-1">
+            {hormuz
+              ? `Hürmüz ${hormuz.pctChange7v90 > 0 ? "+" : ""}${hormuz.pctChange7v90}%`
+              : `${chokepoints?.summary.criticalStress ?? 0} Kritik Boğaz`}
+          </div>
+          <div className="text-[11px] font-mono text-[#0369a1] mt-0.5">
+            {chokepoints?.summary.criticalStress ?? 0} kritik · {chokepoints?.summary.totalChokepoints ?? 0} boğaz ↗
+          </div>
+        </Link>
+
+        <Link
+          href="/catisma-haritasi"
+          className="group rounded-xl border border-[#fca5a5] bg-[#fef2f2] hover:bg-[#fee2e2] p-3.5 transition-colors"
+        >
+          <div className="text-[10px] font-mono uppercase tracking-wider text-[#991b1b] font-semibold">
+            🔥 ÇATIŞMA &amp; SAVAŞ HARİTASI
+          </div>
+          <div className="text-lg sm:text-xl font-bold text-[#7f1d1d] mt-1">
+            {conflicts?.summary.activeConflict ?? 0} Aktif · {conflicts?.summary.escalation ?? 0} Gerilim
+          </div>
+          <div className="text-[11px] font-mono text-[#b91c1c] mt-0.5">
+            {conflicts?.summary.theatersCovered ?? 8} cephe · {conflicts?.summary.totalEvents ?? 0} olay ↗
+          </div>
+        </Link>
+
+        <Link
+          href="/yaptirim-radari"
+          className="group rounded-xl border border-[#fcd34d] bg-[#fffbeb] hover:bg-[#fef3c7] p-3.5 transition-colors"
+        >
+          <div className="text-[10px] font-mono uppercase tracking-wider text-[#92400e] font-semibold">
+            ⚖️ YAPTIRIM &amp; 🇹🇷 HUKUK
+          </div>
+          <div className="text-lg sm:text-xl font-bold text-[#78350f] mt-1">
+            {interdiction?.alerts.length ?? 0} Doğrulanmış Kayıt
+          </div>
+          <div className="text-[11px] font-mono text-[#b45309] mt-0.5">
+            OFAC · FinCEN · Tahkim · Halkbank ↗
+          </div>
+        </Link>
+
+        <Link
+          href="/ews-takvim"
+          className="group rounded-xl border border-[#cbd5e1] bg-[#f8fafc] hover:bg-[#f1f5f9] p-3.5 transition-colors"
+        >
+          <div className="text-[10px] font-mono uppercase tracking-wider text-[#1e3a5f] font-semibold">
+            📡 23 ÜLKE EWS OSINT
+          </div>
+          <div className="text-lg sm:text-xl font-bold text-[#0f172a] mt-1">
+            {ewsOsint?.totalSignals ?? 0} Canlı Sinyal
+          </div>
+          <div className="text-[11px] font-mono text-[#475569] mt-0.5">
+            {ewsOsint?.countriesWithSignals ?? 0}/23 ülke · 138 kurum ↗
+          </div>
+        </Link>
+      </section>
+
       {/* Manşet - Son Rapor */}
       <section className="bg-white border border-[#e2dfd7] rounded-xl p-5 sm:p-10 shadow-sm space-y-6">
         <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-[#8b1e3f]">

@@ -13,6 +13,7 @@ import subprocess
 import sys
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
 from collections import defaultdict
 from pathlib import Path
 
@@ -92,6 +93,59 @@ def classify_status(pct_change: float):
     return "NORMAL", "NORMAL SEYİR"
 
 
+def fetch_energy_fx_band() -> dict:
+    band = {
+        "tcmbDate": None,
+        "usdTry": None,
+        "eurTry": None,
+        "quotes": [],
+    }
+    try:
+        req = urllib.request.Request(
+            "https://www.tcmb.gov.tr/kurlar/today.xml",
+            headers={"User-Agent": "Mozilla/5.0"},
+        )
+        with urllib.request.urlopen(req, timeout=15) as r:
+            root = ET.fromstring(r.read())
+            band["tcmbDate"] = root.attrib.get("Tarih")
+            for cur in root.findall("Currency"):
+                code = cur.attrib.get("CurrencyCode")
+                val = cur.findtext("ForexSelling")
+                if code == "USD" and val:
+                    band["usdTry"] = round(float(val), 4)
+                elif code == "EUR" and val:
+                    band["eurTry"] = round(float(val), 4)
+    except Exception:
+        pass
+
+    for sym, label, unit in [
+        ("BZ=F", "Brent Petrol", "$/varil"),
+        ("GC=F", "Ons Altın", "$/oz"),
+        ("^TNX", "ABD 10Y Tahvil", "%"),
+        ("DX-Y.NYB", "Dolar Endeksi (DXY)", "puan"),
+    ]:
+        try:
+            u = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym)}?range=5d&interval=1d"
+            req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=12) as r:
+                d = json.loads(r.read().decode("utf-8"))
+                meta = d["chart"]["result"][0]["meta"]
+                price = meta.get("regularMarketPrice")
+                prev = meta.get("chartPreviousClose")
+                if price is not None:
+                    pct = ((price - prev) / prev * 100.0) if prev else None
+                    band["quotes"].append({
+                        "symbol": sym,
+                        "label": label,
+                        "unit": unit,
+                        "price": round(float(price), 2),
+                        "pctChange": round(float(pct), 2) if pct is not None else None,
+                    })
+        except Exception:
+            pass
+    return band
+
+
 def run(push: bool = True):
     rows = fetch_portwatch_rows(days_back=100)
     by_port = defaultdict(list)
@@ -165,14 +219,17 @@ def run(push: bool = True):
     now_utc = datetime.datetime.now(datetime.timezone.utc)
     now_tsi = now_utc + datetime.timedelta(hours=3)
 
+    energy_fx = fetch_energy_fx_band()
+
     payload = {
-        "schemaVersion": "1.0",
+        "schemaVersion": "1.1",
         "source": "IMF PortWatch (UN Global Platform AIS Satellite Data)",
         "sourceUrl": "https://portwatch.imf.org/",
         "updatedAtUtc": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "updatedAtTsi": now_tsi.strftime("%d.%m.%Y %H:%M UTC+3"),
         "latestObservationDate": latest_data_date,
         "scheduleTsi": "Her gün 08:15 TSİ (05:15 UTC)",
+        "energyFx": energy_fx,
         "summary": {
             "totalChokepoints": len(chokepoints),
             "criticalStress": sum(1 for c in chokepoints if c["status"] == "CRITICAL_STRESS"),

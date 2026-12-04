@@ -291,6 +291,64 @@ export default function ChokepointRadarClient({
         </div>
       </div>
 
+      {/* Enerji, Emtia & TCMB Kur Etki Bandı */}
+      {data.energyFx &&
+        (data.energyFx.usdTry !== null || data.energyFx.quotes.length > 0) && (
+          <div className={`mt-5 rounded-xl border p-3.5 ${cardClass}`}>
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#8b1e3f]">
+                ⚡ ENERJİ, EMTİA &amp; TCMB RESMİ KUR ETKİ BANDI
+              </span>
+              {data.energyFx.tcmbDate && (
+                <span className={`text-[10px] font-mono ${mutedClass}`}>
+                  TCMB Tarih: {data.energyFx.tcmbDate}
+                </span>
+              )}
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs font-mono">
+              {data.energyFx.quotes.map((q) => (
+                <div
+                  key={q.symbol}
+                  className="rounded-lg border border-current/10 p-2.5"
+                >
+                  <div className={`text-[10px] ${mutedClass}`}>{q.label}</div>
+                  <div className="text-sm font-bold mt-0.5">
+                    {q.price} <span className="text-[10px] font-normal">{q.unit}</span>
+                  </div>
+                  {q.pctChange !== null && (
+                    <div
+                      className={`text-[10px] font-semibold ${
+                        q.pctChange >= 0 ? "text-red-600" : "text-emerald-600"
+                      }`}
+                    >
+                      {q.pctChange >= 0 ? "+" : ""}
+                      {q.pctChange}% (5g)
+                    </div>
+                  )}
+                </div>
+              ))}
+              {data.energyFx.usdTry !== null && (
+                <div className="rounded-lg border border-current/10 p-2.5">
+                  <div className={`text-[10px] ${mutedClass}`}>TCMB USD/TRY</div>
+                  <div className="text-sm font-bold mt-0.5">
+                    {data.energyFx.usdTry.toFixed(4)} ₺
+                  </div>
+                  <div className={`text-[10px] ${mutedClass}`}>Resmi Satış</div>
+                </div>
+              )}
+              {data.energyFx.eurTry !== null && (
+                <div className="rounded-lg border border-current/10 p-2.5">
+                  <div className={`text-[10px] ${mutedClass}`}>TCMB EUR/TRY</div>
+                  <div className="text-sm font-bold mt-0.5">
+                    {data.energyFx.eurTry.toFixed(4)} ₺
+                  </div>
+                  <div className={`text-[10px] ${mutedClass}`}>Resmi Satış</div>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+
       {/* Filter Toggle */}
       <div className="mt-5 flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap gap-2">
