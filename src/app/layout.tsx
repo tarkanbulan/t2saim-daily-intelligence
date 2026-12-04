@@ -9,9 +9,25 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 const newsreader = Newsreader({ subsets: ["latin"], variable: "--font-serif" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://t2saim-daily-intelligence.vercel.app"),
   title: "T2SAIM Günlük Stratejik İstihbarat Brifingi",
   description:
-    "Türkiye ve küresel sistem odaklı günlük açık kaynak (OSINT), makro-ekonomi, oyun teorisi, EWS 23 ülke takvimi ve kurumsal risk analizi bülteni.",
+    "Türkiye ve küresel sistem odaklı günlük açık kaynak (OSINT), 28 deniz boğazı uydu AIS, 8 cephe çatışma haritası, OFAC/FinCEN/Türkiye hukuk radarı ve EWS 23 ülke takvimi.",
+  openGraph: {
+    type: "website",
+    locale: "tr_TR",
+    url: "https://t2saim-daily-intelligence.vercel.app",
+    siteName: "Günlük Stratejik İstihbarat",
+    title: "Günlük Stratejik İstihbarat & Küresel Kriz Radarı",
+    description:
+      "28 Deniz Boğazı Uydu AIS · 8 Cephe Çatışma Haritası · Yaptırım & Türkiye Hukuk/Tahkim · 23 Ülke EWS Takvimi.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Günlük Stratejik İstihbarat & Küresel Kriz Radarı",
+    description:
+      "28 Deniz Boğazı Uydu AIS · 8 Cephe Çatışma Haritası · Yaptırım & Türkiye Hukuk/Tahkim · 23 Ülke EWS Takvimi.",
+  },
 };
 
 export default function RootLayout({

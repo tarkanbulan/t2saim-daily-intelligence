@@ -5,6 +5,7 @@ import { getPublishedSpecialTopics } from "@/lib/specials";
 import { getChokepointRadarData } from "@/lib/chokepoints";
 import { getConflictRadarData } from "@/lib/conflicts";
 import { getInterdictionRadarData } from "@/lib/interdiction";
+import WhatsappStatusCard from "@/components/WhatsappStatusCard";
 import {
   ArchitectureSchema,
   PrioritySignalChart,
@@ -23,6 +24,8 @@ export default function HomePage() {
   const conflicts = getConflictRadarData();
   const interdiction = getInterdictionRadarData();
   const hormuz = chokepoints?.chokepoints.find((c) => c.nameEn === "Strait of Hormuz");
+  const brent = chokepoints?.energyFx?.quotes.find((q) => q.symbol === "BZ=F")?.price ?? null;
+  const usdTry = chokepoints?.energyFx?.usdTry ?? null;
   const topRisk = ewsCountries.slice(0, 4);
   const publishedSpecials = getPublishedSpecialTopics();
   const featuredSpecial =
@@ -108,6 +111,19 @@ export default function HomePage() {
           </div>
         </Link>
       </section>
+
+      {/* WhatsApp Durum 9:16 Kartı & Paylaşım Çubuğu */}
+      <WhatsappStatusCard
+        dateLabel={latest.date || "04.12.2026"}
+        hormuzPct={hormuz?.pctChange7v90 ?? null}
+        criticalChokepoints={chokepoints?.summary.criticalStress ?? 0}
+        brentPrice={brent}
+        usdTry={usdTry}
+        activeConflicts={conflicts?.summary.activeConflict ?? 0}
+        escalationCount={conflicts?.summary.escalation ?? 0}
+        interdictionCount={interdiction?.alerts.length ?? 0}
+        ewsSignals={ewsOsint?.totalSignals ?? 0}
+      />
 
       {/* Manşet - Son Rapor */}
       <section className="bg-white border border-[#e2dfd7] rounded-xl p-5 sm:p-10 shadow-sm space-y-6">
