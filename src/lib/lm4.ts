@@ -54,6 +54,57 @@ export interface Lm4Telemetry {
   sha256?: string;
 }
 
+export interface Radar20Item {
+  id: number;
+  category: string;
+  evidence: string;
+  score: number;
+}
+
+export interface Radar20Report {
+  date: string;
+  cutoff_tr: string;
+  focus_axis: string;
+  bluf: string;
+  total_score: number;
+  band_label: string;
+  cognitive_load: number;
+  alert_level: string;
+  alert_note: string;
+  organic_h1_score: number;
+  stronger_hypotheses: string;
+  items: Radar20Item[];
+  entman: {
+    cluster: string;
+    problem: string;
+    attribution: string;
+    solution_and_blindspot: string;
+  }[];
+  sources: {
+    title: string;
+    publisher: string;
+    url: string;
+  }[];
+}
+
+export function getLatestRadar20(): Radar20Report | null {
+  const dir = path.join(process.cwd(), "content", "lm4");
+  if (!fs.existsSync(dir)) return null;
+  const files = fs
+    .readdirSync(dir)
+    .filter((f) => f.endsWith("_radar_20.json"))
+    .sort()
+    .reverse();
+  if (!files.length) return null;
+  try {
+    return JSON.parse(
+      fs.readFileSync(path.join(dir, files[0]), "utf-8")
+    ) as Radar20Report;
+  } catch {
+    return null;
+  }
+}
+
 export function getLatestLm4Telemetry(): Lm4Telemetry | null {
   const dir = path.join(process.cwd(), "content", "lm4");
   if (!fs.existsSync(dir)) return null;
