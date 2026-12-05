@@ -93,6 +93,12 @@ export default function RootLayout({
                 EWS 23 Ülke Takvimi
               </Link>
               <Link
+                href="/radar-akisi"
+                className="px-3 py-1.5 rounded-lg bg-[#ecfdf5] hover:bg-[#d1fae5] text-[#065f46] border border-[#6ee7b7] font-semibold transition-colors"
+              >
+                Canlı Akış
+              </Link>
+              <Link
                 href="/ozel-konular"
                 className="px-3 py-1.5 rounded-lg bg-[#8b1e3f] hover:bg-[#701631] text-white font-semibold transition-colors"
               >
