@@ -1,14 +1,14 @@
 {
   "schemaVersion": "1.0",
-  "updatedAtUtc": "2026-12-05T05:00:25Z",
-  "updatedAtTsi": "05.12.2026 08:00 UTC+3",
+  "updatedAtUtc": "2026-12-06T05:00:24Z",
+  "updatedAtTsi": "06.12.2026 08:00 UTC+3",
   "generator": "gcp-free-tier-interdiction-radar",
   "scheduleTsi": "Her gün 08:00 TSİ (05:00 UTC)",
   "summary": {
-    "totalAlerts": 50,
-    "vectorA": 39,
+    "totalAlerts": 53,
+    "vectorA": 41,
     "vectorB": 9,
-    "vectorC": 2,
+    "vectorC": 3,
     "countriesCovered": 20
   },
   "feeds": [
@@ -87,6 +87,28 @@
   ],
   "alerts": [
     {
+      "id": "usdt-trc20-89a547db70",
+      "date": "2026-12-06",
+      "vector": "C",
+      "vectorLabel": "Zincir İçi / TRC-20 Kara Liste",
+      "severity": "high",
+      "agency": "Tron / Tether Public Blacklist",
+      "title": "Kamusal TRC-20 USDT Kara Liste Güncellemesi (98 adres görüntülendi)",
+      "summary": "usdtbanlist.com kamusal akışında 98 Tron TRC-20 kara liste adresi tespit edildi. Örnek düğümler: TT41sYiQjiSrLJjnB7QqLArSBNRT5VQBe2, TBNs31NyxLNEjdCnUsJP3DLFngxKMk8EeA, TEYhM6CjyztcLbgvnMFJm8fY58vBfjGbQm, TQ4FQKSmtbLWWGj14c4bofSEBKT6JoGMnT.",
+      "country": "Küresel / Zincir İçi",
+      "iso3": "USA",
+      "lat": 22.3193,
+      "lon": 114.1694,
+      "entities": [
+        "TT41sYiQjiSrLJjnB7QqLArSBNRT5VQBe2",
+        "TBNs31NyxLNEjdCnUsJP3DLFngxKMk8EeA",
+        "TEYhM6CjyztcLbgvnMFJm8fY58vBfjGbQm",
+        "TQ4FQKSmtbLWWGj14c4bofSEBKT6JoGMnT"
+      ],
+      "sourceName": "usdtbanlist.com",
+      "sourceUrl": "https://usdtbanlist.com/latest-tron-blacklist-events"
+    },
+    {
       "id": "usdt-trc20-a2c14989b3",
       "date": "2026-12-04",
       "vector": "C",
@@ -107,6 +129,27 @@
       ],
       "sourceName": "usdtbanlist.com",
       "sourceUrl": "https://usdtbanlist.com/latest-tron-blacklist-events"
+    },
+    {
+      "id": "tr-legal-tr-5eaf33fe04",
+      "date": "2026-12-04",
+      "vector": "A",
+      "vectorLabel": "Türkiye Hukuk, Tahkim & Soruşturma",
+      "severity": "high",
+      "agency": "Türkiye Hukuk & Soruşturma Radarı",
+      "title": "Türkiye'nin üreten gücü Halkbank, yeşil dönüşüme güç katmaya devam ediyor. - Para Dergi",
+      "summary": "Türkiye'nin üreten gücü Halkbank, yeşil dönüşüme güç katmaya devam ediyor. Para Dergi",
+      "country": "Türkiye",
+      "iso3": "TUR",
+      "lat": 39.9334,
+      "lon": 32.8597,
+      "entities": [
+        "Türkiye Hukuk & Soruşturma Radarı",
+        "Türkiye",
+        "Türkiye Hukuk & Tahkim"
+      ],
+      "sourceName": "Türkiye Mahkeme, Tahkim, MASAK & Soruşturma (TR)",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNWWJTTU9ENld6UDk1aU1rMkJOaVJSYWFxZDlzc1pPTklpRGJhT1B5S0l4VXJfMTczSUlJWEZwOVZ2c2RORjZUVnduc0tRUExSR1FKMXdPZ0gyTnF5N2tyVjZvcDh6dWMxR2o0M3ZhMUdwREFxOTk4RUdkTDA1ZVVGYUNndjBhdThyREhVZ1k2eHBza3VXRmZrd29KZGtxT2w5dmRmX3psZUVxTzJ4QjZtZ0dVVnFsMGdjSXNr?oc=5"
     },
     {
       "id": "us-doj-2026-12-03-guatemala-mayor",
@@ -148,6 +191,27 @@
       ],
       "sourceName": "BM Güvenlik Konseyi Yaptırım Akışı",
       "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1168924"
+    },
+    {
+      "id": "tr-legal-tr-ceebf80b9b",
+      "date": "2026-12-03",
+      "vector": "A",
+      "vectorLabel": "Türkiye Hukuk, Tahkim & Soruşturma",
+      "severity": "high",
+      "agency": "Türkiye Hukuk & Soruşturma Radarı",
+      "title": "TBB TAHKİM MERKEZİ’NDEN ANAYASA MAHKEMESİ’NE ZİYARET - Türkiye Barolar Birliği",
+      "summary": "TBB TAHKİM MERKEZİ’NDEN ANAYASA MAHKEMESİ’NE ZİYARET Türkiye Barolar Birliği",
+      "country": "Türkiye",
+      "iso3": "TUR",
+      "lat": 39.9334,
+      "lon": 32.8597,
+      "entities": [
+        "Türkiye Hukuk & Soruşturma Radarı",
+        "Türkiye",
+        "Türkiye Hukuk & Tahkim"
+      ],
+      "sourceName": "Türkiye Mahkeme, Tahkim, MASAK & Soruşturma (TR)",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE00Wi1BVmpvYWl3VXJCSl9RNWtqdTJXa3lTWjluMWw0SWZZQ1dVVngyb1VLal9ETGlsOXRWWnJocWFUR3p5amhoOUlucjdVMklieGc?oc=5"
     },
     {
       "id": "tr-legal-en-49e048ef4c",
