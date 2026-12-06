@@ -2,8 +2,8 @@
   "schemaVersion": "1.1",
   "source": "IMF PortWatch (UN Global Platform AIS Satellite Data)",
   "sourceUrl": "https://portwatch.imf.org/",
-  "updatedAtUtc": "2026-12-05T05:15:02Z",
-  "updatedAtTsi": "05.12.2026 08:15 UTC+3",
+  "updatedAtUtc": "2026-12-06T05:15:02Z",
+  "updatedAtTsi": "06.12.2026 08:15 UTC+3",
   "latestObservationDate": "2026-11-29",
   "scheduleTsi": "Her gün 08:15 TSİ (05:15 UTC)",
   "energyFx": {
@@ -15,15 +15,15 @@
         "symbol": "BZ=F",
         "label": "Brent Petrol",
         "unit": "$/varil",
-        "price": 91.44,
-        "pctChange": -4.41
+        "price": 91.63,
+        "pctChange": -3.33
       },
       {
         "symbol": "GC=F",
         "label": "Ons Altın",
         "unit": "$/oz",
-        "price": 3820.1,
-        "pctChange": 4.21
+        "price": 3783.3,
+        "pctChange": 4.29
       },
       {
         "symbol": "^TNX",
@@ -37,16 +37,16 @@
         "label": "Dolar Endeksi (DXY)",
         "unit": "puan",
         "price": 104.94,
-        "pctChange": 0.53
+        "pctChange": 0.21
       }
     ]
   },
   "summary": {
     "totalChokepoints": 28,
     "criticalStress": 3,
-    "elevatedStress": 2,
+    "elevatedStress": 1,
     "reroutingSpike": 1,
-    "normal": 22
+    "normal": 23
   },
   "chokepoints": [
     {
@@ -63,10 +63,10 @@
       "latestCapacity": 0,
       "avg7Total": 0.4,
       "avg90Total": 3.2,
-      "pctChange7v90": -86.6,
+      "pctChange7v90": -86.7,
       "avg7Tanker": 0.1,
       "avg90Tanker": 1.6,
-      "tankerPctChange": -91.0,
+      "tankerPctChange": -91.1,
       "status": "CRITICAL_STRESS",
       "statusLabel": "KRİTİK DARBOĞAZ STRESİ",
       "trend30": [
@@ -295,11 +295,11 @@
       "latestContainer": 0,
       "latestCapacity": 1124,
       "avg7Total": 1.7,
-      "avg90Total": 3.5,
-      "pctChange7v90": -51.6,
+      "avg90Total": 3.6,
+      "pctChange7v90": -51.9,
       "avg7Tanker": 0.4,
       "avg90Tanker": 0.9,
-      "tankerPctChange": -50.4,
+      "tankerPctChange": -49.6,
       "status": "CRITICAL_STRESS",
       "statusLabel": "KRİTİK DARBOĞAZ STRESİ",
       "trend30": [
@@ -528,11 +528,11 @@
       "latestContainer": 5,
       "latestCapacity": 520561,
       "avg7Total": 25.7,
-      "avg90Total": 45.6,
-      "pctChange7v90": -43.6,
+      "avg90Total": 45.5,
+      "pctChange7v90": -43.5,
       "avg7Tanker": 9.0,
       "avg90Tanker": 12.8,
-      "tankerPctChange": -29.6,
+      "tankerPctChange": -29.5,
       "status": "CRITICAL_STRESS",
       "statusLabel": "KRİTİK DARBOĞAZ STRESİ",
       "trend30": [
@@ -762,10 +762,10 @@
       "latestCapacity": 33944,
       "avg7Total": 3.9,
       "avg90Total": 5.3,
-      "pctChange7v90": -27.2,
+      "pctChange7v90": -26.9,
       "avg7Tanker": 1.0,
       "avg90Tanker": 1.4,
-      "tankerPctChange": -30.2,
+      "tankerPctChange": -30.4,
       "status": "ELEVATED_STRESS",
       "statusLabel": "DÜŞÜŞ / STRES UYARISI",
       "trend30": [
@@ -982,239 +982,6 @@
       ]
     },
     {
-      "id": "cape-of-good-hope",
-      "nameEn": "Cape of Good Hope",
-      "nameTr": "Ümit Burnu",
-      "lat": -34.35,
-      "lon": 18.47,
-      "cargo": "Kızıldeniz Alternatif Kaçış Rotası",
-      "latestDate": "2026-11-29",
-      "latestTotal": 66,
-      "latestTanker": 17,
-      "latestContainer": 11,
-      "latestCapacity": 3772471,
-      "avg7Total": 71.4,
-      "avg90Total": 84.1,
-      "pctChange7v90": -15.1,
-      "avg7Tanker": 14.9,
-      "avg90Tanker": 18.3,
-      "tankerPctChange": -19.0,
-      "status": "ELEVATED_STRESS",
-      "statusLabel": "DÜŞÜŞ / STRES UYARISI",
-      "trend30": [
-        {
-          "date": "2026-10-31",
-          "total": 92,
-          "tanker": 15,
-          "container": 18,
-          "capacity": 6339919
-        },
-        {
-          "date": "2026-11-01",
-          "total": 90,
-          "tanker": 19,
-          "container": 10,
-          "capacity": 6883877
-        },
-        {
-          "date": "2026-11-02",
-          "total": 90,
-          "tanker": 19,
-          "container": 11,
-          "capacity": 4247759
-        },
-        {
-          "date": "2026-11-03",
-          "total": 80,
-          "tanker": 17,
-          "container": 11,
-          "capacity": 5522102
-        },
-        {
-          "date": "2026-11-04",
-          "total": 84,
-          "tanker": 16,
-          "container": 15,
-          "capacity": 4800023
-        },
-        {
-          "date": "2026-11-05",
-          "total": 70,
-          "tanker": 15,
-          "container": 12,
-          "capacity": 5434695
-        },
-        {
-          "date": "2026-11-06",
-          "total": 65,
-          "tanker": 10,
-          "container": 9,
-          "capacity": 4703743
-        },
-        {
-          "date": "2026-11-07",
-          "total": 79,
-          "tanker": 16,
-          "container": 14,
-          "capacity": 4852344
-        },
-        {
-          "date": "2026-11-08",
-          "total": 77,
-          "tanker": 18,
-          "container": 17,
-          "capacity": 3461835
-        },
-        {
-          "date": "2026-11-09",
-          "total": 77,
-          "tanker": 13,
-          "container": 13,
-          "capacity": 4699948
-        },
-        {
-          "date": "2026-11-10",
-          "total": 70,
-          "tanker": 12,
-          "container": 12,
-          "capacity": 5872624
-        },
-        {
-          "date": "2026-11-11",
-          "total": 64,
-          "tanker": 16,
-          "container": 13,
-          "capacity": 3038762
-        },
-        {
-          "date": "2026-11-12",
-          "total": 79,
-          "tanker": 20,
-          "container": 14,
-          "capacity": 4720594
-        },
-        {
-          "date": "2026-11-13",
-          "total": 80,
-          "tanker": 16,
-          "container": 12,
-          "capacity": 4981620
-        },
-        {
-          "date": "2026-11-14",
-          "total": 68,
-          "tanker": 18,
-          "container": 7,
-          "capacity": 4030201
-        },
-        {
-          "date": "2026-11-15",
-          "total": 87,
-          "tanker": 26,
-          "container": 12,
-          "capacity": 5672285
-        },
-        {
-          "date": "2026-11-16",
-          "total": 69,
-          "tanker": 18,
-          "container": 9,
-          "capacity": 4213383
-        },
-        {
-          "date": "2026-11-17",
-          "total": 59,
-          "tanker": 18,
-          "container": 7,
-          "capacity": 2817713
-        },
-        {
-          "date": "2026-11-18",
-          "total": 70,
-          "tanker": 19,
-          "container": 14,
-          "capacity": 4120464
-        },
-        {
-          "date": "2026-11-19",
-          "total": 72,
-          "tanker": 13,
-          "container": 15,
-          "capacity": 4594038
-        },
-        {
-          "date": "2026-11-20",
-          "total": 57,
-          "tanker": 16,
-          "container": 10,
-          "capacity": 3665018
-        },
-        {
-          "date": "2026-11-21",
-          "total": 69,
-          "tanker": 16,
-          "container": 7,
-          "capacity": 4932837
-        },
-        {
-          "date": "2026-11-22",
-          "total": 84,
-          "tanker": 27,
-          "container": 10,
-          "capacity": 4641523
-        },
-        {
-          "date": "2026-11-23",
-          "total": 82,
-          "tanker": 16,
-          "container": 13,
-          "capacity": 4904532
-        },
-        {
-          "date": "2026-11-24",
-          "total": 71,
-          "tanker": 17,
-          "container": 6,
-          "capacity": 4357763
-        },
-        {
-          "date": "2026-11-25",
-          "total": 65,
-          "tanker": 14,
-          "container": 8,
-          "capacity": 4111970
-        },
-        {
-          "date": "2026-11-26",
-          "total": 69,
-          "tanker": 13,
-          "container": 12,
-          "capacity": 3137064
-        },
-        {
-          "date": "2026-11-27",
-          "total": 76,
-          "tanker": 17,
-          "container": 15,
-          "capacity": 4744635
-        },
-        {
-          "date": "2026-11-28",
-          "total": 71,
-          "tanker": 10,
-          "container": 14,
-          "capacity": 5004379
-        },
-        {
-          "date": "2026-11-29",
-          "total": 66,
-          "tanker": 17,
-          "container": 11,
-          "capacity": 3772471
-        }
-      ]
-    },
-    {
       "id": "kerch-strait",
       "nameEn": "Kerch Strait",
       "nameTr": "Kerç Boğazı",
@@ -1228,10 +995,10 @@
       "latestCapacity": 0,
       "avg7Total": 0.4,
       "avg90Total": 0.1,
-      "pctChange7v90": 371.4,
+      "pctChange7v90": 366.1,
       "avg7Tanker": 0.4,
       "avg90Tanker": 0.0,
-      "tankerPctChange": 842.9,
+      "tankerPctChange": 832.1,
       "status": "REROUTING_SPIKE",
       "statusLabel": "ROTA KAYMASI / YIĞILMA",
       "trend30": [
@@ -1448,6 +1215,239 @@
       ]
     },
     {
+      "id": "cape-of-good-hope",
+      "nameEn": "Cape of Good Hope",
+      "nameTr": "Ümit Burnu",
+      "lat": -34.35,
+      "lon": 18.47,
+      "cargo": "Kızıldeniz Alternatif Kaçış Rotası",
+      "latestDate": "2026-11-29",
+      "latestTotal": 66,
+      "latestTanker": 17,
+      "latestContainer": 11,
+      "latestCapacity": 3772471,
+      "avg7Total": 71.4,
+      "avg90Total": 83.9,
+      "pctChange7v90": -14.9,
+      "avg7Tanker": 14.9,
+      "avg90Tanker": 18.3,
+      "tankerPctChange": -19.0,
+      "status": "NORMAL",
+      "statusLabel": "NORMAL SEYİR",
+      "trend30": [
+        {
+          "date": "2026-10-31",
+          "total": 92,
+          "tanker": 15,
+          "container": 18,
+          "capacity": 6339919
+        },
+        {
+          "date": "2026-11-01",
+          "total": 90,
+          "tanker": 19,
+          "container": 10,
+          "capacity": 6883877
+        },
+        {
+          "date": "2026-11-02",
+          "total": 90,
+          "tanker": 19,
+          "container": 11,
+          "capacity": 4247759
+        },
+        {
+          "date": "2026-11-03",
+          "total": 80,
+          "tanker": 17,
+          "container": 11,
+          "capacity": 5522102
+        },
+        {
+          "date": "2026-11-04",
+          "total": 84,
+          "tanker": 16,
+          "container": 15,
+          "capacity": 4800023
+        },
+        {
+          "date": "2026-11-05",
+          "total": 70,
+          "tanker": 15,
+          "container": 12,
+          "capacity": 5434695
+        },
+        {
+          "date": "2026-11-06",
+          "total": 65,
+          "tanker": 10,
+          "container": 9,
+          "capacity": 4703743
+        },
+        {
+          "date": "2026-11-07",
+          "total": 79,
+          "tanker": 16,
+          "container": 14,
+          "capacity": 4852344
+        },
+        {
+          "date": "2026-11-08",
+          "total": 77,
+          "tanker": 18,
+          "container": 17,
+          "capacity": 3461835
+        },
+        {
+          "date": "2026-11-09",
+          "total": 77,
+          "tanker": 13,
+          "container": 13,
+          "capacity": 4699948
+        },
+        {
+          "date": "2026-11-10",
+          "total": 70,
+          "tanker": 12,
+          "container": 12,
+          "capacity": 5872624
+        },
+        {
+          "date": "2026-11-11",
+          "total": 64,
+          "tanker": 16,
+          "container": 13,
+          "capacity": 3038762
+        },
+        {
+          "date": "2026-11-12",
+          "total": 79,
+          "tanker": 20,
+          "container": 14,
+          "capacity": 4720594
+        },
+        {
+          "date": "2026-11-13",
+          "total": 80,
+          "tanker": 16,
+          "container": 12,
+          "capacity": 4981620
+        },
+        {
+          "date": "2026-11-14",
+          "total": 68,
+          "tanker": 18,
+          "container": 7,
+          "capacity": 4030201
+        },
+        {
+          "date": "2026-11-15",
+          "total": 87,
+          "tanker": 26,
+          "container": 12,
+          "capacity": 5672285
+        },
+        {
+          "date": "2026-11-16",
+          "total": 69,
+          "tanker": 18,
+          "container": 9,
+          "capacity": 4213383
+        },
+        {
+          "date": "2026-11-17",
+          "total": 59,
+          "tanker": 18,
+          "container": 7,
+          "capacity": 2817713
+        },
+        {
+          "date": "2026-11-18",
+          "total": 70,
+          "tanker": 19,
+          "container": 14,
+          "capacity": 4120464
+        },
+        {
+          "date": "2026-11-19",
+          "total": 72,
+          "tanker": 13,
+          "container": 15,
+          "capacity": 4594038
+        },
+        {
+          "date": "2026-11-20",
+          "total": 57,
+          "tanker": 16,
+          "container": 10,
+          "capacity": 3665018
+        },
+        {
+          "date": "2026-11-21",
+          "total": 69,
+          "tanker": 16,
+          "container": 7,
+          "capacity": 4932837
+        },
+        {
+          "date": "2026-11-22",
+          "total": 84,
+          "tanker": 27,
+          "container": 10,
+          "capacity": 4641523
+        },
+        {
+          "date": "2026-11-23",
+          "total": 82,
+          "tanker": 16,
+          "container": 13,
+          "capacity": 4904532
+        },
+        {
+          "date": "2026-11-24",
+          "total": 71,
+          "tanker": 17,
+          "container": 6,
+          "capacity": 4357763
+        },
+        {
+          "date": "2026-11-25",
+          "total": 65,
+          "tanker": 14,
+          "container": 8,
+          "capacity": 4111970
+        },
+        {
+          "date": "2026-11-26",
+          "total": 69,
+          "tanker": 13,
+          "container": 12,
+          "capacity": 3137064
+        },
+        {
+          "date": "2026-11-27",
+          "total": 76,
+          "tanker": 17,
+          "container": 15,
+          "capacity": 4744635
+        },
+        {
+          "date": "2026-11-28",
+          "total": 71,
+          "tanker": 10,
+          "container": 14,
+          "capacity": 5004379
+        },
+        {
+          "date": "2026-11-29",
+          "total": 66,
+          "tanker": 17,
+          "container": 11,
+          "capacity": 3772471
+        }
+      ]
+    },
+    {
       "id": "torres-strait",
       "nameEn": "Torres Strait",
       "nameTr": "Torres Boğazı",
@@ -1464,7 +1464,7 @@
       "pctChange7v90": -13.9,
       "avg7Tanker": 1.1,
       "avg90Tanker": 1.4,
-      "tankerPctChange": -16.9,
+      "tankerPctChange": -17.8,
       "status": "NORMAL",
       "statusLabel": "NORMAL SEYİR",
       "trend30": [
@@ -1693,11 +1693,11 @@
       "latestContainer": 0,
       "latestCapacity": 0,
       "avg7Total": 43.4,
-      "avg90Total": 49.8,
-      "pctChange7v90": -12.9,
+      "avg90Total": 49.6,
+      "pctChange7v90": -12.5,
       "avg7Tanker": 13.4,
       "avg90Tanker": 14.4,
-      "tankerPctChange": -6.9,
+      "tankerPctChange": -6.8,
       "status": "NORMAL",
       "statusLabel": "NORMAL SEYİR",
       "trend30": [
@@ -1926,11 +1926,11 @@
       "latestContainer": 3,
       "latestCapacity": 281885,
       "avg7Total": 8.0,
-      "avg90Total": 9.0,
-      "pctChange7v90": -10.7,
+      "avg90Total": 8.9,
+      "pctChange7v90": -10.5,
       "avg7Tanker": 3.1,
       "avg90Tanker": 2.8,
-      "tankerPctChange": 12.9,
+      "tankerPctChange": 13.5,
       "status": "NORMAL",
       "statusLabel": "NORMAL SEYİR",
       "trend30": [
@@ -2159,11 +2159,11 @@
       "latestContainer": 36,
       "latestCapacity": 2271157,
       "avg7Total": 187.0,
-      "avg90Total": 208.0,
+      "avg90Total": 207.9,
       "pctChange7v90": -10.1,
       "avg7Tanker": 52.1,
-      "avg90Tanker": 54.3,
-      "tankerPctChange": -4.0,
+      "avg90Tanker": 54.2,
+      "tankerPctChange": -3.9,
       "status": "NORMAL",
       "statusLabel": "NORMAL SEYİR",
       "trend30": [
@@ -2393,7 +2393,7 @@
       "latestCapacity": 393803,
       "avg7Total": 10.7,
       "avg90Total": 11.8,
-      "pctChange7v90": -9.1,
+      "pctChange7v90": -8.9,
       "avg7Tanker": 2.6,
       "avg90Tanker": 2.9,
       "tankerPctChange": -9.8,
@@ -2629,7 +2629,7 @@
       "pctChange7v90": -8.8,
       "avg7Tanker": 9.3,
       "avg90Tanker": 12.4,
-      "tankerPctChange": -25.0,
+      "tankerPctChange": -24.9,
       "status": "NORMAL",
       "statusLabel": "NORMAL SEYİR",
       "trend30": [
@@ -2859,10 +2859,10 @@
       "latestCapacity": 218006,
       "avg7Total": 13.7,
       "avg90Total": 15.0,
-      "pctChange7v90": -8.5,
+      "pctChange7v90": -8.6,
       "avg7Tanker": 0.9,
       "avg90Tanker": 1.5,
-      "tankerPctChange": -44.5,
+      "tankerPctChange": -44.3,
       "status": "NORMAL",
       "statusLabel": "NORMAL SEYİR",
       "trend30": [
@@ -3091,11 +3091,11 @@
       "latestContainer": 2,
       "latestCapacity": 2631620,
       "avg7Total": 48.9,
-      "avg90Total": 52.6,
-      "pctChange7v90": -7.1,
+      "avg90Total": 52.7,
+      "pctChange7v90": -7.3,
       "avg7Tanker": 5.3,
       "avg90Tanker": 4.7,
-      "tankerPctChange": 12.9,
+      "tankerPctChange": 12.7,
       "status": "NORMAL",
       "statusLabel": "NORMAL SEYİR",
       "trend30": [
@@ -3308,239 +3308,6 @@
           "tanker": 4,
           "container": 2,
           "capacity": 2631620
-        }
-      ]
-    },
-    {
-      "id": "oresund-strait",
-      "nameEn": "Oresund Strait",
-      "nameTr": "Oresund Strait",
-      "lat": 20.0,
-      "lon": 20.0,
-      "cargo": "Küresel Deniz Ticareti Koridoru",
-      "latestDate": "2026-11-29",
-      "latestTotal": 33,
-      "latestTanker": 7,
-      "latestContainer": 2,
-      "latestCapacity": 75075,
-      "avg7Total": 37.1,
-      "avg90Total": 39.7,
-      "pctChange7v90": -6.4,
-      "avg7Tanker": 7.4,
-      "avg90Tanker": 8.9,
-      "tankerPctChange": -16.6,
-      "status": "NORMAL",
-      "statusLabel": "NORMAL SEYİR",
-      "trend30": [
-        {
-          "date": "2026-10-31",
-          "total": 37,
-          "tanker": 5,
-          "container": 1,
-          "capacity": 48669
-        },
-        {
-          "date": "2026-11-01",
-          "total": 40,
-          "tanker": 13,
-          "container": 7,
-          "capacity": 125400
-        },
-        {
-          "date": "2026-11-02",
-          "total": 30,
-          "tanker": 9,
-          "container": 2,
-          "capacity": 61077
-        },
-        {
-          "date": "2026-11-03",
-          "total": 49,
-          "tanker": 10,
-          "container": 5,
-          "capacity": 165066
-        },
-        {
-          "date": "2026-11-04",
-          "total": 60,
-          "tanker": 14,
-          "container": 4,
-          "capacity": 101189
-        },
-        {
-          "date": "2026-11-05",
-          "total": 42,
-          "tanker": 11,
-          "container": 5,
-          "capacity": 71226
-        },
-        {
-          "date": "2026-11-06",
-          "total": 41,
-          "tanker": 8,
-          "container": 5,
-          "capacity": 80891
-        },
-        {
-          "date": "2026-11-07",
-          "total": 40,
-          "tanker": 9,
-          "container": 9,
-          "capacity": 65499
-        },
-        {
-          "date": "2026-11-08",
-          "total": 44,
-          "tanker": 10,
-          "container": 6,
-          "capacity": 65048
-        },
-        {
-          "date": "2026-11-09",
-          "total": 38,
-          "tanker": 12,
-          "container": 5,
-          "capacity": 186575
-        },
-        {
-          "date": "2026-11-10",
-          "total": 41,
-          "tanker": 10,
-          "container": 6,
-          "capacity": 85302
-        },
-        {
-          "date": "2026-11-11",
-          "total": 37,
-          "tanker": 9,
-          "container": 5,
-          "capacity": 103188
-        },
-        {
-          "date": "2026-11-12",
-          "total": 40,
-          "tanker": 13,
-          "container": 6,
-          "capacity": 71465
-        },
-        {
-          "date": "2026-11-13",
-          "total": 34,
-          "tanker": 9,
-          "container": 4,
-          "capacity": 50682
-        },
-        {
-          "date": "2026-11-14",
-          "total": 40,
-          "tanker": 8,
-          "container": 5,
-          "capacity": 84765
-        },
-        {
-          "date": "2026-11-15",
-          "total": 41,
-          "tanker": 8,
-          "container": 2,
-          "capacity": 141986
-        },
-        {
-          "date": "2026-11-16",
-          "total": 34,
-          "tanker": 5,
-          "container": 4,
-          "capacity": 200858
-        },
-        {
-          "date": "2026-11-17",
-          "total": 32,
-          "tanker": 7,
-          "container": 2,
-          "capacity": 59686
-        },
-        {
-          "date": "2026-11-18",
-          "total": 36,
-          "tanker": 8,
-          "container": 6,
-          "capacity": 69790
-        },
-        {
-          "date": "2026-11-19",
-          "total": 45,
-          "tanker": 9,
-          "container": 5,
-          "capacity": 106326
-        },
-        {
-          "date": "2026-11-20",
-          "total": 38,
-          "tanker": 12,
-          "container": 6,
-          "capacity": 72783
-        },
-        {
-          "date": "2026-11-21",
-          "total": 43,
-          "tanker": 12,
-          "container": 3,
-          "capacity": 83509
-        },
-        {
-          "date": "2026-11-22",
-          "total": 36,
-          "tanker": 10,
-          "container": 2,
-          "capacity": 45495
-        },
-        {
-          "date": "2026-11-23",
-          "total": 36,
-          "tanker": 5,
-          "container": 4,
-          "capacity": 79323
-        },
-        {
-          "date": "2026-11-24",
-          "total": 35,
-          "tanker": 7,
-          "container": 4,
-          "capacity": 50187
-        },
-        {
-          "date": "2026-11-25",
-          "total": 38,
-          "tanker": 11,
-          "container": 2,
-          "capacity": 63442
-        },
-        {
-          "date": "2026-11-26",
-          "total": 36,
-          "tanker": 6,
-          "container": 6,
-          "capacity": 104374
-        },
-        {
-          "date": "2026-11-27",
-          "total": 35,
-          "tanker": 7,
-          "container": 9,
-          "capacity": 72983
-        },
-        {
-          "date": "2026-11-28",
-          "total": 47,
-          "tanker": 9,
-          "container": 3,
-          "capacity": 60946
-        },
-        {
-          "date": "2026-11-29",
-          "total": 33,
-          "tanker": 7,
-          "container": 2,
-          "capacity": 75075
         }
       ]
     },
@@ -3778,6 +3545,239 @@
       ]
     },
     {
+      "id": "oresund-strait",
+      "nameEn": "Oresund Strait",
+      "nameTr": "Oresund Strait",
+      "lat": 20.0,
+      "lon": 20.0,
+      "cargo": "Küresel Deniz Ticareti Koridoru",
+      "latestDate": "2026-11-29",
+      "latestTotal": 33,
+      "latestTanker": 7,
+      "latestContainer": 2,
+      "latestCapacity": 75075,
+      "avg7Total": 37.1,
+      "avg90Total": 39.7,
+      "pctChange7v90": -6.3,
+      "avg7Tanker": 7.4,
+      "avg90Tanker": 9.0,
+      "tankerPctChange": -17.1,
+      "status": "NORMAL",
+      "statusLabel": "NORMAL SEYİR",
+      "trend30": [
+        {
+          "date": "2026-10-31",
+          "total": 37,
+          "tanker": 5,
+          "container": 1,
+          "capacity": 48669
+        },
+        {
+          "date": "2026-11-01",
+          "total": 40,
+          "tanker": 13,
+          "container": 7,
+          "capacity": 125400
+        },
+        {
+          "date": "2026-11-02",
+          "total": 30,
+          "tanker": 9,
+          "container": 2,
+          "capacity": 61077
+        },
+        {
+          "date": "2026-11-03",
+          "total": 49,
+          "tanker": 10,
+          "container": 5,
+          "capacity": 165066
+        },
+        {
+          "date": "2026-11-04",
+          "total": 60,
+          "tanker": 14,
+          "container": 4,
+          "capacity": 101189
+        },
+        {
+          "date": "2026-11-05",
+          "total": 42,
+          "tanker": 11,
+          "container": 5,
+          "capacity": 71226
+        },
+        {
+          "date": "2026-11-06",
+          "total": 41,
+          "tanker": 8,
+          "container": 5,
+          "capacity": 80891
+        },
+        {
+          "date": "2026-11-07",
+          "total": 40,
+          "tanker": 9,
+          "container": 9,
+          "capacity": 65499
+        },
+        {
+          "date": "2026-11-08",
+          "total": 44,
+          "tanker": 10,
+          "container": 6,
+          "capacity": 65048
+        },
+        {
+          "date": "2026-11-09",
+          "total": 38,
+          "tanker": 12,
+          "container": 5,
+          "capacity": 186575
+        },
+        {
+          "date": "2026-11-10",
+          "total": 41,
+          "tanker": 10,
+          "container": 6,
+          "capacity": 85302
+        },
+        {
+          "date": "2026-11-11",
+          "total": 37,
+          "tanker": 9,
+          "container": 5,
+          "capacity": 103188
+        },
+        {
+          "date": "2026-11-12",
+          "total": 40,
+          "tanker": 13,
+          "container": 6,
+          "capacity": 71465
+        },
+        {
+          "date": "2026-11-13",
+          "total": 34,
+          "tanker": 9,
+          "container": 4,
+          "capacity": 50682
+        },
+        {
+          "date": "2026-11-14",
+          "total": 40,
+          "tanker": 8,
+          "container": 5,
+          "capacity": 84765
+        },
+        {
+          "date": "2026-11-15",
+          "total": 41,
+          "tanker": 8,
+          "container": 2,
+          "capacity": 141986
+        },
+        {
+          "date": "2026-11-16",
+          "total": 34,
+          "tanker": 5,
+          "container": 4,
+          "capacity": 200858
+        },
+        {
+          "date": "2026-11-17",
+          "total": 32,
+          "tanker": 7,
+          "container": 2,
+          "capacity": 59686
+        },
+        {
+          "date": "2026-11-18",
+          "total": 36,
+          "tanker": 8,
+          "container": 6,
+          "capacity": 69790
+        },
+        {
+          "date": "2026-11-19",
+          "total": 45,
+          "tanker": 9,
+          "container": 5,
+          "capacity": 106326
+        },
+        {
+          "date": "2026-11-20",
+          "total": 38,
+          "tanker": 12,
+          "container": 6,
+          "capacity": 72783
+        },
+        {
+          "date": "2026-11-21",
+          "total": 43,
+          "tanker": 12,
+          "container": 3,
+          "capacity": 83509
+        },
+        {
+          "date": "2026-11-22",
+          "total": 36,
+          "tanker": 10,
+          "container": 2,
+          "capacity": 45495
+        },
+        {
+          "date": "2026-11-23",
+          "total": 36,
+          "tanker": 5,
+          "container": 4,
+          "capacity": 79323
+        },
+        {
+          "date": "2026-11-24",
+          "total": 35,
+          "tanker": 7,
+          "container": 4,
+          "capacity": 50187
+        },
+        {
+          "date": "2026-11-25",
+          "total": 38,
+          "tanker": 11,
+          "container": 2,
+          "capacity": 63442
+        },
+        {
+          "date": "2026-11-26",
+          "total": 36,
+          "tanker": 6,
+          "container": 6,
+          "capacity": 104374
+        },
+        {
+          "date": "2026-11-27",
+          "total": 35,
+          "tanker": 7,
+          "container": 9,
+          "capacity": 72983
+        },
+        {
+          "date": "2026-11-28",
+          "total": 47,
+          "tanker": 9,
+          "container": 3,
+          "capacity": 60946
+        },
+        {
+          "date": "2026-11-29",
+          "total": 33,
+          "tanker": 7,
+          "container": 2,
+          "capacity": 75075
+        }
+      ]
+    },
+    {
       "id": "bab-el-mandeb-strait",
       "nameEn": "Bab el-Mandeb Strait",
       "nameTr": "Bab el-Mendeb (Kızıldeniz)",
@@ -3791,10 +3791,10 @@
       "latestCapacity": 695884,
       "avg7Total": 25.4,
       "avg90Total": 26.9,
-      "pctChange7v90": -5.3,
+      "pctChange7v90": -5.6,
       "avg7Tanker": 7.7,
-      "avg90Tanker": 8.3,
-      "tankerPctChange": -7.1,
+      "avg90Tanker": 8.4,
+      "tankerPctChange": -7.7,
       "status": "NORMAL",
       "statusLabel": "NORMAL SEYİR",
       "trend30": [
@@ -4027,7 +4027,7 @@
       "pctChange7v90": -3.5,
       "avg7Tanker": 7.0,
       "avg90Tanker": 6.2,
-      "tankerPctChange": 13.7,
+      "tankerPctChange": 12.8,
       "status": "NORMAL",
       "statusLabel": "NORMAL SEYİR",
       "trend30": [
@@ -4256,11 +4256,11 @@
       "latestContainer": 60,
       "latestCapacity": 5875872,
       "avg7Total": 214.3,
-      "avg90Total": 221.5,
-      "pctChange7v90": -3.3,
+      "avg90Total": 221.9,
+      "pctChange7v90": -3.4,
       "avg7Tanker": 71.1,
-      "avg90Tanker": 73.3,
-      "tankerPctChange": -2.9,
+      "avg90Tanker": 73.4,
+      "tankerPctChange": -3.1,
       "status": "NORMAL",
       "statusLabel": "NORMAL SEYİR",
       "trend30": [
@@ -4490,10 +4490,10 @@
       "latestCapacity": 744363,
       "avg7Total": 27.0,
       "avg90Total": 27.8,
-      "pctChange7v90": -3.0,
+      "pctChange7v90": -2.9,
       "avg7Tanker": 11.3,
       "avg90Tanker": 12.3,
-      "tankerPctChange": -8.6,
+      "tankerPctChange": -8.1,
       "status": "NORMAL",
       "statusLabel": "NORMAL SEYİR",
       "trend30": [
@@ -4722,11 +4722,11 @@
       "latestContainer": 71,
       "latestCapacity": 4956539,
       "avg7Total": 223.0,
-      "avg90Total": 227.2,
-      "pctChange7v90": -1.9,
+      "avg90Total": 229.1,
+      "pctChange7v90": -2.6,
       "avg7Tanker": 47.7,
-      "avg90Tanker": 47.7,
-      "tankerPctChange": -0.1,
+      "avg90Tanker": 48.2,
+      "tankerPctChange": -0.9,
       "status": "NORMAL",
       "statusLabel": "NORMAL SEYİR",
       "trend30": [
@@ -4955,11 +4955,11 @@
       "latestContainer": 7,
       "latestCapacity": 4518026,
       "avg7Total": 93.6,
-      "avg90Total": 95.2,
-      "pctChange7v90": -1.8,
+      "avg90Total": 94.9,
+      "pctChange7v90": -1.3,
       "avg7Tanker": 30.1,
       "avg90Tanker": 29.7,
-      "tankerPctChange": 1.4,
+      "tankerPctChange": 1.3,
       "status": "NORMAL",
       "statusLabel": "NORMAL SEYİR",
       "trend30": [
@@ -5176,239 +5176,6 @@
       ]
     },
     {
-      "id": "bohai-strait",
-      "nameEn": "Bohai Strait",
-      "nameTr": "Bohai Strait",
-      "lat": 20.0,
-      "lon": 20.0,
-      "cargo": "Küresel Deniz Ticareti Koridoru",
-      "latestDate": "2026-11-29",
-      "latestTotal": 158,
-      "latestTanker": 31,
-      "latestContainer": 17,
-      "latestCapacity": 8069281,
-      "avg7Total": 153.1,
-      "avg90Total": 154.8,
-      "pctChange7v90": -1.1,
-      "avg7Tanker": 34.1,
-      "avg90Tanker": 33.0,
-      "tankerPctChange": 3.5,
-      "status": "NORMAL",
-      "statusLabel": "NORMAL SEYİR",
-      "trend30": [
-        {
-          "date": "2026-10-31",
-          "total": 155,
-          "tanker": 26,
-          "container": 25,
-          "capacity": 7655121
-        },
-        {
-          "date": "2026-11-01",
-          "total": 194,
-          "tanker": 37,
-          "container": 27,
-          "capacity": 5064445
-        },
-        {
-          "date": "2026-11-02",
-          "total": 164,
-          "tanker": 27,
-          "container": 21,
-          "capacity": 5082444
-        },
-        {
-          "date": "2026-11-03",
-          "total": 176,
-          "tanker": 37,
-          "container": 18,
-          "capacity": 7629031
-        },
-        {
-          "date": "2026-11-04",
-          "total": 180,
-          "tanker": 44,
-          "container": 21,
-          "capacity": 5038679
-        },
-        {
-          "date": "2026-11-05",
-          "total": 146,
-          "tanker": 38,
-          "container": 19,
-          "capacity": 4887280
-        },
-        {
-          "date": "2026-11-06",
-          "total": 184,
-          "tanker": 30,
-          "container": 17,
-          "capacity": 7401719
-        },
-        {
-          "date": "2026-11-07",
-          "total": 140,
-          "tanker": 24,
-          "container": 18,
-          "capacity": 4914622
-        },
-        {
-          "date": "2026-11-08",
-          "total": 106,
-          "tanker": 12,
-          "container": 16,
-          "capacity": 5498007
-        },
-        {
-          "date": "2026-11-09",
-          "total": 132,
-          "tanker": 35,
-          "container": 14,
-          "capacity": 4151726
-        },
-        {
-          "date": "2026-11-10",
-          "total": 144,
-          "tanker": 31,
-          "container": 22,
-          "capacity": 4510005
-        },
-        {
-          "date": "2026-11-11",
-          "total": 173,
-          "tanker": 37,
-          "container": 26,
-          "capacity": 5985775
-        },
-        {
-          "date": "2026-11-12",
-          "total": 155,
-          "tanker": 35,
-          "container": 15,
-          "capacity": 4347127
-        },
-        {
-          "date": "2026-11-13",
-          "total": 178,
-          "tanker": 36,
-          "container": 21,
-          "capacity": 5630389
-        },
-        {
-          "date": "2026-11-14",
-          "total": 123,
-          "tanker": 18,
-          "container": 12,
-          "capacity": 4944360
-        },
-        {
-          "date": "2026-11-15",
-          "total": 148,
-          "tanker": 36,
-          "container": 21,
-          "capacity": 6392919
-        },
-        {
-          "date": "2026-11-16",
-          "total": 165,
-          "tanker": 36,
-          "container": 30,
-          "capacity": 6034683
-        },
-        {
-          "date": "2026-11-17",
-          "total": 185,
-          "tanker": 31,
-          "container": 14,
-          "capacity": 8716071
-        },
-        {
-          "date": "2026-11-18",
-          "total": 83,
-          "tanker": 11,
-          "container": 14,
-          "capacity": 5288920
-        },
-        {
-          "date": "2026-11-19",
-          "total": 132,
-          "tanker": 20,
-          "container": 22,
-          "capacity": 4959537
-        },
-        {
-          "date": "2026-11-20",
-          "total": 154,
-          "tanker": 32,
-          "container": 24,
-          "capacity": 5829704
-        },
-        {
-          "date": "2026-11-21",
-          "total": 187,
-          "tanker": 45,
-          "container": 20,
-          "capacity": 7340881
-        },
-        {
-          "date": "2026-11-22",
-          "total": 194,
-          "tanker": 47,
-          "container": 16,
-          "capacity": 6800031
-        },
-        {
-          "date": "2026-11-23",
-          "total": 140,
-          "tanker": 34,
-          "container": 20,
-          "capacity": 4689602
-        },
-        {
-          "date": "2026-11-24",
-          "total": 137,
-          "tanker": 31,
-          "container": 17,
-          "capacity": 6583714
-        },
-        {
-          "date": "2026-11-25",
-          "total": 163,
-          "tanker": 40,
-          "container": 21,
-          "capacity": 5900596
-        },
-        {
-          "date": "2026-11-26",
-          "total": 193,
-          "tanker": 44,
-          "container": 30,
-          "capacity": 7216840
-        },
-        {
-          "date": "2026-11-27",
-          "total": 139,
-          "tanker": 30,
-          "container": 14,
-          "capacity": 5889626
-        },
-        {
-          "date": "2026-11-28",
-          "total": 142,
-          "tanker": 29,
-          "container": 16,
-          "capacity": 5044633
-        },
-        {
-          "date": "2026-11-29",
-          "total": 158,
-          "tanker": 31,
-          "container": 17,
-          "capacity": 8069281
-        }
-      ]
-    },
-    {
       "id": "suez-canal",
       "nameEn": "Suez Canal",
       "nameTr": "Süveyş Kanalı",
@@ -5421,11 +5188,11 @@
       "latestContainer": 16,
       "latestCapacity": 1765947,
       "avg7Total": 42.1,
-      "avg90Total": 42.5,
-      "pctChange7v90": -0.8,
+      "avg90Total": 42.6,
+      "pctChange7v90": -1.1,
       "avg7Tanker": 14.0,
       "avg90Tanker": 15.9,
-      "tankerPctChange": -11.9,
+      "tankerPctChange": -12.2,
       "status": "NORMAL",
       "statusLabel": "NORMAL SEYİR",
       "trend30": [
@@ -5642,6 +5409,239 @@
       ]
     },
     {
+      "id": "bohai-strait",
+      "nameEn": "Bohai Strait",
+      "nameTr": "Bohai Strait",
+      "lat": 20.0,
+      "lon": 20.0,
+      "cargo": "Küresel Deniz Ticareti Koridoru",
+      "latestDate": "2026-11-29",
+      "latestTotal": 158,
+      "latestTanker": 31,
+      "latestContainer": 17,
+      "latestCapacity": 8069281,
+      "avg7Total": 153.1,
+      "avg90Total": 154.7,
+      "pctChange7v90": -1.0,
+      "avg7Tanker": 34.1,
+      "avg90Tanker": 33.0,
+      "tankerPctChange": 3.6,
+      "status": "NORMAL",
+      "statusLabel": "NORMAL SEYİR",
+      "trend30": [
+        {
+          "date": "2026-10-31",
+          "total": 155,
+          "tanker": 26,
+          "container": 25,
+          "capacity": 7655121
+        },
+        {
+          "date": "2026-11-01",
+          "total": 194,
+          "tanker": 37,
+          "container": 27,
+          "capacity": 5064445
+        },
+        {
+          "date": "2026-11-02",
+          "total": 164,
+          "tanker": 27,
+          "container": 21,
+          "capacity": 5082444
+        },
+        {
+          "date": "2026-11-03",
+          "total": 176,
+          "tanker": 37,
+          "container": 18,
+          "capacity": 7629031
+        },
+        {
+          "date": "2026-11-04",
+          "total": 180,
+          "tanker": 44,
+          "container": 21,
+          "capacity": 5038679
+        },
+        {
+          "date": "2026-11-05",
+          "total": 146,
+          "tanker": 38,
+          "container": 19,
+          "capacity": 4887280
+        },
+        {
+          "date": "2026-11-06",
+          "total": 184,
+          "tanker": 30,
+          "container": 17,
+          "capacity": 7401719
+        },
+        {
+          "date": "2026-11-07",
+          "total": 140,
+          "tanker": 24,
+          "container": 18,
+          "capacity": 4914622
+        },
+        {
+          "date": "2026-11-08",
+          "total": 106,
+          "tanker": 12,
+          "container": 16,
+          "capacity": 5498007
+        },
+        {
+          "date": "2026-11-09",
+          "total": 132,
+          "tanker": 35,
+          "container": 14,
+          "capacity": 4151726
+        },
+        {
+          "date": "2026-11-10",
+          "total": 144,
+          "tanker": 31,
+          "container": 22,
+          "capacity": 4510005
+        },
+        {
+          "date": "2026-11-11",
+          "total": 173,
+          "tanker": 37,
+          "container": 26,
+          "capacity": 5985775
+        },
+        {
+          "date": "2026-11-12",
+          "total": 155,
+          "tanker": 35,
+          "container": 15,
+          "capacity": 4347127
+        },
+        {
+          "date": "2026-11-13",
+          "total": 178,
+          "tanker": 36,
+          "container": 21,
+          "capacity": 5630389
+        },
+        {
+          "date": "2026-11-14",
+          "total": 123,
+          "tanker": 18,
+          "container": 12,
+          "capacity": 4944360
+        },
+        {
+          "date": "2026-11-15",
+          "total": 148,
+          "tanker": 36,
+          "container": 21,
+          "capacity": 6392919
+        },
+        {
+          "date": "2026-11-16",
+          "total": 165,
+          "tanker": 36,
+          "container": 30,
+          "capacity": 6034683
+        },
+        {
+          "date": "2026-11-17",
+          "total": 185,
+          "tanker": 31,
+          "container": 14,
+          "capacity": 8716071
+        },
+        {
+          "date": "2026-11-18",
+          "total": 83,
+          "tanker": 11,
+          "container": 14,
+          "capacity": 5288920
+        },
+        {
+          "date": "2026-11-19",
+          "total": 132,
+          "tanker": 20,
+          "container": 22,
+          "capacity": 4959537
+        },
+        {
+          "date": "2026-11-20",
+          "total": 154,
+          "tanker": 32,
+          "container": 24,
+          "capacity": 5829704
+        },
+        {
+          "date": "2026-11-21",
+          "total": 187,
+          "tanker": 45,
+          "container": 20,
+          "capacity": 7340881
+        },
+        {
+          "date": "2026-11-22",
+          "total": 194,
+          "tanker": 47,
+          "container": 16,
+          "capacity": 6800031
+        },
+        {
+          "date": "2026-11-23",
+          "total": 140,
+          "tanker": 34,
+          "container": 20,
+          "capacity": 4689602
+        },
+        {
+          "date": "2026-11-24",
+          "total": 137,
+          "tanker": 31,
+          "container": 17,
+          "capacity": 6583714
+        },
+        {
+          "date": "2026-11-25",
+          "total": 163,
+          "tanker": 40,
+          "container": 21,
+          "capacity": 5900596
+        },
+        {
+          "date": "2026-11-26",
+          "total": 193,
+          "tanker": 44,
+          "container": 30,
+          "capacity": 7216840
+        },
+        {
+          "date": "2026-11-27",
+          "total": 139,
+          "tanker": 30,
+          "container": 14,
+          "capacity": 5889626
+        },
+        {
+          "date": "2026-11-28",
+          "total": 142,
+          "tanker": 29,
+          "container": 16,
+          "capacity": 5044633
+        },
+        {
+          "date": "2026-11-29",
+          "total": 158,
+          "tanker": 31,
+          "container": 17,
+          "capacity": 8069281
+        }
+      ]
+    },
+    {
       "id": "lombok-strait",
       "nameEn": "Lombok Strait",
       "nameTr": "Lombok Boğazı",
@@ -5655,10 +5655,10 @@
       "latestCapacity": 2172651,
       "avg7Total": 38.3,
       "avg90Total": 37.8,
-      "pctChange7v90": 1.2,
+      "pctChange7v90": 1.3,
       "avg7Tanker": 6.7,
       "avg90Tanker": 7.7,
-      "tankerPctChange": -12.7,
+      "tankerPctChange": -12.3,
       "status": "NORMAL",
       "statusLabel": "NORMAL SEYİR",
       "trend30": [
@@ -5887,11 +5887,11 @@
       "latestContainer": 1,
       "latestCapacity": 237257,
       "avg7Total": 11.1,
-      "avg90Total": 10.9,
-      "pctChange7v90": 2.7,
+      "avg90Total": 10.8,
+      "pctChange7v90": 2.8,
       "avg7Tanker": 4.0,
       "avg90Tanker": 3.8,
-      "tankerPctChange": 4.8,
+      "tankerPctChange": 4.5,
       "status": "NORMAL",
       "statusLabel": "NORMAL SEYİR",
       "trend30": [
@@ -6120,8 +6120,8 @@
       "latestContainer": 25,
       "latestCapacity": 3485381,
       "avg7Total": 135.9,
-      "avg90Total": 129.8,
-      "pctChange7v90": 4.7,
+      "avg90Total": 129.9,
+      "pctChange7v90": 4.6,
       "avg7Tanker": 38.9,
       "avg90Tanker": 40.3,
       "tankerPctChange": -3.7,
@@ -6353,11 +6353,11 @@
       "latestContainer": 39,
       "latestCapacity": 2790944,
       "avg7Total": 174.0,
-      "avg90Total": 163.6,
+      "avg90Total": 163.5,
       "pctChange7v90": 6.4,
       "avg7Tanker": 58.4,
       "avg90Tanker": 54.9,
-      "tankerPctChange": 6.4,
+      "tankerPctChange": 6.5,
       "status": "NORMAL",
       "statusLabel": "NORMAL SEYİR",
       "trend30": [
