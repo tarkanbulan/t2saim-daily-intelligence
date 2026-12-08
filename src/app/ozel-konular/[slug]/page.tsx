@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAllSpecialTopics, getSpecialTopicBySlug } from "@/lib/specials";
+import SpecialWhatsappShareBar from "@/components/SpecialWhatsappShareBar";
 import { ArrowLeft, Calendar, ExternalLink } from "lucide-react";
 
 export function generateStaticParams() {
@@ -35,23 +36,32 @@ export default async function OzelKonuDetayPage({
           <p className="text-xs sm:text-sm text-[#4a5568] mt-1">{item.summary}</p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
-          <Link
-            href="/ozel-konular"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#e2dfd7] bg-[#faf9f6] text-xs font-mono font-semibold text-[#1e3a5f] hover:bg-[#efede7]"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            Tüm Özel Konular
-          </Link>
-          <a
-            href={item.file}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#1e3a5f] text-white text-xs font-mono font-semibold hover:bg-[#162c48]"
-          >
-            Tam Ekran Aç
-            <ExternalLink className="w-3.5 h-3.5" />
-          </a>
+        <div className="flex flex-col sm:items-end gap-2.5 shrink-0">
+          <div className="flex flex-wrap items-center gap-2">
+            <Link
+              href="/ozel-konular"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#e2dfd7] bg-[#faf9f6] text-xs font-mono font-semibold text-[#1e3a5f] hover:bg-[#efede7]"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              Tüm Özel Konular
+            </Link>
+            <a
+              href={item.file}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#1e3a5f] text-white text-xs font-mono font-semibold hover:bg-[#162c48]"
+            >
+              Tam Ekran Aç
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          </div>
+          <SpecialWhatsappShareBar
+            title={item.title}
+            summary={item.summary}
+            publishDate={item.publishDate}
+            route={item.route}
+            slug={item.slug}
+          />
         </div>
       </section>
 

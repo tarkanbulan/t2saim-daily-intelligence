@@ -1,5 +1,6 @@
 import { ArrowLeft, ExternalLink, Scale } from "lucide-react";
 import Link from "next/link";
+import SpecialWhatsappShareBar from "@/components/SpecialWhatsappShareBar";
 
 export default function SpecialEditionPage() {
   return (
@@ -18,23 +19,32 @@ export default function SpecialEditionPage() {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#e2dfd7] bg-[#faf9f6] text-xs font-mono font-semibold text-[#1e3a5f] hover:bg-[#efede7]"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            Günlük Brifing
-          </Link>
-          <a
-            href="/special/turkiye-adli-finans-2012-2026.html"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#1e3a5f] text-white text-xs font-mono font-semibold hover:bg-[#162c48]"
-          >
-            Tam Ekran Aç
-            <ExternalLink className="w-3.5 h-3.5" />
-          </a>
+        <div className="flex flex-col sm:items-end gap-2.5 shrink-0">
+          <div className="flex flex-wrap items-center gap-2">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#e2dfd7] bg-[#faf9f6] text-xs font-mono font-semibold text-[#1e3a5f] hover:bg-[#efede7]"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              Günlük Brifing
+            </Link>
+            <a
+              href="/special/turkiye-adli-finans-2012-2026.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#1e3a5f] text-white text-xs font-mono font-semibold hover:bg-[#162c48]"
+            >
+              Tam Ekran Aç
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          </div>
+          <SpecialWhatsappShareBar
+            title="Türkiye Adli Finans Mekanizmaları İncelemesi (2012–2026)"
+            summary="Serbest Fonlar, SPK 2026/61 Tasfiyeleri, E-Para Lisans Zinciri ve Kapalıçarşı yapısal karşılaştırması."
+            publishDate="2026-11-26"
+            route="/special-edition"
+            slug="adli-finans-2012-2026"
+          />
         </div>
       </section>
 
