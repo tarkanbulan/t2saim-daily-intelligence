@@ -34,6 +34,11 @@ export async function POST(req: NextRequest) {
 
   const rawCategory = typeof body?.category === "string" && body.category.trim() ? body.category.trim() : "Canlı Sinyal Akışı";
 
+  // GitHub Trend raporlari yalnizca ozeldir (Telegram + yerel arsiv), kamuya acik siteye yazilmaz
+  if (/github|yıldız\s*kazanan/i.test(rawCategory) || /günlük\s*github\s*trend/i.test(rawTitle)) {
+    return NextResponse.json({ ok: true, persisted: false, skipped: "private_only_github" });
+  }
+
   const cleanItem = {
     id: typeof body?.id === "string" && body.id ? body.id : "sig_" + Date.now(),
     publishedAt: typeof body?.capturedAt === "string" ? body.capturedAt : new Date().toISOString(),
