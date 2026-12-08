@@ -1,23 +1,23 @@
 {
-  "updatedAt": "2026-12-08T16:17:46Z",
-  "updatedAtTsi": "08.12.2026 19:17 UTC+3",
+  "updatedAt": "2026-12-08T18:00:01Z",
+  "updatedAtTsi": "08.12.2026 21:00 UTC+3",
   "scheduleTsi": "Her gün 09:00 ve 21:00 TSİ (06:00 & 18:00 UTC)",
   "fusionMeta": {
     "totalScanned": 102,
-    "uniqueSignals": 102,
+    "uniqueSignals": 101,
     "publishedItems": 25,
-    "newSinceLastRun": 102,
-    "activeSources": 17,
+    "newSinceLastRun": 4,
+    "activeSources": 16,
     "totalSources": 19,
-    "elapsedSec": 14.3,
-    "openskyAircraft": 211,
+    "elapsedSec": 32.06,
+    "openskyAircraft": null,
     "openskyDelta": null,
     "layerCounts": {
-      "A": 41,
-      "B": 18,
-      "C": 19,
+      "A": 43,
+      "B": 17,
+      "C": 18,
       "D": 21,
-      "E": 3
+      "E": 2
     },
     "corridorConvergence": [
       {
@@ -53,15 +53,6 @@
         ]
       },
       {
-        "corridor": "Türkiye & Doğu Akdeniz",
-        "signalCount": 20,
-        "independentLayers": 2,
-        "layers": [
-          "A",
-          "E"
-        ]
-      },
-      {
         "corridor": "Makro Kırılganlık & Yaptırım Uyum",
         "signalCount": 11,
         "independentLayers": 2,
@@ -72,34 +63,133 @@
       },
       {
         "corridor": "Latin Amerika – Balkan Narkotrafik",
-        "signalCount": 7,
+        "signalCount": 8,
         "independentLayers": 2,
         "layers": [
           "A",
           "B"
+        ]
+      },
+      {
+        "corridor": "Hürmüz & Körfez / İran",
+        "signalCount": 3,
+        "independentLayers": 2,
+        "layers": [
+          "A",
+          "C"
         ]
       }
     ]
   },
   "items": [
     {
-      "id": "49574b593bf9ce8a",
-      "publishedAt": "2026-12-08T16:17:48+00:00",
-      "category": "Hava Koridoru · OpenSky ADS-B",
-      "title": "OpenSky ADS-B Türkiye / Doğu Akdeniz Hava Koridoru (2026-12-08 16:17 UTC)",
-      "summary": "Türkiye ve Doğu Akdeniz hava sahasında 211 aktif transponder sinyali tespit edildi. Örnek çağrı kodları: PGT11TC, PGT87TK, PGT51HA, PGT907, PGT4WG, CGF1906, AUA96, LOT2YE.",
+      "id": "2cd7375e7dbee6b7",
+      "publishedAt": "2026-12-08T18:00:01.807139+00:00",
+      "category": "Makro Kırılganlık · World Bank API",
+      "title": "World Bank WDI Resmi Makro Kesit (2026-11-11): 9 Ülke Reel GSYH Büyümesi",
+      "summary": "ALB (2025): 3.79%; BEL (2025): 0.98%; CAN (2025): 1.74%; GRC (2025): 2.07%; LUX (2025): 0.64%; LVA (2025): 2.14%; ROU (2025): 0.68%; TUR (2025): 3.6%; UKR (2025): 1.82%",
       "sources": [
-        "https://opensky-network.org"
+        "https://api.worldbank.org/v2/country/CAN;ALB;BEL;GRC;LVA;LUX;ROU;TUR;UKR/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=60&mrv=2"
       ],
       "corridors": [
-        "Türkiye & Doğu Akdeniz"
+        "Makro Kırılganlık & Yaptırım Uyum"
       ],
-      "isNew": true,
+      "isNew": false,
+      "layerCount": 1
+    },
+    {
+      "id": "d048209936d87792",
+      "publishedAt": "2026-12-08T18:00:01.807139+00:00",
+      "category": "Gümrük & El Koyma · US CBP",
+      "title": "U.S. Border Patrol agents seize methamphetamine, fentanyl valued at $376,000",
+      "summary": "US CBP El Koyma: U.S. Border Patrol agents seize methamphetamine, fentanyl valued at $376,000",
+      "sources": [
+        "https://www.cbp.gov/newsroom/local-media-release/us-border-patrol-agents-seize-methamphetamine-fentanyl-valued-376000"
+      ],
+      "corridors": [
+        "ABD / OFAC & FinCEN"
+      ],
+      "isNew": false,
+      "layerCount": 1
+    },
+    {
+      "id": "91a2a96edb9a665f",
+      "publishedAt": "2026-12-08T18:00:01.807139+00:00",
+      "category": "Gümrük & El Koyma · US CBP",
+      "title": "Rochester CBP officers seize counterfeit goods valued at more than $500,000 during a 24-hour period",
+      "summary": "US CBP El Koyma: Rochester CBP officers seize counterfeit goods valued at more than $500,000 during a 24-hour period",
+      "sources": [
+        "https://www.cbp.gov/newsroom/local-media-release/rochester-cbp-officers-seize-counterfeit-goods-valued-more-500000"
+      ],
+      "corridors": [
+        "ABD / OFAC & FinCEN"
+      ],
+      "isNew": false,
+      "layerCount": 1
+    },
+    {
+      "id": "34d6755a1dacdf33",
+      "publishedAt": "2026-12-08T18:00:01.807139+00:00",
+      "category": "Gümrük & El Koyma · US CBP",
+      "title": "CBP Officers Seize $110,000 in Undeclared Currency at Fort Lauderdale-Hollywood International Airport",
+      "summary": "US CBP El Koyma: CBP Officers Seize $110,000 in Undeclared Currency at Fort Lauderdale-Hollywood International Airport",
+      "sources": [
+        "https://www.cbp.gov/newsroom/local-media-release/cbp-officers-seize-110000-undeclared-currency-fort-lauderdale"
+      ],
+      "corridors": [
+        "ABD / OFAC & FinCEN"
+      ],
+      "isNew": false,
+      "layerCount": 1
+    },
+    {
+      "id": "bb0617e2b7b80313",
+      "publishedAt": "2026-12-08T18:00:01.807139+00:00",
+      "category": "Gümrük & El Koyma · US CBP",
+      "title": "U.S. Border Patrol foils smuggling attempt in Minnesota",
+      "summary": "US CBP El Koyma: U.S. Border Patrol foils smuggling attempt in Minnesota",
+      "sources": [
+        "https://www.cbp.gov/newsroom/local-media-release/us-border-patrol-foils-smuggling-attempt-minnesota"
+      ],
+      "corridors": [
+        "ABD / OFAC & FinCEN"
+      ],
+      "isNew": false,
+      "layerCount": 1
+    },
+    {
+      "id": "1fb08b4e98ff68f4",
+      "publishedAt": "2026-12-08T18:00:01.807139+00:00",
+      "category": "Gümrük & El Koyma · US CBP",
+      "title": "MWAA Police arrest Virginia man after Dulles CBP finds CSEM on his electronic devices",
+      "summary": "US CBP El Koyma: MWAA Police arrest Virginia man after Dulles CBP finds CSEM on his electronic devices",
+      "sources": [
+        "https://www.cbp.gov/newsroom/local-media-release/mwaa-police-arrest-virginia-man-after-dulles-cbp-finds-csem-his"
+      ],
+      "corridors": [
+        "ABD / OFAC & FinCEN"
+      ],
+      "isNew": false,
+      "layerCount": 1
+    },
+    {
+      "id": "477a53f6f8c79385",
+      "publishedAt": "2026-12-08T18:00:01.807139+00:00",
+      "category": "Gümrük & El Koyma · US CBP",
+      "title": "No strain; Norfolk CBP officers seize 18 marijuana plants being shipped to British Columbia, Canada",
+      "summary": "US CBP El Koyma: No strain; Norfolk CBP officers seize 18 marijuana plants being shipped to British Columbia, Canada",
+      "sources": [
+        "https://www.cbp.gov/newsroom/local-media-release/no-strain-norfolk-cbp-officers-seize-18-marijuana-plants-being-shipped"
+      ],
+      "corridors": [
+        "ABD / OFAC & FinCEN"
+      ],
+      "isNew": false,
       "layerCount": 1
     },
     {
       "id": "349c1c0014d1fb5d",
-      "publishedAt": "2026-12-08T16:17:46.969089+00:00",
+      "publishedAt": "2026-12-08T18:00:01.807139+00:00",
       "category": "Avrupa Koridoru · Europol",
       "title": "English Channel migrant smugglers on shore – 12 arrests across France, Germany, Netherlands and the UK",
       "summary": "A joint investigation, led by the French National (Police aux Frontières OLTIM), and conducted under the framework of a Europol taskforce, resulted in a significant disruption of a migrant smuggling network active along the English Channel. The criminal network, which transports migrants by both boats and lorries, is also believed to have been involved in arms trafficking, money laundering, and attempted murder.",
@@ -110,12 +200,12 @@
         "AB / AMLA & Avrupa Limanları",
         "Dijital Havala & Kripto Akışı"
       ],
-      "isNew": true,
+      "isNew": false,
       "layerCount": 1
     },
     {
       "id": "d207d822de32484a",
-      "publishedAt": "2026-12-08T16:17:46.969089+00:00",
+      "publishedAt": "2026-12-08T18:00:01.807139+00:00",
       "category": "Avrupa Koridoru · Europol",
       "title": "Fake carriers, real losses: organised crime exploits Europe's freight platforms",
       "summary": "In the first half of 2026, the Transported Asset Protection Association (TAPA EMEA) received reports of more than 9 000 cargo crime incidents across EU Member States, covering both theft and fraud, with losses exceeding several hundred million euros. Cargo fraud alone caused tens of millions in losses during this period. The impact extends beyond direct victims, disrupting supply chains,...",
@@ -125,12 +215,12 @@
       "corridors": [
         "Küresel Genel"
       ],
-      "isNew": true,
+      "isNew": false,
       "layerCount": 1
     },
     {
       "id": "24c8f6fb058e00ac",
-      "publishedAt": "2026-12-08T16:17:46.969089+00:00",
+      "publishedAt": "2026-12-08T18:00:01.807139+00:00",
       "category": "Avrupa Koridoru · Europol",
       "title": "Bulgarian-led Europol taskforce leads to 136 arrests for migrant smuggling across the Eastern Balkans",
       "summary": "The latest actions in the framework of a regional Europol taskforce took place on 24 November 2026, bringing the number of arrests made since its establishment to a total of 136. The taskforce, led by Bulgaria’s General Directorate for Combating Organised Crime, involves authorities from Greece, Romania, Moldova, and Serbia. Among the suspects arrested are 13 High Value Targets alleged to be involved in migrant smuggling activities across the region.",
@@ -141,12 +231,12 @@
         "AB / AMLA & Avrupa Limanları",
         "Latin Amerika – Balkan Narkotrafik"
       ],
-      "isNew": true,
+      "isNew": false,
       "layerCount": 1
     },
     {
       "id": "711f6da23ccbf8b3",
-      "publishedAt": "2026-12-08T16:17:46.969089+00:00",
+      "publishedAt": "2026-12-08T18:00:01.807139+00:00",
       "category": "Avrupa Koridoru · Europol",
       "title": "Two convicted child sexual offenders arrested thanks to EU Most Wanted campaign",
       "summary": "Two fugitives wanted for sexual offences against children have been arrested in France and Poland following information submitted by members of the public through the EU Most Wanted website.",
@@ -156,12 +246,12 @@
       "corridors": [
         "Küresel Genel"
       ],
-      "isNew": true,
+      "isNew": false,
       "layerCount": 1
     },
     {
       "id": "d361214abdfbad1e",
-      "publishedAt": "2026-12-08T16:17:46.969089+00:00",
+      "publishedAt": "2026-12-08T18:00:01.807139+00:00",
       "category": "Avrupa Koridoru · Europol",
       "title": "19 arrested in EUR 153 million fuel fraud crackdown",
       "summary": "A major criminal network suspected of defrauding Spain of an estimated EUR 153 million in VAT on the sale of fuel has been targeted in a coordinated operation across four European countries. On 18 November 2026, law enforcement authorities in Spain, Bulgaria, Italy and Malta carried out 19 arrests and 28 searches, with the support of Europol and Eurojust.",
@@ -171,147 +261,12 @@
       "corridors": [
         "AB / AMLA & Avrupa Limanları"
       ],
-      "isNew": true,
-      "layerCount": 1
-    },
-    {
-      "id": "09698bd38752ceb9",
-      "publishedAt": "2026-12-08T16:17:46.969089+00:00",
-      "category": "Avrupa Koridoru · Europol",
-      "title": "Operation OPSON XV dismantles food fraud networks, seizing EUR 79 million in counterfeit products",
-      "summary": "Operation OPSON XV, which ran from December 2025 to May 2026, involved 57 countries across several continents. Authorities conducted 17 071 inspections, leading to 79 arrests, 428 individuals reported to judicial authorities, and the disruption of 18 organised crime groups.Key findings from OPSON XVThe most commonly counterfeit or substandard products are meat and related products, alcoholic beverages, as well as...",
-      "sources": [
-        "https://www.europol.europa.eu/media-press/newsroom/news/operation-opson-xv-dismantles-food-fraud-networks-seizing-eur-79-million-in-counterfeit-products"
-      ],
-      "corridors": [
-        "Küresel Genel"
-      ],
-      "isNew": true,
-      "layerCount": 1
-    },
-    {
-      "id": "d048209936d87792",
-      "publishedAt": "2026-12-08T16:17:46.969089+00:00",
-      "category": "Gümrük & El Koyma · US CBP",
-      "title": "U.S. Border Patrol agents seize methamphetamine, fentanyl valued at $376,000",
-      "summary": "US CBP El Koyma: U.S. Border Patrol agents seize methamphetamine, fentanyl valued at $376,000",
-      "sources": [
-        "https://www.cbp.gov/newsroom/local-media-release/us-border-patrol-agents-seize-methamphetamine-fentanyl-valued-376000"
-      ],
-      "corridors": [
-        "ABD / OFAC & FinCEN"
-      ],
-      "isNew": true,
-      "layerCount": 1
-    },
-    {
-      "id": "91a2a96edb9a665f",
-      "publishedAt": "2026-12-08T16:17:46.969089+00:00",
-      "category": "Gümrük & El Koyma · US CBP",
-      "title": "Rochester CBP officers seize counterfeit goods valued at more than $500,000 during a 24-hour period",
-      "summary": "US CBP El Koyma: Rochester CBP officers seize counterfeit goods valued at more than $500,000 during a 24-hour period",
-      "sources": [
-        "https://www.cbp.gov/newsroom/local-media-release/rochester-cbp-officers-seize-counterfeit-goods-valued-more-500000"
-      ],
-      "corridors": [
-        "ABD / OFAC & FinCEN"
-      ],
-      "isNew": true,
-      "layerCount": 1
-    },
-    {
-      "id": "34d6755a1dacdf33",
-      "publishedAt": "2026-12-08T16:17:46.969089+00:00",
-      "category": "Gümrük & El Koyma · US CBP",
-      "title": "CBP Officers Seize $110,000 in Undeclared Currency at Fort Lauderdale-Hollywood International Airport",
-      "summary": "US CBP El Koyma: CBP Officers Seize $110,000 in Undeclared Currency at Fort Lauderdale-Hollywood International Airport",
-      "sources": [
-        "https://www.cbp.gov/newsroom/local-media-release/cbp-officers-seize-110000-undeclared-currency-fort-lauderdale"
-      ],
-      "corridors": [
-        "ABD / OFAC & FinCEN"
-      ],
-      "isNew": true,
-      "layerCount": 1
-    },
-    {
-      "id": "bb0617e2b7b80313",
-      "publishedAt": "2026-12-08T16:17:46.969089+00:00",
-      "category": "Gümrük & El Koyma · US CBP",
-      "title": "U.S. Border Patrol foils smuggling attempt in Minnesota",
-      "summary": "US CBP El Koyma: U.S. Border Patrol foils smuggling attempt in Minnesota",
-      "sources": [
-        "https://www.cbp.gov/newsroom/local-media-release/us-border-patrol-foils-smuggling-attempt-minnesota"
-      ],
-      "corridors": [
-        "ABD / OFAC & FinCEN"
-      ],
-      "isNew": true,
-      "layerCount": 1
-    },
-    {
-      "id": "1fb08b4e98ff68f4",
-      "publishedAt": "2026-12-08T16:17:46.969089+00:00",
-      "category": "Gümrük & El Koyma · US CBP",
-      "title": "MWAA Police arrest Virginia man after Dulles CBP finds CSEM on his electronic devices",
-      "summary": "US CBP El Koyma: MWAA Police arrest Virginia man after Dulles CBP finds CSEM on his electronic devices",
-      "sources": [
-        "https://www.cbp.gov/newsroom/local-media-release/mwaa-police-arrest-virginia-man-after-dulles-cbp-finds-csem-his"
-      ],
-      "corridors": [
-        "ABD / OFAC & FinCEN"
-      ],
-      "isNew": true,
-      "layerCount": 1
-    },
-    {
-      "id": "477a53f6f8c79385",
-      "publishedAt": "2026-12-08T16:17:46.969089+00:00",
-      "category": "Gümrük & El Koyma · US CBP",
-      "title": "No strain; Norfolk CBP officers seize 18 marijuana plants being shipped to British Columbia, Canada",
-      "summary": "US CBP El Koyma: No strain; Norfolk CBP officers seize 18 marijuana plants being shipped to British Columbia, Canada",
-      "sources": [
-        "https://www.cbp.gov/newsroom/local-media-release/no-strain-norfolk-cbp-officers-seize-18-marijuana-plants-being-shipped"
-      ],
-      "corridors": [
-        "ABD / OFAC & FinCEN"
-      ],
-      "isNew": true,
-      "layerCount": 1
-    },
-    {
-      "id": "2cd7375e7dbee6b7",
-      "publishedAt": "2026-12-08T16:17:46.969089+00:00",
-      "category": "Makro Kırılganlık · World Bank API",
-      "title": "World Bank WDI Resmi Makro Kesit (2026-11-11): 9 Ülke Reel GSYH Büyümesi",
-      "summary": "ALB (2025): 3.79%; BEL (2025): 0.98%; CAN (2025): 1.74%; GRC (2025): 2.07%; LUX (2025): 0.64%; LVA (2025): 2.14%; ROU (2025): 0.68%; TUR (2025): 3.6%; UKR (2025): 1.82%",
-      "sources": [
-        "https://api.worldbank.org/v2/country/CAN;ALB;BEL;GRC;LVA;LUX;ROU;TUR;UKR/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=60&mrv=2"
-      ],
-      "corridors": [
-        "Makro Kırılganlık & Yaptırım Uyum"
-      ],
-      "isNew": true,
-      "layerCount": 1
-    },
-    {
-      "id": "e63e47ff823b7ec3",
-      "publishedAt": "2026-12-08T16:17:46.969089+00:00",
-      "category": "Makro Kırılganlık · IMF API",
-      "title": "IMF DataMapper Resmi Kamu Borcu / GSYH Kesiti (9 Ülke)",
-      "summary": "ALB (2026): %49.7; BEL (2026): %109.8; CAN (2026): %115.6; GRC (2026): %136.0; LUX (2026): %28.5; LVA (2026): %47.0; ROU (2026): %62.6; TUR (2026): %22.5; UKR (2026): %111.8",
-      "sources": [
-        "https://www.imf.org/external/datamapper/api/v1/GGXWDG_NGDP/CAN/ALB/BEL/GRC/LVA/LUX/ROU/TUR/UKR"
-      ],
-      "corridors": [
-        "Makro Kırılganlık & Yaptırım Uyum"
-      ],
-      "isNew": true,
+      "isNew": false,
       "layerCount": 1
     },
     {
       "id": "d1c85156f850c50b",
-      "publishedAt": "2026-12-08T16:17:46.969089+00:00",
+      "publishedAt": "2026-12-08T18:00:01.807139+00:00",
       "category": "Kurumsal OSINT · ICIJ",
       "title": "ICIJ OffshoreLeaks Açık Veri Seti Güncelleme Durumu (2022-05-23)",
       "summary": "ICIJ OffshoreLeaks küresel yaptırım ve siyasi nüfuz veri seti aktif erişilebilir durumda (tespit edilen sürüm tarihi: 2022-05-23).",
@@ -322,12 +277,12 @@
         "ABD / OFAC & FinCEN",
         "Makro Kırılganlık & Yaptırım Uyum"
       ],
-      "isNew": true,
+      "isNew": false,
       "layerCount": 1
     },
     {
       "id": "151b5616d5ac4f54",
-      "publishedAt": "2026-12-08T16:17:46.969089+00:00",
+      "publishedAt": "2026-12-08T18:00:01.807139+00:00",
       "category": "Kurumsal OSINT · OpenSanctions",
       "title": "OpenSanctions PEP Açık Veri Seti Güncelleme Durumu (2021-09-01)",
       "summary": "OpenSanctions PEP küresel yaptırım ve siyasi nüfuz veri seti aktif erişilebilir durumda (tespit edilen sürüm tarihi: 2021-09-01).",
@@ -337,6 +292,51 @@
       "corridors": [
         "ABD / OFAC & FinCEN",
         "Makro Kırılganlık & Yaptırım Uyum"
+      ],
+      "isNew": false,
+      "layerCount": 1
+    },
+    {
+      "id": "3ce68ad75bb3636e",
+      "publishedAt": "2026-12-08T16:27:04+00:00",
+      "category": "Narkotrafik · InSight Crime",
+      "title": "How Colombian Cocaine Is Flowing Through Central America to Europe",
+      "summary": "How Colombian Cocaine Is Flowing Through Central America to Europe Panama and Costa Rica have shifted from being traditional corridors on US-bound drug trafficking routes to playing an increasingly significant role in the shipment of cocaine to Europe. The post How Colombian Cocaine Is Flowing Through Central America to Europe appeared first on InSight Crime .",
+      "sources": [
+        "https://insightcrime.org/news/how-colombian-cocaine-flows-through-central-america-to-europe/"
+      ],
+      "corridors": [
+        "Latin Amerika – Balkan Narkotrafik"
+      ],
+      "isNew": true,
+      "layerCount": 1
+    },
+    {
+      "id": "704f5b4b2abde8c4",
+      "publishedAt": "2026-12-08T14:32:33+00:00",
+      "category": "ABD Kolluk & Yaptırım",
+      "title": "Iran-related Designations; Counter Terrorism Designations and Designation Removal; Counter Narcotics and Russia-related Designations Removals - Office of Foreig",
+      "summary": "Iran-related Designations; Counter Terrorism Designations and Designation Removal; Counter Narcotics and Russia-related Designations Removals Office of Foreign Assets Control (.gov)",
+      "sources": [
+        "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1TZTB3ZUVZTGR4dGt0aksxaHE2YVRWZnNwOW00cl9FaVFCMjRyeHhrSUJyYXBRTzNmN3NxMGVTTGRORjRJd3I3dFV6c1phYjd0MFdvMnFjSjhKZHFVT3c?oc=5"
+      ],
+      "corridors": [
+        "Hürmüz & Körfez / İran"
+      ],
+      "isNew": false,
+      "layerCount": 2
+    },
+    {
+      "id": "f1386333b2991f2b",
+      "publishedAt": "2026-12-08T12:00:00+00:00",
+      "category": "Avrupa Koridoru · Eurojust",
+      "title": "Eurojust launches hub to help prosecutors get digital evidence across borders.",
+      "summary": "Eurojust is launching a new hub to help prosecutors and other judicial authorities obtain and preserve electronic evidence across borders. Today, nearly all forms of serious organised crime leave a digital footprint, making timely access to digital records critical to cross-border criminal investigations. The Eurojust e-Evidence Hub brings together the Agency’s expertise and practical support to help national authorities apply the new EU regulation on electronic evidence, including by using the",
+      "sources": [
+        "https://www.eurojust.europa.eu/news/eurojust-launches-hub-help-prosecutors-get-digital-evidence-across-borders"
+      ],
+      "corridors": [
+        "AB / AMLA & Avrupa Limanları"
       ],
       "isNew": true,
       "layerCount": 1
@@ -353,6 +353,21 @@
       "corridors": [
         "ABD / OFAC & FinCEN"
       ],
+      "isNew": false,
+      "layerCount": 1
+    },
+    {
+      "id": "da30993ada9d55f0",
+      "publishedAt": "2026-12-07T21:57:12+00:00",
+      "category": "ABD Kolluk & Yaptırım",
+      "title": "Two High Ranking Members of the United Cartels Charged with Drug Trafficking and Firearms Offenses as Part of Homeland Security Task Force Initiative - Departme",
+      "summary": "Two High Ranking Members of the United Cartels Charged with Drug Trafficking and Firearms Offenses as Part of Homeland Security Task Force Initiative Department of Justice (.gov)",
+      "sources": [
+        "https://news.google.com/rss/articles/CBMivwFBVV95cUxNWk9jV1EwQmtrNE44VEtLNlNzckU0QUdUcXVtWXpzeFk2YU5neUVGWWxWVTJ5RlRGVVZVVVNYQlNuTS1FWC14QmdWMHVUbDQ3MXF5WE5Lek9DazFfYW85TnNKRnN0NThYSmtsUEFnQmF6TThnU0NlcDBDWjMtaGF6VDNweERrRWlNdHpvbXE4QTVqV1dieXZfMmZ4WEdmdEhjc2VLZDQ0SWNyM3gwcFU2TzdLNkZBNVF3elRlaGlJWQ?oc=5"
+      ],
+      "corridors": [
+        "Latin Amerika – Balkan Narkotrafik"
+      ],
       "isNew": true,
       "layerCount": 1
     },
@@ -368,7 +383,7 @@
       "corridors": [
         "Dijital Havala & Kripto Akışı"
       ],
-      "isNew": true,
+      "isNew": false,
       "layerCount": 1
     },
     {
@@ -383,7 +398,7 @@
       "corridors": [
         "Küresel Genel"
       ],
-      "isNew": true,
+      "isNew": false,
       "layerCount": 1
     },
     {
@@ -398,7 +413,7 @@
       "corridors": [
         "Küresel Genel"
       ],
-      "isNew": true,
+      "isNew": false,
       "layerCount": 1
     },
     {
@@ -413,22 +428,7 @@
       "corridors": [
         "Küresel Genel"
       ],
-      "isNew": true,
-      "layerCount": 1
-    },
-    {
-      "id": "f0ac0d2d7dda5c61",
-      "publishedAt": "2026-12-07T15:10:41+00:00",
-      "category": "ABD Kolluk & Yaptırım",
-      "title": "Founders Of Uncle Nearest Whiskey Charged With Defrauding Investors And Lenders Of Over $250 Million - Department of Justice (.gov)",
-      "summary": "Founders Of Uncle Nearest Whiskey Charged With Defrauding Investors And Lenders Of Over $250 Million Department of Justice (.gov)",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOVk1XanpESHJvVDYyNmQ1WHlJOTZkZVhlZ1g4UTJBTWhoMzB0elZmYVM1RmJFUXNlUHhPbU5lZkJvVzV5QzFfakZadDN1Slljal9wMDU0aG1GdEUyVDc3amhhUnpmWGc0SWRZWFJUMlRxU3lYc05ZQXZzMjB2WFBrdXJqc3QweDZ2YUhfWWhyZWZFZHBSRDEwS09ULUMwWDBkRGVseTA2OVpkdlVkYUlPd1JDazhIQ3Qx?oc=5"
-      ],
-      "corridors": [
-        "Küresel Genel"
-      ],
-      "isNew": true,
+      "isNew": false,
       "layerCount": 1
     },
     {
@@ -443,20 +443,20 @@
       "corridors": [
         "Makro Kırılganlık & Yaptırım Uyum"
       ],
-      "isNew": true,
+      "isNew": false,
       "layerCount": 1
     },
     {
-      "id": "e05677b27a643d72",
-      "publishedAt": "2026-12-07T13:57:46+00:00",
-      "category": "Türkiye Hattı · Gümrük & Narkotik",
-      "title": "Kapıkule'de 766 kilo canlı kum midyesi taşıyan araca el konuldu - Son Dakika",
-      "summary": "Kapıkule'de 766 kilo canlı kum midyesi taşıyan araca el konuldu Son Dakika",
+      "id": "0aacfd4ea066e6b2",
+      "publishedAt": "2026-12-02T17:42:44+00:00",
+      "category": "Regülasyon · FATF & AMLA",
+      "title": "What Is Financial Repression? - International Monetary Fund | IMF",
+      "summary": "What Is Financial Repression? International Monetary Fund | IMF",
       "sources": [
-        "https://news.google.com/rss/articles/CBMinAFBVV95cUxQczFXcGluSVo0ZXpKZjVfbVd6T1pEeXNmM2FESlNzWUJUOTFfQjMwVDBZM1hKeFpMaWplWDVSNGlOQW05MFNPV3ZIN044UWY1UlN5Q0NraExEY2NtcHR3T3NsVHlNeXpBYVZ4enR6Y3FMTFlBOW85QWlRMWktSWd1cDl3SE5EZjV1ZTRUWFJ5akRDck9lM01ocExFUW3SAZwBQVVfeXFMUHMxV3BpbklaNGV6SmY1X21Xek9aRHlzZjNhREpTc1lCVDkxX0IzMFQwWTNYSnhaTGlqZVg1UjRpTkFtOTBTT1d2SDdOOFFmNVJTeUNDa2hMRGNjbXB0d09zbFR5TXl6QWFWeHp0emNxTExZQTlvOUFpUTFpLUlndXA5d0hORGY1dWU0VFhSeWpEQ3JPZTNNaHBMRVFt?oc=5"
+        "https://news.google.com/rss/articles/CBMisgFBVV95cUxPOXp2cUZVYUpVbXFlU0RlM1RiWG1nY283UFIzZTZhR3NHM01vV1dteVpVNk1lQWs1MGtkQ0MybHY5RE5YNDJVTVBfSVRNM3Nqcklqc1gxMHBwTGlNb0E0NnJoTmFmUnNJbFk2YUxvX1NnS2w1bjFwcEo1cl82czQwZzExNVpUWjdkdlBXSlcxNnlzWlJBR2lkcnMycXViamN4NkN1MnVQMW5oVGl1czZ4MHpB?oc=5"
       ],
       "corridors": [
-        "Türkiye & Doğu Akdeniz"
+        "Makro Kırılganlık & Yaptırım Uyum"
       ],
       "isNew": true,
       "layerCount": 1
