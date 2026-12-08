@@ -14,29 +14,118 @@ interface RadarItem {
   title: string;
   summary: string;
   sources: string[];
+  corridors?: string[];
+  isNew?: boolean;
+  layerCount?: number;
+}
+
+interface CorridorConvergence {
+  corridor: string;
+  signalCount: number;
+  independentLayers: number;
+  layers: string[];
+}
+
+interface FusionMeta {
+  totalScanned?: number;
+  uniqueSignals?: number;
+  publishedItems?: number;
+  newSinceLastRun?: number;
+  activeSources?: number;
+  totalSources?: number;
+  openskyAircraft?: number | null;
+  openskyDelta?: number | null;
+  corridorConvergence?: CorridorConvergence[];
+}
+
+interface RadarFeedPayload {
+  updatedAt?: string;
+  updatedAtTsi?: string;
+  scheduleTsi?: string;
+  fusionMeta?: FusionMeta;
+  items: RadarItem[];
 }
 
 export default function RadarAkisiPage() {
-  const items: RadarItem[] = (radarFeed as { items: RadarItem[] }).items || [];
-  const updatedAt = (radarFeed as { updatedAt: string }).updatedAt || "";
+  const payload = radarFeed as RadarFeedPayload;
+  const items: RadarItem[] = payload.items || [];
+  const updatedAt = payload.updatedAt || "";
+  const meta = payload.fusionMeta;
 
   return (
     <div className="space-y-6">
       <section className="bg-white border border-[#e2dfd7] rounded-2xl p-6 sm:p-8 shadow-xs">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
           <span className="text-[11px] font-mono uppercase tracking-widest px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 font-semibold">
-            📡 Canlı Açık Kaynak Sinyal Akışı
+            📡 Çok Katmanlı Canlı Sinyal Akışı
           </span>
           <span className="text-xs font-mono text-slate-500">
-            Son Güncelleme: {updatedAt ? new Date(updatedAt).toLocaleString("tr-TR") : "—"} · {items.length} sinyal
+            Son Güncelleme: {payload.updatedAtTsi || (updatedAt ? new Date(updatedAt).toLocaleString("tr-TR") : "—")} · {items.length} sinyal
           </span>
         </div>
         <h1 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#1e3a5f]">
-          Canlı Sinyal Akışı (Gölge Filo, Dijital Havala &amp; Regülasyon)
+          Canlı Sinyal Akışı (Yaptırım, Koridor, Makro &amp; Hava Trafiği)
         </h1>
         <p className="text-sm text-slate-600 mt-2 leading-relaxed max-w-3xl">
-          Küresel deniz ticareti, yaptırım rejimleri, yüksek hacimli kripto/stablecoin hareketleri ve sınır ötesi mali denetim kurumlarından yakalanan doğrulanabilir açık kaynak gelişmeleri kronolojik akış halinde listelenir.
+          Küresel deniz ve hava koridorları, uluslararası yaptırım rejimleri, resmi makroekonomik API akışları ve sınır ötesi mali denetim kurumlarından paralel toplanan doğrulanabilir açık kaynak gelişmeleri kronolojik ve koridor bazlı yakınsama özetiyle sunulur.
         </p>
+
+        {meta && (
+          <div className="mt-5 pt-4 border-t border-[#f1eee6] space-y-4">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div className="rounded-xl bg-[#f9f8f4] border border-[#e2dfd7] p-3">
+                <div className="text-[11px] font-mono text-slate-500 uppercase">Aktif Kaynak</div>
+                <div className="text-lg font-bold font-mono text-[#1e3a5f]">
+                  {meta.activeSources ?? "—"}/{meta.totalSources ?? "—"}
+                </div>
+              </div>
+              <div className="rounded-xl bg-[#f9f8f4] border border-[#e2dfd7] p-3">
+                <div className="text-[11px] font-mono text-slate-500 uppercase">Taranan / Tekil</div>
+                <div className="text-lg font-bold font-mono text-[#1e3a5f]">
+                  {meta.totalScanned ?? "—"} / {meta.uniqueSignals ?? items.length}
+                </div>
+              </div>
+              <div className="rounded-xl bg-[#f9f8f4] border border-[#e2dfd7] p-3">
+                <div className="text-[11px] font-mono text-slate-500 uppercase">Doğu Akdeniz ADS-B</div>
+                <div className="text-lg font-bold font-mono text-[#1e3a5f]">
+                  {meta.openskyAircraft != null ? `${meta.openskyAircraft} uçak` : "—"}
+                  {meta.openskyDelta != null && (
+                    <span className="ml-1.5 text-xs text-slate-500">
+                      ({meta.openskyDelta >= 0 ? `+${meta.openskyDelta}` : meta.openskyDelta})
+                    </span>
+                  )}
+                </div>
+              </div>
+              <div className="rounded-xl bg-[#f9f8f4] border border-[#e2dfd7] p-3">
+                <div className="text-[11px] font-mono text-slate-500 uppercase">Tarama Takvimi</div>
+                <div className="text-xs font-mono font-semibold text-emerald-800 mt-1">
+                  {payload.scheduleTsi || "Günlük Otomatik"}
+                </div>
+              </div>
+            </div>
+
+            {meta.corridorConvergence && meta.corridorConvergence.length > 0 && (
+              <div>
+                <div className="text-[11px] font-mono uppercase tracking-wider text-slate-500 mb-2">
+                  Stratejik Koridor Yakınsama Yoğunluğu (Bağımsız Katman × Gerçek Sinyal)
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {meta.corridorConvergence.map((c) => (
+                    <span
+                      key={c.corridor}
+                      className="inline-flex items-center gap-1.5 text-xs font-mono px-2.5 py-1 rounded-lg bg-[#f3f1eb] text-[#1e3a5f] border border-[#e2dfd7]"
+                    >
+                      <span className="font-semibold">{c.corridor}</span>
+                      <span className="text-slate-500">·</span>
+                      <span className="text-emerald-800 font-semibold">{c.independentLayers} katman</span>
+                      <span className="text-slate-500">({c.signalCount})</span>
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
       </section>
 
       <div className="space-y-4">

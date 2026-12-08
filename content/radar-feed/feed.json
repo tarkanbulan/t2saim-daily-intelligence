@@ -1,205 +1,465 @@
 {
-  "updatedAt": "2026-12-08T14:24:02.526481+00:00",
+  "updatedAt": "2026-12-08T16:17:46Z",
+  "updatedAtTsi": "08.12.2026 19:17 UTC+3",
+  "scheduleTsi": "Her gün 09:00 ve 21:00 TSİ (06:00 & 18:00 UTC)",
+  "fusionMeta": {
+    "totalScanned": 102,
+    "uniqueSignals": 102,
+    "publishedItems": 25,
+    "newSinceLastRun": 102,
+    "activeSources": 17,
+    "totalSources": 19,
+    "elapsedSec": 14.3,
+    "openskyAircraft": 211,
+    "openskyDelta": null,
+    "layerCounts": {
+      "A": 41,
+      "B": 18,
+      "C": 19,
+      "D": 21,
+      "E": 3
+    },
+    "corridorConvergence": [
+      {
+        "corridor": "ABD / OFAC & FinCEN",
+        "signalCount": 21,
+        "independentLayers": 4,
+        "layers": [
+          "A",
+          "C",
+          "D",
+          "E"
+        ]
+      },
+      {
+        "corridor": "Dijital Havala & Kripto Akışı",
+        "signalCount": 20,
+        "independentLayers": 4,
+        "layers": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ]
+      },
+      {
+        "corridor": "AB / AMLA & Avrupa Limanları",
+        "signalCount": 12,
+        "independentLayers": 3,
+        "layers": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      {
+        "corridor": "Türkiye & Doğu Akdeniz",
+        "signalCount": 20,
+        "independentLayers": 2,
+        "layers": [
+          "A",
+          "E"
+        ]
+      },
+      {
+        "corridor": "Makro Kırılganlık & Yaptırım Uyum",
+        "signalCount": 11,
+        "independentLayers": 2,
+        "layers": [
+          "D",
+          "E"
+        ]
+      },
+      {
+        "corridor": "Latin Amerika – Balkan Narkotrafik",
+        "signalCount": 7,
+        "independentLayers": 2,
+        "layers": [
+          "A",
+          "B"
+        ]
+      }
+    ]
+  },
   "items": [
     {
-      "id": "sig_20261204_amla_mersin",
-      "publishedAt": "2026-12-04T16:03:00Z",
-      "category": "Narkotrafik & AB AMLA Denetimi",
-      "title": "Mersin Narkotik Operasyonu & AB AMLA Sınır Ötesi EMI/CASP Denetim Raporu",
-      "summary": "Mersin'de düzenlenen narkotik operasyonlarında 19 şüpheli tutuklanırken, jandarmanın 5 ilde eşzamanlı yürüttüğü operasyonda 164 şüpheli gözaltına alındı. Aynı gün AB Kara Para Aklamayı Önleme Otoritesi (AMLA), sınır ötesi faaliyet gösteren elektronik para kuruluşları (EMI), ödeme hizmet sağlayıcıları (PSP) ve kripto varlık hizmet sağlayıcıları (CASP) için Merkezi Temas Noktası (CCP) denetim boşlukları ve ortak ŞİB veri formatı (ITS) taslağını yayımladı; FinCEN ise Pakistan merkezli United Bank Limited'in BAE şubelerinin ABD muhabir bankacılığı erişimini kesmeyi teklif etti.",
+      "id": "49574b593bf9ce8a",
+      "publishedAt": "2026-12-08T16:17:48+00:00",
+      "category": "Hava Koridoru · OpenSky ADS-B",
+      "title": "OpenSky ADS-B Türkiye / Doğu Akdeniz Hava Koridoru (2026-12-08 16:17 UTC)",
+      "summary": "Türkiye ve Doğu Akdeniz hava sahasında 211 aktif transponder sinyali tespit edildi. Örnek çağrı kodları: PGT11TC, PGT87TK, PGT51HA, PGT907, PGT4WG, CGF1906, AUA96, LOT2YE.",
       "sources": [
-        "https://www.regulationtomorrow.com/2026/12/amla-report-on-central-contact-point-framework/",
-        "https://kyc360.com/knowledge-hub/resources/aml-roundup-4th-december-2026-amla-publishes-guidance-on-risk-assessment-and-monitoring",
-        "https://www.regulationtomorrow.com/2026/12/monthly-cross-border-aml-update-3/",
-        "https://ground.news/article/164-suspects-detained-in-gendarmeries-drug-operation-in-5-provinces"
-      ]
+        "https://opensky-network.org"
+      ],
+      "corridors": [
+        "Türkiye & Doğu Akdeniz"
+      ],
+      "isNew": true,
+      "layerCount": 1
     },
     {
-      "id": "sig_20261204_usdt_bitfinex",
-      "publishedAt": "2026-12-04T13:40:00Z",
-      "category": "Dijital Havala & Stablecoin Akışı",
-      "title": "Kimliği Belirsiz Cüzdandan Bitfinex'e 162 Milyon USDT Transferi",
-      "summary": "Coinness ve Whale Alert verilerine göre Ethereum ağı üzerinden etiketsiz bir cüzdandan Bitfinex borsasına tek kalemde 162.000.000 USDT (~161,94 milyon $) aktarıldı. Bu hareket, 27 Kasım'daki 177,2 milyon USDT ve 2–3 Aralık'taki 139,9 milyon USDT'lik ardışık transferlerin ardından kısa aralıklarla gerçekleşen yüksek hacimli borsa girişi örüntüsünü sürdürdü.",
+      "id": "349c1c0014d1fb5d",
+      "publishedAt": "2026-12-08T16:17:46.969089+00:00",
+      "category": "Avrupa Koridoru · Europol",
+      "title": "English Channel migrant smugglers on shore – 12 arrests across France, Germany, Netherlands and the UK",
+      "summary": "A joint investigation, led by the French National (Police aux Frontières OLTIM), and conducted under the framework of a Europol taskforce, resulted in a significant disruption of a migrant smuggling network active along the English Channel. The criminal network, which transports migrants by both boats and lorries, is also believed to have been involved in arms trafficking, money laundering, and attempted murder.",
       "sources": [
-        "https://coinness.com/en/news/1178021",
-        "https://www.tokenpost.com/news/investing/67711",
-        "https://www.tokenpost.com/news/investing/67127",
-        "https://wisevoter.com/world/2026/11/27/unknown-wallet-sends-usdt-bitfinex"
-      ]
+        "https://www.europol.europa.eu/media-press/newsroom/news/english-channel-migrant-smugglers-on-shore-12-arrests-across-france-germany-netherlands-uk"
+      ],
+      "corridors": [
+        "AB / AMLA & Avrupa Limanları",
+        "Dijital Havala & Kripto Akışı"
+      ],
+      "isNew": true,
+      "layerCount": 1
     },
     {
-      "id": "sig_20261204_shadow_fleet",
-      "publishedAt": "2026-12-03T23:08:00Z",
-      "category": "Gölge Filo & Yaptırımlı Tankerler",
-      "title": "Hürmüz Sigorta Baskısıyla Yaptırımlı VLCC Tankerler İçin Ticari Alım Müzakereleri",
-      "summary": "Körfez geçiş risklerinin savaş sigortası primlerini yükseltmesi üzerine Dubai merkezli Lila Global ile büyük emtia ticaret gruplarının (Trafigura, Mercuria) ABD Hazine Bakanlığı (OFAC) lisansı kapsamında yaklaşık 26 ila 60 yaşlı VLCC supertankeri ticari filoya geri döndürmek için görüşmeler yürüttüğü bildirildi. Sektör kaynaklarına göre en kritik engel nihai gerçek faydalanıcı (UBO) tespiti ile AB/İngiltere yaptırım rejimlerinin çakışması.",
+      "id": "d207d822de32484a",
+      "publishedAt": "2026-12-08T16:17:46.969089+00:00",
+      "category": "Avrupa Koridoru · Europol",
+      "title": "Fake carriers, real losses: organised crime exploits Europe's freight platforms",
+      "summary": "In the first half of 2026, the Transported Asset Protection Association (TAPA EMEA) received reports of more than 9 000 cargo crime incidents across EU Member States, covering both theft and fraud, with losses exceeding several hundred million euros. Cargo fraud alone caused tens of millions in losses during this period. The impact extends beyond direct victims, disrupting supply chains,...",
       "sources": [
-        "https://en.portnews.ru/news/print/400477/"
-      ]
+        "https://www.europol.europa.eu/media-press/newsroom/news/fake-carriers-real-losses-organised-crime-exploits-europes-freight-platforms"
+      ],
+      "corridors": [
+        "Küresel Genel"
+      ],
+      "isNew": true,
+      "layerCount": 1
     },
     {
-      "id": "1919d402fda9fef3",
-      "publishedAt": "2026-12-08T12:45:43Z",
-      "category": "Yaptırım & Adli Finans Radarı",
-      "title": "Ulaştırma Bakanı: HGS'yle ilgili usulsüz bütün ödemeleri geri iade ettireceğiz - BBC",
-      "summary": "Ulaştırma Bakanı: HGS'yle ilgili usulsüz bütün ödemeleri geri iade ettireceğiz BBC",
+      "id": "24c8f6fb058e00ac",
+      "publishedAt": "2026-12-08T16:17:46.969089+00:00",
+      "category": "Avrupa Koridoru · Europol",
+      "title": "Bulgarian-led Europol taskforce leads to 136 arrests for migrant smuggling across the Eastern Balkans",
+      "summary": "The latest actions in the framework of a regional Europol taskforce took place on 24 November 2026, bringing the number of arrests made since its establishment to a total of 136. The taskforce, led by Bulgaria’s General Directorate for Combating Organised Crime, involves authorities from Greece, Romania, Moldova, and Serbia. Among the suspects arrested are 13 High Value Targets alleged to be involved in migrant smuggling activities across the region.",
       "sources": [
-        "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9McEtMcGFIQmZLTThHTmxBNWlyWXo0Zk1BN3Zra2Qzdl8wMVBPZlRTSDkzZWdORDY0c1NnTDBtV0xSRWJ6aThpQTRCMS1rZDVtNG5nRmpUdTBOSl9BUGfSAWNBVV95cUxQZlNaODVjVC0yVjk5TmQtM0cxZExRWlE4aDEtUUw3WGFRdU9hVG0tYmdtQmpmQzBXbHBtRlA0SkdhRmRMWDZhTXdRVVdlbnNRbVNrTHQxLU8xQkU0S0RQMlhuSDg?oc=5"
-      ]
+        "https://www.europol.europa.eu/media-press/newsroom/news/bulgarian-led-europol-taskforce-leads-to-136-arrests-for-migrant-smuggling-across-eastern-balkans"
+      ],
+      "corridors": [
+        "AB / AMLA & Avrupa Limanları",
+        "Latin Amerika – Balkan Narkotrafik"
+      ],
+      "isNew": true,
+      "layerCount": 1
     },
     {
-      "id": "7f6b2ab7b1d18016",
-      "publishedAt": "2026-12-08T12:45:43Z",
-      "category": "Yaptırım & Adli Finans Radarı",
-      "title": "Turkey's capital markets catch cold from funds crisis - Reuters",
-      "summary": "Turkey's capital markets catch cold from funds crisis Reuters",
+      "id": "711f6da23ccbf8b3",
+      "publishedAt": "2026-12-08T16:17:46.969089+00:00",
+      "category": "Avrupa Koridoru · Europol",
+      "title": "Two convicted child sexual offenders arrested thanks to EU Most Wanted campaign",
+      "summary": "Two fugitives wanted for sexual offences against children have been arrested in France and Poland following information submitted by members of the public through the EU Most Wanted website.",
       "sources": [
-        "https://news.google.com/rss/articles/CBMiowFBVV95cUxNS3lROFVRYjM4YU8zM0VfZjVwMEVLZC1oNWtyUmRzZThnYkNwa28yZlNMRDhBaHAwMkdfQ0lObE1ZSjZEb1dMNzdORFdBSEI3aXZpRl9Rb2xOTEI2SklOellmVHVlVG1qT1BMM0JKdWhpX2NyRWowOVoxTnA4TnVOSDJuTURmd0xHR3VKakhHblU0M3NwVGpZQ0JZU0swbmZtcUxR?oc=5"
-      ]
+        "https://www.europol.europa.eu/media-press/newsroom/news/two-convicted-child-sexual-offenders-arrested-thanks-to-eu-most-wanted-campaign"
+      ],
+      "corridors": [
+        "Küresel Genel"
+      ],
+      "isNew": true,
+      "layerCount": 1
     },
     {
-      "id": "c22ffb14cf2a3998",
-      "publishedAt": "2026-12-08T12:45:43Z",
-      "category": "Yaptırım & Adli Finans Radarı",
-      "title": "Halkbank raises $802M loan, signalling renewed access after US case - Dealroom",
-      "summary": "Halkbank raises $802M loan, signalling renewed access after US case Dealroom",
+      "id": "d361214abdfbad1e",
+      "publishedAt": "2026-12-08T16:17:46.969089+00:00",
+      "category": "Avrupa Koridoru · Europol",
+      "title": "19 arrested in EUR 153 million fuel fraud crackdown",
+      "summary": "A major criminal network suspected of defrauding Spain of an estimated EUR 153 million in VAT on the sale of fuel has been targeted in a coordinated operation across four European countries. On 18 November 2026, law enforcement authorities in Spain, Bulgaria, Italy and Malta carried out 19 arrests and 28 searches, with the support of Europol and Eurojust.",
       "sources": [
-        "https://news.google.com/rss/articles/CBMioAFBVV95cUxNWWpOUTdpamRqU1pJakNPRHA0STFocHhZQ2x4aWVmUVI5bEVNU2toMG41MTF3eGNQXzVvV1l3Q0Zndk13c21BYjFfcXl6RXAtVE11QVdpWTZxT1hXOTAtTEN5THh1Rk1ObnhxWk9sdWhCbWFZbTdDYVdCT2lILXF4WkR3U0JnVldmT1pyN0hVekMzdk4teDk3LVhPX1ozQWRh?oc=5"
-      ]
+        "https://www.europol.europa.eu/media-press/newsroom/news/19-arrested-in-eur-153-million-fuel-fraud-crackdown"
+      ],
+      "corridors": [
+        "AB / AMLA & Avrupa Limanları"
+      ],
+      "isNew": true,
+      "layerCount": 1
     },
     {
-      "id": "95d9fc78725bfb16",
-      "publishedAt": "2026-12-08T12:45:43Z",
-      "category": "Yaptırım & Adli Finans Radarı",
-      "title": "ECtHR rules Turkey unlawfully jailed women’s rights activist on terrorism charges - Stockholm Center for Freedom",
-      "summary": "ECtHR rules Turkey unlawfully jailed women’s rights activist on terrorism charges Stockholm Center for Freedom",
+      "id": "09698bd38752ceb9",
+      "publishedAt": "2026-12-08T16:17:46.969089+00:00",
+      "category": "Avrupa Koridoru · Europol",
+      "title": "Operation OPSON XV dismantles food fraud networks, seizing EUR 79 million in counterfeit products",
+      "summary": "Operation OPSON XV, which ran from December 2025 to May 2026, involved 57 countries across several continents. Authorities conducted 17 071 inspections, leading to 79 arrests, 428 individuals reported to judicial authorities, and the disruption of 18 organised crime groups.Key findings from OPSON XVThe most commonly counterfeit or substandard products are meat and related products, alcoholic beverages, as well as...",
       "sources": [
-        "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQTk1wcEl3dUJHX08ybUNrcmpoUEh4YlJPdkVRQ3lTQlptdlNvMlVlOFNQX1Z4T2pKa1JMVXROZTJpMHNhR2o2WEFVTmlxSW1fci1LZlJ0c1htR2huYmVhRjBwTTdBNkJDSU40T1NzOGEzdi1ldlA3YTZPX3pldENmVFlXOVdrSF9XR3FGM3BOeTVqMC1QOXV4OUhTV1h6U01kdWxsMFJJQ0g?oc=5"
-      ]
+        "https://www.europol.europa.eu/media-press/newsroom/news/operation-opson-xv-dismantles-food-fraud-networks-seizing-eur-79-million-in-counterfeit-products"
+      ],
+      "corridors": [
+        "Küresel Genel"
+      ],
+      "isNew": true,
+      "layerCount": 1
     },
     {
-      "id": "1fa60be81a1957b6",
-      "publishedAt": "2026-12-08T12:45:43Z",
-      "category": "Yaptırım & Adli Finans Radarı",
-      "title": "Bosch ve Siemens’e Türkiye’de soruşturma açıldı - ShiftDelete.Net",
-      "summary": "Bosch ve Siemens’e Türkiye’de soruşturma açıldı ShiftDelete.Net",
+      "id": "d048209936d87792",
+      "publishedAt": "2026-12-08T16:17:46.969089+00:00",
+      "category": "Gümrük & El Koyma · US CBP",
+      "title": "U.S. Border Patrol agents seize methamphetamine, fentanyl valued at $376,000",
+      "summary": "US CBP El Koyma: U.S. Border Patrol agents seize methamphetamine, fentanyl valued at $376,000",
       "sources": [
-        "https://news.google.com/rss/articles/CBMieEFVX3lxTE1OY0VNQUtfLS1oS1h2TVJaTjVOWFZTR05PcDRXa3JOVERmTmJtd2VNOTlmY1d0Um4tWGZIc0Z6RFhzdGJoRXBENl9TbE9kY1hPRlplOHhpVDc0b2tYZFFIeXNTOVFYeDU4TTdzNzR5TFE2VTRmdWlfaA?oc=5"
-      ]
+        "https://www.cbp.gov/newsroom/local-media-release/us-border-patrol-agents-seize-methamphetamine-fentanyl-valued-376000"
+      ],
+      "corridors": [
+        "ABD / OFAC & FinCEN"
+      ],
+      "isNew": true,
+      "layerCount": 1
     },
     {
-      "id": "4264d36bc7b519c2",
-      "publishedAt": "2026-12-08T12:45:43Z",
-      "category": "Yaptırım & Adli Finans Radarı",
-      "title": "TBB TAHKİM MERKEZİ’NDEN ANAYASA MAHKEMESİ’NE ZİYARET - Türkiye Barolar Birliği",
-      "summary": "TBB TAHKİM MERKEZİ’NDEN ANAYASA MAHKEMESİ’NE ZİYARET Türkiye Barolar Birliği",
+      "id": "91a2a96edb9a665f",
+      "publishedAt": "2026-12-08T16:17:46.969089+00:00",
+      "category": "Gümrük & El Koyma · US CBP",
+      "title": "Rochester CBP officers seize counterfeit goods valued at more than $500,000 during a 24-hour period",
+      "summary": "US CBP El Koyma: Rochester CBP officers seize counterfeit goods valued at more than $500,000 during a 24-hour period",
       "sources": [
-        "https://news.google.com/rss/articles/CBMiUkFVX3lxTE00Wi1BVmpvYWl3VXJCSl9RNWtqdTJXa3lTWjluMWw0SWZZQ1dVVngyb1VLal9ETGlsOXRWWnJocWFUR3p5amhoOUlucjdVMklieGc?oc=5"
-      ]
+        "https://www.cbp.gov/newsroom/local-media-release/rochester-cbp-officers-seize-counterfeit-goods-valued-more-500000"
+      ],
+      "corridors": [
+        "ABD / OFAC & FinCEN"
+      ],
+      "isNew": true,
+      "layerCount": 1
     },
     {
-      "id": "04957f128e6b17b4",
-      "publishedAt": "2026-12-08T12:45:43Z",
-      "category": "Yaptırım & Adli Finans Radarı",
-      "title": "Türkiye'nin üreten gücü Halkbank, yeşil dönüşüme güç katmaya devam ediyor. - Para Dergi",
-      "summary": "Türkiye'nin üreten gücü Halkbank, yeşil dönüşüme güç katmaya devam ediyor. Para Dergi",
+      "id": "34d6755a1dacdf33",
+      "publishedAt": "2026-12-08T16:17:46.969089+00:00",
+      "category": "Gümrük & El Koyma · US CBP",
+      "title": "CBP Officers Seize $110,000 in Undeclared Currency at Fort Lauderdale-Hollywood International Airport",
+      "summary": "US CBP El Koyma: CBP Officers Seize $110,000 in Undeclared Currency at Fort Lauderdale-Hollywood International Airport",
       "sources": [
-        "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNWWJTTU9ENld6UDk1aU1rMkJOaVJSYWFxZDlzc1pPTklpRGJhT1B5S0l4VXJfMTczSUlJWEZwOVZ2c2RORjZUVnduc0tRUExSR1FKMXdPZ0gyTnF5N2tyVjZvcDh6dWMxR2o0M3ZhMUdwREFxOTk4RUdkTDA1ZVVGYUNndjBhdThyREhVZ1k2eHBza3VXRmZrd29KZGtxT2w5dmRmX3psZUVxTzJ4QjZtZ0dVVnFsMGdjSXNr?oc=5"
-      ]
+        "https://www.cbp.gov/newsroom/local-media-release/cbp-officers-seize-110000-undeclared-currency-fort-lauderdale"
+      ],
+      "corridors": [
+        "ABD / OFAC & FinCEN"
+      ],
+      "isNew": true,
+      "layerCount": 1
     },
     {
-      "id": "45fc47c316cad005",
-      "publishedAt": "2026-12-08T12:45:43Z",
-      "category": "Yaptırım & Adli Finans Radarı",
-      "title": "‘Paralysed’ Security Council stalls UN chief selection",
-      "summary": "Deep divisions among the world’s powerful nations are the main reason behind the Security Council’s current failure to select a new Secretary-General, UN chief António Guterres said on Saturday in Qatar ahead of ending his term on 31 December.",
+      "id": "bb0617e2b7b80313",
+      "publishedAt": "2026-12-08T16:17:46.969089+00:00",
+      "category": "Gümrük & El Koyma · US CBP",
+      "title": "U.S. Border Patrol foils smuggling attempt in Minnesota",
+      "summary": "US CBP El Koyma: U.S. Border Patrol foils smuggling attempt in Minnesota",
       "sources": [
-        "https://news.un.org/feed/view/en/story/2026/12/1168937"
-      ]
+        "https://www.cbp.gov/newsroom/local-media-release/us-border-patrol-foils-smuggling-attempt-minnesota"
+      ],
+      "corridors": [
+        "ABD / OFAC & FinCEN"
+      ],
+      "isNew": true,
+      "layerCount": 1
     },
     {
-      "id": "1c56338b88b9efd0",
-      "publishedAt": "2026-12-08T12:45:43Z",
-      "category": "Yaptırım & Adli Finans Radarı",
-      "title": "Kamusal TRC-20 USDT Kara Liste Güncellemesi (98 adres görüntülendi)",
-      "summary": "usdtbanlist.com kamusal akışında 98 Tron TRC-20 kara liste adresi tespit edildi. Örnek düğümler: TT41sYiQjiSrLJjnB7QqLArSBNRT5VQBe2, TBNs31NyxLNEjdCnUsJP3DLFngxKMk8EeA, TEYhM6CjyztcLbgvnMFJm8fY58vBfjGbQm, TQ4FQKSmtbLWWGj14c4bofSEBKT6JoGMnT.",
+      "id": "1fb08b4e98ff68f4",
+      "publishedAt": "2026-12-08T16:17:46.969089+00:00",
+      "category": "Gümrük & El Koyma · US CBP",
+      "title": "MWAA Police arrest Virginia man after Dulles CBP finds CSEM on his electronic devices",
+      "summary": "US CBP El Koyma: MWAA Police arrest Virginia man after Dulles CBP finds CSEM on his electronic devices",
       "sources": [
-        "https://usdtbanlist.com/latest-tron-blacklist-events"
-      ]
+        "https://www.cbp.gov/newsroom/local-media-release/mwaa-police-arrest-virginia-man-after-dulles-cbp-finds-csem-his"
+      ],
+      "corridors": [
+        "ABD / OFAC & FinCEN"
+      ],
+      "isNew": true,
+      "layerCount": 1
     },
     {
-      "id": "d1415360679b7fab",
-      "publishedAt": "2026-12-08T12:45:43Z",
-      "category": "Yaptırım & Adli Finans Radarı",
-      "title": "Designations Updates; Designations Removals",
-      "summary": "US OFAC Resmi Güncelleme (2026-12-07): Designations Updates; Designations Removals",
+      "id": "477a53f6f8c79385",
+      "publishedAt": "2026-12-08T16:17:46.969089+00:00",
+      "category": "Gümrük & El Koyma · US CBP",
+      "title": "No strain; Norfolk CBP officers seize 18 marijuana plants being shipped to British Columbia, Canada",
+      "summary": "US CBP El Koyma: No strain; Norfolk CBP officers seize 18 marijuana plants being shipped to British Columbia, Canada",
       "sources": [
-        "https://ofac.treasury.gov/recent-actions/20261207"
-      ]
+        "https://www.cbp.gov/newsroom/local-media-release/no-strain-norfolk-cbp-officers-seize-18-marijuana-plants-being-shipped"
+      ],
+      "corridors": [
+        "ABD / OFAC & FinCEN"
+      ],
+      "isNew": true,
+      "layerCount": 1
     },
     {
-      "id": "11cd349f86ce5272",
-      "publishedAt": "2026-12-08T12:45:43Z",
-      "category": "Yaptırım & Adli Finans Radarı",
-      "title": "Bakırhan: İç cephe ancak demokrasiyle ve eşit yurttaşlık hukukuyla tahkim edilir - DEM Parti",
-      "summary": "Bakırhan: İç cephe ancak demokrasiyle ve eşit yurttaşlık hukukuyla tahkim edilir DEM Parti",
+      "id": "2cd7375e7dbee6b7",
+      "publishedAt": "2026-12-08T16:17:46.969089+00:00",
+      "category": "Makro Kırılganlık · World Bank API",
+      "title": "World Bank WDI Resmi Makro Kesit (2026-11-11): 9 Ülke Reel GSYH Büyümesi",
+      "summary": "ALB (2025): 3.79%; BEL (2025): 0.98%; CAN (2025): 1.74%; GRC (2025): 2.07%; LUX (2025): 0.64%; LVA (2025): 2.14%; ROU (2025): 0.68%; TUR (2025): 3.6%; UKR (2025): 1.82%",
       "sources": [
-        "https://news.google.com/rss/articles/CBMitwFBVV95cUxPWVdfUWkxdXNhMDdPUVZ6WHdnRHJpT21nRzZOWFhzb0xUTmk2eUIzUmRMOGVNSVh3ZFVtWEVsT3FTYUlLVnEtSktDWC10UmI3TldXaEF1NzNBYnM2VkQ0OG9TLUZ4aEREQzhRZm5wY25saTJFQW9SbTNsU3BZUnNJOWc4TmpkX2ZMY3M2cmIteXpVQlRWVHppTThvRzlYNXp3WWg3NExyYUFaZVZvM1c5YWJ3cTdubTQ?oc=5"
-      ]
+        "https://api.worldbank.org/v2/country/CAN;ALB;BEL;GRC;LVA;LUX;ROU;TUR;UKR/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=60&mrv=2"
+      ],
+      "corridors": [
+        "Makro Kırılganlık & Yaptırım Uyum"
+      ],
+      "isNew": true,
+      "layerCount": 1
     },
     {
-      "id": "8490c0a26be10353",
-      "publishedAt": "2026-12-08T12:45:43Z",
-      "category": "Yaptırım & Adli Finans Radarı",
-      "title": "Security Council LIVE: Updates on Iran’s nuclear programme",
-      "summary": "The Security Council heard a briefing on Iran on Monday with the latest updates on monitoring and verifying Tehran’s nuclear programme.",
+      "id": "e63e47ff823b7ec3",
+      "publishedAt": "2026-12-08T16:17:46.969089+00:00",
+      "category": "Makro Kırılganlık · IMF API",
+      "title": "IMF DataMapper Resmi Kamu Borcu / GSYH Kesiti (9 Ülke)",
+      "summary": "ALB (2026): %49.7; BEL (2026): %109.8; CAN (2026): %115.6; GRC (2026): %136.0; LUX (2026): %28.5; LVA (2026): %47.0; ROU (2026): %62.6; TUR (2026): %22.5; UKR (2026): %111.8",
       "sources": [
-        "https://news.un.org/feed/view/en/story/2026/12/1168949"
-      ]
+        "https://www.imf.org/external/datamapper/api/v1/GGXWDG_NGDP/CAN/ALB/BEL/GRC/LVA/LUX/ROU/TUR/UKR"
+      ],
+      "corridors": [
+        "Makro Kırılganlık & Yaptırım Uyum"
+      ],
+      "isNew": true,
+      "layerCount": 1
     },
     {
-      "id": "2ac4ba142fca23ba",
-      "publishedAt": "2026-12-08T12:45:43Z",
-      "category": "Yaptırım & Adli Finans Radarı",
-      "title": "Live: Myanmar crisis in the spotlight",
-      "summary": "The historic ruling by the International Court of Justice (ICJ) in the Rohingya genocide case is now a test of the Security Council’s ability to act collectively, the UN Special Envoy on Myanmar told members of the Security Council on Monday.",
+      "id": "d1c85156f850c50b",
+      "publishedAt": "2026-12-08T16:17:46.969089+00:00",
+      "category": "Kurumsal OSINT · ICIJ",
+      "title": "ICIJ OffshoreLeaks Açık Veri Seti Güncelleme Durumu (2022-05-23)",
+      "summary": "ICIJ OffshoreLeaks küresel yaptırım ve siyasi nüfuz veri seti aktif erişilebilir durumda (tespit edilen sürüm tarihi: 2022-05-23).",
       "sources": [
-        "https://news.un.org/feed/view/en/story/2026/12/1168947"
-      ]
+        "https://www.opensanctions.org/datasets/icij_offshoreleaks/"
+      ],
+      "corridors": [
+        "ABD / OFAC & FinCEN",
+        "Makro Kırılganlık & Yaptırım Uyum"
+      ],
+      "isNew": true,
+      "layerCount": 1
     },
     {
-      "id": "35fba86a2c51bc2b",
-      "publishedAt": "2026-12-08T12:45:43Z",
-      "category": "Yaptırım & Adli Finans Radarı",
-      "title": "ICIJ successfully defends source confidentiality in court battle over investigation into Pornhub",
-      "summary": "Pornhub's parent company, Aylo, sought a court order that would have muzzled ICIJ's reporting and forced it to reveal the source of confidential records.",
+      "id": "151b5616d5ac4f54",
+      "publishedAt": "2026-12-08T16:17:46.969089+00:00",
+      "category": "Kurumsal OSINT · OpenSanctions",
+      "title": "OpenSanctions PEP Açık Veri Seti Güncelleme Durumu (2021-09-01)",
+      "summary": "OpenSanctions PEP küresel yaptırım ve siyasi nüfuz veri seti aktif erişilebilir durumda (tespit edilen sürüm tarihi: 2021-09-01).",
       "sources": [
-        "https://www.icij.org/news/2026/12/icij-successfully-defends-source-confidentiality-in-court-battle-over-investigation-into-pornhub/"
-      ]
+        "https://www.opensanctions.org/datasets/default/"
+      ],
+      "corridors": [
+        "ABD / OFAC & FinCEN",
+        "Makro Kırılganlık & Yaptırım Uyum"
+      ],
+      "isNew": true,
+      "layerCount": 1
     },
     {
-      "id": "06bd682d0481952d",
-      "publishedAt": "2026-12-08T12:45:43Z",
-      "category": "Çatışma Radarı · Myanmar & Güney Asya",
-      "title": "Afghanistan War | History, Casualties, Combatants, Facts, & Timeline - Britannica",
-      "summary": "Myanmar & Güney Asya — Afghanistan War | History, Casualties, Combatants, Facts, & Timeline - Britannica",
-      "sources": []
+      "id": "8bd8a83321cb45cc",
+      "publishedAt": "2026-12-08T09:24:00+00:00",
+      "category": "Organize Suç · OCCRP",
+      "title": "Sanctioned Zimbabwean Tycoon’s Wife Bought 22 Dubai Apartments Months Before the US Sanctioned Her Too",
+      "summary": "Sandra Mpunga bought 22 Dubai rental apartments months before being sanctioned in 2022 by the U.S. due to her marriage to Kudakwashe Tagwirei, a well-connected Zimbabwean businessman. Tagwirei, who is also sanctioned, was recently appointed Zimbabwe’s investment minister.",
+      "sources": [
+        "https://www.occrp.org/en/news/sanctioned-zimbabwean-tycoons-wife-bought-22-dubai-apartments-months-before-the-us-sanctioned-her-too"
+      ],
+      "corridors": [
+        "ABD / OFAC & FinCEN"
+      ],
+      "isNew": true,
+      "layerCount": 1
     },
     {
-      "id": "c2a7a2468a226cf7",
-      "publishedAt": "2026-12-08T12:45:43Z",
-      "category": "Çatışma Radarı · Sudan & Afrika Boynuzu",
-      "title": "UAE withdraws from 'Quad group' to end Sudan war as Nusseibeh UN bid hits crunch time - Lemkin Institute for Genocide Prevention",
-      "summary": "Sudan & Afrika Boynuzu — UAE withdraws from 'Quad group' to end Sudan war as Nusseibeh UN bid hits crunch time - Lemkin Institute for Genocide Prevention",
-      "sources": []
+      "id": "6cf4690d31c45921",
+      "publishedAt": "2026-12-07T20:50:47+00:00",
+      "category": "Gölge Filo & Dijital Havala",
+      "title": "TRON passes 418 million accounts as USDT keeps the network busy - Crypto Briefing",
+      "summary": "TRON passes 418 million accounts as USDT keeps the network busy Crypto Briefing",
+      "sources": [
+        "https://news.google.com/rss/articles/CBMid0FVX3lxTFBsdkdrR2xrWkQtei1jcGFjTW8xVXlTcHFvX3BYaU9jQ1hZSFNXMTgxbFVDMldxVlBUekNNTHVFQWU3blh2Ql82QWhpNFJndGVVckJhcEhmU2lyYjhZU21SMlRjY3MyMUx1UU02NEJ1WVpZOG9DbERV?oc=5"
+      ],
+      "corridors": [
+        "Dijital Havala & Kripto Akışı"
+      ],
+      "isNew": true,
+      "layerCount": 1
     },
     {
-      "id": "a8d01b627f956f9c",
-      "publishedAt": "2026-12-08T12:45:43Z",
-      "category": "Çatışma Radarı · Tayvan & Güney Çin Denizi",
-      "title": "Confrontation With North Korea | Global Conflict Tracker - Council on Foreign Relations",
-      "summary": "Tayvan & Güney Çin Denizi — Confrontation With North Korea | Global Conflict Tracker - Council on Foreign Relations",
-      "sources": []
+      "id": "df7b3c059f2e5ef6",
+      "publishedAt": "2026-12-07T20:34:50+00:00",
+      "category": "ABD Kolluk & Yaptırım",
+      "title": "Russian National Extradited to the United States To Face Charges Related to $50 Million Wire and Securities Fraud Scheme - Department of Justice (.gov)",
+      "summary": "Russian National Extradited to the United States To Face Charges Related to $50 Million Wire and Securities Fraud Scheme Department of Justice (.gov)",
+      "sources": [
+        "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNM2ZXUkYwTVZFYmVQOVNGVkM5aUVWTTRCek9ESVIycmV6Nktjc204RnpyWEtDZU9NS3NmS1lHZzZyV2xyOERoSkx2YnBuZzBjODBvUTF0VlRFX3JtcmhBV0d1OHAzczZTUjlnRDd1dEtJU2J1bGNtbGYyUFdXZ3BYQkxmOU1IV0Eyc0p2TDVuYlV6aGJmWW04LTVoUTlmYjIyQVVsTGt3aHFFcHF3dllWWWJjOThvVUFL?oc=5"
+      ],
+      "corridors": [
+        "Küresel Genel"
+      ],
+      "isNew": true,
+      "layerCount": 1
+    },
+    {
+      "id": "f2936a213c03dc7c",
+      "publishedAt": "2026-12-07T18:56:11+00:00",
+      "category": "Sınıraşan Suç · GI-TOC",
+      "title": "Mexico’s balancing act on organized crime",
+      "summary": "The post Mexico’s balancing act on organized crime appeared first on Global Initiative .",
+      "sources": [
+        "https://globalinitiative.net/analysis/mexicos-balancing-act-on-organized-crime/"
+      ],
+      "corridors": [
+        "Küresel Genel"
+      ],
+      "isNew": true,
+      "layerCount": 1
+    },
+    {
+      "id": "e4a819147134152b",
+      "publishedAt": "2026-12-07T16:05:55+00:00",
+      "category": "Regülasyon · FATF & AMLA",
+      "title": "pledge4action-portal - United Nations Office on Drugs and Crime",
+      "summary": "pledge4action-portal United Nations Office on Drugs and Crime",
+      "sources": [
+        "https://news.google.com/rss/articles/CBMieEFVX3lxTE5wdkdjbWdNVWNHM3FrR01mcW5NajloZll3RXE5SnZ0UldJUkh5bFdsb3gzSVZPVDF2b3BkX2Z4M0dSS3E3T3VyTkhZUUdmWW5ILWdIUFVSMTdQZzR0OGZ5WmNuVFQ4VktNUjJjQ0NHRlNrMllVeWFsRw?oc=5"
+      ],
+      "corridors": [
+        "Küresel Genel"
+      ],
+      "isNew": true,
+      "layerCount": 1
+    },
+    {
+      "id": "f0ac0d2d7dda5c61",
+      "publishedAt": "2026-12-07T15:10:41+00:00",
+      "category": "ABD Kolluk & Yaptırım",
+      "title": "Founders Of Uncle Nearest Whiskey Charged With Defrauding Investors And Lenders Of Over $250 Million - Department of Justice (.gov)",
+      "summary": "Founders Of Uncle Nearest Whiskey Charged With Defrauding Investors And Lenders Of Over $250 Million Department of Justice (.gov)",
+      "sources": [
+        "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOVk1XanpESHJvVDYyNmQ1WHlJOTZkZVhlZ1g4UTJBTWhoMzB0elZmYVM1RmJFUXNlUHhPbU5lZkJvVzV5QzFfakZadDN1Slljal9wMDU0aG1GdEUyVDc3amhhUnpmWGc0SWRZWFJUMlRxU3lYc05ZQXZzMjB2WFBrdXJqc3QweDZ2YUhfWWhyZWZFZHBSRDEwS09ULUMwWDBkRGVseTA2OVpkdlVkYUlPd1JDazhIQ3Qx?oc=5"
+      ],
+      "corridors": [
+        "Küresel Genel"
+      ],
+      "isNew": true,
+      "layerCount": 1
+    },
+    {
+      "id": "d1ae0d3257d367d9",
+      "publishedAt": "2026-12-07T14:23:30+00:00",
+      "category": "Regülasyon · FATF & AMLA",
+      "title": "Policy Statement: FATF Strategic Dialogue on Effective Risk-Based Approach 2026 - FATF",
+      "summary": "Policy Statement: FATF Strategic Dialogue on Effective Risk-Based Approach 2026 FATF",
+      "sources": [
+        "https://news.google.com/rss/articles/CBMilAFBVV95cUxQdTR2YUFTcm94ZlYtTW9YdUlSWHhzNVNuS2F4QUlVQ05UYmZrLThjN3BZTS1LTmx1dUV4ODVrT0pKYkY4S3JBM2hNMVZMMFA0SlpNMjdzRVZyMWxuRTRaMVU1YUQ1bzRudmJoN1ZYaE00bGZqNlVURWx6bkJvdkgwanBoNE5UYVdpVkhNbHA0UlBGZTVi?oc=5"
+      ],
+      "corridors": [
+        "Makro Kırılganlık & Yaptırım Uyum"
+      ],
+      "isNew": true,
+      "layerCount": 1
+    },
+    {
+      "id": "e05677b27a643d72",
+      "publishedAt": "2026-12-07T13:57:46+00:00",
+      "category": "Türkiye Hattı · Gümrük & Narkotik",
+      "title": "Kapıkule'de 766 kilo canlı kum midyesi taşıyan araca el konuldu - Son Dakika",
+      "summary": "Kapıkule'de 766 kilo canlı kum midyesi taşıyan araca el konuldu Son Dakika",
+      "sources": [
+        "https://news.google.com/rss/articles/CBMinAFBVV95cUxQczFXcGluSVo0ZXpKZjVfbVd6T1pEeXNmM2FESlNzWUJUOTFfQjMwVDBZM1hKeFpMaWplWDVSNGlOQW05MFNPV3ZIN044UWY1UlN5Q0NraExEY2NtcHR3T3NsVHlNeXpBYVZ4enR6Y3FMTFlBOW85QWlRMWktSWd1cDl3SE5EZjV1ZTRUWFJ5akRDck9lM01ocExFUW3SAZwBQVVfeXFMUHMxV3BpbklaNGV6SmY1X21Xek9aRHlzZjNhREpTc1lCVDkxX0IzMFQwWTNYSnhaTGlqZVg1UjRpTkFtOTBTT1d2SDdOOFFmNVJTeUNDa2hMRGNjbXB0d09zbFR5TXl6QWFWeHp0emNxTExZQTlvOUFpUTFpLUlndXA5d0hORGY1dWU0VFhSeWpEQ3JPZTNNaHBMRVFt?oc=5"
+      ],
+      "corridors": [
+        "Türkiye & Doğu Akdeniz"
+      ],
+      "isNew": true,
+      "layerCount": 1
     }
   ]
 }
