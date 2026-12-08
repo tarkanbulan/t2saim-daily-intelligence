@@ -112,6 +112,129 @@ export default function HomePage() {
         </Link>
       </section>
 
+      {/* ÖNE ÇIKAN İKİLİ ÖZEL DOSYA PENCERESİ: NARKO-KRİPTO & AML ALTCOİN */}
+      <section className="relative overflow-hidden rounded-2xl border border-[#1e3a5f]/30 bg-gradient-to-br from-[#0f1d33] via-[#162944] to-[#1e3a5f] text-white p-5 sm:p-8 shadow-md">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-[10px] font-mono uppercase tracking-widest px-2.5 py-1 rounded-full bg-amber-400 text-[#0f1d33] font-bold">
+              ★ YENİ YAYIN · ÖNE ÇIKAN VERİ PENCERESİ
+            </span>
+            <span className="text-[11px] font-mono text-sky-200/90">
+              İkili Adli Finans &amp; Kripto Akışı İncelemesi
+            </span>
+          </div>
+          <Link
+            href="/radar-akisi"
+            className="text-[11px] font-mono text-amber-300 hover:text-amber-200 underline underline-offset-4"
+          >
+            Canlı Dijital Havala Sinyal Akışı ↗
+          </Link>
+        </div>
+
+        <h2 className="font-serif-editorial text-xl sm:text-3xl font-bold text-white leading-snug">
+          Narkotik Suç Gelirleri, TRC-20 USDT Köprüsü &amp; Kripto Aklama Mimarisi
+        </h2>
+        <p className="text-xs sm:text-sm text-slate-200/90 mt-2 max-w-3xl leading-relaxed">
+          Yasa dışı gelirlerin kayıt dışı döviz/NHN kanalları, düşük maliyetli mikro-işlem ağları, stabilcoinler ve sahte borsa hacimleri üzerinden nasıl aklandığını gösteren iki yeni etkileşimli araştırma dosyası yayında.
+        </p>
+
+        {/* Çarpıcı Doğrulanmış Veri Şeridi */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-5">
+          <div className="rounded-xl bg-white/10 border border-white/15 p-3.5 backdrop-blur-xs">
+            <div className="text-[10px] font-mono uppercase tracking-wider text-amber-300">
+              2025 Küresel Kriminal Hacim
+            </div>
+            <div className="text-xl sm:text-2xl font-bold font-mono text-white mt-1">
+              $154+ Mr
+            </div>
+            <div className="text-[11px] text-slate-300 mt-0.5">
+              Stabilcoin (USDT) payı: <strong className="text-amber-200">%84</strong>
+            </div>
+          </div>
+
+          <div className="rounded-xl bg-white/10 border border-white/15 p-3.5 backdrop-blur-xs">
+            <div className="text-[10px] font-mono uppercase tracking-wider text-rose-300">
+              Merkezi Borsa Sahte Hacim
+            </div>
+            <div className="text-xl sm:text-2xl font-bold font-mono text-white mt-1">
+              &gt;%70
+            </div>
+            <div className="text-[11px] text-slate-300 mt-0.5">
+              Benford Yasası &amp; Wash Trading sapması
+            </div>
+          </div>
+
+          <div className="rounded-xl bg-white/10 border border-white/15 p-3.5 backdrop-blur-xs">
+            <div className="text-[10px] font-mono uppercase tracking-wider text-sky-300">
+              TCMB NHN Zirvesi (2022)
+            </div>
+            <div className="text-xl sm:text-2xl font-bold font-mono text-white mt-1">
+              $25,41 Mr
+            </div>
+            <div className="text-[11px] text-slate-300 mt-0.5">
+              Makro kayıt dışı giriş anomalisi kesiti
+            </div>
+          </div>
+
+          <div className="rounded-xl bg-white/10 border border-white/15 p-3.5 backdrop-blur-xs">
+            <div className="text-[10px] font-mono uppercase tracking-wider text-emerald-300">
+              Narko-Lojistik &amp; Eşik
+            </div>
+            <div className="text-xl sm:text-2xl font-bold font-mono text-white mt-1">
+              11,6 Mr €
+            </div>
+            <div className="text-[11px] text-slate-300 mt-0.5">
+              AB kokain pazarı · MASAK eşiği 15.000 TL+
+            </div>
+          </div>
+        </div>
+
+        {/* İki Etkileşimli Dosya Kartı */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
+          <Link
+            href="/ozel-konular/turkiye-narkotik-kripto-akisi"
+            className="group rounded-xl bg-white text-slate-900 p-4 sm:p-5 border border-white/20 hover:border-amber-400 transition-all shadow-xs flex flex-col justify-between gap-3"
+          >
+            <div>
+              <div className="flex items-center justify-between gap-2 text-[11px] font-mono text-[#8b1e3f] font-semibold">
+                <span>DOSYA 1 · NARKO-KRİPTO PORTALI</span>
+                <span className="text-slate-500">Etkileşimli Simülatör</span>
+              </div>
+              <h3 className="font-serif-editorial text-lg font-bold text-[#1e3a5f] mt-1.5 group-hover:text-[#8b1e3f] transition-colors">
+                Türkiye Narkotik Suç Gelirleri &amp; Kripto Akışı Analizi
+              </h3>
+              <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                TCMB Net Hata Noksan serisi, yıllık 19 ton TR eroin koridoru, 2.000 TL altı mikro-işlem coin matrisi (USDT/TRX/XLM/DOGE) ve ekonometrik risk simülatörü.
+              </p>
+            </div>
+            <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1e3a5f] group-hover:text-[#8b1e3f]">
+              İnteraktif Portalı Aç <ArrowRight className="w-3.5 h-3.5" />
+            </div>
+          </Link>
+
+          <Link
+            href="/ozel-konular/kripto-varliklarda-kara-para-altcoin"
+            className="group rounded-xl bg-white text-slate-900 p-4 sm:p-5 border border-white/20 hover:border-amber-400 transition-all shadow-xs flex flex-col justify-between gap-3"
+          >
+            <div>
+              <div className="flex items-center justify-between gap-2 text-[11px] font-mono text-[#8b1e3f] font-semibold">
+                <span>DOSYA 2 · AML &amp; ALTCOİN TEZİ</span>
+                <span className="text-slate-500">Benford &amp; MASAK Akışı</span>
+              </div>
+              <h3 className="font-serif-editorial text-lg font-bold text-[#1e3a5f] mt-1.5 group-hover:text-[#8b1e3f] transition-colors">
+                Kripto Varlıklarda Kara Para Aklama ve Altcoin Ekosistemi
+              </h3>
+              <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                Neden suç gelirlerinin %84&apos;ü stabilcoinlere akar? Banka → EPK → Yerel CEX → TRC-20 USDT yasa dışı bahis zinciri, Benford Yasası testi ve Birim Yanılsaması simülatörü.
+              </p>
+            </div>
+            <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1e3a5f] group-hover:text-[#8b1e3f]">
+              İnteraktif Platformu Aç <ArrowRight className="w-3.5 h-3.5" />
+            </div>
+          </Link>
+        </div>
+      </section>
+
       {/* WhatsApp Durum 9:16 Kartı & Paylaşım Çubuğu */}
       <WhatsappStatusCard
         dateLabel={latest.date || "04.12.2026"}
