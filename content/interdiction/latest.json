@@ -1,13 +1,13 @@
 {
   "schemaVersion": "1.0",
-  "updatedAtUtc": "2026-12-07T05:00:25Z",
-  "updatedAtTsi": "07.12.2026 08:00 UTC+3",
+  "updatedAtUtc": "2026-12-08T05:00:25Z",
+  "updatedAtTsi": "08.12.2026 08:00 UTC+3",
   "generator": "gcp-free-tier-interdiction-radar",
   "scheduleTsi": "Her gün 08:00 TSİ (05:00 UTC)",
   "summary": {
-    "totalAlerts": 54,
-    "vectorA": 42,
-    "vectorB": 9,
+    "totalAlerts": 60,
+    "vectorA": 47,
+    "vectorB": 10,
     "vectorC": 3,
     "countriesCovered": 20
   },
@@ -34,7 +34,7 @@
       "vector": "A",
       "url": "https://news.un.org/feed/subscribe/en/news/topic/peace-and-security/feed/rss.xml",
       "status": "ok",
-      "itemsFetched": 2
+      "itemsFetched": 4
     },
     {
       "id": "icij-feed",
@@ -87,6 +87,107 @@
   ],
   "alerts": [
     {
+      "id": "icij-feed-ce986e2e9e",
+      "date": "2026-12-08",
+      "vector": "B",
+      "vectorLabel": "Büyük Veri Sızıntısı & Araştırma",
+      "severity": "high",
+      "agency": "ICIJ",
+      "title": "ICIJ successfully defends source confidentiality in court battle over investigation into Pornhub",
+      "summary": "Pornhub's parent company, Aylo, sought a court order that would have muzzled ICIJ's reporting and forced it to reveal the source of confidential records.",
+      "country": "Küresel / Çoklu Bölge",
+      "iso3": "USA",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "entities": [
+        "ICIJ",
+        "Küresel / Çoklu Bölge"
+      ],
+      "sourceName": "ICIJ Investigative Feed",
+      "sourceUrl": "https://www.icij.org/news/2026/12/icij-successfully-defends-source-confidentiality-in-court-battle-over-investigation-into-pornhub/"
+    },
+    {
+      "id": "unsc-sanctions-dfc041165a",
+      "date": "2026-12-07",
+      "vector": "A",
+      "vectorLabel": "Resmi Yaptırım & Statü",
+      "severity": "high",
+      "agency": "BM Güvenlik Konseyi",
+      "title": "Live: Myanmar crisis in the spotlight",
+      "summary": "The historic ruling by the International Court of Justice (ICJ) in the Rohingya genocide case is now a test of the Security Council’s ability to act collectively, the UN Special Envoy on Myanmar told members of the Security Council on Monday.",
+      "country": "Güneydoğu Asya",
+      "iso3": "KHM",
+      "lat": 11.5564,
+      "lon": 104.9282,
+      "entities": [
+        "BM Güvenlik Konseyi",
+        "Güneydoğu Asya"
+      ],
+      "sourceName": "BM Güvenlik Konseyi Yaptırım Akışı",
+      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1168947"
+    },
+    {
+      "id": "unsc-sanctions-38cd039e41",
+      "date": "2026-12-07",
+      "vector": "A",
+      "vectorLabel": "Resmi Yaptırım & Statü",
+      "severity": "high",
+      "agency": "BM Güvenlik Konseyi",
+      "title": "Security Council LIVE: Updates on Iran’s nuclear programme",
+      "summary": "The Security Council heard a briefing on Iran on Monday with the latest updates on monitoring and verifying Tehran’s nuclear programme.",
+      "country": "İran",
+      "iso3": "IRN",
+      "lat": 35.6892,
+      "lon": 51.389,
+      "entities": [
+        "BM Güvenlik Konseyi",
+        "İran"
+      ],
+      "sourceName": "BM Güvenlik Konseyi Yaptırım Akışı",
+      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1168949"
+    },
+    {
+      "id": "tr-legal-tr-b238e5dcdc",
+      "date": "2026-12-07",
+      "vector": "A",
+      "vectorLabel": "Türkiye Hukuk, Tahkim & Soruşturma",
+      "severity": "high",
+      "agency": "Türkiye Hukuk & Soruşturma Radarı",
+      "title": "Bakırhan: İç cephe ancak demokrasiyle ve eşit yurttaşlık hukukuyla tahkim edilir - DEM Parti",
+      "summary": "Bakırhan: İç cephe ancak demokrasiyle ve eşit yurttaşlık hukukuyla tahkim edilir DEM Parti",
+      "country": "Türkiye",
+      "iso3": "TUR",
+      "lat": 39.9334,
+      "lon": 32.8597,
+      "entities": [
+        "Türkiye Hukuk & Soruşturma Radarı",
+        "Küresel / Çoklu Bölge",
+        "Türkiye Hukuk & Tahkim"
+      ],
+      "sourceName": "Türkiye Mahkeme, Tahkim, MASAK & Soruşturma (TR)",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPWVdfUWkxdXNhMDdPUVZ6WHdnRHJpT21nRzZOWFhzb0xUTmk2eUIzUmRMOGVNSVh3ZFVtWEVsT3FTYUlLVnEtSktDWC10UmI3TldXaEF1NzNBYnM2VkQ0OG9TLUZ4aEREQzhRZm5wY25saTJFQW9SbTNsU3BZUnNJOWc4TmpkX2ZMY3M2cmIteXpVQlRWVHppTThvRzlYNXp3WWg3NExyYUFaZVZvM1c5YWJ3cTdubTQ?oc=5"
+    },
+    {
+      "id": "ofac-0f2d31d16f",
+      "date": "2026-12-07",
+      "vector": "A",
+      "vectorLabel": "Resmi Yaptırım & Statü",
+      "severity": "critical",
+      "agency": "US OFAC",
+      "title": "Designations Updates; Designations Removals",
+      "summary": "US OFAC Resmi Güncelleme (2026-12-07): Designations Updates; Designations Removals",
+      "country": "Küresel / Çoklu Bölge",
+      "iso3": "USA",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "entities": [
+        "US OFAC",
+        "Küresel / Çoklu Bölge"
+      ],
+      "sourceName": "US OFAC Recent Actions",
+      "sourceUrl": "https://ofac.treasury.gov/recent-actions/20261207"
+    },
+    {
       "id": "usdt-trc20-89a547db70",
       "date": "2026-12-06",
       "vector": "C",
@@ -107,6 +208,26 @@
       ],
       "sourceName": "usdtbanlist.com",
       "sourceUrl": "https://usdtbanlist.com/latest-tron-blacklist-events"
+    },
+    {
+      "id": "unsc-sanctions-301789a827",
+      "date": "2026-12-05",
+      "vector": "A",
+      "vectorLabel": "Resmi Yaptırım & Statü",
+      "severity": "high",
+      "agency": "BM Güvenlik Konseyi",
+      "title": "‘Paralysed’ Security Council stalls UN chief selection",
+      "summary": "Deep divisions among the world’s powerful nations are the main reason behind the Security Council’s current failure to select a new Secretary-General, UN chief António Guterres said on Saturday in Qatar ahead of ending his term on 31 December.",
+      "country": "Küresel / Çoklu Bölge",
+      "iso3": "USA",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "entities": [
+        "BM Güvenlik Konseyi",
+        "Küresel / Çoklu Bölge"
+      ],
+      "sourceName": "BM Güvenlik Konseyi Yaptırım Akışı",
+      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1168937"
     },
     {
       "id": "usdt-trc20-a2c14989b3",
@@ -337,6 +458,27 @@
       ],
       "sourceName": "Türkiye Mahkeme, Tahkim, MASAK & Soruşturma (TR)",
       "sourceUrl": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1OY0VNQUtfLS1oS1h2TVJaTjVOWFZTR05PcDRXa3JOVERmTmJtd2VNOTlmY1d0Um4tWGZIc0Z6RFhzdGJoRXBENl9TbE9kY1hPRlplOHhpVDc0b2tYZFFIeXNTOVFYeDU4TTdzNzR5TFE2VTRmdWlfaA?oc=5"
+    },
+    {
+      "id": "tr-legal-en-f78c4a7c7d",
+      "date": "2026-12-02",
+      "vector": "A",
+      "vectorLabel": "Türkiye Hukuk, Tahkim & Soruşturma",
+      "severity": "critical",
+      "agency": "Uluslararası Hukuk & Tahkim Radarı",
+      "title": "ECtHR rules Turkey unlawfully jailed women’s rights activist on terrorism charges - Stockholm Center for Freedom",
+      "summary": "ECtHR rules Turkey unlawfully jailed women’s rights activist on terrorism charges Stockholm Center for Freedom",
+      "country": "Türkiye",
+      "iso3": "TUR",
+      "lat": 39.9334,
+      "lon": 32.8597,
+      "entities": [
+        "Uluslararası Hukuk & Tahkim Radarı",
+        "Türkiye",
+        "Türkiye Hukuk & Tahkim"
+      ],
+      "sourceName": "Türkiye Uluslararası Mahkeme & Tahkim (Halkbank / ICSID / DOJ / ECHR)",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQTk1wcEl3dUJHX08ybUNrcmpoUEh4YlJPdkVRQ3lTQlptdlNvMlVlOFNQX1Z4T2pKa1JMVXROZTJpMHNhR2o2WEFVTmlxSW1fci1LZlJ0c1htR2huYmVhRjBwTTdBNkJDSU40T1NzOGEzdi1ldlA3YTZPX3pldENmVFlXOVdrSF9XR3FGM3BOeTVqMC1QOXV4OUhTV1h6U01kdWxsMFJJQ0g?oc=5"
     },
     {
       "id": "ofac-2026-12-02-dubai-iran",
@@ -1180,25 +1322,6 @@
       ],
       "sourceName": "US FinCEN Section 9714(a)",
       "sourceUrl": "https://www.fincen.gov/news-room/news-releases"
-    },
-    {
-      "id": "ofac-2026-11-05-prince-group",
-      "date": "2026-11-05",
-      "vector": "A",
-      "vectorLabel": "Resmi Yaptırım & Statü",
-      "severity": "high",
-      "agency": "US OFAC",
-      "title": "ABD Hazinesi, Dijital Varlık Dolandırıcılık Ağı Prince Group'a Bağlı 4 Kişi ve 41 Şirkete Yaptırım Uyguladı",
-      "summary": "OFAC, Güneydoğu Asya merkezli dijital varlık yatırım dolandırıcılığı ve paravan şirket ağına destek sağlayan 4 kişi ve 41 kurumsal varlığı yaptırım listesine aldı.",
-      "country": "Kamboçya",
-      "iso3": "KHM",
-      "lat": 11.5564,
-      "lon": 104.9282,
-      "entities": [
-        "Prince Group Network (41 Entities)"
-      ],
-      "sourceName": "US OFAC Recent Actions",
-      "sourceUrl": "https://ofac.treasury.gov/recent-actions"
     }
   ]
 }
