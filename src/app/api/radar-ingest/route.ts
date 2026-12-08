@@ -32,10 +32,12 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: false, error: "empty_text" }, { status: 400 });
   }
 
+  const rawCategory = typeof body?.category === "string" && body.category.trim() ? body.category.trim() : "Canlı Sinyal Akışı";
+
   const cleanItem = {
     id: typeof body?.id === "string" && body.id ? body.id : "sig_" + Date.now(),
     publishedAt: typeof body?.capturedAt === "string" ? body.capturedAt : new Date().toISOString(),
-    category: "Canlı Sinyal Akışı",
+    category: scrubPublic(rawCategory).slice(0, 80) || "Canlı Sinyal Akışı",
     title: scrubPublic(rawTitle).slice(0, 140),
     summary: scrubPublic(rawText).slice(0, 1600),
     sources: links,
