@@ -1,9 +1,13 @@
+import crypto from "crypto";
 import { NextRequest, NextResponse } from "next/server";
 
 export const runtime = "nodejs";
 
 const LEAK_RE =
-  /(T2SAIM|Silvana|LM-[1-4]|DOLGAP|BUNCH|SPOCK|HERMES|SENTINELA|RUFLO|MCMC|Daubert|HardVeto|EFMI|Soddy|\bZTJ\b|\bIUY\b|\bSST\b|ACH\+\+|ACH\+|Kara Madde|V57|B-\d{2}|TSA-\d+|08_IntelAIM|BlueFront|Analitik Kesişimi)/gi;
+  /(T2SAIM|Silvana|LM-[1-4]|DOLGAP|BUNCH|SPOCK|HERMES|SENTINELA|RUFLO|MCMC|Daubert|HardVeto|EFMI|Soddy|\bZTJ\b|\bIUY\b|\bSST\b|ACH\+\+|ACH\+|Kara Madde|V57|\bB-\d{2}\b|TSA-\d+|08_IntelAIM|BlueFront|Analitik Kesişimi)/gi;
+
+const PRIVATE_ONLY_RE =
+  /(github|yıldız\s*kazanan|sayıştay|sayistay|core-0[1-8]|lm-4|özel\s*arşiv|private_only|tarco\s*twin)/i;
 
 function scrubPublic(text: string): string {
   return text
@@ -11,6 +15,11 @@ function scrubPublic(text: string): string {
     .replace(/\(\s*[/,&\-\s]*\)/g, "")
     .replace(/\s{2,}/g, " ")
     .trim();
+}
+
+function deterministicId(title: string, text: string, primaryLink: string): string {
+  const payload = `${title.trim().toLowerCase()}|${(primaryLink || text.slice(0, 160)).trim().toLowerCase()}`;
+  return "relay_" + crypto.createHash("sha256").update(payload, "utf-8").digest("hex").slice(0, 14);
 }
 
 export async function POST(req: NextRequest) {
@@ -32,20 +41,43 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: false, error: "empty_text" }, { status: 400 });
   }
 
-  const rawCategory = typeof body?.category === "string" && body.category.trim() ? body.category.trim() : "Canlı Sinyal Akışı";
+  const rawCategory =
+    typeof body?.category === "string" && body.category.trim()
+      ? body.category.trim()
+      : "Canlı Sinyal Akışı";
 
-  // GitHub Trend raporlari yalnizca ozeldir (Telegram + yerel arsiv), kamuya acik siteye yazilmaz
-  if (/github|yıldız\s*kazanan/i.test(rawCategory) || /günlük\s*github\s*trend/i.test(rawTitle)) {
-    return NextResponse.json({ ok: true, persisted: false, skipped: "private_only_github" });
+  // Özel/dahili raporlar (GitHub Trend, Sayıştay, CORE-01..08, LM-4, privateOnly) kamuya açık siteye ASLA yazılmaz
+  if (
+    Boolean(body?.privateOnly) ||
+    PRIVATE_ONLY_RE.test(rawCategory) ||
+    PRIVATE_ONLY_RE.test(rawTitle) ||
+    /günlük\s*github\s*trend/i.test(rawTitle)
+  ) {
+    return NextResponse.json({ ok: true, persisted: false, skipped: "private_only_guard" });
+  }
+
+  const cleanTitle = scrubPublic(rawTitle).slice(0, 140);
+  const cleanSummary = scrubPublic(rawText).slice(0, 1600);
+  const cleanCategory = scrubPublic(rawCategory).slice(0, 80) || "Canlı Sinyal Akışı";
+
+  if (!cleanTitle || !cleanSummary) {
+    return NextResponse.json({ ok: false, error: "empty_after_scrub" }, { status: 400 });
   }
 
   const cleanItem = {
-    id: typeof body?.id === "string" && body.id ? body.id : "sig_" + Date.now(),
+    id:
+      typeof body?.id === "string" && body.id.trim()
+        ? body.id.trim()
+        : deterministicId(cleanTitle, cleanSummary, links[0] || ""),
     publishedAt: typeof body?.capturedAt === "string" ? body.capturedAt : new Date().toISOString(),
-    category: scrubPublic(rawCategory).slice(0, 80) || "Canlı Sinyal Akışı",
-    title: scrubPublic(rawTitle).slice(0, 140),
-    summary: scrubPublic(rawText).slice(0, 1600),
+    category: cleanCategory,
+    title: cleanTitle,
+    summary: cleanSummary,
     sources: links,
+    corridors: Array.isArray(body?.corridors) ? body.corridors.slice(0, 4) : [],
+    isNew: true,
+    layerCount: 1,
+    sourceOrigin: "relay",
   };
 
   // Optional GitHub persistence (zero-cost permanent store -> auto-triggers Vercel rebuild)
@@ -73,28 +105,47 @@ export async function POST(req: NextRequest) {
 
     const getRes = await fetch(apiBase, { headers });
     let sha: string | undefined;
-    let feed: { updatedAt: string; items: typeof cleanItem[] } = { updatedAt: "", items: [] };
+    // fusionMeta, updatedAtTsi ve scheduleTsi gibi alanları koru (asla ezme)
+    let feed: Record<string, unknown> & { updatedAt: string; items: Record<string, unknown>[] } = {
+      updatedAt: "",
+      items: [],
+    };
 
     if (getRes.ok) {
       const getJson = await getRes.json();
       sha = getJson.sha;
       const decoded = Buffer.from(getJson.content || "", "base64").toString("utf-8");
-      feed = JSON.parse(decoded);
+      const parsed = JSON.parse(decoded);
+      if (parsed && typeof parsed === "object") {
+        feed = { ...parsed, items: Array.isArray(parsed.items) ? parsed.items : [] };
+      }
     }
 
-    if (feed.items.some((x) => x.id === cleanItem.id)) {
+    const normTitle = cleanItem.title.toLowerCase();
+    if (
+      feed.items.some(
+        (x) =>
+          x.id === cleanItem.id ||
+          (typeof x.title === "string" && x.title.toLowerCase() === normTitle)
+      )
+    ) {
       return NextResponse.json({ ok: true, persisted: true, duplicate: true, id: cleanItem.id });
     }
 
     feed.items = [cleanItem, ...feed.items].slice(0, 50);
     feed.updatedAt = new Date().toISOString();
 
+    const serialized = JSON.stringify(feed, null, 2) + "\n";
+    if (LEAK_RE.test(serialized)) {
+      return NextResponse.json({ ok: false, error: "zero_leak_veto" }, { status: 422 });
+    }
+
     const putRes = await fetch(apiBase, {
       method: "PUT",
       headers,
       body: JSON.stringify({
         message: `chore(radar): ingest live signal ${cleanItem.id}`,
-        content: Buffer.from(JSON.stringify(feed, null, 2) + "\n", "utf-8").toString("base64"),
+        content: Buffer.from(serialized, "utf-8").toString("base64"),
         sha,
       }),
     });

@@ -41,6 +41,8 @@ import xml.etree.ElementTree as ET
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 FEED_FILE = REPO_ROOT / "content" / "radar-feed" / "feed.json"
+NARKO_LIVE_FILE = REPO_ROOT / "public" / "data" / "narkotrafik-live.json"
+BUILD_INDEX_SCRIPT = REPO_ROOT / "scripts" / "build_published_index.py"
 DEFAULT_PRIVATE_DIR = (
     Path("/home/tarka/daily-intel/private_intel")
     if os.name != "nt" and Path("/home/tarka/daily-intel").exists()
@@ -60,7 +62,7 @@ USER_AGENT = (
 LEAK_RE = re.compile(
     r"(T2SAIM|Silvana|LM-[1-4]|DOLGAP|BUNCH|SPOCK|HERMES|SENTINELA|RUFLO|MCMC|"
     r"Daubert|HardVeto|EFMI|Soddy|\bZTJ\b|\bIUY\b|\bSST\b|ACH\+\+|ACH\+|"
-    r"Kara Madde|V57|B-\d{2}|TSA-\d+|08_IntelAIM|BlueFront|Analitik Kesişimi)",
+    r"Kara Madde|V57|\bB-\d{2}\b|TSA-\d+|08_IntelAIM|BlueFront|Analitik Kesişimi)",
     re.IGNORECASE,
 )
 
@@ -877,7 +879,110 @@ def run_fusion(push: bool = False, with_private: bool = False, private_dir: Path
             "corridors": it["corridors"],
             "isNew": it["isNew"],
             "layerCount": len(it["_layers"]),
+            "sourceOrigin": "fusion",
         })
+
+    # #8 MV3 Relay sinyallerini koru (son 72 saatlik manuel/tarayıcı aktarımları asla ezilmez)
+    relay_preserved = 0
+    if FEED_FILE.is_file():
+        try:
+            prev_feed = json.loads(FEED_FILE.read_text(encoding="utf-8"))
+            cutoff_relay = now_utc - timedelta(hours=72)
+            seen_pub_ids = {x["id"] for x in public_items}
+            seen_pub_titles = {x["title"].lower() for x in public_items}
+            for old_it in prev_feed.get("items", []):
+                if old_it.get("sourceOrigin") != "relay":
+                    continue
+                oid = old_it.get("id", "")
+                otitle = (old_it.get("title") or "").strip()
+                if not oid or oid in seen_pub_ids or otitle.lower() in seen_pub_titles:
+                    continue
+                pub_dt = parse_date_utc(old_it.get("publishedAt", ""))
+                if pub_dt and pub_dt < cutoff_relay:
+                    continue
+                # Yeniden sıfır-sızıntı temizliğinden geçir
+                clean_old = {
+                    "id": oid,
+                    "publishedAt": old_it.get("publishedAt", now_iso),
+                    "category": scrub_public(old_it.get("category", "Canlı Sinyal"))[:80] or "Canlı Sinyal",
+                    "title": scrub_public(otitle)[:140],
+                    "summary": scrub_public(old_it.get("summary", ""))[:1600],
+                    "sources": [u for u in (old_it.get("sources") or []) if isinstance(u, str) and u.startswith("http")][:8],
+                    "corridors": old_it.get("corridors") or [],
+                    "isNew": False,
+                    "layerCount": 1,
+                    "sourceOrigin": "relay",
+                }
+                if clean_old["title"] and clean_old["summary"]:
+                    public_items.insert(0, clean_old)
+                    seen_pub_ids.add(oid)
+                    seen_pub_titles.add(clean_old["title"].lower())
+                    relay_preserved += 1
+        except Exception as exc:
+            errors.append({"source": "relay_preserve", "error": str(exc)[:120]})
+
+    public_items = public_items[:30]
+
+    # #4 Özel Narkotrafik & AML Radarı için canlı doğrulanmış JSON dilimi üret (public/data/narkotrafik-live.json)
+    narko_live_events = []
+    for it in all_cleaned:
+        blob = f"{it['title']} {it['summary']} {it['category']}".lower()
+        if not re.search(
+            r"(cocaine|kokain|heroin|eroin|meth|metamfetamin|fentanyl|captagon|narcot|uyuşturucu|"
+            r"seiz|yakala|ele geçir|launder|kara para|sanction|yaptırım|ofac|europol|eurojust|"
+            r"gümrük|muhafaza|cartel|kartel|smuggl|kaçakçılık|forfeit|el koyma|masak|ofsi)",
+            blob,
+        ):
+            continue
+        src_url = (it.get("sources") or [""])[0]
+        if not src_url.startswith("http"):
+            continue
+        is_official = any(
+            dom in src_url.lower()
+            for dom in (".gov", ".europa.eu", ".gob.", "unodc.org", "fatf-gafi.org", "policia", "gov.uk", "canada.ca")
+        )
+        cat_code = "YAKALAMA"
+        if re.search(r"(sanction|yaptırım|ofac|ofsi|fincen)", blob):
+            cat_code = "YAPTIRIM"
+        elif re.search(r"(launder|kara para|masak|forfeit|el koyma|mal varlığı|crypto|usdt|hawala)", blob):
+            cat_code = "KARA_PARA"
+        elif re.search(r"(corridor|koridor|route|rota|container|konteyner|port|liman)", blob):
+            cat_code = "ROTA"
+
+        is_tur = bool(re.search(r"(türkiye|turkey|mersin|istanbul|kapıkule|gürbulak|ambarlı|masak|ticaret\.gov\.tr|egm\.gov\.tr)", blob))
+        narko_live_events.append({
+            "date": (it["publishedAt"] or now_iso)[:10],
+            "verification": "RESMI_KURUM" if is_official else "BAGIMSIZ_ARASTIRMA",
+            "agency": scrub_public(it["category"])[:80] or "Birincil Kaynak",
+            "category": cat_code,
+            "substance_or_asset": "Birincil bültende kayıtlı (bkz. özet/URL)",
+            "route": {
+                "origin": "VERİ YOK / DOĞRULANAMADI",
+                "transit": it.get("corridors") or [],
+                "destination": "Türkiye" if is_tur else "Avrupa / Uluslararası",
+            },
+            "country": "Türkiye" if is_tur else "Uluslararası",
+            "iso3": "TUR" if is_tur else "INT",
+            "network_or_method": ", ".join(it.get("corridors") or ["Açık Kaynak Doğrulaması"]),
+            "title": it["title"][:160],
+            "summary": it["summary"][:420],
+            "sourceName": scrub_public(it["category"])[:80],
+            "sourceUrl": src_url,
+        })
+        if len(narko_live_events) >= 12:
+            break
+
+    narko_payload = {
+        "updatedAt": now_iso,
+        "updatedAtTsi": now_tsi.strftime("%d.%m.%Y %H:%M UTC+3"),
+        "count": len(narko_live_events),
+        "events": narko_live_events,
+    }
+    narko_serialized = json.dumps(narko_payload, ensure_ascii=False, indent=2) + "\n"
+    if LEAK_RE.findall(narko_serialized):
+        conn.close()
+        print("[VETO] ZERO-LEAK BREACH IN NARKO_LIVE — YAYIN DURDURULDU!", file=sys.stderr)
+        sys.exit(2)
 
     active_sources = sum(1 for v in source_health.values() if isinstance(v, int) and v > 0)
     elapsed_sec = round(time.monotonic() - t0, 2)
@@ -916,9 +1021,18 @@ def run_fusion(push: bool = False, with_private: bool = False, private_dir: Path
 
     FEED_FILE.parent.mkdir(parents=True, exist_ok=True)
     FEED_FILE.write_text(serialized, encoding="utf-8")
+    NARKO_LIVE_FILE.parent.mkdir(parents=True, exist_ok=True)
+    NARKO_LIVE_FILE.write_text(narko_serialized, encoding="utf-8")
     save_metric(conn, now_iso, "unique_signals", len(dedup))
     conn.commit()
     conn.close()
+
+    # #2 Okur DZV indeksini otomatik senkronize et
+    if BUILD_INDEX_SCRIPT.is_file():
+        try:
+            subprocess.run([sys.executable, str(BUILD_INDEX_SCRIPT)], check=True)
+        except Exception as exc:
+            print(f"[WARN] build_published_index sync failed: {exc}", file=sys.stderr)
 
     # İzole Özel Katman (yalnızca --with-private verildiğinde ve repo dışına)
     priv_report = None
@@ -927,7 +1041,8 @@ def run_fusion(push: bool = False, with_private: bool = False, private_dir: Path
 
     print(
         f"[OK] MULTILAYER_FUSION | SCANNED={len(raw_items)} UNIQUE={len(dedup)} "
-        f"PUBLISHED={len(public_items)} NEW={new_count} SOURCES={active_sources}/{len(jobs)} "
+        f"PUBLISHED={len(public_items)} (RELAY_PRESERVED={relay_preserved}) NARKO_LIVE={len(narko_live_events)} "
+        f"NEW={new_count} SOURCES={active_sources}/{len(jobs)} "
         f"OPENSKY={opensky_now} (DELTA={opensky_delta}) LEAKS=0 ELAPSED={elapsed_sec}s"
     )
     print("  LAYERS:", dict(sorted(layer_counts.items())))
@@ -939,14 +1054,21 @@ def run_fusion(push: bool = False, with_private: bool = False, private_dir: Path
 
     if push:
         os.chdir(REPO_ROOT)
-        subprocess.run(["git", "add", str(FEED_FILE.relative_to(REPO_ROOT))], check=True)
+        stage_paths = [
+            str(FEED_FILE.relative_to(REPO_ROOT)),
+            str(NARKO_LIVE_FILE.relative_to(REPO_ROOT)),
+        ]
+        pub_idx = REPO_ROOT / "content" / "published-index.json"
+        if pub_idx.is_file():
+            stage_paths.append(str(pub_idx.relative_to(REPO_ROOT)))
+        subprocess.run(["git", "add"] + stage_paths, check=True)
         diff = subprocess.run(["git", "diff", "--cached", "--quiet"])
         if diff.returncode != 0:
-            msg = f"data(radar-akisi): automated multilayer OSINT fusion ({now_tsi.strftime('%Y-%m-%d %H:%M TSI')})"
+            msg = f"data(pipeline): automated OSINT fusion + narko-live + reader-index ({now_tsi.strftime('%Y-%m-%d %H:%M TSI')})"
             subprocess.run(["git", "commit", "-m", msg], check=True)
             subprocess.run(["git", "pull", "--rebase", "--autostash", "origin", "main"], check=True)
             subprocess.run(["git", "push", "origin", "main"], check=True)
-            print("[OK] Pushed multilayer radar feed to origin/main")
+            print("[OK] Pushed multilayer radar feed + narko-live + published-index to origin/main")
         else:
             print("[OK] No radar feed diff to push")
 

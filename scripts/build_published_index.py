@@ -1,17 +1,21 @@
 import os
 import re
+import sys
 import json
 import glob
+from datetime import datetime, timezone
 from html import unescape
+from pathlib import Path
 
-WEB_ROOT = r"e:\Tarkan_Analiz\Verity_USS_Spce_Ship\kAPTAN_tARCO_aREA\Dailly_Intelligence\web"
+WEB_ROOT = str(Path(__file__).resolve().parent.parent)
 CONTENT_DIR = os.path.join(WEB_ROOT, "content")
 PUBLIC_DIR = os.path.join(WEB_ROOT, "public")
 SCHEDULE_PATH = os.path.join(CONTENT_DIR, "special-schedule.json")
+RADAR_FEED_PATH = os.path.join(CONTENT_DIR, "radar-feed", "feed.json")
 OUT_PATH = os.path.join(CONTENT_DIR, "published-index.json")
 
 LEAK_PAT = re.compile(
-    r"(T2SAIM|Silvana|LM-[1-4]|DOLGAP|BUNCH|SPOCK|HERMES|SENTINELA|RUFLO|MCMC|Daubert|HardVeto|EFMI|Soddy|\bZTJ\b|\bIUY\b|\bSST\b|ACH\+\+|ACH\+|Kara Madde|TSA-\d+|08_IntelAIM|BlueFront)",
+    r"(T2SAIM|Silvana|LM-[1-4]|DOLGAP|BUNCH|SPOCK|HERMES|SENTINELA|RUFLO|MCMC|Daubert|HardVeto|EFMI|Soddy|\bZTJ\b|\bIUY\b|\bSST\b|ACH\+\+|ACH\+|Kara Madde|V57|\bB-\d{2}\b|TSA-\d+|08_IntelAIM|BlueFront)",
     re.I,
 )
 
@@ -139,9 +143,55 @@ for sub, route, label in radar_specs:
     except Exception as e:
         print(f"WARN radar {sub}: {e}")
 
+# 4. Live Multilayer OSINT & Relay Feed (/radar-akisi -> #7 + #8 canlı bağlantısı)
+radar_feed_count = 0
+if os.path.isfile(RADAR_FEED_PATH):
+    try:
+        with open(RADAR_FEED_PATH, "r", encoding="utf-8", errors="ignore") as f:
+            rf_data = json.load(f)
+        rf_items = rf_data.get("items") or []
+        rf_updated = (rf_data.get("updatedAt") or "")[:10]
+        # Koridor yakınsama özeti
+        conv = (rf_data.get("fusionMeta") or {}).get("corridorConvergence") or []
+        if conv:
+            conv_text = "; ".join(
+                f"{c.get('corridor', '')}: {c.get('independentLayers', 0)} katman / {c.get('signalCount', 0)} sinyal"
+                for c in conv[:6]
+            )
+            docs.append({
+                "id": "radar-feed:convergence",
+                "title": "Canlı Radar Koridor Yakınsama Özeti",
+                "route": "/radar-akisi",
+                "category": "Canlı Radar Akışı",
+                "date": rf_updated,
+                "text": sanitize_text(f"Aktif koridor yakınsaması ({rf_data.get('updatedAtTsi', rf_updated)}): {conv_text}"),
+            })
+        for idx, it in enumerate(rf_items[:25]):
+            it_title = sanitize_text(it.get("title", ""))
+            it_sum = sanitize_text(it.get("summary", ""))
+            it_cat = sanitize_text(it.get("category", "Canlı Sinyal"))
+            if not it_title or not it_sum:
+                continue
+            corridors_str = ", ".join(it.get("corridors") or [])
+            chunk_body = f"{it_title} ({it_cat}). {it_sum}"
+            if corridors_str:
+                chunk_body += f" Koridorlar: {corridors_str}."
+            docs.append({
+                "id": f"radar-feed:{it.get('id', idx)}",
+                "title": it_title[:120],
+                "route": "/radar-akisi",
+                "category": "Canlı Radar Akışı",
+                "date": (it.get("publishedAt") or rf_updated)[:10],
+                "text": sanitize_text(chunk_body)[:850],
+            })
+            radar_feed_count += 1
+    except Exception as e:
+        print(f"WARN radar-feed: {e}")
+
 payload = {
-    "generatedAt": "2026-12-04",
+    "generatedAt": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
     "publishedSpecialCount": len(published_items),
+    "liveRadarItemCount": radar_feed_count,
     "chunkCount": len(docs),
     "chunks": docs,
 }
@@ -149,9 +199,15 @@ payload = {
 with open(OUT_PATH, "w", encoding="utf-8") as f:
     json.dump(payload, f, ensure_ascii=False, separators=(",", ":"))
 
-# Leak audit on output JSON
+# Leak audit on output JSON (Stoa Kurulu Veto)
 with open(OUT_PATH, "r", encoding="utf-8") as f:
     out_str = f.read()
 leaks = LEAK_PAT.findall(out_str)
-print(f"INDEX_BUILT: {OUT_PATH}")
-print(f"PUBLISHED_SPECIALS: {len(published_items)} | TOTAL_CHUNKS: {len(docs)} | BYTES: {os.path.getsize(OUT_PATH):,} | LEAKS: {len(leaks)}")
+print(
+    f"INDEX_BUILT: {OUT_PATH}\n"
+    f"PUBLISHED_SPECIALS: {len(published_items)} | LIVE_RADAR: {radar_feed_count} | "
+    f"TOTAL_CHUNKS: {len(docs)} | BYTES: {os.path.getsize(OUT_PATH):,} | LEAKS: {len(leaks)}"
+)
+if leaks:
+    print(f"[VETO] ZERO-LEAK BREACH IN PUBLISHED INDEX: {set(leaks)}", file=sys.stderr)
+    sys.exit(2)

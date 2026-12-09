@@ -88,6 +88,16 @@ function searchPublished(query: string, topK = 5): { chunk: IndexChunk; score: n
         matchedDistinct++;
         if (inTitle) score += 4.0;
         if (inText) score += 2.0;
+      } else if (tok.length >= 6) {
+        // Türkçe ek almış sözcükler için kök-önek eşleşmesi (ör. narkotrafiğin -> narkot)
+        const stem = tok.slice(0, Math.min(tok.length - 1, 6));
+        const stemInTitle = titleN.includes(stem);
+        const stemInText = textN.includes(stem);
+        if (stemInTitle || stemInText) {
+          matchedDistinct += 0.7;
+          if (stemInTitle) score += 2.2;
+          if (stemInText) score += 1.1;
+        }
       }
     }
     if (score > 0) {
@@ -215,6 +225,22 @@ async function callExternalLlm(
   } finally {
     clearTimeout(timer);
   }
+}
+
+export async function GET() {
+  const meta = publishedIndex as {
+    generatedAt?: string;
+    publishedSpecialCount?: number;
+    liveRadarItemCount?: number;
+    chunkCount?: number;
+  };
+  return NextResponse.json({
+    ok: true,
+    generatedAt: meta.generatedAt || null,
+    publishedSpecialCount: meta.publishedSpecialCount || 0,
+    liveRadarItemCount: meta.liveRadarItemCount || 0,
+    chunkCount: CHUNKS.length,
+  });
 }
 
 export async function POST(req: NextRequest) {

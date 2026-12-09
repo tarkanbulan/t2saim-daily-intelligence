@@ -55,7 +55,18 @@ export default function SpecialWhatsappShareBar({
 
   const handleCopy = async () => {
     try {
-      await navigator.clipboard.writeText(fullUrl);
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(fullUrl);
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = fullUrl;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -113,18 +124,20 @@ export default function SpecialWhatsappShareBar({
       ctx.fillRect(80, y, 160, 8);
       y += 72;
 
-      // Özet kutusu
+      // Özet kutusu (alt bantla asla çakışmayacak dinamik yükseklik)
+      const boxHeight = Math.min(540, Math.max(300, 1490 - y));
+      const maxSummaryLines = Math.max(4, Math.floor((boxHeight - 96) / 56));
       ctx.fillStyle = "rgba(255, 255, 255, 0.08)";
       ctx.strokeStyle = "rgba(255, 255, 255, 0.18)";
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.roundRect(80, y, 920, 520, 28);
+      ctx.roundRect(80, y, 920, boxHeight, 28);
       ctx.fill();
       ctx.stroke();
 
       ctx.fillStyle = "#e2e8f0";
       ctx.font = "38px system-ui, -apple-system, sans-serif";
-      const sumLines = wrapCanvasText(ctx, summary, 840, 8);
+      const sumLines = wrapCanvasText(ctx, summary, 840, maxSummaryLines);
       let sy = y + 84;
       for (const line of sumLines) {
         ctx.fillText(line, 120, sy);

@@ -38,7 +38,12 @@ STOPWORDS = {
 LEAK_RE = re.compile(
     r"(T2SAIM|Silvana|LM-[1-4]|DOLGAP|BUNCH|SPOCK|HERMES|SENTINELA|RUFLO|MCMC|"
     r"Daubert|HardVeto|EFMI|Soddy|\bZTJ\b|\bIUY\b|\bSST\b|ACH\+\+|ACH\+|"
-    r"Kara Madde|V57|B-\d{2}|TSA-\d+|08_IntelAIM|BlueFront)",
+    r"Kara Madde|V57|\bB-\d{2}\b|TSA-\d+|08_IntelAIM|BlueFront)",
+    re.IGNORECASE,
+)
+
+PLACEHOLDER_ERR_RE = re.compile(
+    r"(sistem hatası oluştuğundan|oturum belleğinde yer almamaktadır|placeholder_todo|lorem ipsum)",
     re.IGNORECASE,
 )
 
@@ -97,6 +102,9 @@ def inspect_entry(entry: dict) -> dict:
         tf = Counter(toks)
         top_terms = [w for w, _ in tf.most_common(12)]
         leaks = sorted({m.group(0) for m in LEAK_RE.finditer(text)})
+        placeholders = sorted({m.group(0) for m in PLACEHOLDER_ERR_RE.finditer(text)})
+    else:
+        placeholders = []
 
     return {
         "slug": entry.get("slug", ""),
@@ -110,6 +118,7 @@ def inspect_entry(entry: dict) -> dict:
         "wordCount": word_count,
         "topTerms": top_terms,
         "leaks": leaks,
+        "placeholders": placeholders,
         "_tf": tf,
     }
 
@@ -124,12 +133,12 @@ def classify(cos_val: float, same_hash: bool) -> str:
     return "UNIQUE_CLEAR"
 
 
-def run_audit(candidate_path: str | None = None):
+def run_audit(candidate_path: str | None = None, strict: bool = False, published_only: bool = False):
     schedule = json.loads(SCHEDULE_FILE.read_text(encoding="utf-8"))
     inspected = [inspect_entry(e) for e in schedule]
 
     published = [x for x in inspected if x["status"] == "published"]
-    scheduled = [x for x in inspected if x["status"] != "published"]
+    scheduled = [] if published_only else [x for x in inspected if x["status"] != "published"]
 
     # Opsiyonel harici aday HTML
     if candidate_path:
@@ -153,6 +162,7 @@ def run_audit(candidate_path: str | None = None):
             "wordCount": len(toks),
             "topTerms": [w for w, _ in tf.most_common(12)],
             "leaks": sorted({m.group(0) for m in LEAK_RE.finditer(text)}),
+            "placeholders": sorted({m.group(0) for m in PLACEHOLDER_ERR_RE.finditer(text)}),
             "_tf": tf,
         }
         scheduled = [cand]
@@ -190,6 +200,7 @@ def run_audit(candidate_path: str | None = None):
             "exists": item["exists"],
             "wordCount": item["wordCount"],
             "leaks": item["leaks"],
+            "placeholders": item.get("placeholders", []),
             "verdict": verdict,
             "closestPublishedSlug": best_pub["slug"] if best_pub else "",
             "closestPublishedCosine": round(best_cos, 3) if best_cos >= 0 else 0.0,
@@ -260,8 +271,37 @@ def run_audit(candidate_path: str | None = None):
             print(f"  [LEAK] {c['slug']}: {c['leaks']}")
     print("=== EN OZGUN / YAYINA EN TEMIZ ADAYLAR (cos<0.35, leaks=0) ===")
     for c in sorted(comparisons, key=lambda x: x["closestPublishedCosine"]):
-        if c["closestPublishedCosine"] < 0.35 and not c["leaks"] and c["exists"]:
+        if c["closestPublishedCosine"] < 0.35 and not c["leaks"] and not c.get("placeholders") and c["exists"]:
             print(f"  [OK] {c['publishDate']} | {c['slug']} (max_pub_cos={c['closestPublishedCosine']:.2f}, words={c['wordCount']})")
+
+    # Yayındaki dosyalarda sızıntı veya bozuk şablon uyarısı denetimi
+    pub_leaks = [(p["slug"], p["leaks"]) for p in published if p["leaks"]]
+    pub_placeholders = [(p["slug"], p.get("placeholders", [])) for p in published if p.get("placeholders")]
+    if pub_leaks:
+        print(f"=== [VETO] YAYINDAKI DOSYALARDA SIZINTI: {pub_leaks} ===", file=sys.stderr)
+    if pub_placeholders:
+        print(f"=== [WARN] YAYINDAKI DOSYALARDA BOS/HATA SABLONU: {pub_placeholders} ===", file=sys.stderr)
+
+    if strict:
+        if pub_leaks:
+            sys.exit(2)
+        if pub_placeholders:
+            sys.exit(4)
+        if candidate_path and comparisons:
+            cand_res = comparisons[0]
+            if cand_res["leaks"]:
+                print(f"[VETO] Aday dosyada sızıntı tespit edildi: {cand_res['leaks']}", file=sys.stderr)
+                sys.exit(2)
+            if cand_res["verdict"] in ("EXACT_DUPLICATE", "HIGH_OVERLAP_REVIEW"):
+                print(
+                    f"[VETO] Aday dosya mükerrer/yüksek örtüşme: {cand_res['verdict']} "
+                    f"({cand_res['closestPublishedSlug']} cos={cand_res['closestPublishedCosine']})",
+                    file=sys.stderr,
+                )
+                sys.exit(3)
+            if cand_res.get("placeholders"):
+                print(f"[VETO] Aday dosyada bozuk/hata şablonu tespit edildi: {cand_res['placeholders']}", file=sys.stderr)
+                sys.exit(4)
 
 
 if __name__ == "__main__":
@@ -270,4 +310,6 @@ if __name__ == "__main__":
         idx = sys.argv.index("--candidate")
         if idx + 1 < len(sys.argv):
             cand_arg = sys.argv[idx + 1]
-    run_audit(cand_arg)
+    strict_flag = "--strict" in sys.argv
+    pub_only_flag = "--check-published-only" in sys.argv
+    run_audit(cand_arg, strict=strict_flag, published_only=pub_only_flag)
