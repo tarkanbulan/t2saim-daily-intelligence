@@ -1,68 +1,58 @@
 {
-  "updatedAt": "2026-12-09T10:34:29Z",
-  "updatedAtTsi": "09.12.2026 13:34 UTC+3",
+  "updatedAt": "2026-12-09T18:00:01Z",
+  "updatedAtTsi": "09.12.2026 21:00 UTC+3",
   "scheduleTsi": "Her gün 09:00 ve 21:00 TSİ (06:00 & 18:00 UTC)",
   "fusionMeta": {
-    "totalScanned": 100,
-    "uniqueSignals": 98,
+    "totalScanned": 98,
+    "uniqueSignals": 96,
     "publishedItems": 25,
-    "newSinceLastRun": 17,
-    "activeSources": 18,
+    "newSinceLastRun": 21,
+    "activeSources": 16,
     "totalSources": 19,
-    "elapsedSec": 6.39,
-    "openskyAircraft": 204,
-    "openskyDelta": -7,
+    "elapsedSec": 32.72,
+    "openskyAircraft": null,
+    "openskyDelta": null,
     "layerCounts": {
-      "A": 39,
-      "B": 16,
-      "C": 17,
-      "D": 23,
-      "E": 3
+      "A": 43,
+      "B": 19,
+      "C": 16,
+      "D": 16,
+      "E": 2
     },
     "corridorConvergence": [
       {
         "corridor": "ABD / OFAC & FinCEN",
-        "signalCount": 20,
-        "independentLayers": 4,
-        "layers": [
-          "A",
-          "C",
-          "D",
-          "E"
-        ]
-      },
-      {
-        "corridor": "Dijital Havala & Kripto Akışı",
-        "signalCount": 19,
+        "signalCount": 21,
         "independentLayers": 4,
         "layers": [
           "A",
           "B",
           "C",
+          "E"
+        ]
+      },
+      {
+        "corridor": "Dijital Havala & Kripto Akışı",
+        "signalCount": 16,
+        "independentLayers": 3,
+        "layers": [
+          "A",
+          "B",
           "D"
         ]
       },
       {
-        "corridor": "Türkiye & Doğu Akdeniz",
-        "signalCount": 18,
+        "corridor": "Latin Amerika – Balkan Narkotrafik",
+        "signalCount": 11,
         "independentLayers": 2,
         "layers": [
           "A",
-          "E"
-        ]
-      },
-      {
-        "corridor": "Makro Kırılganlık & Yaptırım Uyum",
-        "signalCount": 14,
-        "independentLayers": 2,
-        "layers": [
-          "D",
-          "E"
+          "B"
         ]
       },
       {
         "corridor": "AB / AMLA & Avrupa Limanları",
-        "signalCount": 11,
+        "signalCount": 10,
         "independentLayers": 2,
         "layers": [
           "B",
@@ -70,20 +60,44 @@
         ]
       },
       {
-        "corridor": "Latin Amerika – Balkan Narkotrafik",
-        "signalCount": 7,
+        "corridor": "Makro Kırılganlık & Yaptırım Uyum",
+        "signalCount": 9,
         "independentLayers": 2,
         "layers": [
-          "A",
-          "B"
+          "D",
+          "E"
+        ]
+      },
+      {
+        "corridor": "Türkiye & Doğu Akdeniz",
+        "signalCount": 15,
+        "independentLayers": 1,
+        "layers": [
+          "A"
         ]
       }
     ]
   },
   "items": [
     {
+      "id": "da1531c3dc110be8",
+      "publishedAt": "2026-12-09T18:00:01.473209+00:00",
+      "category": "Gümrük & El Koyma · US CBP",
+      "title": "CBP Houston collects penalties for drawback violations",
+      "summary": "US CBP El Koyma: CBP Houston collects penalties for drawback violations",
+      "sources": [
+        "https://www.cbp.gov/newsroom/local-media-release/cbp-houston-collects-penalties-drawback-violations"
+      ],
+      "corridors": [
+        "ABD / OFAC & FinCEN"
+      ],
+      "isNew": true,
+      "layerCount": 1,
+      "sourceOrigin": "fusion"
+    },
+    {
       "id": "7201467f339f083c",
-      "publishedAt": "2026-12-09T10:34:29.124233+00:00",
+      "publishedAt": "2026-12-09T18:00:01.473209+00:00",
       "category": "Avrupa Koridoru · Europol",
       "title": "Global efforts intensify: Project MEDUSA steps up action against drug-facilitated sexual abuse",
       "summary": "Investigators from 11 countries joined forces at Europol’s headquarters in The Hague for an operational week targeting drug-facilitated sexual abuse (DFSA). The action days triggered 24 potential new investigations.",
@@ -99,78 +113,12 @@
     },
     {
       "id": "5fed4b7d819377f0",
-      "publishedAt": "2026-12-09T10:34:29.124233+00:00",
+      "publishedAt": "2026-12-09T18:00:01.473209+00:00",
       "category": "Gümrük & El Koyma · US CBP",
       "title": "Dulles CBP seizes over 18 pounds of prohibited beef and milk products from Mongolia in a traveler’s baggage",
       "summary": "US CBP El Koyma: Dulles CBP seizes over 18 pounds of prohibited beef and milk products from Mongolia in a traveler’s baggage",
       "sources": [
         "https://www.cbp.gov/newsroom/local-media-release/dulles-cbp-seizes-over-18-pounds-prohibited-beef-and-milk-products"
-      ],
-      "corridors": [
-        "ABD / OFAC & FinCEN"
-      ],
-      "isNew": true,
-      "layerCount": 1,
-      "sourceOrigin": "fusion"
-    },
-    {
-      "id": "349c1c0014d1fb5d",
-      "publishedAt": "2026-12-09T10:34:29.124233+00:00",
-      "category": "Avrupa Koridoru · Europol",
-      "title": "English Channel migrant smugglers on shore – 12 arrests across France, Germany, Netherlands and the UK",
-      "summary": "A joint investigation, led by the French National (Police aux Frontières OLTIM), and conducted under the framework of a Europol taskforce, resulted in a significant disruption of a migrant smuggling network active along the English Channel. The criminal network, which transports migrants by both boats and lorries, is also believed to have been involved in arms trafficking, money laundering, and attempted murder.",
-      "sources": [
-        "https://www.europol.europa.eu/media-press/newsroom/news/english-channel-migrant-smugglers-on-shore-12-arrests-across-france-germany-netherlands-uk"
-      ],
-      "corridors": [
-        "AB / AMLA & Avrupa Limanları",
-        "Dijital Havala & Kripto Akışı"
-      ],
-      "isNew": false,
-      "layerCount": 1,
-      "sourceOrigin": "fusion"
-    },
-    {
-      "id": "d207d822de32484a",
-      "publishedAt": "2026-12-09T10:34:29.124233+00:00",
-      "category": "Avrupa Koridoru · Europol",
-      "title": "Fake carriers, real losses: organised crime exploits Europe's freight platforms",
-      "summary": "In the first half of 2026, the Transported Asset Protection Association (TAPA EMEA) received reports of more than 9 000 cargo crime incidents across EU Member States, covering both theft and fraud, with losses exceeding several hundred million euros. Cargo fraud alone caused tens of millions in losses during this period. The impact extends beyond direct victims, disrupting supply chains,...",
-      "sources": [
-        "https://www.europol.europa.eu/media-press/newsroom/news/fake-carriers-real-losses-organised-crime-exploits-europes-freight-platforms"
-      ],
-      "corridors": [
-        "Küresel Genel"
-      ],
-      "isNew": false,
-      "layerCount": 1,
-      "sourceOrigin": "fusion"
-    },
-    {
-      "id": "24c8f6fb058e00ac",
-      "publishedAt": "2026-12-09T10:34:29.124233+00:00",
-      "category": "Avrupa Koridoru · Europol",
-      "title": "Bulgarian-led Europol taskforce leads to 136 arrests for migrant smuggling across the Eastern Balkans",
-      "summary": "The latest actions in the framework of a regional Europol taskforce took place on 24 November 2026, bringing the number of arrests made since its establishment to a total of 136. The taskforce, led by Bulgaria’s General Directorate for Combating Organised Crime, involves authorities from Greece, Romania, Moldova, and Serbia. Among the suspects arrested are 13 High Value Targets alleged to be involved in migrant smuggling activities across the region.",
-      "sources": [
-        "https://www.europol.europa.eu/media-press/newsroom/news/bulgarian-led-europol-taskforce-leads-to-136-arrests-for-migrant-smuggling-across-eastern-balkans"
-      ],
-      "corridors": [
-        "AB / AMLA & Avrupa Limanları",
-        "Latin Amerika – Balkan Narkotrafik"
-      ],
-      "isNew": false,
-      "layerCount": 1,
-      "sourceOrigin": "fusion"
-    },
-    {
-      "id": "91a2a96edb9a665f",
-      "publishedAt": "2026-12-09T10:34:29.124233+00:00",
-      "category": "Gümrük & El Koyma · US CBP",
-      "title": "Rochester CBP officers seize counterfeit goods valued at more than $500,000 during a 24-hour period",
-      "summary": "US CBP El Koyma: Rochester CBP officers seize counterfeit goods valued at more than $500,000 during a 24-hour period",
-      "sources": [
-        "https://www.cbp.gov/newsroom/local-media-release/rochester-cbp-officers-seize-counterfeit-goods-valued-more-500000"
       ],
       "corridors": [
         "ABD / OFAC & FinCEN"
@@ -181,7 +129,7 @@
     },
     {
       "id": "bb0617e2b7b80313",
-      "publishedAt": "2026-12-09T10:34:29.124233+00:00",
+      "publishedAt": "2026-12-09T18:00:01.473209+00:00",
       "category": "Gümrük & El Koyma · US CBP",
       "title": "U.S. Border Patrol foils smuggling attempt in Minnesota",
       "summary": "US CBP El Koyma: U.S. Border Patrol foils smuggling attempt in Minnesota",
@@ -197,7 +145,7 @@
     },
     {
       "id": "34d6755a1dacdf33",
-      "publishedAt": "2026-12-09T10:34:29.124233+00:00",
+      "publishedAt": "2026-12-09T18:00:01.473209+00:00",
       "category": "Gümrük & El Koyma · US CBP",
       "title": "CBP Officers Seize $110,000 in Undeclared Currency at Fort Lauderdale-Hollywood International Airport",
       "summary": "US CBP El Koyma: CBP Officers Seize $110,000 in Undeclared Currency at Fort Lauderdale-Hollywood International Airport",
@@ -212,29 +160,13 @@
       "sourceOrigin": "fusion"
     },
     {
-      "id": "d048209936d87792",
-      "publishedAt": "2026-12-09T10:34:29.124233+00:00",
+      "id": "91a2a96edb9a665f",
+      "publishedAt": "2026-12-09T18:00:01.473209+00:00",
       "category": "Gümrük & El Koyma · US CBP",
-      "title": "U.S. Border Patrol agents seize methamphetamine, fentanyl valued at $376,000",
-      "summary": "US CBP El Koyma: U.S. Border Patrol agents seize methamphetamine, fentanyl valued at $376,000",
+      "title": "Rochester CBP officers seize counterfeit goods valued at more than $500,000 during a 24-hour period",
+      "summary": "US CBP El Koyma: Rochester CBP officers seize counterfeit goods valued at more than $500,000 during a 24-hour period",
       "sources": [
-        "https://www.cbp.gov/newsroom/local-media-release/us-border-patrol-agents-seize-methamphetamine-fentanyl-valued-376000"
-      ],
-      "corridors": [
-        "ABD / OFAC & FinCEN"
-      ],
-      "isNew": false,
-      "layerCount": 1,
-      "sourceOrigin": "fusion"
-    },
-    {
-      "id": "1fb08b4e98ff68f4",
-      "publishedAt": "2026-12-09T10:34:29.124233+00:00",
-      "category": "Gümrük & El Koyma · US CBP",
-      "title": "MWAA Police arrest Virginia man after Dulles CBP finds CSEM on his electronic devices",
-      "summary": "US CBP El Koyma: MWAA Police arrest Virginia man after Dulles CBP finds CSEM on his electronic devices",
-      "sources": [
-        "https://www.cbp.gov/newsroom/local-media-release/mwaa-police-arrest-virginia-man-after-dulles-cbp-finds-csem-his"
+        "https://www.cbp.gov/newsroom/local-media-release/rochester-cbp-officers-seize-counterfeit-goods-valued-more-500000"
       ],
       "corridors": [
         "ABD / OFAC & FinCEN"
@@ -245,7 +177,7 @@
     },
     {
       "id": "2cd7375e7dbee6b7",
-      "publishedAt": "2026-12-09T10:34:29.124233+00:00",
+      "publishedAt": "2026-12-09T18:00:01.473209+00:00",
       "category": "Makro Kırılganlık · World Bank API",
       "title": "World Bank WDI Resmi Makro Kesit (2026-11-11): 9 Ülke Reel GSYH Büyümesi",
       "summary": "ALB (2025): 3.79%; BEL (2025): 0.98%; CAN (2025): 1.74%; GRC (2025): 2.07%; LUX (2025): 0.64%; LVA (2025): 2.14%; ROU (2025): 0.68%; TUR (2025): 3.6%; UKR (2025): 1.82%",
@@ -260,24 +192,8 @@
       "sourceOrigin": "fusion"
     },
     {
-      "id": "e63e47ff823b7ec3",
-      "publishedAt": "2026-12-09T10:34:29.124233+00:00",
-      "category": "Makro Kırılganlık · IMF API",
-      "title": "IMF DataMapper Resmi Kamu Borcu / GSYH Kesiti (9 Ülke)",
-      "summary": "ALB (2026): %49.7; BEL (2026): %109.8; CAN (2026): %115.6; GRC (2026): %136.0; LUX (2026): %28.5; LVA (2026): %47.0; ROU (2026): %62.6; TUR (2026): %22.5; UKR (2026): %111.8",
-      "sources": [
-        "https://www.imf.org/external/datamapper/api/v1/GGXWDG_NGDP/CAN/ALB/BEL/GRC/LVA/LUX/ROU/TUR/UKR"
-      ],
-      "corridors": [
-        "Makro Kırılganlık & Yaptırım Uyum"
-      ],
-      "isNew": false,
-      "layerCount": 1,
-      "sourceOrigin": "fusion"
-    },
-    {
       "id": "d1c85156f850c50b",
-      "publishedAt": "2026-12-09T10:34:29.124233+00:00",
+      "publishedAt": "2026-12-09T18:00:01.473209+00:00",
       "category": "Kurumsal OSINT · ICIJ",
       "title": "ICIJ OffshoreLeaks Açık Veri Seti Güncelleme Durumu (2022-05-23)",
       "summary": "ICIJ OffshoreLeaks küresel yaptırım ve siyasi nüfuz veri seti aktif erişilebilir durumda (tespit edilen sürüm tarihi: 2022-05-23).",
@@ -293,29 +209,62 @@
       "sourceOrigin": "fusion"
     },
     {
-      "id": "97cbcab50c94707c",
-      "publishedAt": "2026-12-09T10:34:18+00:00",
-      "category": "Hava Koridoru · OpenSky ADS-B",
-      "title": "OpenSky ADS-B Türkiye / Doğu Akdeniz Hava Koridoru (2026-12-09 10:34 UTC)",
-      "summary": "Türkiye ve Doğu Akdeniz hava sahasında 204 aktif transponder sinyali tespit edildi. Örnek çağrı kodları: AIC67VD, PGT1045, PGT62GD, PGT78YD, PGT8RJ, PGT67WB, PGT441V, PGT6DP. (Önceki taramaya göre değişim: -7 uçak.)",
+      "id": "151b5616d5ac4f54",
+      "publishedAt": "2026-12-09T18:00:01.473209+00:00",
+      "category": "Kurumsal OSINT · OpenSanctions",
+      "title": "OpenSanctions PEP Açık Veri Seti Güncelleme Durumu (2021-09-01)",
+      "summary": "OpenSanctions PEP küresel yaptırım ve siyasi nüfuz veri seti aktif erişilebilir durumda (tespit edilen sürüm tarihi: 2021-09-01).",
       "sources": [
-        "https://opensky-network.org"
+        "https://www.opensanctions.org/datasets/default/"
       ],
       "corridors": [
-        "Türkiye & Doğu Akdeniz"
+        "ABD / OFAC & FinCEN",
+        "Makro Kırılganlık & Yaptırım Uyum"
+      ],
+      "isNew": false,
+      "layerCount": 1,
+      "sourceOrigin": "fusion"
+    },
+    {
+      "id": "1ac667387f2f270e",
+      "publishedAt": "2026-12-09T17:39:00+00:00",
+      "category": "Gölge Filo & Dijital Havala",
+      "title": "Aptos Network Processes $8.8 Billion in USDT Transfers Over 30 Days at Median Fee Under $0.001 - Wisevoter",
+      "summary": "Aptos Network Processes $8.8 Billion in USDT Transfers Over 30 Days at Median Fee Under $0.001 Wisevoter",
+      "sources": [
+        "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPemFRUW10VHh4T1pwVFc3UVZWX1p3Y0VIbXhFNDNXZkxQeEEzMmstTlVQZk0zQm83QmJYMkFUNnFBVV9KWjRoSnRUTVFUVmZRUHFXRXBUWkxENDdUclFpYTdrbElmZmk4RTNYRVJ4RUl2SWxDalJIYlE2RDZxU25FWVRyazV5cVJR?oc=5"
+      ],
+      "corridors": [
+        "Dijital Havala & Kripto Akışı"
       ],
       "isNew": true,
       "layerCount": 1,
       "sourceOrigin": "fusion"
     },
     {
-      "id": "470c97e3ce037056",
-      "publishedAt": "2026-12-09T08:45:46+00:00",
-      "category": "Latin Amerika · Rio Times",
-      "title": "Colombia Fuel Rivals Race to Add Stations",
-      "summary": "Terpel is buying equipment at 21 Éxito stations and UNO Corp wants 2,000 stations, so Colombian fuel retail is consolidating around two groups. The post Colombia Fuel Rivals Race to Add Stations appeared first on The Rio Times .",
+      "id": "b5a1f5a8e23c8d92",
+      "publishedAt": "2026-12-09T17:03:07+00:00",
+      "category": "Regülasyon · FATF & AMLA",
+      "title": "IMF Executive Board Concludes 2026 Article IV Consultation with Jamaica - International Monetary Fund | IMF",
+      "summary": "IMF Executive Board Concludes 2026 Article IV Consultation with Jamaica International Monetary Fund | IMF",
       "sources": [
-        "https://www.riotimesonline.com/colombia-fuel-station-race-terpel-uno-corp/"
+        "https://news.google.com/rss/articles/CBMixgFBVV95cUxOYkhEWHA1dW5yeHNkZ2M5REZlVXFScFdGdEFnVTI3bFZ5c2lfMEt3QlVaYk5tX0F3TS1VamFnQ2xTQlF3VlJsWUc0cW4zeWhHRUVkSU5mRzh1QXFSaU9UTHRpV2NhVmMyY3NNNWREenRjQVp2dHh5ZV8wZWtMUW8tdm1LQU5CdDI5QVlXbEpQZkEtZnRxZkd3cFNfOGtWQ0ZRN0xKczh5LTRvVmhkaTR0MDhhX21QMURSZUtMOG04bFYtWTVGemc?oc=5"
+      ],
+      "corridors": [
+        "Makro Kırılganlık & Yaptırım Uyum"
+      ],
+      "isNew": true,
+      "layerCount": 1,
+      "sourceOrigin": "fusion"
+    },
+    {
+      "id": "73eaed24059bfb39",
+      "publishedAt": "2026-12-09T17:02:35+00:00",
+      "category": "Latin Amerika · Rio Times",
+      "title": "Colombia Growth Seen Slowing to 1.7% in 2027",
+      "summary": "Corficolombiana expects Colombian growth to ease to 1.7% in 2027 while dry reservoirs, weak housing and falling food exports weigh on the economy. The post Colombia Growth Seen Slowing to 1.7% in 2027 appeared first on The Rio Times .",
+      "sources": [
+        "https://www.riotimesonline.com/colombia-growth-slowing-2027-corficolombiana-forecast/"
       ],
       "corridors": [
         "Latin Amerika – Balkan Narkotrafik"
@@ -325,13 +274,13 @@
       "sourceOrigin": "fusion"
     },
     {
-      "id": "ce4b3204417b8124",
-      "publishedAt": "2026-12-09T08:45:24+00:00",
+      "id": "955f8e76e24886ec",
+      "publishedAt": "2026-12-09T16:56:13+00:00",
       "category": "Latin Amerika · Rio Times",
-      "title": "Brazil’s Bank Tax Plan Weighs on Itaú",
-      "summary": "Brazil wants banks to pay a 25% profit tax instead of 20%, and Itaú shares fell about 2.5% on 7 December. Congress must still act. The post Brazil’s Bank Tax Plan Weighs on Itaú appeared first on The Rio Times .",
+      "title": "Lula Speech Targets Big Tech Over Misogyny",
+      "summary": "Brazil's vice president read Lula's speech saying big tech must answer for misogyny, while the first lady pressed for women on the Supreme Court. The post Lula Speech Targets Big Tech Over Misogyny appeared first on The Rio Times .",
       "sources": [
-        "https://www.riotimesonline.com/brazil-bank-tax-plan-itau-shares/"
+        "https://www.riotimesonline.com/lula-speech-alckmin-big-tech-misogyny-femicide-pact/"
       ],
       "corridors": [
         "Latin Amerika – Balkan Narkotrafik"
@@ -341,13 +290,109 @@
       "sourceOrigin": "fusion"
     },
     {
-      "id": "9bd59dcbb4db2d0b",
-      "publishedAt": "2026-12-09T06:44:00+00:00",
+      "id": "9b0ec06714413f98",
+      "publishedAt": "2026-12-09T16:55:52+00:00",
+      "category": "Latin Amerika · Rio Times",
+      "title": "Brazil Real Rate Ranks Third of 40 Nations",
+      "summary": "Brazil's real interest rate would rank third of 40 countries at 7.91% if the Selic holds, and the central bank's committee decides tonight. The post Brazil Real Rate Ranks Third of 40 Nations appeared first on The Rio Times .",
+      "sources": [
+        "https://www.riotimesonline.com/brazil-third-highest-real-interest-rate-copom-eve/"
+      ],
+      "corridors": [
+        "Latin Amerika – Balkan Narkotrafik"
+      ],
+      "isNew": true,
+      "layerCount": 1,
+      "sourceOrigin": "fusion"
+    },
+    {
+      "id": "17eb8edde41d5a56",
+      "publishedAt": "2026-12-09T16:51:08+00:00",
+      "category": "Latin Amerika · Rio Times",
+      "title": "Uruguay Drug Boss Denies Prosecutor Attack",
+      "summary": "Drug trafficker Sebastián Marset, held in the US, says he never ordered the attack on Uruguay's top prosecutor. His audio messages are unverified. The post Uruguay Drug Boss Denies Prosecutor Attack appeared first on The Rio Times .",
+      "sources": [
+        "https://www.riotimesonline.com/uruguay-marset-denies-ferrero-attack/"
+      ],
+      "corridors": [
+        "Küresel Genel"
+      ],
+      "isNew": true,
+      "layerCount": 1,
+      "sourceOrigin": "fusion"
+    },
+    {
+      "id": "da5da615c64387d9",
+      "publishedAt": "2026-12-09T16:49:21+00:00",
+      "category": "Latin Amerika · Rio Times",
+      "title": "Latin America’s Heat Deaths More Than Double",
+      "summary": "A Lancet Countdown report covering 17 countries finds heat-related deaths in Latin America more than doubled, while 10 have publicly available health plans. The post Latin America’s Heat Deaths More Than Double appeared first on The Rio Times .",
+      "sources": [
+        "https://www.riotimesonline.com/latin-america-heat-deaths-more-than-double/"
+      ],
+      "corridors": [
+        "ABD / OFAC & FinCEN"
+      ],
+      "isNew": true,
+      "layerCount": 1,
+      "sourceOrigin": "fusion"
+    },
+    {
+      "id": "cf5bdd72e4be1131",
+      "publishedAt": "2026-12-09T16:27:00+00:00",
+      "category": "Organize Suç · OCCRP",
+      "title": "Azerbaijani Opposition Leader Sentenced to 17 Years in Jail",
+      "summary": "An Azerbaijani opposition leader, who criticized the country’s leadership accusing them of corruption and political repression, ended up in jail. He was accused of attempting to forcibly seize power.",
+      "sources": [
+        "https://www.occrp.org/en/news/azerbaijani-opposition-leader-sentenced-to-17-years-in-jail"
+      ],
+      "corridors": [
+        "Küresel Genel"
+      ],
+      "isNew": true,
+      "layerCount": 1,
+      "sourceOrigin": "fusion"
+    },
+    {
+      "id": "d4a3e15fe38fe0b2",
+      "publishedAt": "2026-12-09T14:40:00+00:00",
+      "category": "Organize Suç · OCCRP",
+      "title": "Bank of America Dragged Into Case Against Alleged South American Drug Lord Marset",
+      "summary": "The defense team for a Uruguayan accused drug trafficker seeks the expedited release of bank records from Bank of America, which acted as an intermediary on a transfer of alleged drug trafficking proceeds from Portugal to China.",
+      "sources": [
+        "https://www.occrp.org/en/news/bank-of-america-dragged-into-case-against-alleged-south-american-drug-lord-marset"
+      ],
+      "corridors": [
+        "Küresel Genel"
+      ],
+      "isNew": true,
+      "layerCount": 1,
+      "sourceOrigin": "fusion"
+    },
+    {
+      "id": "0a50b01a09ca1ac4",
+      "publishedAt": "2026-12-09T13:15:00+00:00",
+      "category": "Organize Suç · OCCRP",
+      "title": "UK Recovers More Assets Allegedly Linked to $2.3 Billion Singapore Money Laundering Case",
+      "summary": "Bank accounts and three London properties \"deemed to represent the proceeds of crime\" are latest assets U.K. has recovered in connection to Singapore's largest ever money laundering case.",
+      "sources": [
+        "https://www.occrp.org/en/news/uk-recovers-assets-singapore-money-laundering-case"
+      ],
+      "corridors": [
+        "Dijital Havala & Kripto Akışı"
+      ],
+      "isNew": true,
+      "layerCount": 1,
+      "sourceOrigin": "fusion"
+    },
+    {
+      "id": "da12af6907662861",
+      "publishedAt": "2026-12-09T10:45:22+00:00",
       "category": "Türkiye Hattı · Gümrük & Narkotik",
-      "title": "İpsala Sınır Kapısı'nda 17 kilo 926 gram uyuşturucu ele geçirildi Edirne’nin İpsala Sınır Kapısı’nda düzenlenen operasyonda 17 kilo 926 gram uyuşturucu madde ve",
-      "summary": "İpsala Sınır Kapısı'nda 17 kilo 926 gram uyuşturucu ele geçirildi Edirne’nin İpsala Sınır Kapısı’nda düzenlenen operasyonda 17 kilo 926 gram uyuşturucu madde ve 48 uyuşturucu hap ele geçirildi, gözaltına alınan 2 şüpheli tutuklandı. İpsala Gümrük Muhafaza Instagram",
+      "title": "Günlük evdeki uyuşturucu partisine baskın - Amida Haber",
+      "summary": "Günlük evdeki uyuşturucu partisine baskın Amida Haber",
       "sources": [
-        "https://news.google.com/rss/articles/CBMiVkFVX3lxTE10dTFIMTh3ZlBJbGh5MElERzZvdzhzR2FhanVIUV9HUXhSRms5ZjUyeUJOVVFiNEFoa2VwT1pyRFk2VXROSGtxTzluQ3NXdFNqb1ZHbEhn?oc=5"
+        "https://news.google.com/rss/articles/CBMihgFBVV95cUxPRno0Vl94UWNfdzFDZDJNY3JaYjQ2dDREZ3IyNFUxTldmdUwzTEJoajVCOEpOODRmRUJ6eTA5MUI1eFVpeVRpbElCUGFpZEQ2YlJySGtuTml4TmlhWThxajhBMElmTXltRmZkMVdIWWRpZmRkTFRNaW9NOEdkUVVKNHVDbUMzUQ?oc=5"
       ],
       "corridors": [
         "Küresel Genel"
@@ -357,16 +402,32 @@
       "sourceOrigin": "fusion"
     },
     {
-      "id": "ef36a700cebb9b26",
-      "publishedAt": "2026-12-08T19:42:26+00:00",
-      "category": "ABD Kolluk & Yaptırım",
-      "title": "U.S. Seizes More than 468,000 Kilograms of Meth Precursor Chemicals Sent from China Destined for Mexican Drug Cartels Following Homeland Security Task Force Inv",
-      "summary": "U.S. Seizes More than 468,000 Kilograms of Meth Precursor Chemicals Sent from China Destined for Mexican Drug Cartels Following Homeland Security Task Force Investigation Department of Justice (.gov)",
+      "id": "34a40940b9281ed8",
+      "publishedAt": "2026-12-09T08:39:00+00:00",
+      "category": "Organize Suç · OCCRP",
+      "title": "Ilan Shor Named 2026 Organized Crime and Corruption Person of the Year; Donald Trump Receives \"Special Recognition\"",
+      "summary": "On International Anti-Corruption Day, OCCRP announced that its judging panel has named fugitive Moldovan oligarch Ilan Shor the 2026 Organized Crime and Corruption Person of the Year. After playing a key role in a $1 billion bank heist in Moldova and fleeing a 15-year prison sentence to Moscow, Shor built a new model of cross-border political influence and financial engineering — funding mass vote-buying campaigns and building the A7 payment network, which moved billions to enable crime and sanc",
       "sources": [
-        "https://news.google.com/rss/articles/CBMivAFBVV95cUxPLW1qaG5LaWE1cHhOZk01Q1J6TjJndVNUOUFETkRQMVpzY0VSSEF5QnBLR205ODN2eEcyNjN3TGhnc2xHWndEOWtrV1ViNG1BY0N4SUpCczJBTTJFbGdJenNmV2ZDNmp1NnlnbE10QUdDZXJwc0RGRGRtYlI4Z2h1eGJNRTM2WkJoSjIwNmNYejM2MFJoYko0YkVqcUZFVUQ1WDd1OURUbkRsOEo1TjFzX21zV3Zfak5XNmNLeQ?oc=5"
+        "https://www.occrp.org/en/announcement/ilan-shor-named-2026-organized-crime-and-corruption-person-of-the-year-donald-trump-receives-special-recognition"
       ],
       "corridors": [
-        "Latin Amerika – Balkan Narkotrafik"
+        "Küresel Genel"
+      ],
+      "isNew": true,
+      "layerCount": 1,
+      "sourceOrigin": "fusion"
+    },
+    {
+      "id": "e08d5ffbc2d4bfc8",
+      "publishedAt": "2026-12-09T01:16:26+00:00",
+      "category": "Mali Yaptırım · OFAC/EPPO/MASAK",
+      "title": "FinCEN MEXC FAQs December 8, 2026 - FinCEN (.gov)",
+      "summary": "FinCEN MEXC FAQs December 8, 2026 FinCEN (.gov)",
+      "sources": [
+        "https://news.google.com/rss/articles/CBMidkFVX3lxTFBvZllYUHE0S1hoeGpaNHlDb0ZMZXJIb0lCNE1vcjk3Q09zR1F3eW9RZWJyNUlXd1VsOEZ4WmNxQUtmenBmSFBNRFpIZ083eEdoYzdLTFhLNW80OTM3MlNjZHlaQVY0TFdHcGdoakYwN0dIaEFHNHc?oc=5"
+      ],
+      "corridors": [
+        "ABD / OFAC & FinCEN"
       ],
       "isNew": true,
       "layerCount": 1,
@@ -384,130 +445,9 @@
       "corridors": [
         "Makro Kırılganlık & Yaptırım Uyum"
       ],
-      "isNew": true,
+      "isNew": false,
       "layerCount": 1,
       "sourceOrigin": "fusion"
-    },
-    {
-      "id": "9c22444a5d9a51c3",
-      "publishedAt": "2026-12-09T04:22:51+00:00",
-      "category": "Latin Amerika · Rio Times",
-      "title": "Brazil Court Limits Pepper Spray on Homeless",
-      "summary": "A São Paulo judge restricted pepper spray and other less-lethal weapons against homeless people, days after a guard sprayed a well-known priest. The post Brazil Court Limits Pepper Spray on Homeless appeared first on The Rio Times .",
-      "sources": [
-        "https://www.riotimesonline.com/sao-paulo-court-limits-pepper-spray-homeless/"
-      ],
-      "corridors": [
-        "Latin Amerika – Balkan Narkotrafik"
-      ],
-      "isNew": true,
-      "layerCount": 1,
-      "sourceOrigin": "fusion"
-    },
-    {
-      "id": "cedad2592b5abc40",
-      "publishedAt": "2026-12-09T04:22:32+00:00",
-      "category": "Latin Amerika · Rio Times",
-      "title": "Latin American Pulse for Wednesday, December 9, 2026",
-      "summary": "Latin American Pulse for 9 December 2026: Brazil argues over new taxes, Mexico gets a pay rise and Colombians face 6.62% inflation. The post Latin American Pulse for Wednesday, December 9, 2026 appeared first on The Rio Times .",
-      "sources": [
-        "https://www.riotimesonline.com/latin-american-pulse-for-wednesday-december-9-2026/"
-      ],
-      "corridors": [
-        "Latin Amerika – Balkan Narkotrafik"
-      ],
-      "isNew": true,
-      "layerCount": 1
-    },
-    {
-      "id": "ff35e605a77acd9e",
-      "publishedAt": "2026-12-09T04:22:10+00:00",
-      "category": "Latin Amerika · Rio Times",
-      "title": "Fed Rate Rise Looms as Wall Street Rallies | Global Economy, Dec 9",
-      "summary": "Fed rate decision due today: Wall Street rose, the 10-year yield sits above 5% and Brazil's Copom is expected to hold Selic at 13.75%. The post Fed Rate Rise Looms as Wall Street Rallies | Global Economy, Dec 9 appeared first on The Rio Times .",
-      "sources": [
-        "https://www.riotimesonline.com/global-economy-briefing-december-9-2026/"
-      ],
-      "corridors": [
-        "Latin Amerika – Balkan Narkotrafik"
-      ],
-      "isNew": true,
-      "layerCount": 1
-    },
-    {
-      "id": "55765a5e6f35dfc1",
-      "publishedAt": "2026-12-09T04:17:44+00:00",
-      "category": "Latin Amerika · Rio Times",
-      "title": "Sheinbaum Warns Meddling Fuels Violence",
-      "summary": "In violence-hit Sinaloa, Mexico's president rejected foreign interference and pointed to US drug demand and guns, ahead of an expected Trump meeting. The post Sheinbaum Warns Meddling Fuels Violence appeared first on The Rio Times .",
-      "sources": [
-        "https://www.riotimesonline.com/sheinbaum-foreign-interference-sinaloa-trump/"
-      ],
-      "corridors": [
-        "Küresel Genel"
-      ],
-      "isNew": true,
-      "layerCount": 1
-    },
-    {
-      "id": "3ab901f8c21e4cbe",
-      "publishedAt": "2026-12-09T04:17:22+00:00",
-      "category": "Latin Amerika · Rio Times",
-      "title": "US Says Mexican Cartel Used Drone Bombs",
-      "summary": "A US federal prosecutor says the Jalisco cartel bombed Mexican forces from drones. She spoke as officials reported a record seizure of meth chemicals. The post US Says Mexican Cartel Used Drone Bombs appeared first on The Rio Times .",
-      "sources": [
-        "https://www.riotimesonline.com/us-says-mexican-cartel-used-drone-bombs/"
-      ],
-      "corridors": [
-        "Latin Amerika – Balkan Narkotrafik"
-      ],
-      "isNew": true,
-      "layerCount": 1
-    },
-    {
-      "id": "cd30caed4c58886f",
-      "publishedAt": "2026-12-09T04:16:48+00:00",
-      "category": "Latin Amerika · Rio Times",
-      "title": "Ecuador Inmate Alleges Drug Cash Aided Party",
-      "summary": "Xavier Jordán, jailed in Ecuador, alleges two groups wanted to fund a party’s campaign. No documents have been published to support the claim. The post Ecuador Inmate Alleges Drug Cash Aided Party appeared first on The Rio Times .",
-      "sources": [
-        "https://www.riotimesonline.com/ecuador-xavier-jordan-drug-money-claim-correa-party/"
-      ],
-      "corridors": [
-        "Latin Amerika – Balkan Narkotrafik"
-      ],
-      "isNew": true,
-      "layerCount": 1
-    },
-    {
-      "id": "ef36a700cebb9b26",
-      "publishedAt": "2026-12-08T19:42:26+00:00",
-      "category": "ABD Kolluk & Yaptırım",
-      "title": "U.S. Seizes More than 468,000 Kilograms of Meth Precursor Chemicals Sent from China Destined for Mexican Drug Cartels Following Homeland Security Task Force Inv",
-      "summary": "U.S. Seizes More than 468,000 Kilograms of Meth Precursor Chemicals Sent from China Destined for Mexican Drug Cartels Following Homeland Security Task Force Investigation Department of Justice (.gov)",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMivAFBVV95cUxPLW1qaG5LaWE1cHhOZk01Q1J6TjJndVNUOUFETkRQMVpzY0VSSEF5QnBLR205ODN2eEcyNjN3TGhnc2xHWndEOWtrV1ViNG1BY0N4SUpCczJBTTJFbGdJenNmV2ZDNmp1NnlnbE10QUdDZXJwc0RGRGRtYlI4Z2h1eGJNRTM2WkJoSjIwNmNYejM2MFJoYko0YkVqcUZFVUQ1WDd1OURUbkRsOEo1TjFzX21zV3Zfak5XNmNLeQ?oc=5"
-      ],
-      "corridors": [
-        "Latin Amerika – Balkan Narkotrafik"
-      ],
-      "isNew": true,
-      "layerCount": 1
-    },
-    {
-      "id": "ab30f45090592aeb",
-      "publishedAt": "2026-12-08T18:41:44+00:00",
-      "category": "Regülasyon · FATF & AMLA",
-      "title": "IMF Executive Board Concludes 2026 Article IV Consultation with Somalia - International Monetary Fund | IMF",
-      "summary": "IMF Executive Board Concludes 2026 Article IV Consultation with Somalia International Monetary Fund | IMF",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMivwFBVV95cUxNcEJIOUVxbnU0M0tXTlhmcUZ6NWZqcGpRZDhTLXZHZDgzbVd5NUM5V3YxRVl5U1RlLXVVZzRGRzhidVdVNHpBajlPT2ZqeVVKNmw1SXdaUGpRUV8wdzhoUWVrOXBLWFhxbnFVWWFTTFFuNHdGV0Ric3B6b0U3d2RHQ0x4V1lrQXpBMEpHLVNKT05PaEN3R1pIN2tiNjRKc3Fna0xFdFBEMUZGRnlEQTNyaVJONWdrRm80bWxwSl8wSQ?oc=5"
-      ],
-      "corridors": [
-        "Makro Kırılganlık & Yaptırım Uyum"
-      ],
-      "isNew": true,
-      "layerCount": 1
     },
     {
       "id": "704f5b4b2abde8c4",
@@ -526,112 +466,18 @@
       "sourceOrigin": "fusion"
     },
     {
-      "id": "975d16a8f7ec7f82",
-      "publishedAt": "2026-12-07T15:37:00+00:00",
-      "category": "Türkiye Hattı · Gümrük & Narkotik",
-      "title": "Kapıkule’de otomobilde 766 kilogram canlı kum midyesi ele geçirildi - DHA | Demirören Haber Ajansı",
-      "summary": "Kapıkule’de otomobilde 766 kilogram canlı kum midyesi ele geçirildi DHA | Demirören Haber Ajansı",
+      "id": "6cf4690d31c45921",
+      "publishedAt": "2026-12-07T20:50:47+00:00",
+      "category": "Gölge Filo & Dijital Havala",
+      "title": "TRON passes 418 million accounts as USDT keeps the network busy - Crypto Briefing",
+      "summary": "TRON passes 418 million accounts as USDT keeps the network busy Crypto Briefing",
       "sources": [
-        "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNTlE0M2NhbGlIdVNOeVZZWDMyS0JqbDFRcEwxQ2NUYnk5N0xoWjNMVFBvcVFCMEtKZ1pMbmdxaTZyRDRYRXFUamZrQnVsVncwUk1FWF96bG5NNk9td21QOUpPdHo5ZlZCMGVSQ1dwa096MmxXQUdmcEtUWWl6Y0kzUlB0ak1taldXaGtBQlNTTmgyVkk3QWRYaXMzRFZJcUt3azRWZjdnQkdqdlnSAbIBQVVfeXFMT1BKOElyUW9SYmgyWVRQb1hKLTlKSE12WUJfN19yRFByczdTSGtUaGdWcHlYRlVXZEJST3BZMmJrVnJhTnZLZEhNV3dOcjE5eWZmY185bllIZi15RldWMDc4bXFxV3lnM3E1cVMyUHFVcFh3aFJsc1RMNC14eEJMaTFnTllHMDVMOENRdTYyZWlrLUNUOUd1SW00UzdKMG1lcllGQk45THhiREdzZmhaVVROUQ?oc=5",
-        "https://news.google.com/rss/articles/CBMioAFBVV95cUxPZmE1LUwxaXpkcVVtZHRBdzFSZk9BQmhNSVJyVWhRMlZ2SVpLc0ozaHppSHZjeExaRXNIbU5RMjc4VHQtdVZRcnpQTlA3Nzluc010b3M0OWhLazJ6bHlqbDFZQmdiRjd1WVpaTzV2ekVGTnNYRzYwMTJPQUtnd19qd1RWalNvbll3cDdsc19PLW9UWjdYRWhZYVRsb2U0Qnl3?oc=5"
+        "https://news.google.com/rss/articles/CBMid0FVX3lxTFBsdkdrR2xrWkQtei1jcGFjTW8xVXlTcHFvX3BYaU9jQ1hZSFNXMTgxbFVDMldxVlBUekNNTHVFQWU3blh2Ql82QWhpNFJndGVVckJhcEhmU2lyYjhZU21SMlRjY3MyMUx1UU02NEJ1WVpZOG9DbERV?oc=5"
       ],
       "corridors": [
-        "Türkiye & Doğu Akdeniz"
+        "Dijital Havala & Kripto Akışı"
       ],
-      "isNew": true,
-      "layerCount": 1,
-      "sourceOrigin": "fusion"
-    },
-    {
-      "id": "5128930cb4de704a",
-      "publishedAt": "2026-12-07T13:54:34+00:00",
-      "category": "Türkiye Hattı · Gümrük & Narkotik",
-      "title": "Kapıkule Sınır Kapısı'nda 766 kilogram canlı kum midyesi ele geçirildi - Habertürk",
-      "summary": "Kapıkule Sınır Kapısı'nda 766 kilogram canlı kum midyesi ele geçirildi Habertürk",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMizgFBVV95cUxPZWNiZ0NtZTMtczBYSzFiR3c0UlFFSC1OcWFxekZ6SkpaOWI4VXFhOGxnOHBQbEVpVnFYR191d2hnMkFXMjdmOEpLblNGVzJpZGRNUmVNWjBaVTh3bmo3eUhXUjZnZzV6WFNaZy1MSEVmbTR3RXUwSGJfdEh2eW1BcnJWd2VYbTZheUVMRVV1TnJJcHNxd3NDeml2TjM1b2tWWFN3VjY2MlE4eExhdUJIZW9HSVVNX0RfdXo4UjY1NVZvTy1lMnRLSC1UTllMdw?oc=5"
-      ],
-      "corridors": [
-        "Türkiye & Doğu Akdeniz"
-      ],
-      "isNew": true,
-      "layerCount": 1,
-      "sourceOrigin": "fusion"
-    },
-    {
-      "id": "9f1b4aafe70fd7b4",
-      "publishedAt": "2026-12-07T13:54:34+00:00",
-      "category": "Türkiye Hattı · Gümrük & Narkotik",
-      "title": "Kapıkule’de 766 kilogram kaçak kum midyesi ele geçirildi - Canlı Gaste",
-      "summary": "Kapıkule’de 766 kilogram kaçak kum midyesi ele geçirildi Canlı Gaste",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMilgFBVV95cUxPYjRnbC1HMURpeXloeVlDbkg0dU1EN1ZyVzhxQWphX3pzN0JZUXNacldjdGFwVXJMSVlJX2g3aDVETTI1RGxnaXFpZTd5N19PampFbG85X0hDUUE3dEVxNjlTMHBISjVuUmF1MTV3azFTX1pJT2p5dTRWVEJBZjlRZUV4UnFfd0g1SlpJdEIyWUVWb3VLVFE?oc=5"
-      ],
-      "corridors": [
-        "Türkiye & Doğu Akdeniz"
-      ],
-      "isNew": true,
-      "layerCount": 1
-    },
-    {
-      "id": "574f65c5591575a5",
-      "publishedAt": "2026-12-04T06:07:32+00:00",
-      "category": "Türkiye Hattı · Gümrük & Narkotik",
-      "title": "Gürbulak Gümrük Kapısı’nda 395 kilo metamfetamin ele geçirildi - Sözcü Gazetesi",
-      "summary": "Gürbulak Gümrük Kapısı’nda 395 kilo metamfetamin ele geçirildi Sözcü Gazetesi",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMimwFBVV95cUxNN3ZjSHZnUGl6X3VBRExfVmJQbzZmZV9yLTRKNUpHcHhIMG54d2xGaHUySmIyNFpqSGhDN2RxSnZPSEprVm1qQlAxYl9SVlluWGtwWmVJS3AwMW1wYmFkZC1UWWduYUEwNXpObkFETEZLRlFPMnNwY29YaTRBOFhmYWlkN2wwazJESk5VVC1zSlZtcUFfb2plUmxzTQ?oc=5"
-      ],
-      "corridors": [
-        "Türkiye & Doğu Akdeniz"
-      ],
-      "isNew": true,
-      "layerCount": 1
-    },
-    {
-      "id": "f0a37c9711b7f141",
-      "publishedAt": "2026-12-04T05:50:00+00:00",
-      "category": "Türkiye Hattı · Gümrük & Narkotik",
-      "title": "Ağrı-Gürbulak Gümrük Kapısı’nda 395 kg uyuşturucu ele geçirildi - Haber7",
-      "summary": "Ağrı-Gürbulak Gümrük Kapısı’nda 395 kg uyuşturucu ele geçirildi Haber7",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNeDRDS2tsR1JjSnV6eThLNVMyTDhJSGM5SWZkQ0g3ZXdUZDIwMkdxcGVtdzl6YzA2bzdVY2xPNWJZV2V1UVJEY1huV0JiMmVCbDFSWjg0RkZkSTFKUU5SVE1pRlRSdWliN3VWSmY5R2hXVzBBVnJYV05jeG4yOF9ETU8tTUI1R25DNGo0Vm5NeDduWGQ1RWhrM0k0QzhIeXlFZTVxOTZmQ3FmUdIBsgFBVV95cUxNUTU5ajhhYmt6bFBqRVdFSVB5TnEzdkc1QUk2d1UxdWhSbElNeHh6d1l0am5KMERnMjV5UzZTbUNaYlhhNFM3NHppdFU1Zm5MQ0ktV19Od0NzSGY4X1VDcVdrMENFNXRGV0hRenQwaG4ycllLTWh1eEVvVjVWQWJqZURXMnNnOThYamFLcEFSTThlRTNCcUdnTERxbDJIU2w0U1RBcXg5cFRkdTB3ZXZrS3d3?oc=5"
-      ],
-      "corridors": [
-        "Türkiye & Doğu Akdeniz"
-      ],
-      "isNew": true,
-      "layerCount": 1
-    },
-    {
-      "id": "95866c5cca7ebdf7",
-      "publishedAt": "2026-12-02T16:17:37+00:00",
-      "category": "Regülasyon · FATF & AMLA",
-      "title": "The Post-Global World - International Monetary Fund | IMF",
-      "summary": "The Post-Global World International Monetary Fund | IMF",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMimwFBVV95cUxNVy1WSmN6UVp5Z2hzbXFZNnExVS12cWxBLXVNX3dndG5Zb3JtdkF6QlRaU3hjdjd5aTZKQXl6QzE4dDhXelFiSF9CMm41MUVfbl8tNjVYa2FuMmxpakxILVRVUnZYcklmb29jb0pUNWJ5NFI5UkRSd1B6QVlpZTlWSDB0QmRIU1E1MEJkT3BYNTd2bm52Skg3dTFvRQ?oc=5"
-      ],
-      "corridors": [
-        "Makro Kırılganlık & Yaptırım Uyum"
-      ],
-      "isNew": true,
-      "layerCount": 1,
-      "sourceOrigin": "fusion"
-    },
-    {
-      "id": "95866c5cca7ebdf7",
-      "publishedAt": "2026-12-02T16:17:37+00:00",
-      "category": "Regülasyon · FATF & AMLA",
-      "title": "The Post-Global World - International Monetary Fund | IMF",
-      "summary": "The Post-Global World International Monetary Fund | IMF",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMimwFBVV95cUxNVy1WSmN6UVp5Z2hzbXFZNnExVS12cWxBLXVNX3dndG5Zb3JtdkF6QlRaU3hjdjd5aTZKQXl6QzE4dDhXelFiSF9CMm41MUVfbl8tNjVYa2FuMmxpakxILVRVUnZYcklmb29jb0pUNWJ5NFI5UkRSd1B6QVlpZTlWSDB0QmRIU1E1MEJkT3BYNTd2bm52Skg3dTFvRQ?oc=5"
-      ],
-      "corridors": [
-        "Makro Kırılganlık & Yaptırım Uyum"
-      ],
-      "isNew": true,
+      "isNew": false,
       "layerCount": 1,
       "sourceOrigin": "fusion"
     }
