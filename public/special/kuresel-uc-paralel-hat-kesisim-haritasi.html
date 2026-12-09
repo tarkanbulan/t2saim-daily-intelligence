@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Küresel 3 Paralel Hat Kesişim Haritası: Hava (AIRCOP), Deniz (CCP) ve Finans (goAML/FIU)</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: "class" };
+  </script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
@@ -207,7 +210,7 @@
       <!-- BÖLÜM 1 ÖZET BANDI -->
       <div class="card-ed p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div class="space-y-1">
-          <div class="text-xs font-mono font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">
+          <div class="text-xs font-mono font-bold uppercase tracking-wider text-[#991b1b] dark:text-amber-400">
             BÖLÜM 1 — CANLI YÖNETİCİ ÖZETİ &amp; 3 PARALEL RİSK PROFİLLEME MİMARİSİ
           </div>
           <p id="exec-summary-text" class="text-sm leading-relaxed" style="color:var(--text-muted)">
@@ -224,7 +227,7 @@
     <section aria-label="Bölüm 2 Animasyonlu Harita" class="card-ed overflow-hidden">
       <div class="px-5 py-4 border-b flex flex-col md:flex-row md:items-center md:justify-between gap-3" style="border-color:var(--border-soft)">
         <div>
-          <div class="text-xs font-mono font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400">
+          <div class="text-xs font-mono font-bold uppercase tracking-wider text-[#0f4c5c] dark:text-teal-300">
             BÖLÜM 2 — ANİMASYONLU KÜRESEL KORİDOR &amp; 12 MERKEZ KESİŞİM HARİTASI
           </div>
           <h2 class="font-serif-ed text-lg font-bold mt-0.5">Hava, Deniz ve Finans Hatlarının Canlı Akış Ağı</h2>
@@ -313,7 +316,7 @@
     <section aria-label="Kesişim Matrisi" class="card-ed overflow-hidden">
       <div class="px-5 py-4 border-b flex items-center justify-between" style="border-color:var(--border-soft)">
         <div>
-          <div class="text-xs font-mono font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">
+          <div class="text-xs font-mono font-bold uppercase tracking-wider text-[#991b1b] dark:text-amber-400">
             KESİŞİM MATRİSİ · 12 MERKEZ ÜLKE
           </div>
           <h2 class="font-serif-ed text-lg font-bold mt-0.5">Ülke × 3 Paralel Hat Gerçek Kayıt Tablosu</h2>
@@ -341,11 +344,11 @@
       <div class="px-5 py-4 border-b space-y-3" style="border-color:var(--border-soft)">
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           <div>
-            <div class="text-xs font-mono font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400">
+            <div class="text-xs font-mono font-bold uppercase tracking-wider text-[#0f4c5c] dark:text-teal-300">
               BÖLÜM 3 — CANLI ÇOK DİLLİ OLAY AKIŞI (BİRİNCİL URL KANITLI)
             </div>
             <h2 class="font-serif-ed text-lg font-bold mt-0.5">
-              Doğrulanmış Haber &amp; Operasyon Kayıtları <span id="feed-count-badge" class="text-xs font-mono font-normal ml-1 px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300">0</span>
+              Doğrulanmış Haber &amp; Operasyon Kayıtları <span id="feed-count-badge" class="text-xs font-mono font-bold ml-1.5 px-2.5 py-0.5 rounded-full bg-[#0b1628] text-white border border-black">0</span>
             </h2>
           </div>
 
@@ -845,17 +848,17 @@
         (m) => activeCountry === "ALL" || m.iso3 === activeCountry
       );
       tbody.innerHTML = rows.map((m) => `
-        <tr data-iso="${m.iso3}" class="hover:bg-amber-500/10 transition cursor-pointer ${activeCountry === m.iso3 ? "bg-amber-500/15" : ""}">
-          <td class="px-4 py-3 font-semibold">${esc(m.country)} <span class="font-mono text-[11px] opacity-60">(${m.iso3})</span></td>
-          <td class="px-4 py-3 text-right font-mono text-sky-700 dark:text-sky-300 font-bold">${m.AIRCOP_HAVA}</td>
-          <td class="px-4 py-3 text-right font-mono text-teal-700 dark:text-teal-300 font-bold">${m.CCP_DENIZ}</td>
-          <td class="px-4 py-3 text-right font-mono text-amber-700 dark:text-amber-300 font-bold">${m.GOAML_FINANS}</td>
+        <tr data-iso="${m.iso3}" class="hover:bg-slate-200/60 dark:hover:bg-amber-500/10 transition cursor-pointer ${activeCountry === m.iso3 ? "bg-amber-100/70 dark:bg-amber-500/15" : ""}">
+          <td class="px-4 py-3 font-bold">${esc(m.country)} <span class="font-mono text-[11px] opacity-70">(${m.iso3})</span></td>
+          <td class="px-4 py-3 text-right font-mono text-[#0c4a6e] dark:text-sky-300 font-extrabold">${m.AIRCOP_HAVA}</td>
+          <td class="px-4 py-3 text-right font-mono text-[#115e59] dark:text-teal-300 font-extrabold">${m.CCP_DENIZ}</td>
+          <td class="px-4 py-3 text-right font-mono text-[#991b1b] dark:text-amber-300 font-extrabold">${m.GOAML_FINANS}</td>
           <td class="px-4 py-3 text-center">
-            <span class="inline-flex px-2 py-0.5 rounded-full text-[11px] font-mono font-bold ${m.tripleIntersection ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-400/40" : "bg-slate-500/15 text-slate-600"}">
+            <span class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold border border-black ${m.tripleIntersection ? "bg-[#065f46] text-white" : "bg-[#1e293b] text-white"}">
               ${m.tripleIntersection ? "3/3 TAM KESİŞİM" : m.activeLines + "/3"}
             </span>
           </td>
-          <td class="px-4 py-3 text-right font-mono font-bold">${m.totalSignals}</td>
+          <td class="px-4 py-3 text-right font-mono font-extrabold">${m.totalSignals}</td>
         </tr>
       `).join("");
 
@@ -898,7 +901,7 @@
               </div>
               <div class="text-sm font-semibold leading-snug">${esc(it.title)}</div>
             </div>
-            <a href="${esc(it.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-mono font-bold border border-teal-500/40 text-teal-700 dark:text-teal-300 hover:bg-teal-500/15 transition">
+            <a href="${esc(it.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-[#0b1628] text-white border border-black hover:bg-[#991b1b] transition">
               Kaynağa Git ↗
             </a>
           </article>
