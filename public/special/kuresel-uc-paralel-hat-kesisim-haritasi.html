@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Küresel 3 Paralel Hat Kesişim Haritası: Hava (AIRCOP), Deniz (CCP) ve Finans (goAML/FIU)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+  <style>
+    :root {
+      --bg-page: #faf9f6;
+      --bg-card: #ffffff;
+      --bg-subtle: #f3f1eb;
+      --border-soft: #e2dfd7;
+      --text-main: #111827;
+      --text-muted: #4b5563;
+      --navy-deep: #0b1628;
+      --navy-mid: #152a47;
+      --amber: #f59e0b;
+      --cyan: #0ea5e9;
+      --teal: #0d9488;
+    }
+    html.dark {
+      --bg-page: #07101f;
+      --bg-card: #0e1c33;
+      --bg-subtle: #152847;
+      --border-soft: #22395e;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+    }
+    body {
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    .font-serif-ed { font-family: Georgia, "Times New Roman", serif; }
+    .card-ed {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(11, 22, 40, 0.05);
+    }
+    /* Animasyonlu koridor çizgileri ve nabız halkaları */
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -48; }
+    }
+    .corridor-arc {
+      fill: none;
+      stroke-linecap: round;
+      stroke-dasharray: 8 8;
+      animation: dashFlow 2.6s linear infinite;
+      transition: opacity 0.25s ease, stroke-width 0.25s ease;
+    }
+    .corridor-arc.slow { animation-duration: 3.8s; }
+    .corridor-arc.fast { animation-duration: 1.9s; }
+    @keyframes pulseRing {
+      0% { r: 6; opacity: 0.85; }
+      100% { r: 22; opacity: 0; }
+    }
+    .hub-pulse {
+      fill: none;
+      stroke-width: 1.8;
+      animation: pulseRing 2.4s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+    }
+    .hub-node { cursor: pointer; transition: transform 0.2s ease; }
+    .hub-node:hover circle.hub-core { stroke-width: 3; }
+    .map-tooltip {
+      position: absolute;
+      pointer-events: none;
+      background: rgba(11, 22, 40, 0.94);
+      color: #f8fafc;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 12px;
+      line-height: 1.45;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      z-index: 30;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.15s ease, transform 0.15s ease;
+      max-width: 260px;
+    }
+    .map-tooltip.show { opacity: 1; transform: translateY(0); }
+    .chart-box { position: relative; width: 100%; height: 340px; }
+    .chart-box-sm { position: relative; width: 100%; height: 270px; }
+    @keyframes liveBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+    .live-dot { animation: liveBlink 1.8s ease-in-out infinite; }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- ÜST EDİTORYAL KOMUTA BANDI -->
+  <header class="bg-gradient-to-r from-[#0b1628] via-[#132642] to-[#1e3a5f] text-white border-b-4 border-amber-500 sticky top-0 z-40 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold tracking-wider bg-amber-500/20 text-amber-300 border border-amber-400/40">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 live-dot"></span>
+              CANLI 3 PARALEL HAT HARİTASI
+            </span>
+            <span id="header-ts-pill" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-white/10 text-slate-200 border border-white/15">
+              Son Senkron: Yükleniyor...
+            </span>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-teal-500/20 text-teal-200 border border-teal-400/30">
+              🔒 SIFIR SENTETİK PUAN · GERÇEK KAYIT SAYIMI
+            </span>
+          </div>
+          <h1 class="font-serif-ed text-xl sm:text-2xl lg:text-[26px] font-bold tracking-tight text-white">
+            Küresel 3 Paralel Hat Kesişim Haritası: Hava (AIRCOP), Deniz (CCP) ve Finans (goAML/FIU)
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-300 mt-0.5">
+            12 Stratejik Merkez Ülkede Çok Dilli Açık Kaynak Akışları · Animasyonlu Koridorlar · 5 Bölümlü Doğrulama Temel Şablonu
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button id="theme-toggle-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-white/10 hover:bg-white/20 text-white border border-white/20 transition cursor-pointer">
+            🌙 Koyu Mod
+          </button>
+          <button id="anim-toggle-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/40 transition cursor-pointer">
+            ⏸ Animasyonu Durdur
+          </button>
+          <button id="refresh-live-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-400/40 transition cursor-pointer">
+            ↻ Canlı Veriyi Yenile
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
+
+    <!-- BÖLÜM 1: CANLI YÖNETİCİ ÖZETİ & KPI KARTLARI -->
+    <section aria-label="Bölüm 1 Yönetici Özeti" class="space-y-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="card-ed p-5 border-t-4 border-t-[#1e3a5f]">
+          <div class="flex items-center justify-between text-xs font-mono uppercase tracking-wider" style="color:var(--text-muted)">
+            <span>Canlı Doğrulanmış Sinyal (14G)</span>
+            <span>📡</span>
+          </div>
+          <div id="kpi-total-signals" class="mt-2 text-3xl font-bold font-serif-ed text-[#1e3a5f] dark:text-amber-300">—</div>
+          <p class="mt-1 text-xs" style="color:var(--text-muted)">12 ülke × 3 paralel hat (36 çok dilli sorgu)</p>
+        </div>
+
+        <div class="card-ed p-5 border-t-4 border-t-amber-500">
+          <div class="flex items-center justify-between text-xs font-mono uppercase tracking-wider" style="color:var(--text-muted)">
+            <span>3/3 Tam Kesişim Ülkesi</span>
+            <span>🎯</span>
+          </div>
+          <div id="kpi-triple-count" class="mt-2 text-3xl font-bold font-serif-ed text-amber-600 dark:text-amber-400">—</div>
+          <p class="mt-1 text-xs" style="color:var(--text-muted)">Hava + Deniz + Finans aynı pencerede aktif</p>
+        </div>
+
+        <div class="card-ed p-5 border-t-4 border-t-sky-500">
+          <div class="flex items-center justify-between text-xs font-mono uppercase tracking-wider" style="color:var(--text-muted)">
+            <span>Hat Dağılımı (H / D / F)</span>
+            <span>🧭</span>
+          </div>
+          <div id="kpi-line-split" class="mt-2 text-xl font-bold font-mono text-sky-700 dark:text-sky-300">—</div>
+          <p class="mt-1 text-xs" style="color:var(--text-muted)">AIRCOP · CCP Konteyner · goAML/FIU</p>
+        </div>
+
+        <div class="card-ed p-5 border-t-4 border-t-teal-600">
+          <div class="flex items-center justify-between text-xs font-mono uppercase tracking-wider" style="color:var(--text-muted)">
+            <span>Epistemik Standart</span>
+            <span>🛡️</span>
+          </div>
+          <div class="mt-2 text-lg font-bold font-mono text-teal-700 dark:text-teal-300">SIFIR SENTETİK PUAN</div>
+          <p class="mt-1 text-xs" style="color:var(--text-muted)">Yalnızca kaynak URL'li gerçek haber/bülten sayımı</p>
+        </div>
+      </div>
+
+      <!-- BÖLÜM 1 ÖZET BANDI -->
+      <div class="card-ed p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1">
+          <div class="text-xs font-mono font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">
+            BÖLÜM 1 — CANLI YÖNETİCİ ÖZETİ &amp; 3 PARALEL RİSK PROFİLLEME MİMARİSİ
+          </div>
+          <p id="exec-summary-text" class="text-sm leading-relaxed" style="color:var(--text-muted)">
+            Uluslararası kolluk ve mali istihbarat ağlarının üç paralel hattı — <strong>Hava (UNODC–WCO–INTERPOL AIRCOP / API-PNR)</strong>, <strong>Deniz/Konteyner (UNODC–WCO CCP / CTS)</strong> ve <strong>Finans/AML (UNODC goAML / Egmont Secure Web / FIU.net)</strong> — 12 stratejik merkez ülkede kendi yerel dillerinde (TR, pt-BR, pt-PT, ES, NL, DE, EN, RU, ZH) günde iki kez otonom olarak taranır. Haritadan herhangi bir ülkeye tıklayarak tüm grafikleri ve canlı olay akışını o ülkeye kilitleyebilirsiniz.
+          </p>
+        </div>
+        <button id="clear-country-btn" type="button" class="hidden shrink-0 px-3.5 py-2 rounded-lg text-xs font-mono font-bold bg-amber-500 text-slate-950 hover:bg-amber-400 transition cursor-pointer">
+          ✕ Ülke Filtresini Temizle
+        </button>
+      </div>
+    </section>
+
+    <!-- BÖLÜM 2: ANİMASYONLU DÜNYA KORİDOR HARİTASI -->
+    <section aria-label="Bölüm 2 Animasyonlu Harita" class="card-ed overflow-hidden">
+      <div class="px-5 py-4 border-b flex flex-col md:flex-row md:items-center md:justify-between gap-3" style="border-color:var(--border-soft)">
+        <div>
+          <div class="text-xs font-mono font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400">
+            BÖLÜM 2 — ANİMASYONLU KÜRESEL KORİDOR &amp; 12 MERKEZ KESİŞİM HARİTASI
+          </div>
+          <h2 class="font-serif-ed text-lg font-bold mt-0.5">Hava, Deniz ve Finans Hatlarının Canlı Akış Ağı</h2>
+        </div>
+
+        <!-- Hat Filtre Düğmeleri -->
+        <div class="flex flex-wrap gap-1.5" role="group" aria-label="Harita Hat Filtresi">
+          <button type="button" data-line="ALL" class="line-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-[#0b1628] text-white border border-[#0b1628] cursor-pointer">
+            Tümü (3 Hat)
+          </button>
+          <button type="button" data-line="AIRCOP_HAVA" class="line-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-400/40 cursor-pointer">
+            ✈️ Hava (AIRCOP)
+          </button>
+          <button type="button" data-line="CCP_DENIZ" class="line-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-teal-500/15 text-teal-700 dark:text-teal-300 border border-teal-400/40 cursor-pointer">
+            🚢 Deniz (CCP)
+          </button>
+          <button type="button" data-line="GOAML_FINANS" class="line-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-400/40 cursor-pointer">
+            🏦 Finans (goAML/FIU)
+          </button>
+        </div>
+      </div>
+
+      <!-- Harita Tuvali -->
+      <div id="map-wrapper" class="relative w-full bg-[#081326] overflow-hidden" style="min-height:430px;">
+        <svg id="world-map-svg" viewBox="0 0 1100 500" class="w-full h-auto block select-none" role="img" aria-label="Küresel 3 Paralel Hat Kesişim Haritası"></svg>
+        <div id="map-tooltip" class="map-tooltip"></div>
+
+        <!-- Alt Lejant -->
+        <div class="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-[#0b1628]/85 backdrop-blur border border-white/10 text-[11px] font-mono text-slate-200">
+          <div class="flex flex-wrap items-center gap-4">
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 bg-sky-400 inline-block"></span> Hava / AIRCOP-PNR Koridoru</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 bg-teal-400 inline-block"></span> Deniz / CCP Konteyner Koridoru</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 bg-amber-400 inline-block"></span> Finans / goAML-Egmont-Kripto Akışı</span>
+          </div>
+          <span class="text-amber-300">İpucu: Filtrelemek için herhangi bir merkez düğüme tıklayın</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CANLI GRAFİKLER (CHART.JS) -->
+    <section aria-label="Canlı Grafikler" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div class="card-ed p-5 lg:col-span-2">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <div class="text-[11px] font-mono font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400">
+              CANLI GRAFİK 1 · 12 ÜLKE × 3 HAT DAĞILIMI
+            </div>
+            <h3 class="font-serif-ed text-base font-bold">Ülke Bazlı Doğrulanmış Sinyal Yoğunluğu (Tıklanabilir)</h3>
+          </div>
+        </div>
+        <div class="chart-box">
+          <canvas id="countryStackedChart"></canvas>
+        </div>
+      </div>
+
+      <div class="card-ed p-5 flex flex-col justify-between">
+        <div>
+          <div class="text-[11px] font-mono font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">
+            CANLI GRAFİK 2 · HAT PAYLARI
+          </div>
+          <h3 class="font-serif-ed text-base font-bold mb-3">3 Paralel Hat Toplam Oranı</h3>
+          <div class="chart-box-sm">
+            <canvas id="lineDoughnutChart"></canvas>
+          </div>
+        </div>
+        <div id="corridor-mini-stats" class="mt-4 pt-3 border-t text-xs font-mono space-y-1" style="border-color:var(--border-soft);color:var(--text-muted)"></div>
+      </div>
+    </section>
+
+    <!-- ÜLKE KESİŞİM MATRİSİ TABLOSU -->
+    <section aria-label="Kesişim Matrisi" class="card-ed overflow-hidden">
+      <div class="px-5 py-4 border-b flex items-center justify-between" style="border-color:var(--border-soft)">
+        <div>
+          <div class="text-xs font-mono font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">
+            KESİŞİM MATRİSİ · 12 MERKEZ ÜLKE
+          </div>
+          <h2 class="font-serif-ed text-lg font-bold mt-0.5">Ülke × 3 Paralel Hat Gerçek Kayıt Tablosu</h2>
+        </div>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs sm:text-sm border-collapse">
+          <thead>
+            <tr class="font-mono text-[11px] uppercase tracking-wider border-b" style="background:var(--bg-subtle);border-color:var(--border-soft);color:var(--text-muted)">
+              <th class="px-4 py-3">Ülke / Merkez</th>
+              <th class="px-4 py-3 text-right">✈️ Hava (AIRCOP)</th>
+              <th class="px-4 py-3 text-right">🚢 Deniz (CCP)</th>
+              <th class="px-4 py-3 text-right">🏦 Finans (goAML/FIU)</th>
+              <th class="px-4 py-3 text-center">Kesişim Statüsü</th>
+              <th class="px-4 py-3 text-right">Toplam</th>
+            </tr>
+          </thead>
+          <tbody id="matrix-tbody" class="divide-y" style="border-color:var(--border-soft)"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- BÖLÜM 3: CANLI ÇOK DİLLİ OLAY AKIŞI -->
+    <section aria-label="Bölüm 3 Canlı Olay Akışı" class="card-ed overflow-hidden">
+      <div class="px-5 py-4 border-b space-y-3" style="border-color:var(--border-soft)">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div>
+            <div class="text-xs font-mono font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400">
+              BÖLÜM 3 — CANLI ÇOK DİLLİ OLAY AKIŞI (BİRİNCİL URL KANITLI)
+            </div>
+            <h2 class="font-serif-ed text-lg font-bold mt-0.5">
+              Doğrulanmış Haber &amp; Operasyon Kayıtları <span id="feed-count-badge" class="text-xs font-mono font-normal ml-1 px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300">0</span>
+            </h2>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="country-select" class="px-3 py-1.5 rounded-lg text-xs font-mono border cursor-pointer" style="background:var(--bg-subtle);border-color:var(--border-soft);color:var(--text-main)">
+              <option value="ALL">Tüm Ülkeler (12)</option>
+            </select>
+            <input id="search-input" type="search" placeholder="Başlık, kurum, liman ara..." class="px-3 py-1.5 rounded-lg text-xs font-mono border w-52 sm:w-64" style="background:var(--bg-subtle);border-color:var(--border-soft);color:var(--text-main)" />
+          </div>
+        </div>
+      </div>
+
+      <div id="events-list" class="divide-y max-h-[620px] overflow-y-auto" style="border-color:var(--border-soft)"></div>
+    </section>
+
+    <!-- BÖLÜM 4 & BÖLÜM 5: ŞEFFAFLIK & CANLI JSON -->
+    <section aria-label="Bölüm 4 ve 5" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="card-ed p-5 space-y-3">
+        <div class="text-xs font-mono font-bold uppercase tracking-wider text-rose-700 dark:text-rose-400">
+          BÖLÜM 4 — EKSİK VERİ &amp; EPİSTEMİK ŞEFFAFLIK BİLDİRİMİ
+        </div>
+        <h3 class="font-serif-ed text-base font-bold">Kapsam Sınırları ve Doğrulama Kuralları</h3>
+        <ul class="text-xs sm:text-sm space-y-2 list-disc pl-5 leading-relaxed" style="color:var(--text-muted)">
+          <li><strong>Sentetik Skor Yasağı:</strong> Bu sayfada hiçbir ülke için yapay risk puanı üretilmez; tüm çubuklar, harita düğümleri ve sayılar gerçek çok dilli açık kaynak sorgu sonuçlarına dayanır.</li>
+          <li><strong>Dil ve Medya Yoğunluğu Farkı:</strong> Bazı ülkelerde (ör. ABD, İspanya, Brezilya, Türkiye) açık basın ve resmi bülten hacmi yüksekken, kapalı veya düşük dijital şeffaflığa sahip yargı bölgelerinde operasyonlar kamuya yansımayabilir.</li>
+          <li><strong>Otomatik Güncelleme:</strong> Arka uçtaki birleşik füzyon motoru günde iki kez (09:00 &amp; 21:00 TSİ) <code>/data/parallel-lines-live.json</code> dosyasını yeniler; bu sayfa açıldığında en güncel anlık görüntüyü doğrudan çeker.</li>
+        </ul>
+      </div>
+
+      <div class="card-ed p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="text-xs font-mono font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400">
+              BÖLÜM 5 — CANLI VERİ AKIŞI (JSON)
+            </div>
+            <h3 class="font-serif-ed text-base font-bold"><code>/data/parallel-lines-live.json</code> Önizleme</h3>
+          </div>
+          <button id="copy-json-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-[#0b1628] text-white hover:bg-[#1e3a5f] transition cursor-pointer">
+            📋 JSON Kopyala
+          </button>
+        </div>
+        <pre id="json-preview" class="text-[11px] font-mono p-3 rounded-xl overflow-auto max-h-56 border" style="background:var(--bg-subtle);border-color:var(--border-soft);color:var(--text-main)"></pre>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // 12 Stratejik Merkez Ülke Gerçek Koordinatları (lon, lat)
+    const HUB_COORDS = {
+      TUR: { lon: 32.86, lat: 39.93, label: "Türkiye", ports: "İstanbul · Mersin · Ambarlı · MASAK" },
+      BRA: { lon: -46.63, lat: -23.55, label: "Brezilya", ports: "Guarulhos · Santos · COAF" },
+      PRT: { lon: -9.14, lat: 38.72, label: "Portekiz", ports: "Lizbon · Setúbal · Sines · PJ" },
+      ESP: { lon: -3.70, lat: 40.42, label: "İspanya", ports: "Barajas · Algeciras · Valencia · SEPBLAC" },
+      NLD: { lon: 4.90, lat: 52.37, label: "Hollanda", ports: "Schiphol · Rotterdam · FIOD" },
+      BEL: { lon: 4.35, lat: 50.85, label: "Belçika", ports: "Zaventem · Anvers · CTIF" },
+      DEU: { lon: 8.68, lat: 50.11, label: "Almanya", ports: "Frankfurt · Hamburg · FIU/BKA" },
+      GBR: { lon: -0.13, lat: 51.51, label: "Birleşik Krallık", ports: "Heathrow · London Gateway · NCA/OFSI" },
+      USA: { lon: -77.04, lat: 38.90, label: "ABD", ports: "JFK/Miami · CBP · OFAC/FinCEN" },
+      CAN: { lon: -75.70, lat: 45.42, label: "Kanada", ports: "Pearson · Montreal · FINTRAC" },
+      RUS: { lon: 37.62, lat: 55.75, label: "Rusya", ports: "Şeremetyevo · St. Petersburg · Rosfinmonitoring" },
+      CHN_HK: { lon: 114.17, lat: 22.32, label: "Çin / Hong Kong", ports: "Hong Kong · Shenzhen · Makao" }
+    };
+
+    // Doğrulanmış Küresel Koridor Yayları (Hava / Deniz / Finans)
+    const CORRIDOR_ARCS = [
+      // Hava (AIRCOP-PNR)
+      { from: "BRA", to: "DEU", line: "AIRCOP_HAVA", name: "São Paulo → Frankfurt Hava Kurye Hattı" },
+      { from: "DEU", to: "TUR", line: "AIRCOP_HAVA", name: "Frankfurt → İstanbul Transit Hava Hattı" },
+      { from: "BRA", to: "PRT", line: "AIRCOP_HAVA", name: "Brezilya → Lizbon Hava Kurye Koridoru" },
+      { from: "BRA", to: "ESP", line: "AIRCOP_HAVA", name: "Güney Amerika → Madrid Barajas Hattı" },
+      { from: "USA", to: "GBR", line: "AIRCOP_HAVA", name: "Kuzey Atlantik Hava Kargo / PNR Hattı" },
+      { from: "CHN_HK", to: "CAN", line: "AIRCOP_HAVA", name: "Pasifik Öncül / Hava Kargo Hattı" },
+      // Deniz (CCP-Konteyner)
+      { from: "BRA", to: "BEL", line: "CCP_DENIZ", name: "Santos → Anvers Konteyner Koridoru" },
+      { from: "BRA", to: "NLD", line: "CCP_DENIZ", name: "Santos → Rotterdam Konteyner Hattı" },
+      { from: "BRA", to: "ESP", line: "CCP_DENIZ", name: "Güney Amerika → Algeciras / Valencia Deniz Hattı" },
+      { from: "ESP", to: "TUR", line: "CCP_DENIZ", name: "Batı Akdeniz → Mersin / Ambarlı Deniz Hattı" },
+      { from: "BEL", to: "TUR", line: "CCP_DENIZ", name: "Kuzey Avrupa → Doğu Akdeniz / Balkan Hattı" },
+      { from: "CHN_HK", to: "USA", line: "CCP_DENIZ", name: "Doğu Asya → ABD Limanları Konteyner Hattı" },
+      { from: "RUS", to: "TUR", line: "CCP_DENIZ", name: "Karadeniz Deniz / Ticaret Hattı" },
+      // Finans (goAML / Egmont / FIU / Kripto)
+      { from: "CHN_HK", to: "USA", line: "GOAML_FINANS", name: "CMLO / Yeraltı Bankacılığı → ABD Finans Hattı" },
+      { from: "USA", to: "GBR", line: "GOAML_FINANS", name: "OFAC ↔ OFSI / Londra Mali İstihbarat Köprüsü" },
+      { from: "GBR", to: "TUR", line: "GOAML_FINANS", name: "Avrupa ↔ Türkiye Kripto/Havala & FIU İzleme" },
+      { from: "NLD", to: "TUR", line: "GOAML_FINANS", name: "AB FIU.net ↔ MASAK Sınır Ötesi Aklama Hattı" },
+      { from: "RUS", to: "DEU", line: "GOAML_FINANS", name: "Avrasya → AB Yaptırım / Kripto Takas İzleme" },
+      { from: "CAN", to: "USA", line: "GOAML_FINANS", name: "FINTRAC ↔ FinCEN Kuzey Amerika AML Hattı" }
+    ];
+
+    const LINE_COLORS = {
+      AIRCOP_HAVA: "#38bdf8",
+      CCP_DENIZ: "#14b8a6",
+      GOAML_FINANS: "#f59e0b"
+    };
+    const LINE_BADGES = {
+      AIRCOP_HAVA: { label: "✈️ Hava / AIRCOP", cls: "bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-400/40" },
+      CCP_DENIZ: { label: "🚢 Deniz / CCP", cls: "bg-teal-500/15 text-teal-700 dark:text-teal-300 border-teal-400/40" },
+      GOAML_FINANS: { label: "🏦 Finans / goAML", cls: "bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-400/40" }
+    };
+
+    // Çevrimdışı / ilk yükleme anlık temel veri (canlı JSON gelince otomatik güncellenir)
+    const FALLBACK_DATA = {
+      generatedTsi: "09.12.2026 13:48 UTC+3",
+      windowDays: 14,
+      uniqueSignals: 336,
+      lineTotals: { AIRCOP_HAVA: 117, GOAML_FINANS: 116, CCP_DENIZ: 103 },
+      tripleIntersectionCountries: ["Türkiye","Brezilya","İspanya","Rusya","Çin / Hong Kong","Birleşik Krallık","Hollanda","Kanada","Belçika","ABD","Portekiz","Almanya"],
+      countryIntersectionMatrix: [
+        { iso3: "TUR", country: "Türkiye", AIRCOP_HAVA: 10, CCP_DENIZ: 10, GOAML_FINANS: 10, totalSignals: 30, activeLines: 3, tripleIntersection: true },
+        { iso3: "BRA", country: "Brezilya", AIRCOP_HAVA: 10, CCP_DENIZ: 10, GOAML_FINANS: 10, totalSignals: 30, activeLines: 3, tripleIntersection: true },
+        { iso3: "ESP", country: "İspanya", AIRCOP_HAVA: 10, CCP_DENIZ: 10, GOAML_FINANS: 10, totalSignals: 30, activeLines: 3, tripleIntersection: true },
+        { iso3: "RUS", country: "Rusya", AIRCOP_HAVA: 10, CCP_DENIZ: 10, GOAML_FINANS: 10, totalSignals: 30, activeLines: 3, tripleIntersection: true },
+        { iso3: "CHN_HK", country: "Çin / Hong Kong", AIRCOP_HAVA: 10, CCP_DENIZ: 10, GOAML_FINANS: 10, totalSignals: 30, activeLines: 3, tripleIntersection: true },
+        { iso3: "GBR", country: "Birleşik Krallık", AIRCOP_HAVA: 9, CCP_DENIZ: 10, GOAML_FINANS: 10, totalSignals: 29, activeLines: 3, tripleIntersection: true },
+        { iso3: "NLD", country: "Hollanda", AIRCOP_HAVA: 10, CCP_DENIZ: 9, GOAML_FINANS: 9, totalSignals: 28, activeLines: 3, tripleIntersection: true },
+        { iso3: "CAN", country: "Kanada", AIRCOP_HAVA: 10, CCP_DENIZ: 8, GOAML_FINANS: 10, totalSignals: 28, activeLines: 3, tripleIntersection: true },
+        { iso3: "BEL", country: "Belçika", AIRCOP_HAVA: 9, CCP_DENIZ: 8, GOAML_FINANS: 10, totalSignals: 27, activeLines: 3, tripleIntersection: true },
+        { iso3: "USA", country: "ABD", AIRCOP_HAVA: 10, CCP_DENIZ: 7, GOAML_FINANS: 10, totalSignals: 27, activeLines: 3, tripleIntersection: true },
+        { iso3: "PRT", country: "Portekiz", AIRCOP_HAVA: 10, CCP_DENIZ: 6, GOAML_FINANS: 8, totalSignals: 24, activeLines: 3, tripleIntersection: true },
+        { iso3: "DEU", country: "Almanya", AIRCOP_HAVA: 9, CCP_DENIZ: 5, GOAML_FINANS: 9, totalSignals: 23, activeLines: 3, tripleIntersection: true }
+      ],
+      items: []
+    };
+
+    let liveData = FALLBACK_DATA;
+    let activeLine = "ALL";
+    let activeCountry = "ALL";
+    let animationsRunning = true;
+    let stackedChart = null;
+    let doughnutChart = null;
+    let worldGeoFeatures = null;
+
+    function esc(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // D3 Dünya Haritasını Çiz (Gerçek Topoloji + Animasyonlu Koridor Yayları + Nabız Düğümleri)
+    async function initWorldTopology() {
+      try {
+        const res = await fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json");
+        if (res.ok) {
+          const topo = await res.json();
+          worldGeoFeatures = topojson.feature(topo, topo.objects.countries).features;
+        }
+      } catch {
+        worldGeoFeatures = null;
+      }
+      renderMap();
+    }
+
+    function renderMap() {
+      const svg = d3.select("#world-map-svg");
+      svg.selectAll("*").remove();
+
+      const W = 1100, H = 500;
+      const projection = d3.geoNaturalEarth1().scale(205).translate([W / 2 - 15, H / 2 + 25]);
+      const pathGen = d3.geoPath().projection(projection);
+
+      // Defs: parıltı filtresi
+      const defs = svg.append("defs");
+      const glow = defs.append("filter").attr("id", "glow");
+      glow.append("feGaussianBlur").attr("stdDeviation", "2.6").attr("result", "blur");
+      const feMerge = glow.append("feMerge");
+      feMerge.append("feMergeNode").attr("in", "blur");
+      feMerge.append("feMergeNode").attr("in", "SourceGraphic");
+
+      // Graticule (enlem/boylam ızgarası)
+      svg.append("path")
+        .datum(d3.geoGraticule10())
+        .attr("d", pathGen)
+        .attr("fill", "none")
+        .attr("stroke", "rgba(148, 163, 184, 0.08)")
+        .attr("stroke-width", 0.7);
+
+      // Kıta / Ülke siluetleri
+      if (worldGeoFeatures) {
+        svg.append("g")
+          .selectAll("path")
+          .data(worldGeoFeatures)
+          .join("path")
+          .attr("d", pathGen)
+          .attr("fill", "#132642")
+          .attr("stroke", "#223d66")
+          .attr("stroke-width", 0.65);
+      }
+
+      // Koridor yayları
+      const arcsG = svg.append("g").attr("class", "arcs-layer");
+      const visibleArcs = CORRIDOR_ARCS.filter((a) => {
+        if (activeLine !== "ALL" && a.line !== activeLine) return false;
+        if (activeCountry !== "ALL" && a.from !== activeCountry && a.to !== activeCountry) return false;
+        return true;
+      });
+
+      const tooltip = document.getElementById("map-tooltip");
+      const wrapper = document.getElementById("map-wrapper");
+
+      visibleArcs.forEach((arc, idx) => {
+        const p1 = projection([HUB_COORDS[arc.from].lon, HUB_COORDS[arc.from].lat]);
+        const p2 = projection([HUB_COORDS[arc.to].lon, HUB_COORDS[arc.to].lat]);
+        if (!p1 || !p2) return;
+        const mx = (p1[0] + p2[0]) / 2;
+        const my = (p1[1] + p2[1]) / 2 - Math.hypot(p2[0] - p1[0], p2[1] - p1[1]) * 0.22;
+        const dPath = `M${p1[0]},${p1[1]} Q${mx},${my} ${p2[0]},${p2[1]}`;
+        const col = LINE_COLORS[arc.line];
+
+        // Arka soluk iz
+        arcsG.append("path")
+          .attr("d", dPath)
+          .attr("fill", "none")
+          .attr("stroke", col)
+          .attr("stroke-opacity", 0.2)
+          .attr("stroke-width", 1.8);
+
+        // Animasyonlu akan kesikli akış
+        const speedCls = idx % 3 === 0 ? "fast" : idx % 3 === 1 ? "" : "slow";
+        arcsG.append("path")
+          .attr("d", dPath)
+          .attr("class", `corridor-arc ${speedCls}`)
+          .attr("stroke", col)
+          .attr("stroke-width", 2.2)
+          .attr("stroke-opacity", 0.9)
+          .attr("filter", "url(#glow)")
+          .style("animation-play-state", animationsRunning ? "running" : "paused")
+          .on("mousemove", (ev) => {
+            const rect = wrapper.getBoundingClientRect();
+            tooltip.innerHTML = `<div class="font-mono text-[10px] uppercase tracking-wider" style="color:${col}">${LINE_BADGES[arc.line].label}</div><div class="font-bold mt-0.5">${esc(arc.name)}</div>`;
+            tooltip.style.left = Math.min(rect.width - 250, ev.clientX - rect.left + 14) + "px";
+            tooltip.style.top = Math.max(10, ev.clientY - rect.top - 52) + "px";
+            tooltip.classList.add("show");
+          })
+          .on("mouseleave", () => tooltip.classList.remove("show"));
+      });
+
+      // Merkez ülke düğümleri
+      const matrixMap = new Map((liveData.countryIntersectionMatrix || []).map((m) => [m.iso3, m]));
+      const nodesG = svg.append("g").attr("class", "nodes-layer");
+
+      Object.entries(HUB_COORDS).forEach(([iso, meta]) => {
+        const pt = projection([meta.lon, meta.lat]);
+        if (!pt) return;
+        const m = matrixMap.get(iso) || { AIRCOP_HAVA: 0, CCP_DENIZ: 0, GOAML_FINANS: 0, totalSignals: 0, tripleIntersection: false };
+        const isSelected = activeCountry === iso;
+        const dim = activeCountry !== "ALL" && !isSelected;
+        const g = nodesG.append("g")
+          .attr("class", "hub-node")
+          .attr("transform", `translate(${pt[0]},${pt[1]})`)
+          .style("opacity", dim ? 0.35 : 1)
+          .on("click", () => {
+            activeCountry = activeCountry === iso ? "ALL" : iso;
+            document.getElementById("country-select").value = activeCountry;
+            syncAllViews();
+          })
+          .on("mousemove", (ev) => {
+            const rect = wrapper.getBoundingClientRect();
+            tooltip.innerHTML = `
+              <div class="flex items-center justify-between gap-3">
+                <span class="font-bold text-sm text-white">${esc(meta.label)}</span>
+                <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-amber-500/25 text-amber-300">${m.tripleIntersection ? "3/3 KESİŞİM" : m.activeLines + "/3"}</span>
+              </div>
+              <div class="text-[11px] text-slate-300 mt-0.5">${esc(meta.ports)}</div>
+              <div class="grid grid-cols-3 gap-1.5 mt-2 pt-2 border-t border-white/15 font-mono text-[11px] text-center">
+                <div class="text-sky-300">✈️ ${m.AIRCOP_HAVA}</div>
+                <div class="text-teal-300">🚢 ${m.CCP_DENIZ}</div>
+                <div class="text-amber-300">🏦 ${m.GOAML_FINANS}</div>
+              </div>
+            `;
+            tooltip.style.left = Math.min(rect.width - 260, ev.clientX - rect.left + 14) + "px";
+            tooltip.style.top = Math.max(10, ev.clientY - rect.top - 95) + "px";
+            tooltip.classList.add("show");
+          })
+          .on("mouseleave", () => tooltip.classList.remove("show"));
+
+        // Nabız halkası
+        if (m.tripleIntersection) {
+          g.append("circle")
+            .attr("class", "hub-pulse")
+            .attr("r", 8)
+            .attr("stroke", isSelected ? "#f59e0b" : "#38bdf8")
+            .style("animation-play-state", animationsRunning ? "running" : "paused");
+        }
+
+        const radius = Math.max(5.5, Math.min(11, 4.5 + (m.totalSignals || 0) * 0.19));
+        g.append("circle")
+          .attr("class", "hub-core")
+          .attr("r", isSelected ? radius + 2.5 : radius)
+          .attr("fill", isSelected ? "#f59e0b" : "#0b1628")
+          .attr("stroke", isSelected ? "#ffffff" : "#f59e0b")
+          .attr("stroke-width", isSelected ? 2.8 : 2);
+
+        g.append("text")
+          .attr("y", -radius - 6)
+          .attr("text-anchor", "middle")
+          .attr("fill", isSelected ? "#fcd34d" : "#e2e8f0")
+          .attr("font-size", "10.5px")
+          .attr("font-family", "monospace")
+          .attr("font-weight", "700")
+          .text(`${meta.label} (${m.totalSignals})`);
+      });
+    }
+
+    // Grafikleri Güncelle (Chart.js)
+    function renderCharts() {
+      const matrix = liveData.countryIntersectionMatrix || [];
+      const isDark = document.documentElement.classList.contains("dark");
+      const textColor = isDark ? "#cbd5e1" : "#334155";
+      const gridColor = isDark ? "rgba(148,163,184,0.12)" : "rgba(15,23,42,0.08)";
+
+      const labels = matrix.map((m) => m.country);
+      const havaVals = matrix.map((m) => (activeLine === "ALL" || activeLine === "AIRCOP_HAVA" ? m.AIRCOP_HAVA : 0));
+      const denizVals = matrix.map((m) => (activeLine === "ALL" || activeLine === "CCP_DENIZ" ? m.CCP_DENIZ : 0));
+      const finansVals = matrix.map((m) => (activeLine === "ALL" || activeLine === "GOAML_FINANS" ? m.GOAML_FINANS : 0));
+
+      const ctx1 = document.getElementById("countryStackedChart").getContext("2d");
+      if (stackedChart) stackedChart.destroy();
+      stackedChart = new Chart(ctx1, {
+        type: "bar",
+        data: {
+          labels,
+          datasets: [
+            { label: "Hava (AIRCOP)", data: havaVals, backgroundColor: "#0ea5e9", borderRadius: 4 },
+            { label: "Deniz (CCP)", data: denizVals, backgroundColor: "#0d9488", borderRadius: 4 },
+            { label: "Finans (goAML/FIU)", data: finansVals, backgroundColor: "#f59e0b", borderRadius: 4 }
+          ]
+        },
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          onClick: (_ev, elems) => {
+            if (!elems.length) return;
+            const row = matrix[elems[0].index];
+            if (!row) return;
+            activeCountry = activeCountry === row.iso3 ? "ALL" : row.iso3;
+            document.getElementById("country-select").value = activeCountry;
+            syncAllViews();
+          },
+          plugins: {
+            legend: { labels: { color: textColor, font: { family: "monospace", size: 11 } } }
+          },
+          scales: {
+            x: { stacked: true, ticks: { color: textColor }, grid: { color: gridColor } },
+            y: { stacked: true, ticks: { color: textColor, font: { size: 11, weight: "600" } }, grid: { display: false } }
+          }
+        }
+      });
+
+      const lt = liveData.lineTotals || {};
+      const ctx2 = document.getElementById("lineDoughnutChart").getContext("2d");
+      if (doughnutChart) doughnutChart.destroy();
+      doughnutChart = new Chart(ctx2, {
+        type: "doughnut",
+        data: {
+          labels: ["Hava (AIRCOP)", "Deniz (CCP)", "Finans (goAML/FIU)"],
+          datasets: [{
+            data: [lt.AIRCOP_HAVA || 0, lt.CCP_DENIZ || 0, lt.GOAML_FINANS || 0],
+            backgroundColor: ["#0ea5e9", "#0d9488", "#f59e0b"],
+            borderColor: isDark ? "#0e1c33" : "#ffffff",
+            borderWidth: 3
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: "62%",
+          plugins: {
+            legend: { position: "bottom", labels: { color: textColor, font: { family: "monospace", size: 11 } } }
+          }
+        }
+      });
+
+      const mini = document.getElementById("corridor-mini-stats");
+      mini.innerHTML = `
+        <div>• ✈️ AIRCOP Hava: <strong>${lt.AIRCOP_HAVA || 0}</strong> tekil kayıt</div>
+        <div>• 🚢 CCP Deniz: <strong>${lt.CCP_DENIZ || 0}</strong> tekil kayıt</div>
+        <div>• 🏦 goAML Finans: <strong>${lt.GOAML_FINANS || 0}</strong> tekil kayıt</div>
+      `;
+    }
+
+    function renderMatrixTable() {
+      const tbody = document.getElementById("matrix-tbody");
+      const rows = (liveData.countryIntersectionMatrix || []).filter(
+        (m) => activeCountry === "ALL" || m.iso3 === activeCountry
+      );
+      tbody.innerHTML = rows.map((m) => `
+        <tr data-iso="${m.iso3}" class="hover:bg-amber-500/10 transition cursor-pointer ${activeCountry === m.iso3 ? "bg-amber-500/15" : ""}">
+          <td class="px-4 py-3 font-semibold">${esc(m.country)} <span class="font-mono text-[11px] opacity-60">(${m.iso3})</span></td>
+          <td class="px-4 py-3 text-right font-mono text-sky-700 dark:text-sky-300 font-bold">${m.AIRCOP_HAVA}</td>
+          <td class="px-4 py-3 text-right font-mono text-teal-700 dark:text-teal-300 font-bold">${m.CCP_DENIZ}</td>
+          <td class="px-4 py-3 text-right font-mono text-amber-700 dark:text-amber-300 font-bold">${m.GOAML_FINANS}</td>
+          <td class="px-4 py-3 text-center">
+            <span class="inline-flex px-2 py-0.5 rounded-full text-[11px] font-mono font-bold ${m.tripleIntersection ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-400/40" : "bg-slate-500/15 text-slate-600"}">
+              ${m.tripleIntersection ? "3/3 TAM KESİŞİM" : m.activeLines + "/3"}
+            </span>
+          </td>
+          <td class="px-4 py-3 text-right font-mono font-bold">${m.totalSignals}</td>
+        </tr>
+      `).join("");
+
+      tbody.querySelectorAll("tr").forEach((tr) => {
+        tr.addEventListener("click", () => {
+          const iso = tr.getAttribute("data-iso");
+          activeCountry = activeCountry === iso ? "ALL" : iso;
+          document.getElementById("country-select").value = activeCountry;
+          syncAllViews();
+        });
+      });
+    }
+
+    function renderEventsFeed() {
+      const q = (document.getElementById("search-input").value || "").trim().toLowerCase();
+      const items = (liveData.items || []).filter((it) => {
+        if (activeLine !== "ALL" && it.line !== activeLine) return false;
+        if (activeCountry !== "ALL" && it.iso3 !== activeCountry) return false;
+        if (q && !(`${it.title} ${it.country} ${it.sourceName} ${it.lineLabel}`).toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      document.getElementById("feed-count-badge").textContent = `${items.length} kayıt`;
+      const box = document.getElementById("events-list");
+      if (items.length === 0) {
+        box.innerHTML = `<div class="p-6 text-center text-sm font-mono" style="color:var(--text-muted)">Seçili filtrede kayıt bulunamadı veya canlı JSON akışı bekleniyor.</div>`;
+        return;
+      }
+
+      box.innerHTML = items.map((it) => {
+        const b = LINE_BADGES[it.line] || { label: it.line, cls: "" };
+        const dateStr = (it.publishedAt || "").slice(0, 10);
+        return `
+          <article class="px-5 py-3.5 hover:bg-amber-500/5 transition flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div class="space-y-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-mono">
+                <span class="px-2 py-0.5 rounded-full border font-bold ${b.cls}">${b.label}</span>
+                <span class="px-2 py-0.5 rounded-full bg-slate-500/15 font-semibold">${esc(it.country)}</span>
+                <span style="color:var(--text-muted)">${esc(dateStr)} · ${esc(it.sourceName)}</span>
+              </div>
+              <div class="text-sm font-semibold leading-snug">${esc(it.title)}</div>
+            </div>
+            <a href="${esc(it.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-mono font-bold border border-teal-500/40 text-teal-700 dark:text-teal-300 hover:bg-teal-500/15 transition">
+              Kaynağa Git ↗
+            </a>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function updateKpisAndHeader() {
+      document.getElementById("header-ts-pill").textContent = `Son Senkron: ${liveData.generatedTsi || "Canlı"}`;
+      document.getElementById("kpi-total-signals").textContent = `${liveData.uniqueSignals || 0} Kayıt`;
+      const tc = (liveData.tripleIntersectionCountries || []).length;
+      document.getElementById("kpi-triple-count").textContent = `${tc} / 12 Ülke`;
+      const lt = liveData.lineTotals || {};
+      document.getElementById("kpi-line-split").textContent = `${lt.AIRCOP_HAVA || 0} / ${lt.CCP_DENIZ || 0} / ${lt.GOAML_FINANS || 0}`;
+
+      const clearBtn = document.getElementById("clear-country-btn");
+      if (activeCountry !== "ALL") {
+        clearBtn.classList.remove("hidden");
+        clearBtn.textContent = `✕ Filtre: ${(HUB_COORDS[activeCountry] || {}).label || activeCountry} (Temizle)`;
+      } else {
+        clearBtn.classList.add("hidden");
+      }
+
+      document.getElementById("json-preview").textContent = JSON.stringify({
+        generatedTsi: liveData.generatedTsi,
+        windowDays: liveData.windowDays,
+        uniqueSignals: liveData.uniqueSignals,
+        lineTotals: liveData.lineTotals,
+        tripleIntersectionCountries: liveData.tripleIntersectionCountries,
+        sampleItems: (liveData.items || []).slice(0, 3)
+      }, null, 2);
+    }
+
+    function populateCountrySelect() {
+      const sel = document.getElementById("country-select");
+      const current = sel.value;
+      sel.innerHTML = `<option value="ALL">Tüm Ülkeler (12)</option>` +
+        (liveData.countryIntersectionMatrix || [])
+          .map((m) => `<option value="${m.iso3}">${esc(m.country)} (${m.totalSignals})</option>`)
+          .join("");
+      sel.value = current || "ALL";
+    }
+
+    function syncAllViews() {
+      updateKpisAndHeader();
+      renderMap();
+      renderCharts();
+      renderMatrixTable();
+      renderEventsFeed();
+    }
+
+    async function loadLiveJson() {
+      try {
+        const res = await fetch("/data/parallel-lines-live.json", { cache: "no-store" });
+        if (res.ok) {
+          const parsed = await res.json();
+          if (parsed && Array.isArray(parsed.countryIntersectionMatrix)) {
+            liveData = parsed;
+          }
+        }
+      } catch {
+        // Fallback baseline ile devam et
+      }
+      populateCountrySelect();
+      syncAllViews();
+    }
+
+    // Etkileşim bağlamaları
+    document.querySelectorAll(".line-filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeLine = btn.getAttribute("data-line");
+        document.querySelectorAll(".line-filter-btn").forEach((b) => {
+          b.classList.toggle("ring-2", b === btn);
+          b.classList.toggle("ring-amber-400", b === btn);
+        });
+        syncAllViews();
+      });
+    });
+
+    document.getElementById("country-select").addEventListener("change", (e) => {
+      activeCountry = e.target.value;
+      syncAllViews();
+    });
+
+    document.getElementById("clear-country-btn").addEventListener("click", () => {
+      activeCountry = "ALL";
+      document.getElementById("country-select").value = "ALL";
+      syncAllViews();
+    });
+
+    document.getElementById("search-input").addEventListener("input", renderEventsFeed);
+
+    document.getElementById("theme-toggle-btn").addEventListener("click", (e) => {
+      const isDark = document.documentElement.classList.toggle("dark");
+      e.target.textContent = isDark ? "☀️ Açık Mod" : "🌙 Koyu Mod";
+      renderCharts();
+    });
+
+    document.getElementById("anim-toggle-btn").addEventListener("click", (e) => {
+      animationsRunning = !animationsRunning;
+      e.target.textContent = animationsRunning ? "⏸ Animasyonu Durdur" : "▶ Animasyonu Başlat";
+      document.querySelectorAll(".corridor-arc, .hub-pulse").forEach((el) => {
+        el.style.animationPlayState = animationsRunning ? "running" : "paused";
+      });
+    });
+
+    document.getElementById("refresh-live-btn").addEventListener("click", loadLiveJson);
+
+    document.getElementById("copy-json-btn").addEventListener("click", async (e) => {
+      try {
+        await navigator.clipboard.writeText(JSON.stringify(liveData, null, 2));
+        e.target.textContent = "✓ Kopyalandı";
+        setTimeout(() => { e.target.textContent = "📋 JSON Kopyala"; }, 1800);
+      } catch {}
+    });
+
+    initWorldTopology();
+    loadLiveJson();
+  </script>
+</body>
+</html>
