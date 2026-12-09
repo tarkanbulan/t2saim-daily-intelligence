@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2005–2026 Küresel Tarihsel Kırılma, Varlık Barışı ve Net Hata Noksan Atlası</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: "class" };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+  <style>
+    :root {
+      --bg-page: #faf9f6;
+      --bg-card: #ffffff;
+      --bg-subtle: #f3f1eb;
+      --border-soft: #d6d1c4;
+      --text-main: #0f172a;
+      --text-muted: #334155;
+    }
+    html.dark {
+      --bg-page: #07101f;
+      --bg-card: #0e1c33;
+      --bg-subtle: #152847;
+      --border-soft: #22395e;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+    }
+    body {
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    .font-serif-ed { font-family: Georgia, "Times New Roman", serif; }
+    .card-ed {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(11, 22, 40, 0.06);
+    }
+    .map-label-outline {
+      paint-order: stroke fill;
+      stroke: #000000;
+      stroke-width: 4px;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+      fill: #ffffff;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+    .map-tooltip {
+      position: absolute;
+      pointer-events: none;
+      background: rgba(5, 12, 24, 0.96);
+      color: #f8fafc;
+      border: 2px solid #f59e0b;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 12px;
+      line-height: 1.45;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      z-index: 30;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.15s ease, transform 0.15s ease;
+      max-width: 280px;
+    }
+    .map-tooltip.show { opacity: 1; transform: translateY(0); }
+    .chart-box { position: relative; width: 100%; height: 340px; }
+    .chart-box-tall { position: relative; width: 100%; height: 470px; }
+    input[type="range"].time-slider {
+      accent-color: #f59e0b;
+      height: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- ÜST KOMUTA BANDI -->
+  <header class="bg-gradient-to-r from-[#0b1628] via-[#132642] to-[#1e3a5f] text-white border-b-4 border-amber-500 sticky top-0 z-40 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-[#b45309] text-white border border-black">
+              ⏳ 22 YILLIK TARİHSEL KIRILMA ATLASI (2005–2026)
+            </span>
+            <span id="header-meta-pill" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-white/10 text-slate-100 border border-white/20">
+              18,349 Olay · 23 Ülke · World Bank BN.KAC.EOMS.CD
+            </span>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-[#065f46] text-white border border-black">
+              🔒 SIFIR SENTETİK PUAN · RESMÎ ÖDEMELER DENGESİ VERİSİ
+            </span>
+          </div>
+          <h1 class="font-serif-ed text-xl sm:text-2xl lg:text-[26px] font-bold tracking-tight text-white">
+            2005–2026 Küresel Tarihsel Kırılma, Varlık Barışı ve Net Hata Noksan Atlası
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-200 mt-0.5">
+            23 Ülke World Bank Net Hata Noksan (BoP) Zaman Serisi · TBMM Resmî Varlık Barışı Kanunları · 22 Yıllık Çok Dilli Açık Kaynak Arşivi
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button id="theme-toggle-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-white/15 hover:bg-white/25 text-white border border-black transition cursor-pointer">
+            🌙 Koyu Mod
+          </button>
+          <button id="copy-json-top-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-[#b45309] hover:bg-[#d97706] text-white border border-black transition cursor-pointer">
+            📋 JSON Verisini Kopyala
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
+
+    <!-- BÖLÜM 1: KPI KARTLARI -->
+    <section aria-label="Bölüm 1 Temel Göstergeler" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="card-ed p-5 border-t-4 border-t-[#0b1628]">
+        <div class="text-xs font-mono font-bold uppercase tracking-wider" style="color:var(--text-muted)">22 Yıllık Çok Dilli Arşiv</div>
+        <div id="kpi-events" class="mt-2 text-3xl font-bold font-serif-ed text-[#0b1628] dark:text-white">18,349 Olay</div>
+        <p class="mt-1 text-xs" style="color:var(--text-muted)">2005–2026 · 23 ülke · 810 tarama dilimi</p>
+      </div>
+
+      <div class="card-ed p-5 border-t-4 border-t-[#065f46]">
+        <div class="text-xs font-mono font-bold uppercase tracking-wider" style="color:var(--text-muted)">En Büyük Kümülatif Artı NHN</div>
+        <div class="mt-2 text-2xl font-bold font-mono text-[#065f46] dark:text-emerald-300">+$217,62 Mr</div>
+        <p class="mt-1 text-xs" style="color:var(--text-muted)">İsviçre (2005–2025) · Japonya +$112,64 Mr</p>
+      </div>
+
+      <div class="card-ed p-5 border-t-4 border-t-[#991b1b]">
+        <div class="text-xs font-mono font-bold uppercase tracking-wider" style="color:var(--text-muted)">En Büyük Kümülatif Eksi NHN</div>
+        <div class="mt-2 text-2xl font-bold font-mono text-[#991b1b] dark:text-rose-300">-$279,96 Mr</div>
+        <p class="mt-1 text-xs" style="color:var(--text-muted)">ABD (2005–2025) · Almanya -$174,88 Mr</p>
+      </div>
+
+      <div class="card-ed p-5 border-t-4 border-t-[#b45309]">
+        <div class="text-xs font-mono font-bold uppercase tracking-wider" style="color:var(--text-muted)">TR Varlık Barışı Zirvesi (2022)</div>
+        <div class="mt-2 text-2xl font-bold font-mono text-[#b45309] dark:text-amber-300">+$23,29 Mr</div>
+        <p class="mt-1 text-xs" style="color:var(--text-muted)">7417 Sayılı Kanun · Kripto balina +%85</p>
+      </div>
+    </section>
+
+    <!-- BÖLÜM 2: ZAMAN KAYDIRICILI (TIME-SLIDER) DÜNYA HARİTASI -->
+    <section aria-label="Bölüm 2 Zaman Kaydırıcılı Dünya Haritası" class="card-ed overflow-hidden">
+      <div class="px-5 py-4 border-b space-y-3" style="border-color:var(--border-soft)">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div>
+            <div class="text-xs font-mono font-bold uppercase tracking-wider text-[#991b1b] dark:text-amber-400">
+              BÖLÜM 2 — ZAMAN KAYDIRICILI (2005 → 2025) KÜRESEL NET HATA NOKSAN HARİTASI
+            </div>
+            <h2 class="font-serif-ed text-lg font-bold mt-0.5">
+              Seçili Yıl: <span id="active-year-label" class="font-mono text-[#0c4a6e] dark:text-amber-300 text-xl">2022</span>
+              <span id="active-law-pill" class="ml-2 inline-flex px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-[#b45309] text-white border border-black">7417 Sayılı Varlık Barışı</span>
+            </h2>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button id="play-timeline-btn" type="button" class="px-3.5 py-2 rounded-lg text-xs font-mono font-bold bg-[#065f46] hover:bg-[#047857] text-white border border-black transition cursor-pointer">
+              ▶ Zaman Akışını Oynat
+            </button>
+            <button id="mode-cum-btn" type="button" class="px-3 py-2 rounded-lg text-xs font-mono font-bold bg-[#0b1628] hover:bg-[#1e3a5f] text-white border border-black transition cursor-pointer">
+              Σ 2005–2025 Kümülatif
+            </button>
+          </div>
+        </div>
+
+        <!-- Time Slider -->
+        <div class="flex items-center gap-4 pt-1">
+          <span class="font-mono text-xs font-bold">2005</span>
+          <input id="year-slider" type="range" min="2005" max="2025" value="2022" step="1" class="time-slider flex-1" />
+          <span class="font-mono text-xs font-bold">2025</span>
+        </div>
+
+        <!-- Seçili Yıl Anlık Telemetri Şeridi -->
+        <div id="year-telemetry-strip" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-mono pt-1"></div>
+      </div>
+
+      <!-- Harita Tuvali -->
+      <div id="map-wrapper" class="relative w-full bg-[#040a14] overflow-hidden" style="min-height:470px;">
+        <svg id="world-map-svg" viewBox="0 0 1100 510" class="w-full h-auto block select-none cursor-grab active:cursor-grabbing"></svg>
+        <div id="map-tooltip" class="map-tooltip"></div>
+
+        <!-- Yakınlaştırma & Bölge Odakları -->
+        <div class="absolute top-3 right-3 flex flex-col gap-1.5 z-20">
+          <div class="flex items-center gap-1 bg-[#0b1628]/95 border border-black rounded-xl p-1 shadow-lg">
+            <button id="zoom-in-btn" type="button" class="w-8 h-8 rounded-lg bg-[#1e3a5f] hover:bg-amber-500 hover:text-black text-white font-mono font-bold text-base border border-black cursor-pointer">+</button>
+            <button id="zoom-out-btn" type="button" class="w-8 h-8 rounded-lg bg-[#1e3a5f] hover:bg-amber-500 hover:text-black text-white font-mono font-bold text-base border border-black cursor-pointer">−</button>
+            <button id="zoom-reset-btn" type="button" class="px-2.5 h-8 rounded-lg bg-[#1e3a5f] hover:bg-amber-500 hover:text-black text-white font-mono font-bold text-xs border border-black cursor-pointer">↺</button>
+          </div>
+          <div class="flex flex-wrap justify-end gap-1 bg-[#0b1628]/90 border border-black rounded-xl p-1 shadow-lg text-[10px] font-mono">
+            <button type="button" data-region="WORLD" class="region-zoom-btn px-2 py-1 rounded bg-slate-800 hover:bg-amber-500 hover:text-black text-white font-bold border border-black cursor-pointer">🌍 Dünya</button>
+            <button type="button" data-region="EU_TR" class="region-zoom-btn px-2 py-1 rounded bg-slate-800 hover:bg-amber-500 hover:text-black text-white font-bold border border-black cursor-pointer">🇪🇺 Avrupa–TR</button>
+            <button type="button" data-region="ASIA" class="region-zoom-btn px-2 py-1 rounded bg-slate-800 hover:bg-amber-500 hover:text-black text-white font-bold border border-black cursor-pointer">🌏 Asya–Pasifik</button>
+          </div>
+        </div>
+
+        <!-- Alt Lejant -->
+        <div class="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-[#050c18]/95 border-2 border-black text-[11px] font-mono text-white">
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#065f46] border border-black font-bold">● Artı (+) Net Hata Noksan (Kayıt Dışı Giriş)</span>
+            <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#991b1b] border border-black font-bold">● Eksi (−) Net Hata Noksan (Kayıt Dışı Çıkış)</span>
+          </div>
+          <span class="text-amber-300 font-bold">Daire Boyutu = |Milyar $| · Tekerlek: Yakınlaş</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- BÖLÜM 3: TÜRKİYE VARLIK BARIŞI × NET HATA NOKSAN GRAFİĞİ -->
+    <section aria-label="Bölüm 3 Türkiye Varlık Barışı ve NHN" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="card-ed p-5">
+        <div class="text-xs font-mono font-bold uppercase tracking-wider text-[#991b1b] dark:text-amber-400">
+          BÖLÜM 3A — TÜRKİYE VARLIK BARIŞI × WORLD BANK NET HATA NOKSAN (2005–2025)
+        </div>
+        <h3 class="font-serif-ed text-base font-bold mt-0.5 mb-3">
+          Resmî Varlık Barışı Yılları (Amber) vs. Diğer Yıllar (Milyar US$)
+        </h3>
+        <div class="chart-box">
+          <canvas id="trNeoAmnestyChart"></canvas>
+        </div>
+      </div>
+
+      <div class="card-ed p-5">
+        <div class="text-xs font-mono font-bold uppercase tracking-wider text-[#0c4a6e] dark:text-sky-300">
+          BÖLÜM 3B — 22 YILLIK ARŞİV &amp; KRİPTO BALİNA KIRILMASI (2005–2026)
+        </div>
+        <h3 class="font-serif-ed text-base font-bold mt-0.5 mb-3">
+          18,349 Çok Dilli Olay: Narkotrafik/AML, Vergi Affı &amp; Kripto Balina
+        </h3>
+        <div class="chart-box">
+          <canvas id="globalArchiveChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- KÜMÜLATİF 23 ÜLKE NHN KUTUPLAŞMASI -->
+    <section aria-label="23 Ülke Kümülatif NHN" class="card-ed p-5">
+      <div class="text-xs font-mono font-bold uppercase tracking-wider text-[#065f46] dark:text-emerald-300">
+        23 ÜLKE KÜMÜLATİF NET HATA NOKSAN KUTUPLAŞMASI (2005–2025 · WORLD BANK BN.KAC.EOMS.CD)
+      </div>
+      <h3 class="font-serif-ed text-lg font-bold mt-0.5 mb-3">
+        Kayıt Dışı Net Giriş (Yeşil) vs. Kayıt Dışı Net Çıkış (Kırmızı) — Milyar US$
+      </h3>
+      <div class="chart-box-tall">
+        <canvas id="cumNeoChart"></canvas>
+      </div>
+    </section>
+
+    <!-- 23 ÜLKE DOĞRULANMIŞ TABLO -->
+    <section aria-label="23 Ülke Veri Tablosu" class="card-ed overflow-hidden">
+      <div class="px-5 py-4 border-b" style="border-color:var(--border-soft)">
+        <div class="text-xs font-mono font-bold uppercase tracking-wider text-[#0b1628] dark:text-amber-300">
+          23 ÜLKE KARŞILAŞTIRMALI TARİHSEL VERİ TABLOSU (WORLD BANK + 22Y ARŞİV)
+        </div>
+        <h2 class="font-serif-ed text-lg font-bold mt-0.5">Doğrulanmış Net Hata Noksan ve Çok Dilli Arşiv Sayımları</h2>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs sm:text-sm border-collapse">
+          <thead>
+            <tr class="font-mono text-[11px] uppercase tracking-wider border-b" style="background:var(--bg-subtle);border-color:var(--border-soft);color:var(--text-muted)">
+              <th class="px-4 py-3">Ülke</th>
+              <th class="px-4 py-3 text-right">22Y Arşiv Olayı</th>
+              <th class="px-4 py-3 text-right">Son Yıl NHN (Mr $)</th>
+              <th class="px-4 py-3 text-right">2005–2025 Kümülatif NHN (Mr $)</th>
+              <th class="px-4 py-3 text-center">Yön</th>
+            </tr>
+          </thead>
+          <tbody id="countries-tbody" class="divide-y" style="border-color:var(--border-soft)"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- FİZİKSEL YAKALAMA (~%61) vs. SİRKÜLASYONDAKİ PARA (~%0,2-%1,1) ASİMETRİSİ & RESMÎ GÜMRÜK YAKALAMA PANELİ -->
+    <section aria-label="Fiziksel vs Finansal Müsadere Asimetrisi" class="card-ed p-5 space-y-5 border-l-4 border-l-[#991b1b]">
+      <div>
+        <div class="text-xs font-mono font-bold uppercase tracking-wider text-[#991b1b] dark:text-rose-400">
+          KRİTİK BULGU — YAKALANAN MİKTAR, SİRKÜLASYONDAKİ PARANIN YÜZDE KAÇI? (UNODC · EUROPOL · FATF)
+        </div>
+        <h2 class="font-serif-ed text-lg sm:text-xl font-bold mt-1">
+          Fiziksel Malda ~%61 Yakalama, Sirkülasyondaki Parada Yalnızca ~%0,2 – %1,1 Müsadere Asimetrisi
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="p-4 rounded-xl border-2 border-black bg-[#065f46] text-white">
+          <div class="text-[11px] font-mono font-bold uppercase opacity-90">Fiziksel Kokain Yakalama / Üretim (UNODC WDR 2025)</div>
+          <div class="text-3xl font-mono font-extrabold mt-1">≈ %61</div>
+          <p class="text-xs mt-1.5 leading-relaxed">2023 küresel üretim <strong>3.708 ton</strong>, küresel yakalama <strong>2.275 ton</strong>. (<a href="https://www.unodc.org/documents/data-and-analysis/WDR_2025/Press_release_WDR_2025_English.pdf" target="_blank" rel="noopener" class="underline font-bold">UNODC WDR 2025 PDF ↗</a>)</p>
+        </div>
+
+        <div class="p-4 rounded-xl border-2 border-black bg-[#991b1b] text-white">
+          <div class="text-[11px] font-mono font-bold uppercase opacity-90">Küresel Kara Para El Koyma Oranı (UNODC / FATF)</div>
+          <div class="text-3xl font-mono font-extrabold mt-1">&lt; %1 (≈ %0,2)</div>
+          <p class="text-xs mt-1.5 leading-relaxed">Küresel GSYH'nin <strong>%2–%5</strong>'i aklanırken, sirkülasyondaki her 500 doların yalnızca ~1 doları dondurulabiliyor. (<a href="https://www.unodc.org/unodc/en/frontpage/2011/October/illicit-money_-how-much-is-out-there.html" target="_blank" rel="noopener" class="underline font-bold">UNODC Kaynak ↗</a>)</p>
+        </div>
+
+        <div class="p-4 rounded-xl border-2 border-black bg-[#0b1628] text-white">
+          <div class="text-[11px] font-mono font-bold uppercase opacity-90">AB Nihai Müsadere Oranı (Europol)</div>
+          <div class="text-3xl font-mono font-extrabold mt-1">%1,1 (%2,2 Dondurma)</div>
+          <p class="text-xs mt-1.5 leading-relaxed">Yıllık ~110 Mr € yasa dışı pazarda ~2,4 Mr € geçici dondurma, <strong>~1,2 Mr €</strong> nihai müsadere. (<a href="https://www.europol.europa.eu/media-press/newsroom/news/does-crime-still-pay" target="_blank" rel="noopener" class="underline font-bold">Europol Raporu ↗</a>)</p>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs border-collapse">
+          <thead>
+            <tr class="font-mono text-[11px] uppercase border-b" style="background:var(--bg-subtle);border-color:var(--border-soft);color:var(--text-muted)">
+              <th class="px-3 py-2">Ülke</th>
+              <th class="px-3 py-2">Resmî Kurum</th>
+              <th class="px-3 py-2">Doğrulanmış Yıllık / Operasyonel Yakalama Tonajı</th>
+              <th class="px-3 py-2">Birincil Kaynak</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y" style="border-color:var(--border-soft)">
+            <tr><td class="px-3 py-2 font-bold">Norveç (NOR)</td><td class="px-3 py-2 font-mono">Tolletaten</td><td class="px-3 py-2">2022: 42,9 kg → <strong>2023: 2,33 ton kokain (54× rekor)</strong> → 2024: 171 kg kokain, 228 kg amfetamin</td><td class="px-3 py-2"><a href="https://www.toll.no/no/om-oss/statistikk/beslagsstatistikk-for-2023" target="_blank" rel="noopener" class="underline font-mono font-bold text-[#0c4a6e] dark:text-sky-300">toll.no ↗</a></td></tr>
+            <tr><td class="px-3 py-2 font-bold">Japonya (JPN)</td><td class="px-3 py-2 font-mono">Japan Customs / MOF</td><td class="px-3 py-2">2020: ~1.906 kg (800 kg meth, 818 kg kokain) → <strong>2023: ~2.406 kg (1.978 kg meth · 2,5× artış)</strong></td><td class="px-3 py-2"><a href="https://www.mof.go.jp/policy/customs_tariff/trade/safe_society/mitsuyu/cy2023/index.htm" target="_blank" rel="noopener" class="underline font-mono font-bold text-[#0c4a6e] dark:text-sky-300">mof.go.jp ↗</a></td></tr>
+            <tr><td class="px-3 py-2 font-bold">Avustralya (AUS)</td><td class="px-3 py-2 font-mono">ACIC / AFP / ABF</td><td class="px-3 py-2">2020–21: 41,4 ton ulusal · 2022–23: 30 ton (11t meth, 5,6t kokain) · <strong>2023–24: 33,7 ton</strong></td><td class="px-3 py-2"><a href="https://www.acic.gov.au/sites/default/files/2023-10/illicit_drug_data_report_2020-21_forweb.pdf" target="_blank" rel="noopener" class="underline font-mono font-bold text-[#0c4a6e] dark:text-sky-300">acic.gov.au ↗</a></td></tr>
+            <tr><td class="px-3 py-2 font-bold">Polonya (POL)</td><td class="px-3 py-2 font-mono">CBŚP / EUDA</td><td class="px-3 py-2">2023: 29 ton → 2024: 30 ton → 2025: 44 ton → <strong>2026 İlk Yarı: 84 ton</strong></td><td class="px-3 py-2"><a href="https://www.euda.europa.eu/data/stats2024/methods/szr_en" target="_blank" rel="noopener" class="underline font-mono font-bold text-[#0c4a6e] dark:text-sky-300">euda.europa.eu ↗</a></td></tr>
+            <tr><td class="px-3 py-2 font-bold">Yunanistan (GRC)</td><td class="px-3 py-2 font-mono">EUDA / SODN</td><td class="px-3 py-2">2020: 1,7 ton kokain (25 yılın rekoru); 2023 Selanik 585 kg, 2024 Pire 210,3 kg kokain</td><td class="px-3 py-2"><a href="https://www.euda.europa.eu/data/source-data/edr/2026/complete_en" target="_blank" rel="noopener" class="underline font-mono font-bold text-[#0c4a6e] dark:text-sky-300">euda.europa.eu ↗</a></td></tr>
+            <tr><td class="px-3 py-2 font-bold">Mısır (EGY)</td><td class="px-3 py-2 font-mono">INCB / İçişleri Bak.</td><td class="px-3 py-2">2022 Port Said: 8,22 ton haşiş + 8M+ Captagon; yıllık 368 ton kanabis, 49+ ton reçine</td><td class="px-3 py-2 font-mono">INCB 2023 Raporu</td></tr>
+            <tr><td class="px-3 py-2 font-bold">Singapur (SGP)</td><td class="px-3 py-2 font-mono">CNB (cnb.gov.sg)</td><td class="px-3 py-2">2020–2024 Resmî PDF: 2024: 69,6 kg eroin, 39,5 kg meth/ice, 101,0 kg kanabis (2022 zirve: 133,4 kg kanabis)</td><td class="px-3 py-2"><a href="https://www.cnb.gov.sg/mediaroom/news" target="_blank" rel="noopener" class="underline font-mono font-bold text-[#0c4a6e] dark:text-sky-300">cnb.gov.sg ↗</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- BÖLÜM 4 & BÖLÜM 5: EPİSTEMİK ŞEFFAFLIK & CANLI JSON -->
+    <section aria-label="Bölüm 4 ve 5" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="card-ed p-5 space-y-3">
+        <div class="text-xs font-mono font-bold uppercase tracking-wider text-[#991b1b] dark:text-rose-400">
+          BÖLÜM 4 — EPİSTEMİK ŞEFFAFLIK &amp; YÖNTEM SINIRLARI
+        </div>
+        <h3 class="font-serif-ed text-base font-bold">Dijital Arşiv Enflasyonu ve Nedensellik Uyarısı</h3>
+        <ul class="text-xs sm:text-sm space-y-2 list-disc pl-5 leading-relaxed" style="color:var(--text-muted)">
+          <li><strong>Net Hata Noksan (NHN / `BN.KAC.EOMS.CD`) Nedir?</strong> Ödemeler dengesinde kaynağı/kanalı resmî kayıtlara girmeyen net sermaye giriş-çıkış farkıdır; tek başına "suç geliri" anlamına gelmez (turizm, kayıt dışı ticaret, bavul ticareti ve zamanlama farklarını da içerir).</li>
+          <li><strong>Dijital Haber Enflasyonu:</strong> 2005'te 174 olan arşiv olayının 2026'da 1.924'e çıkmasında küresel dijital yayıncılık hacminin büyümesi etkilidir; bu nedenle ham haber sayıları tek başına nedensellik kanıtı olarak sunulmaz.</li>
+          <li><strong>Birincil Kaynaklar:</strong> Tüm makro seriler World Bank WDI Keyless API (`api.worldbank.org/v2`) üzerinden; Türkiye kanun yılları TBMM/Resmî Gazete kayıtlarından alınmıştır.</li>
+        </ul>
+      </div>
+
+      <div class="card-ed p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="text-xs font-mono font-bold uppercase tracking-wider text-[#0c4a6e] dark:text-sky-300">
+              BÖLÜM 5 — HAM VERİ KANIT FİŞİ (JSON)
+            </div>
+            <h3 class="font-serif-ed text-base font-bold"><code>/data/historical-22y-atlas.json</code></h3>
+          </div>
+          <button id="copy-json-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-[#0b1628] text-white border border-black hover:bg-[#991b1b] transition cursor-pointer">
+            📋 JSON Kopyala
+          </button>
+        </div>
+        <pre id="json-preview" class="text-[11px] font-mono p-3 rounded-xl overflow-auto max-h-56 border" style="background:var(--bg-subtle);border-color:var(--border-soft);color:var(--text-main)"></pre>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    let atlasData = null;
+    let worldGeo = null;
+    let selectedYear = 2022;
+    let cumulativeMode = false;
+    let playTimer = null;
+    let mapZoom = null;
+    let currentTransform = d3.zoomIdentity;
+    let charts = {};
+
+    function esc(s) {
+      return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    async function boot() {
+      const [dataRes, topoRes] = await Promise.all([
+        fetch("/data/historical-22y-atlas.json", { cache: "no-store" }),
+        fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json").catch(() => null)
+      ]);
+      atlasData = await dataRes.json();
+      if (topoRes && topoRes.ok) {
+        const topo = await topoRes.json();
+        worldGeo = topojson.feature(topo, topo.objects.countries).features;
+      }
+      document.getElementById("kpi-events").textContent = `${(atlasData.totalEvents || 0).toLocaleString("tr-TR")} Olay`;
+      document.getElementById("header-meta-pill").textContent =
+        `${(atlasData.totalEvents || 0).toLocaleString("tr-TR")} Olay · ${atlasData.countryCount} Ülke · World Bank BN.KAC.EOMS.CD`;
+      document.getElementById("json-preview").textContent = JSON.stringify({
+        generatedTsi: atlasData.generatedTsi,
+        totalEvents: atlasData.totalEvents,
+        dateRange: atlasData.dateRange,
+        sourceNote: atlasData.sourceNote,
+        sampleYear2022: (atlasData.yearlySeries || []).find((y) => y.year === 2022)
+      }, null, 2);
+
+      renderMap();
+      renderCharts();
+      renderCountriesTable();
+      updateYearStrip();
+    }
+
+    function updateYearStrip() {
+      if (!atlasData) return;
+      const lbl = document.getElementById("active-year-label");
+      const lawPill = document.getElementById("active-law-pill");
+      const strip = document.getElementById("year-telemetry-strip");
+
+      if (cumulativeMode) {
+        lbl.textContent = "2005–2025 Kümülatif";
+        lawPill.textContent = "10 Resmî TR Varlık Barışı / Yapılandırma Kanunu";
+        lawPill.className = "ml-2 inline-flex px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-[#0b1628] text-white border border-black";
+        strip.innerHTML = `
+          <div class="p-2.5 rounded-xl border font-bold" style="background:var(--bg-subtle);border-color:var(--border-soft)">Toplam Arşiv: ${(atlasData.totalEvents || 0).toLocaleString("tr-TR")} Olay</div>
+          <div class="p-2.5 rounded-xl border font-bold text-[#065f46] dark:text-emerald-300" style="background:var(--bg-subtle);border-color:var(--border-soft)">En Yüksek +NHN: İsviçre +$217,62 Mr</div>
+          <div class="p-2.5 rounded-xl border font-bold text-[#991b1b] dark:text-rose-300" style="background:var(--bg-subtle);border-color:var(--border-soft)">En Büyük -NHN: ABD -$279,96 Mr</div>
+          <div class="p-2.5 rounded-xl border font-bold text-[#b45309] dark:text-amber-300" style="background:var(--bg-subtle);border-color:var(--border-soft)">TR Zirve Yıl: 2022 (+$23,29 Mr)</div>
+        `;
+        return;
+      }
+
+      const yrRow = (atlasData.yearlySeries || []).find((r) => r.year === selectedYear) || {};
+      lbl.textContent = String(selectedYear);
+      if (yrRow.tr_law) {
+        lawPill.textContent = `⚖️ ${yrRow.tr_law}`;
+        lawPill.className = "ml-2 inline-flex px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-[#b45309] text-white border border-black";
+      } else {
+        lawPill.textContent = "TR Varlık Barışı Kanunu Yok";
+        lawPill.className = "ml-2 inline-flex px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-[#1e293b] text-white border border-black";
+      }
+
+      const trNeo = yrRow.tr_neo_usd_bn;
+      const trNeoStr = trNeo !== null && trNeo !== undefined ? `${trNeo >= 0 ? "+" : ""}$${trNeo.toFixed(2)} Mr` : "VERİ YOK";
+      const trCls = trNeo >= 0 ? "text-[#065f46] dark:text-emerald-300" : "text-[#991b1b] dark:text-rose-300";
+
+      strip.innerHTML = `
+        <div class="p-2.5 rounded-xl border font-bold ${trCls}" style="background:var(--bg-subtle);border-color:var(--border-soft)">TR Net Hata Noksan (${selectedYear}): ${trNeoStr}</div>
+        <div class="p-2.5 rounded-xl border font-bold" style="background:var(--bg-subtle);border-color:var(--border-soft)">Küresel Arşiv (${selectedYear}): ${yrRow.total || 0} Olay</div>
+        <div class="p-2.5 rounded-xl border font-bold text-[#0c4a6e] dark:text-sky-300" style="background:var(--bg-subtle);border-color:var(--border-soft)">Kripto Balina (${selectedYear}): ${yrRow.crypto_whale || 0} Olay</div>
+        <div class="p-2.5 rounded-xl border font-bold text-[#b45309] dark:text-amber-300" style="background:var(--bg-subtle);border-color:var(--border-soft)">Vergi/Varlık Affı (${selectedYear}): ${yrRow.amnesty_tax || 0} Olay</div>
+      `;
+    }
+
+    function renderMap() {
+      if (!atlasData) return;
+      const svg = d3.select("#world-map-svg");
+      svg.selectAll("*").remove();
+
+      const W = 1100, H = 510;
+      const projection = d3.geoNaturalEarth1().scale(208).translate([W / 2 - 10, H / 2 + 22]);
+      const pathGen = d3.geoPath().projection(projection);
+
+      const zoomRoot = svg.append("g").attr("class", "zoom-root");
+      zoomRoot.append("rect").attr("x", -500).attr("y", -500).attr("width", W + 1000).attr("height", H + 1000).attr("fill", "#040a14");
+      zoomRoot.append("path").datum(d3.geoGraticule10()).attr("d", pathGen).attr("fill", "none").attr("stroke", "rgba(148,163,184,0.11)").attr("stroke-width", 0.7);
+
+      if (worldGeo) {
+        zoomRoot.append("g")
+          .selectAll("path")
+          .data(worldGeo)
+          .join("path")
+          .attr("d", pathGen)
+          .attr("fill", "#263f63")
+          .attr("stroke", "#7aa2d4")
+          .attr("stroke-width", 0.85)
+          .attr("stroke-opacity", 0.75);
+      }
+
+      const tooltip = document.getElementById("map-tooltip");
+      const wrapper = document.getElementById("map-wrapper");
+      const nodesG = zoomRoot.append("g");
+
+      (atlasData.countries || []).forEach((c) => {
+        const pt = projection([c.lon, c.lat]);
+        if (!pt) return;
+        const val = cumulativeMode ? c.cumNeoUsdBn : (c.neoByYear ? c.neoByYear[String(selectedYear)] : null);
+        const evCount = cumulativeMode ? c.totalEvents22y : ((c.eventsByYear && c.eventsByYear[String(selectedYear)]) || 0);
+        const hasVal = val !== null && val !== undefined;
+        const isPos = hasVal && val >= 0;
+        const mag = hasVal ? Math.abs(val) : 0;
+        const maxRef = cumulativeMode ? 280 : 120;
+        const radius = hasVal ? Math.max(6.5, Math.min(26, 6 + Math.sqrt(mag / maxRef) * 20)) : 5;
+        const fillCol = !hasVal ? "#64748b" : (isPos ? "#10b981" : "#ef4444");
+        const strokeCol = !hasVal ? "#000000" : (isPos ? "#064e3b" : "#7f1d1d");
+
+        const g = nodesG.append("g")
+          .attr("transform", `translate(${pt[0]},${pt[1]})`)
+          .style("cursor", "pointer")
+          .on("mousemove", (ev) => {
+            const rect = wrapper.getBoundingClientRect();
+            const valStr = hasVal ? `${val >= 0 ? "+" : ""}$${val.toFixed(2)} Mr` : "VERİ YOK";
+            tooltip.innerHTML = `
+              <div class="font-bold text-sm text-white">${esc(c.name)} (${c.iso3})</div>
+              <div class="font-mono text-xs mt-1 ${isPos ? "text-emerald-300" : "text-rose-300"} font-bold">
+                ${cumulativeMode ? "2005–2025 Kümülatif NHN" : selectedYear + " Net Hata Noksan"}: ${valStr}
+              </div>
+              <div class="font-mono text-[11px] text-amber-300 mt-0.5">
+                ${cumulativeMode ? "22 Yıllık Arşiv" : selectedYear + " Yılı Arşiv"}: ${evCount} olay
+              </div>
+            `;
+            tooltip.style.left = Math.min(rect.width - 270, ev.clientX - rect.left + 14) + "px";
+            tooltip.style.top = Math.max(10, ev.clientY - rect.top - 82) + "px";
+            tooltip.classList.add("show");
+          })
+          .on("mouseleave", () => tooltip.classList.remove("show"));
+
+        g.append("circle").attr("r", radius + 1.5).attr("fill", "#000000").attr("fill-opacity", 0.8);
+        g.append("circle").attr("r", radius).attr("fill", fillCol).attr("fill-opacity", 0.82).attr("stroke", strokeCol).attr("stroke-width", 2);
+
+        const shortVal = hasVal ? `${val >= 0 ? "+" : ""}${val.toFixed(1)}B` : "—";
+        g.append("text")
+          .attr("class", "map-label-outline")
+          .attr("y", -radius - 5)
+          .attr("text-anchor", "middle")
+          .attr("font-size", "10.5px")
+          .attr("font-family", "monospace")
+          .text(`${c.name} ${shortVal}`);
+      });
+
+      mapZoom = d3.zoom()
+        .scaleExtent([1, 8])
+        .translateExtent([[-200, -150], [W + 200, H + 150]])
+        .on("zoom", (ev) => {
+          currentTransform = ev.transform;
+          zoomRoot.attr("transform", ev.transform);
+          const inv = 1 / Math.sqrt(ev.transform.k);
+          zoomRoot.selectAll(".map-label-outline").attr("font-size", `${(10.5 * inv).toFixed(1)}px`);
+        });
+      svg.call(mapZoom);
+      svg.call(mapZoom.transform, currentTransform);
+    }
+
+    function zoomToRegion(key) {
+      if (!mapZoom) return;
+      const presets = {
+        WORLD: d3.zoomIdentity,
+        EU_TR: d3.zoomIdentity.translate(-1450, -340).scale(3.4),
+        ASIA: d3.zoomIdentity.translate(-1850, -240).scale(2.5)
+      };
+      d3.select("#world-map-svg").transition().duration(500).call(mapZoom.transform, presets[key] || d3.zoomIdentity);
+    }
+
+    function renderCharts() {
+      if (!atlasData) return;
+      const isDark = document.documentElement.classList.contains("dark");
+      const textCol = isDark ? "#e2e8f0" : "#0f172a";
+      const gridCol = isDark ? "rgba(148,163,184,0.12)" : "rgba(15,23,42,0.1)";
+
+      // 1. TR NHN vs Varlık Barışı
+      const ys = (atlasData.yearlySeries || []).filter((r) => r.year <= 2025);
+      const trColors = ys.map((r) => {
+        if (r.tr_law) return (r.tr_neo_usd_bn || 0) >= 0 ? "#b45309" : "#d97706";
+        return (r.tr_neo_usd_bn || 0) >= 0 ? "#065f46" : "#991b1b";
+      });
+      if (charts.tr) charts.tr.destroy();
+      charts.tr = new Chart(document.getElementById("trNeoAmnestyChart").getContext("2d"), {
+        type: "bar",
+        data: {
+          labels: ys.map((r) => r.tr_law ? `${r.year}*` : String(r.year)),
+          datasets: [{
+            label: "TR Net Hata Noksan (Mr $ · *Varlık Barışı/Yapılandırma Yılı)",
+            data: ys.map((r) => r.tr_neo_usd_bn),
+            backgroundColor: trColors,
+            borderColor: "#000000",
+            borderWidth: 1.2,
+            borderRadius: 4
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: textCol, font: { family: "monospace", size: 11 } } } },
+          scales: {
+            x: { ticks: { color: textCol, font: { size: 10, weight: "700" } }, grid: { display: false } },
+            y: { ticks: { color: textCol }, grid: { color: gridCol } }
+          }
+        }
+      });
+
+      // 2. Küresel Arşiv + Kripto Balina Evrimi
+      const allY = atlasData.yearlySeries || [];
+      if (charts.arch) charts.arch.destroy();
+      charts.arch = new Chart(document.getElementById("globalArchiveChart").getContext("2d"), {
+        type: "line",
+        data: {
+          labels: allY.map((r) => String(r.year)),
+          datasets: [
+            { label: "Toplam Arşiv Olayı", data: allY.map((r) => r.total), borderColor: "#0c4a6e", backgroundColor: "rgba(12,74,110,0.12)", fill: true, tension: 0.25, borderWidth: 2.5 },
+            { label: "Kripto Balina Sinyali", data: allY.map((r) => r.crypto_whale), borderColor: "#b45309", backgroundColor: "#b45309", tension: 0.25, borderWidth: 2.5 },
+            { label: "Varlık Barışı / Vergi Affı", data: allY.map((r) => r.amnesty_tax), borderColor: "#991b1b", backgroundColor: "#991b1b", tension: 0.25, borderWidth: 2.2 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: textCol, font: { family: "monospace", size: 11 } } } },
+          scales: {
+            x: { ticks: { color: textCol, font: { size: 10 } }, grid: { display: false } },
+            y: { ticks: { color: textCol }, grid: { color: gridCol } }
+          }
+        }
+      });
+
+      // 3. 23 Ülke Kümülatif NHN
+      const sortedC = [...(atlasData.countries || [])].sort((a, b) => b.cumNeoUsdBn - a.cumNeoUsdBn);
+      if (charts.cum) charts.cum.destroy();
+      charts.cum = new Chart(document.getElementById("cumNeoChart").getContext("2d"), {
+        type: "bar",
+        data: {
+          labels: sortedC.map((c) => `${c.name} (${c.iso3})`),
+          datasets: [{
+            label: "2005–2025 Kümülatif Net Hata Noksan (Milyar US$)",
+            data: sortedC.map((c) => c.cumNeoUsdBn),
+            backgroundColor: sortedC.map((c) => c.cumNeoUsdBn >= 0 ? "#065f46" : "#991b1b"),
+            borderColor: "#000000",
+            borderWidth: 1
+          }]
+        },
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: textCol, font: { family: "monospace", size: 11 } } } },
+          scales: {
+            x: { ticks: { color: textCol }, grid: { color: gridCol } },
+            y: { ticks: { color: textCol, font: { size: 11, weight: "700" } }, grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    function renderCountriesTable() {
+      const sorted = [...(atlasData.countries || [])].sort((a, b) => b.totalEvents22y - a.totalEvents22y);
+      document.getElementById("countries-tbody").innerHTML = sorted.map((c) => {
+        const lStr = c.latestNeoUsdBn !== null ? `${c.latestNeoUsdBn >= 0 ? "+" : ""}${c.latestNeoUsdBn.toFixed(2)} (${c.latestNeoYear})` : "VERİ YOK";
+        const cStr = `${c.cumNeoUsdBn >= 0 ? "+" : ""}${c.cumNeoUsdBn.toFixed(2)}`;
+        const isPos = c.cumNeoUsdBn >= 0;
+        return `
+          <tr class="hover:bg-slate-200/50 dark:hover:bg-slate-800/40">
+            <td class="px-4 py-2.5 font-bold">${esc(c.name)} <span class="font-mono text-[11px] opacity-70">(${c.iso3})</span></td>
+            <td class="px-4 py-2.5 text-right font-mono font-extrabold text-[#0c4a6e] dark:text-sky-300">${c.totalEvents22y}</td>
+            <td class="px-4 py-2.5 text-right font-mono font-bold">${lStr}</td>
+            <td class="px-4 py-2.5 text-right font-mono font-extrabold ${isPos ? "text-[#065f46] dark:text-emerald-300" : "text-[#991b1b] dark:text-rose-300"}">${cStr}</td>
+            <td class="px-4 py-2.5 text-center">
+              <span class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold text-white border border-black ${isPos ? "bg-[#065f46]" : "bg-[#991b1b]"}">
+                ${isPos ? "NET GİRİŞ (+)" : "NET ÇIKIŞ (−)"}
+              </span>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    // Kontroller
+    document.getElementById("year-slider").addEventListener("input", (e) => {
+      cumulativeMode = false;
+      selectedYear = Number(e.target.value);
+      updateYearStrip();
+      renderMap();
+    });
+
+    document.getElementById("mode-cum-btn").addEventListener("click", () => {
+      if (playTimer) { clearInterval(playTimer); playTimer = null; document.getElementById("play-timeline-btn").textContent = "▶ Zaman Akışını Oynat"; }
+      cumulativeMode = !cumulativeMode;
+      updateYearStrip();
+      renderMap();
+    });
+
+    document.getElementById("play-timeline-btn").addEventListener("click", (e) => {
+      if (playTimer) {
+        clearInterval(playTimer);
+        playTimer = null;
+        e.target.textContent = "▶ Zaman Akışını Oynat";
+        return;
+      }
+      cumulativeMode = false;
+      e.target.textContent = "⏸ Durdur";
+      playTimer = setInterval(() => {
+        selectedYear = selectedYear >= 2025 ? 2005 : selectedYear + 1;
+        document.getElementById("year-slider").value = String(selectedYear);
+        updateYearStrip();
+        renderMap();
+      }, 950);
+    });
+
+    document.getElementById("theme-toggle-btn").addEventListener("click", (e) => {
+      const dark = document.documentElement.classList.toggle("dark");
+      e.target.textContent = dark ? "☀️ Açık Mod" : "🌙 Koyu Mod";
+      renderCharts();
+    });
+
+    document.getElementById("zoom-in-btn").addEventListener("click", () => { if (mapZoom) d3.select("#world-map-svg").transition().duration(240).call(mapZoom.scaleBy, 1.45); });
+    document.getElementById("zoom-out-btn").addEventListener("click", () => { if (mapZoom) d3.select("#world-map-svg").transition().duration(240).call(mapZoom.scaleBy, 0.7); });
+    document.getElementById("zoom-reset-btn").addEventListener("click", () => zoomToRegion("WORLD"));
+    document.querySelectorAll(".region-zoom-btn").forEach((b) => b.addEventListener("click", () => zoomToRegion(b.getAttribute("data-region"))));
+
+    async function copyFullJson(btn) {
+      if (!atlasData) return;
+      try {
+        await navigator.clipboard.writeText(JSON.stringify(atlasData, null, 2));
+        const prev = btn.textContent;
+        btn.textContent = "✓ Kopyalandı";
+        setTimeout(() => { btn.textContent = prev; }, 1800);
+      } catch {}
+    }
+    document.getElementById("copy-json-btn").addEventListener("click", (e) => copyFullJson(e.target));
+    document.getElementById("copy-json-top-btn").addEventListener("click", (e) => copyFullJson(e.target));
+
+    boot();
+  </script>
+</body>
+</html>
