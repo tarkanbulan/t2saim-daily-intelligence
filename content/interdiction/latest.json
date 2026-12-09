@@ -1,15 +1,15 @@
 {
   "schemaVersion": "1.0",
-  "updatedAtUtc": "2026-12-08T05:00:25Z",
-  "updatedAtTsi": "08.12.2026 08:00 UTC+3",
+  "updatedAtUtc": "2026-12-09T05:00:24Z",
+  "updatedAtTsi": "09.12.2026 08:00 UTC+3",
   "generator": "gcp-free-tier-interdiction-radar",
   "scheduleTsi": "Her gün 08:00 TSİ (05:00 UTC)",
   "summary": {
     "totalAlerts": 60,
-    "vectorA": 47,
-    "vectorB": 10,
+    "vectorA": 48,
+    "vectorB": 9,
     "vectorC": 3,
-    "countriesCovered": 20
+    "countriesCovered": 19
   },
   "feeds": [
     {
@@ -34,7 +34,7 @@
       "vector": "A",
       "url": "https://news.un.org/feed/subscribe/en/news/topic/peace-and-security/feed/rss.xml",
       "status": "ok",
-      "itemsFetched": 4
+      "itemsFetched": 3
     },
     {
       "id": "icij-feed",
@@ -86,6 +86,109 @@
     }
   ],
   "alerts": [
+    {
+      "id": "unsc-sanctions-35d3b92583",
+      "date": "2026-12-08",
+      "vector": "A",
+      "vectorLabel": "Resmi Yaptırım & Statü",
+      "severity": "high",
+      "agency": "BM Güvenlik Konseyi",
+      "title": "Security Council LIVE: Tackling drug trafficking in Africa",
+      "summary": "Across Africa, drug markets and routes are diversifying as trafficking wreaks havoc on communities and peace. The Security Council on Tuesday heard briefings on the latest updates, debating the current challenges and how best to fight the growing scourge.",
+      "country": "Küresel / Çoklu Bölge",
+      "iso3": "USA",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "entities": [
+        "BM Güvenlik Konseyi",
+        "Küresel / Çoklu Bölge"
+      ],
+      "sourceName": "BM Güvenlik Konseyi Yaptırım Akışı",
+      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1168958"
+    },
+    {
+      "id": "tr-legal-tr-a41f4b23b0",
+      "date": "2026-12-08",
+      "vector": "A",
+      "vectorLabel": "Türkiye Hukuk, Tahkim & Soruşturma",
+      "severity": "high",
+      "agency": "Türkiye Hukuk & Soruşturma Radarı",
+      "title": "AİHM: Ali İsmail Korkmaz'ın ölümüne ilişkin soruşturma etkili yürütülmedi - Euronews.com",
+      "summary": "AİHM: Ali İsmail Korkmaz'ın ölümüne ilişkin soruşturma etkili yürütülmedi Euronews.com",
+      "country": "Türkiye",
+      "iso3": "TUR",
+      "lat": 39.9334,
+      "lon": 32.8597,
+      "entities": [
+        "Türkiye Hukuk & Soruşturma Radarı",
+        "Küresel / Çoklu Bölge",
+        "Türkiye Hukuk & Tahkim"
+      ],
+      "sourceName": "Türkiye Mahkeme, Tahkim, MASAK & Soruşturma (TR)",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPcWwybUxUMFl6Y2E3cnlTc1pEcExMT0dtaDA0QWxWa3prSHhyT3FFV2lFQmlFMzVKbzhqS09WRE1qdGIxM1Yta0RvQTBaVVZjbDd0aUVyZnJMTXF0VmJyZ3dfMHJOZERmVHZOb3Rqb0xTeWt2a0ttUVhuY3JGY0kwUzgtdVF2dXZEMy1YNGd2Y3NEY0ZsckwwN2F1YmJCV1BJYnRkR1pKLXJ5Zw?oc=5"
+    },
+    {
+      "id": "tr-legal-tr-600de9bc28",
+      "date": "2026-12-08",
+      "vector": "A",
+      "vectorLabel": "Türkiye Hukuk, Tahkim & Soruşturma",
+      "severity": "high",
+      "agency": "Türkiye Hukuk & Soruşturma Radarı",
+      "title": "AİHM Türkiye'yi mahkum etti: Ali İsmail Korkmaz davasında 13 yıl sonra ihlal kararı - Gazete Oksijen",
+      "summary": "AİHM Türkiye'yi mahkum etti: Ali İsmail Korkmaz davasında 13 yıl sonra ihlal kararı Gazete Oksijen",
+      "country": "Türkiye",
+      "iso3": "TUR",
+      "lat": 39.9334,
+      "lon": 32.8597,
+      "entities": [
+        "Türkiye Hukuk & Soruşturma Radarı",
+        "Türkiye",
+        "Türkiye Hukuk & Tahkim"
+      ],
+      "sourceName": "Türkiye Mahkeme, Tahkim, MASAK & Soruşturma (TR)",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNY1hrNnpxdjJMa0NuYmdxRGc3cm0wczh1bmtGd0VIaFdxdFQ5b3ZOeENEZnVuQ29PQVRWT3o5TVJpUWlsM0VkcE1oUEpnQVViejBCWHZ3QzVlV3ZiVF9fY2tPUGx1UkdHcXVCUUg0cXBGOU1TU3pwZS0xZ2RzbzhVNnJJaS0wQW1ESFFpcGVnT2dUcENnWkxqb0JGYll2aDNPU2VZa0JQU2hMd29SZU1vS0JzaDJOclc4M2d4ZTB6Yw?oc=5"
+    },
+    {
+      "id": "tr-legal-tr-4dd22bd456",
+      "date": "2026-12-08",
+      "vector": "A",
+      "vectorLabel": "Türkiye Hukuk, Tahkim & Soruşturma",
+      "severity": "high",
+      "agency": "Türkiye Hukuk & Soruşturma Radarı",
+      "title": "AİHM: Ali İsmail Kormaz'ın ölümü yeterince soruşturulmadı - BBC",
+      "summary": "AİHM: Ali İsmail Kormaz'ın ölümü yeterince soruşturulmadı BBC",
+      "country": "Türkiye",
+      "iso3": "TUR",
+      "lat": 39.9334,
+      "lon": 32.8597,
+      "entities": [
+        "Türkiye Hukuk & Soruşturma Radarı",
+        "Küresel / Çoklu Bölge",
+        "Türkiye Hukuk & Tahkim"
+      ],
+      "sourceName": "Türkiye Mahkeme, Tahkim, MASAK & Soruşturma (TR)",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE94SVZnLWR2LUhrN08xbnVBT1R4dGpSMUJZYjhDcVhGWlVJUHdCbk9INGtvZHAwZEI4eWtnMnR4U3dQMDh4U29IeF9rSmpCQ0dpLU5uYzZ1U2F0OGJDTkHSAWNBVV95cUxQbXdqYUhlNmhCMm9Ea3FMell0LTJMaWxrYkh2NlVqN2VRRXNSY2Jxakc4QnNTU0k2a2Y1MnlsQlZ1ejh4SkJJSnpXVjd3Yl9uY0drcDl6ZFh5NUtwU0ZVTjJhdjQ?oc=5"
+    },
+    {
+      "id": "ofac-4225410569",
+      "date": "2026-12-08",
+      "vector": "A",
+      "vectorLabel": "Resmi Yaptırım & Statü",
+      "severity": "critical",
+      "agency": "US OFAC",
+      "title": "Iran-related Designations; Counter Terrorism Designations and Designation Removal; Counter Narcotics and Russia-related Designations Removals",
+      "summary": "US OFAC Resmi Güncelleme (2026-12-08): Iran-related Designations; Counter Terrorism Designations and Designation Removal; Counter Narcotics and Russia-related Designations Removals",
+      "country": "İran",
+      "iso3": "IRN",
+      "lat": 35.6892,
+      "lon": 51.389,
+      "entities": [
+        "US OFAC",
+        "İran"
+      ],
+      "sourceName": "US OFAC Recent Actions",
+      "sourceUrl": "https://ofac.treasury.gov/recent-actions/20261208"
+    },
     {
       "id": "icij-feed-ce986e2e9e",
       "date": "2026-12-08",
@@ -730,6 +833,27 @@
       "sourceUrl": "https://web.guardiacivil.es/es/destacados/noticias/Seis-detenidos-y-mas-de-medio-millon-de-euros-intervenidos-en-una-operacion-contra-el-trafico-de-drogas-en-Bizkaia-Cantabria-y-Barcelona/"
     },
     {
+      "id": "tr-legal-en-c0b083ee67",
+      "date": "2026-11-26",
+      "vector": "A",
+      "vectorLabel": "Türkiye Hukuk, Tahkim & Soruşturma",
+      "severity": "high",
+      "agency": "Uluslararası Hukuk & Tahkim Radarı",
+      "title": "European rights court faults Turkey for opening lawyer’s letter to jailed judge who heard controversial coup trial - Stockholm Center for Freedom",
+      "summary": "European rights court faults Turkey for opening lawyer’s letter to jailed judge who heard controversial coup trial Stockholm Center for Freedom",
+      "country": "Türkiye",
+      "iso3": "TUR",
+      "lat": 39.9334,
+      "lon": 32.8597,
+      "entities": [
+        "Uluslararası Hukuk & Tahkim Radarı",
+        "Türkiye",
+        "Türkiye Hukuk & Tahkim"
+      ],
+      "sourceName": "Türkiye Uluslararası Mahkeme & Tahkim (Halkbank / ICSID / DOJ / ECHR)",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPdFV6YzVXVmpwYUIta2RzRENwd1kycWt2cjdHeG1DcklZVW1DSF9HSmROWVpZd3dDaDAyTHJ0NDhZemVuSE5CdFZQM2twYXJvQm03RnFIcXE3RkJLRnFITEVpZW04aVJwVVd2UXNmNjc1N2NraXFrX055NXh6RVNod0owMXR5bURXaklMekFzaHdUYU10bF9wbno0eDRDVDdaWks1V1pTX0xXeVpGemNqRUU1M1dVRGpVVjBKOFRKMGhfbzRYUVlNYV9iNFI0dF9qU2VLRA?oc=5"
+    },
+    {
       "id": "es-interior-2026-11-26-cadiz-1823kg",
       "date": "2026-11-26",
       "vector": "A",
@@ -1198,130 +1322,6 @@
       ],
       "sourceName": "US OFAC Recent Actions",
       "sourceUrl": "https://ofac.treasury.gov/recent-actions"
-    },
-    {
-      "id": "ofac-c8401b2f2a",
-      "date": "2026-11-18",
-      "vector": "A",
-      "vectorLabel": "Resmi Yaptırım & Statü",
-      "severity": "critical",
-      "agency": "US OFAC",
-      "title": "Counter Terrorism Designations",
-      "summary": "US OFAC Resmi Güncelleme (2026-11-18): Counter Terrorism Designations",
-      "country": "Küresel / Çoklu Bölge",
-      "iso3": "USA",
-      "lat": 38.9072,
-      "lon": -77.0369,
-      "entities": [
-        "US OFAC",
-        "Küresel / Çoklu Bölge"
-      ],
-      "sourceName": "US OFAC Recent Actions",
-      "sourceUrl": "https://ofac.treasury.gov/recent-actions/20261118"
-    },
-    {
-      "id": "ofac-2026-11-18-istanbul-sankari-gold",
-      "date": "2026-11-18",
-      "vector": "A",
-      "vectorLabel": "Resmi Yaptırım & Statü",
-      "severity": "critical",
-      "agency": "US OFAC",
-      "title": "US OFAC, İstanbul Kuyumcukent Merkezli Sankari Gold ve Lübnan Bağlantılı Finans Ağına SDGT Yaptırımı Getirdi",
-      "summary": "OFAC, E.O. 13224 kapsamında İstanbul Bahçelievler/Kuyumcukent merkezli Sankari Gold Kuyumculuk Ticaret Ltd. Şti., Sayda merkezli Gold Global Company, Wa Ta'awanu Association ve üç Lübnan vatandaşını (Hassan Khechen, Ibrahim Khechen, Afif Abdel Rida Chouman) SDN listesine ekledi.",
-      "country": "Türkiye",
-      "iso3": "TUR",
-      "lat": 41.0082,
-      "lon": 28.9784,
-      "entities": [
-        "Sankari Gold Kuyumculuk",
-        "Gold Global Company",
-        "Hassan Khechen",
-        "Wa Ta'awanu Association"
-      ],
-      "sourceName": "US OFAC Counter Terrorism Designations",
-      "sourceUrl": "https://ofac.treasury.gov/recent-actions"
-    },
-    {
-      "id": "us-2026-11-13-guatemala-cartels",
-      "date": "2026-11-13",
-      "vector": "A",
-      "vectorLabel": "Resmi Yaptırım & Statü",
-      "severity": "critical",
-      "agency": "US State Dept. & OFAC",
-      "title": "ABD, Guatemala Merkezli 3 Kartel Klanını (Los Lorenzana, Los Mendoza, Los Huistas) FTO/SDGT İlan Etti",
-      "summary": "ABD Dışişleri ve Hazine Bakanlıkları, Sinaloa Karteli ile lojistik bağlantıları gerekçesiyle Los Lorenzana'yı FTO ve SDGT; Los Mendoza ve Los Huistas klanlarını ise SDGT kapsamına aldı.",
-      "country": "Guatemala",
-      "iso3": "GTM",
-      "lat": 14.6349,
-      "lon": -90.5069,
-      "entities": [
-        "Los Lorenzana",
-        "Los Mendoza",
-        "Los Huistas"
-      ],
-      "sourceName": "US OFAC Recent Actions",
-      "sourceUrl": "https://ofac.treasury.gov/recent-actions"
-    },
-    {
-      "id": "ofac-eb69c53828",
-      "date": "2026-11-13",
-      "vector": "A",
-      "vectorLabel": "Resmi Yaptırım & Statü",
-      "severity": "critical",
-      "agency": "US OFAC",
-      "title": "Counter Narcotics and Counter Terrorism Designations",
-      "summary": "US OFAC Resmi Güncelleme (2026-11-13): Counter Narcotics and Counter Terrorism Designations",
-      "country": "Küresel / Çoklu Bölge",
-      "iso3": "USA",
-      "lat": 38.9072,
-      "lon": -77.0369,
-      "entities": [
-        "US OFAC",
-        "Küresel / Çoklu Bölge"
-      ],
-      "sourceName": "US OFAC Recent Actions",
-      "sourceUrl": "https://ofac.treasury.gov/recent-actions/20261113"
-    },
-    {
-      "id": "ddosecrets-2026-11-13-rosstat-samoa",
-      "date": "2026-11-13",
-      "vector": "B",
-      "vectorLabel": "Büyük Veri Sızıntısı",
-      "severity": "critical",
-      "agency": "DDoSecrets",
-      "title": "DDoSecrets, 3 TB+ 'Rosstat SED' (Rusya) ve 85.000+ E-Postalık Samoa Maliye Bakanlığı Sızıntılarını Yayımladı",
-      "summary": "Distributed Denial of Secrets (DDoSecrets), Rusya Federal İstatistik Servisi'nin (Rosstat) 3 TB'ı aşan elektronik belge arşivini ve Pasifik offshore kayıtlarıyla kesişen Samoa Maliye Bakanlığı'na ait 85.000+ kurum içi e-postayı araştırmacıların erişimine açtı.",
-      "country": "Rusya",
-      "iso3": "RUS",
-      "lat": 55.7558,
-      "lon": 37.6173,
-      "entities": [
-        "Rosstat SED (3 TB+)",
-        "Samoa Ministry of Finance (85K+ emails)"
-      ],
-      "sourceName": "DDoSecrets",
-      "sourceUrl": "https://ddosecrets.com/"
-    },
-    {
-      "id": "fincen-2026-11-10-mexc-9714a",
-      "date": "2026-11-10",
-      "vector": "A",
-      "vectorLabel": "Resmi Yaptırım & Statü",
-      "severity": "critical",
-      "agency": "US FinCEN",
-      "title": "FinCEN, MEXC Global'e Section 9714(a) Kapsamında ABD Finans Sisteminden Tam Kesinti Emri Yayımladı ($16,7 Mr)",
-      "summary": "FinCEN, Seyşeller tescilli MEXC Global'in Mayıs 2021–Mayıs 2026 arasında en az 16,7 milyar dolarlık yasa dışı finans, yaptırım delme ($1,5 Mr Rusya; Garantex/Grinex ve 40+ İran borsası) işlemine aracılık ettiğini belirterek 10 Aralık 2026 yürürlüklü tam transfer yasağı getirdi.",
-      "country": "Seyşeller",
-      "iso3": "SYC",
-      "lat": -4.6796,
-      "lon": 55.492,
-      "entities": [
-        "MEXC Global",
-        "Garantex",
-        "Grinex"
-      ],
-      "sourceName": "US FinCEN Section 9714(a)",
-      "sourceUrl": "https://www.fincen.gov/news-room/news-releases"
     }
   ]
 }
