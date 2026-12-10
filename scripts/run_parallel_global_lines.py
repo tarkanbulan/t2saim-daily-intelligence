@@ -208,7 +208,16 @@ def run_harvester(days: int = 14) -> None:
         key = (it["iso3"], it["title"].lower())
         if key not in seen:
             seen[key] = it
-    unique_items = sorted(seen.values(), key=lambda x: x["publishedAt"], reverse=True)
+    noise_re = re.compile(
+        r"(meat\s+cartel|shooter['’]s\s+mother|returned\s+guns|missing\s+\d+-year-old|missing\s+child|"
+        r"opposition\s+leader|football|soccer|concert|box\s+office)",
+        re.IGNORECASE,
+    )
+    unique_items = sorted(
+        [it for it in seen.values() if not noise_re.search(it.get("title", ""))],
+        key=lambda x: x["publishedAt"],
+        reverse=True,
+    )
 
     # Ülke × 3 Hat Kesişim Matrisi
     matrix_summary = []

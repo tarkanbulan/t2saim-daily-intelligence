@@ -924,9 +924,16 @@ def run_fusion(push: bool = False, with_private: bool = False, private_dir: Path
     public_items = public_items[:30]
 
     # #4 Özel Narkotrafik & AML Radarı için canlı doğrulanmış JSON dilimi üret (public/data/narkotrafik-live.json)
+    narko_noise_re = re.compile(
+        r"(missing\s+\d+-year-old|missing\s+child|opposition\s+leader|sentenced\s+to\s+\d+\s+years|"
+        r"meat\s+cartel|school\s+shooter|returned\s+guns|hazardous\s+waste\s+trafficking)",
+        re.IGNORECASE,
+    )
     narko_live_events = []
     for it in all_cleaned:
         blob = f"{it['title']} {it['summary']} {it['category']}".lower()
+        if narko_noise_re.search(blob):
+            continue
         if not re.search(
             r"(cocaine|kokain|heroin|eroin|meth|metamfetamin|fentanyl|captagon|narcot|uyuşturucu|"
             r"seiz|yakala|ele geçir|launder|kara para|sanction|yaptırım|ofac|europol|eurojust|"
