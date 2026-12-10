@@ -6,6 +6,8 @@
   <title>23 Ülkede Vergi Affı, Offshore Mimarisi, Küresel Ayna Veri ve Yerel Medya Dosyası</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>tailwind.config = { darkMode: "class" };</script>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -93,6 +95,40 @@
         <p style="color:var(--text-muted)">
           Bu dosya yalnızca kuru istatistikler değil; <strong>(1)</strong> 23 ülkenin vergi/kasa affı karşılaştırmasını, <strong>(2)</strong> Londra offshore boru hattının 5 somut kanalını, <strong>(3)</strong> SWIFT'i görmeden görünmez akışları resmî mahkeme ve gümrük defterlerindeki etkilerinden yakalayan <strong>canlı açık kaynak (OSINT) ayna verilerini</strong> ve <strong>(4)</strong> 23 ülkenin kendi yerel dilindeki bugünkü ekonomi-kriz manşetlerini bir araya getirir.
         </p>
+      </div>
+    </section>
+
+    <!-- BÖLÜM 0: ANİMASYONLU "KANLI PARA" KÜRESEL OFFSHORE & AYNA VERİ HARİTASI -->
+    <section class="card-ed overflow-hidden border-2 border-[#991b1b]">
+      <div class="px-6 py-4 bg-gradient-to-r from-[#070d19] via-[#1a0b12] to-[#3b0a14] text-white border-b-2 border-[#dc2626] flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div>
+          <div class="text-[11px] font-mono font-bold uppercase tracking-wider text-rose-400">
+            ETKİLEŞİMLİ KÜRESEL AKIŞ HARİTASI · ZOOM / PAN (1×–8×)
+          </div>
+          <h2 class="font-serif-ed text-xl font-bold mt-0.5 text-white">
+            "Kanlı Para" ve Offshore Boru Hatları: Af Kapısından Küresel Servet Parklarına Animasyonlu Akış
+          </h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-mono">
+          <button type="button" data-zoom="world" class="bm-zoom-btn px-2.5 py-1 rounded bg-[#991b1b] text-white font-bold border border-black cursor-pointer">🌍 Dünya</button>
+          <button type="button" data-zoom="tr_uk" class="bm-zoom-btn px-2.5 py-1 rounded bg-white/15 hover:bg-white/25 text-white font-bold border border-white/25 cursor-pointer">TR → Dubai → Londra</button>
+          <button type="button" data-zoom="latam" class="bm-zoom-btn px-2.5 py-1 rounded bg-white/15 hover:bg-white/25 text-white font-bold border border-white/25 cursor-pointer">LatAm → BVI → AB</button>
+          <button type="button" data-zoom="asia" class="bm-zoom-btn px-2.5 py-1 rounded bg-white/15 hover:bg-white/25 text-white font-bold border border-white/25 cursor-pointer">Asya → SG/HK → GB</button>
+        </div>
+      </div>
+
+      <div class="relative bg-[#070d19]">
+        <div id="blood-money-map" class="w-full h-[430px] sm:h-[500px] overflow-hidden select-none"></div>
+        <div id="bm-tooltip" class="hidden pointer-events-none absolute z-30 max-w-xs p-3 rounded-lg bg-[#0b1628]/95 text-white border-2 border-[#dc2626] shadow-2xl text-xs"></div>
+      </div>
+
+      <div class="px-5 py-3 bg-[#0b1628] text-slate-200 border-t border-slate-700 flex flex-wrap items-center justify-between gap-3 text-[11px] font-mono">
+        <div class="flex flex-wrap items-center gap-4">
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-[#dc2626] inline-block border border-white"></span> Kayıt Dışı / Af Çıkış Hattı</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-[#f59e0b] inline-block border border-white"></span> Transit / Katmanlama (Dubai, BVI, Jersey, SG)</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-[#10b981] inline-block border border-white"></span> Nihai Park &amp; Açık Sicil Hedefi (Londra, İsviçre, NY)</span>
+        </div>
+        <span class="text-rose-300">Fare tekerleğiyle yakınlaştır · Sürükle · Hatlara tıkla/üzerine gel</span>
       </div>
     </section>
 
@@ -457,6 +493,195 @@
       .catch(err => {
         console.error("offshore-mirror-live.json load error:", err);
       });
+
+    // =========================================================================
+    // D3 + TopoJSON ANİMASYONLU "KANLI PARA" OFFSHORE BORU HATTI HARİTASI
+    // =========================================================================
+    (function initBloodMoneyMap() {
+      const container = document.getElementById("blood-money-map");
+      const tooltip = document.getElementById("bm-tooltip");
+      if (!container || typeof d3 === "undefined") return;
+
+      const W = 1100, H = 520;
+      const svg = d3.select(container).append("svg")
+        .attr("viewBox", `0 0 ${W} ${H}`)
+        .attr("class", "w-full h-full");
+
+      const defs = svg.append("defs");
+      // Kan kırmızısı ok ucu
+      defs.append("marker")
+        .attr("id", "bm-arrow-red")
+        .attr("viewBox", "0 -5 10 10")
+        .attr("refX", 8).attr("refY", 0)
+        .attr("markerWidth", 6).attr("markerHeight", 6)
+        .attr("orient", "auto")
+        .append("path").attr("d", "M0,-5L10,0L0,5").attr("fill", "#ef4444");
+
+      // Amber transit ok ucu
+      defs.append("marker")
+        .attr("id", "bm-arrow-amber")
+        .attr("viewBox", "0 -5 10 10")
+        .attr("refX", 8).attr("refY", 0)
+        .attr("markerWidth", 6).attr("markerHeight", 6)
+        .attr("orient", "auto")
+        .append("path").attr("d", "M0,-5L10,0L0,5").attr("fill", "#f59e0b");
+
+      // Glow filtresi
+      const glow = defs.append("filter").attr("id", "bm-glow");
+      glow.append("feGaussianBlur").attr("stdDeviation", "2.5").attr("result", "coloredBlur");
+      const feMerge = glow.append("feMerge");
+      feMerge.append("feMergeNode").attr("in", "coloredBlur");
+      feMerge.append("feMergeNode").attr("in", "SourceGraphic");
+
+      const gRoot = svg.append("g");
+      const projection = d3.geoNaturalEarth1().scale(205).translate([W / 2, H / 2 + 22]);
+      const pathGen = d3.geoPath().projection(projection);
+
+      const NODES = [
+        { id: "TR", name: "İstanbul / Türkiye", coords: [28.98, 41.01], role: "origin", note: "Varlık Barışı + %3 Kasa Affı çıkışı; HMRC Fasıl 71 & WB NHN izleme hattı." },
+        { id: "DXB", name: "Dubai (BAE)", coords: [55.27, 25.20], role: "transit", note: "Altın, kripto OTC ve serbest bölge kabuk şirket aktarım düğümü." },
+        { id: "BVI", name: "BVI / Cayman", coords: [-64.62, 18.42], role: "transit", note: "İngiliz Denizaşırı Toprakları — gizli faydalanıcı & Discretionary Trust kalkanı." },
+        { id: "LON", name: "Londra (City / Mayfair)", coords: [-0.13, 51.51], role: "sink", note: "İpoteksiz nakit tapular (OCOD), İskoç LP/LLP, Commercial Court davaları." },
+        { id: "ZRH", name: "İsviçre (Zürih / Cenevre)", coords: [8.54, 47.37], role: "sink", note: "2005–2025 +$217,6 Mr kümülatif artı NHN güvenli liman & özel bankacılık." },
+        { id: "SG", name: "Singapur", coords: [103.82, 1.35], role: "transit", note: "S$3 Mr Fujian kara para dosyası sonrası aile ofisleri (Family Offices) denetimi." },
+        { id: "HK", name: "Hong Kong", coords: [114.17, 22.32], role: "transit", note: "Asya–Avrupa ticaret faturası (TBML) & sabit kur (HK$7.80) köprüsü." },
+        { id: "BR", name: "São Paulo / Santos (BR)", coords: [-46.63, -23.55], role: "origin", note: "Atlantik konteyner (CCP) + RERCT sonrası dış sermaye çıkışı." },
+        { id: "MX", name: "Meksika (CDMX)", coords: [-99.13, 19.43], role: "origin", note: "SAT EFOS naylon fatura şirketleri + kartel finansmanı & havala/kripto hattı." },
+        { id: "NY", name: "New York / Delaware (US)", coords: [-74.01, 40.71], role: "sink", note: "OFAC yaptırım merkezi, SEC EDGAR ve Delaware LLC katmanlama hattı." },
+        { id: "ESP", name: "Algeciras / Valencia (ES)", coords: [-5.45, 36.14], role: "transit", note: "İberya liman kapısı + 2012 Amnistía Fiscal (2017 AYM iptali)." },
+        { id: "EG", name: "Kahire / Süveyş (EG)", coords: [31.24, 30.04], role: "origin", note: "Süveyş gelir şoku + BAE varlık devri ve dış ayna (BIS) izleme gereksinimi." },
+      ];
+
+      const FLOWS = [
+        { from: "TR", to: "DXB", color: "#ef4444", dur: 2.8, label: "TR → Dubai: Altın, Kripto OTC & Serbest Bölge Aktarımı" },
+        { from: "DXB", to: "BVI", color: "#f59e0b", dur: 3.4, label: "Dubai → BVI/Cayman: Offshore Kabuk Şirket & Vakıf Katmanlama" },
+        { from: "BVI", to: "LON", color: "#ef4444", dur: 2.9, label: "BVI → Londra: İpoteksiz Nakit Tapu (OCOD) & Back-to-Back Kredi" },
+        { from: "TR", to: "LON", color: "#dc2626", dur: 3.1, label: "TR ↔ Londra: HMRC Fasıl 71 (Altın/Mücevher) & Şirket Kümelenmesi" },
+        { from: "TR", to: "ZRH", color: "#f59e0b", dur: 2.6, label: "TR → İsviçre: Özel Bankacılık & Sınır Ötesi Mevduat Aynası" },
+        { from: "BR", to: "ESP", color: "#dc2626", dur: 3.2, label: "Brezilya → İspanya (Algeciras/Valencia): Deniz & Nakit Koridoru" },
+        { from: "BR", to: "BVI", color: "#f59e0b", dur: 3.0, label: "Brezilya → BVI/Cayman: Offshore Sermaye Parkı" },
+        { from: "MX", to: "NY", color: "#dc2626", dur: 2.5, label: "Meksika → ABD: Paravan Fatura (EFOS) & Kripto/Havala Takası" },
+        { from: "HK", to: "SG", color: "#f59e0b", dur: 2.4, label: "Hong Kong → Singapur: Asya Family Office & TBML Koridoru" },
+        { from: "SG", to: "LON", color: "#ef4444", dur: 3.8, label: "Singapur → Londra: $2.3B Fujian Dosyası & UK Varlık Geri Kazanımı" },
+        { from: "EG", to: "DXB", color: "#f59e0b", dur: 2.7, label: "Mısır → Dubai: Bölgesel Sermaye & Gayrimenkul Akışı" },
+      ];
+
+      const nodeById = Object.fromEntries(NODES.map(n => [n.id, n]));
+
+      function arcPath(a, b, bend = 0.22) {
+        const p1 = projection(a), p2 = projection(b);
+        const mx = (p1[0] + p2[0]) / 2, my = (p1[1] + p2[1]) / 2;
+        const dx = p2[0] - p1[0], dy = p2[1] - p1[1];
+        const cx = mx - dy * bend, cy = my + dx * bend;
+        return `M${p1[0]},${p1[1]} Q${cx},${cy} ${p2[0]},${p2[1]}`;
+      }
+
+      function showTip(ev, htmlStr) {
+        const rect = container.getBoundingClientRect();
+        tooltip.innerHTML = htmlStr;
+        tooltip.classList.remove("hidden");
+        const x = Math.min(ev.clientX - rect.left + 14, rect.width - 280);
+        const y = Math.max(ev.clientY - rect.top - 10, 10);
+        tooltip.style.left = x + "px";
+        tooltip.style.top = y + "px";
+      }
+      function hideTip() { tooltip.classList.add("hidden"); }
+
+      fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json")
+        .then(r => r.json())
+        .then(world => {
+          const countries = topojson.feature(world, world.objects.countries);
+
+          // Kıtalar — yüksek kontrastlı koyu çelik mavi + belirgin sınır
+          gRoot.append("g")
+            .selectAll("path")
+            .data(countries.features)
+            .join("path")
+            .attr("d", pathGen)
+            .attr("fill", "#162844")
+            .attr("stroke", "#476996")
+            .attr("stroke-width", 0.7);
+
+          // Akış yayları + animasyonlu "kanlı para" nabız topları
+          const flowGroup = gRoot.append("g");
+          FLOWS.forEach((f, idx) => {
+            const pId = `bm-arc-${idx}`;
+            const dStr = arcPath(nodeById[f.from].coords, nodeById[f.to].coords, idx % 2 === 0 ? 0.18 : -0.16);
+            flowGroup.append("path")
+              .attr("id", pId)
+              .attr("d", dStr)
+              .attr("fill", "none")
+              .attr("stroke", f.color)
+              .attr("stroke-width", 2.1)
+              .attr("stroke-opacity", 0.85)
+              .attr("stroke-dasharray", "6,4")
+              .attr("marker-end", f.color === "#f59e0b" ? "url(#bm-arrow-amber)" : "url(#bm-arrow-red)")
+              .style("cursor", "pointer")
+              .on("mousemove", (ev) => showTip(ev, `<div class="font-mono text-rose-400 font-bold mb-1">BORU HATTI</div><div>${f.label}</div>`))
+              .on("mouseleave", hideTip);
+
+            // Animasyonlu akan para damlası
+            const dot = flowGroup.append("circle")
+              .attr("r", 3.6)
+              .attr("fill", f.color === "#f59e0b" ? "#fbbf24" : "#ff2e4c")
+              .attr("filter", "url(#bm-glow)");
+            dot.append("animateMotion")
+              .attr("dur", `${f.dur}s`)
+              .attr("repeatCount", "indefinite")
+              .append("mpath")
+              .attr("href", `#${pId}`);
+          });
+
+          // Düğüm noktaları + siyah konturlu etiketler
+          const nodeGroup = gRoot.append("g");
+          NODES.forEach(n => {
+            const [x, y] = projection(n.coords);
+            const col = n.role === "origin" ? "#dc2626" : (n.role === "transit" ? "#f59e0b" : "#10b981");
+
+            // Nabız halkası
+            const pulse = nodeGroup.append("circle")
+              .attr("cx", x).attr("cy", y).attr("r", 6)
+              .attr("fill", "none").attr("stroke", col).attr("stroke-width", 1.5).attr("opacity", 0.7);
+            pulse.append("animate").attr("attributeName", "r").attr("from", 5).attr("to", 16).attr("dur", "2.2s").attr("repeatCount", "indefinite");
+            pulse.append("animate").attr("attributeName", "opacity").attr("from", 0.85).attr("to", 0).attr("dur", "2.2s").attr("repeatCount", "indefinite");
+
+            nodeGroup.append("circle")
+              .attr("cx", x).attr("cy", y).attr("r", 5.2)
+              .attr("fill", col).attr("stroke", "#000000").attr("stroke-width", 1.6)
+              .style("cursor", "pointer")
+              .on("mousemove", (ev) => showTip(ev, `<div class="font-mono font-bold text-amber-300 mb-1">${n.name} (${n.id})</div><div>${n.note}</div>`))
+              .on("mouseleave", hideTip);
+
+            nodeGroup.append("text")
+              .attr("x", x + 8).attr("y", y + 3)
+              .text(n.id)
+              .attr("font-family", "JetBrains Mono, monospace")
+              .attr("font-size", "10.5px")
+              .attr("font-weight", "700")
+              .attr("fill", "#ffffff")
+              .attr("stroke", "#000000")
+              .attr("stroke-width", "3.2px")
+              .attr("paint-order", "stroke");
+          });
+        });
+
+      // Zoom & Pan (1x - 8x)
+      const zoom = d3.zoom().scaleExtent([1, 8]).on("zoom", (ev) => gRoot.attr("transform", ev.transform));
+      svg.call(zoom);
+
+      const PRESETS = {
+        world: d3.zoomIdentity,
+        tr_uk: d3.zoomIdentity.translate(-520, -140).scale(2.1),
+        latam: d3.zoomIdentity.translate(-140, -180).scale(1.85),
+        asia: d3.zoomIdentity.translate(-860, -170).scale(2.0),
+      };
+      document.querySelectorAll(".bm-zoom-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const t = PRESETS[btn.dataset.zoom] || d3.zoomIdentity;
+          svg.transition().duration(650).call(zoom.transform, t);
+        });
+      });
+    })();
   </script>
 </body>
 </html>

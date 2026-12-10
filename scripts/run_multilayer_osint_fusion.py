@@ -836,8 +836,19 @@ def run_fusion(push: bool = False, with_private: bool = False, private_dir: Path
         })
     convergence_list.sort(key=lambda x: (x["independentLayers"], x["signalCount"]), reverse=True)
 
-    # Kamusal akış için dengeli katman seçimi (her katmandan temsil + en taze sinyaller)
-    all_cleaned = list(dedup.values())
+    # Kamusal akış için dengeli katman seçimi (global spor/gürültü kalkanı dahil)
+    global_noise_re = re.compile(
+        r"(voleybol|volley\b|mağlup\s+etti|galip\s+geldi|basketbol|futbol|süper\s+lig|"
+        r"şampiyonlar\s+ligi|kupa\s+maçı|voleybol\s+federasyonu|basketbol\s+federasyonu|"
+        r"missing\s+\d+-year-old|missing\s+child|meat\s+cartel|school\s+shooter|"
+        r"returned\s+guns|opposition\s+leader|sentenced\s+to\s+\d+\s+years|"
+        r"hazardous\s+waste\s+trafficking)",
+        re.IGNORECASE,
+    )
+    all_cleaned = [
+        v for v in dedup.values()
+        if not global_noise_re.search(f"{v.get('title', '')} {v.get('summary', '')}")
+    ]
     all_cleaned.sort(
         key=lambda x: (
             len(x["_layers"]),
