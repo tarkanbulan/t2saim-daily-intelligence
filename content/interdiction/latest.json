@@ -1,15 +1,15 @@
 {
   "schemaVersion": "1.0",
-  "updatedAtUtc": "2026-12-09T05:00:24Z",
-  "updatedAtTsi": "09.12.2026 08:00 UTC+3",
+  "updatedAtUtc": "2026-12-10T05:00:24Z",
+  "updatedAtTsi": "10.12.2026 08:00 UTC+3",
   "generator": "gcp-free-tier-interdiction-radar",
   "scheduleTsi": "Her gün 08:00 TSİ (05:00 UTC)",
   "summary": {
     "totalAlerts": 60,
-    "vectorA": 48,
-    "vectorB": 9,
+    "vectorA": 49,
+    "vectorB": 8,
     "vectorC": 3,
-    "countriesCovered": 19
+    "countriesCovered": 17
   },
   "feeds": [
     {
@@ -33,8 +33,8 @@
       "name": "BM Güvenlik Konseyi Yaptırım Akışı",
       "vector": "A",
       "url": "https://news.un.org/feed/subscribe/en/news/topic/peace-and-security/feed/rss.xml",
-      "status": "ok",
-      "itemsFetched": 3
+      "status": "err:ParseError",
+      "itemsFetched": 0
     },
     {
       "id": "icij-feed",
@@ -86,6 +86,47 @@
     }
   ],
   "alerts": [
+    {
+      "id": "tr-legal-tr-beb8d11d0e",
+      "date": "2026-12-09",
+      "vector": "A",
+      "vectorLabel": "Türkiye Hukuk, Tahkim & Soruşturma",
+      "severity": "high",
+      "agency": "Türkiye Hukuk & Soruşturma Radarı",
+      "title": "Halkbank, Modena Volley'i 3-1 Mağlup Etti - Türkiye Voleybol Federasyonu",
+      "summary": "Halkbank, Modena Volley'i 3-1 Mağlup Etti Türkiye Voleybol Federasyonu",
+      "country": "Türkiye",
+      "iso3": "TUR",
+      "lat": 39.9334,
+      "lon": 32.8597,
+      "entities": [
+        "Türkiye Hukuk & Soruşturma Radarı",
+        "Türkiye",
+        "Türkiye Hukuk & Tahkim"
+      ],
+      "sourceName": "Türkiye Mahkeme, Tahkim, MASAK & Soruşturma (TR)",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1yWGdpMXBsMlZIZHFYT1FkLWNBZEVhRS1aYUd6NGRETzV0VFFxY3VyYlFnY19EMnhrNFBtTUc2V2UtQ1BSaGZGNmFCZnVQREFERy04aVFLUHQ3VkN0aWdxeDVuTUxCZG1ScnJhYnR0UmtZYUk?oc=5"
+    },
+    {
+      "id": "ofac-392a875792",
+      "date": "2026-12-09",
+      "vector": "A",
+      "vectorLabel": "Resmi Yaptırım & Statü",
+      "severity": "critical",
+      "agency": "US OFAC",
+      "title": "Counter Terrorism and Counter Narcotics Designations",
+      "summary": "US OFAC Resmi Güncelleme (2026-12-09): Counter Terrorism and Counter Narcotics Designations",
+      "country": "Küresel / Çoklu Bölge",
+      "iso3": "USA",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "entities": [
+        "US OFAC",
+        "Küresel / Çoklu Bölge"
+      ],
+      "sourceName": "US OFAC Recent Actions",
+      "sourceUrl": "https://ofac.treasury.gov/recent-actions/20261209"
+    },
     {
       "id": "unsc-sanctions-35d3b92583",
       "date": "2026-12-08",
@@ -168,6 +209,27 @@
       ],
       "sourceName": "Türkiye Mahkeme, Tahkim, MASAK & Soruşturma (TR)",
       "sourceUrl": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE94SVZnLWR2LUhrN08xbnVBT1R4dGpSMUJZYjhDcVhGWlVJUHdCbk9INGtvZHAwZEI4eWtnMnR4U3dQMDh4U29IeF9rSmpCQ0dpLU5uYzZ1U2F0OGJDTkHSAWNBVV95cUxQbXdqYUhlNmhCMm9Ea3FMell0LTJMaWxrYkh2NlVqN2VRRXNSY2Jxakc4QnNTU0k2a2Y1MnlsQlZ1ejh4SkJJSnpXVjd3Yl9uY0drcDl6ZFh5NUtwU0ZVTjJhdjQ?oc=5"
+    },
+    {
+      "id": "tr-legal-en-6af4eab491",
+      "date": "2026-12-08",
+      "vector": "A",
+      "vectorLabel": "Türkiye Hukuk, Tahkim & Soruşturma",
+      "severity": "high",
+      "agency": "Uluslararası Hukuk & Tahkim Radarı",
+      "title": "Turkish airport services investor files treaty claim against India - Global Arbitration Review",
+      "summary": "Turkish airport services investor files treaty claim against India Global Arbitration Review",
+      "country": "Türkiye",
+      "iso3": "TUR",
+      "lat": 39.9334,
+      "lon": 32.8597,
+      "entities": [
+        "Uluslararası Hukuk & Tahkim Radarı",
+        "Türkiye",
+        "Türkiye Hukuk & Tahkim"
+      ],
+      "sourceName": "Türkiye Uluslararası Mahkeme & Tahkim (Halkbank / ICSID / DOJ / ECHR)",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPTlNMLWRxaUF3NE1fTGxoLVNONm5lMW8yNWNpTmtqVTZzSVVtS0pPZFEzbmdieHRraGdHdkpsRmZiTmVubGUzMWttdFF6SVpWWVc5ZEZtOEc4eTgxdHFweFVZbW9ZYmpLaW1OQi1JTExkYXlzUEEyNU53RVFtcnVJNlM0cm1BdzdlUnJ1X1RjSkhMQjA2R09ZUmN3OHJJRXNkazJsdTdBcDY2MngxZHk4?oc=5"
     },
     {
       "id": "ofac-4225410569",
@@ -436,6 +498,27 @@
       ],
       "sourceName": "Türkiye Mahkeme, Tahkim, MASAK & Soruşturma (TR)",
       "sourceUrl": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE00Wi1BVmpvYWl3VXJCSl9RNWtqdTJXa3lTWjluMWw0SWZZQ1dVVngyb1VLal9ETGlsOXRWWnJocWFUR3p5amhoOUlucjdVMklieGc?oc=5"
+    },
+    {
+      "id": "tr-legal-tr-8290f491b1",
+      "date": "2026-12-03",
+      "vector": "A",
+      "vectorLabel": "Türkiye Hukuk, Tahkim & Soruşturma",
+      "severity": "high",
+      "agency": "Türkiye Hukuk & Soruşturma Radarı",
+      "title": "SİVAS BAROSU’NDA TBB TAHKİM MERKEZİ DURUŞMA SALONU AÇILDI - Türkiye Barolar Birliği",
+      "summary": "SİVAS BAROSU’NDA TBB TAHKİM MERKEZİ DURUŞMA SALONU AÇILDI Türkiye Barolar Birliği",
+      "country": "Türkiye",
+      "iso3": "TUR",
+      "lat": 39.9334,
+      "lon": 32.8597,
+      "entities": [
+        "Türkiye Hukuk & Soruşturma Radarı",
+        "Türkiye",
+        "Türkiye Hukuk & Tahkim"
+      ],
+      "sourceName": "Türkiye Mahkeme, Tahkim, MASAK & Soruşturma (TR)",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMingFBVV95cUxORmxuUWlPek9DN2duc1FHajQ4V2czWk1vX3ZFSHY4ZWluYmY2S0Q3MDRTMzh1ZHNPNE16dUE5VHhQeEd5dTYzZU00b1R0NWV6ZU5KWUVxT005NlFIdHRab09DMjd1bHp5Z3hLOVRHSFNkVW9QZEI1bHRGMlVQZVRGbkZ2NTNQenJaVHlHR0hPN2djb01DMzY3bE1jSkRmZw?oc=5"
     },
     {
       "id": "tr-legal-en-49e048ef4c",
@@ -1242,86 +1325,6 @@
       ],
       "sourceName": "Türkiye Uluslararası Mahkeme & Tahkim (Halkbank / ICSID / DOJ / ECHR)",
       "sourceUrl": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE8zMmVHX3VjVDdrZXFrMm5UWVFzY2JNZTR0MVBoWHY3Wk5RZVdwOVM1WmNsbE5kVXNnNndBSlV2TVZSWkVkNTJlMGVxY3FOclRsUVF2bzhOZkdGUzQ?oc=5"
-    },
-    {
-      "id": "ofac-b4fc29c4eb",
-      "date": "2026-11-20",
-      "vector": "A",
-      "vectorLabel": "Resmi Yaptırım & Statü",
-      "severity": "critical",
-      "agency": "US OFAC",
-      "title": "Iran Designations; Issuance of Cuba Frequently Asked Questions",
-      "summary": "US OFAC Resmi Güncelleme (2026-11-20): Iran Designations; Issuance of Cuba Frequently Asked Questions",
-      "country": "İran",
-      "iso3": "IRN",
-      "lat": 35.6892,
-      "lon": 51.389,
-      "entities": [
-        "US OFAC",
-        "İran"
-      ],
-      "sourceName": "US OFAC Recent Actions",
-      "sourceUrl": "https://ofac.treasury.gov/recent-actions/20261120"
-    },
-    {
-      "id": "icij-feed-9a36815d7f",
-      "date": "2026-11-20",
-      "vector": "B",
-      "vectorLabel": "Büyük Veri Sızıntısı & Araştırma",
-      "severity": "high",
-      "agency": "ICIJ",
-      "title": "Medical device makers have gotten worse at disclosing when their products harm people, new study finds. The FDA let them.",
-      "summary": "The agency allowed some companies to send in “incomplete, inaccurate, and delayed” information, resulting in an undercount of at least 12,000 adverse events, researchers said.",
-      "country": "Küresel / Çoklu Bölge",
-      "iso3": "USA",
-      "lat": 38.9072,
-      "lon": -77.0369,
-      "entities": [
-        "ICIJ",
-        "Küresel / Çoklu Bölge"
-      ],
-      "sourceName": "ICIJ Investigative Feed",
-      "sourceUrl": "https://www.icij.org/investigations/implant-files/medical-device-makers-have-gotten-worse-at-disclosing-when-their-products-harm-people-new-study-finds-the-fda-let-them/"
-    },
-    {
-      "id": "ofac-a467bdf093",
-      "date": "2026-11-19",
-      "vector": "A",
-      "vectorLabel": "Resmi Yaptırım & Statü",
-      "severity": "critical",
-      "agency": "US OFAC",
-      "title": "Counter Narcotics Designations; Cyber-related Designations; Issuance of Illicit Drugs General License; Issuance of Amended Russia-related General License and Frequently Asked Questions",
-      "summary": "US OFAC Resmi Güncelleme (2026-11-19): Counter Narcotics Designations; Cyber-related Designations; Issuance of Illicit Drugs General License; Issuance of Amended Russia-related General License and Frequently Asked Questions",
-      "country": "Rusya",
-      "iso3": "RUS",
-      "lat": 55.7558,
-      "lon": 37.6173,
-      "entities": [
-        "US OFAC",
-        "Rusya"
-      ],
-      "sourceName": "US OFAC Recent Actions",
-      "sourceUrl": "https://ofac.treasury.gov/recent-actions/20261119"
-    },
-    {
-      "id": "ofac-2026-11-19-ndrangheta-comanchero",
-      "date": "2026-11-19",
-      "vector": "A",
-      "vectorLabel": "Resmi Yaptırım & Statü",
-      "severity": "high",
-      "agency": "US OFAC",
-      "title": "US OFAC, 'Ndrangheta (Kanada) ve Comanchero Suç Ağları ile Siber Düğümlere Yaptırım Getirdi",
-      "summary": "OFAC, Kanada bağlantılı 'Ndrangheta mafya şebekesi, Comanchero suç örgütü ve bağlantılı siber düğümlere yönelik narkotik ve siber kapsamlı yaptırım kararları yayımladı.",
-      "country": "Kanada",
-      "iso3": "CAN",
-      "lat": 43.6532,
-      "lon": -79.3832,
-      "entities": [
-        "'Ndrangheta Canada Network",
-        "Comanchero OMG"
-      ],
-      "sourceName": "US OFAC Recent Actions",
-      "sourceUrl": "https://ofac.treasury.gov/recent-actions"
     }
   ]
 }
