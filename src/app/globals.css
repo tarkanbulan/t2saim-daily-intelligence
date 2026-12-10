@@ -225,3 +225,13 @@ body {
   color: #7627bb;
   border: 1px solid #e9d2fd;
 }
+
+/* Clean bilingual (TR / EN-US) toggle: hide Google Translate top banner */
+.goog-te-banner-frame.skiptranslate,
+iframe.skiptranslate,
+#goog-gt-tt {
+  display: none !important;
+}
+body {
+  top: 0 !important;
+}

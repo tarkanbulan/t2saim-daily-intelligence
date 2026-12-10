@@ -4,6 +4,7 @@ import Link from "next/link";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
 import ReaderDzvWidget from "../components/ReaderDzvWidget";
+import BilingualToggle from "../components/BilingualToggle";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
@@ -104,6 +105,7 @@ export default function RootLayout({
               >
                 Özel Konular
               </Link>
+              <BilingualToggle />
             </nav>
           </div>
         </header>
