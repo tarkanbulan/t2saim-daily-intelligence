@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="tr">
+<!-- Chosen Palette: Warm Stone & Forensic Slate (#FAF9F6 background, #FFFFFF cards, #1C1917 primary text, #1E3A5F forensic navy accent, #115E59 official institutional teal, #B45309 investigative amber) -->
+<!-- Application Structure Plan: The SPA is architected into 6 task-oriented forensic modules rather than a linear wall of text: (1) Executive Overview & Macro Metrics with interactive Chart.js visualizations of global match-fixing distribution and live-betting concentration; (2) Interactive 6-Axis Laundering & Manipulation Architecture explorer allowing analysts to inspect mechanisms, real cases, legal loopholes, and EU 2024/1624 AML milestones; (3) Regional Corridors & Turkey Investigation Hub with interactive corridor switching (Turkey E-Money/Crypto & Football Probes, Balkans-Europe, Latin America Narco-Capital) and comparative Chart.js financial volume charts; (4) Full 24-Case Verified Forensic Database with multi-dimensional filtering (Verification Source, Typology, Sport, Legal Status, Search) and a detailed case inspection modal; (5) Interactive OSINT 6 Mirror-Data Indicator Matrix allowing users to audit open-source red flags; and (6) Explicit Transparency & Unverified Boundaries ('VERİ YOK / DOĞRULANAMADI') module preserving zero-speculation rigor. -->
+<!-- Visualization & Content Choices: 1) Sportradar 2025 Suspicious Matches by Sport -> Compare across disciplines -> Horizontal Bar Chart -> Hover tooltips -> Clear comparison of 1,116 flagged matches (Chart.js Canvas). 2) Betting Anomaly Timing & Youth Share -> Proportions & Shifts -> Interactive Doughnut Chart with mode toggle (Live vs Pre-match 77%/23%, First 30 Mins 58%/42%, ULIS U18 Youth 11.3%/88.7%) -> Dynamic dataset update (Chart.js Canvas). 3) Turkey E-Money Volumes & Seizures vs Chelsea Off-Balance Breakdown -> Financial Magnitude Comparison -> Grouped/Stacked Bar Chart with view switcher -> Direct comparison of PayFix (45.17B TL) and Papara (12.88B TL) flows (Chart.js Canvas). 4) 6-Axis & Regional Corridors -> Organize complex typologies -> Tabbed/Interactive HTML/CSS Cards + Structured Data Grids -> Zero clutter, rapid synthesis. 5) 24 Verified Cases -> Explore & Filter -> Vanilla JS state-driven filterable table + detail modal. CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+<head><script>try{if(localStorage.getItem("site_lang")==="en-US"&&!location.search.includes("force=tr")){location.replace("/special/sports-forensic-finance-en.html");}}catch(e){}</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spor Sektöründe Adli Finans ve Bütünlük Araştırması</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #FAF9F6;
+      color: #1C1917;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .chart-container {
+      position: relative;
+      width: 100%;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 300px;
+      max-height: 380px;
+    }
+    @media (min-width: 768px) {
+      .chart-container {
+        height: 340px;
+      }
+    }
+    .nav-pill.active {
+      background-color: #1E3A5F;
+      color: #FFFFFF;
+    }
+    .axis-btn.active {
+      border-color: #1E3A5F;
+      background-color: #F0F4F8;
+      box-shadow: 0 1px 3px rgba(30, 58, 95, 0.12);
+    }
+    .corridor-tab.active {
+      background-color: #1E3A5F;
+      color: #FFFFFF;
+      border-color: #1E3A5F;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #F5F5F4;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #D6D3D1;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body class="antialiased overflow-x-hidden selection:bg-[#1E3A5F] selection:text-white">
+
+  <header class="sticky top-0 z-40 bg-[#FAF9F6]/95 backdrop-blur border-b border-stone-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-3">
+        <div class="flex items-start sm:items-center gap-3">
+          <div class="w-10 h-10 rounded-lg bg-[#1E3A5F] text-white flex items-center justify-center font-bold text-lg shrink-0 shadow-sm">
+            ⚖️
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[11px] font-mono-code uppercase tracking-wider px-2 py-0.5 rounded bg-teal-900/10 text-teal-900 font-semibold">
+                Sıfır Spekülasyon Protokolü
+              </span>
+              <span class="text-[11px] font-mono-code text-stone-500">
+                FATF • UNODC • EUROPOL • MASAK • TCMB • TFF • DOJ/OFAC
+              </span>
+            </div>
+            <h1 class="text-base sm:text-lg font-extrabold text-stone-900 leading-tight mt-0.5">
+              Küresel ve Türkiye Bağlantılı Spor Sektöründe Adli Finans Araştırması
+            </h1>
+          </div>
+        </div>
+        <nav class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 custom-scrollbar" aria-label="Bölüm Navigasyonu">
+          <a href="#bolum-ozet" class="nav-pill active whitespace-nowrap px-3 py-1.5 rounded-md text-xs font-semibold text-stone-700 hover:bg-stone-200/70 transition">
+            1. Yönetici Özeti
+          </a>
+          <a href="#bolum-eksenler" class="nav-pill whitespace-nowrap px-3 py-1.5 rounded-md text-xs font-semibold text-stone-700 hover:bg-stone-200/70 transition">
+            2. 6 Eksen Mimarisi
+          </a>
+          <a href="#bolum-koridorlar" class="nav-pill whitespace-nowrap px-3 py-1.5 rounded-md text-xs font-semibold text-stone-700 hover:bg-stone-200/70 transition">
+            3. Türkiye & Koridorlar
+          </a>
+          <a href="#bolum-vakalar" class="nav-pill whitespace-nowrap px-3 py-1.5 rounded-md text-xs font-semibold text-stone-700 hover:bg-stone-200/70 transition">
+            4. 24 Doğrulanmış Vaka
+          </a>
+          <a href="#bolum-osint" class="nav-pill whitespace-nowrap px-3 py-1.5 rounded-md text-xs font-semibold text-stone-700 hover:bg-stone-200/70 transition">
+            5. OSINT Matrisi
+          </a>
+          <a href="#bolum-sinirlar" class="nav-pill whitespace-nowrap px-3 py-1.5 rounded-md text-xs font-semibold text-stone-700 hover:bg-stone-200/70 transition">
+            6. Veri Sınırları
+          </a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-14">
+
+    <section id="bolum-ozet" class="scroll-mt-24 space-y-6">
+      <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="text-xs font-mono-code font-semibold uppercase tracking-wider text-[#1E3A5F]">
+            BÖLÜM 01 — MAKRO BULGULAR VE YÖNETİCİ ÖZETİ
+          </span>
+          <div class="flex items-center gap-2 text-xs">
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-900 border border-teal-200 font-medium">
+              🏛️ [RESMİ KURUM]
+            </span>
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-900 border border-amber-200 font-medium">
+              📰 [BAĞIMSIZ ARAŞTIRMA / BASIN]
+            </span>
+          </div>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-stone-900 tracking-tight mb-3">
+          Spor Ekosisteminde Kapalı Devre Suç Geliri Aklama ve Manipülasyon Mimarisi
+        </h2>
+        <p class="text-stone-600 text-sm sm:text-base leading-relaxed">
+          Bu bölüm, birincil adli finans, denetim ve kolluk dosyalarının (FATF, UNODC, Europol, EPPO, ABD DOJ/OFAC, UKGC, FIFA/UEFA/FA/CAS ile Türkiye'de MASAK, TCMB, İçişleri Bakanlığı, TFF ve Cumhuriyet Başsavcılıkları) sentezini sunar. Aşağıdaki temel göstergeler ve etkileşimli grafikler, offshore transfer ödemelerinden elektronik para kiralık hesap ağlarına ve çok branşlı canlı bahis manipülasyonlarına uzanan küresel ölçeği özetlemektedir. Resmi kayıtlarda yer almayan tüm teknik kırılımlar masumiyet karinesi ve sıfır spekülasyon ilkeleri gereği <span class="font-mono-code text-xs bg-stone-100 px-1.5 py-0.5 rounded text-stone-800">VERİ YOK / DOĞRULANAMADI</span> olarak ayrıştırılmıştır.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+          <div class="rounded-xl bg-[#FAF9F6] border border-stone-200 p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between text-xs text-stone-500 mb-1">
+                <span>Türkiye E-Para Bahis Hacmi</span>
+                <span class="font-mono-code text-teal-800 font-semibold">[RESMİ]</span>
+              </div>
+              <div class="text-2xl font-extrabold font-mono-code text-stone-900">58,05 Milyar ₺</div>
+            </div>
+            <p class="text-xs text-stone-600 mt-2 leading-snug">
+              PayFix (45,17 Milyar ₺ / 43.861 hesap) ve Papara (12,88 Milyar ₺ / 26.012 hesap) dosyalarındaki toplam tespit hacmi.
+            </p>
+          </div>
+
+          <div class="rounded-xl bg-[#FAF9F6] border border-stone-200 p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between text-xs text-stone-500 mb-1">
+                <span>Dondurulan Kripto Varlık</span>
+                <span class="font-mono-code text-amber-800 font-semibold">[BASIN/SAVCILIK]</span>
+              </div>
+              <div class="text-2xl font-extrabold font-mono-code text-stone-900">€460.000.000</div>
+            </div>
+            <p class="text-xs text-stone-600 mt-2 leading-snug">
+              30 Ocak 2026 tarihli MASAK raporu doğrultusunda Veysel Şahin'in küresel platformlarda dondurulan kripto varlığı.
+            </p>
+          </div>
+
+          <div class="rounded-xl bg-[#FAF9F6] border border-stone-200 p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between text-xs text-stone-500 mb-1">
+                <span>Bilanço Dışı Transfer Ödemesi</span>
+                <span class="font-mono-code text-teal-800 font-semibold">[RESMİ]</span>
+              </div>
+              <div class="text-2xl font-extrabold font-mono-code text-stone-900">£47.524.925</div>
+            </div>
+            <p class="text-xs text-stone-600 mt-2 leading-snug">
+              FA Temyiz Kurulu (Temmuz 2026) kararıyla Chelsea FC'nin 2011–2018 dönemi offshore 3. taraf ve kayıtsız menajer ödemeleri.
+            </p>
+          </div>
+
+          <div class="rounded-xl bg-[#FAF9F6] border border-stone-200 p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between text-xs text-stone-500 mb-1">
+                <span>Küresel Şüpheli Maç (2025)</span>
+                <span class="font-mono-code text-amber-800 font-semibold">[SPORTRADAR]</span>
+              </div>
+              <div class="text-2xl font-extrabold font-mono-code text-stone-900">1.116 Maç</div>
+            </div>
+            <p class="text-xs text-stone-600 mt-2 leading-snug">
+              1 milyondan fazla müsabakada tespit edilen şüpheli maç sayısı; hareketlerin %77'si canlı bahiste gerçekleşti.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl border border-stone-200 p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <h3 class="text-base font-bold text-stone-900">Çok Branşlı Küresel Şüpheli Müsabaka Dağılımı (2025)</h3>
+              <span class="text-[11px] font-mono-code px-2 py-0.5 rounded bg-stone-100 text-stone-700">Sportradar UFDS</span>
+            </div>
+            <p class="text-xs text-stone-600 mb-4 leading-relaxed">
+              Europol'ün yıllık <strong class="text-stone-800">€120 milyon</strong> suç geliri tahminine paralel olarak, şike sendikaları üst lig futbolundan denetimi zayıf alt liglere ve bireysel/salon branşlarına yayılmıştır. Çubukların üzerine gelerek branş bazlı sayıları inceleyin.
+            </p>
+          </div>
+          <div class="chart-container">
+            <canvas id="sportradarChart"></canvas>
+          </div>
+          <div class="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between text-xs text-stone-500">
+            <span>Kapsam: >1.000.000 izlenen müsabaka (Diğer 11 branş: 11 maç)</span>
+            <span class="font-mono-code font-semibold text-stone-800">Toplam: 1.116</span>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-stone-200 p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+              <h3 class="text-base font-bold text-stone-900">Bahis Manipülasyonu Zamanlama ve Demografi Profili</h3>
+              <div class="inline-flex rounded-lg border border-stone-200 p-0.5 bg-stone-50 text-xs">
+                <button type="button" onclick="updateTimingChart('live')" id="btn-timing-live" class="px-2.5 py-1 rounded-md font-semibold bg-[#1E3A5F] text-white transition">
+                  Canlı Bahis
+                </button>
+                <button type="button" onclick="updateTimingChart('first30')" id="btn-timing-first30" class="px-2.5 py-1 rounded-md font-semibold text-stone-600 hover:text-stone-900 transition">
+                  İlk 30 Dk
+                </button>
+                <button type="button" onclick="updateTimingChart('youth')" id="btn-timing-youth" class="px-2.5 py-1 rounded-md font-semibold text-stone-600 hover:text-stone-900 transition">
+                  U18 Gençlik
+                </button>
+              </div>
+            </div>
+            <p id="timingChartDesc" class="text-xs text-stone-600 mb-4 leading-relaxed">
+              Sportradar 2025 verilerine göre şüpheli bahis hareketlerinin <strong>%77'si canlı bahis</strong> pazarlarında yoğunlaşmaktadır. Üstteki düğmeleri kullanarak ilk 30 dakika kırılma oranını ve ULIS 2025 U18 gençlik alarm payını görüntüleyin.
+            </p>
+          </div>
+          <div class="chart-container">
+            <canvas id="timingDonutChart"></canvas>
+          </div>
+          <div class="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between text-xs text-stone-500">
+            <span id="timingChartFooter">Kaynak: Sportradar Integrity in Action 2025</span>
+            <span class="font-mono-code font-semibold text-amber-800">ULIS Yıllık Alarm Artışı: +%49</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-stone-200 p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 class="text-base font-bold text-stone-900">Kritik Düzenleyici Dönüm Noktaları (2015 – 2029)</h3>
+            <p class="text-xs text-stone-600">Spor sektöründeki AML/CFT ve transfer denetim boşluklarını kapatmaya yönelik bağlayıcı hukuki adımlar.</p>
+          </div>
+          <span class="text-xs font-mono-code px-2.5 py-1 rounded bg-teal-900/10 text-teal-900 font-semibold self-start">
+            (AB) 2024/1624 Tüzüğü Yürürlük Takvimi
+          </span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+          <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
+            <div class="text-xs font-mono-code font-bold text-[#1E3A5F]">1 MAYIS 2015</div>
+            <div class="text-sm font-bold text-stone-900 mt-1">FIFA TPO Yasağı (m. 18ter)</div>
+            <p class="text-xs text-stone-600 mt-1">Üçüncü taraf oyuncu mülkiyeti yasaklandı; Santos, Sevilla, Twente ve FC Seraing yaptırıma tabi tutuldu.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
+            <div class="text-xs font-mono-code font-bold text-[#1E3A5F]">2020 REGÜLASYONU</div>
+            <div class="text-sm font-bold text-stone-900 mt-1">Köprü Transfer Yasağı (m. 5bis)</div>
+            <p class="text-xs text-stone-600 mt-1">Sportif amaçsız kısa süreli aracı kulüp transferleri yasaklandı (Paris FC – Angers SCO emsal kararı).</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
+            <div class="text-xs font-mono-code font-bold text-[#1E3A5F]">16 MAYIS 2025</div>
+            <div class="text-sm font-bold text-stone-900 mt-1">UKGC White-Label Müdahalesi</div>
+            <p class="text-xs text-stone-600 mt-1">TGP Europe £3,3M ceza sonrası pazardan çekildi; 5 Premier League kulübüne resmi kovuşturma uyarısı gönderildi.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#1E3A5F]/5 border border-[#1E3A5F]/30">
+            <div class="text-xs font-mono-code font-bold text-[#1E3A5F]">10 TEMMUZ 2029</div>
+            <div class="text-sm font-bold text-stone-900 mt-1">AB Doğrudan AML Yükümlülüğü</div>
+            <p class="text-xs text-stone-600 mt-1">Profesyonel kulüpler ve menajerler "yükümlü kuruluş" olacak; €10.000 üzeri UBO/PEP, €5M üzeri sıkılaştırılmış tedbir zorunlu.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="bolum-eksenler" class="scroll-mt-24 space-y-6">
+      <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm">
+        <span class="text-xs font-mono-code font-semibold uppercase tracking-wider text-[#1E3A5F]">
+          BÖLÜM 02 — 6 EKSENLİ AKLAMA VE MANİPÜLASYON HARİTASI
+        </span>
+        <h2 class="text-2xl font-extrabold text-stone-900 tracking-tight mt-1 mb-2">
+          Spor Sektöründeki Suç Geliri Akışlarının Yapısal Eksenleri
+        </h2>
+        <p class="text-stone-600 text-sm leading-relaxed mb-6">
+          Uluslararası mali istihbarat raporları, spor sektöründeki yasa dışı finansal hareketlerin birbirinden kopuk ihlaller olmadığını; offshore kurumsal gizlilik, kulüp sponsorluğu/mülkiyeti, perakende yasa dışı bahis tahsilatı ve kripto/transfer çıkışı katmanlarının entegre bir aklama mimarisi oluşturduğunu göstermektedir. İncelemek istediğiniz ekseni seçerek işleyiş mekanizmasını, doğrulanmış emsal dosyaları ve istismar edilen hukuki boşlukları görüntüleyin.
+        </p>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2.5 mb-6" id="axisSelectorGrid">
+          <button type="button" onclick="selectAxis(0)" class="axis-btn active text-left p-3 rounded-xl border border-stone-200 bg-white hover:border-stone-400 transition">
+            <div class="text-xs font-mono-code font-bold text-[#1E3A5F]">EKSEN 01</div>
+            <div class="text-xs font-bold text-stone-900 mt-1 line-clamp-2">Transferler, TPO & Offshore Menajerlik</div>
+          </button>
+          <button type="button" onclick="selectAxis(1)" class="axis-btn text-left p-3 rounded-xl border border-stone-200 bg-white hover:border-stone-400 transition">
+            <div class="text-xs font-mono-code font-bold text-[#1E3A5F]">EKSEN 02</div>
+            <div class="text-xs font-bold text-stone-900 mt-1 line-clamp-2">Kulüp Satın Alma & Paravan Sponsorluk</div>
+          </button>
+          <button type="button" onclick="selectAxis(2)" class="axis-btn text-left p-3 rounded-xl border border-stone-200 bg-white hover:border-stone-400 transition">
+            <div class="text-xs font-mono-code font-bold text-[#1E3A5F]">EKSEN 03</div>
+            <div class="text-xs font-bold text-stone-900 mt-1 line-clamp-2">Çok Branşlı Şike & Yasa Dışı Bahis</div>
+          </button>
+          <button type="button" onclick="selectAxis(3)" class="axis-btn text-left p-3 rounded-xl border border-stone-200 bg-white hover:border-stone-400 transition">
+            <div class="text-xs font-mono-code font-bold text-[#1E3A5F]">EKSEN 04</div>
+            <div class="text-xs font-bold text-stone-900 mt-1 line-clamp-2">İmaj Hakları, Gişe & Tesis İhaleleri</div>
+          </button>
+          <button type="button" onclick="selectAxis(4)" class="axis-btn text-left p-3 rounded-xl border border-stone-200 bg-white hover:border-stone-400 transition">
+            <div class="text-xs font-mono-code font-bold text-[#1E3A5F]">EKSEN 05</div>
+            <div class="text-xs font-bold text-stone-900 mt-1 line-clamp-2">Bölgesel Koridor Entegrasyonu</div>
+          </button>
+          <button type="button" onclick="selectAxis(5)" class="axis-btn text-left p-3 rounded-xl border border-stone-200 bg-white hover:border-stone-400 transition">
+            <div class="text-xs font-mono-code font-bold text-[#1E3A5F]">EKSEN 06</div>
+            <div class="text-xs font-bold text-stone-900 mt-1 line-clamp-2">OSINT Ayna Veri Denetim Katmanı</div>
+          </button>
+        </div>
+
+        <div id="axisDetailPanel" class="rounded-2xl bg-[#FAF9F6] border border-stone-200 p-5 sm:p-6">
+        </div>
+      </div>
+    </section>
+
+    <section id="bolum-koridorlar" class="scroll-mt-24 space-y-6">
+      <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+          <div>
+            <span class="text-xs font-mono-code font-semibold uppercase tracking-wider text-[#1E3A5F]">
+              BÖLÜM 03 — BÖLGESEL KORİDOR ANALİZİ VE TÜRKİYE DOSYASI
+            </span>
+            <h2 class="text-2xl font-extrabold text-stone-900 tracking-tight mt-1">
+              Sınır Ötesi Para Akışı Koridorları ve Yerel Yansımalar
+            </h2>
+            <p class="text-stone-600 text-sm leading-relaxed mt-2 max-w-3xl">
+              Bu bölüm, suç gelirlerinin coğrafi hareket güzergâhlarını üç ana koridorda ayrıştırır: Türkiye'deki elektronik para/kripto tahsilat omurgası ve profesyonel futbol soruşturmaları; Balkanlar–Doğu Avrupa–Batı Avrupa transfer/bahis hattı; ve Latin Amerika narko-kartellerinin kulüp ve menajerlik ağları.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 shrink-0">
+            <button type="button" onclick="selectCorridor('turkey')" id="tab-corridor-turkey" class="corridor-tab active px-3.5 py-2 rounded-lg border border-stone-300 text-xs font-bold transition">
+              🇹🇷 Türkiye Koridoru
+            </button>
+            <button type="button" onclick="selectCorridor('europe')" id="tab-corridor-europe" class="corridor-tab px-3.5 py-2 rounded-lg border border-stone-300 text-xs font-bold text-stone-700 bg-white hover:bg-stone-50 transition">
+              🇪🇺 Balkanlar & Avrupa
+            </button>
+            <button type="button" onclick="selectCorridor('latam')" id="tab-corridor-latam" class="corridor-tab px-3.5 py-2 rounded-lg border border-stone-300 text-xs font-bold text-stone-700 bg-white hover:bg-stone-50 transition">
+              🌎 Latin Amerika Narko-Ağı
+            </button>
+          </div>
+        </div>
+
+        <div id="corridorContent"></div>
+      </div>
+    </section>
+
+    <section id="bolum-vakalar" class="scroll-mt-24 space-y-6">
+      <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+          <div>
+            <span class="text-xs font-mono-code font-semibold uppercase tracking-wider text-[#1E3A5F]">
+              BÖLÜM 04 — DOĞRULANMIŞ VAKALAR VERİTABANI (2012 – 2026)
+            </span>
+            <h2 class="text-2xl font-extrabold text-stone-900 tracking-tight mt-1">
+              Birincil Kaynaklı 24 Adli ve Disiplin Dosyası
+            </h2>
+            <p class="text-stone-600 text-sm leading-relaxed mt-2 max-w-3xl">
+              Raporda yer alan tüm doğrulanmış dosyaları kaynak doğrulama türüne, tipolojiye, spor branşına ve hukuki statüye göre filtreleyin. Herhangi bir vaka satırına tıklayarak tam adli özeti ve birincil kurum bağlantı adresini inceleyebilirsiniz.
+            </p>
+          </div>
+          <div class="text-xs font-mono-code bg-stone-100 px-3 py-2 rounded-lg text-stone-700 self-start lg:self-end">
+            Gösterilen Vaka: <strong id="caseCountDisplay" class="text-[#1E3A5F]">24</strong> / 24
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mb-5 bg-[#FAF9F6] p-4 rounded-xl border border-stone-200">
+          <div>
+            <label for="filterSearch" class="block text-[11px] font-mono-code uppercase text-stone-500 mb-1">Anahtar Kelime Ara</label>
+            <input type="text" id="filterSearch" oninput="filterCases()" placeholder="Chelsea, Papara, Messi, TGP..." class="w-full px-3 py-1.5 text-xs bg-white border border-stone-300 rounded-lg focus:outline-none focus:border-[#1E3A5F]">
+          </div>
+          <div>
+            <label for="filterVerification" class="block text-[11px] font-mono-code uppercase text-stone-500 mb-1">Kaynak Etiketi</label>
+            <select id="filterVerification" onchange="filterCases()" class="w-full px-3 py-1.5 text-xs bg-white border border-stone-300 rounded-lg focus:outline-none focus:border-[#1E3A5F]">
+              <option value="ALL">Tüm Kaynaklar</option>
+              <option value="RESMI_KURUM">[RESMİ KURUM]</option>
+              <option value="BAGIMSIZ_ARASTIRMA">[BAĞIMSIZ ARAŞTIRMA / BASIN]</option>
+            </select>
+          </div>
+          <div>
+            <label for="filterTypology" class="block text-[11px] font-mono-code uppercase text-stone-500 mb-1">Aklama / Suç Tipolojisi</label>
+            <select id="filterTypology" onchange="filterCases()" class="w-full px-3 py-1.5 text-xs bg-white border border-stone-300 rounded-lg focus:outline-none focus:border-[#1E3A5F]">
+              <option value="ALL">Tüm Tipolojiler</option>
+              <option value="TRANSFER_TPO">Transfer / TPO / Menajerlik</option>
+              <option value="PARAVAN_SPONSORLUK">Paravan Sponsorluk / Kulüp</option>
+              <option value="SIKE_BAHIS">Şike & Yasa Dışı Bahis</option>
+              <option value="IMAJ_HAKKI">İmaj Hakları & Vergi</option>
+              <option value="GISE_NAKIT">Gişe / Karaborsa / Nakit</option>
+              <option value="TESIS_IHALE">Tesis / Stadyum İhalesi</option>
+            </select>
+          </div>
+          <div>
+            <label for="filterSport" class="block text-[11px] font-mono-code uppercase text-stone-500 mb-1">Spor Branşı</label>
+            <select id="filterSport" onchange="filterCases()" class="w-full px-3 py-1.5 text-xs bg-white border border-stone-300 rounded-lg focus:outline-none focus:border-[#1E3A5F]">
+              <option value="ALL">Tüm Branşlar</option>
+              <option value="Futbol">Futbol</option>
+              <option value="Basketbol">Basketbol</option>
+              <option value="Tenis">Tenis</option>
+              <option value="Voleybol">Voleybol</option>
+              <option value="Çoklu">Çoklu Branş</option>
+            </select>
+          </div>
+          <div>
+            <label for="filterStatus" class="block text-[11px] font-mono-code uppercase text-stone-500 mb-1">Hukuki Statü</label>
+            <select id="filterStatus" onchange="filterCases()" class="w-full px-3 py-1.5 text-xs bg-white border border-stone-300 rounded-lg focus:outline-none focus:border-[#1E3A5F]">
+              <option value="ALL">Tüm Statüler</option>
+              <option value="Soruşturma">Soruşturma</option>
+              <option value="İddianame">İddianame</option>
+              <option value="Yaptırım">Yaptırım</option>
+              <option value="Mahkûmiyet">Mahkûmiyet</option>
+              <option value="FIU / Disiplin Raporu">FIU / Disiplin Raporu</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-stone-200 custom-scrollbar">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-stone-100 border-b border-stone-200 text-[11px] font-mono-code uppercase text-stone-600">
+                <th class="py-3 px-3.5">Tarih</th>
+                <th class="py-3 px-3.5">Doğrulama</th>
+                <th class="py-3 px-3.5">Ülke / Branş</th>
+                <th class="py-3 px-3.5">Dosya / Mekanizma Özeti</th>
+                <th class="py-3 px-3.5">Tutar / Hacim</th>
+                <th class="py-3 px-3.5">Hukuki Statü</th>
+                <th class="py-3 px-3.5 text-right">Detay</th>
+              </tr>
+            </thead>
+            <tbody id="casesTableBody" class="divide-y divide-stone-200 text-xs">
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="bolum-osint" class="scroll-mt-24 space-y-6">
+      <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+          <div>
+            <span class="text-xs font-mono-code font-semibold uppercase tracking-wider text-[#1E3A5F]">
+              BÖLÜM 05 — AÇIK KAYNAK (OSINT) 6 ADLİ GÖSTERGE MATRİSİ
+            </span>
+            <h2 class="text-2xl font-extrabold text-stone-900 tracking-tight mt-1">
+              "Ayna Veri" Karşılaştırmalı Durum Tespiti (Due Diligence) Aracı
+            </h2>
+            <p class="text-stone-600 text-sm leading-relaxed mt-2 max-w-3xl">
+              Bir spor kulübü devrinde, oyuncu transferinde veya bahis akışında manipülasyon şüphesini resmi açık kaynaklardan yakalamak için kullanılan 6 somut, ölçülebilir gösterge. Sentetik risk puanlaması yerine doğrudan adli kırmızı bayrak kriterlerini kontrol listesi olarak işaretleyebilirsiniz.
+            </p>
+          </div>
+          <div class="bg-[#FAF9F6] border border-stone-200 rounded-xl px-4 py-3 shrink-0">
+            <div class="text-[11px] font-mono-code text-stone-500">İŞARETLENEN KIRMIZI BAYRAK</div>
+            <div class="text-xl font-extrabold font-mono-code text-[#1E3A5F] mt-0.5">
+              <span id="osintCheckedCount">0</span> / 6 Gösterge
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="osintGrid">
+        </div>
+      </div>
+    </section>
+
+    <section id="bolum-sinirlar" class="scroll-mt-24 space-y-6">
+      <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="px-2.5 py-0.5 rounded bg-stone-800 text-white font-mono-code text-xs font-semibold">
+            VERİ YOK / DOĞRULANAMADI
+          </span>
+          <span class="text-xs font-mono-code uppercase tracking-wider text-stone-500">
+            BÖLÜM 06 — METODOLOJİK ŞEFFAFLIK VE KAPSAM SINIRLARI
+          </span>
+        </div>
+        <h2 class="text-2xl font-extrabold text-stone-900 tracking-tight mb-2">
+          Resmi Kayıtlarda Yer Almayan ve Doğrulanamayan Alanlar
+        </h2>
+        <p class="text-stone-600 text-sm leading-relaxed mb-6">
+          Bu adli araştırma, varsayım veya spekülasyon üretmemek amacıyla yalnızca birincil kurum kararları, iddianameler ve doğrulanmış açık kaynak bulgularıyla sınırlandırılmıştır. Aşağıdaki 6 başlık, kamuoyunda sıklıkla tartışılmasına karşın incelenen resmi belgelerde kesinleşmiş veri bulunmayan alanları tanımlar.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="limitationsGrid">
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-stone-200 bg-white mt-12 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-stone-500">
+      <div>
+        <p class="font-semibold text-stone-800">Küresel ve Türkiye Bağlantılı Spor Sektörü Adli Finans Araştırması</p>
+        <p class="mt-1">Devam eden soruşturma ve kovuşturmalarda adı geçen tüm gerçek ve tüzel kişiler açısından masumiyet karinesi esastır.</p>
+      </div>
+      <div class="font-mono-code text-[11px] bg-stone-100 px-3 py-1.5 rounded text-stone-700">
+        24 Doğrulanmış Dosya • 6 Adli Eksen • 6 OSINT Göstergesi
+      </div>
+    </div>
+  </footer>
+
+  <div id="caseModal" class="fixed inset-0 z-50 hidden bg-stone-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeCaseModal(event)">
+    <div class="bg-white rounded-2xl border border-stone-200 max-w-2xl w-full p-6 sm:p-7 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
+      <div class="flex items-start justify-between gap-4 border-b border-stone-100 pb-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1.5" id="modalBadges"></div>
+          <h3 class="text-lg sm:text-xl font-extrabold text-stone-900 leading-snug" id="modalTitle"></h3>
+        </div>
+        <button type="button" onclick="hideModal()" class="w-8 h-8 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold flex items-center justify-center shrink-0">
+          ✕
+        </button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-[#FAF9F6] p-3.5 rounded-xl border border-stone-200 text-xs">
+        <div>
+          <span class="text-stone-500 block font-mono-code text-[10px]">TARİH / ÜLKE</span>
+          <strong class="text-stone-900 mt-0.5 block" id="modalMetaLocation"></strong>
+        </div>
+        <div>
+          <span class="text-stone-500 block font-mono-code text-[10px]">FİNANSAL BÜYÜKLÜK</span>
+          <strong class="text-stone-900 font-mono-code mt-0.5 block" id="modalMetaAmount"></strong>
+        </div>
+        <div>
+          <span class="text-stone-500 block font-mono-code text-[10px]">HUKUKİ STATÜ</span>
+          <strong class="text-[#1E3A5F] mt-0.5 block" id="modalMetaStatus"></strong>
+        </div>
+      </div>
+      <div>
+        <h4 class="text-xs font-mono-code uppercase text-stone-500 mb-1.5">Adli Bulgu ve Mekanizma Özeti</h4>
+        <p class="text-sm text-stone-700 leading-relaxed" id="modalSummary"></p>
+      </div>
+      <div class="pt-3 border-t border-stone-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="text-xs text-stone-500">
+          Birincil Kaynak: <strong class="text-stone-800" id="modalSourceName"></strong>
+        </div>
+        <a id="modalSourceLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-[#1E3A5F] text-white text-xs font-semibold hover:bg-[#162C49] transition">
+          Birincil Kaynağı Aç ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const axesData = [
+      {
+        code: "EKSEN 01",
+        title: "Oyuncu Transferleri, Üçüncü Taraf Sahipliği (TPO) ve Offshore Menajer Komisyonları",
+        mechanism: "Oyuncu tescil hakkının objektif bir piyasa fiyatına sahip olmaması ('duygusal değerleme') ve milyonlarca Euroluk ödemelerin çoklu yetki alanlarındaki aracılar üzerinden hızla kapatılması dört temel yöntemle istismar edilmektedir: (1) Kulüp sahibiyle ilişkili vergi cenneti şirketleri üzerinden kayıtsız menajerlere bilanço dışı ödeme; (2) Yetiştirme tazminatı veya vergiyi aşmak için düşük profilli kulüpler üzerinden 6 haftalık 'köprü transferler'; (3) Gerçekte var olmayan 'hayalet oyuncu' transferleri ve karşılıklı takaslarla yapay sermaye kazancı yaratma; (4) Özel paylaşım sözleşmeleriyle kulüp transfer gelirlerinin offshore hesaplara zimmetlenmesi.",
+        cases: [
+          "Chelsea FC (2011–2018 / FA Kararı 2026): Abramoviç bağlantılı offshore şirketlerden 12 kişi/kuruluşa £47.524.925,74 bilanço dışı ödeme (£23,07M kayıtsız 7 menajere, £19,28M Willian ve Eto'o transfer bedeli olarak 2 şirkete). FA £10M, Premier League £10,75M ve UEFA €10M ceza uyguladı.",
+          "Paris FC & Angers SCO (FIFA 2021): Amatör oyuncunun Paris FC'ye tescil edilip 6 hafta sonra Angers SCO'ya aktarılması RSTP m. 5bis köprü transfer ihlali sayıldı.",
+          "GNK Dinamo Zagreb (Hırvatistan Yüksek Mahkemesi 2021): Zdravko Mamić'in Modrić ve Lovren transferlerinden kulübü 80,03M HRK zarara uğratıp 52,04M HRK haksız kazanç sağladığı kesinleşti.",
+          "Juventus FC (UEFA CFCB 2023 & Roma Mahkemesi 2025): Transfer değerleme/muhasebe ihlalleri nedeniyle €20M UEFA cezası ve Avrupa kupalarından men."
+        ],
+        loophole: "FATF (2009), kulüplerin ve menajerlerin finansal kuruluşlar gibi CDD ve STR yükümlüsü olmamasını temel boşluk olarak saptamıştır. Spor yaptırımları offshore banka gizliliğini aşamadığından AB (2024/1624 Tüzüğü), 10 Temmuz 2029 itibarıyla profesyonel kulüpleri ve menajerleri doğrudan AML 'yükümlü kuruluş' kapsamına almıştır.",
+        metricLabel: "Chelsea FC Kayıt Dışı Ödeme Kırılımı (£47,52M)",
+        metricDetails: "£23,07M Kayıtsız Menajerler • £19,28M Transfer Şirketleri • £3,80M Tescil Şirketi • £1,37M Bireyler"
+      },
+      {
+        code: "EKSEN 02",
+        title: "Kulüp Satın Alma, Paravan Sponsorluk ve 'Front Club' Mekanizması",
+        mechanism: "Organize suç örgütleri, mali kırılganlığı yüksek alt lig kulüplerini hem paravan aklama aracı ('front club') hem de toplumsal itibar kalkanı olarak devralmaktadır. Sponsorluk ayağında iki model öne çıkar: (a) Kulüp sponsorluk sözleşmelerine eklenen hayalet şirket komisyon faturalarıyla suç örgütlerine fon aktarılması; (b) Asya yasa dışı bahis ağlarının Man Adası/Curaçao/Malta merkezli 'white-label' (beyaz etiket) şemsiye lisans kılıfıyla üst lig kulüplerine forma sponsoru olarak küresel meşruiyet satın alması.",
+        cases: [
+          "TGP Europe & 5 Premier League Kulübü (UKGC 2025 & UNODC 2024): Kamboçya Sihanoukville siber dolandırıcılık yerleşkesiyle ortak yöneticiliğe sahip teknoloji şirketleri, Man Adası merkezli TGP Europe üzerinden Bournemouth (BJ88), Fulham (SBOTOP), Newcastle (FUN88/Sportsbet.io), Wolves (DEBET) ve Burnley (96.com) sponsorluklarına sızdı.",
+          "Corinthians – VaideBet (MP-SP İddianamesi 2025): R$ 360M sponsorluk anlaşmasındaki R$ 1,4M aracılık komisyonunun 36 taksitle hayalet şirketlere ve PCC uyuşturucu kartelinin futbol kolu UJ Football Talent'a aktarıldığı iddianameye girdi.",
+          "União de Leiria (Europol Matrioskas): Rus organize suç ağı iflas eden Portekiz 3. lig kulübünü vergi cenneti holdingleri üzerinden devralarak transfer ve bahis gelirlerini akladı.",
+          "Envigado F.C. & Club Deportivo Morumbi (ABD OFAC): Kolombiya (La Oficina de Envigado) ve Meksika (Flores DTO / Rafael Márquez) narko-kartellerinin kulüp mülkiyeti yaptırıma bağlandı."
+        ],
+        loophole: "Transparency International UK (2025), spor düzenleyicilerinin kulüp sahipliği testlerinde yalnızca belirli pay eşiğinin üzerindeki resmi hissedarlara bakmasının, özel sermaye fonları ve offshore trust yapılarıyla gerçek alıcıların gizlenmesine olanak tanıdığını ortaya koymuştur.",
+        metricLabel: "UKGC TGP Europe Yaptırım Etkisi",
+        metricDetails: "£3,3M Ceza Tebliği • Lisans İadesi • 5 Premier League Kulübüne Resmi Kovuşturma Uyarısı"
+      },
+      {
+        code: "EKSEN 03",
+        title: "Şike (Match-Fixing) ve Yasa Dışı Bahis Ağları (Çok Branşlı Analiz)",
+        mechanism: "UNODC (Bölüm 9), küresel bahis hacminin %65'ini barındıran Asya'da yasa dışı bahis pazarının yasal pazarın 10 katı olduğunu ve suç sendikalarının tespit edilmesi güç alt bahis kalemlerini ('spot-fixing') hedeflediğini vurgular: voleybolda kasten hatalı manşet/smaç ile set handikap farkı; basketbolda sahte sakatlıkla maçtan erken çıkma ('under' bahisleri) ve hakem rüşveti; teniste ITF alt tur sendikaları; İspanya'da ise uydu çanaklarıyla stadyum yayın gecikmesi ('livestream') istismarı.",
+        cases: [
+          "Güney Kore V-League Voleybol (Daegu Savcılığı): 18 maçta 16 voleybolcu maç başına 5 milyon KRW (USD 4.450) rüşvet alarak handikap sayı farkı şikesi yaptı.",
+          "Yunanistan Basketbol Operasyonu (Ekim 2026): Hakem ve yetkililere rüşvet soruşturmasında €931.463 nakit ele geçirildi; Federasyon Başkanı E. Liolios tutuklandı, EuroLeague hakemi askıya alındı.",
+          "ABD NBA İddianamesi (DOJ Ekim 2025): Terry Rozier ve Jontay Porter'ın sahte sakatlıkla maçtan erken çıkarak yüz binlerce dolarlık 'under' bahsi kazandırdığı, Damon Jones'un ise gizli sakatlık bilgisi sattığı belgelendi.",
+          "Tenis Operation Belgium & İspanya Uydu Ağı: Grigor Sargsyan ITF şike ağından 5 yıl hapis aldı; İspanya'da uydu sinyali gecikmesi ve 53 bahis katırı kullanan 75 şüpheli yakalandı."
+        ],
+        loophole: "INTERPOL ve UNODC, şikenin bir ülkede icra edilip bahsin AML denetimi bulunmayan Curaçao, Malta veya Filipinler (POGO) merkezli operatörlere yatırılmasının ve sınır ötesi veri paylaşım engellerinin cezai takibi zorlaştırdığını tespit etmiştir.",
+        metricLabel: "Asya Yasa Dışı Bahis Çarpanı (UNODC)",
+        metricDetails: "Yasal Pazar: USD 40 Milyar • Asya Yasa Dışı Pazar: Yasal Sektörün 10 Katı • Canlı Bahis Oranı: %77"
+      },
+      {
+        code: "EKSEN 04",
+        title: "İmaj Hakları, Hayalet Bilet/Gişe ve Stadyum/Tesis İnşaatı",
+        mechanism: "Bu eksen üç ana kanaldan işler: (1) Sporcuların isim ve görünüm lisans gelirlerini kulüp maaşından ayırarak BVI ve benzeri vergi cennetlerindeki paravan şirketlere devretmesi; (2) Kulüplerin yoğun nakit akışına ('cash business') sahip bilet gişesi, büfe ve otopark gelirlerinin mafya/ultra gruplarınca ele geçirilmesi veya yasa dışı nakitle karıştırılması; (3) Büyük turnuva takvim baskısı altında stadyum ve tesis inşaat ihalelerinde danışıklı teklif ('bid-rigging'), hakediş şişirme ve sahte teminat mektupları.",
+        cases: [
+          "Lionel Messi & Cristiano Ronaldo İmaj Hakları: Messi €4,1M vergi kaçakçılığından 21 ay hapis ve €2,09M ceza; Ronaldo €28,4M BVI imaj geliri gizlemekten €14,8M vergi kaybı ve €18,8M ceza aldı.",
+          "San Siro Stadyumu Mafia/Ultra Davası (2024–2025): 'Ndrangheta bağlantılı AC Milan ve Inter ultra liderleri bilet karaborsası, büfe haracı (pizzo) ve otopark gaspından 2–10 yıl hapse mahkûm edildi.",
+          "Güney Afrika 2010 Dünya Kupası & Romanya EPPO: Güney Afrika stadyum inşaat karteline R1,46 milyar ceza; Romanya'da Dinamo București eski başkanına 18 sahte teminat mektubuyla €30M kapsamlı AB fonu dolandırıcılığı iddianamesi.",
+          "İspanya Operación Brody: RFEF eski başkanı Luis Rubiales döneminde La Cartuja stadyum yenilemesi dahil €3,8M inşaat sözleşmelerinden paravan şirketlere komisyon aktarımı soruşturuluyor."
+        ],
+        loophole: "FATF ve AB Komisyonu Uluslarüstü Risk Değerlendirmesi, fiziksel bilet ve stadyum içi satışların nakit yoğunluğunu ve büyük altyapı projelerindeki 'acil ihale' istisnalarını birincil kara para aklama kırılganlığı olarak tanımlamaktadır.",
+        metricLabel: "Tesis & İmaj Hakları Adli Ölçeği",
+        metricDetails: "G. Afrika İhale Kapsamı: R111,9 Milyar • EPPO Sahte Teminat: €30M • Odebrecht Rüşvet Ağı: USD 788M"
+      },
+      {
+        code: "EKSEN 05",
+        title: "Bölgesel Koridor Entegrasyonu (Türkiye – Balkanlar/Avrupa – Latin Amerika)",
+        mechanism: "Suç geliri aklama ağları ulusal sınırlar içinde kalmayıp bölgesel uzmanlaşma gösterir: Türkiye koridorunda yurt dışı (KKTC/Gürcistan uzantılı) bahis sitelerinin tahsilatı lisanslı e-para kuruluşlarındaki kiralık hesap havuzlarından geçirilip kripto borsalarına aktarılırken; Balkanlar–Avrupa hattında holigan şirketleri kamu ihaleleri ve rezerv kulüplerle büyümekte, Latin Amerika'da ise karteller yerel kulüp mülkiyeti ve Portekiz bağlantılı menajerlik şirketlerini kullanmaktadır.",
+        cases: [
+          "Türkiye E-Para & Kripto Dosyaları (2025–2026): PayFix'te 43.861 hesapta 45,17 Milyar TL, Papara'da 26.012 hesapta 12,88 Milyar TL işlem tespit edildi; Veysel Şahin'in €460M kripto varlığı donduruldu.",
+          "Türkiye Saha İçi Bütünlük Dosyaları: 1.024 futbolcu PFDK'ya sevk edildi, 147 hakemin 21,78M TL bahis işlemi raporlandı, 52 şüpheliye şike iddianamesi ve 19 kulüp yöneticisine yakalama kararı çıkarıldı.",
+          "Batı Balkanlar (GI-TOC 2025): Kızılyıldız Ultra Boys liderinin Ultra Kop şirketi kamu ihaleleriyle büyürken, bağlantılı Grafičar Beograd kulübünün gelirleri €68.000'dan €2M üzerine çıktı.",
+          "Brezilya PCC & CV (2025–2026): Fiat Lux operasyonlarında R$ 2,2 milyar bloke konuldu; PCC'nin Portekiz bağlantılı oyuncu menajerliği ağı soruşturuldu."
+        ],
+        loophole: "Elektronik para kuruluşlarında kiralık bireysel hesapların ('mule accounts') 'alışveriş/bireysel ödeme' açıklamasıyla çok katmanlı dağıtılması ve fonların dakikalar içinde kripto sıcak cüzdanlarına çekilmesi geleneksel banka izleme eşiklerini aşmaktadır.",
+        metricLabel: "Türkiye Koridoru Kümülatif Bulgular",
+        metricDetails: "69.873 Kiralık/Bireysel Hesap • ~11,9 Milyar TL Şirket/Varlık El Koyma • €460M Kripto Dondurma"
+      },
+      {
+        code: "EKSEN 06",
+        title: "OSINT Ayna Veri Denetim Katmanı (Açık Kaynak Kırmızı Bayraklar)",
+        mechanism: "Kapalı devre offshore banka hesaplarına erişim olmadan dahi, kamuya açık ticaret sicilleri, WIPO marka kayıtları, FIFA/federasyon tescil veritabanları, stadyum turnike istatistikleri ve canlı bahis oran akışları çapraz karşılaştırılarak ('ayna veri') altı temel anomali tespit edilebilir.",
+        cases: [
+          "WIPO Marka Tescili vs UKGC Sicili Çapraz Kontrolü: Premier League sponsorlarının Curaçao/Kamboçya tescilli teknoloji şirketlerine ait olduğu açık WIPO kayıtlarıyla doğrulandı.",
+          "FIFA ITMS Tescil vs Maç Süresi Analizi: Resmi maça çıkmadan 6 hafta içinde kulüp değiştiren oyuncular üzerinden köprü transfer karinesi saptandı.",
+          "Gişe Hasılatı vs Turnike Doluluk Oranı: Düşük tribün doluluğuna karşın yüksek nakit gişe geliri beyanları İtalya FIU tarafından STR göstergesi ilan edildi.",
+          "Canlı Oran Kırılması vs Resmi Kadro Bülteni: Sakatlık duyurusu olmadan ilk 30 dakikada açılan ikiz maksimum limitli kuponlar Sportradar/ULIS alarmlarını tetikledi."
+        ],
+        loophole: "Spor kulüplerinin mali tabloları ile ticaret sicili, fikri mülkiyet (WIPO) ve kamu ihale bültenlerinin birbirinden kopuk denetlenmesi, açık kaynaklarda görünür olan çelişkilerin zamanında fark edilmesini engellemektedir.",
+        metricLabel: "6 Somut Açık Kaynak Göstergesi",
+        metricDetails: "Eşik Altı Pay Bölme • Beyan Makası • WIPO Çelişkisi • Paravan Komisyon • İlk 30 Dk Oran • Yabancı Teminat"
+      }
+    ];
+
+    const corridorsData = {
+      turkey: {
+        title: "Türkiye Koridoru: E-Para / Kripto Aklama Altyapısı ve Profesyonel Futbol Soruşturmaları",
+        badge: "MASAK • TCMB • İÇİŞLERİ BAKANLIĞI • TFF • BAŞSAVCILIKLAR",
+        summary: "2024–2026 döneminde yürütülen eşgüdümlü operasyonlar, yurt dışı (özellikle KKTC ve Gürcistan uzantılı) yasa dışı spor bahisi şebekelerinin tahsilat omurgasını lisanslı elektronik para kuruluşları içindeki kiralık hesap havuzları üzerinden kurduğunu ve fonları kripto varlık borsaları aracılığıyla dışarı çıkardığını belgelemiştir. Eşzamanlı olarak saha içi bütünlük soruşturmalarında hakem, futbolcu ve kulüp yöneticilerinin bahis/şike temasları resmi kayıtlara girmiştir.",
+        hasChart: true,
+        cards: [
+          {
+            tag: "[RESMİ KURUM] • TCMB & BAŞSAVCILIK",
+            title: "PayFix Elektronik Para Dosyası (Mart 2025)",
+            detail: "TCMB dış denetiminde 2 ayda 43.861 hesapta 45 milyar 168 milyon TL işlem hacmi ve 446,86 milyon TL komisyon saptandı. PozitifBank ve Flash TV dahil ~6,9 milyar TL değerinde 23 şirkete el konuldu; PayFix, Aypara ve İninal'ın faaliyet izinleri durduruldu."
+          },
+          {
+            tag: "[RESMİ KURUM] • İÇİŞLERİ BAKANLIĞI & MASAK",
+            title: "Papara Elektronik Para Operasyonu (Mayıs 2025)",
+            detail: "26.012 vatandaş adına açılan Papara hesaplarından 12.879.558.000 TL yasa dışı bahis transferinin 274 aracı hesapla 4 bahis sitesi ilişkili 5 kişinin kripto cüzdanlarına aktarıldığı tespit edildi. ~5 milyar TL varlığa el konuldu ve TMSF kayyum atandı."
+          },
+          {
+            tag: "[BAĞIMSIZ ARAŞTIRMA / BASIN] • MASAK RAPORU",
+            title: "Veysel Şahin Kripto Varlık Dondurma (Ocak 2026)",
+            detail: "KKTC bağlantılı yasa dışı bahis altyapısı soruşturmasında MASAK analiz raporuyla şüphelinin küresel kripto varlık şirketlerindeki €460 milyon değerindeki varlıkları donduruldu. Ayrıca Ekim 2025'te 3,665 milyar TL hacimli ayrı bir e-para operasyonunda 15 kişi gözaltına alındı."
+          },
+          {
+            tag: "[RESMİ KURUM / BASIN] • TFF & ADLİ SORUŞTURMALAR",
+            title: "1.024 Futbolcu, 147 Hakem ve Yönetici Dosyaları",
+            detail: "TFF 1.024 futbolcuyu bahis ihlaliyle PFDK'ya sevk etti (2. ve 3. Ligler 2 hafta kaydırıldı). MASAK 147 hakemin 18.278 işlemde 21.778.000 TL hareketini raporladı. Şubat 2026'da 52 şüpheliye şike iddianamesi (Ankaraspor/Nazillispor), Temmuz 2026'da 19 kulüp yöneticisine yakalama kararı çıkarıldı."
+          }
+        ]
+      },
+      europe: {
+        title: "Balkanlar – Doğu Avrupa – Batı Avrupa (İngiltere/İspanya) Koridoru",
+        badge: "EUROPOL • EPPO • GI-TOC • UKGC • BELÇİKA & İSPANYA YARGISI",
+        summary: "Balkanlar ve Doğu Avrupa koridoru, Asya canlı bahis pazarlarına entegre şike ağlarının Batı Avrupa kulüplerine uzanan offshore transfer, menajerlik ve kamu ihalesi mekanizmalarıyla kesiştiği hattır. Holigan gruplarının ticari şirketleşmesi ve rezerv kulüp mekanizmaları bölgedeki yapısal riskleri derinleştirmektedir.",
+        hasChart: false,
+        cards: [
+          {
+            tag: "[BAĞIMSIZ ARAŞTIRMA / BASIN] • GI-TOC 2025 RAPORU",
+            title: "Sırbistan: Ultra Kop ve Grafičar Beograd",
+            detail: "Kızılyıldız (Red Star Belgrade) holigan grubu Ultra Boys lideri Marko Vučković'in kulüp adresiyle ilişkili kurduğu Ultra Kop inşaat şirketi kamu ve enerji ihaleleriyle büyürken; bağlantılı rezerv kulüp Grafičar Beograd'ın gelirleri 2017'deki €68.000 seviyesinden 2023'te €2 milyonun üzerine çıktı."
+          },
+          {
+            tag: "[RESMİ KURUM] • EUROPOL OPERASYONU",
+            title: "Moldova Üst Ligi Asya Bahis Şikesi (2020)",
+            detail: "Moldova en üst futbol ligindeki takımların yarısının 20 maçta Asya bahis pazarı odaklı şikeye karıştığı (maç başı €10.000–€20.000 bahis, toplam €600.000 suç geliri) tespit edilerek 4 organizatör tutuklandı."
+          },
+          {
+            tag: "[BAĞIMSIZ ARAŞTIRMA / BASIN] • BELÇİKA YARGISI",
+            title: "Operation Zero (Propere Handen) Menajerlik Ağı",
+            detail: "Balkan bağlantılı menajer ağları dahil 33 şüpheliyi kapsayan Belçika futbol yolsuzluğu ve kara para aklama dosyasında €100 milyona yakın suç gelirinin geri kazanılamadığı resmi kayıtlara yansıdı."
+          },
+          {
+            tag: "[RESMİ KURUM] • EPPO & KIBRIS-BVI HATTI",
+            title: "Romanya–İspanya Sahte Teminat ve Londra Akışı",
+            detail: "Dinamo București eski başkanının İspanya şirketi üzerinden yürüttüğü €30 milyon kapsamlı sahte teminat dolandırıcılığı (€13M kazanç) EPPO tarafından iddianameye bağlanırken; Kıbrıs–BVI hattı Chelsea'nin £47,52M bilanço dışı ödemelerine aracılık etti."
+          }
+        ]
+      },
+      latam: {
+        title: "Latin Amerika (Brezilya, Kolombiya, Meksika) Narko-Sermaye Akışları",
+        badge: "ABD OFAC KINGPIN ACT • MP-SP / GAECO • BREZİLYA FEDERAL POLİSİ",
+        summary: "Latin Amerika'da uyuşturucu kartelleri futbol ekosistemini hem yerel paravan kulüp mülkiyeti hem de uluslararası oyuncu menajerliği ve bahis sponsorluk komisyonları üzerinden kara para aklama ve meşruiyet üretim aracı olarak kullanmaktadır.",
+        hasChart: false,
+        cards: [
+          {
+            tag: "[BAĞIMSIZ ARAŞTIRMA / BASIN] • MP-SP İDDİANAMESİ",
+            title: "Corinthians – VaideBet ve PCC Karteli Bağlantısı",
+            detail: "R$ 360 milyonluk sponsorluk anlaşmasında aracı gösterilen paravan şirkete ödenen R$ 1,4 milyon komisyonun R$ 1 milyondan fazlasının 36 taksitle hayalet şirketlere ve PCC kartelinin futbol kolu UJ Football Talent şirketine aktarıldığı iddianamesi Temmuz 2025'te kabul edildi."
+          },
+          {
+            tag: "[BAĞIMSIZ ARAŞTIRMA / BASIN] • GAECO / MP-SP",
+            title: "Fiat Lux Operasyonları ve Portekiz Menajerlik Hattı",
+            detail: "PCC ve Comando Vermelho (CV) kartellerine yönelik Fiat Lux ve Registro Fechado operasyonlarında 127 kişi/şirketin hesaplarına R$ 2,2 milyar sınırına kadar bloke konuldu; PCC'nin oyuncu menajerliği üzerinden Portekiz bağlantılı aklama ağı soruşturuldu."
+          },
+          {
+            tag: "[RESMİ KURUM] • ABD HAZİNE BAKANLIĞI OFAC",
+            title: "Envigado Fútbol Club S.A. (Kolombiya)",
+            detail: "OFAC, kulübün mali yapısının La Oficina de Envigado narko-kartelinin uyuşturucu gelirlerini aklamak için kullanıldığını Kingpin Yasası yaptırımıyla tescil etti (kartel bağı koparıldıktan sonra yaptırım kaldırıldı)."
+          },
+          {
+            tag: "[RESMİ KURUM] • ABD HAZİNE BAKANLIĞI OFAC",
+            title: "Rafael Márquez ve Club Deportivo Morumbi (Meksika)",
+            detail: "Flores DTO kartelinin futbolcu Rafael Márquez paravanlığında Club Deportivo Morumbi ve Prosport & Health Imagen spor rehabilitasyon merkezi üzerinden uyuşturucu geliri gizlediği OFAC SDN yaptırım listesiyle belgelendi."
+          }
+        ]
+      }
+    };
+
+    const casesData = [
+      {
+        date: "2026-10-22",
+        verification: "RESMI_KURUM",
+        verificationLabel: "[RESMİ KURUM]",
+        country: "Yunanistan",
+        sport: "Basketbol",
+        typology: "SIKE_BAHIS",
+        typologyLabel: "Şike & Bahis",
+        amount: "€931.463 (ele geçirilen nakit)",
+        legalStatus: "Soruşturma",
+        title: "Yunanistan Basketbol Federasyonu ve Hakem Rüşveti Soruşturması",
+        summary: "Yunanistan Emniyet Genel Müdürlüğü'nün 22 Ekim 2026 tarihli açıklamasına göre yurt içi/dışı spor bahisleriyle bağlantılı basketbol maçlarının gidişatına ve sonucuna rüşvetle müdahale edildiği soruşturmasında 6 kişi yakalanmış, ev aramalarında €931.463 nakit ele geçirilmiştir. Federasyon Başkanı Evangelos Liolios tutuklanmış, EuroLeague hakemi Vasiliki Tsaroucha görevden askıya alınmıştır.",
+        sourceName: "Hellenic Police (Astynomia.gr)",
+        sourceUrl: "https://www.astynomia.gr/2026/10/22/22-10-2026-synelifthisan-6-atoma-gia-dierevnomeni-ypothesi-paremvasis-stin-exelixi-ti-morfi-i-to-apotelesma-agonon-kalathosfairisis/"
+      },
+      {
+        date: "2026-07-31",
+        verification: "RESMI_KURUM",
+        verificationLabel: "[RESMİ KURUM]",
+        country: "Birleşik Krallık",
+        sport: "Futbol",
+        typology: "TRANSFER_TPO",
+        typologyLabel: "Transfer / TPO",
+        amount: "£47.524.925,74 kayıt dışı ödeme (£10M FA, £10,75M PL, €10M UEFA cezası)",
+        legalStatus: "FIU / Disiplin Raporu",
+        title: "Chelsea FC Offshore Üçüncü Taraf ve Kayıtsız Menajer Ödemeleri",
+        summary: "Chelsea FC'nin 2011–2018 döneminde eski kulüp sahibi Roman Abramoviç kontrolündeki offshore şirketler üzerinden 12 kişi ve kuruluşa toplam £47.524.925,74 tutarında bilanço dışı ödeme yaptığı (£23,07M kayıtsız 7 menajere, £19,28M transfer bedeli olarak 2 şirkete) tespit edilmiştir. 74 FA ihlali nedeniyle £10M FA cezası, £10,75M Premier League cezası ve €10M UEFA uzlaşması uygulanmıştır.",
+        sourceName: "The Football Association (FA Appeal Board)",
+        sourceUrl: "https://www.thefa.com/-/media/files/thefaportal/governance-docs/discipline-cases/2025-26/chelsea-fc-v-the-fa-appeal-board-2026.ashx"
+      },
+      {
+        date: "2026-07-17",
+        verification: "BAGIMSIZ_ARASTIRMA",
+        verificationLabel: "[BAĞIMSIZ ARAŞTIRMA / BASIN]",
+        country: "Türkiye",
+        sport: "Futbol",
+        typology: "SIKE_BAHIS",
+        typologyLabel: "Şike & Bahis",
+        amount: "VERİ YOK / DOĞRULANAMADI",
+        legalStatus: "Soruşturma",
+        title: "Türkiye 12 Profesyonel Kulüp Yöneticisi Bahis ve Şike Operasyonu",
+        summary: "İstanbul Cumhuriyet Başsavcılığı'nın 6222 sayılı Kanun kapsamında yürüttüğü soruşturmada, MASAK analizleri ve 2020–2026 bahis verileri ışığında profesyonel futbol kulüplerinde görev yaparken aktif bahis ve bahis şikesi yaptıkları iddiasıyla 19 yönetici hakkında yakalama kararı çıkarılmış ve 17 şüpheli gözaltına alınmıştır.",
+        sourceName: "TRT Haber (İstanbul C. Başsavcılığı Açıklaması)",
+        sourceUrl: "https://www.trthaber.com/haber/gundem/istanbul-merkezli-yasa-disi-bahis-operasyonunda-17-gozalti-951440.html"
+      },
+      {
+        date: "2026-02-05",
+        verification: "BAGIMSIZ_ARASTIRMA",
+        verificationLabel: "[BAĞIMSIZ ARAŞTIRMA / BASIN]",
+        country: "Türkiye",
+        sport: "Futbol",
+        typology: "SIKE_BAHIS",
+        typologyLabel: "Şike & Bahis",
+        amount: "VERİ YOK / DOĞRULANAMADI",
+        legalStatus: "İddianame",
+        title: "Ankaraspor – Nazillispor Müsabakası Şike Anlaşması İddianamesi",
+        summary: "İstanbul Cumhuriyet Başsavcılığı tarafından şike anlaşması doğrultusunda futbol müsabakasının sonucuna bilerek katkıda bulunulduğu iddiasıyla 5'i tutuklu 52 şüpheli hakkında iddianame düzenlenmiş; dosyada Ankaraspor ve Nazillispor malen sorumlu, Zonguldakspor FK ise suçtan zarar gören olarak yer almıştır.",
+        sourceName: "TRT Haber (İstanbul C. Başsavcılığı İddianamesi)",
+        sourceUrl: "https://www.trthaber.com/haber/gundem/futbolda-bahis-ve-sike-sorusturmasinda-52-supheli-hakkinda-iddianame-933581.html"
+      },
+      {
+        date: "2026-01-30",
+        verification: "BAGIMSIZ_ARASTIRMA",
+        verificationLabel: "[BAĞIMSIZ ARAŞTIRMA / BASIN]",
+        country: "Türkiye",
+        sport: "Çoklu",
+        typology: "SIKE_BAHIS",
+        typologyLabel: "Şike & Bahis",
+        amount: "€460.000.000 (dondurulan kripto varlık)",
+        legalStatus: "Yaptırım",
+        title: "Veysel Şahin Yasa Dışı Bahis Altyapısı ve Küresel Kripto Varlık Dondurma",
+        summary: "İstanbul Cumhuriyet Başsavcılığı tarafından futbol ve diğer spor müsabakalarında yasa dışı bahis platformlarına altyapı sağladığı iddiasıyla yürütülen soruşturmada, MASAK analiz raporuyla haksız kazancı tespit edilen Veysel Şahin'in tüm mal varlığına el konulmuş ve küresel platformlardaki €460 milyon değerindeki kripto varlıkları dondurulmuştur.",
+        sourceName: "TRT Haber (İstanbul C. Başsavcılığı Açıklaması)",
+        sourceUrl: "https://www.trthaber.com/haber/gundem/veysel-sahinin-mal-varligina-el-konuldu-933007.html"
+      },
+      {
+        date: "2025-11-10",
+        verification: "RESMI_KURUM",
+        verificationLabel: "[RESMİ KURUM]",
+        country: "Türkiye",
+        sport: "Futbol",
+        typology: "SIKE_BAHIS",
+        typologyLabel: "Şike & Bahis",
+        amount: "Hakem dosyasında 21.778.000 TL (Futbolcu hacmi: VERİ YOK)",
+        legalStatus: "FIU / Disiplin Raporu",
+        title: "TFF 1.024 Profesyonel Futbolcu PFDK Sevki ve 147 Hakem MASAK Analizi",
+        summary: "TFF, bahis oynadığı tespit edilen 1.024 profesyonel futbolcuyu FDT m. 57 uyarınca tedbirli olarak PFDK'ya sevk ederek 2. ve 3. Lig fikstürlerini iki hafta kaydırmıştır. Eşzamanlı adli soruşturmada MASAK raporuyla 147 hakemin 6 bahis şirketinde 18.278 işlemle 21.778.000 TL para hareketi yürüttüğü belirlenmiştir.",
+        sourceName: "Türkiye Futbol Federasyonu (TFF)",
+        sourceUrl: "https://www.tff.org/default.aspx?pageID=1294&ftxtID=48956"
+      },
+      {
+        date: "2025-10-23",
+        verification: "RESMI_KURUM",
+        verificationLabel: "[RESMİ KURUM]",
+        country: "ABD",
+        sport: "Basketbol",
+        typology: "SIKE_BAHIS",
+        typologyLabel: "Şike & Bahis",
+        amount: "USD 411.000+ (iddianamede örneklenen maç bahisleri)",
+        legalStatus: "İddianame",
+        title: "NBA İçeriden Bilgi, Alt-Performans Bahisleri ve Kara Para Aklama Davası",
+        summary: "ABD DOJ Doğu New York Federal Savcılığı, NBA oyuncusu Terry Rozier, eski oyuncu/antrenör Damon Jones ve dört sanık hakkında iddianame düzenlemiştir (Jontay Porter suçunu kabul etmiştir). Sahte sakatlık bahanesiyle maçtan erken çıkarak veya gizli kadro/sakatlık bilgileri satılarak 'under' bahis vurgunu yapıldığı belgelenmiştir.",
+        sourceName: "U.S. Department of Justice (USAO-EDNY)",
+        sourceUrl: "https://www.justice.gov/usao-edny/pr/current-and-former-national-basketball-association-players-and-four-other-individuals"
+      },
+      {
+        date: "2025-07-22",
+        verification: "BAGIMSIZ_ARASTIRMA",
+        verificationLabel: "[BAĞIMSIZ ARAŞTIRMA / BASIN]",
+        country: "Brezilya",
+        sport: "Futbol",
+        typology: "PARAVAN_SPONSORLUK",
+        typologyLabel: "Paravan Sponsorluk",
+        amount: "R$ 360.000.000 sözleşme (R$ 1.400.000 ödenen komisyon)",
+        legalStatus: "İddianame",
+        title: "SC Corinthians – VaideBet Paravan Aracı ve PCC Bağlantılı Komisyon Davası",
+        summary: "São Paulo Mahkemesi, Corinthians ile VaideBet arasındaki R$ 360 milyonluk sponsorluk sözleşmesinde aracı gösterilen paravan şirkete ödenen R$ 1,4 milyon komisyonun 36 taksitle hayalet şirketlere ve PCC kartelinin futbol kolu UJ Football Talent'a aktarıldığına dair MP-SP iddianamesini kabul etmiştir.",
+        sourceName: "Poder360 (MP-SP İddianamesi ve Mahkeme Kararı)",
+        sourceUrl: "https://www.poder360.com.br/poder-sportsmkt/augusto-melo-e-ex-dirigentes-do-corinthians-viram-reus-no-caso-vaidebet/"
+      },
+      {
+        date: "2025-05-27",
+        verification: "RESMI_KURUM",
+        verificationLabel: "[RESMİ KURUM]",
+        country: "Türkiye",
+        sport: "Çoklu",
+        typology: "SIKE_BAHIS",
+        typologyLabel: "Şike & Bahis",
+        amount: "12.879.558.000 TL işlem hacmi (~5.000.000.000 TL el koyma)",
+        legalStatus: "Yaptırım",
+        title: "Papara Elektronik Para A.Ş. Yasa Dışı Bahis Operasyonu ve TMSF Kayyumu",
+        summary: "26.012 vatandaş adına açılan Papara hesaplarından toplanan 12,88 milyar TL tutarındaki yasa dışı bahis fonlarının 274 aracı hesap üzerinden 4 bahis sitesiyle ilişkili 5 kişinin kripto cüzdanlarına aktarıldığı MASAK tarafından tespit edilmiş; 13 şüpheli yakalanmış, ~5 milyar TL varlığa el konulmuş ve Papara'ya TMSF kayyum atanmıştır.",
+        sourceName: "T.C. İçişleri Bakanlığı & TCMB",
+        sourceUrl: "https://www.icisleri.gov.tr/bakanimiz-sayin-ali-yerlikaya-istanbulda-yasa-disi-bahis-sucuna-yonelik-papara-asye-duzenlenen-operasyonlarda-13-supheli-yakalandi"
+      },
+      {
+        date: "2025-05-16",
+        verification: "RESMI_KURUM",
+        verificationLabel: "[RESMİ KURUM]",
+        country: "Birleşik Krallık",
+        sport: "Futbol",
+        typology: "PARAVAN_SPONSORLUK",
+        typologyLabel: "Paravan Sponsorluk",
+        amount: "£3.300.000 ceza tebliği (2023 cezası: £316.250)",
+        legalStatus: "Yaptırım",
+        title: "TGP Europe White-Label Bahis Lisansı ve 5 Premier League Kulübü Uyarısı",
+        summary: "UKGC, Man Adası merkezli TGP Europe'un white-label iş modelinde fon kaynağı ve AML denetimi yapmadan yasa dışı offshore bahis markalarına Premier League sponsorluğu üzerinden kılıf sağladığını belirlemiştir. £3,3M ceza tebliği sonrası TGP Europe lisansını iade etmiş ve 5 kulübe resmi kovuşturma uyarısı gönderilmiştir.",
+        sourceName: "UK Gambling Commission (UKGC)",
+        sourceUrl: "https://www.gamblingcommission.gov.uk/news/article/tgp-europe-leaves-gb-market-following-commission-investigation"
+      },
+      {
+        date: "2025-03-14",
+        verification: "RESMI_KURUM",
+        verificationLabel: "[RESMİ KURUM]",
+        country: "Türkiye",
+        sport: "Çoklu",
+        typology: "SIKE_BAHIS",
+        typologyLabel: "Şike & Bahis",
+        amount: "45.168.000.000 TL (2 aylık hacim; ~6.900.000.000 TL el koyma)",
+        legalStatus: "Yaptırım",
+        title: "PayFix, Aypara ve İninal Faaliyet İzni Durdurma ve Kiralık Hesap Soruşturması",
+        summary: "TCMB denetim raporunda PayFix sisteminde iki ayda 43.861 hesap üzerinden 45,168 milyar TL bahis bağlantılı işlem hacmi ve 446,858 milyon TL komisyon saptanmış; PozitifBank ve Flash TV dahil ~6,9 milyar TL değerinde 23 şirkete el konulmuş ve TCMB kararıyla PayFix, Aypara ve İninal'ın faaliyet izinleri durdurulmuştur.",
+        sourceName: "Türkiye Cumhuriyet Merkez Bankası (TCMB)",
+        sourceUrl: "https://www.tcmb.gov.tr/wps/wcm/connect/tr/tcmb+tr/main+menu/duyurular/basin/2025/duy2025-18"
+      },
+      {
+        date: "2024-09-30",
+        verification: "BAGIMSIZ_ARASTIRMA",
+        verificationLabel: "[BAĞIMSIZ ARAŞTIRMA / BASIN]",
+        country: "İtalya",
+        sport: "Futbol",
+        typology: "GISE_NAKIT",
+        typologyLabel: "Gişe / Karaborsa / Nakit",
+        amount: "VERİ YOK / DOĞRULANAMADI",
+        legalStatus: "Mahkûmiyet",
+        title: "San Siro Stadyumu Mafya Bağlantılı Bilet Karaborsası ve Gişe/Otopark Haracı",
+        summary: "Milano Başsavcılığı ve Ulusal Antimafya Savcılığı operasyonunda 'Ndrangheta mafyasıyla bağlantılı AC Milan ve Inter ultra liderlerinin San Siro Stadyumu'nda bilet karaborsası, büfe haracı (pizzo) ve otopark gelirlerini ele geçirerek kayıt dışı nakit çarkı kurdukları belirlenmiş; Haziran 2025'te 16 sanık 2–10 yıl hapse mahkûm edilmiştir.",
+        sourceName: "The Guardian (Milano Başsavcılığı Verileri)",
+        sourceUrl: "https://www.theguardian.com/world/2024/sep/30/italy-police-arrest-football-ultras-ac-milan-inter"
+      },
+      {
+        date: "2024-03-01",
+        verification: "RESMI_KURUM",
+        verificationLabel: "[RESMİ KURUM]",
+        country: "İspanya",
+        sport: "Çoklu",
+        typology: "SIKE_BAHIS",
+        typologyLabel: "Şike & Bahis",
+        amount: "47 banka hesabı, €13.000 sahte banknot (Toplam kâr: VERİ YOK)",
+        legalStatus: "Soruşturma",
+        title: "İspanya Uydu Gecikmesi (Livestream) İstismarı ve 53 Bahis Katırı Operasyonu",
+        summary: "Europol ve İspanya Ulusal Polisi'nin iki fazlı operasyonunda futbol, tenis ve masa tenisi maçlarında şike yapan, uydu çanaklarıyla stadyum canlı yayınlarını bahis şirketlerinden önce yakalayan, içeriden bir trader'a rüşvet veren ve 53 bahis katırı hesabı kullanan 75 şüpheli yakalanmıştır.",
+        sourceName: "Europol",
+        sourceUrl: "https://www.europol.europa.eu/media-press/newsroom/news/53-members-of-criminal-organisation-arrested-for-sports-corruption-in-spain"
+      },
+      {
+        date: "2023-09-06",
+        verification: "RESMI_KURUM",
+        verificationLabel: "[RESMİ KURUM]",
+        country: "Romanya",
+        sport: "Futbol",
+        typology: "TESIS_IHALE",
+        typologyLabel: "Tesis / Stadyum İhalesi",
+        amount: "€30.000.000 kapsam (~€13.000.000 haksız kazanç)",
+        legalStatus: "İddianame",
+        title: "Dinamo București Eski Başkanı Sahte Teminat Mektubu ve AB Fonu Dolandırıcılığı",
+        summary: "Avrupa Savcılığı (EPPO), Dinamo București eski başkanının kontrolündeki İspanya kayıtlı şirket adına AB ve ulusal fonlu kamu projelerine 18 sahte teminat mektubu sunarak €30 milyon kapsamlı dolandırıcılıkta €13 milyon (€11 milyonu AB ERDF fonu) haksız kazanç sağladığı gerekçesiyle iddianame düzenlemiştir.",
+        sourceName: "European Public Prosecutor's Office (EPPO)",
+        sourceUrl: "https://www.eppo.europa.eu/media/news/romania-former-president-dinamo-bucuresti-football-club-indicted-fraud-2023-09-06_en"
+      },
+      {
+        date: "2023-07-28",
+        verification: "RESMI_KURUM",
+        verificationLabel: "[RESMİ KURUM]",
+        country: "İtalya",
+        sport: "Futbol",
+        typology: "TRANSFER_TPO",
+        typologyLabel: "Transfer / TPO",
+        amount: "€20.000.000 UEFA cezası (€10M şartlı; mahkeme cezası €156.750)",
+        legalStatus: "Mahkûmiyet",
+        title: "Juventus FC Oyuncu Değerleme ve Transfer Muhasebesi İhlalleri",
+        summary: "UEFA CFCB, Juventus FC'nin oyuncu transfer muhasebesi ve finansal sürdürülebilirlik kurallarını ihlal etmesi nedeniyle kulübü 2023/24 Avrupa kupalarından men etmiş ve €20 milyon mali ceza uygulamıştır; Eylül 2025 Roma Mahkemesi uzlaşmasında eski başkan Andrea Agnelli'ye 20 ay ertelenmiş hapis cezası verilmiştir.",
+        sourceName: "UEFA Club Financial Control Body (CFCB)",
+        sourceUrl: "https://www.uefa.com/news-media/news/0283-1899ede31dd4-3e4a12d922fd-1000--the-cfcb-concludes-its-proceedings-against-juventus-and-/"
+      },
+      {
+        date: "2023-06-30",
+        verification: "RESMI_KURUM",
+        verificationLabel: "[RESMİ KURUM]",
+        country: "Belçika",
+        sport: "Tenis",
+        typology: "SIKE_BAHIS",
+        typologyLabel: "Şike & Bahis",
+        amount: "Aracıya USD 250.000, oyuncuya USD 12.000 ceza (Ağ toplamı: VERİ YOK)",
+        legalStatus: "Mahkûmiyet",
+        title: "Operation Belgium ve Grigor Sargsyan Uluslararası Tenis Şike Sendikası",
+        summary: "Doğu Flandre Mahkemesi, ITF turnuvalarında profesyonel tenisçilere rüşvet vererek tekler ve çiftler maçlarını manipüle eden suç örgütünün lideri Grigor Sargsyan'ı 5 yıl hapse mahkûm etmiş; ITIA ve CAS tarafından çok sayıda oyuncu ve aracıya men ve para cezaları kesilmiştir.",
+        sourceName: "International Tennis Integrity Agency (ITIA) / CAS",
+        sourceUrl: "https://www.itia.tennis/media/eyknstf4/arbitral-award-cas-10838-proposed-redactions-_redacted.pdf"
+      },
+      {
+        date: "2021-04-30",
+        verification: "RESMI_KURUM",
+        verificationLabel: "[RESMİ KURUM]",
+        country: "Fransa",
+        sport: "Futbol",
+        typology: "TRANSFER_TPO",
+        typologyLabel: "Transfer / TPO",
+        amount: "CHF 30.000 ceza (Transfer bedeli: VERİ YOK)",
+        legalStatus: "FIU / Disiplin Raporu",
+        title: "Paris FC ve Angers SCO Köprü Transfer (RSTP m. 5bis) Yaptırımı",
+        summary: "FIFA Disiplin Komitesi, amatör statüdeki bir oyuncunun 6 Temmuz 2020'de Paris FC'ye profesyonel tescil edilip yalnızca 6 hafta sonra Angers SCO'ya aktarılmasını yetiştirme tazminatını dolanmaya yönelik emsal köprü transfer ihlali sayarak para cezası ve transfer yasağı vermiştir.",
+        sourceName: "FIFA Disciplinary Committee",
+        sourceUrl: "https://inside.fifa.com/legal/media-releases/fifa-disciplinary-committee-sanctions-paris-fc-and-angers-sco-for-bridge-transfe"
+      },
+      {
+        date: "2021-03-03",
+        verification: "BAGIMSIZ_ARASTIRMA",
+        verificationLabel: "[BAĞIMSIZ ARAŞTIRMA / BASIN]",
+        country: "Hırvatistan",
+        sport: "Futbol",
+        typology: "TRANSFER_TPO",
+        typologyLabel: "Transfer / TPO",
+        amount: "52.037.435,73 HRK müsadere (80.030.927,25 HRK kulüp zararı)",
+        legalStatus: "Mahkûmiyet",
+        title: "GNK Dinamo Zagreb Eski Yöneticisi Zdravko Mamić Transfer Zimmeti",
+        summary: "Hırvatistan Yüksek Mahkemesi, Luka Modrić ve Dejan Lovren dahil oyuncu transfer gelirlerini özel paylaşım sözleşmeleriyle kulüpten sızdıran eski yönetici Zdravko Mamić'in 6,5 yıl hapis cezasını onamış ve 52.037.435,73 HRK tutarındaki suç geliri devlete müsadere edilmiştir.",
+        sourceName: "Croatian Radiotelevision (HRT - Savcılık Açıklaması)",
+        sourceUrl: "https://glashrvatske.hrt.hr/en/domestic/zdravko-mamic-pays-52m-kuna-to-settle-financial-judgement-2424083"
+      },
+      {
+        date: "2019-01-22",
+        verification: "BAGIMSIZ_ARASTIRMA",
+        verificationLabel: "[BAĞIMSIZ ARAŞTIRMA / BASIN]",
+        country: "İspanya",
+        sport: "Futbol",
+        typology: "IMAJ_HAKKI",
+        typologyLabel: "İmaj Hakları & Vergi",
+        amount: "€14.800.000 vergi kaybı (€18.800.000 para cezası)",
+        legalStatus: "Mahkûmiyet",
+        title: "Cristiano Ronaldo Virjin Adaları (BVI) İmaj Hakları Vergi Kaçakçılığı",
+        summary: "Madrid Mahkemesi uzlaşma hükmüyle Cristiano Ronaldo, 2011–2014 döneminde €28,4 milyon tutarındaki imaj hakkı gelirini Virjin Adaları'ndaki (BVI) paravan şirket üzerinden gizleyip €14,8 milyon vergi kaçırdığını kabul ederek 23 ay ertelenmiş hapis ve €18,8 milyon para cezası ödemiştir.",
+        sourceName: "The Guardian (Madrid Mahkemesi Kayıtları)",
+        sourceUrl: "https://www.theguardian.com/football/2019/jan/22/ronaldo-fine-tax-fraud-case-madrid"
+      },
+      {
+        date: "2017-08-09",
+        verification: "RESMI_KURUM",
+        verificationLabel: "[RESMİ KURUM]",
+        country: "Meksika",
+        sport: "Futbol",
+        typology: "PARAVAN_SPONSORLUK",
+        typologyLabel: "Paravan Kulüp / Mülkiyet",
+        amount: "VERİ YOK / DOĞRULANAMADI",
+        legalStatus: "Yaptırım",
+        title: "Rafael Márquez ve Club Deportivo Morumbi OFAC Kingpin Yaptırımı",
+        summary: "ABD Hazine Bakanlığı OFAC, uyuşturucu baronu Raúl Flores Hernández ve Flores DTO kartelini yaptırım listesine alırken futbolcu Rafael Márquez Álvarez'i kartelin finansal paravan kişisi olarak tanımlamış ve Club Deportivo Morumbi dahil 42 kuruluşu SDN listesine eklemiştir.",
+        sourceName: "U.S. Department of the Treasury (OFAC)",
+        sourceUrl: "https://home.treasury.gov/news/press-release/sm0144"
+      },
+      {
+        date: "2017-05-24",
+        verification: "RESMI_KURUM",
+        verificationLabel: "[RESMİ KURUM]",
+        country: "İspanya",
+        sport: "Futbol",
+        typology: "IMAJ_HAKKI",
+        typologyLabel: "İmaj Hakları & Vergi",
+        amount: "€4.100.000 vergi kaybı (€2.093.000 para cezası)",
+        legalStatus: "Mahkûmiyet",
+        title: "Lionel Messi Paravan Şirketler Üzerinden İmaj Hakları Vergi Kaçakçılığı",
+        summary: "İspanya Yüksek Mahkemesi Ceza Dairesi, Lionel Messi'nin 2007–2009 yılları arasındaki imaj hakkı gelirlerini paravan şirketler üzerinden gizleyerek €4,1 milyon vergi kaçırdığını kesinleştirmiş ve 21 ay hapis ile €2.093.000 para cezasını onamıştır.",
+        sourceName: "Consejo General del Poder Judicial (Tribunal Supremo)",
+        sourceUrl: "https://www.poderjudicial.es/cgpj/en/Judiciary/Supreme-Court/Judicial-News/El-Tribunal-Supremo-confirma-la-condena-de-21-meses-de-prision-al-futbolista-Leo-Messi-por-delito-fiscal"
+      },
+      {
+        date: "2014-11-19",
+        verification: "RESMI_KURUM",
+        verificationLabel: "[RESMİ KURUM]",
+        country: "Kolombiya",
+        sport: "Futbol",
+        typology: "PARAVAN_SPONSORLUK",
+        typologyLabel: "Paravan Kulüp / Mülkiyet",
+        amount: "VERİ YOK / DOĞRULANAMADI",
+        legalStatus: "Yaptırım",
+        title: "Envigado Fútbol Club S.A. La Oficina de Envigado Karteli Yaptırımı",
+        summary: "ABD Hazine Bakanlığı OFAC, Kolombiya profesyonel futbol kulübü Envigado Fútbol Club S.A.'nın mali yapısının La Oficina de Envigado narko-kartelinin uyuşturucu gelirlerini aklamak amacıyla kullanıldığını tespit ederek Kingpin Yasası yaptırımı uygulamıştır (kartel bağı koparıldıktan sonra listeden çıkarılmıştır).",
+        sourceName: "U.S. Department of the Treasury (OFAC)",
+        sourceUrl: "https://home.treasury.gov/news/press-releases/jl9705"
+      },
+      {
+        date: "2013-06-24",
+        verification: "RESMI_KURUM",
+        verificationLabel: "[RESMİ KURUM]",
+        country: "Güney Afrika",
+        sport: "Futbol",
+        typology: "TESIS_IHALE",
+        typologyLabel: "Tesis / Stadyum İhalesi",
+        amount: "R111.900.000.000 sözleşme kapsamı (R1.460.000.000 ceza)",
+        legalStatus: "Yaptırım",
+        title: "2010 FIFA Dünya Kupası Stadyum ve Altyapı İnşaat Karteli Uzlaşması",
+        summary: "UNODC Küresel Raporu'na yansıyan dosyada, 2010 Dünya Kupası stadyum ve ulaşım altyapısını kapsayan R111,9 milyar tutarındaki 298 sözleşmede danışıklı teklif ve kartelleşme yoluyla maliyetleri şişiren inşaat firmalarına Güney Afrika Rekabet Komisyonu tarafından R1,46 milyar idari ceza kesilmiştir.",
+        sourceName: "UNODC Global Report on Corruption in Sport (2021)",
+        sourceUrl: "https://www.unodc.org/res/safeguardingsport/grcs/6_22-03221_SPORTS_CORRUPTION_2021.pdf"
+      },
+      {
+        date: "2012-03-14",
+        verification: "BAGIMSIZ_ARASTIRMA",
+        verificationLabel: "[BAĞIMSIZ ARAŞTIRMA / BASIN]",
+        country: "Güney Kore",
+        sport: "Voleybol",
+        typology: "SIKE_BAHIS",
+        typologyLabel: "Şike & Bahis",
+        amount: "Maç başına 5.000.000 KRW (USD 4.450) rüşvet",
+        legalStatus: "İddianame",
+        title: "Güney Kore V-League Voleybol Handikap Sayı Farkı Şike Davası",
+        summary: "Daegu Bölge Savcılığı ve askeri savcılık, V-League'de 18 maçı (17 erkekler, 1 kadınlar) manipüle eden 16 voleybolcu ve 13 bahis simsarı dahil 31 kişi hakkında iddianame düzenlemiştir. Oyuncuların maç başına 5 milyon won rüşvet alarak kasten hatalı manşet ve auta smaçlarla set içi handikap farkını açtırdıkları saptanmıştır.",
+        sourceName: "The Korea Herald (Daegu Bölge Savcılığı Verileri)",
+        sourceUrl: "https://www.koreaherald.com/article/10358530"
+      }
+    ];
+
+    const osintIndicators = [
+      {
+        num: "01",
+        title: "Eşik Altı Pay Bölme ve Katmanlı UBO / Trust Gizliliği",
+        sources: "Ticaret sicilleri (Companies House, MERSİS), AB merkezi UBO sicilleri, kulüp lisans beyanları ve PEP/yaptırım listeleri.",
+        criteria: "Kulüp paylarının yasal bildirim/uygunluk testi eşiğinin hemen altında kalacak biçimde birden fazla fona bölünmesi; nihai kontrolün UBO bilgisi kapalı gizlilik merkezlerindeki (BVI, Kıbrıs, Man Adası) fonlara veya trust yapılarına dayanması.",
+        basis: "TI-UK IFR Raporu (2025), (AB) 2024/1624 Tüzüğü"
+      },
+      {
+        num: "02",
+        title: "Transfer / Menajer Beyan Makası ve Kısa Süreli Köprü Transfer",
+        sources: "Halka açık kulüp/KAP ve UEFA CFCB mali tabloları, FIFA ITMS / ulusal federasyon tescil kayıtları ve açık maç süreleri veritabanları.",
+        criteria: "Oyuncunun profesyonel tescil edilip resmi maç oynamadan kısa sürede (ör. 6 hafta içinde) başka kulübe aktarılması (FIFA m. 5bis); kulüp sahibiyle ilişkili offshore şirketlerden kayıtsız aracılara bilanço dışı ödeme yapılması.",
+        basis: "FIFA Paris FC–Angers Kararı, FA Chelsea Kararı, UEFA Juventus Kararı"
+      },
+      {
+        num: "03",
+        title: "'White-Label' Sponsorluk ve Fikri Mülkiyet (WIPO) Çelişkisi",
+        sources: "Kulüp forma/LED reklamları, WIPO Global Brands Database marka tescil kayıtları, ulusal kumar komisyonu lisans sicili (UKGC) ve site T&C metni.",
+        criteria: "Üst lig kulübüne milyon dolarlık sponsor olan bahis markasının kulüp ülkesinde aktif tüketici faaliyetinin olmaması; WIPO marka sahibinin Curaçao/Malta/Kamboçya kayıtlı olması ve kumarın yasa dışı olduğu ülkeleri hedeflemesi.",
+        basis: "UKGC TGP Europe Kararı (2025), UNODC 2024 Raporu"
+      },
+      {
+        num: "04",
+        title: "Paravan Aracıya Bölünmüş Sponsorluk Komisyonu ve Gişe Sapması",
+        sources: "Kulüp gelir tablosu (gişe hasılatı ve pazarlama giderleri), stadyum turnike/doluluk istatistikleri ve karşı taraf şirket ticaret sicili.",
+        criteria: "Sektör tecrübesi bulunmayan yeni bir şirkete yüksek oranlı aracılık komisyonu ayrılıp ödemelerin izleme eşiklerini aşmamak için çok sayıda eşit taksite (ör. 36 ay) bölünmesi; düşük tribün doluluğuna karşın yüksek nakit gişe geliri.",
+        basis: "Corinthians–VaideBet İddianamesi, UNODC / İtalya FIU STR Bulgusu"
+      },
+      {
+        num: "05",
+        title: "Canlı Bahis İlk 30 Dakika Oran Kırılması ve İkiz Kuponlar",
+        sources: "Küresel bahis oran izleme akışları (Sportradar UFDS / ULIS OSIP kriterleri), maç öncesi resmi sakatlık/kadro bültenleri ve dakika bazlı olay verisi.",
+        criteria: "Kamuya açık sakatlık/kadro değişikliği yokken alt lig, U18 veya bireysel branş maçlarında maç öncesi veya canlı bahsin ilk 30 dakikasında olağandışı hacim yığılması ve farklı hesaplarda aynı maksimum limitli ikiz kuponlar.",
+        basis: "Sportradar 2025 Raporu, ULIS 2025 Raporu, ABD DOJ NBA İddianamesi"
+      },
+      {
+        num: "06",
+        title: "Tesis/Stadyum İhalelerinde Acil Tedarik ve Yabancı Teminat",
+        sources: "Kamu İhale Bültenleri / AB TED veritabanı, yüklenici ticaret sicil gazetesi kayıtları, yönetici adres-akrabalık ağları ve Sayıştay raporları.",
+        criteria: "Takvim baskısı gerekçesiyle istisna usulüyle tekil yükleniciye tekrarlı iş verilmesi ve maliyet aşımı; yüklenici adresinin federasyon/taraftar gruplarıyla kesişmesi; teminat mektuplarının yabancı ülkedeki ticari şirketlerce düzenlenmesi.",
+        basis: "EPPO Dinamo București İddianamesi, GI-TOC 2025 Raporu"
+      }
+    ];
+
+    const limitationsData = [
+      {
+        num: "01",
+        title: "Türkiye'de Kulüp/Dernek Mülkiyeti Üzerinden Offshore Aklama",
+        detail: "Türkiye'deki resmi kayıtlar yasa dışı bahis gelirlerinin e-para kuruluşları (PayFix, Papara) ve kripto varlıklarla aklandığını ve bireysel hakem/futbolcu/yönetici soruşturmalarını doğrulamaktadır; ancak bir Türk spor kulübünün kurumsal hisselerinin offshore paravan şirketlerce devralınarak kara para aklandığına dair kesinleşmiş yargı hükmü mevcut kaynaklarda yer almamaktadır."
+      },
+      {
+        num: "02",
+        title: "Yasa Dışı Bahis Kripto Transferlerinde 'TRC-20' Ağ Spesifikasyonu",
+        detail: "UNODC (2024) yasa dışı çevrimiçi bahis ağlarında USDT (Tether) stablecoin ve VASP/OTC sıcak cüzdanlarının kullanıldığını, Türkiye'deki Papara ve Veysel Şahin dosyaları ise kripto çıkışını doğrulamaktadır; ancak incelenen resmi metinlerde spesifik olarak TRON (TRC-20) blokzincir standardı ayrımı belirtilmemiştir."
+      },
+      {
+        num: "03",
+        title: "'Haber/Eğlence Portalı' Kılıflı Saha Reklamlarına Dair Adli Dosya",
+        detail: "Yasa dışı bahis operatörlerinin İngiltere Premier League kulüplerinde 'white-label' şemsiye lisans kılıfıyla (TGP Europe üzerinden BJ88, SBOTOP, DEBET, 96.com, FUN88) sponsorluk yaptığı UKGC ve UNODC tarafından belgelenmiştir; ancak spesifik olarak 'haber/eğlence portalı' uzantılı paravan medya siteleri üzerinden yasak delindiğine dair kesinleşmiş bir resmi ceza tutarı mevcut kaynaklarda bulunmamaktadır."
+      },
+      {
+        num: "04",
+        title: "2020–2026 Dönemi Voleybol Branşında Kesinleşmiş Ceza Mahkûmiyeti",
+        detail: "Sportradar (2025'te 34 şüpheli voleybol maçı) ve FIVB (Haziran 2026 VNL disiplin kararları) voleybolda bahis anomalilerinin sürdüğünü göstermektedir; ancak 2020–2026 döneminde voleybol şikesine ilişkin kesinleşmiş bir ceza mahkemesi mahkûmiyeti ve resmi aklama tutarı açık kaynaklarda yer almamaktadır."
+      },
+      {
+        num: "05",
+        title: "Latin Amerika Narko-Sermayesinin Doğrudan Avrupa Kulüp Mülkiyeti",
+        detail: "Kolombiya ve Meksika kartellerinin yerel kulüpleri (Envigado F.C., Club Deportivo Morumbi) kontrol ettiği OFAC kararlarıyla, Brezilya'da PCC'nin kulüp sponsorluk komisyonu ve Portekiz bağlantılı oyuncu menajerliği ağlarına sızdığı ise iddianame ve operasyonlarla doğrulanmıştır; buna karşılık bir Latin Amerika kartelinin doğrudan Avrupa kulübü satın aldığına dair kesinleşmiş resmi dava kaydı bulunmamaktadır."
+      },
+      {
+        num: "06",
+        title: "Küresel Şike ve Nakit Gişe Aklama Hacminin Tam Büyüklüğü",
+        detail: "Europol bahis kaynaklı şikeden yıllık küresel suç gelirini €120 milyon olarak tahmin etmekle birlikte kapalı devre Asya/yeraltı bahis ağları nedeniyle bunun bir 'istihbarat boşluğu' olduğunu kaydetmektedir. OFAC bültenleri, San Siro ultra davası ve Temmuz 2026 Türkiye yönetici soruşturmasında kümülatif finansal tutar resmi makamlarca açıklanmamıştır."
+      }
+    ];
+
+    function wrapLabel(str, maxLen) {
+      if (str.length <= maxLen) return str;
+      const words = str.split(' ');
+      const lines = [];
+      let current = '';
+      words.forEach(w => {
+        if ((current + ' ' + w).trim().length <= maxLen) {
+          current = (current + ' ' + w).trim();
+        } else {
+          if (current) lines.push(current);
+          current = w;
+        }
+      });
+      if (current) lines.push(current);
+      return lines;
+    }
+
+    let sportradarChartInstance = null;
+    let timingChartInstance = null;
+    let turkeyChartInstance = null;
+
+    function initMainCharts() {
+      const ctx1 = document.getElementById('sportradarChart').getContext('2d');
+      sportradarChartInstance = new Chart(ctx1, {
+        type: 'bar',
+        data: {
+          labels: ['Futbol', 'Basketbol', 'Tenis', 'Masa Tenisi', 'Kriket', 'Voleybol', 'E-Spor', 'Diğer (11 Branş)'],
+          datasets: [{
+            label: 'Şüpheli Müsabaka Sayısı (2025)',
+            data: [618, 233, 78, 65, 59, 34, 18, 11],
+            backgroundColor: [
+              '#1E3A5F',
+              '#2B547E',
+              '#3B6E9C',
+              '#5284B0',
+              '#6A9AC2',
+              '#85B0D4',
+              '#A1C5E3',
+              '#CBD5E1'
+            ],
+            borderRadius: 6
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function(context) {
+                  const val = context.parsed.x;
+                  const pct = ((val / 1116) * 100).toFixed(1);
+                  return ' ' + val + ' şüpheli maç (%' + pct + ')';
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { color: '#F5F5F4' },
+              ticks: { font: { family: 'JetBrains Mono', size: 11 }, color: '#57534E' }
+            },
+            y: {
+              grid: { display: false },
+              ticks: { font: { family: 'Plus Jakarta Sans', size: 11, weight: '600' }, color: '#1C1917' }
+            }
+          }
+        }
+      });
+
+      const ctx2 = document.getElementById('timingDonutChart').getContext('2d');
+      timingChartInstance = new Chart(ctx2, {
+        type: 'doughnut',
+        data: {
+          labels: ['Canlı Bahis Pazarları (%77)', 'Maç Öncesi Pazarlar (%23)'],
+          datasets: [{
+            data: [77, 23],
+            backgroundColor: ['#1E3A5F', '#D6D3D1'],
+            borderWidth: 2,
+            borderColor: '#FFFFFF'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '64%',
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: {
+                font: { family: 'Plus Jakarta Sans', size: 12, weight: '600' },
+                color: '#1C1917',
+                padding: 16
+              }
+            },
+            tooltip: {
+              callbacks: {
+                label: function(context) {
+                  return ' ' + context.label;
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function updateTimingChart(mode) {
+      const btnLive = document.getElementById('btn-timing-live');
+      const btnFirst30 = document.getElementById('btn-timing-first30');
+      const btnYouth = document.getElementById('btn-timing-youth');
+      const desc = document.getElementById('timingChartDesc');
+      const footer = document.getElementById('timingChartFooter');
+
+      [btnLive, btnFirst30, btnYouth].forEach(b => {
+        b.classList.remove('bg-[#1E3A5F]', 'text-white');
+        b.classList.add('text-stone-600');
+      });
+
+      if (mode === 'live') {
+        btnLive.classList.add('bg-[#1E3A5F]', 'text-white');
+        btnLive.classList.remove('text-stone-600');
+        timingChartInstance.data.labels = ['Canlı Bahis Pazarları (%77)', 'Maç Öncesi Pazarlar (%23)'];
+        timingChartInstance.data.datasets[0].data = [77, 23];
+        timingChartInstance.data.datasets[0].backgroundColor = ['#1E3A5F', '#D6D3D1'];
+        desc.innerHTML = "Sportradar 2025 verilerine göre şüpheli bahis hareketlerinin <strong>%77'si canlı bahis</strong> pazarlarında yoğunlaşmaktadır. Üstteki düğmeleri kullanarak ilk 30 dakika kırılma oranını ve ULIS 2025 U18 gençlik alarm payını görüntüleyin.";
+        footer.textContent = "Kaynak: Sportradar Integrity in Action 2025";
+      } else if (mode === 'first30') {
+        btnFirst30.classList.add('bg-[#1E3A5F]', 'text-white');
+        btnFirst30.classList.remove('text-stone-600');
+        timingChartInstance.data.labels = ['Maçın İlk 30 Dakikası (%58)', 'Maçın Kalan Süresi (%42)'];
+        timingChartInstance.data.datasets[0].data = [58, 42];
+        timingChartInstance.data.datasets[0].backgroundColor = ['#B45309', '#E7E5E4'];
+        desc.innerHTML = "Canlı bahis manipülasyonlarının <strong>%58'i müsabakaların ilk 30 dakikasında</strong> (erken gol/sayı üstü veya sahte sakatlıkla oyundan çıkış) gerçekleşerek yüksek likidite penceresini istismar etmektedir.";
+        footer.textContent = "Kaynak: Sportradar Integrity in Action 2025";
+      } else if (mode === 'youth') {
+        btnYouth.classList.add('bg-[#1E3A5F]', 'text-white');
+        btnYouth.classList.remove('text-stone-600');
+        timingChartInstance.data.labels = ['Gençlik (U18) Müsabakaları (%11,3)', 'Yetişkin Profesyonel/Amatör (%88,7)'];
+        timingChartInstance.data.datasets[0].data = [11.3, 88.7];
+        timingChartInstance.data.datasets[0].backgroundColor = ['#115E59', '#D6D3D1'];
+        desc.innerHTML = "Devlet piyangoları bütünlük ağı ULIS 2025 Raporu'na göre şüpheli bahis alarmları yıllık %49 artışla 1.093'e çıkarken, basketbol alarmları %190 artmış ve <strong>gençlik (U18) maçlarının payı %11,3'e</strong> yükselmiştir.";
+        footer.textContent = "Kaynak: ULIS Monitoring Report 2025";
+      }
+      timingChartInstance.update();
+    }
+
+    function selectAxis(index) {
+      const buttons = document.querySelectorAll('.axis-btn');
+      buttons.forEach((btn, idx) => {
+        if (idx === index) btn.classList.add('active');
+        else btn.classList.remove('active');
+      });
+
+      const axis = axesData[index];
+      const panel = document.getElementById('axisDetailPanel');
+      const casesHtml = axis.cases.map(c => `<li class="flex items-start gap-2"><span class="text-[#1E3A5F] font-bold mt-0.5">•</span><span>${c}</span></li>`).join('');
+
+      panel.innerHTML = `
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-stone-200 pb-4 mb-5">
+          <div>
+            <span class="text-xs font-mono-code font-bold px-2.5 py-0.5 rounded bg-[#1E3A5F] text-white">${axis.code}</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-stone-900 mt-2">${axis.title}</h3>
+          </div>
+          <div class="bg-white border border-stone-200 rounded-xl px-4 py-2.5 shrink-0">
+            <div class="text-[10px] font-mono-code uppercase text-stone-500">${axis.metricLabel}</div>
+            <div class="text-xs font-bold text-stone-900 mt-0.5">${axis.metricDetails}</div>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 space-y-4">
+            <div class="bg-white p-4 rounded-xl border border-stone-200">
+              <h4 class="text-xs font-mono-code uppercase font-bold text-[#1E3A5F] mb-1.5">İşleyiş Mekanizması</h4>
+              <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">${axis.mechanism}</p>
+            </div>
+            <div class="bg-amber-50/70 p-4 rounded-xl border border-amber-200">
+              <h4 class="text-xs font-mono-code uppercase font-bold text-amber-900 mb-1.5">İstismar Edilen Hukuki Boşluk & Kurum Tespiti</h4>
+              <p class="text-xs sm:text-sm text-amber-950 leading-relaxed">${axis.loophole}</p>
+            </div>
+          </div>
+          <div class="lg:col-span-7 bg-white p-4 sm:p-5 rounded-xl border border-stone-200">
+            <h4 class="text-xs font-mono-code uppercase font-bold text-teal-900 mb-3">Doğrulanmış Emsal Dosyalar ve Adli Bulgular</h4>
+            <ul class="space-y-2.5 text-xs sm:text-sm text-stone-700 leading-relaxed">
+              ${casesHtml}
+            </ul>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectCorridor(key) {
+      ['turkey', 'europe', 'latam'].forEach(k => {
+        const btn = document.getElementById('tab-corridor-' + k);
+        if (k === key) {
+          btn.classList.add('active');
+          btn.classList.remove('text-stone-700', 'bg-white');
+        } else {
+          btn.classList.remove('active');
+          btn.classList.add('text-stone-700', 'bg-white');
+        }
+      });
+
+      const data = corridorsData[key];
+      const container = document.getElementById('corridorContent');
+
+      const cardsHtml = data.cards.map(card => `
+        <div class="rounded-xl bg-[#FAF9F6] border border-stone-200 p-4 flex flex-col justify-between">
+          <div>
+            <span class="text-[10px] font-mono-code font-semibold text-teal-900 bg-teal-900/10 px-2 py-0.5 rounded">${card.tag}</span>
+            <h4 class="text-sm font-bold text-stone-900 mt-2">${card.title}</h4>
+            <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">${card.detail}</p>
+          </div>
+        </div>
+      `).join('');
+
+      let chartBlock = '';
+      if (data.hasChart) {
+        chartBlock = `
+          <div class="mt-6 pt-6 border-t border-stone-200 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-5 space-y-2">
+              <span class="text-[11px] font-mono-code uppercase font-bold text-[#1E3A5F]">KANTİTATİF KARŞILAŞTIRMA</span>
+              <h4 class="text-base font-bold text-stone-900">Türkiye E-Para Bahis Soruşturmaları Hacim ve El Koyma Ölçeği (Milyar TL)</h4>
+              <p class="text-xs text-stone-600 leading-relaxed">
+                PayFix dosyasında yalnızca iki aylık denetim penceresinde 43.861 hesap üzerinden <strong>45,17 milyar TL</strong> işlem hacmine ulaşılırken, Papara dosyasında 26.012 hesap üzerinden <strong>12,88 milyar TL</strong> transfer tespit edilmiş ve toplam ~11,9 milyar TL şirket/mal varlığına el konulmuştur.
+              </p>
+              <div class="p-3 rounded-lg bg-stone-100 text-xs font-mono-code text-stone-800">
+                Ek Bulgular: 1.024 Futbolcu PFDK • 147 Hakem (21,78M ₺) • 52 Şike Sanığı • 19 Yönetici Yakalama
+              </div>
+            </div>
+            <div class="lg:col-span-7">
+              <div class="chart-container">
+                <canvas id="turkeyMoneyChart"></canvas>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = `
+        <div class="space-y-5">
+          <div class="bg-[#FAF9F6] border border-stone-200 rounded-xl p-4 sm:p-5">
+            <div class="text-[11px] font-mono-code font-semibold text-[#1E3A5F] mb-1">${data.badge}</div>
+            <h3 class="text-lg font-extrabold text-stone-900">${data.title}</h3>
+            <p class="text-xs sm:text-sm text-stone-700 mt-2 leading-relaxed">${data.summary}</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${cardsHtml}
+          </div>
+          ${chartBlock}
+        </div>
+      `;
+
+      if (data.hasChart) {
+        if (turkeyChartInstance) {
+          turkeyChartInstance.destroy();
+        }
+        const ctxT = document.getElementById('turkeyMoneyChart').getContext('2d');
+        turkeyChartInstance = new Chart(ctxT, {
+          type: 'bar',
+          data: {
+            labels: ['PayFix (2 Aylık Hacim)', 'Papara (Soruşturma Hacmi)', 'İstanbul E-Para Op. (Ekim 2025)'],
+            datasets: [
+              {
+                label: 'Tespit Edilen Bahis İşlem Hacmi (Milyar TL)',
+                data: [45.168, 12.880, 3.665],
+                backgroundColor: '#1E3A5F',
+                borderRadius: 6
+              },
+              {
+                label: 'El Konulan Varlık / Şirket Değeri (Milyar TL)',
+                data: [6.900, 5.000, 0],
+                backgroundColor: '#B45309',
+                borderRadius: 6
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: 'bottom',
+                labels: { font: { family: 'Plus Jakarta Sans', size: 11, weight: '600' }, color: '#1C1917' }
+              },
+              tooltip: {
+                callbacks: {
+                  label: function(context) {
+                    const val = context.parsed.y;
+                    if (val === 0) return ' ' + context.dataset.label + ': Açıklanmadı';
+                    return ' ' + context.dataset.label + ': ' + val.toFixed(2) + ' Milyar TL';
+                  }
+                }
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                grid: { color: '#F5F5F4' },
+                ticks: {
+                  font: { family: 'JetBrains Mono', size: 11 },
+                  callback: function(v) { return v + ' Mr ₺'; }
+                }
+              },
+              x: {
+                grid: { display: false },
+                ticks: {
+                  font: { family: 'Plus Jakarta Sans', size: 11, weight: '600' },
+                  callback: function(value) {
+                    return wrapLabel(this.getLabelForValue(value), 16);
+                  }
+                }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    function renderCasesTable(list) {
+      const tbody = document.getElementById('casesTableBody');
+      document.getElementById('caseCountDisplay').textContent = list.length;
+
+      if (list.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" class="py-8 text-center text-stone-500 text-xs">
+              Seçilen filtre kriterlerine uygun doğrulanmış vaka kaydı bulunamadı.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = list.map((item, idx) => {
+        const isOfficial = item.verification === 'RESMI_KURUM';
+        const badgeClass = isOfficial
+          ? 'bg-teal-50 text-teal-900 border-teal-200'
+          : 'bg-amber-50 text-amber-900 border-amber-200';
+        const isNoData = item.amount.includes('VERİ YOK');
+        const amountClass = isNoData ? 'text-stone-400 italic' : 'text-stone-900 font-semibold';
+
+        return `
+          <tr onclick="openCaseModalByTitle('${item.title.replace(/'/g, "\\'")}')" class="hover:bg-stone-50 cursor-pointer transition">
+            <td class="py-3 px-3.5 font-mono-code whitespace-nowrap text-stone-700">${item.date}</td>
+            <td class="py-3 px-3.5 whitespace-nowrap">
+              <span class="px-2 py-0.5 rounded border text-[10px] font-mono-code font-semibold ${badgeClass}">
+                ${item.verificationLabel}
+              </span>
+            </td>
+            <td class="py-3 px-3.5 whitespace-nowrap">
+              <div class="font-bold text-stone-900">${item.country}</div>
+              <div class="text-[11px] text-stone-500">${item.sport} • ${item.typologyLabel}</div>
+            </td>
+            <td class="py-3 px-3.5 max-w-xs">
+              <div class="font-bold text-stone-900 line-clamp-1">${item.title}</div>
+              <div class="text-[11px] text-stone-600 line-clamp-1 mt-0.5">${item.summary}</div>
+            </td>
+            <td class="py-3 px-3.5 font-mono-code text-[11px] max-w-[180px] ${amountClass}">
+              ${item.amount}
+            </td>
+            <td class="py-3 px-3.5 whitespace-nowrap">
+              <span class="px-2 py-0.5 rounded bg-stone-100 text-stone-800 font-semibold text-[11px]">
+                ${item.legalStatus}
+              </span>
+            </td>
+            <td class="py-3 px-3.5 text-right whitespace-nowrap">
+              <button type="button" class="text-[#1E3A5F] font-bold hover:underline">
+                İncele →
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function filterCases() {
+      const q = document.getElementById('filterSearch').value.toLowerCase().trim();
+      const ver = document.getElementById('filterVerification').value;
+      const typ = document.getElementById('filterTypology').value;
+      const sport = document.getElementById('filterSport').value;
+      const status = document.getElementById('filterStatus').value;
+
+      const filtered = casesData.filter(item => {
+        const matchQ = !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.country.toLowerCase().includes(q) ||
+          item.summary.toLowerCase().includes(q) ||
+          item.amount.toLowerCase().includes(q) ||
+          item.sourceName.toLowerCase().includes(q);
+        const matchVer = ver === 'ALL' || item.verification === ver;
+        const matchTyp = typ === 'ALL' || item.typology === typ;
+        const matchSport = sport === 'ALL' || item.sport === sport;
+        const matchStatus = status === 'ALL' || item.legalStatus === status;
+        return matchQ && matchVer && matchTyp && matchSport && matchStatus;
+      });
+
+      renderCasesTable(filtered);
+    }
+
+    function openCaseModalByTitle(title) {
+      const item = casesData.find(c => c.title === title);
+      if (!item) return;
+
+      const isOfficial = item.verification === 'RESMI_KURUM';
+      const badgeClass = isOfficial
+        ? 'bg-teal-50 text-teal-900 border-teal-200'
+        : 'bg-amber-50 text-amber-900 border-amber-200';
+
+      document.getElementById('modalBadges').innerHTML = `
+        <span class="px-2.5 py-0.5 rounded border text-[11px] font-mono-code font-semibold ${badgeClass}">${item.verificationLabel}</span>
+        <span class="px-2.5 py-0.5 rounded bg-stone-100 text-stone-700 text-[11px] font-semibold">${item.typologyLabel}</span>
+      `;
+      document.getElementById('modalTitle').textContent = item.title;
+      document.getElementById('modalMetaLocation').textContent = `${item.date} • ${item.country} (${item.sport})`;
+      document.getElementById('modalMetaAmount').textContent = item.amount;
+      document.getElementById('modalMetaStatus').textContent = item.legalStatus;
+      document.getElementById('modalSummary').textContent = item.summary;
+      document.getElementById('modalSourceName').textContent = item.sourceName;
+      document.getElementById('modalSourceLink').href = item.sourceUrl;
+
+      document.getElementById('caseModal').classList.remove('hidden');
+    }
+
+    function hideModal() {
+      document.getElementById('caseModal').classList.add('hidden');
+    }
+
+    function closeCaseModal(e) {
+      if (e.target.id === 'caseModal') {
+        hideModal();
+      }
+    }
+
+    function renderOsintGrid() {
+      const grid = document.getElementById('osintGrid');
+      grid.innerHTML = osintIndicators.map((ind, i) => `
+        <label for="osint-chk-${i}" class="cursor-pointer rounded-xl bg-[#FAF9F6] border border-stone-200 hover:border-[#1E3A5F] p-4 flex flex-col justify-between transition select-none">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-mono-code font-bold px-2 py-0.5 rounded bg-[#1E3A5F] text-white">GÖSTERGE #${ind.num}</span>
+              <input type="checkbox" id="osint-chk-${i}" onchange="updateOsintCounter()" class="w-4 h-4 accent-[#1E3A5F] rounded cursor-pointer">
+            </div>
+            <h3 class="text-sm font-extrabold text-stone-900 leading-snug mb-2">${ind.title}</h3>
+            <div class="space-y-2 text-xs">
+              <div class="bg-white p-2.5 rounded-lg border border-stone-200">
+                <span class="font-mono-code text-[10px] uppercase text-stone-400 block">Açık Veri Kaynakları</span>
+                <span class="text-stone-700">${ind.sources}</span>
+              </div>
+              <div class="bg-amber-50/60 p-2.5 rounded-lg border border-amber-200/80">
+                <span class="font-mono-code text-[10px] uppercase text-amber-800 block">Somut Kırmızı Bayrak Kriteri</span>
+                <span class="text-amber-950">${ind.criteria}</span>
+              </div>
+            </div>
+          </div>
+          <div class="mt-3 pt-2.5 border-t border-stone-200 text-[11px] font-mono-code text-teal-900">
+            Dayanak: ${ind.basis}
+          </div>
+        </label>
+      `).join('');
+    }
+
+    function updateOsintCounter() {
+      const checked = document.querySelectorAll('#osintGrid input[type="checkbox"]:checked').length;
+      document.getElementById('osintCheckedCount').textContent = checked;
+    }
+
+    function renderLimitations() {
+      const grid = document.getElementById('limitationsGrid');
+      grid.innerHTML = limitationsData.map(item => `
+        <div class="rounded-xl bg-[#FAF9F6] border border-stone-200 p-4">
+          <div class="flex items-center gap-2 mb-1.5">
+            <span class="text-xs font-mono-code font-bold text-stone-500">#${item.num}</span>
+            <h3 class="text-sm font-bold text-stone-900">${item.title}</h3>
+          </div>
+          <p class="text-xs text-stone-600 leading-relaxed">${item.detail}</p>
+        </div>
+      `).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initMainCharts();
+      selectAxis(0);
+      selectCorridor('turkey');
+      renderCasesTable(casesData);
+      renderOsintGrid();
+      renderLimitations();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1814 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<!-- Comprehensive US English Single-Page Forensic Financial & Sports Integrity Web Application -->
+<head><script>try{if(localStorage.getItem("site_lang")==="tr"&&!location.search.includes("force=en")){location.replace("/special/spor-sektorunde-adli-finans-ve-butunluk-arastirmasi.html");}}catch(e){}</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forensic Financial & Integrity Investigation in Global and Turkey-Linked Sports</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #FAF9F6;
+      color: #1C1917;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .chart-container {
+      position: relative;
+      width: 100%;
+      max-width: 620px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 300px;
+      max-height: 380px;
+    }
+    @media (min-width: 768px) {
+      .chart-container {
+        height: 340px;
+      }
+    }
+    .nav-pill.active {
+      background-color: #1E3A5F;
+      color: #FFFFFF;
+    }
+    .axis-btn.active {
+      border-color: #1E3A5F;
+      background-color: #F0F4F8;
+      box-shadow: 0 2px 6px rgba(30, 58, 95, 0.12);
+    }
+    .corridor-tab.active {
+      background-color: #1E3A5F;
+      color: #FFFFFF;
+      border-color: #1E3A5F;
+    }
+    .osint-card.flagged {
+      border-color: #1E3A5F;
+      background-color: #F0F4F8;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #F5F5F4;
+      border-radius: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #D6D3D1;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="antialiased overflow-x-hidden selection:bg-[#1E3A5F] selection:text-white">
+
+  <!-- Sticky Navigation Header -->
+  <header class="sticky top-0 z-40 bg-[#FAF9F6]/95 backdrop-blur border-b border-stone-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-3">
+        <div class="flex items-start sm:items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-[#1E3A5F] text-white flex items-center justify-center font-bold text-lg shrink-0 shadow-sm">
+            ⚖️
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[11px] font-mono-code uppercase tracking-wider px-2 py-0.5 rounded-md bg-teal-900/10 text-teal-900 font-semibold">
+                Zero-Speculation Protocol
+              </span>
+              <span class="text-[11px] font-mono-code text-stone-500">
+                FATF • UNODC • EUROPOL • DOJ/OFAC • MASAK • CBRT • TFF
+              </span>
+            </div>
+            <h1 class="text-base sm:text-lg font-extrabold text-stone-900 leading-tight mt-0.5">
+              Forensic Financial Investigation in Global &amp; Turkey-Linked Sports
+            </h1>
+          </div>
+        </div>
+
+        <!-- Section Navigation Pills -->
+        <nav class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 custom-scrollbar" aria-label="Section Navigation">
+          <a href="#section-overview" data-nav="section-overview" onclick="setActiveNav('section-overview')" class="nav-pill active whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold text-stone-700 hover:bg-stone-200/70 transition">
+            1. Executive Summary
+          </a>
+          <a href="#section-axes" data-nav="section-axes" onclick="setActiveNav('section-axes')" class="nav-pill whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold text-stone-700 hover:bg-stone-200/70 transition">
+            2. 6-Axis Architecture
+          </a>
+          <a href="#section-corridors" data-nav="section-corridors" onclick="setActiveNav('section-corridors')" class="nav-pill whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold text-stone-700 hover:bg-stone-200/70 transition">
+            3. Turkey &amp; Corridors
+          </a>
+          <a href="#section-cases" data-nav="section-cases" onclick="setActiveNav('section-cases')" class="nav-pill whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold text-stone-700 hover:bg-stone-200/70 transition">
+            4. 24 Verified Cases
+          </a>
+          <a href="#section-osint" data-nav="section-osint" onclick="setActiveNav('section-osint')" class="nav-pill whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold text-stone-700 hover:bg-stone-200/70 transition">
+            5. OSINT Matrix
+          </a>
+          <a href="#section-boundaries" data-nav="section-boundaries" onclick="setActiveNav('section-boundaries')" class="nav-pill whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold text-stone-700 hover:bg-stone-200/70 transition">
+            6. Data Boundaries
+          </a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-14">
+
+    <!-- SECTION 1: EXECUTIVE SUMMARY & MACRO METRICS -->
+    <section id="section-overview" class="scroll-mt-24 space-y-6">
+      <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="text-xs font-mono-code font-semibold uppercase tracking-wider text-[#1E3A5F]">
+            SECTION 01 — MACRO FINDINGS &amp; EXECUTIVE SUMMARY
+          </span>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-900 border border-teal-200 font-medium">
+              🏛️ [OFFICIAL INSTITUTION]
+            </span>
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-900 border border-amber-200 font-medium">
+              📰 [INDEPENDENT INVESTIGATION / MEDIA]
+            </span>
+          </div>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-stone-900 tracking-tight mb-3">
+          Closed-Loop Money Laundering &amp; Competition Manipulation in Global Sports
+        </h2>
+        <p class="text-stone-600 text-sm sm:text-base leading-relaxed">
+          This interactive forensic dossier synthesizes primary financial intelligence, regulatory, and law enforcement records—including FATF, UNODC, Europol, EPPO, the U.S. Department of Justice (DOJ) and Treasury (OFAC), the UK Gambling Commission (UKGC), FIFA/UEFA/FA/CAS, alongside Turkey's Financial Crimes Investigation Board (MASAK), Central Bank (CBRT/TCMB), Ministry of Interior, Turkish Football Federation (TFF), and Chief Public Prosecutors' Offices. Every metric below is anchored to an official record; any figure or technical breakdown absent from primary filings is strictly segregated as <span class="font-mono-code text-xs bg-stone-100 px-1.5 py-0.5 rounded-md text-stone-800">NO DATA / UNVERIFIED</span> in adherence to zero-speculation standards and the presumption of innocence.
+        </p>
+
+        <!-- 4 Macro KPI Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+          <div class="rounded-xl bg-[#FAF9F6] border border-stone-200 p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between text-xs text-stone-500 mb-1">
+                <span>Turkey E-Money Betting Flow</span>
+                <span class="font-mono-code text-teal-800 font-semibold">[OFFICIAL]</span>
+              </div>
+              <div class="text-2xl font-extrabold font-mono-code text-stone-900">TRY 58.05B</div>
+            </div>
+            <p class="text-xs text-stone-600 mt-2 leading-snug">
+              Combined illegal betting volume detected across PayFix (TRY 45.17B / 43,861 accounts) and Papara (TRY 12.88B / 26,012 accounts).
+            </p>
+          </div>
+
+          <div class="rounded-xl bg-[#FAF9F6] border border-stone-200 p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between text-xs text-stone-500 mb-1">
+                <span>Frozen Crypto Holdings</span>
+                <span class="font-mono-code text-amber-800 font-semibold">[PROSECUTOR/MEDIA]</span>
+              </div>
+              <div class="text-2xl font-extrabold font-mono-code text-stone-900">€460,000,000</div>
+            </div>
+            <p class="text-xs text-stone-600 mt-2 leading-snug">
+              Global cryptocurrency assets of suspect Veysel Şahin frozen pursuant to a MASAK analysis report on January 30, 2026.
+            </p>
+          </div>
+
+          <div class="rounded-xl bg-[#FAF9F6] border border-stone-200 p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between text-xs text-stone-500 mb-1">
+                <span>Off-Books Transfer Payments</span>
+                <span class="font-mono-code text-teal-800 font-semibold">[OFFICIAL]</span>
+              </div>
+              <div class="text-2xl font-extrabold font-mono-code text-stone-900">£47,524,925</div>
+            </div>
+            <p class="text-xs text-stone-600 mt-2 leading-snug">
+              Offshore third-party and unregistered agent payments at Chelsea FC (2011–2018) confirmed by The FA Appeal Board (July 2026).
+            </p>
+          </div>
+
+          <div class="rounded-xl bg-[#FAF9F6] border border-stone-200 p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between text-xs text-stone-500 mb-1">
+                <span>Flagged Global Matches (2025)</span>
+                <span class="font-mono-code text-amber-800 font-semibold">[SPORTRADAR]</span>
+              </div>
+              <div class="text-2xl font-extrabold font-mono-code text-stone-900">1,116 Matches</div>
+            </div>
+            <p class="text-xs text-stone-600 mt-2 leading-snug">
+              Suspicious matches identified out of &gt;1,000,000 monitored events worldwide; 77% of anomalous betting occurred in-play (live).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Chart 1: Multi-Sport Suspicious Matches -->
+        <div class="bg-white rounded-2xl border border-stone-200 p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <h3 class="text-base font-bold text-stone-900">Global Suspicious Matches by Sport (2025)</h3>
+              <span class="text-[11px] font-mono-code px-2 py-0.5 rounded-md bg-stone-100 text-stone-700">Sportradar UFDS</span>
+            </div>
+            <p class="text-xs text-stone-600 mb-4 leading-relaxed">
+              Consistent with Europol's estimate of <strong class="text-stone-800">€120 million</strong> in annual criminal proceeds from betting-related match-fixing, syndicates have expanded beyond top-flight soccer into lower divisions, court sports, and individual tours. Hover over bars for exact counts.
+            </p>
+          </div>
+          <div class="chart-container">
+            <canvas id="sportradarChart"></canvas>
+          </div>
+          <div class="mt-4 pt-3 border-t border-stone-100 flex flex-wrap items-center justify-between gap-2 text-xs text-stone-500">
+            <span>Scope: &gt;1,000,000 monitored events (11 other sports: 11 matches)</span>
+            <span class="font-mono-code font-semibold text-stone-800">Total: 1,116</span>
+          </div>
+        </div>
+
+        <!-- Chart 2: Timing & Youth Profile Donut -->
+        <div class="bg-white rounded-2xl border border-stone-200 p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+              <h3 class="text-base font-bold text-stone-900">Betting Anomaly Timing &amp; Demographic Profile</h3>
+              <div class="inline-flex rounded-lg border border-stone-200 p-0.5 bg-stone-50 text-xs">
+                <button type="button" onclick="updateTimingChart('live')" id="btn-timing-live" class="px-2.5 py-1 rounded-md font-semibold bg-[#1E3A5F] text-white transition">
+                  In-Play (Live)
+                </button>
+                <button type="button" onclick="updateTimingChart('first30')" id="btn-timing-first30" class="px-2.5 py-1 rounded-md font-semibold text-stone-600 hover:text-stone-900 transition">
+                  First 30 Min
+                </button>
+                <button type="button" onclick="updateTimingChart('youth')" id="btn-timing-youth" class="px-2.5 py-1 rounded-md font-semibold text-stone-600 hover:text-stone-900 transition">
+                  U18 Youth
+                </button>
+              </div>
+            </div>
+            <p id="timingChartDesc" class="text-xs text-stone-600 mb-4 leading-relaxed">
+              Sportradar 2025 monitoring data indicates that <strong>77% of suspicious betting activity</strong> is concentrated in live (in-play) markets. Use the toggle buttons above to inspect first-30-minute market breaks and ULIS 2025 U18 youth competition alerts.
+            </p>
+          </div>
+          <div class="chart-container">
+            <canvas id="timingDonutChart"></canvas>
+          </div>
+          <div class="mt-4 pt-3 border-t border-stone-100 flex flex-wrap items-center justify-between gap-2 text-xs text-stone-500">
+            <span id="timingChartFooter">Source: Sportradar Integrity in Action 2025</span>
+            <span class="font-mono-code font-semibold text-amber-800">ULIS YoY Alert Surge: +49% (1,093 Alerts)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Regulatory Milestones Timeline -->
+      <div class="bg-white rounded-2xl border border-stone-200 p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 class="text-base font-bold text-stone-900">Key Regulatory &amp; AML Milestones (2015 – 2029)</h3>
+            <p class="text-xs text-stone-600">Binding legal interventions closing anti-money laundering (AML/CFT) and transfer governance gaps across sports.</p>
+          </div>
+          <span class="text-xs font-mono-code px-2.5 py-1 rounded-lg bg-teal-900/10 text-teal-900 font-semibold self-start">
+            Regulation (EU) 2024/1624 Compliance Horizon
+          </span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+          <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
+            <div class="text-xs font-mono-code font-bold text-[#1E3A5F]">MAY 1, 2015</div>
+            <div class="text-sm font-bold text-stone-900 mt-1">FIFA TPO Ban (Art. 18ter)</div>
+            <p class="text-xs text-stone-600 mt-1">Third-party ownership of player economic rights prohibited; Santos, Sevilla, FC Twente, and FC Seraing sanctioned.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
+            <div class="text-xs font-mono-code font-bold text-[#1E3A5F]">2020 REGULATION</div>
+            <div class="text-sm font-bold text-stone-900 mt-1">Bridge Transfer Ban (Art. 5bis)</div>
+            <p class="text-xs text-stone-600 mt-1">Consecutive short-term transfers via conduit clubs without sporting purpose outlawed (Paris FC – Angers SCO precedent).</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
+            <div class="text-xs font-mono-code font-bold text-[#1E3A5F]">MAY 16, 2025</div>
+            <div class="text-sm font-bold text-stone-900 mt-1">UKGC White-Label Crackdown</div>
+            <p class="text-xs text-stone-600 mt-1">TGP Europe surrendered its license following a £3.3M penalty notice; 5 Premier League clubs warned of prosecution risk.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#1E3A5F]/5 border border-[#1E3A5F]/30">
+            <div class="text-xs font-mono-code font-bold text-[#1E3A5F]">JULY 10, 2029</div>
+            <div class="text-sm font-bold text-stone-900 mt-1">Direct EU AML Mandate</div>
+            <p class="text-xs text-stone-600 mt-1">Pro soccer clubs and agents become AML "obliged entities"; UBO/PEP checks over €10,000 and EDD at €5M+ required.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: 6-AXIS MECHANISM MAP -->
+    <section id="section-axes" class="scroll-mt-24 space-y-6">
+      <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm">
+        <span class="text-xs font-mono-code font-semibold uppercase tracking-wider text-[#1E3A5F]">
+          SECTION 02 — 6-AXIS MONEY LAUNDERING &amp; MANIPULATION ARCHITECTURE
+        </span>
+        <h2 class="text-2xl font-extrabold text-stone-900 tracking-tight mt-1 mb-2">
+          Structural Vectors of Illicit Financial Flows in the Sports Sector
+        </h2>
+        <p class="text-stone-600 text-sm leading-relaxed mb-6">
+          International financial intelligence reports confirm that illicit sports transactions do not operate as isolated infractions; rather, offshore corporate secrecy, club ownership/sponsorships, retail illegal betting collection, and crypto/transfer off-ramps form an integrated laundering architecture. Select any of the six axes below to inspect its operational mechanics, verified precedent cases, and exploited regulatory loopholes.
+        </p>
+
+        <!-- Axis Selector Buttons -->
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2.5 mb-6" id="axisSelectorGrid">
+          <button type="button" onclick="selectAxis(0)" class="axis-btn active text-left p-3 rounded-xl border border-stone-200 bg-white hover:border-stone-400 transition">
+            <div class="text-xs font-mono-code font-bold text-[#1E3A5F]">AXIS 01</div>
+            <div class="text-xs font-bold text-stone-900 mt-1 line-clamp-2">Transfers, TPO &amp; Offshore Agents</div>
+          </button>
+          <button type="button" onclick="selectAxis(1)" class="axis-btn text-left p-3 rounded-xl border border-stone-200 bg-white hover:border-stone-400 transition">
+            <div class="text-xs font-mono-code font-bold text-[#1E3A5F]">AXIS 02</div>
+            <div class="text-xs font-bold text-stone-900 mt-1 line-clamp-2">Club Takeovers &amp; Shell Sponsorships</div>
+          </button>
+          <button type="button" onclick="selectAxis(2)" class="axis-btn text-left p-3 rounded-xl border border-stone-200 bg-white hover:border-stone-400 transition">
+            <div class="text-xs font-mono-code font-bold text-[#1E3A5F]">AXIS 03</div>
+            <div class="text-xs font-bold text-stone-900 mt-1 line-clamp-2">Multi-Sport Match-Fixing &amp; Betting</div>
+          </button>
+          <button type="button" onclick="selectAxis(3)" class="axis-btn text-left p-3 rounded-xl border border-stone-200 bg-white hover:border-stone-400 transition">
+            <div class="text-xs font-mono-code font-bold text-[#1E3A5F]">AXIS 04</div>
+            <div class="text-xs font-bold text-stone-900 mt-1 line-clamp-2">Image Rights, Gate Cash &amp; Stadiums</div>
+          </button>
+          <button type="button" onclick="selectAxis(4)" class="axis-btn text-left p-3 rounded-xl border border-stone-200 bg-white hover:border-stone-400 transition">
+            <div class="text-xs font-mono-code font-bold text-[#1E3A5F]">AXIS 05</div>
+            <div class="text-xs font-bold text-stone-900 mt-1 line-clamp-2">Regional Corridor Integration</div>
+          </button>
+          <button type="button" onclick="selectAxis(5)" class="axis-btn text-left p-3 rounded-xl border border-stone-200 bg-white hover:border-stone-400 transition">
+            <div class="text-xs font-mono-code font-bold text-[#1E3A5F]">AXIS 06</div>
+            <div class="text-xs font-bold text-stone-900 mt-1 line-clamp-2">OSINT Mirror-Data Audit Layer</div>
+          </button>
+        </div>
+
+        <!-- Dynamic Axis Detail Panel -->
+        <div id="axisDetailPanel" class="rounded-2xl bg-[#FAF9F6] border border-stone-200 p-5 sm:p-6"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: REGIONAL CORRIDORS & TURKEY DOSSIER -->
+    <section id="section-corridors" class="scroll-mt-24 space-y-6">
+      <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+          <div>
+            <span class="text-xs font-mono-code font-semibold uppercase tracking-wider text-[#1E3A5F]">
+              SECTION 03 — REGIONAL CORRIDOR ANALYSIS &amp; TURKEY DOSSIER
+            </span>
+            <h2 class="text-2xl font-extrabold text-stone-900 tracking-tight mt-1">
+              Cross-Border Illicit Financial Corridors &amp; Domestic Enforcement
+            </h2>
+            <p class="text-stone-600 text-sm leading-relaxed mt-2 max-w-3xl">
+              This module breaks down cross-border illicit capital routes across three primary corridors: Turkey's licensed e-money/crypto collection backbone and professional soccer probes; the Balkans–Eastern Europe–Western Europe transfer and betting pipeline; and Latin American narco-cartel club ownership and player agency networks.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 shrink-0">
+            <button type="button" onclick="selectCorridor('turkey')" id="tab-corridor-turkey" class="corridor-tab active px-3.5 py-2 rounded-xl border border-stone-300 text-xs font-bold transition">
+              🇹🇷 Turkey Corridor
+            </button>
+            <button type="button" onclick="selectCorridor('europe')" id="tab-corridor-europe" class="corridor-tab px-3.5 py-2 rounded-xl border border-stone-300 text-xs font-bold text-stone-700 bg-white hover:bg-stone-50 transition">
+              🇪🇺 Balkans &amp; Europe
+            </button>
+            <button type="button" onclick="selectCorridor('latam')" id="tab-corridor-latam" class="corridor-tab px-3.5 py-2 rounded-xl border border-stone-300 text-xs font-bold text-stone-700 bg-white hover:bg-stone-50 transition">
+              🌎 Latin America Narco-Flows
+            </button>
+          </div>
+        </div>
+
+        <div id="corridorContent"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: 24 VERIFIED CASES DATABASE -->
+    <section id="section-cases" class="scroll-mt-24 space-y-6">
+      <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+          <div>
+            <span class="text-xs font-mono-code font-semibold uppercase tracking-wider text-[#1E3A5F]">
+              SECTION 04 — VERIFIED FORENSIC CASE DATABASE (2012 – 2026)
+            </span>
+            <h2 class="text-2xl font-extrabold text-stone-900 tracking-tight mt-1">
+              24 Primary-Sourced Judicial, Regulatory &amp; Disciplinary Files
+            </h2>
+            <p class="text-stone-600 text-sm leading-relaxed mt-2 max-w-3xl">
+              Filter and sort all 24 verified cases by epistemic verification tag, laundering typology, sport discipline, or legal status. Click any table row to inspect the complete forensic summary and open its primary source URL, or export the currently filtered dataset as structured JSON.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 self-start lg:self-end">
+            <div class="text-xs font-mono-code bg-stone-100 px-3 py-2 rounded-xl text-stone-700">
+              Showing: <strong id="caseCountDisplay" class="text-[#1E3A5F]">24</strong> / 24
+            </div>
+            <button type="button" onclick="copyFilteredJson()" id="copyJsonBtn" class="text-xs font-mono-code font-semibold px-3.5 py-2 rounded-xl bg-[#1E3A5F] text-white hover:bg-[#162C49] transition shadow-sm">
+              Copy Filtered JSON
+            </button>
+          </div>
+        </div>
+
+        <!-- Multi-Dimensional Filters -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 mb-5 bg-[#FAF9F6] p-4 rounded-xl border border-stone-200">
+          <div>
+            <label for="filterSearch" class="block text-[11px] font-mono-code uppercase text-stone-500 mb-1">Keyword Search</label>
+            <input type="text" id="filterSearch" oninput="filterCases()" placeholder="Chelsea, Papara, Messi, TGP..." class="w-full px-3 py-1.5 text-xs bg-white border border-stone-300 rounded-lg focus:outline-none focus:border-[#1E3A5F]">
+          </div>
+          <div>
+            <label for="filterVerification" class="block text-[11px] font-mono-code uppercase text-stone-500 mb-1">Epistemic Tag</label>
+            <select id="filterVerification" onchange="filterCases()" class="w-full px-3 py-1.5 text-xs bg-white border border-stone-300 rounded-lg focus:outline-none focus:border-[#1E3A5F]">
+              <option value="ALL">All Sources</option>
+              <option value="OFFICIAL_INSTITUTION">[OFFICIAL INSTITUTION]</option>
+              <option value="INDEPENDENT_INVESTIGATION">[INDEPENDENT / MEDIA]</option>
+            </select>
+          </div>
+          <div>
+            <label for="filterTypology" class="block text-[11px] font-mono-code uppercase text-stone-500 mb-1">Laundering Typology</label>
+            <select id="filterTypology" onchange="filterCases()" class="w-full px-3 py-1.5 text-xs bg-white border border-stone-300 rounded-lg focus:outline-none focus:border-[#1E3A5F]">
+              <option value="ALL">All Typologies</option>
+              <option value="TRANSFER_TPO">Transfers / TPO / Agents</option>
+              <option value="SHELL_SPONSORSHIP">Shell Sponsorship / Front Club</option>
+              <option value="MATCH_FIXING_BETTING">Match-Fixing &amp; Illegal Betting</option>
+              <option value="IMAGE_RIGHTS">Image Rights &amp; Tax Fraud</option>
+              <option value="GATE_CASH">Gate Receipts / Scalping / Cash</option>
+              <option value="FACILITY_PROCUREMENT">Stadium / Facility Procurement</option>
+            </select>
+          </div>
+          <div>
+            <label for="filterSport" class="block text-[11px] font-mono-code uppercase text-stone-500 mb-1">Sport Discipline</label>
+            <select id="filterSport" onchange="filterCases()" class="w-full px-3 py-1.5 text-xs bg-white border border-stone-300 rounded-lg focus:outline-none focus:border-[#1E3A5F]">
+              <option value="ALL">All Sports</option>
+              <option value="Soccer">Soccer (Football)</option>
+              <option value="Basketball">Basketball</option>
+              <option value="Tennis">Tennis</option>
+              <option value="Volleyball">Volleyball</option>
+              <option value="Multi-Sport">Multi-Sport</option>
+            </select>
+          </div>
+          <div>
+            <label for="filterStatus" class="block text-[11px] font-mono-code uppercase text-stone-500 mb-1">Legal Status</label>
+            <select id="filterStatus" onchange="filterCases()" class="w-full px-3 py-1.5 text-xs bg-white border border-stone-300 rounded-lg focus:outline-none focus:border-[#1E3A5F]">
+              <option value="ALL">All Legal Statuses</option>
+              <option value="Investigation">Investigation</option>
+              <option value="Indictment">Indictment</option>
+              <option value="Sanction">Sanction</option>
+              <option value="Conviction">Conviction</option>
+              <option value="FIU / Disciplinary Report">FIU / Disciplinary Report</option>
+            </select>
+          </div>
+          <div>
+            <label for="sortOrder" class="block text-[11px] font-mono-code uppercase text-stone-500 mb-1">Sort Order</label>
+            <select id="sortOrder" onchange="filterCases()" class="w-full px-3 py-1.5 text-xs bg-white border border-stone-300 rounded-lg focus:outline-none focus:border-[#1E3A5F]">
+              <option value="DATE_DESC">Date (Newest → Oldest)</option>
+              <option value="DATE_ASC">Date (Oldest → Newest)</option>
+              <option value="COUNTRY_ASC">Country (A → Z)</option>
+              <option value="OFFICIAL_FIRST">Official Institutions First</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Responsive Cases Table -->
+        <div class="overflow-x-auto rounded-xl border border-stone-200 custom-scrollbar">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-stone-100 border-b border-stone-200 text-[11px] font-mono-code uppercase text-stone-600">
+                <th class="py-3 px-3.5">Date</th>
+                <th class="py-3 px-3.5">Verification</th>
+                <th class="py-3 px-3.5">Country / Sport</th>
+                <th class="py-3 px-3.5">Case &amp; Mechanism Summary</th>
+                <th class="py-3 px-3.5">Amount / Volume</th>
+                <th class="py-3 px-3.5">Legal Status</th>
+                <th class="py-3 px-3.5 text-right">Inspect</th>
+              </tr>
+            </thead>
+            <tbody id="casesTableBody" class="divide-y divide-stone-200 text-xs"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: OSINT 6 MIRROR-DATA INDICATOR MATRIX -->
+    <section id="section-osint" class="scroll-mt-24 space-y-6">
+      <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+          <div>
+            <span class="text-xs font-mono-code font-semibold uppercase tracking-wider text-[#1E3A5F]">
+              SECTION 05 — OPEN-SOURCE INTELLIGENCE (OSINT) 6 FORENSIC INDICATORS
+            </span>
+            <h2 class="text-2xl font-extrabold text-stone-900 tracking-tight mt-1">
+              "Mirror Data" Comparative Due Diligence Checklist
+            </h2>
+            <p class="text-stone-600 text-sm leading-relaxed mt-2 max-w-3xl">
+              Six concrete, measurable forensic red flags designed to detect money laundering or manipulation anomalies across club acquisitions, player transfers, sponsorships, and betting flows using public registries. Rather than generating synthetic risk scores, auditors can interactively check triggered red-flag criteria below.
+            </p>
+          </div>
+          <div class="bg-[#FAF9F6] border border-stone-200 rounded-xl px-4 py-3 shrink-0 flex items-center gap-4">
+            <div>
+              <div class="text-[11px] font-mono-code text-stone-500">FLAGGED RED FLAGS</div>
+              <div class="text-xl font-extrabold font-mono-code text-[#1E3A5F] mt-0.5">
+                <span id="osintCheckedCount">0</span> / 6 Indicators
+              </div>
+            </div>
+            <button type="button" onclick="resetOsintChecklist()" class="text-[11px] font-mono-code font-semibold px-2.5 py-1.5 rounded-lg bg-stone-200/80 hover:bg-stone-300 text-stone-700 transition">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="osintGrid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: DATA BOUNDARIES & UNVERIFIED AREAS -->
+    <section id="section-boundaries" class="scroll-mt-24 space-y-6">
+      <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-wrap items-center gap-2 mb-2">
+          <span class="px-2.5 py-0.5 rounded-md bg-stone-800 text-white font-mono-code text-xs font-semibold">
+            NO DATA / UNVERIFIED
+          </span>
+          <span class="text-xs font-mono-code uppercase tracking-wider text-stone-500">
+            SECTION 06 — METHODOLOGICAL TRANSPARENCY &amp; EVIDENTIARY BOUNDARIES
+          </span>
+        </div>
+        <h2 class="text-2xl font-extrabold text-stone-900 tracking-tight mb-2">
+          Missing Data &amp; Claims Unverified in Primary Official Records
+        </h2>
+        <p class="text-stone-600 text-sm leading-relaxed mb-6">
+          To prevent speculation or evidentiary overreach, this investigation is strictly bounded by primary agency decisions, indictments, court judgments, and verified investigative filings. The six areas below document hypotheses frequently discussed in public discourse for which conclusive primary evidence or official totals do not currently exist.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="limitationsGrid"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-stone-200 bg-white mt-12 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-stone-500">
+      <div>
+        <p class="font-semibold text-stone-800">Forensic Financial &amp; Integrity Investigation in Global and Turkey-Linked Sports</p>
+        <p class="mt-1">The presumption of innocence strictly applies to all individuals and legal entities referenced in ongoing investigations or pending indictments.</p>
+      </div>
+      <div class="font-mono-code text-[11px] bg-stone-100 px-3 py-1.5 rounded-lg text-stone-700">
+        24 Verified Cases • 6 Forensic Axes • 6 OSINT Mirror Indicators
+      </div>
+    </div>
+  </footer>
+
+  <!-- Case Detail Modal -->
+  <div id="caseModal" class="fixed inset-0 z-50 hidden bg-stone-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeCaseModal(event)">
+    <div class="bg-white rounded-2xl border border-stone-200 max-w-2xl w-full p-6 sm:p-7 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
+      <div class="flex items-start justify-between gap-4 border-b border-stone-100 pb-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1.5" id="modalBadges"></div>
+          <h3 class="text-lg sm:text-xl font-extrabold text-stone-900 leading-snug" id="modalTitle"></h3>
+        </div>
+        <button type="button" onclick="hideModal()" aria-label="Close modal" class="w-8 h-8 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold flex items-center justify-center shrink-0">
+          ✕
+        </button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-[#FAF9F6] p-3.5 rounded-xl border border-stone-200 text-xs">
+        <div>
+          <span class="text-stone-500 block font-mono-code text-[10px]">DATE / JURISDICTION</span>
+          <strong class="text-stone-900 mt-0.5 block" id="modalMetaLocation"></strong>
+        </div>
+        <div>
+          <span class="text-stone-500 block font-mono-code text-[10px]">VERIFIED AMOUNT / VOLUME</span>
+          <strong class="text-stone-900 font-mono-code mt-0.5 block" id="modalMetaAmount"></strong>
+        </div>
+        <div>
+          <span class="text-stone-500 block font-mono-code text-[10px]">LEGAL STATUS</span>
+          <strong class="text-[#1E3A5F] mt-0.5 block" id="modalMetaStatus"></strong>
+        </div>
+      </div>
+      <div>
+        <h4 class="text-xs font-mono-code uppercase text-stone-500 mb-1.5">Forensic Finding &amp; Mechanism Summary</h4>
+        <p class="text-sm text-stone-700 leading-relaxed" id="modalSummary"></p>
+      </div>
+      <div class="pt-3 border-t border-stone-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="text-xs text-stone-500">
+          Primary Source: <strong class="text-stone-800" id="modalSourceName"></strong>
+        </div>
+        <a id="modalSourceLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-[#1E3A5F] text-white text-xs font-semibold hover:bg-[#162C49] transition">
+          Open Primary Source ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden Textarea for Reliable iFrame Clipboard Copy -->
+  <textarea id="clipboardHelper" class="fixed -left-[9999px] -top-[9999px] opacity-0 pointer-events-none" aria-hidden="true"></textarea>
+
+  <script>
+    // 6-Axis Architecture Data (US English)
+    const axesData = [
+      {
+        code: "AXIS 01",
+        title: "Player Transfers, Third-Party Ownership (TPO) & Offshore Agent Commissions",
+        mechanism: "Because a player's registration right is an intangible asset lacking an objective market price ('emotional valuation') and multi-million-dollar settlements clear rapidly across multi-jurisdictional intermediaries, four core mechanisms are exploited: (1) Off-balance-sheet payments routed from tax-haven companies controlled by club owners to unregistered agents or counterparties; (2) Short-term 6-week 'bridge transfers' through low-profile conduit clubs to evade training compensation or mask beneficial owners; (3) 'Ghost player' transfers and reciprocal non-cash player swaps inflating book capital gains; and (4) Embezzlement of club transfer revenue into offshore accounts via private profit-sharing contracts.",
+        cases: [
+          "Chelsea FC (2011–2018 / FA Decision July 2026): £47,524,925.74 in off-balance-sheet payments from Roman Abramovich-linked offshore entities to 12 individuals/entities (£23.07M to 7 unregistered agents; £19.28M to 2 companies for Willian and Eto'o transfers). Sanctioned £10M by The FA, £10.75M by the Premier League, and €10M by UEFA.",
+          "Paris FC & Angers SCO (FIFA April 2021): An amateur player was registered professionally at Paris FC and transferred just 6 weeks later to Angers SCO—sanctioned as a landmark RSTP Art. 5bis bridge transfer violation.",
+          "GNK Dinamo Zagreb (Croatian Supreme Court March 2021): Former executive Zdravko Mamić's 6.5-year prison conviction was upheld for siphoning Luka Modrić and Dejan Lovren transfer proceeds, causing HRK 80.03M in club losses and HRK 52.04M in illicit personal gain.",
+          "Juventus FC (UEFA CFCB July 2023 & Rome Court Sept 2025): €20M UEFA fine (€10M conditional) and European competition ban over player valuation and transfer accounting breaches; former president Andrea Agnelli received a 20-month suspended sentence via plea bargain."
+        ],
+        loophole: "FATF (2009) identified the exemption of sports clubs and player agents from Customer Due Diligence (CDD) and Suspicious Transaction Report (STR) mandates as the primary vulnerability. Because sporting sanctions cannot pierce offshore bank secrecy, Regulation (EU) 2024/1624 designates professional soccer clubs and agents as direct AML 'obliged entities' effective July 10, 2029.",
+        metricLabel: "Chelsea FC Off-Books Payment Breakdown (£47.52M)",
+        metricDetails: "£23.07M Unregistered Agents • £19.28M Transfer Entities • £3.80M Registration Entity • £1.37M Individuals"
+      },
+      {
+        code: "AXIS 02",
+        title: "Club Acquisitions, Shell Sponsorships & the 'Front Club' Mechanism",
+        mechanism: "Organized crime syndicates acquire financially distressed lower-division clubs both as money laundering vehicles ('front clubs') and as social/political reputation shields. On the sponsorship side, two verified models stand out: (a) Embedding sham brokerage invoices into club sponsorship deals to funnel installments through shell firms to criminal syndicates; and (b) Illegal Asian betting networks using Isle of Man, Curaçao, or Malta 'white-label' umbrella licenses to buy front-of-shirt Premier League sponsorships and manufacture global financial legitimacy.",
+        cases: [
+          "TGP Europe & 5 Premier League Clubs (UKGC May 2025 & UNODC 2024): Tech companies sharing corporate directors with a Sihanoukville (Cambodia) cyber-scam compound used Isle of Man-based TGP Europe to sponsor Bournemouth (BJ88), Fulham (SBOTOP), Newcastle (FUN88/Sportsbet.io), Wolves (DEBET), and Burnley (96.com).",
+          "SC Corinthians – VaideBet (MP-SP Indictment July 2025): In an R$ 360M sponsorship contract, over R$ 1M of an R$ 1.4M brokerage fee paid to an intermediary was split into 36 simulated installments and routed through shell companies to UJ Football Talent, identified as the soccer arm of the PCC narco-cartel.",
+          "União de Leiria & Parma FC (Europol Matrioskas & Italian Prosecutors): A Russian laundering ring acquired bankrupt Portuguese 3rd-tier União de Leiria via tax-haven holdings; in Italy, Giampietro Manenti bought debt-ridden Parma FC for €1 before being arrested for attempting to launder cloned-card proceeds.",
+          "Envigado F.C. & Club Deportivo Morumbi (U.S. OFAC): Colombian (La Oficina de Envigado) and Mexican (Flores DTO / Rafael Márquez) narco-cartels were sanctioned under the Kingpin Act for operating professional soccer clubs as laundering fronts."
+        ],
+        loophole: "Transparency International UK (2025) demonstrated that Owners' and Directors' Tests focusing narrowly on shareholders above fixed equity thresholds and unspent criminal convictions enable private equity funds and offshore trusts to conceal true Ultimate Beneficial Owners (UBOs).",
+        metricLabel: "UKGC TGP Europe Enforcement Impact",
+        metricDetails: "£3.3M Penalty Notice • License Surrendered • Formal Prosecution Warnings Issued to 5 Premier League Clubs"
+      },
+      {
+        code: "AXIS 03",
+        title: "Multi-Sport Match-Fixing & Illegal Betting Networks (Soccer, Volleyball, Basketball, Tennis)",
+        mechanism: "UNODC (Chapter 9) documents that in Asia—which accounts for ~65% of global betting volume—the illegal betting market is up to 10 times larger than the legal market. Crime syndicates favor hard-to-detect 'spot-fixing' micro-markets over outright match results: deliberate reception/spike errors to widen set-point handicaps in volleyball; feigned early-game injuries to hit player 'under' props and referee bribery in basketball; ITF lower-tier tournament syndicates in tennis; and stadium satellite 'livestream' latency exploitation in Spain.",
+        cases: [
+          "South Korea V-League Volleyball (Daegu Prosecutors): 16 pro volleyball players accepted KRW 5M ($4,450) per match across 18 games to intentionally botch service receptions and spike out of bounds to cover illegal handicap spreads.",
+          "Greece Basketball Bribery Probe (October 2026): Hellenic Police arrested 6 suspects and seized €931,463 in cash in a domestic/international betting bribery probe; Federation President E. Liolios was remanded in custody and a EuroLeague referee was suspended.",
+          "U.S. NBA Federal Indictment (DOJ October 2025): NBA players Jontay Porter (pleaded guilty) and Terry Rozier allegedly exited games early citing fake injuries so co-conspirators could cash hundreds of thousands of dollars in 'under' prop bets, while Damon Jones sold non-public injury intel.",
+          "Tennis Operation Belgium & Spain Satellite Ring: Syndicate boss Grigor Sargsyan received a 5-year prison sentence for fixing ITF matches; in Spain, Europol and National Police arrested 75 suspects using stadium satellite dishes, a bribed trader, and 53 betting mules."
+        ],
+        loophole: "INTERPOL and UNODC note that when match-fixing is executed in one country while wagers are placed on offshore platforms in jurisdictions lacking AML oversight (e.g., Curaçao, Malta, or Philippine POGO hubs), cross-border evidentiary barriers severely impede prosecution.",
+        metricLabel: "Asian Illegal Betting Multiplier (UNODC)",
+        metricDetails: "Legal Global Market: $40B • Asian Illegal Market: 10x Legal Sector • In-Play Share of Alerts: 77%"
+      },
+      {
+        code: "AXIS 04",
+        title: "Image Rights, Ghost Gate Receipts & Stadium/Facility Procurement",
+        mechanism: "This axis operates across three channels: (1) Athletes carving image and likeness licensing revenues out of club salaries and assigning them to shell entities in tax havens such as the British Virgin Islands (BVI); (2) Mafias and ultra groups capturing cash-intensive stadium ticket scalping, concession extortion ('pizzo'), and parking revenues—or commingling illicit cash with gate receipts; and (3) Bid-rigging, cost overruns, and forged bank guarantees in stadium and infrastructure tenders under strict tournament deadline pressure.",
+        cases: [
+          "Lionel Messi & Cristiano Ronaldo Image Rights Cases: Spain's Supreme Court upheld Messi's 21-month sentence and €2.09M fine for €4.1M in tax fraud; Ronaldo accepted a 23-month suspended sentence and €18.8M fine for concealing €28.4M in BVI image income (€14.8M tax loss).",
+          "San Siro Stadium Mafia/Ultra Convictions (2024–2025): 'Ndrangheta-linked AC Milan and Inter ultra leaders were arrested for seizing San Siro ticket scalping, concession extortion, and parking cash; 16 defendants were sentenced to 2–10 years in prison in June 2025.",
+          "2010 World Cup Stadium Cartel & Romania EPPO Case: South Africa fined construction cartel firms R1.46B across R111.9B in World Cup infrastructure contracts; EPPO indicted Dinamo București's ex-president over 18 forged bank guarantees in a €30M EU/national public procurement fraud (€13M illicit gain).",
+          "Spain Operación Brody: Spain's Guardia Civil (UCO) and courts are investigating ~€3.8M in RFEF construction contracts (including Estadio La Cartuja renovations) awarded to Gruconsa for alleged kickbacks to shell entities during Luis Rubiales's tenure."
+        ],
+        loophole: "FATF and the European Commission's Supranational Risk Assessment classify physical stadium ticketing/merchandise cash intensity and 'emergency procurement' waivers in mega-sporting infrastructure projects as high-priority money laundering vulnerabilities.",
+        metricLabel: "Procurement & Tax Enforcement Scale",
+        metricDetails: "S. Africa Tender Scope: R111.9B • EPPO Forged Guarantees: €30M • Odebrecht Global Bribery Network: $788M"
+      },
+      {
+        code: "AXIS 05",
+        title: "Regional Corridor Integration (Turkey – Balkans/Europe – Latin America)",
+        mechanism: "Illicit sports finance exhibits distinct regional specialization: in the Turkey corridor, offshore illegal sportsbooks (often linked to Northern Cyprus and Georgia) collect retail wagers via rented account pools inside licensed e-money institutions before off-ramping into crypto exchanges; along the Balkans–Europe corridor, ultra-linked firms capture public tenders while reserve clubs monetize player pipelines; and in Latin America, drug cartels deploy front clubs and Portugal-linked player agencies.",
+        cases: [
+          "Turkey E-Money & Crypto Probes (2025–2026): TRY 45.17B across 43,861 accounts at PayFix and TRY 12.88B across 26,012 accounts at Papara; €460M in crypto assets belonging to Veysel Şahin frozen across global platforms.",
+          "Turkey On-Field Integrity Files: TFF referred 1,024 pro players to PFDK for betting breaches; MASAK documented TRY 21.78M in betting flows by 147 referees; 52 suspects indicted for match-fixing (Ankaraspor/Nazillispor) and arrest warrants issued for 19 club executives.",
+          "Western Balkans (GI-TOC June 2025): Red Star Belgrade Ultra Boys leader's construction firm Ultra Kop expanded via state energy tenders while affiliated reserve club Grafičar Beograd grew revenues from €68,000 (2017) to over €2M (2023).",
+          "Brazil PCC & CV Operations (2025–2026): Up to R$ 2.2B frozen across 127 individuals/entities in Operations Fiat Lux and Registro Fechado; PCC's Portugal-linked player agency laundering network investigated."
+        ],
+        loophole: "High-frequency layering across tens of thousands of rented retail e-money accounts ('mule accounts') disguised as peer-to-peer or e-commerce transfers—followed by rapid sweeps into unhosted or offshore crypto wallets—bypasses legacy banking velocity thresholds.",
+        metricLabel: "Turkey Corridor Cumulative Findings",
+        metricDetails: "69,873 Rented/Retail Accounts • ~TRY 11.9B Corporate/Asset Seizures • €460M Crypto Freeze"
+      },
+      {
+        code: "AXIS 06",
+        title: "OSINT 'Mirror Data' Audit Layer (Open-Source Forensic Red Flags)",
+        mechanism: "Even without subpoena access to offshore bank ledgers, forensic analysts can cross-reference public corporate registries, WIPO trademark filings, FIFA/federation registration logs, stadium turnstile statistics, and live betting odds feeds ('mirror data') to isolate six measurable anomalies.",
+        cases: [
+          "WIPO Trademark Registry vs. UKGC License Cross-Check: Public WIPO records confirmed that front-of-shirt Premier League betting brands were owned by Curaçao/Cambodia-linked tech firms operating passively under white-label umbrellas.",
+          "FIFA ITMS Registration vs. Match Minutes Audit: Players registered professionally and transferred onward within 6 weeks with zero competitive minutes exposed RSTP Art. 5bis bridge transfers.",
+          "Reported Gate Revenue vs. Turnstile Occupancy: Spikes in cash ticketing revenue despite low stadium attendance were designated an official STR red flag by Italy's FIU (UIF).",
+          "First-30-Minute Odds Breaks vs. Official Injury Reports: Synchronized maximum-limit wagers placed prior to public injury disclosures triggered Sportradar UFDS, ULIS, and U.S. DOJ basketball investigations."
+        ],
+        loophole: "Fragmented oversight—where sports federations review club financial statements in isolation from corporate registries, intellectual property databases (WIPO), and public procurement bulletins—allows publicly visible contradictions to go undetected.",
+        metricLabel: "6 Measurable OSINT Red-Flag Vectors",
+        metricDetails: "Sub-Threshold Equity • Registration Gap • WIPO Mismatch • Split Commissions • 30-Min Odds Break • Foreign Guarantees"
+      }
+    ];
+
+    // 3 Regional Corridors Data (US English)
+    const corridorsData = {
+      turkey: {
+        title: "Turkey Corridor: E-Money / Crypto Laundering Backbone & Pro Soccer Investigations",
+        badge: "MASAK • CENTRAL BANK (CBRT) • MINISTRY OF INTERIOR • TFF • PUBLIC PROSECUTORS",
+        summary: "Coordinated law enforcement and financial intelligence operations in 2024–2026 established that offshore illegal sports betting networks (particularly hubs connected to Northern Cyprus and Georgia) built their retail collection backbone inside licensed electronic money institutions using rented account pools, subsequently off-ramping funds through cryptocurrency exchanges. Parallel sporting and criminal probes documented betting and match-fixing intersections involving referees, players, and club executives.",
+        hasChart: true,
+        cards: [
+          {
+            tag: "[OFFICIAL INSTITUTION] • CBRT & PROSECUTOR'S OFFICE",
+            title: "PayFix Electronic Money Probe (March 2025)",
+            detail: "An external CBRT audit uncovered TRY 45.168 billion in betting-linked volume across 43,861 accounts and TRY 446.86 million in commissions over just two months. Authorities seized 23 companies worth ~TRY 6.9 billion (including PozitifBank and Flash TV), and the CBRT suspended the operating licenses of PayFix, Aypara, and Ininal."
+          },
+          {
+            tag: "[OFFICIAL INSTITUTION] • MINISTRY OF INTERIOR & MASAK",
+            title: "Papara E-Money Operation & TMSF Trusteeship (May 2025)",
+            detail: "MASAK traced TRY 12,879,558,000 in illegal betting transfers across Papara accounts opened in the names of 26,012 citizens, funneled via 274 intermediary accounts into crypto wallets tied to 4 illegal betting sites. Assets worth ~TRY 5 billion were seized and the SDIF (TMSF) was appointed trustee."
+          },
+          {
+            tag: "[INDEPENDENT / MEDIA] • MASAK ANALYSIS REPORT",
+            title: "Veysel Şahin €460M Global Crypto Freeze (January 2026)",
+            detail: "In an Istanbul Chief Public Prosecutor's Office probe into illegal sports betting infrastructure linked to Northern Cyprus, authorities confiscated Veysel Şahin's assets and froze €460 million in cryptocurrency across global platforms. Separately, an October 2025 Istanbul e-money raid detained 15 suspects over TRY 3.665 billion in flows."
+          },
+          {
+            tag: "[OFFICIAL / MEDIA] • TFF & CRIMINAL INDICTMENTS",
+            title: "1,024 Players, 147 Referees & Club Executive Probes",
+            detail: "TFF referred 1,024 pro players to its Disciplinary Board (PFDK) for betting violations, postponing 2nd and 3rd League fixtures by two weeks. MASAK reported TRY 21,778,000 in flows across 18,278 transactions by 147 referees. Prosecutors indicted 52 match-fixing suspects in Feb 2026 (Ankaraspor/Nazillispor) and issued arrest warrants for 19 club executives in July 2026."
+          }
+        ]
+      },
+      europe: {
+        title: "Balkans – Eastern Europe – Western Europe (UK / Spain) Corridor",
+        badge: "EUROPOL • EPPO • GI-TOC • UKGC • BELGIAN & SPANISH JUDICIARY",
+        summary: "The Balkans and Eastern Europe corridor represents a critical junction where match-fixing syndicates feeding Asian live-betting markets intersect with offshore transfer pipelines, agent networks, and public infrastructure procurement schemes extending into Western Europe.",
+        hasChart: false,
+        cards: [
+          {
+            tag: "[INDEPENDENT INVESTIGATION / MEDIA] • GI-TOC 2025 REPORT",
+            title: "Serbia: Ultra Kop & Reserve Club Grafičar Beograd",
+            detail: "Marko Vučković, leader of Red Star Belgrade's Ultra Boys hooligan group, founded construction company Ultra Kop (registered in connection with the club's address), winning major state energy tenders. Meanwhile, affiliated reserve club Grafičar Beograd saw revenues surge from €68,000 in 2017 to over €2 million in 2023 via player development and transfers."
+          },
+          {
+            tag: "[OFFICIAL INSTITUTION] • EUROPOL OPERATION",
+            title: "Moldovan Top-Flight Asian Betting Match-Fixing (2020)",
+            detail: "Europol supported the dismantling of a syndicate that corrupted half of the clubs in Moldova's top soccer division across 20 matches in a single season—placing €10,000–€20,000 wagers per match primarily on Asian markets to generate €600,000 in illicit profits."
+          },
+          {
+            tag: "[INDEPENDENT INVESTIGATION / MEDIA] • BELGIAN JUDICIARY",
+            title: "Operation Zero (Propere Handen) Agent Network",
+            detail: "In Belgium's landmark soccer corruption, match-fixing, and money laundering prosecution encompassing 33 suspects and Balkan-linked player agency networks, judicial reporting confirmed that nearly €100 million in illicit proceeds remained unrecovered."
+          },
+          {
+            tag: "[OFFICIAL INSTITUTION] • EPPO & CYPRUS–BVI PIPELINE",
+            title: "Romania–Spain Forged Guarantees & London Offshore Flows",
+            detail: "EPPO indicted Dinamo București's former president for using a Spanish-registered company to submit 18 fake bank guarantees in a €30M public procurement fraud (€13M illicit gain), while Cyprus–BVI corporate structures facilitated Chelsea FC's £47.52M off-balance-sheet transfer payments."
+          }
+        ]
+      },
+      latam: {
+        title: "Latin America (Brazil, Colombia, Mexico) Narco-Capital Flows",
+        badge: "U.S. OFAC KINGPIN ACT • MP-SP / GAECO • BRAZILIAN FEDERAL POLICE",
+        summary: "Across Latin America, drug trafficking organizations (DTOs) utilize the soccer ecosystem both via direct front-club ownership and through international player representation and betting sponsorship kickback schemes.",
+        hasChart: false,
+        cards: [
+          {
+            tag: "[INDEPENDENT INVESTIGATION / MEDIA] • MP-SP INDICTMENT",
+            title: "SC Corinthians – VaideBet & PCC Cartel Link (July 2025)",
+            detail: "A São Paulo court accepted an MP-SP indictment alleging that out of R$ 1.4M in brokerage commissions paid under Corinthians' R$ 360M VaideBet sponsorship, over R$ 1M was routed in 36 installments through shell entities to UJ Football Talent, identified as the soccer arm of the Primeiro Comando da Capital (PCC)."
+          },
+          {
+            tag: "[INDEPENDENT INVESTIGATION / MEDIA] • GAECO / MP-SP",
+            title: "Operations Fiat Lux, Portugal Agent Pipeline & Rio Bets",
+            detail: "Prosecutors froze up to R$ 2.2 billion across 127 individuals and firms tied to PCC and Comando Vermelho (CV) in Operations Fiat Lux and Registro Fechado, while police probed a PCC player-agency laundering ring linked to Portugal. In Rio, GAECO indicted Vinicius Drumond and 7 others for laundering R$ 5.2M via online betting sites."
+          },
+          {
+            tag: "[OFFICIAL INSTITUTION] • U.S. TREASURY OFAC",
+            title: "Envigado Fútbol Club S.A. (Colombia)",
+            detail: "OFAC designated Colombian pro club Envigado Fútbol Club S.A. under the Kingpin Act, confirming its financial structure was used for years to launder narcotics proceeds for the La Oficina de Envigado cartel (subsequently delisted following restructuring)."
+          },
+          {
+            tag: "[OFFICIAL INSTITUTION] • U.S. TREASURY OFAC",
+            title: "Rafael Márquez & Club Deportivo Morumbi (Mexico)",
+            detail: "OFAC sanctioned drug kingpin Raúl Flores Hernández (Flores DTO) and designated national soccer star Rafael Márquez Álvarez as a financial front person, adding Club Deportivo Morumbi and Prosport & Health Imagen sports clinic among 42 sanctioned entities."
+          }
+        ]
+      }
+    };
+
+    // 24 Primary-Sourced Verified Cases (US English)
+    const casesData = [
+      {
+        date: "2026-10-22",
+        verification: "OFFICIAL_INSTITUTION",
+        verificationLabel: "[OFFICIAL INSTITUTION]",
+        country: "Greece",
+        sport: "Basketball",
+        typology: "MATCH_FIXING_BETTING",
+        typologyLabel: "Match-Fixing & Betting",
+        amount: "€931,463 (cash seized in raids)",
+        legalStatus: "Investigation",
+        title: "Hellenic Basketball Federation & Referee Bribery Investigation",
+        summary: "According to an October 22, 2026 Hellenic Police announcement, 6 suspects were arrested and €931,463 in cash was seized during home searches in a probe into bribery manipulating basketball game progression and outcomes linked to domestic and foreign sports betting. Hellenic Basketball Federation President Evangelos Liolios was remanded in custody and EuroLeague referee Vasiliki Tsaroucha was suspended.",
+        sourceName: "Hellenic Police (Astynomia.gr)",
+        sourceUrl: "https://www.astynomia.gr/2026/10/22/22-10-2026-synelifthisan-6-atoma-gia-dierevnomeni-ypothesi-paremvasis-stin-exelixi-ti-morfi-i-to-apotelesma-agonon-kalathosfairisis/"
+      },
+      {
+        date: "2026-07-31",
+        verification: "OFFICIAL_INSTITUTION",
+        verificationLabel: "[OFFICIAL INSTITUTION]",
+        country: "United Kingdom",
+        sport: "Soccer",
+        typology: "TRANSFER_TPO",
+        typologyLabel: "Transfers / TPO",
+        amount: "£47,524,925.74 off-books payments (£10M FA, £10.75M PL, €10M UEFA fines)",
+        legalStatus: "FIU / Disciplinary Report",
+        title: "Chelsea FC Offshore Third-Party & Unregistered Agent Payments",
+        summary: "Between 2011 and 2018, Chelsea FC routed £47,524,925.74 in off-balance-sheet payments via offshore companies controlled by former owner Roman Abramovich to 12 individuals and entities (£23.07M to 7 unregistered agents; £19.28M to 2 companies for transfer fees). Following self-reporting by new ownership over 74 FA breaches, the club received a £10M FA fine, £10.75M Premier League fine, and €10M UEFA settlement.",
+        sourceName: "The Football Association (FA Appeal Board)",
+        sourceUrl: "https://www.thefa.com/-/media/files/thefaportal/governance-docs/discipline-cases/2025-26/chelsea-fc-v-the-fa-appeal-board-2026.ashx"
+      },
+      {
+        date: "2026-07-17",
+        verification: "INDEPENDENT_INVESTIGATION",
+        verificationLabel: "[INDEPENDENT / MEDIA]",
+        country: "Turkey",
+        sport: "Soccer",
+        typology: "MATCH_FIXING_BETTING",
+        typologyLabel: "Match-Fixing & Betting",
+        amount: "NO DATA / UNVERIFIED",
+        legalStatus: "Investigation",
+        title: "Turkey 12 Professional Soccer Club Executives Betting & Fixing Raid",
+        summary: "In an investigation under Law No. 6222 by the Istanbul Chief Public Prosecutor's Office utilizing MASAK financial analyses and 2020–2026 betting logs, arrest warrants were issued for 19 current and former executives across 12 professional soccer clubs for allegedly placing active bets and fixing matches during their tenures; 17 suspects were detained.",
+        sourceName: "TRT Haber (Istanbul Chief Public Prosecutor Statement)",
+        sourceUrl: "https://www.trthaber.com/haber/gundem/istanbul-merkezli-yasa-disi-bahis-operasyonunda-17-gozalti-951440.html"
+      },
+      {
+        date: "2026-02-05",
+        verification: "INDEPENDENT_INVESTIGATION",
+        verificationLabel: "[INDEPENDENT / MEDIA]",
+        country: "Turkey",
+        sport: "Soccer",
+        typology: "MATCH_FIXING_BETTING",
+        typologyLabel: "Match-Fixing & Betting",
+        amount: "NO DATA / UNVERIFIED",
+        legalStatus: "Indictment",
+        title: "Ankaraspor – Nazillispor Match-Fixing Conspiracy Indictment",
+        summary: "The Istanbul Chief Public Prosecutor's Office indicted 52 defendants (including 5 remanded in custody) for intentionally influencing the outcome of a professional soccer match pursuant to a match-fixing agreement. Ankaraspor and Nazillispor were named financially liable parties, while Zonguldakspor FK was listed as the injured party.",
+        sourceName: "TRT Haber (Istanbul Chief Public Prosecutor Indictment)",
+        sourceUrl: "https://www.trthaber.com/haber/gundem/futbolda-bahis-ve-sike-sorusturmasinda-52-supheli-hakkinda-iddianame-933581.html"
+      },
+      {
+        date: "2026-01-30",
+        verification: "INDEPENDENT_INVESTIGATION",
+        verificationLabel: "[INDEPENDENT / MEDIA]",
+        country: "Turkey",
+        sport: "Multi-Sport",
+        typology: "MATCH_FIXING_BETTING",
+        typologyLabel: "Match-Fixing & Betting",
+        amount: "€460,000,000 (frozen cryptocurrency assets)",
+        legalStatus: "Sanction",
+        title: "Veysel Şahin Illegal Betting Infrastructure & Global Crypto Asset Freeze",
+        summary: "In an investigation by the Istanbul Chief Public Prosecutor's Smuggling, Narcotics, and Economic Crimes Bureau into illegal sports betting platform infrastructure, authorities confiscated Veysel Şahin's assets based on a MASAK illicit-enrichment report and froze €460 million in cryptocurrency accounts across global platforms.",
+        sourceName: "TRT Haber (Istanbul Chief Public Prosecutor Statement)",
+        sourceUrl: "https://www.trthaber.com/haber/gundem/veysel-sahinin-mal-varligina-el-konuldu-933007.html"
+      },
+      {
+        date: "2025-11-10",
+        verification: "OFFICIAL_INSTITUTION",
+        verificationLabel: "[OFFICIAL INSTITUTION]",
+        country: "Turkey",
+        sport: "Soccer",
+        typology: "MATCH_FIXING_BETTING",
+        typologyLabel: "Match-Fixing & Betting",
+        amount: "TRY 21,778,000 in referee probe (Player betting volume: NO DATA / UNVERIFIED)",
+        legalStatus: "FIU / Disciplinary Report",
+        title: "TFF Referral of 1,024 Pro Soccer Players & MASAK 147-Referee Audit",
+        summary: "The Turkish Football Federation (TFF) precautionarily referred 1,024 professional players to its Disciplinary Board (PFDK) under Art. 57 for sports betting violations, postponing TFF 2nd and 3rd League schedules by two weeks. A parallel MASAK criminal analysis documented TRY 21,778,000 in flows across 18,278 transactions by 147 referees across 6 betting operators.",
+        sourceName: "Turkish Football Federation (TFF)",
+        sourceUrl: "https://www.tff.org/default.aspx?pageID=1294&ftxtID=48956"
+      },
+      {
+        date: "2025-10-23",
+        verification: "OFFICIAL_INSTITUTION",
+        verificationLabel: "[OFFICIAL INSTITUTION]",
+        country: "United States",
+        sport: "Basketball",
+        typology: "MATCH_FIXING_BETTING",
+        typologyLabel: "Match-Fixing & Betting",
+        amount: "$411,000+ (sampled single-game wagers cited in indictment)",
+        legalStatus: "Indictment",
+        title: "NBA Insider Info, Under-Performance Prop Betting & Money Laundering Case",
+        summary: "The U.S. Attorney's Office for the Eastern District of New York indicted NBA player Terry Rozier, former player/coach Damon Jones, and four co-defendants for wire fraud and money laundering conspiracy (following Jontay Porter's guilty plea). Prosecutors detailed staged early-game injury exits to cash large 'under' prop bets via straw bettors and the sale of confidential Lakers lineup/injury intel.",
+        sourceName: "U.S. Department of Justice (USAO-EDNY)",
+        sourceUrl: "https://www.justice.gov/usao-edny/pr/current-and-former-national-basketball-association-players-and-four-other-individuals"
+      },
+      {
+        date: "2025-07-22",
+        verification: "INDEPENDENT_INVESTIGATION",
+        verificationLabel: "[INDEPENDENT / MEDIA]",
+        country: "Brazil",
+        sport: "Soccer",
+        typology: "SHELL_SPONSORSHIP",
+        typologyLabel: "Shell Sponsorship",
+        amount: "R$ 360,000,000 contract (R$ 1,400,000 brokerage commission paid)",
+        legalStatus: "Indictment",
+        title: "SC Corinthians – VaideBet Shell Broker & PCC-Linked Commission Case",
+        summary: "A São Paulo court accepted an MP-SP indictment alleging that an R$ 1.4 million brokerage commission paid under Corinthians' R$ 360 million VaideBet sponsorship was funneled via 36 simulated installments through shell companies to UJ Football Talent, linked to the PCC drug cartel. Suspended club president Augusto Melo and five others were indicted on money laundering and criminal organization charges.",
+        sourceName: "Poder360 (MP-SP Indictment & Court Ruling)",
+        sourceUrl: "https://www.poder360.com.br/poder-sportsmkt/augusto-melo-e-ex-dirigentes-do-corinthians-viram-reus-no-caso-vaidebet/"
+      },
+      {
+        date: "2025-05-27",
+        verification: "OFFICIAL_INSTITUTION",
+        verificationLabel: "[OFFICIAL INSTITUTION]",
+        country: "Turkey",
+        sport: "Multi-Sport",
+        typology: "MATCH_FIXING_BETTING",
+        typologyLabel: "Match-Fixing & Betting",
+        amount: "TRY 12,879,558,000 transaction volume (~TRY 5,000,000,000 seized)",
+        legalStatus: "Sanction",
+        title: "Papara Electronic Money Illegal Betting Raid & SDIF Trusteeship",
+        summary: "MASAK reports revealed TRY 12.88 billion in illegal betting funds collected across Papara accounts registered to 26,012 citizens, routed via 274 conduit accounts into crypto wallets associated with 4 illegal betting websites. Thirteen suspects were arrested, 10 companies and ~TRY 5 billion in assets were seized, and the SDIF (TMSF) was appointed trustee over Papara.",
+        sourceName: "Republic of Turkey Ministry of Interior & CBRT",
+        sourceUrl: "https://www.icisleri.gov.tr/bakanimiz-sayin-ali-yerlikaya-istanbulda-yasa-disi-bahis-sucuna-yonelik-papara-asye-duzenlenen-operasyonlarda-13-supheli-yakalandi"
+      },
+      {
+        date: "2025-05-16",
+        verification: "OFFICIAL_INSTITUTION",
+        verificationLabel: "[OFFICIAL INSTITUTION]",
+        country: "United Kingdom",
+        sport: "Soccer",
+        typology: "SHELL_SPONSORSHIP",
+        typologyLabel: "Shell Sponsorship",
+        amount: "£3,300,000 penalty notice (prior 2023 fine: £316,250)",
+        legalStatus: "Sanction",
+        title: "TGP Europe White-Label Gambling License Exit & 5 Premier League Club Warnings",
+        summary: "The UK Gambling Commission found that Isle of Man-based TGP Europe failed to conduct adequate AML and source-of-funds due diligence on white-label partners using Premier League club sponsorships for legitimacy. Facing a £3.3M penalty, TGP Europe surrendered its license and exited Britain, prompting formal UKGC prosecution warnings to 5 Premier League clubs.",
+        sourceName: "UK Gambling Commission (UKGC)",
+        sourceUrl: "https://www.gamblingcommission.gov.uk/news/article/tgp-europe-leaves-gb-market-following-commission-investigation"
+      },
+      {
+        date: "2025-03-14",
+        verification: "OFFICIAL_INSTITUTION",
+        verificationLabel: "[OFFICIAL INSTITUTION]",
+        country: "Turkey",
+        sport: "Multi-Sport",
+        typology: "MATCH_FIXING_BETTING",
+        typologyLabel: "Match-Fixing & Betting",
+        amount: "TRY 45,168,000,000 (2-month volume; ~TRY 6,900,000,000 seized)",
+        legalStatus: "Sanction",
+        title: "PayFix, Aypara & Ininal License Suspensions and Rented-Account Probe",
+        summary: "A Central Bank (CBRT) inspection identified TRY 45.168 billion in betting-linked volume across 43,861 PayFix accounts and TRY 446.858 million in fee income within two months. Prosecutors seized 23 companies worth ~TRY 6.9 billion (including PozitifBank and Flash TV), and the CBRT suspended the operating licenses of PayFix, Aypara, and Ininal.",
+        sourceName: "Central Bank of the Republic of Turkey (CBRT)",
+        sourceUrl: "https://www.tcmb.gov.tr/wps/wcm/connect/tr/tcmb+tr/main+menu/duyurular/basin/2025/duy2025-18"
+      },
+      {
+        date: "2024-09-30",
+        verification: "INDEPENDENT_INVESTIGATION",
+        verificationLabel: "[INDEPENDENT / MEDIA]",
+        country: "Italy",
+        sport: "Soccer",
+        typology: "GATE_CASH",
+        typologyLabel: "Gate Cash / Scalping",
+        amount: "NO DATA / UNVERIFIED",
+        legalStatus: "Conviction",
+        title: "San Siro Stadium Mafia-Linked Ticket Scalping & Concession Extortion Case",
+        summary: "In a joint operation by Milan prosecutors and Italy's National Anti-Mafia Directorate, 19 suspects—including 'Ndrangheta-affiliated AC Milan and Inter ultra leaders—were arrested for seizing control of San Siro ticket touting, concession stand protection rackets (pizzo), and parking cash. In June 2025, an Italian court convicted 16 defendants, handing down prison terms of 2 to 10 years.",
+        sourceName: "The Guardian (Milan Prosecutor & Guardia di Finanza Filings)",
+        sourceUrl: "https://www.theguardian.com/world/2024/sep/30/italy-police-arrest-football-ultras-ac-milan-inter"
+      },
+      {
+        date: "2024-03-01",
+        verification: "OFFICIAL_INSTITUTION",
+        verificationLabel: "[OFFICIAL INSTITUTION]",
+        country: "Spain",
+        sport: "Multi-Sport",
+        typology: "MATCH_FIXING_BETTING",
+        typologyLabel: "Match-Fixing & Betting",
+        amount: "47 bank accounts, €13,000 counterfeit notes (Total profit: NO DATA / UNVERIFIED)",
+        legalStatus: "Investigation",
+        title: "Spain Satellite Livestream Latency Exploitation & 53 Betting Mules Raid",
+        summary: "Across a two-phase operation, Europol and the Spanish National Police arrested 75 suspects who fixed soccer, tennis, and table tennis matches, deployed satellite dishes to intercept live stadium feeds ahead of sportsbook traders, bribed an insider trader, and placed wagers through 53 'betting mule' accounts.",
+        sourceName: "Europol",
+        sourceUrl: "https://www.europol.europa.eu/media-press/newsroom/news/53-members-of-criminal-organisation-arrested-for-sports-corruption-in-spain"
+      },
+      {
+        date: "2023-09-06",
+        verification: "OFFICIAL_INSTITUTION",
+        verificationLabel: "[OFFICIAL INSTITUTION]",
+        country: "Romania",
+        sport: "Soccer",
+        typology: "FACILITY_PROCUREMENT",
+        typologyLabel: "Facility / Procurement",
+        amount: "€30,000,000 project scope (~€13,000,000 illicit gain)",
+        legalStatus: "Indictment",
+        title: "Former Dinamo București President Forged Bank Guarantees & EU Fund Fraud",
+        summary: "The European Public Prosecutor's Office (EPPO) indicted the former president of Dinamo București FC in Bucharest for submitting 18 forged bank guarantees via a Spanish-registered firm under his control across EU- and nationally-funded public tenders worth €30 million, obtaining ~€13 million (€11M from the EU ERDF) in undue advances.",
+        sourceName: "European Public Prosecutor's Office (EPPO)",
+        sourceUrl: "https://www.eppo.europa.eu/media/news/romania-former-president-dinamo-bucuresti-football-club-indicted-fraud-2023-09-06_en"
+      },
+      {
+        date: "2023-07-28",
+        verification: "OFFICIAL_INSTITUTION",
+        verificationLabel: "[OFFICIAL INSTITUTION]",
+        country: "Italy",
+        sport: "Soccer",
+        typology: "TRANSFER_TPO",
+        typologyLabel: "Transfers / TPO",
+        amount: "€20,000,000 UEFA fine (€10M conditional; €156,750 court fine)",
+        legalStatus: "Conviction",
+        title: "Juventus FC Player Valuation & Transfer Accounting Breaches",
+        summary: "The UEFA CFCB excluded Juventus FC from 2023/24 European club competitions and imposed a €20 million financial contribution for breaching transfer accounting and financial sustainability rules. In September 2025, a Rome court approved plea bargains including a 20-month suspended sentence for former president Andrea Agnelli.",
+        sourceName: "UEFA Club Financial Control Body (CFCB)",
+        sourceUrl: "https://www.uefa.com/news-media/news/0283-1899ede31dd4-3e4a12d922fd-1000--the-cfcb-concludes-its-proceedings-against-juventus-and-/"
+      },
+      {
+        date: "2023-06-30",
+        verification: "OFFICIAL_INSTITUTION",
+        verificationLabel: "[OFFICIAL INSTITUTION]",
+        country: "Belgium",
+        sport: "Tennis",
+        typology: "MATCH_FIXING_BETTING",
+        typologyLabel: "Match-Fixing & Betting",
+        amount: "$250,000 fine on intermediary, $12,000 on player (Ring total: NO DATA / UNVERIFIED)",
+        legalStatus: "Conviction",
+        title: "Operation Belgium & Grigor Sargsyan International Tennis Match-Fixing Syndicate",
+        summary: "Following Belgium's 2014–2018 Operation Belgium probe, the East Flanders Criminal Court sentenced syndicate leader Grigor Sargsyan to 5 years in prison for bribing professional ITF singles and doubles players worldwide. Subsequent ITIA and CAS proceedings imposed bans and fines on multiple players and intermediaries.",
+        sourceName: "International Tennis Integrity Agency (ITIA) / CAS",
+        sourceUrl: "https://www.itia.tennis/media/eyknstf4/arbitral-award-cas-10838-proposed-redactions-_redacted.pdf"
+      },
+      {
+        date: "2021-04-30",
+        verification: "OFFICIAL_INSTITUTION",
+        verificationLabel: "[OFFICIAL INSTITUTION]",
+        country: "France",
+        sport: "Soccer",
+        typology: "TRANSFER_TPO",
+        typologyLabel: "Transfers / TPO",
+        amount: "CHF 30,000 fine (Transfer fee: NO DATA / UNVERIFIED)",
+        legalStatus: "FIU / Disciplinary Report",
+        title: "Paris FC & Angers SCO Bridge Transfer Sanction (RSTP Art. 5bis)",
+        summary: "The FIFA Disciplinary Committee sanctioned Paris FC and Angers SCO after an amateur player was registered professionally at Paris FC on July 6, 2020 and transferred just 6 weeks later to Angers SCO—ruling it an illicit bridge transfer designed to circumvent training compensation rules and imposing fines plus a one-window transfer ban.",
+        sourceName: "FIFA Disciplinary Committee",
+        sourceUrl: "https://inside.fifa.com/legal/media-releases/fifa-disciplinary-committee-sanctions-paris-fc-and-angers-sco-for-bridge-transfe"
+      },
+      {
+        date: "2021-03-03",
+        verification: "INDEPENDENT_INVESTIGATION",
+        verificationLabel: "[INDEPENDENT / MEDIA]",
+        country: "Croatia",
+        sport: "Soccer",
+        typology: "TRANSFER_TPO",
+        typologyLabel: "Transfers / TPO",
+        amount: "HRK 52,037,435.73 confiscated (HRK 80,030,927.25 club damage)",
+        legalStatus: "Conviction",
+        title: "Former GNK Dinamo Zagreb Executive Zdravko Mamić Transfer Embezzlement",
+        summary: "Croatia's Supreme Court upheld the 6.5-year prison sentence against former Dinamo Zagreb chief executive Zdravko Mamić for siphoning club transfer fees (including Luka Modrić and Dejan Lovren deals) via sham profit-sharing annexes, resulting in the forfeiture of HRK 52,037,435.73 in illicit proceeds to the state.",
+        sourceName: "Croatian Radiotelevision (HRT - Prosecutor Statement)",
+        sourceUrl: "https://glashrvatske.hrt.hr/en/domestic/zdravko-mamic-pays-52m-kuna-to-settle-financial-judgement-2424083"
+      },
+      {
+        date: "2019-01-22",
+        verification: "INDEPENDENT_INVESTIGATION",
+        verificationLabel: "[INDEPENDENT / MEDIA]",
+        country: "Spain",
+        sport: "Soccer",
+        typology: "IMAGE_RIGHTS",
+        typologyLabel: "Image Rights & Tax",
+        amount: "€14,800,000 tax loss (€18,800,000 fine)",
+        legalStatus: "Conviction",
+        title: "Cristiano Ronaldo British Virgin Islands (BVI) Image Rights Tax Fraud",
+        summary: "In a Madrid court settlement judgment, Cristiano Ronaldo admitted concealing €28.4 million in image rights income between 2011 and 2014 via a British Virgin Islands (BVI) shell structure, resulting in €14.8 million in unpaid Spanish taxes, a 23-month suspended sentence, and €18.8 million in fines.",
+        sourceName: "The Guardian (Madrid Court Records)",
+        sourceUrl: "https://www.theguardian.com/football/2019/jan/22/ronaldo-fine-tax-fraud-case-madrid"
+      },
+      {
+        date: "2017-08-09",
+        verification: "OFFICIAL_INSTITUTION",
+        verificationLabel: "[OFFICIAL INSTITUTION]",
+        country: "Mexico",
+        sport: "Soccer",
+        typology: "SHELL_SPONSORSHIP",
+        typologyLabel: "Front Club / Ownership",
+        amount: "NO DATA / UNVERIFIED",
+        legalStatus: "Sanction",
+        title: "Rafael Márquez & Club Deportivo Morumbi OFAC Kingpin Designation",
+        summary: "The U.S. Treasury's OFAC sanctioned Mexican drug lord Raúl Flores Hernández and the Flores DTO—allied with the Sinaloa Cartel and CJNG—designating pro soccer player Rafael Márquez Álvarez as a front person and blocking 42 entities including Club Deportivo Morumbi and the Prosport & Health Imagen clinic.",
+        sourceName: "U.S. Department of the Treasury (OFAC)",
+        sourceUrl: "https://home.treasury.gov/news/press-release/sm0144"
+      },
+      {
+        date: "2017-05-24",
+        verification: "OFFICIAL_INSTITUTION",
+        verificationLabel: "[OFFICIAL INSTITUTION]",
+        country: "Spain",
+        sport: "Soccer",
+        typology: "IMAGE_RIGHTS",
+        typologyLabel: "Image Rights & Tax",
+        amount: "€4,100,000 tax loss (€2,093,000 fine)",
+        legalStatus: "Conviction",
+        title: "Lionel Messi Offshore Shell Company Image Rights Tax Fraud Conviction",
+        summary: "The Criminal Chamber of Spain's Supreme Court upheld a 21-month prison term and €2,093,000 fine against Lionel Messi for defrauding Spanish tax authorities of €4.1 million between 2007 and 2009 by routing image rights licensing revenues through offshore shell companies.",
+        sourceName: "General Council of the Judiciary (Tribunal Supremo)",
+        sourceUrl: "https://www.poderjudicial.es/cgpj/en/Judiciary/Supreme-Court/Judicial-News/El-Tribunal-Supremo-confirma-la-condena-de-21-meses-de-prision-al-futbolista-Leo-Messi-por-delito-fiscal"
+      },
+      {
+        date: "2014-11-19",
+        verification: "OFFICIAL_INSTITUTION",
+        verificationLabel: "[OFFICIAL INSTITUTION]",
+        country: "Colombia",
+        sport: "Soccer",
+        typology: "SHELL_SPONSORSHIP",
+        typologyLabel: "Front Club / Ownership",
+        amount: "NO DATA / UNVERIFIED",
+        legalStatus: "Sanction",
+        title: "Envigado Fútbol Club S.A. La Oficina de Envigado Cartel Sanction",
+        summary: "The U.S. Treasury's OFAC designated Colombian first-division club Envigado Fútbol Club S.A. and owner Juan Pablo Upegui Gallego under the Kingpin Act, determining the club was utilized to integrate narcotics proceeds from La Oficina de Envigado into the legitimate financial system (later delisted after severing cartel ties).",
+        sourceName: "U.S. Department of the Treasury (OFAC)",
+        sourceUrl: "https://home.treasury.gov/news/press-releases/jl9705"
+      },
+      {
+        date: "2013-06-24",
+        verification: "OFFICIAL_INSTITUTION",
+        verificationLabel: "[OFFICIAL INSTITUTION]",
+        country: "South Africa",
+        sport: "Soccer",
+        typology: "FACILITY_PROCUREMENT",
+        typologyLabel: "Facility / Procurement",
+        amount: "R111,900,000,000 contract scope (R1,460,000,000 administrative fine)",
+        legalStatus: "Sanction",
+        title: "2010 FIFA World Cup Stadium & Infrastructure Construction Cartel Settlement",
+        summary: "Documented in the UNODC Global Report on Corruption in Sport, South Africa's Competition Commission imposed R1.46 billion in administrative penalties on construction firms that engaged in bid-rigging and cartel cost inflation across 298 World Cup stadium and transport infrastructure contracts totaling R111.9 billion.",
+        sourceName: "UNODC Global Report on Corruption in Sport (2021)",
+        sourceUrl: "https://www.unodc.org/res/safeguardingsport/grcs/6_22-03221_SPORTS_CORRUPTION_2021.pdf"
+      },
+      {
+        date: "2012-03-14",
+        verification: "INDEPENDENT_INVESTIGATION",
+        verificationLabel: "[INDEPENDENT / MEDIA]",
+        country: "South Korea",
+        sport: "Volleyball",
+        typology: "MATCH_FIXING_BETTING",
+        typologyLabel: "Match-Fixing & Betting",
+        amount: "KRW 5,000,000 ($4,450) bribe per match",
+        legalStatus: "Indictment",
+        title: "South Korea V-League Volleyball Handicap Point-Spread Fixing Indictment",
+        summary: "Daegu District Prosecutors and military prosecutors indicted 31 individuals—including 16 pro V-League players and 13 illegal betting brokers—for rigging 18 matches (17 men's, 1 women's). Players took up to KRW 5 million per match to deliberately botch service receptions and spike balls out of bounds to cover illegal handicap spreads.",
+        sourceName: "The Korea Herald (Daegu District Prosecutors' Office Filings)",
+        sourceUrl: "https://www.koreaherald.com/article/10358530"
+      }
+    ];
+
+    // 6 OSINT Mirror-Data Indicators (US English)
+    const osintIndicators = [
+      {
+        num: "01",
+        title: "Sub-Threshold Equity Splitting & Layered UBO / Trust Opacity",
+        sources: "Corporate registries (e.g., UK Companies House, Central Commercial Registries), EU beneficial ownership (UBO) registers, club licensing disclosures, and PEP/sanctions lists.",
+        criteria: "Club equity split across multiple vehicles just below statutory suitability/disclosure thresholds; ultimate control terminating in secrecy-jurisdiction (BVI, Cyprus, Isle of Man) private equity funds or trusts concealing settlors/protectors; source of wealth tied to PEPs or high-risk jurisdictions.",
+        basis: "TI-UK IFR Report (2025), Regulation (EU) 2024/1624"
+      },
+      {
+        num: "02",
+        title: "Transfer / Agent Reporting Gap & Short-Term Bridge Transfers",
+        sources: "Listed club / public securities disclosures and UEFA CFCB financial filings cross-checked against FIFA ITMS / national registration logs and public match-minute databases.",
+        criteria: "A player registered professionally at a club and transferred onward within weeks (e.g., 6 weeks) with zero competitive appearances (FIFA RSTP Art. 5bis bridge transfer presumption); off-books payments from owner-linked offshore entities to unregistered intermediaries or reciprocal non-cash swap inflation.",
+        basis: "FIFA Paris FC–Angers Decision, FA Chelsea Decision, UEFA Juventus Decision"
+      },
+      {
+        num: "03",
+        title: "'White-Label' Sponsorship & WIPO Trademark Jurisdiction Mismatch",
+        sources: "Club shirt/LED perimeter ads, WIPO Global Brands Database trademark filings, national gambling license registers (e.g., UKGC Register), and operator website T&Cs.",
+        criteria: "A multi-million-dollar top-flight club betting sponsor shows zero active consumer market presence in the club's country or operates passively under a white-label umbrella; WIPO trademark owner is registered in Curaçao/Malta/Cambodia while language and payment rails target jurisdictions where online betting is illegal.",
+        basis: "UKGC TGP Europe Decision (2025), UNODC 2024 Report"
+      },
+      {
+        num: "04",
+        title: "Structured Shell Brokerage Commissions & Gate Cash Divergence",
+        sources: "Club income statements (matchday gate receipts vs. commercial/marketing expenses), stadium turnstile occupancy logs, and counterparty corporate registry activity codes.",
+        criteria: "High-percentage brokerage commissions (e.g., ~7%) paid to newly formed, non-specialist firms and split into dozens of equal monthly installments (e.g., 36 tranches) to evade bank monitoring thresholds; or sharp surges in reported cash ticketing/merchandise revenue despite low turnstile attendance.",
+        basis: "Corinthians–VaideBet Indictment, UNODC / Italy FIU (UIF) STR Guidance"
+      },
+      {
+        num: "05",
+        title: "First-30-Minute In-Play Odds Breaks & Clustered Twin Wagers",
+        sources: "Global betting odds monitoring feeds (Sportradar UFDS / ULIS OSIP alert criteria), pre-game official injury/lineup bulletins, and minute-by-minute match event logs.",
+        criteria: "Absent any public injury or lineup change, abnormal liquidity surges in lower-tier, youth (U18), or court/individual sports immediately pre-match or within the first 30 minutes of live betting on 'total overs,' 'handicap spreads,' or player 'under' props, accompanied by synchronized max-limit twin wagers across accounts.",
+        basis: "Sportradar 2025 Report, ULIS 2025 Report, U.S. DOJ NBA Indictment"
+      },
+      {
+        num: "06",
+        title: "Emergency Stadium Procurement, Address Overlap & Foreign Guarantees",
+        sources: "Public Procurement Bulletins / EU TED database, contractor commercial registry filings, federation/club executive address networks, and supreme audit institution reports.",
+        criteria: "Repeated non-competitive 'urgent procurement' awards to a single contractor accompanied by steep cost overruns; contractor corporate addresses or shareholders overlapping with federation officials or club ultra groups; project performance guarantees issued by non-bank commercial entities registered abroad.",
+        basis: "EPPO Dinamo București Indictment, GI-TOC 2025 Western Balkans Report"
+      }
+    ];
+
+    // 6 Evidentiary Boundaries & Unverified Areas (US English)
+    const limitationsData = [
+      {
+        num: "01",
+        title: "Offshore Money Laundering via Corporate Club Ownership in Turkey",
+        detail: "Primary Turkish records (MASAK, CBRT, Ministry of Interior, Public Prosecutors, and TFF) confirm that illegal betting proceeds are laundered via licensed e-money institutions (PayFix, Papara) and crypto off-ramps, alongside individual referee, player, and club executive betting/fixing probes. However, no final court conviction or published MASAK indictment in primary records establishes that corporate equity of a Turkish sports club or association was acquired by offshore shell firms to launder funds."
+      },
+      {
+        num: "02",
+        title: "'TRC-20' Blockchain Protocol Specification in Official Crypto Filings",
+        detail: "UNODC (2024) officially confirms the heavy use of USDT (Tether) stablecoins, VASPs, and OTC unhosted wallets by illegal online betting syndicates, and Turkish authorities confirm crypto wallet off-ramps in the Papara and Veysel Şahin probes. Nevertheless, the reviewed official agency texts do not explicitly specify the technical TRON ('TRC-20') token standard."
+      },
+      {
+        num: "03",
+        title: "Adjudicated Penalties Specifically for 'News/Entertainment Portal' Ad Fronts",
+        detail: "UKGC and UNODC primary filings thoroughly document illegal Asian betting operators sponsoring Premier League clubs using 'white-label' umbrella licenses (via TGP Europe for brands such as BJ88, SBOTOP, DEBET, 96.com, and FUN88). However, primary records do not contain a finalized criminal conviction or official fine amount specifically quantifying front-of-shirt ad circumvention via 'news/entertainment portal' subdomain fronts."
+      },
+      {
+        num: "04",
+        title: "Finalized Criminal Court Convictions for Volleyball Match-Fixing (2020–2026)",
+        detail: "Sportradar (34 suspicious volleyball matches in 2025; 41 in 2024), Brazil's Federal Police (May 2023 volleyball probe), and the FIVB (June 16, 2026 Volleyball Nations League disciplinary rulings) confirm ongoing integrity anomalies in volleyball. Yet no finalized criminal court conviction with an official laundered total from 2020–2026 appears in open primary records (detailed criminal indictment mechanics stem from South Korea's 2012 V-League prosecution)."
+      },
+      {
+        num: "05",
+        title: "Direct European Sports Club Ownership by Latin American Narco-Cartels",
+        detail: "U.S. OFAC sanctions verify direct domestic club control by Colombian and Mexican cartels (Envigado F.C., Club Deportivo Morumbi), while Brazilian indictments and police raids verify PCC infiltration into club sponsorship commissions and Portugal-linked player agencies. Conversely, no finalized U.S. DOJ/OFAC or European prosecutorial record in the reviewed corpus establishes direct equity ownership of a European club by a Latin American drug cartel."
+      },
+      {
+        num: "06",
+        title: "Exact Aggregate Global Totals for Match-Fixing & Gate-Cash Laundering",
+        detail: "While Europol estimates annual global criminal proceeds from betting-related match-fixing at €120 million, it explicitly notes an 'intelligence gap' caused by closed underground Asian betting markets. Similarly, cumulative laundered sums were not publicly disclosed in OFAC Kingpin press releases (Envigado F.C., Morumbi), the San Siro ultra convictions, or Turkey's July 2026 club executive probe."
+      }
+    ];
+
+    let currentFilteredCases = [...casesData];
+    let sportradarChartInstance = null;
+    let timingChartInstance = null;
+    let turkeyChartInstance = null;
+
+    // Navigation & ScrollSpy
+    function setActiveNav(sectionId) {
+      document.querySelectorAll('.nav-pill').forEach(pill => {
+        if (pill.dataset.nav === sectionId) {
+          pill.classList.add('active');
+        } else {
+          pill.classList.remove('active');
+        }
+      });
+    }
+
+    function initScrollSpy() {
+      const sections = document.querySelectorAll('main > section[id]');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            setActiveNav(entry.target.id);
+          }
+        });
+      }, { rootMargin: '-25% 0px -65% 0px' });
+
+      sections.forEach(sec => observer.observe(sec));
+    }
+
+    // Helper to wrap multi-word chart labels cleanly on responsive screens
+    function wrapLabel(str, maxLen) {
+      if (str.length <= maxLen) return str;
+      const words = str.split(' ');
+      const lines = [];
+      let current = '';
+      words.forEach(w => {
+        if ((current + ' ' + w).trim().length <= maxLen) {
+          current = (current + ' ' + w).trim();
+        } else {
+          if (current) lines.push(current);
+          current = w;
+        }
+      });
+      if (current) lines.push(current);
+      return lines;
+    }
+
+    // Initialize Macro Charts
+    function initMainCharts() {
+      const ctx1 = document.getElementById('sportradarChart').getContext('2d');
+      sportradarChartInstance = new Chart(ctx1, {
+        type: 'bar',
+        data: {
+          labels: ['Soccer (Football)', 'Basketball', 'Tennis', 'Table Tennis', 'Cricket', 'Volleyball', 'Esports', 'Other (11 Sports)'],
+          datasets: [{
+            label: 'Suspicious Matches Flagged (2025)',
+            data: [618, 233, 78, 65, 59, 34, 18, 11],
+            backgroundColor: [
+              '#1E3A5F',
+              '#2B547E',
+              '#3B6E9C',
+              '#5284B0',
+              '#6A9AC2',
+              '#85B0D4',
+              '#A1C5E3',
+              '#CBD5E1'
+            ],
+            borderRadius: 6
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function(context) {
+                  const val = context.parsed.x;
+                  const pct = ((val / 1116) * 100).toFixed(1);
+                  return ' ' + val + ' suspicious matches (' + pct + '%)';
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { color: '#F5F5F4' },
+              ticks: { font: { family: 'JetBrains Mono', size: 11 }, color: '#57534E' }
+            },
+            y: {
+              grid: { display: false },
+              ticks: { font: { family: 'Inter', size: 11, weight: '600' }, color: '#1C1917' }
+            }
+          }
+        }
+      });
+
+      const ctx2 = document.getElementById('timingDonutChart').getContext('2d');
+      timingChartInstance = new Chart(ctx2, {
+        type: 'doughnut',
+        data: {
+          labels: ['In-Play / Live Markets (77%)', 'Pre-Match Markets (23%)'],
+          datasets: [{
+            data: [77, 23],
+            backgroundColor: ['#1E3A5F', '#D6D3D1'],
+            borderWidth: 2,
+            borderColor: '#FFFFFF'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '64%',
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: {
+                font: { family: 'Inter', size: 12, weight: '600' },
+                color: '#1C1917',
+                padding: 16
+              }
+            },
+            tooltip: {
+              callbacks: {
+                label: function(context) {
+                  return ' ' + context.label;
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // Update Donut Chart Mode
+    function updateTimingChart(mode) {
+      const btnLive = document.getElementById('btn-timing-live');
+      const btnFirst30 = document.getElementById('btn-timing-first30');
+      const btnYouth = document.getElementById('btn-timing-youth');
+      const desc = document.getElementById('timingChartDesc');
+      const footer = document.getElementById('timingChartFooter');
+
+      [btnLive, btnFirst30, btnYouth].forEach(b => {
+        b.classList.remove('bg-[#1E3A5F]', 'text-white');
+        b.classList.add('text-stone-600');
+      });
+
+      if (mode === 'live') {
+        btnLive.classList.add('bg-[#1E3A5F]', 'text-white');
+        btnLive.classList.remove('text-stone-600');
+        timingChartInstance.data.labels = ['In-Play / Live Markets (77%)', 'Pre-Match Markets (23%)'];
+        timingChartInstance.data.datasets[0].data = [77, 23];
+        timingChartInstance.data.datasets[0].backgroundColor = ['#1E3A5F', '#D6D3D1'];
+        desc.innerHTML = "Sportradar 2025 monitoring data indicates that <strong>77% of suspicious betting activity</strong> is concentrated in live (in-play) markets. Use the toggle buttons above to inspect first-30-minute market breaks and ULIS 2025 U18 youth competition alerts.";
+        footer.textContent = "Source: Sportradar Integrity in Action 2025";
+      } else if (mode === 'first30') {
+        btnFirst30.classList.add('bg-[#1E3A5F]', 'text-white');
+        btnFirst30.classList.remove('text-stone-600');
+        timingChartInstance.data.labels = ['First 30 Minutes of Match (58%)', 'Remaining Match Duration (42%)'];
+        timingChartInstance.data.datasets[0].data = [58, 42];
+        timingChartInstance.data.datasets[0].backgroundColor = ['#B45309', '#E7E5E4'];
+        desc.innerHTML = "<strong>58% of in-play betting anomalies occur within the first 30 minutes</strong> of competition—exploiting peak early-game liquidity windows via early 'over' totals or staged player injury exits.";
+        footer.textContent = "Source: Sportradar Integrity in Action 2025";
+      } else if (mode === 'youth') {
+        btnYouth.classList.add('bg-[#1E3A5F]', 'text-white');
+        btnYouth.classList.remove('text-stone-600');
+        timingChartInstance.data.labels = ['Youth (U18) Competitions (11.3%)', 'Adult Pro / Amateur Events (88.7%)'];
+        timingChartInstance.data.datasets[0].data = [11.3, 88.7];
+        timingChartInstance.data.datasets[0].backgroundColor = ['#115E59', '#D6D3D1'];
+        desc.innerHTML = "According to the ULIS 2025 Monitoring Report, global suspicious betting alerts surged 49% YoY to 1,093, basketball alerts jumped 190%, and <strong>youth (U18) competitions reached 11.3%</strong> of all alerts.";
+        footer.textContent = "Source: ULIS Monitoring Report 2025";
+      }
+      timingChartInstance.update();
+    }
+
+    // Render Selected Axis in Section 2
+    function selectAxis(index) {
+      const buttons = document.querySelectorAll('.axis-btn');
+      buttons.forEach((btn, idx) => {
+        if (idx === index) btn.classList.add('active');
+        else btn.classList.remove('active');
+      });
+
+      const axis = axesData[index];
+      const panel = document.getElementById('axisDetailPanel');
+      const casesHtml = axis.cases.map(c => `<li class="flex items-start gap-2"><span class="text-[#1E3A5F] font-bold mt-0.5">•</span><span>${c}</span></li>`).join('');
+
+      panel.innerHTML = `
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-stone-200 pb-4 mb-5">
+          <div>
+            <span class="text-xs font-mono-code font-bold px-2.5 py-0.5 rounded-md bg-[#1E3A5F] text-white">${axis.code}</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-stone-900 mt-2">${axis.title}</h3>
+          </div>
+          <div class="bg-white border border-stone-200 rounded-xl px-4 py-2.5 shrink-0">
+            <div class="text-[10px] font-mono-code uppercase text-stone-500">${axis.metricLabel}</div>
+            <div class="text-xs font-bold text-stone-900 mt-0.5">${axis.metricDetails}</div>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 space-y-4">
+            <div class="bg-white p-4 rounded-xl border border-stone-200">
+              <h4 class="text-xs font-mono-code uppercase font-bold text-[#1E3A5F] mb-1.5">Operational Mechanism</h4>
+              <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">${axis.mechanism}</p>
+            </div>
+            <div class="bg-amber-50/70 p-4 rounded-xl border border-amber-200">
+              <h4 class="text-xs font-mono-code uppercase font-bold text-amber-900 mb-1.5">Exploited Legal Loophole &amp; Agency Finding</h4>
+              <p class="text-xs sm:text-sm text-amber-950 leading-relaxed">${axis.loophole}</p>
+            </div>
+          </div>
+          <div class="lg:col-span-7 bg-white p-4 sm:p-5 rounded-xl border border-stone-200">
+            <h4 class="text-xs font-mono-code uppercase font-bold text-teal-900 mb-3">Verified Precedent Cases &amp; Forensic Evidence</h4>
+            <ul class="space-y-2.5 text-xs sm:text-sm text-stone-700 leading-relaxed">
+              ${casesHtml}
+            </ul>
+          </div>
+        </div>
+      `;
+    }
+
+    // Render Selected Regional Corridor in Section 3
+    function selectCorridor(key) {
+      ['turkey', 'europe', 'latam'].forEach(k => {
+        const btn = document.getElementById('tab-corridor-' + k);
+        if (k === key) {
+          btn.classList.add('active');
+          btn.classList.remove('text-stone-700', 'bg-white');
+        } else {
+          btn.classList.remove('active');
+          btn.classList.add('text-stone-700', 'bg-white');
+        }
+      });
+
+      const data = corridorsData[key];
+      const container = document.getElementById('corridorContent');
+
+      const cardsHtml = data.cards.map(card => `
+        <div class="rounded-xl bg-[#FAF9F6] border border-stone-200 p-4 flex flex-col justify-between">
+          <div>
+            <span class="text-[10px] font-mono-code font-semibold text-teal-900 bg-teal-900/10 px-2 py-0.5 rounded-md">${card.tag}</span>
+            <h4 class="text-sm font-bold text-stone-900 mt-2">${card.title}</h4>
+            <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">${card.detail}</p>
+          </div>
+        </div>
+      `).join('');
+
+      let chartBlock = '';
+      if (data.hasChart) {
+        chartBlock = `
+          <div class="mt-6 pt-6 border-t border-stone-200 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-5 space-y-2">
+              <span class="text-[11px] font-mono-code uppercase font-bold text-[#1E3A5F]">QUANTITATIVE COMPARISON</span>
+              <h4 class="text-base font-bold text-stone-900">Turkey E-Money Betting Probes: Transaction Volume vs. Seized Assets (TRY Billions)</h4>
+              <p class="text-xs text-stone-600 leading-relaxed">
+                Within a two-month audit window alone, PayFix processed <strong>TRY 45.17 billion</strong> across 43,861 accounts, while Papara processed <strong>TRY 12.88 billion</strong> across 26,012 accounts—leading to ~TRY 11.9 billion in combined corporate and asset seizures.
+              </p>
+              <div class="p-3 rounded-xl bg-stone-100 text-xs font-mono-code text-stone-800">
+                On-Field Files: 1,024 Players (PFDK) • 147 Referees (TRY 21.78M) • 52 Fixing Defendants • 19 Club Exec Warrants
+              </div>
+            </div>
+            <div class="lg:col-span-7">
+              <div class="chart-container">
+                <canvas id="turkeyMoneyChart"></canvas>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = `
+        <div class="space-y-5">
+          <div class="bg-[#FAF9F6] border border-stone-200 rounded-xl p-4 sm:p-5">
+            <div class="text-[11px] font-mono-code font-semibold text-[#1E3A5F] mb-1">${data.badge}</div>
+            <h3 class="text-lg font-extrabold text-stone-900">${data.title}</h3>
+            <p class="text-xs sm:text-sm text-stone-700 mt-2 leading-relaxed">${data.summary}</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${cardsHtml}
+          </div>
+          ${chartBlock}
+        </div>
+      `;
+
+      if (data.hasChart) {
+        if (turkeyChartInstance) {
+          turkeyChartInstance.destroy();
+        }
+        const ctxT = document.getElementById('turkeyMoneyChart').getContext('2d');
+        turkeyChartInstance = new Chart(ctxT, {
+          type: 'bar',
+          data: {
+            labels: ['PayFix (2-Month Audit)', 'Papara (Probe Volume)', 'Istanbul E-Money Raid (Oct 2025)'],
+            datasets: [
+              {
+                label: 'Detected Betting Flow Volume (TRY Billions)',
+                data: [45.168, 12.880, 3.665],
+                backgroundColor: '#1E3A5F',
+                borderRadius: 6
+              },
+              {
+                label: 'Seized Corporate / Asset Value (TRY Billions)',
+                data: [6.900, 5.000, 0],
+                backgroundColor: '#B45309',
+                borderRadius: 6
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: 'bottom',
+                labels: { font: { family: 'Inter', size: 11, weight: '600' }, color: '#1C1917' }
+              },
+              tooltip: {
+                callbacks: {
+                  label: function(context) {
+                    const val = context.parsed.y;
+                    if (val === 0) return ' ' + context.dataset.label + ': NO DATA / UNDISCLOSED';
+                    return ' ' + context.dataset.label + ': TRY ' + val.toFixed(2) + 'B';
+                  }
+                }
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                grid: { color: '#F5F5F4' },
+                ticks: {
+                  font: { family: 'JetBrains Mono', size: 11 },
+                  callback: function(v) { return 'TRY ' + v + 'B'; }
+                }
+              },
+              x: {
+                grid: { display: false },
+                ticks: {
+                  font: { family: 'Inter', size: 11, weight: '600' },
+                  callback: function(value) {
+                    return wrapLabel(this.getLabelForValue(value), 18);
+                  }
+                }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    // Render 24 Verified Cases Table
+    function renderCasesTable(list) {
+      const tbody = document.getElementById('casesTableBody');
+      document.getElementById('caseCountDisplay').textContent = list.length;
+
+      if (list.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" class="py-8 text-center text-stone-500 text-xs">
+              No verified forensic case records match the selected filter criteria.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = list.map((item, idx) => {
+        const isOfficial = item.verification === 'OFFICIAL_INSTITUTION';
+        const badgeClass = isOfficial
+          ? 'bg-teal-50 text-teal-900 border-teal-200'
+          : 'bg-amber-50 text-amber-900 border-amber-200';
+        const isNoData = item.amount.includes('NO DATA');
+        const amountClass = isNoData ? 'text-stone-400 italic' : 'text-stone-900 font-semibold';
+
+        return `
+          <tr onclick="openCaseModal(${idx})" class="hover:bg-stone-50 cursor-pointer transition">
+            <td class="py-3 px-3.5 font-mono-code whitespace-nowrap text-stone-700">${item.date}</td>
+            <td class="py-3 px-3.5 whitespace-nowrap">
+              <span class="px-2 py-0.5 rounded-md border text-[10px] font-mono-code font-semibold ${badgeClass}">
+                ${item.verificationLabel}
+              </span>
+            </td>
+            <td class="py-3 px-3.5 whitespace-nowrap">
+              <div class="font-bold text-stone-900">${item.country}</div>
+              <div class="text-[11px] text-stone-500">${item.sport} • ${item.typologyLabel}</div>
+            </td>
+            <td class="py-3 px-3.5 max-w-xs">
+              <div class="font-bold text-stone-900 line-clamp-1">${item.title}</div>
+              <div class="text-[11px] text-stone-600 line-clamp-1 mt-0.5">${item.summary}</div>
+            </td>
+            <td class="py-3 px-3.5 font-mono-code text-[11px] max-w-[190px] ${amountClass}">
+              ${item.amount}
+            </td>
+            <td class="py-3 px-3.5 whitespace-nowrap">
+              <span class="px-2 py-0.5 rounded-md bg-stone-100 text-stone-800 font-semibold text-[11px]">
+                ${item.legalStatus}
+              </span>
+            </td>
+            <td class="py-3 px-3.5 text-right whitespace-nowrap">
+              <button type="button" class="text-[#1E3A5F] font-bold hover:underline">
+                View →
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // Filter & Sort Cases
+    function filterCases() {
+      const q = document.getElementById('filterSearch').value.toLowerCase().trim();
+      const ver = document.getElementById('filterVerification').value;
+      const typ = document.getElementById('filterTypology').value;
+      const sport = document.getElementById('filterSport').value;
+      const status = document.getElementById('filterStatus').value;
+      const sortOrder = document.getElementById('sortOrder').value;
+
+      const filtered = casesData.filter(item => {
+        const matchQ = !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.country.toLowerCase().includes(q) ||
+          item.summary.toLowerCase().includes(q) ||
+          item.amount.toLowerCase().includes(q) ||
+          item.sourceName.toLowerCase().includes(q);
+        const matchVer = ver === 'ALL' || item.verification === ver;
+        const matchTyp = typ === 'ALL' || item.typology === typ;
+        const matchSport = sport === 'ALL' || item.sport === sport;
+        const matchStatus = status === 'ALL' || item.legalStatus === status;
+        return matchQ && matchVer && matchTyp && matchSport && matchStatus;
+      });
+
+      if (sortOrder === 'DATE_DESC') {
+        filtered.sort((a, b) => b.date.localeCompare(a.date));
+      } else if (sortOrder === 'DATE_ASC') {
+        filtered.sort((a, b) => a.date.localeCompare(b.date));
+      } else if (sortOrder === 'COUNTRY_ASC') {
+        filtered.sort((a, b) => a.country.localeCompare(b.country, 'en-US'));
+      } else if (sortOrder === 'OFFICIAL_FIRST') {
+        filtered.sort((a, b) => {
+          if (a.verification === b.verification) return b.date.localeCompare(a.date);
+          return a.verification === 'OFFICIAL_INSTITUTION' ? -1 : 1;
+        });
+      }
+
+      currentFilteredCases = filtered;
+      renderCasesTable(filtered);
+    }
+
+    // Copy Filtered JSON Using Reliable execCommand('copy') for iFrame Compatibility
+    function copyFilteredJson() {
+      const exportData = currentFilteredCases.map(({ date, verification, country, sport, typology, amount, legalStatus, title, summary, sourceName, sourceUrl }) => ({
+        date,
+        verification,
+        country,
+        sport,
+        typology,
+        amount,
+        legalStatus,
+        title,
+        summary,
+        sourceName,
+        sourceUrl
+      }));
+
+      const jsonText = JSON.stringify(exportData, null, 2);
+      const helper = document.getElementById('clipboardHelper');
+      const btn = document.getElementById('copyJsonBtn');
+
+      try {
+        helper.value = jsonText;
+        helper.select();
+        helper.setSelectionRange(0, jsonText.length);
+        const copied = document.execCommand('copy');
+        if (copied) {
+          btn.textContent = '✓ Copied JSON (' + exportData.length + ')';
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(jsonText);
+          btn.textContent = '✓ Copied JSON (' + exportData.length + ')';
+        }
+      } catch (err) {
+        btn.textContent = 'Copy Unavailable';
+      }
+
+      setTimeout(() => {
+        btn.textContent = 'Copy Filtered JSON';
+      }, 2200);
+    }
+
+    // Open Case Inspection Modal
+    function openCaseModal(filteredIndex) {
+      const item = currentFilteredCases[filteredIndex];
+      if (!item) return;
+
+      const isOfficial = item.verification === 'OFFICIAL_INSTITUTION';
+      const badgeClass = isOfficial
+        ? 'bg-teal-50 text-teal-900 border-teal-200'
+        : 'bg-amber-50 text-amber-900 border-amber-200';
+
+      document.getElementById('modalBadges').innerHTML = `
+        <span class="px-2.5 py-0.5 rounded-md border text-[11px] font-mono-code font-semibold ${badgeClass}">${item.verificationLabel}</span>
+        <span class="px-2.5 py-0.5 rounded-md bg-stone-100 text-stone-700 text-[11px] font-semibold">${item.typologyLabel}</span>
+      `;
+      document.getElementById('modalTitle').textContent = item.title;
+      document.getElementById('modalMetaLocation').textContent = `${item.date} • ${item.country} (${item.sport})`;
+      document.getElementById('modalMetaAmount').textContent = item.amount;
+      document.getElementById('modalMetaStatus').textContent = item.legalStatus;
+      document.getElementById('modalSummary').textContent = item.summary;
+      document.getElementById('modalSourceName').textContent = item.sourceName;
+      document.getElementById('modalSourceLink').href = item.sourceUrl;
+
+      document.getElementById('caseModal').classList.remove('hidden');
+    }
+
+    function hideModal() {
+      document.getElementById('caseModal').classList.add('hidden');
+    }
+
+    function closeCaseModal(e) {
+      if (e.target.id === 'caseModal') {
+        hideModal();
+      }
+    }
+
+    // Render OSINT 6-Indicator Checklist
+    function renderOsintGrid() {
+      const grid = document.getElementById('osintGrid');
+      grid.innerHTML = osintIndicators.map((ind, i) => `
+        <label for="osint-chk-${i}" id="osint-card-${i}" class="osint-card cursor-pointer rounded-xl bg-[#FAF9F6] border border-stone-200 hover:border-[#1E3A5F] p-4 flex flex-col justify-between transition select-none">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-mono-code font-bold px-2 py-0.5 rounded-md bg-[#1E3A5F] text-white">INDICATOR #${ind.num}</span>
+              <input type="checkbox" id="osint-chk-${i}" onchange="updateOsintCounter(${i})" class="w-4 h-4 accent-[#1E3A5F] rounded cursor-pointer">
+            </div>
+            <h3 class="text-sm font-extrabold text-stone-900 leading-snug mb-2">${ind.title}</h3>
+            <div class="space-y-2 text-xs">
+              <div class="bg-white p-2.5 rounded-lg border border-stone-200">
+                <span class="font-mono-code text-[10px] uppercase text-stone-400 block">Open Data Sources</span>
+                <span class="text-stone-700">${ind.sources}</span>
+              </div>
+              <div class="bg-amber-50/60 p-2.5 rounded-lg border border-amber-200/80">
+                <span class="font-mono-code text-[10px] uppercase text-amber-800 block">Measurable Red-Flag Threshold</span>
+                <span class="text-amber-950">${ind.criteria}</span>
+              </div>
+            </div>
+          </div>
+          <div class="mt-3 pt-2.5 border-t border-stone-200 text-[11px] font-mono-code text-teal-900">
+            Precedent Basis: ${ind.basis}
+          </div>
+        </label>
+      `).join('');
+    }
+
+    function updateOsintCounter(changedIdx) {
+      if (typeof changedIdx === 'number') {
+        const chk = document.getElementById('osint-chk-' + changedIdx);
+        const card = document.getElementById('osint-card-' + changedIdx);
+        if (chk && card) {
+          card.classList.toggle('flagged', chk.checked);
+        }
+      }
+      const checked = document.querySelectorAll('#osintGrid input[type="checkbox"]:checked').length;
+      document.getElementById('osintCheckedCount').textContent = checked;
+    }
+
+    function resetOsintChecklist() {
+      document.querySelectorAll('#osintGrid input[type="checkbox"]').forEach((chk, idx) => {
+        chk.checked = false;
+        const card = document.getElementById('osint-card-' + idx);
+        if (card) card.classList.remove('flagged');
+      });
+      document.getElementById('osintCheckedCount').textContent = '0';
+    }
+
+    // Render Evidentiary Boundaries & Unverified Areas
+    function renderLimitations() {
+      const grid = document.getElementById('limitationsGrid');
+      grid.innerHTML = limitationsData.map(item => `
+        <div class="rounded-xl bg-[#FAF9F6] border border-stone-200 p-4">
+          <div class="flex items-center gap-2 mb-1.5">
+            <span class="text-xs font-mono-code font-bold text-stone-500">#${item.num}</span>
+            <h3 class="text-sm font-bold text-stone-900">${item.title}</h3>
+          </div>
+          <p class="text-xs text-stone-600 leading-relaxed">${item.detail}</p>
+        </div>
+      `).join('');
+    }
+
+    // Close Modal on Escape Key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        hideModal();
+      }
+    });
+
+    // Boot Application on Load
+    window.onload = function() {
+      initMainCharts();
+      initScrollSpy();
+      selectAxis(0);
+      selectCorridor('turkey');
+      renderCasesTable(casesData);
+      renderOsintGrid();
+      renderLimitations();
+    };
+  </script>
+</body>
+</html>
