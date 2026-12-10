@@ -145,6 +145,167 @@
       </div>
     </section>
 
+    <!-- BÖLÜM 1.5: NET HATA VE NOKSAN (NHN) NEDİR? DETAYLI OKUMA REHBERİ -->
+    <section aria-label="Net Hata ve Noksan Nedir" class="card-ed overflow-hidden border-2 border-[#0b1628] dark:border-slate-600">
+      <div class="px-5 py-4 bg-[#0b1628] text-white border-b-2 border-amber-500 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <div class="text-[11px] font-mono font-bold uppercase tracking-wider text-amber-400">
+            TEMEL KAVRAM REHBERİ · IMF BPM6 / WORLD BANK (BN.KAC.EOMS.CD)
+          </div>
+          <h2 class="font-serif-ed text-lg sm:text-xl font-bold mt-0.5 text-white">
+            Net Hata ve Noksan (NHN) Nedir? Bu Harita ve Grafikler Nasıl Okunur?
+          </h2>
+        </div>
+        <span class="inline-flex self-start sm:self-center px-2.5 py-1 rounded text-[11px] font-mono font-bold bg-[#1e3a5f] text-amber-200 border border-amber-400/40">
+          Ödemeler Dengesi Dengeleyici Kalemi
+        </span>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-5 text-sm leading-relaxed">
+        <!-- Basit Tanım & Muhasebe Özdeşliği -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="lg:col-span-2 space-y-2.5">
+            <p class="font-semibold text-[#0b1628] dark:text-white text-base">
+              En basit ifadeyle <span class="underline decoration-amber-600 decoration-2">Net Hata ve Noksan (NHN)</span>, bir ülkeye giren ve çıkan resmî döviz kayıtları toplandığında <strong>merkez bankası kasasında tutmayan, kaynağı belgelenemeyen farktır.</strong>
+            </p>
+            <p style="color:var(--text-muted)">
+              Bir ülkenin dünyayla tüm parasal ilişkisi <strong>Ödemeler Dengesi (Balance of Payments)</strong> bilançosunda çift taraflı muhasebe kuralıyla tutulur: ihracat-ithalat ve turizm (<em>Cari İşlemler</em>), yabancı yatırımlar ve dış borçlar (<em>Finans Hesabı</em>) ile <em>Merkez Bankası Rezerv Değişimi</em> teorik olarak birbirini sıfırlamak zorundadır. Pratikte bu toplam sıfır çıkmadığında, aradaki açıklanamayan döviz farkı resmî istatistiklere <strong>Net Hata ve Noksan (EN: Net Errors and Omissions)</strong> adıyla yazılır.
+            </p>
+            <p class="text-xs italic px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800/80 border-l-4 border-[#0b1628] dark:border-amber-400">
+              <strong>Ev Bütçesi Metaforu:</strong> Ay sonunda maaşınızı, faturalarınızı ve kredi taksitlerinizi kuruşu kuruşuna topladınız; ama cüzdanınızda hesapta görünmeyen <strong>+10.000 TL fazla</strong> ya da <strong>-10.000 TL eksik</strong> nakit var. İşte devletler ölçeğinde o açıklanamayan farkın adı <strong>NHN</strong>'dir.
+            </p>
+          </div>
+
+          <div class="rounded-xl p-4 bg-[#0b1628] text-slate-100 border border-black flex flex-col justify-between space-y-3">
+            <div class="text-[11px] font-mono font-bold uppercase tracking-wider text-amber-400">RESMÎ MUHASEBE DENKLEMİ</div>
+            <div class="font-mono text-xs sm:text-[13px] leading-6 bg-black/40 p-3 rounded border border-slate-700 text-amber-200">
+              Cari İşlemler Dengesi<br />
+              + Sermaye &amp; Finans Hesabı<br />
+              + Rezerv Varlık Değişimi<br />
+              <span class="text-emerald-300 font-bold">+ Net Hata ve Noksan (NHN)</span><br />
+              <span class="text-white font-bold">= 0 (Zorunlu Muhasebe Eşitliği)</span>
+            </div>
+            <div class="text-[11px] text-slate-300">
+              <strong>Veri Kodu:</strong> Dünya Bankası WDI <code class="text-amber-300">BN.KAC.EOMS.CD</code> (Cari ABD Doları, yıllık).
+            </div>
+          </div>
+        </div>
+
+        <!-- Pozitif vs Negatif NHN Karşılaştırması -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="rounded-xl p-4 border-2 border-[#065f46] bg-emerald-50/70 dark:bg-emerald-950/35">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="px-2 py-0.5 rounded font-mono text-xs font-bold bg-[#065f46] text-white border border-black">+ ARTI NHN</span>
+              <h3 class="font-serif-ed font-bold text-[#065f46] dark:text-emerald-300">Kaynağı Belgelenemeyen Net Döviz Girişi</h3>
+            </div>
+            <p class="text-xs sm:text-sm" style="color:var(--text-main)">
+              Resmî ihracat, kredi veya yatırım kalemlerinde görünmediği hâlde ülkeye fiilen giren net döviz fazlasını gösterir. Haritada <strong>koyu zümrüt yeşili</strong> ile gösterilir.
+            </p>
+            <ul class="mt-2.5 space-y-1 text-xs list-disc pl-4" style="color:var(--text-muted)">
+              <li>Yastık altı döviz/altının bankacılık sistemine dönmesi ve kayıt dışı turizm/bavul ticareti gelirleri.</li>
+              <li><strong>Varlık Barışı / Vergi Affı</strong> dönemlerinde yurt dışından beyan edilen veya kayda giren sıcak sermaye (ör. Türkiye'de 7417 sayılı kanun yılı <strong>2022: +$23,29 Milyar</strong>; 7143 yılı <strong>2018: +$13,61 Milyar</strong>).</li>
+              <li>Küresel güvenli liman etkisi (ör. İsviçre 2005–2025 kümülatif <strong>+$217,62 Milyar</strong>).</li>
+            </ul>
+          </div>
+
+          <div class="rounded-xl p-4 border-2 border-[#991b1b] bg-rose-50/70 dark:bg-rose-950/35">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="px-2 py-0.5 rounded font-mono text-xs font-bold bg-[#991b1b] text-white border border-black">− EKSİ NHN</span>
+              <h3 class="font-serif-ed font-bold text-[#991b1b] dark:text-rose-300">Kaynağı Belgelenemeyen Net Döviz Çıkışı</h3>
+            </div>
+            <p class="text-xs sm:text-sm" style="color:var(--text-main)">
+              Resmî ithalat veya sermaye çıkışı kayıtlarında görünmediği hâlde ülke sisteminden dışarı çıkan net döviz açığını gösterir. Haritada <strong>koyu kırmızı</strong> ile gösterilir.
+            </p>
+            <ul class="mt-2.5 space-y-1 text-xs list-disc pl-4" style="color:var(--text-muted)">
+              <li>Kayıt dışı sermaye kaçışı, yurt dışı gayrimenkul/offshore hesaplara veya kripto kanallarına aktarım.</li>
+              <li><strong>Ticaret Temelli Fatura Sapması:</strong> İhracatın düşük, ithalatın yüksek faturalandırılmasıyla dövizin yurt dışında bırakılması.</li>
+              <li>Belirsizlik ve kur baskısı dönemlerinde sert çıkışlar (ör. Türkiye'de <strong>2017: -$14,00 Milyar</strong>, <strong>2024: -$7,74 Milyar</strong>, <strong>2025: -$5,94 Milyar</strong>).</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 4 Temel Mekanizma + Bilimsel Sınır Uyarısı -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="p-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white/70 dark:bg-slate-900/60">
+            <div class="font-mono font-bold text-[#0b1628] dark:text-amber-300 mb-1">1. ZAMANLAMA FARKLARI</div>
+            <p style="color:var(--text-muted)">Gümrükten geçen malın bedelinin başka bir çeyrekte ödenmesi veya vade/kur farkları.</p>
+          </div>
+          <div class="p-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white/70 dark:bg-slate-900/60">
+            <div class="font-mono font-bold text-[#0b1628] dark:text-amber-300 mb-1">2. KAYIT DIŞI NAKİT &amp; ALTIN</div>
+            <p style="color:var(--text-muted)">Banka sistemi dışındaki fiziki döviz/altın hareketleri, bavul ticareti ve yastık altı birikimler.</p>
+          </div>
+          <div class="p-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white/70 dark:bg-slate-900/60">
+            <div class="font-mono font-bold text-[#0b1628] dark:text-amber-300 mb-1">3. KRİPTO / HAVALA / OFFSHORE</div>
+            <p style="color:var(--text-muted)">Geleneksel SWIFT dışındaki stablecoin, OTC ve sınır ötesi kabuk şirket transferleri.</p>
+          </div>
+          <div class="p-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white/70 dark:bg-slate-900/60">
+            <div class="font-mono font-bold text-[#0b1628] dark:text-amber-300 mb-1">4. ANKET &amp; ÖLÇÜM SAPMASI</div>
+            <p style="color:var(--text-muted)">Turizm harcamaları, taşımacılık ve hizmet ihracatındaki örneklem tahmin hataları.</p>
+          </div>
+        </div>
+
+        <div class="rounded-lg p-3.5 border-2 border-[#b45309] bg-amber-50/90 dark:bg-amber-950/40 text-xs sm:text-[13px]">
+          <strong class="font-mono text-[#92400e] dark:text-amber-300">⚖️ BİLİMSEL SINIR VE OKUMA NOTU:</strong>
+          <span style="color:var(--text-main)">
+            Net Hata ve Noksan <strong>tek başına doğrudan "kara para" veya "suç geliri" ölçüsü değildir</strong>; istatistiksel ölçüm hataları ile kayıt dışı finansal akışların bileşik makro termometresidir. Bir NHN sıçramasının masum istatistik sapması mı, yoksa yasa dışı finansal akış (IFF) / suç geliri göstergesi mi olduğu ancak aşağıdaki <strong>6 adli yan göstergeyle çapraz kesişim</strong> kurulduğunda anlam kazanır.
+          </span>
+        </div>
+
+        <!-- SUÇ / YASA DIŞI AKIŞ (IFF) İÇİN 6 ADLİ YAN GÖSTERGE -->
+        <div class="rounded-xl border-2 border-[#991b1b] bg-white dark:bg-slate-900/80 overflow-hidden">
+          <div class="px-4 py-3 bg-[#991b1b] text-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+            <div>
+              <div class="text-[10px] font-mono font-bold uppercase tracking-wider text-amber-200">
+                FATF · IMF · UNODC · GFI ÇAPRAZ DOĞRULAMA ÇERÇEVESİ
+              </div>
+              <h3 class="font-serif-ed text-base sm:text-lg font-bold text-white">
+                NHN Ne Zaman "Masum Sapma" Olmaktan Çıkar? — Suç / Yasa Dışı Akış İçin 6 Adli Yan Gösterge
+              </h3>
+            </div>
+            <span class="font-mono text-[11px] font-bold px-2.5 py-0.5 rounded bg-black/40 border border-white/30 self-start sm:self-center">
+              Tek Kalem Değil · Çoklu Kesişim Şartı
+            </span>
+          </div>
+
+          <div class="p-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+            <div class="p-3.5 rounded-lg border-l-4 border-l-[#991b1b] border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70">
+              <div class="font-mono font-bold text-[#991b1b] dark:text-rose-300 mb-1">1. TEK YÖNLÜ KALICILIK &amp; EŞİK AŞIMI</div>
+              <p style="color:var(--text-main)">Gerçek ölçüm hataları yıllar içinde rastgele (<code>+</code> ve <code>−</code>) salınıp sıfırlanır. NHN'nin <strong>3+ yıl üst üste aynı yönde</strong> kalması ve <strong>GSYH'nin %1–2'sini aşması</strong> rastlantısal hata tezini zayıflatır.</p>
+            </div>
+
+            <div class="p-3.5 rounded-lg border-l-4 border-l-[#b45309] border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70">
+              <div class="font-mono font-bold text-[#b45309] dark:text-amber-300 mb-1">2. DIŞ TİCARET AYNA VERİ MAKASI (TBML)</div>
+              <p style="color:var(--text-main)">İhracatçı ile ithalatçı ülkenin gümrük beyanları arasında özellikle <strong>Fasıl 71 (Altın/Mücevher)</strong> ve <strong>Fasıl 84/85 (Makine)</strong> kalemlerinde eşzamanlı milyar dolarlık değer/ağırlık farkı oluşması.</p>
+            </div>
+
+            <div class="p-3.5 rounded-lg border-l-4 border-l-[#0b1628] border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70">
+              <div class="font-mono font-bold text-[#0b1628] dark:text-sky-300 mb-1">3. AF / VARLIK BARIŞI ZAMANLAMA EŞLEŞMESİ</div>
+              <p style="color:var(--text-main)">En büyük tek yıllık <code>+</code> NHN sıçramalarının, <strong>kaynak sorgusu askıya alınan Varlık Barışı veya Kasa Affı</strong> kanun pencereleriyle birebir aynı yılda çakışması.</p>
+            </div>
+
+            <div class="p-3.5 rounded-lg border-l-4 border-l-[#065f46] border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70">
+              <div class="font-mono font-bold text-[#065f46] dark:text-emerald-300 mb-1">4. OFFSHORE MEVDUAT &amp; NAKİT TAPU BÜKÜLMESİ</div>
+              <p style="color:var(--text-main)">Sert <code>−</code> NHN çıkışı yaşanırken eşzamanlı olarak <strong>BIS sınır ötesi mevduatlarında</strong> (İsviçre, Londra, Singapur, Cayman) veya offshore kabuk şirketlerin <strong>ipoteksiz/nakit emlak</strong> alımlarında artış görülmesi.</p>
+            </div>
+
+            <div class="p-3.5 rounded-lg border-l-4 border-l-[#7c2d12] border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70">
+              <div class="font-mono font-bold text-[#7c2d12] dark:text-orange-300 mb-1">5. KRİPTO / HAVALA &amp; YÜKSEK KUPÜR ANOMALİSİ</div>
+              <p style="color:var(--text-main)">SWIFT dışındaki <strong>stablecoin (TRC-20 USDT) / OTC</strong> transferlerinde, yüksek kupürlü nakit dolaşımında veya kayıt dışı havala koridorlarında eşzamanlı hacim sıçraması.</p>
+            </div>
+
+            <div class="p-3.5 rounded-lg border-l-4 border-l-[#1e3a5f] border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70">
+              <div class="font-mono font-bold text-[#1e3a5f] dark:text-indigo-300 mb-1">6. KOLLUK YAKALAMALARI &amp; FIU / YAPTIRIM KARARLARI</div>
+              <p style="color:var(--text-main)">Aynı pencerede liman/havalimanı narkotik yakalamaları, paravan şirket/naylon fatura operasyonları, <strong>OFAC/MASAK/Europol</strong> mal varlığı dondurma kararları ve FATF uyarılarının yoğunlaşması.</p>
+            </div>
+          </div>
+
+          <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-800 border-t border-slate-300 dark:border-slate-700 text-[11px] font-mono" style="color:var(--text-muted)">
+            <strong>KURAL:</strong> Tek başına <code>NHN ≠ Suç</code>. Ancak <strong>NHN sıçraması + yukarıdaki yan göstergelerden en az 2–3 tanesinin aynı dönem ve koridorda çakışması</strong>, uluslararası adli finans standartlarında yüksek öncelikli inceleme sinyali üretir.
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- BÖLÜM 2: ZAMAN KAYDIRICILI (TIME-SLIDER) DÜNYA HARİTASI -->
     <section aria-label="Bölüm 2 Zaman Kaydırıcılı Dünya Haritası" class="card-ed overflow-hidden">
       <div class="px-5 py-4 border-b space-y-3" style="border-color:var(--border-soft)">
