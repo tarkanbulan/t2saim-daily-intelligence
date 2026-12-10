@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>23 Ülkede Vergi Affı, Offshore Mimarisi, Küresel Ayna Veri ve Yerel Medya Dosyası</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: "class" };</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #f4f1ea;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #334155;
+      --border-soft: #cbd5e1;
+    }
+    html.dark {
+      --bg-page: #070d19;
+      --bg-card: #0f172a;
+      --text-main: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --border-soft: #334155;
+    }
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: "Inter", system-ui, sans-serif;
+    }
+    .font-serif-ed { font-family: "Newsreader", Georgia, serif; }
+    .font-mono { font-family: "JetBrains Mono", monospace; }
+    .card-ed {
+      background-color: var(--bg-card);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 0.9rem;
+      box-shadow: 0 4px 16px rgba(11, 22, 40, 0.06);
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- ÜST KOMUTA BANDI -->
+  <header class="bg-gradient-to-r from-[#0b1628] via-[#132642] to-[#1e3a5f] text-white border-b-4 border-amber-500 sticky top-0 z-40 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-[#991b1b] text-white border border-black">
+              ÖZEL DOSYA #25 · ADLİ FİNANS &amp; KÜRESEL AYNA VERİ
+            </span>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-[#065f46] text-white border border-black">
+              23 ÜLKE · CANLI MAHKEME, GÜMRÜK &amp; 14 DİL YEREL MEDYA
+            </span>
+            <span id="live-ts-pill" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-white/10 text-amber-200 border border-white/20">
+              10 Aralık 2026
+            </span>
+          </div>
+          <h1 class="font-serif-ed text-xl sm:text-2xl lg:text-[27px] font-bold tracking-tight text-white">
+            23 Ülkede Vergi Affı, Offshore Mimarisi, Küresel Ayna Veri ve Yerel Medya Gündem Dosyası
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-200 mt-0.5">
+            İçeride Demir Yumruk, Dışarıda Açık Kapı: Şirket Kasası Afları, Londra Offshore Boru Hatları, Canlı Mahkeme/Gümrük Verileri ve 23 Ülkenin Kendi Dilinden Manşetler
+          </p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="theme-toggle-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-white/15 hover:bg-white/25 text-white border border-black transition cursor-pointer">
+            🌙 Koyu Mod
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
+
+    <!-- YÖNETİCİ ÖZETİ / OKUMA GİRİŞİ -->
+    <section class="card-ed p-6 border-l-8 border-l-[#0b1628] dark:border-l-amber-500 space-y-4">
+      <div class="text-xs font-mono font-bold uppercase tracking-wider text-[#991b1b] dark:text-amber-400">
+        GİRİŞ — İKİ FARKLI DEFTER TUTMA TEKNOLOJİSİ
+      </div>
+      <h2 class="font-serif-ed text-2xl font-bold text-[#0b1628] dark:text-white">
+        Para Neden Bir Uçta "Af" İle Temizlenip Diğer Uçta "Offshore" Zırha Bürünyor?
+      </h2>
+      <div class="space-y-3 text-sm sm:text-[15px] leading-relaxed">
+        <p>
+          Küresel finansal mimaride sık yapılan bir hata, ülkeleri basitçe "kurallı" ve "kuralsız" diye ikiye ayırmaktır. Oysa <strong>23 büyük ekonominin</strong> vergi hukuku, ticaret sicili ve sınır ötesi servet akışları yan yana konduğunda ortaya çıkan tablo çok daha yapısaldır: <strong>Farklı ülkeler aynı küresel sermaye boru hattının farklı uçlarında uzmanlaşır.</strong>
+        </p>
+        <p style="color:var(--text-muted)">
+          Bir uçta, periyodik olarak çıkarılan <strong>Varlık Barışı</strong> ve <strong>Şirket Kasası / Ortaklardan Alacaklar Affı</strong> mekanizmaları, içeride oluşan kayıt dışı nakdi veya örtülü kazanç çıkışını düşük bir bedelle vergi incelemesi dışına çıkarır. Diğer uçta ise kendi vatandaşına asla vergi affı tanımayan ama dışarıdan gelen sermayeye <strong>Britanya Virjin Adaları (BVI), Jersey, Cayman, İskoç Sınırlı Ortaklıkları (SLP) ve İsteğe Bağlı Vakıflar (Discretionary Trusts)</strong> üzerinden hukuki dokunulmazlık kalkanı sunan küresel finans merkezleri (başta City of London, İsviçre ve Singapur) yer alır.
+        </p>
+        <p style="color:var(--text-muted)">
+          Bu dosya yalnızca kuru istatistikler değil; <strong>(1)</strong> 23 ülkenin vergi/kasa affı karşılaştırmasını, <strong>(2)</strong> Londra offshore boru hattının 5 somut kanalını, <strong>(3)</strong> SWIFT'i görmeden görünmez akışları resmî mahkeme ve gümrük defterlerindeki etkilerinden yakalayan <strong>canlı açık kaynak (OSINT) ayna verilerini</strong> ve <strong>(4)</strong> 23 ülkenin kendi yerel dilindeki bugünkü ekonomi-kriz manşetlerini bir araya getirir.
+        </p>
+      </div>
+    </section>
+
+    <!-- BÖLÜM 1: 23 ÜLKEDE VERGİ AFFI VE ŞİRKET KASASI KARŞILAŞTIRMASI -->
+    <section class="card-ed overflow-hidden">
+      <div class="px-6 py-4 bg-[#0b1628] text-white border-b-2 border-amber-500">
+        <div class="text-[11px] font-mono font-bold uppercase tracking-wider text-amber-400">
+          BÖLÜM 1 — 23 ÜLKE KARŞILAŞTIRMALI HUKUK &amp; MALİYE ANALİZİ
+        </div>
+        <h2 class="font-serif-ed text-xl font-bold mt-0.5">
+          Vergi Affı, Varlık Barışı ve "%3 Şirket Kasası Temizliği" 23 Ülkede Nasıl İşliyor?
+        </h2>
+      </div>
+
+      <div class="p-6 space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-sm leading-relaxed">
+          <div class="p-4 rounded-xl border-2 border-[#991b1b] bg-rose-50/60 dark:bg-rose-950/30 space-y-2">
+            <div class="font-mono text-xs font-bold text-[#991b1b] dark:text-rose-300">1. TÜRKİYE'YE ÖZGÜ ANOMALİ</div>
+            <h3 class="font-serif-ed font-bold text-base">Şirket Kasası &amp; Ortaklardan Alacaklar Affı</h3>
+            <p class="text-xs sm:text-sm" style="color:var(--text-muted)">
+              6736, 7143, 7256, 7326 ve 7440 sayılı kanunlarla şirket bilançosunda kasada görünüp fiilen olmayan veya ortakların çekip iade etmediği paralar, <strong>%3 sembolik vergi</strong> ile ve <strong>vergi incelemesi yapılmaması garantisiyle</strong> defterden silindi. 23 ülke içinde bu iki zırhı (kaynak sormama + şirket kasasını %3 ile sıfırlama) birlikte ve düzenli aralıklarla uygulayan ikinci bir ülke bulunmuyor.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl border-2 border-[#b45309] bg-amber-50/60 dark:bg-amber-950/30 space-y-2">
+            <div class="font-mono text-xs font-bold text-[#b45309] dark:text-amber-300">2. DÖNEMSEL AF ÇIKARANLAR (AMA KASA SİLME YOK)</div>
+            <h3 class="font-serif-ed font-bold text-base">İtalya, Brezilya, İspanya, Hindistan, Meksika</h3>
+            <p class="text-xs sm:text-sm" style="color:var(--text-muted)">
+              <strong>İspanya (2012 Amnistía Fiscal):</strong> %10 ile varlık affı çıkardı; ancak İspanya Anayasa Mahkemesi 2017'de yasayı vergi adaletine aykırı bularak iptal etti. <strong>Brezilya (2016 RERCT):</strong> %15 vergi + %15 ceza (toplam %30) aldı ve yasal kaynak belgesi zorunluluğu koydu; suç geliri tespit edilirse af otomatik iptal edildi. <strong>İtalya:</strong> 2001–2009 <em>Scudo Fiscale</em> sonrası AB/OECD baskısıyla tam vergi + faizli gönüllü beyana geçti.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl border-2 border-[#065f46] bg-emerald-50/60 dark:bg-emerald-950/30 space-y-2">
+            <div class="font-mono text-xs font-bold text-[#065f46] dark:text-emerald-300">3. SIFIR AF — YALNIZCA PİŞMANLIK (11 ÜLKE)</div>
+            <h3 class="font-serif-ed font-bold text-base">ABD, Almanya, İngiltere, İsviçre, Japonya, Norveç...</h3>
+            <p class="text-xs sm:text-sm" style="color:var(--text-muted)">
+              Bu 11 ülkede vergi affı kurumsal tabudur. Bir ortağın şirket kasasından para çekip geri koymaması <em>Örtülü Kâr Dağıtımı (Verdeckte Gewinnausschüttung / Constructive Dividend)</em> veya zimmet sayılır; hem kurumlar vergisi hem temettü stopajı hem ağır ceza kesilir. Yalnızca inceleme başlamadan önce gönüllü itirafta (<em>Selbstanzeige / VDP</em>) vergi aslı + faiz %100 ödenerek hapis cezasından kurtulunur.
+            </p>
+          </div>
+        </div>
+
+        <!-- İnteraktif 23 Ülke Filtreli Tablo -->
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-serif-ed font-bold text-lg">23 Ülke Vergi Affı, Şirket Kasası ve Açık Kaynak Kapısı Matrisi</h3>
+            <div class="flex flex-wrap gap-1.5 text-xs font-mono">
+              <button data-filter="ALL" class="tax-filter-btn px-3 py-1 rounded bg-[#0b1628] text-white font-bold border border-black cursor-pointer">Tümü (23)</button>
+              <button data-filter="TR_UNIQUE" class="tax-filter-btn px-3 py-1 rounded bg-slate-200 dark:bg-slate-800 font-bold border border-slate-400 cursor-pointer">TR Anomali (1)</button>
+              <button data-filter="PERIODIC" class="tax-filter-btn px-3 py-1 rounded bg-slate-200 dark:bg-slate-800 font-bold border border-slate-400 cursor-pointer">Dönemsel Af (7)</button>
+              <button data-filter="LIMITED" class="tax-filter-btn px-3 py-1 rounded bg-slate-200 dark:bg-slate-800 font-bold border border-slate-400 cursor-pointer">Sınırlı İstisna (4)</button>
+              <button data-filter="ZERO_AMNESTY" class="tax-filter-btn px-3 py-1 rounded bg-slate-200 dark:bg-slate-800 font-bold border border-slate-400 cursor-pointer">Sıfır Af / VDP (11)</button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto rounded-lg border border-slate-300 dark:border-slate-700">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead class="bg-[#0b1628] text-white font-mono text-[11px] uppercase">
+                <tr>
+                  <th class="px-3 py-2.5">Ülke</th>
+                  <th class="px-3 py-2.5">Grup</th>
+                  <th class="px-3 py-2.5">Varlık Barışı / Vergi Affı</th>
+                  <th class="px-3 py-2.5">Şirket Kasası Temizliği</th>
+                  <th class="px-3 py-2.5">En Güçlü Açık Kaynak (OSINT) Sicil / Ayna Kapısı</th>
+                </tr>
+              </thead>
+              <tbody id="tax-matrix-body" class="divide-y divide-slate-200 dark:divide-slate-800"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BÖLÜM 2: LONDRA & OFFSHORE BORU HATTI (5 MEKANİZMA) -->
+    <section class="card-ed overflow-hidden">
+      <div class="px-6 py-4 bg-[#1e3a5f] text-white border-b-2 border-amber-500">
+        <div class="text-[11px] font-mono font-bold uppercase tracking-wider text-amber-300">
+          BÖLÜM 2 — "İÇERİDE DEMİR YUMRUK, DIŞARIDA AÇIK KAPI"
+        </div>
+        <h2 class="font-serif-ed text-xl font-bold mt-0.5">
+          Kendi Vatandaşına Af Çıkarmayan İngiltere'ye Küresel Sermaye Hangi 5 Boru Hattından Akar?
+        </h2>
+      </div>
+
+      <div class="p-6 space-y-5 text-sm leading-relaxed">
+        <p>
+          İngiltere kendi iç hukukunda (HMRC) vergi kaçakçılığına af tanımaz; ancak <strong>City of London</strong> ile İngiliz Denizaşırı Toprakları (<strong>BVI, Cayman, Jersey, Guernsey, Cebelitarık</strong>) dünyanın en gelişmiş sınır ötesi servet parkı olarak çalışır. Kendi ülkesinde vergi barışı veya takipsizlik almış bir sermayeye İngiliz Ulusal Suç Ajansı (NCA) çoğu kez dokunmaz; çünkü menşe ülkenin kendisi o paraya hukuken "temiz" mührü basmıştır.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs sm:text-sm">
+          <div class="p-4 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 space-y-1.5">
+            <div class="font-mono text-[11px] font-bold text-[#991b1b] dark:text-rose-300">KANAL 1 · İPOTEKSİZ LONDRA TAPULARI</div>
+            <h3 class="font-serif-ed font-bold text-base">BVI / Jersey → Mayfair &amp; Knightsbridge</h3>
+            <p style="color:var(--text-muted)">Para doğrudan menşe ülkeden Londra bankasına gitmez; önce Dubai, İsviçre veya Malta üzerinden BVI/Jersey kabuk şirketine aktarılır. Bu şirket Londra W1/SW1/NW8'de <strong>ipoteksiz (%100 nakit)</strong> lüks mülk alır. 2022 ROE sicili gerçek faydalanıcı istese de hisseler <em>Discretionary Trust</em> (İsteğe Bağlı Vakıf) arkasına saklanır.</p>
+          </div>
+
+          <div class="p-4 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 space-y-1.5">
+            <div class="font-mono text-[11px] font-bold text-[#b45309] dark:text-amber-300">KANAL 2 · VERGİ ŞEFFAF ORTAKLIKLAR</div>
+            <h3 class="font-serif-ed font-bold text-base">İskoç LP (SLP) &amp; İngiliz LLP Yapıları</h3>
+            <p style="color:var(--text-muted)">Tüzel kişiliğe sahip olmalarına karşın ortaklar ve gelir İngiltere dışındaysa İngiltere'de kurumlar vergisi ödemezler. Ünlü <em>Russian Laundromat</em> ve <em>Azerbaijani Laundromat</em> dosyalarında milyarlarca dolar bu İngiliz/İskoç ortaklıkların banka hesaplarından geçmiştir.</p>
+          </div>
+
+          <div class="p-4 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 space-y-1.5">
+            <div class="font-mono text-[11px] font-bold text-[#0b1628] dark:text-sky-300">KANAL 3 · PROFESYONEL KOLAYLAŞTIRICILAR</div>
+            <h3 class="font-serif-ed font-bold text-base">Hukuk Büroları, Family Office &amp; Freeport</h3>
+            <p style="color:var(--text-muted)">İngiliz hukukundaki güçlü <em>Legal Professional Privilege</em> (Müvekkil Gizliliği) sayesinde alımlar saygın hukuk bürolarının müvekkil hesapları üzerinden yürür. Serbest limanlardaki (<em>Freeport</em>) sanat eserleri ve mücevherat, nakdi taşınabilir varlığa çevirir.</p>
+          </div>
+
+          <div class="p-4 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 space-y-1.5">
+            <div class="font-mono text-[11px] font-bold text-[#065f46] dark:text-emerald-300">KANAL 4 · KREDİ KARŞILIĞI NAKİT</div>
+            <h3 class="font-serif-ed font-bold text-base">Back-to-Back Loan &amp; Ticari Fatura Sapması</h3>
+            <p style="color:var(--text-muted)">Kayıt dışı sermaye Londra veya Jersey'deki bir fona teminat yatırılır; o banka menşe ülkedeki görünürde tertemiz şirkete "yabancı ticari kredi" açar. Böylece para bilançoya saygın yabancı kredi olarak girer, ödenen faiz de vergiden düşülür.</p>
+          </div>
+
+          <div class="p-4 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 space-y-1.5 md:col-span-2">
+            <div class="font-mono text-[11px] font-bold text-[#7c2d12] dark:text-orange-300">KANAL 5 · GÖRÜNMEZ KÜTLEYİ ETKİSİNDEN YAKALAMAK (AYNA VERİ)</div>
+            <h3 class="font-serif-ed font-bold text-base">SWIFT'i Göremezsin Ama 5 Kamusal Defterdeki Bükülmeyi Ölçebilirsin</h3>
+            <p style="color:var(--text-muted)">
+              Offshore sözleşmeler gizlidir; fakat o kütlenin yarattığı 5 yan etki %100 yasal açık kaynak verilerde iz bırakır: <strong>(1)</strong> HM Land Registry OCOD ipoteksiz alımları, <strong>(2)</strong> Companies House tek adreste şirket kümelenmeleri (<em>Formation Mills</em>) ve bilanço öncesi toplu <em>Strike-off</em> dalgaları, <strong>(3)</strong> HMRC UK Trade Info vs. TÜİK <strong>Fasıl 71 Altın/Mücevher</strong> ayna makası, <strong>(4)</strong> GLEIF LEI küresel holding ağaçları ve <strong>(5)</strong> ortaklar kavga ettiğinde tüm gizli BVI/Trust sözleşmelerinin döküldüğü <strong>Londra High Court Commercial Court</strong> kararları!
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BÖLÜM 3: CANLI AÇIK KAYNAK VERİLERİ (LONDRA MAHKEMESİ + HMRC + 5 KÜRESEL SİCİL) -->
+    <section class="card-ed overflow-hidden">
+      <div class="px-6 py-4 bg-[#065f46] text-white border-b-2 border-black flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <div class="text-[11px] font-mono font-bold uppercase tracking-wider text-emerald-200">
+            BÖLÜM 3 — CANLI DOĞRULANMIŞ AÇIK KAYNAK KAYITLARI ($0 KEYLESS)
+          </div>
+          <h2 class="font-serif-ed text-xl font-bold mt-0.5">
+            Londra Commercial Court Kararları, HMRC Fasıl 71 Akışı ve Doğrulanan Küresel Siciller
+          </h2>
+        </div>
+        <span class="font-mono text-[11px] font-bold px-2.5 py-1 rounded bg-black/35 border border-white/30">
+          Kaynak: /data/offshore-mirror-live.json
+        </span>
+      </div>
+
+      <div class="p-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Canlı Londra Commercial Court -->
+        <div class="space-y-3">
+          <h3 class="font-serif-ed font-bold text-lg flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-[#0b1628] text-white">UK-COURT</span>
+            Londra High Court Commercial Court (Offshore / Trust / Freezing)
+          </h3>
+          <p class="text-xs" style="color:var(--text-muted)">
+            UK National Archives Find Case Law Atom akışından doğrudan çekilen, offshore/vakıf/varlık dondurma ihtilaflarının kamuya açıldığı gerçek 2025–2026 kararları:
+          </p>
+          <div id="live-court-list" class="space-y-2 text-xs"></div>
+        </div>
+
+        <!-- Canlı HMRC Fasıl 71 & Küresel Siciller -->
+        <div class="space-y-4">
+          <div class="space-y-2">
+            <h3 class="font-serif-ed font-bold text-lg flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-[#b45309] text-white">UK-TBML</span>
+              HMRC UK Trade Info — Türkiye (ID:52) Fasıl 71 Canlı Gümrük Satırları
+            </h3>
+            <p class="text-xs" style="color:var(--text-muted)">
+              İngiltere Maliyesi (HMRC) keyless OData API'sinden canlı çekilen 2025–2026 Fasıl 71 (inci/elmas/kıymetli taş ve metal) beyan örnekleri:
+            </p>
+            <div class="overflow-x-auto rounded-lg border border-slate-300 dark:border-slate-700">
+              <table class="w-full text-left text-xs font-mono">
+                <thead class="bg-slate-800 text-white text-[10px]">
+                  <tr>
+                    <th class="px-2.5 py-2">Dönem</th>
+                    <th class="px-2.5 py-2">GTİP / CommodityId</th>
+                    <th class="px-2.5 py-2">Liman</th>
+                    <th class="px-2.5 py-2">Değer (GBP)</th>
+                    <th class="px-2.5 py-2">Net Kütle</th>
+                  </tr>
+                </thead>
+                <tbody id="live-hmrc-body" class="divide-y divide-slate-200 dark:divide-slate-800"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <h3 class="font-serif-ed font-bold text-base">Canlı Doğrulanan 5 Küresel / Ulusal Keyless Sicil Kapısı</h3>
+            <div id="live-registries-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BÖLÜM 4: 23 ÜLKENİN KENDİ DİLİNDEN CANLI EKONOMİ & KRİZ MANŞETLERİ -->
+    <section class="card-ed overflow-hidden">
+      <div class="px-6 py-4 bg-[#0b1628] text-white border-b-2 border-amber-500 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <div class="text-[11px] font-mono font-bold uppercase tracking-wider text-amber-400">
+            BÖLÜM 4 — 14 YEREL DİLDE CANLI GÜNDEM OKUMASI (23/23 ÜLKE)
+          </div>
+          <h2 class="font-serif-ed text-xl font-bold mt-0.5">
+            İngilizce Özetlerin Göstermediği Yer: 23 Ülkenin Kendi Halkına Konuştuğu Bugünkü Manşetler
+          </h2>
+        </div>
+        <select id="media-country-select" class="px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-[#1e3a5f] text-white border border-amber-400/50 cursor-pointer">
+          <option value="ALL">Tüm 23 Ülke (69 Manşet)</option>
+        </select>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <p class="text-xs sm:text-sm" style="color:var(--text-muted)">
+          Küresel finans basını olayları teknokratik özetlerle verir; oysa her ülkenin toplumsal gerilimi, faiz/enflasyon baskısı ve kamu söylemi kendi dilindeki ulusal gazetelerde görünür. Aşağıdaki akış, 23 ülkenin kendi yerel haber akışlarından doğrudan derlenmiştir:
+        </p>
+        <div id="live-media-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 text-xs"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-xs font-mono" style="color:var(--text-muted)">
+    Sıfır Sentetik Skor · Tüm mahkeme, gümrük ve yerel medya kayıtları birincil kamuya açık kaynaklardan (UK National Archives, HMRC UK Trade Info, GLEIF, ulusal siciller ve yerel basın) derlenmiştir.
+  </footer>
+
+  <script>
+    // Tema değiştirici
+    const themeBtn = document.getElementById("theme-toggle-btn");
+    themeBtn.addEventListener("click", () => {
+      document.documentElement.classList.toggle("dark");
+      themeBtn.textContent = document.documentElement.classList.contains("dark") ? "☀️ Açık Mod" : "🌙 Koyu Mod";
+    });
+
+    // 23 Ülke Vergi Affı & Açık Kaynak Kapısı Matrisi
+    const TAX_MATRIX = [
+      { iso: "TR", name: "Türkiye", group: "TR_UNIQUE", grpLabel: "TR Anomali", amnesty: "Sürekli (7 Varlık Barışı + 20+ yapılandırma)", kasa: "VAR (%3 sembolik vergi + incelemesiz silme)", osint: "TCMB/TÜİK + WB NHN + TBMM Kanun Arşivi + HMRC Ayna" },
+      { iso: "GB", name: "Birleşik Krallık", group: "ZERO_AMNESTY", grpLabel: "Sıfır Af (VDP)", amnesty: "Hayır (İçeride yasak; dışarıda BVI/Jersey parkı)", kasa: "Hayır (Ağır suç)", osint: "HM Land Registry OCOD + Companies House + HMRC API + High Court" },
+      { iso: "US", name: "ABD", group: "ZERO_AMNESTY", grpLabel: "Sıfır Af (VDP)", amnesty: "Hayır (Yalnızca IRS gönüllü beyan)", kasa: "Hayır (Constructive Dividend)", osint: "SEC EDGAR + USASpending + CourtListener + US Census Trade" },
+      { iso: "DE", name: "Almanya", group: "ZERO_AMNESTY", grpLabel: "Sıfır Af (VDP)", amnesty: "Hayır (Selbstanzeige: %100 vergi + faiz)", kasa: "Hayır (Verdeckte Gewinnausschüttung)", osint: "Handelsregister / OffeneRegister + Bundesanzeiger + Eurostat" },
+      { iso: "CH", name: "İsviçre", group: "ZERO_AMNESTY", grpLabel: "Sıfır Af (VDP)", amnesty: "Hayır (Tek seferlik cezasız itiraf, vergi tam)", kasa: "Hayır", osint: "ZEFIX Federal Sicil + SHAB Resmi Gazete + BIS Mevduat" },
+      { iso: "FR", name: "Fransa", group: "ZERO_AMNESTY", grpLabel: "Sıfır Af (VDP)", amnesty: "Hayır", kasa: "Hayır", osint: "DVF (Tüm Tapu Satışları CSV) + recherche-entreprises.api.gouv.fr" },
+      { iso: "NL", name: "Hollanda", group: "ZERO_AMNESTY", grpLabel: "Sıfır Af (VDP)", amnesty: "Hayır", kasa: "Hayır", osint: "KVK Ticaret Sicili + Kadaster + Eurostat Comext" },
+      { iso: "NO", name: "Norveç", group: "ZERO_AMNESTY", grpLabel: "Sıfır Af (VDP)", amnesty: "Hayır", kasa: "Hayır", osint: "Brønnøysundregistrene (data.brreg.no keyless JSON)" },
+      { iso: "AU", name: "Avustralya", group: "ZERO_AMNESTY", grpLabel: "Sıfır Af (VDP)", amnesty: "Hayır", kasa: "Hayır", osint: "ASIC / data.gov.au Şirket CSV + AustLII Mahkeme" },
+      { iso: "CA", name: "Kanada", group: "ZERO_AMNESTY", grpLabel: "Sıfır Af (VDP)", amnesty: "Hayır (VDP)", kasa: "Hayır", osint: "BC LOTR (Emlak Gerçek Faydalanıcı) + Corporations Canada" },
+      { iso: "JP", name: "Japonya", group: "ZERO_AMNESTY", grpLabel: "Sıfır Af (VDP)", amnesty: "Hayır", kasa: "Hayır", osint: "NTA Corporate Number API + EDINET Bilanço Akışı" },
+      { iso: "KR", name: "Güney Kore", group: "ZERO_AMNESTY", grpLabel: "Sıfır Af (VDP)", amnesty: "Hayır", kasa: "Hayır", osint: "DART Open API (FSS Sahiplik/Bilanço) + KONEPS" },
+      { iso: "IT", name: "İtalya", group: "PERIODIC", grpLabel: "Dönemsel Af", amnesty: "Geçmişte Scudo Fiscale (2001–09); 2015 sonrası VDP", kasa: "Hayır", osint: "ANAC Kamu İhaleleri Açık Veri + Registro Imprese" },
+      { iso: "ES", name: "İspanya", group: "PERIODIC", grpLabel: "Dönemsel Af", amnesty: "2012 Amnistía Fiscal (2017'de AYM iptal etti)", kasa: "Hayır", osint: "BORME Günlük Ticaret Sicil Gazetesi (XML)" },
+      { iso: "BR", name: "Brezilya", group: "PERIODIC", grpLabel: "Dönemsel Af", amnesty: "2016 RERCT (%30 vergi+ceza, sıkı kaynak ispatı)", kasa: "Hayır", osint: "Receita Federal CNPJ (Tüm Şirketler Toplu CSV)" },
+      { iso: "IN", name: "Hindistan", group: "PERIODIC", grpLabel: "Dönemsel Af", amnesty: "Dönemsel VDIS / IDS (yüksek vergi oranı)", kasa: "Hayır", osint: "BIS/IMF Ayna + UN Comtrade Altın Makası + ED Bültenleri" },
+      { iso: "MX", name: "Meksika", group: "PERIODIC", grpLabel: "Dönemsel Af", amnesty: "Dönemsel Repatriación (sınırlı)", kasa: "Hayır", osint: "SAT EFOS (Resmî Naylon Fatura / Paravan Şirket Kara Listesi CSV)" },
+      { iso: "GR", name: "Yunanistan", group: "PERIODIC", grpLabel: "Dönemsel Af", amnesty: "Dönemsel ceza/taksit yapılandırması", kasa: "Hayır", osint: "Diavgeia (Tüm Kamu Harcamaları Keyless API) + GEMI" },
+      { iso: "EG", name: "Mısır", group: "PERIODIC", grpLabel: "Dönemsel Af", amnesty: "Dönemsel vergi uzlaşması", kasa: "Hayır", osint: "Dış Ayna Zorunlu: BIS Mevduat + UN Comtrade + IMF EFF" },
+      { iso: "PL", name: "Polonya", group: "LIMITED", grpLabel: "Sınırlı İstisna", amnesty: "2022 dar kapsamlı geçiş düzenlemesi", kasa: "Hayır", osint: "KRS API (api-krs.ms.gov.pl keyless JSON)" },
+      { iso: "CL", name: "Şili", group: "LIMITED", grpLabel: "Sınırlı İstisna", amnesty: "2015 & 2024 sıkı AML şartlı yurt dışı beyan", kasa: "Hayır", osint: "Mercado Público API + Diario Oficial" },
+      { iso: "MY", name: "Malezya", group: "LIMITED", grpLabel: "Sınırlı İstisna", amnesty: "SVDP (yalnızca ceza indirimi, AML açık)", kasa: "Hayır", osint: "BNM Yaptırım Duyuruları + Dış Ayna (SG/GB)" },
+      { iso: "SG", name: "Singapur", group: "LIMITED", grpLabel: "Sınırlı İstisna", amnesty: "Kalıcı gönüllü beyan (sıkı MAS/AML denetimi)", kasa: "Hayır", osint: "ACRA / data.gov.sg Şirket Kütüğü + MAS Yaptırımları" },
+    ];
+
+    function badgeClass(group) {
+      if (group === "TR_UNIQUE") return "bg-[#991b1b] text-white";
+      if (group === "PERIODIC") return "bg-[#b45309] text-white";
+      if (group === "LIMITED") return "bg-[#1e3a5f] text-white";
+      return "bg-[#065f46] text-white";
+    }
+
+    function renderTaxMatrix(filter) {
+      const tbody = document.getElementById("tax-matrix-body");
+      const rows = filter === "ALL" ? TAX_MATRIX : TAX_MATRIX.filter(r => r.group === filter);
+      tbody.innerHTML = rows.map(r => `
+        <tr class="hover:bg-slate-100/70 dark:hover:bg-slate-800/60">
+          <td class="px-3 py-2.5 font-bold whitespace-nowrap"><span class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 mr-1.5">${r.iso}</span>${r.name}</td>
+          <td class="px-3 py-2.5 whitespace-nowrap"><span class="px-2 py-0.5 rounded text-[11px] font-mono font-bold ${badgeClass(r.group)}">${r.grpLabel}</span></td>
+          <td class="px-3 py-2.5">${r.amnesty}</td>
+          <td class="px-3 py-2.5 font-semibold ${r.group === "TR_UNIQUE" ? "text-[#991b1b] dark:text-rose-300" : ""}">${r.kasa}</td>
+          <td class="px-3 py-2.5 text-xs font-mono" style="color:var(--text-muted)">${r.osint}</td>
+        </tr>
+      `).join("");
+    }
+
+    document.querySelectorAll(".tax-filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tax-filter-btn").forEach(b => {
+          b.className = "tax-filter-btn px-3 py-1 rounded bg-slate-200 dark:bg-slate-800 font-bold border border-slate-400 cursor-pointer";
+        });
+        btn.className = "tax-filter-btn px-3 py-1 rounded bg-[#0b1628] text-white font-bold border border-black cursor-pointer";
+        renderTaxMatrix(btn.dataset.filter);
+      });
+    });
+    renderTaxMatrix("ALL");
+
+    // Canlı JSON verilerini yükle (/data/offshore-mirror-live.json)
+    let allMedia = [];
+    function renderMedia(selectedIso) {
+      const grid = document.getElementById("live-media-grid");
+      const subset = selectedIso === "ALL" ? allMedia : allMedia.filter(c => c.iso === selectedIso);
+      grid.innerHTML = subset.map(c => `
+        <div class="p-3.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50/80 dark:bg-slate-800/60 flex flex-col justify-between space-y-2">
+          <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-700 pb-1.5">
+            <span class="font-bold text-sm"><span class="font-mono text-xs px-1.5 py-0.5 rounded bg-[#0b1628] text-white mr-1.5">${c.iso}</span>${c.country}</span>
+            <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-900/50 text-[#92400e] dark:text-amber-300 font-bold">${c.lang}</span>
+          </div>
+          <ul class="space-y-2">
+            ${c.headlines.slice(0, 2).map(h => `
+              <li>
+                <a href="${h.url}" target="_blank" rel="noopener noreferrer" class="font-medium hover:underline text-[#0b1628] dark:text-sky-300 leading-snug block">
+                  ${h.title}
+                </a>
+                <div class="text-[10px] font-mono mt-0.5" style="color:var(--text-muted)">${h.source} · ${(h.publishedUtc || "").slice(0, 10)}</div>
+              </li>
+            `).join("")}
+          </ul>
+        </div>
+      `).join("");
+    }
+
+    fetch("/data/offshore-mirror-live.json")
+      .then(r => r.json())
+      .then(d => {
+        if (d.generatedUtc) {
+          document.getElementById("live-ts-pill").textContent = "Canlı Veri: " + d.generatedUtc.slice(0, 16).replace("T", " ") + " UTC";
+        }
+
+        // Commercial Court
+        const courtEl = document.getElementById("live-court-list");
+        courtEl.innerHTML = (d.ukCommercialCourt || []).map(item => `
+          <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="block p-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 hover:border-[#0b1628] dark:hover:border-amber-400 transition">
+            <div class="font-semibold text-[#0b1628] dark:text-amber-200">${item.title}</div>
+            <div class="font-mono text-[10px] mt-1 flex justify-between" style="color:var(--text-muted)">
+              <span>High Court · Commercial Court</span>
+              <span>${(item.updated || "").slice(0, 10)} ↗</span>
+            </div>
+          </a>
+        `).join("");
+
+        // HMRC HS71
+        const hmrcEl = document.getElementById("live-hmrc-body");
+        hmrcEl.innerHTML = (d.hmrcTurkeyHs71 || []).map(r => `
+          <tr class="hover:bg-slate-100 dark:hover:bg-slate-800/70">
+            <td class="px-2.5 py-1.5 font-bold">${r.MonthId}</td>
+            <td class="px-2.5 py-1.5">${r.CommodityId}</td>
+            <td class="px-2.5 py-1.5">Port ${r.PortId}</td>
+            <td class="px-2.5 py-1.5 font-bold text-[#065f46] dark:text-emerald-300">£${Number(r.Value || 0).toLocaleString("en-US")}</td>
+            <td class="px-2.5 py-1.5">${r.NetMass ?? 0} kg</td>
+          </tr>
+        `).join("");
+
+        // Registries
+        const regEl = document.getElementById("live-registries-grid");
+        regEl.innerHTML = (d.verifiedKeylessRegistries || []).map(rg => `
+          <div class="p-2.5 rounded-lg border border-[#065f46] bg-emerald-50/70 dark:bg-emerald-950/30 flex items-center justify-between">
+            <span class="font-bold text-[#065f46] dark:text-emerald-300">${rg.name}</span>
+            <span class="px-1.5 py-0.5 rounded bg-[#065f46] text-white text-[10px]">HTTP ${rg.http}</span>
+          </div>
+        `).join("");
+
+        // 23-Country Local Media
+        allMedia = d.localMedia23Countries || [];
+        const sel = document.getElementById("media-country-select");
+        allMedia.forEach(c => {
+          const opt = document.createElement("option");
+          opt.value = c.iso;
+          opt.textContent = `${c.iso} — ${c.country} (${c.lang})`;
+          sel.appendChild(opt);
+        });
+        sel.addEventListener("change", () => renderMedia(sel.value));
+        renderMedia("ALL");
+      })
+      .catch(err => {
+        console.error("offshore-mirror-live.json load error:", err);
+      });
+  </script>
+</body>
+</html>
