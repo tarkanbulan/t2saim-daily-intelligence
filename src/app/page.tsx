@@ -6,6 +6,7 @@ import { getChokepointRadarData } from "@/lib/chokepoints";
 import { getConflictRadarData } from "@/lib/conflicts";
 import { getInterdictionRadarData } from "@/lib/interdiction";
 import WhatsappStatusCard from "@/components/WhatsappStatusCard";
+import SpecialWhatsappShareBar from "@/components/SpecialWhatsappShareBar";
 import {
   ArchitectureSchema,
   PrioritySignalChart,
@@ -250,14 +251,24 @@ export default function HomePage() {
 
       {/* Manşet - Son Rapor */}
       <section className="bg-white border border-[#e2dfd7] rounded-xl p-5 sm:p-10 shadow-sm space-y-6">
-        <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-[#8b1e3f]">
-          <span className="px-2.5 py-0.5 rounded bg-[#8b1e3f] text-white font-semibold">
-            SON BÜLTEN
-          </span>
-          <span className="inline-flex items-center gap-1.5 text-[#4a5568]">
-            <Calendar className="w-3.5 h-3.5" />
-            {latest.cutoff}
-          </span>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-[#8b1e3f]">
+            <span className="px-2.5 py-0.5 rounded bg-[#8b1e3f] text-white font-semibold">
+              SON BÜLTEN
+            </span>
+            <span className="inline-flex items-center gap-1.5 text-[#4a5568]">
+              <Calendar className="w-3.5 h-3.5" />
+              {latest.cutoff}
+            </span>
+          </div>
+
+          <SpecialWhatsappShareBar
+            title={latest.headline || latest.title}
+            summary={latest.blufPreview}
+            publishDate={latest.date || latest.cutoff}
+            route={`/rapor/${latest.slug}`}
+            slug={latest.slug}
+          />
         </div>
 
         <h1 className="font-serif-editorial text-2xl sm:text-4xl font-bold text-[#121417] leading-tight">
@@ -304,13 +315,14 @@ export default function HomePage() {
                 {featuredSpecial.publishDate}
               </span>
             </div>
-            <Link
-              href="/ozel-konular"
-              className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-[#1e3a5f] hover:underline"
-            >
-              Tüm Özel Dosyalar ({publishedSpecials.length})
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
+            <SpecialWhatsappShareBar
+              title={featuredSpecial.title}
+              summary={featuredSpecial.summary}
+              publishDate={featuredSpecial.publishDate}
+              route={featuredSpecial.route}
+              slug={featuredSpecial.slug}
+              fullscreenHref={featuredSpecial.file}
+            />
           </div>
 
           <div className="space-y-3">

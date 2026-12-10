@@ -8,6 +8,7 @@ import {
   ScenarioDonutChart,
 } from "@/components/ReportVisuals";
 import { ArrowLeft, Calendar, ChevronDown, Info, List } from "lucide-react";
+import SpecialWhatsappShareBar from "@/components/SpecialWhatsappShareBar";
 
 export function generateStaticParams() {
   return getAllReports().map((r) => ({ slug: r.slug }));
@@ -87,9 +88,19 @@ export default async function ReportDetailPage({
           </nav>
         </details>
 
-        <div className="inline-flex items-center gap-2 text-xs font-mono text-[#8b1e3f]">
-          <Calendar className="w-3.5 h-3.5" />
-          <span>{report.cutoff}</span>
+        <div className="flex items-center justify-between gap-3">
+          <div className="inline-flex items-center gap-2 text-xs font-mono text-[#8b1e3f]">
+            <Calendar className="w-3.5 h-3.5 shrink-0" />
+            <span>{report.cutoff}</span>
+          </div>
+
+          <SpecialWhatsappShareBar
+            title={report.headline || report.title}
+            summary={report.blufPreview}
+            publishDate={report.date || report.cutoff}
+            route={`/rapor/${report.slug}`}
+            slug={report.slug}
+          />
         </div>
 
         <h1 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#121417] leading-tight pb-5 border-b border-[#e2dfd7]">

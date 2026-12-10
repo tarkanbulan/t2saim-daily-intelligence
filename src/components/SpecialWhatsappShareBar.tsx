@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { Check, Copy, Download, MessageCircle } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Check, Link2, Maximize2 } from "lucide-react";
 
 interface SpecialWhatsappShareBarProps {
   title: string;
@@ -9,6 +9,7 @@ interface SpecialWhatsappShareBarProps {
   publishDate: string;
   route: string;
   slug: string;
+  fullscreenHref?: string;
 }
 
 const SITE_ORIGIN = "https://t2saim-daily-intelligence.vercel.app";
@@ -45,12 +46,23 @@ export default function SpecialWhatsappShareBar({
   publishDate,
   route,
   slug,
+  fullscreenHref,
 }: SpecialWhatsappShareBarProps) {
   const [copied, setCopied] = useState(false);
   const [downloading, setDownloading] = useState(false);
+  const [isEn, setIsEn] = useState(false);
+
+  useEffect(() => {
+    const saved = window.localStorage.getItem("site_lang");
+    const docLang = document.documentElement.lang || "";
+    const urlLang = new URLSearchParams(window.location.search).get("lang");
+    setIsEn(urlLang === "en" || saved === "en-US" || docLang.toLowerCase().startsWith("en"));
+  }, []);
 
   const fullUrl = `${SITE_ORIGIN}${route.startsWith("/") ? route : `/${route}`}`;
-  const waText = `📊 ${title}\n\n${summary}\n\n🔗 Etkileşimli Rapor: ${fullUrl}`;
+  const waText = isEn
+    ? `📊 ${title}\n\n${summary}\n\n🔗 Interactive Report: ${fullUrl}`
+    : `📊 ${title}\n\n${summary}\n\n🔗 Etkileşimli Rapor: ${fullUrl}`;
   const waHref = `https://wa.me/?text=${encodeURIComponent(waText)}`;
 
   const handleCopy = async () => {
@@ -70,7 +82,7 @@ export default function SpecialWhatsappShareBar({
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      // Fallback: sessiz geç
+      // Fallback: ignore silently
     }
   };
 
@@ -100,13 +112,19 @@ export default function SpecialWhatsappShareBar({
       ctx.strokeStyle = "#f59e0b";
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.roundRect(80, 120, 560, 64, 32);
+      ctx.roundRect(80, 120, 620, 64, 32);
       ctx.fill();
       ctx.stroke();
 
       ctx.fillStyle = "#fcd34d";
       ctx.font = "bold 28px monospace";
-      ctx.fillText(`ÖZEL ARAŞTIRMA DOSYASI · ${publishDate}`, 114, 162);
+      ctx.fillText(
+        isEn
+          ? `SPECIAL INTELLIGENCE BRIEF · ${publishDate}`
+          : `ÖZEL ARAŞTIRMA DOSYASI · ${publishDate}`,
+        114,
+        162
+      );
 
       // Ana Başlık
       ctx.fillStyle = "#ffffff";
@@ -124,7 +142,7 @@ export default function SpecialWhatsappShareBar({
       ctx.fillRect(80, y, 160, 8);
       y += 72;
 
-      // Özet kutusu (alt bantla asla çakışmayacak dinamik yükseklik)
+      // Özet kutusu (alt bantla çakışmayacak dinamik yükseklik)
       const boxHeight = Math.min(540, Math.max(300, 1490 - y));
       const maxSummaryLines = Math.max(4, Math.floor((boxHeight - 96) / 56));
       ctx.fillStyle = "rgba(255, 255, 255, 0.08)";
@@ -152,7 +170,11 @@ export default function SpecialWhatsappShareBar({
 
       ctx.fillStyle = "#34d399";
       ctx.font = "bold 30px monospace";
-      ctx.fillText("ETKİLEŞİMLİ TAM RAPORU OKU", 120, 1615);
+      ctx.fillText(
+        isEn ? "READ FULL INTERACTIVE REPORT" : "ETKİLEŞİMLİ TAM RAPORU OKU",
+        120,
+        1615
+      );
 
       ctx.fillStyle = "#ffffff";
       ctx.font = "28px monospace";
@@ -165,7 +187,13 @@ export default function SpecialWhatsappShareBar({
 
       ctx.fillStyle = "#94a3b8";
       ctx.font = "24px monospace";
-      ctx.fillText("Günlük Stratejik İstihbarat · Açık Kaynak İnceleme Platformu", 80, 1845);
+      ctx.fillText(
+        isEn
+          ? "Daily Strategic Intelligence · Open-Source Research Platform"
+          : "Günlük Stratejik İstihbarat · Açık Kaynak İnceleme Platformu",
+        80,
+        1845
+      );
 
       const link = document.createElement("a");
       link.download = `${slug}-wa-durum-9x16.png`;
@@ -177,44 +205,101 @@ export default function SpecialWhatsappShareBar({
   };
 
   return (
-    <div className="flex flex-wrap items-center gap-2">
+    <div
+      className="inline-flex items-center gap-1.5 shrink-0 notranslate"
+      translate="no"
+    >
+      {/* 1. Green WhatsApp icon */}
       <a
         href={waHref}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#16a34a] hover:bg-[#15803d] text-white text-xs font-mono font-semibold transition-colors shadow-xs"
+        title={isEn ? "Share on WhatsApp" : "WhatsApp'ta Paylaş"}
+        aria-label={isEn ? "Share on WhatsApp" : "WhatsApp'ta Paylaş"}
+        className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#16a34a] hover:bg-[#15803d] text-white transition-colors shadow-xs"
       >
-        <MessageCircle className="w-3.5 h-3.5" />
-        WhatsApp&apos;ta Paylaş
+        <svg
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          className="w-4 h-4"
+          aria-hidden="true"
+        >
+          <path d="M12.03 2C6.51 2 2.04 6.47 2.04 12c0 1.76.46 3.48 1.33 4.99L2 22l5.15-1.35A9.93 9.93 0 0 0 12.03 22c5.52 0 9.99-4.47 9.99-10S17.55 2 12.03 2Zm5.82 14.12c-.25.7-1.45 1.34-2.01 1.42-.52.08-1.18.11-1.91-.12-.44-.14-1.01-.33-1.74-.64-3.06-1.32-5.06-4.41-5.21-4.61-.15-.2-1.24-1.65-1.24-3.15 0-1.5.79-2.24 1.07-2.55.28-.31.61-.39.82-.39.2 0 .41 0 .59.01.19.01.45-.07.7.53.26.62.88 2.15.96 2.31.08.16.13.34.03.55-.1.2-.15.33-.31.51-.15.18-.32.4-.46.54-.15.15-.31.31-.13.62.18.31.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.46 1.52.31.15.49.13.67-.08.18-.2.77-.9.98-1.21.2-.31.41-.26.69-.15.28.1 1.79.84 2.1 1 .31.15.51.23.59.36.07.13.07.75-.18 1.45Z" />
+        </svg>
       </a>
 
+      {/* 2. Small vertical rectangle WA 9:16 PNG */}
       <button
         type="button"
         onClick={handleDownloadStatusPng}
         disabled={downloading}
-        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 text-xs font-mono font-semibold transition-colors cursor-pointer"
+        title={
+          isEn
+            ? "Download WA Status Card (9:16 PNG)"
+            : "WA Durum Kartı (9:16 PNG İndir)"
+        }
+        aria-label={
+          isEn
+            ? "Download WA Status Card (9:16 PNG)"
+            : "WA Durum Kartı (9:16 PNG İndir)"
+        }
+        className="inline-flex items-center justify-center gap-1 h-8 px-2 rounded-lg border border-[#065f46] bg-[#ecfdf5] hover:bg-[#d1fae5] text-[#065f46] text-[10px] font-mono font-bold transition-colors cursor-pointer disabled:opacity-50"
       >
-        <Download className="w-3.5 h-3.5" />
-        {downloading ? "Hazırlanıyor..." : "WA Durum Kartı (9:16 PNG)"}
+        <span
+          className="inline-block w-2.5 h-4 rounded-[2px] border-[1.5px] border-[#065f46] bg-[#16a34a]/20"
+          aria-hidden="true"
+        />
+        <span>{downloading ? "…" : "PNG"}</span>
       </button>
 
+      {/* 3. Link copy icon */}
       <button
         type="button"
         onClick={handleCopy}
-        className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[#e2dfd7] bg-[#faf9f6] hover:bg-[#efede7] text-xs font-mono font-semibold text-[#1e3a5f] transition-colors cursor-pointer"
+        title={
+          copied
+            ? isEn
+              ? "Copied!"
+              : "Kopyalandı!"
+            : isEn
+            ? "Copy Link"
+            : "Linki Kopyala"
+        }
+        aria-label={
+          copied
+            ? isEn
+              ? "Copied"
+              : "Kopyalandı"
+            : isEn
+            ? "Copy Link"
+            : "Linki Kopyala"
+        }
+        className={`inline-flex items-center justify-center w-8 h-8 rounded-lg border transition-colors cursor-pointer ${
+          copied
+            ? "border-[#065f46] bg-[#ecfdf5] text-[#065f46]"
+            : "border-[#cbd5e1] bg-[#f8fafc] hover:bg-[#e2e8f0] text-[#0b1628]"
+        }`}
       >
         {copied ? (
-          <>
-            <Check className="w-3.5 h-3.5 text-emerald-700" />
-            Kopyalandı
-          </>
+          <Check className="w-4 h-4" />
         ) : (
-          <>
-            <Copy className="w-3.5 h-3.5" />
-            Linki Kopyala
-          </>
+          <Link2 className="w-4 h-4" />
         )}
       </button>
+
+      {/* 4. Fullscreen icon [ ] */}
+      {fullscreenHref && (
+        <a
+          href={fullscreenHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          title={isEn ? "Open Fullscreen" : "Tam Ekran Aç"}
+          aria-label={isEn ? "Open Fullscreen" : "Tam Ekran Aç"}
+          className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#0b1628] hover:bg-[#1e3a5f] text-white transition-colors shadow-xs"
+        >
+          <Maximize2 className="w-4 h-4" />
+        </a>
+      )}
     </div>
   );
 }
