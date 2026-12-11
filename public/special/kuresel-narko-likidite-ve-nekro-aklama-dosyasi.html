@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head><script>try{if(localStorage.getItem("site_lang")==="en-US"&&!location.search.includes("force=tr")){location.replace("/special/global-narco-liquidity-necro-laundering-en.html");}}catch(e){}</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adli Finans İstihbaratı: Küresel Narko-Likidite ve Kimlik Hırsızlığı Aklama Düzeni</title>
+  <!-- Google Fonts: Türkçe karakter destekli Inter yazı tipi -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js Veri Görselleştirme Kütüphanesi -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-[#f8f7f4] text-slate-800 font-['Inter',sans-serif] antialiased selection:bg-amber-200 selection:text-slate-900 min-h-screen flex flex-col">
+
+  <!-- Kopyalama Bildirimi (alert() yerine özel bildirim kutusu) -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-stone-100 px-4 py-3 rounded-xl shadow-lg border border-slate-700 text-xs font-medium transition-all duration-300">
+    <span id="toast-message">Panoya kopyalandı.</span>
+  </div>
+
+  <!-- Üst Sabit Komuta Başlığı ve Gezinme Çubuğu -->
+  <header class="bg-slate-900 text-stone-100 border-b border-slate-800 sticky top-0 z-40 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 text-xs uppercase tracking-widest text-amber-400 font-semibold">
+            <span>&#9632; Adli Finans İstihbarat Dosyası</span>
+            <span class="text-slate-500">|</span>
+            <span>2008&ndash;2026 Sınır Ötesi Denetim Raporu</span>
+          </div>
+          <h1 class="text-lg sm:text-2xl font-bold tracking-tight text-white mt-1">
+            Küresel Narko-Likidite Emilimi ve Meksika&rsquo;nın Kimlik Hırsızlığı Aklama Düzeni
+          </h1>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span class="px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-stone-200">
+            Birincil Hukuki Kayıt &amp; OSINT Doğrulamalı
+          </span>
+          <span class="px-2.5 py-1.5 rounded-lg bg-red-950/90 border border-red-800 text-red-200">
+            Epistemik Sınır Protokolü Aktif
+          </span>
+          <button onclick="toggleFullReportMode()" id="btn-view-mode" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold transition cursor-pointer">
+            Tüm Raporu Tek Sayfada Aç
+          </button>
+        </div>
+      </div>
+
+      <!-- Modüler Sekme Menüsü -->
+      <nav class="mt-4 flex flex-wrap gap-1.5 sm:gap-2" aria-label="Ana Bölümler">
+        <button onclick="switchSection('overview')" id="nav-overview" class="nav-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-stone-200 bg-stone-100 text-slate-900 transition cursor-pointer">
+          1. Yönetici Özeti
+        </button>
+        <button onclick="switchSection('liquidity')" id="nav-liquidity" class="nav-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border border-slate-700 bg-slate-800 text-stone-200 hover:bg-slate-700 transition cursor-pointer">
+          2. 2008 Likidite Hattı
+        </button>
+        <button onclick="switchSection('enforcement')" id="nav-enforcement" class="nav-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border border-slate-700 bg-slate-800 text-stone-200 hover:bg-slate-700 transition cursor-pointer">
+          3. Banka Yaptırımları Matrisi
+        </button>
+        <button onclick="switchSection('necro')" id="nav-necro" class="nav-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border border-slate-700 bg-slate-800 text-stone-200 hover:bg-slate-700 transition cursor-pointer">
+          4. Meksika &ldquo;Nekro-Aklama&rdquo;
+        </button>
+        <button onclick="switchSection('ews')" id="nav-ews" class="nav-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border border-slate-700 bg-slate-800 text-stone-200 hover:bg-slate-700 transition cursor-pointer">
+          5. EWS Matrisi &amp; Kaynakça
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Ana İçerik Alanı -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10 flex-1 w-full">
+
+      <section class="bg-[#070b14] text-slate-100 rounded-2xl border border-slate-800 p-5 sm:p-6 shadow-xl space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded bg-red-700 text-white text-[11px] font-bold tracking-wider uppercase">BLUNT REALİZM // 4DK BELGESEL</span>
+            <span class="text-xs text-amber-300 font-semibold">10 Bölüm · Full HD (1920×1080) · Türkçe Seslendirme</span>
+          </div>
+          <a href="/special/global-narco-liquidity-necro-laundering-en.html?force=en" class="text-xs font-semibold text-sky-300 hover:text-sky-200 underline">English Dashboard ↗</a>
+        </div>
+        <h2 class="text-lg sm:text-xl font-bold text-white">🎬 4 Dakikalık Blunt Realizm Belgeseli: Asit Varilinden 1,05 Trilyon Dolarlık Banka Koridorlarına</h2>
+        <div class="overflow-hidden rounded-xl border border-slate-800 bg-black">
+          <video controls playsInline preload="metadata" class="w-full rounded-xl bg-black max-h-[540px]">
+            <source src="/video/narko-likidite-nekro-aklama-4dk-tr.mp4" type="video/mp4" />
+            Tarayıcınız video oynatmayı desteklemiyor.
+          </video>
+        </div>
+      </section>
+
+
+    <!-- =================================================================== -->
+    <!-- BÖLÜM 1: YÖNETİCİ ÖZETİ VE YAPISAL BULGULAR                          -->
+    <!-- =================================================================== -->
+    <section id="sec-overview" class="space-y-6">
+      <div class="bg-white rounded-xl border border-stone-200 p-6 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
+          <div class="max-w-3xl space-y-3">
+            <span class="inline-block text-xs font-bold uppercase tracking-wider text-red-800 bg-red-50 border border-red-200 px-2.5 py-1 rounded-md">
+              Bölüm 1 &bull; Yönetici Özeti ve Adli Sentez
+            </span>
+            <h2 class="text-2xl font-bold text-slate-900">
+              Bankalararası Acil Dolar Likiditesinden Kayıp Kişilerin Kimlikleriyle Kurulan Paravan Şirket Ağına
+            </h2>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+              2008 yılının sonlarındaki akut bankalararası kredi donması sırasında, fiziki ABD doları cinsinden uyuşturucu gelirleri büyük küresel finans kuruluşları için denetlenmeyen bir döviz likiditesi kaynağı işlevi görmüş; Meksika döviz büroları (<em>casas de cambio</em>) ve yetersiz denetlenen yabancı bankacılık iştirakleri aracılığıyla ABD muhabir banka bilançolarına girmiştir. Eş zamanlı olarak, 2010 sonrası ABD düzenleyici baskısının Meksika bankalarındaki açık fiziki nakit yatırımlarını daraltmasıyla birlikte, Sinaloa Karteli ve Cártel Jalisco Nueva Generación (CJNG) öncülüğündeki ulusötesi suç örgütleri sahte dijital faturalandırma (<em>factureras</em> / EFOS) ve kimlik gaspı yoluyla kurumsal katmanlaştırmaya yönelmiştir.
+            </p>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Bu kurumsal aklama mimarisi, Meksika&rsquo;nın adli tıp ve insan hakları kriziyle yapısal olarak kesişmektedir: 2026 sonu itibarıyla bildirilen yaklaşık <strong>134.000 bulunamayan veya zorla kaybedilen kişi</strong> (<em>desaparecidos</em>) ve 2006&ndash;2024 yılları arasında adli tıp tesisleri ile toplu mezarlarda biriken <strong>72.172 kimliği belirsiz insan kalıntısı</strong>, resmi ölüm belgesi (<em>acta de defunción</em>) düzenlenemediği için nüfus (RENAPO/CURP), seçmen (INE), vergi (SAT/RFC) ve ticari bankacılık sicillerinde hukuken hayatta kalmaya devam etmektedir.
+            </p>
+          </div>
+
+          <!-- Doğrulama Standardı Bilgi Kutusu -->
+          <div class="bg-stone-50 border border-stone-200 rounded-xl p-4 lg:w-80 shrink-0 text-xs space-y-2.5">
+            <div class="font-bold text-slate-800 uppercase tracking-wider flex items-center justify-between">
+              <span>&#9888; Doğrulama Protokolü</span>
+              <button onclick="copySummaryToClipboard()" class="text-[11px] px-2 py-1 rounded-md bg-slate-800 text-white hover:bg-slate-700 transition cursor-pointer">
+                Özeti Kopyala
+              </button>
+            </div>
+            <p class="text-slate-600 leading-relaxed">
+              Bu rapordaki tüm veriler ABD Adalet Bakanlığı (DOJ) Ertelenmiş Kovuşturma Anlaşmaları (DPA), ABD Senatosu PSI raporları, FinCEN/OCC/OFAC kararları, Meksika SAT/UIF/RNPDNO kayıtları ve birinci sınıf araştırmacı gazetecilik kaynaklarına dayandırılmıştır.
+            </p>
+            <p class="text-slate-600 leading-relaxed">
+              Birincil resmi belgelerde doğrulanamayan spesifik tutar veya iddialar açıkça <code class="bg-stone-200 px-1.5 py-0.5 rounded-md text-slate-900 font-mono">[KAMUYA AÇIK KAYITLARDA DOĞRULANMAMIŞTIR]</code> şeklinde işaretlenmiştir.
+            </p>
+          </div>
+        </div>
+
+        <!-- 4 Temel Kantitatif Gösterge Kartı -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6 pt-6 border-t border-stone-200">
+          <div class="bg-stone-50 rounded-xl p-4 border border-stone-200">
+            <div class="text-xs font-semibold text-slate-500 uppercase">İzlenmeyen Akışlar (Wachovia + HSBC)</div>
+            <div class="text-2xl font-extrabold text-slate-900 mt-1">&gt;1,05 Trilyon $</div>
+            <p class="text-xs text-slate-600 mt-1">~378,4 milyar $ Wachovia CDC akışı + &gt;670 milyar $ HSBC havalesi ve &gt;9,4 milyar $ fiziki USD</p>
+          </div>
+          <div class="bg-stone-50 rounded-xl p-4 border border-stone-200">
+            <div class="text-xs font-semibold text-slate-500 uppercase">Toplam Banka Cezaları (6 Emsal Vaka)</div>
+            <div class="text-2xl font-extrabold text-red-800 mt-1">~7,85 Milyar $</div>
+            <p class="text-xs text-slate-600 mt-1">Wachovia (2010) uzlaşmasından TD Bank&rsquo;ın tarihi 3,09 milyar $ suç kabulü ve varlık tavanına (2024)</p>
+          </div>
+          <div class="bg-stone-50 rounded-xl p-4 border border-stone-200">
+            <div class="text-xs font-semibold text-slate-500 uppercase">Meksika Kayıp &amp; Adli Tıp Boşluğu</div>
+            <div class="text-2xl font-extrabold text-slate-900 mt-1">~134.000 / 72.172</div>
+            <p class="text-xs text-slate-600 mt-1">~134 bin bulunamayan kişi (2026 sonu) ve SEMEFO&rsquo;da 72.172 kimliği belirsiz beden (2006&ndash;2024)</p>
+          </div>
+          <div class="bg-stone-50 rounded-xl p-4 border border-stone-200">
+            <div class="text-xs font-semibold text-slate-500 uppercase">SAT Paravan / EFOS Ekosistemi</div>
+            <div class="text-2xl font-extrabold text-amber-800 mt-1">&gt;600.000 Şirket</div>
+            <p class="text-xs text-slate-600 mt-1">Çalıntı ve vefat etmiş kimlikleri kullanan paravan yapılar; 11.492 milyon MXN federal kamu ihalesi</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 Temel Yapısal Çıkarım İnceleyici -->
+      <div class="bg-white rounded-xl border border-stone-200 p-6 shadow-sm">
+        <div class="mb-4">
+          <h3 class="text-lg font-bold text-slate-900">En Önemli 5 Yapısal Çıkarım (Adli Kanıtları İncelemek İçin Seçin)</h3>
+          <p class="text-sm text-slate-600">Sistemik bankacılık krizleri, düzenleyici arbitraj ve kimlik tabanlı aklama arasındaki yapısal bağlantıları görmek için aşağıdaki sütunlara tıklayın.</p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 space-y-2" id="takeaway-buttons">
+            <button onclick="selectTakeaway(0)" class="takeaway-btn w-full text-left p-3.5 rounded-xl border border-slate-900 bg-slate-900 text-white transition cursor-pointer">
+              <div class="text-xs font-bold uppercase tracking-wider text-amber-400">Çıkarım 01</div>
+              <div class="font-semibold text-sm mt-0.5">Kredi Donmalarında Konjonktür Karşıtı Yasa Dışı Dolar Arzı</div>
+            </button>
+            <button onclick="selectTakeaway(1)" class="takeaway-btn w-full text-left p-3.5 rounded-xl border border-stone-200 bg-stone-50 text-slate-800 hover:bg-stone-100 transition cursor-pointer">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Çıkarım 02</div>
+              <div class="font-semibold text-sm mt-0.5">Muhabir Bankacılıkta Düzenleyici Arbitraj ve Uyum Tekerrürü</div>
+            </button>
+            <button onclick="selectTakeaway(2)" class="takeaway-btn w-full text-left p-3.5 rounded-xl border border-stone-200 bg-stone-50 text-slate-800 hover:bg-stone-100 transition cursor-pointer">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Çıkarım 03</div>
+              <div class="font-semibold text-sm mt-0.5">Fiziki Nakitten Dijital Fatura Katmanlaştırmasına (EFOS) Göç</div>
+            </button>
+            <button onclick="selectTakeaway(3)" class="takeaway-btn w-full text-left p-3.5 rounded-xl border border-stone-200 bg-stone-50 text-slate-800 hover:bg-stone-100 transition cursor-pointer">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Çıkarım 04</div>
+              <div class="font-semibold text-sm mt-0.5">Kimlik Hırsızlığı Motoru Olarak Meksika&rsquo;nın Adli Tıp Çöküşü</div>
+            </button>
+            <button onclick="selectTakeaway(4)" class="takeaway-btn w-full text-left p-3.5 rounded-xl border border-stone-200 bg-stone-50 text-slate-800 hover:bg-stone-100 transition cursor-pointer">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Çıkarım 05</div>
+              <div class="font-semibold text-sm mt-0.5">Denetim ve Erken Uyarı Modelleri İçin Kantitatif Gözlemlenebilirlik</div>
+            </button>
+          </div>
+          <div class="lg:col-span-7 bg-stone-50 border border-stone-200 rounded-xl p-6 flex flex-col justify-between" id="takeaway-detail">
+            <!-- JS ile doldurulur -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- BÖLÜM 2: 2008 LİKİDİTE KRİZİ VE NARKO-SERMAYE DÖNÜŞÜM HATTI        -->
+    <!-- =================================================================== -->
+    <section id="sec-liquidity" class="hidden space-y-6">
+      <div class="bg-white rounded-xl border border-stone-200 p-6 shadow-sm space-y-4">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-md">
+            Modül 1 &bull; Makro-Likidite ve Fiziki Dolar Geri Dönüş Hattı
+          </span>
+          <h2 class="text-2xl font-bold text-slate-900 mt-2">
+            2008 Kredi Donması, UNODC İfşası ve Fiziki Narko-Dolar Dönüşüm Mekanizması
+          </h2>
+        </div>
+
+        <!-- UNODC Analizi ve Kanıt Sınırları -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-sm text-slate-700 leading-relaxed bg-stone-50 p-5 rounded-xl border border-stone-200">
+          <div class="space-y-2">
+            <h3 class="font-bold text-slate-900 text-base">UNODC Narko-Likidite İddiası (Aralık 2009)</h3>
+            <p>
+              Aralık 2009&rsquo;da Birleşmiş Milletler Uyuşturucu ve Suç Ofisi (UNODC) İcra Direktörü <strong>Antonio Maria Costa</strong>, <em>The Observer</em> gazetesine (Rajeev Syal imzalı haber) yaptığı açıklamada, 2008&rsquo;in ikinci yarısında çöküşün eşiğindeki bazı bankalar için organize suç gelirlerinin <strong>&ldquo;mevcut tek likit yatırım sermayesi&rdquo;</strong> olduğunu gösteren istihbarat ve savcılık kanıtları gördüğünü belirtmiştir. Eylül 2008 kredi donmasının ardından küresel bankalararası borçlanma durma noktasına geldiğinde Costa, yıllık tahmini <strong>352 milyar ABD doları</strong> tutarındaki uyuşturucu kârının büyük bölümünün ekonomik sisteme emildiğini ve <em>&ldquo;bankalararası kredilerin uyuşturucu ticareti ile diğer yasa dışı faaliyetlerden kaynaklanan parayla finanse edildiğini&rdquo;</em> ileri sürmüştür.
+            </p>
+          </div>
+          <div class="space-y-2">
+            <h3 class="font-bold text-red-900 text-base">Adli Kalibrasyon ve Kanıt Sınırları</h3>
+            <p>
+              Adli finansal doğrulama, Costa&rsquo;nın açıklanmayan istihbarat iddiası ile doğrulanmış mahkeme kayıtlarının ayrıştırılmasını gerektirir. Ne Costa ne de UNODC dayanak istihbarat dosyalarını veya spesifik alıcı banka isimlerini yayımlamıştır; dolayısıyla Costa&rsquo;nın atıfta bulunduğu bankalararası kredi defteri <code class="bg-stone-200 px-1.5 py-0.5 rounded-md text-xs font-mono text-slate-900">[KAMUYA AÇIK KAYITLARDA DOĞRULANMAMIŞTIR]</code>. Dönemin bankacılık analistleri de sistemik likidite açıklarının ağırlıklı olarak merkez bankası müdahaleleriyle karşılandığını vurgulamıştır. Buna karşın Mart 2010 Wachovia DPA ve Temmuz/Aralık 2012 ABD Senatosu PSI ile DOJ HSBC dosyaları, milyarlarca fiziki narko-doların tam da 2008 likidite sıkışıklığı boyunca ABD bankalarının kaydi bilançolarına hangi finansal tesisat üzerinden girdiğini kesin olarak kanıtlamıştır.
+            </p>
+          </div>
+        </div>
+
+        <!-- 4 Aşamalı Etkileşimli Dönüşüm Hattı -->
+        <div class="pt-2">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+            <h3 class="text-sm font-bold uppercase tracking-wider text-slate-700">
+              Etkileşimli 4 Aşamalı Teknik Dönüşüm Hattı (Adli Mekanizmayı İncelemek İçin Aşamaya Tıklayın)
+            </h3>
+            <span class="text-xs text-slate-500">Kaynak: DOJ Wachovia ve HSBC Maddi Vakıa Beyanları</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <button onclick="selectPlumbingStage(0)" id="plumb-btn-0" class="plumb-step text-left p-4 rounded-xl border-2 border-red-800 bg-red-50 shadow-sm transition cursor-pointer">
+              <div class="text-xs font-bold text-red-800">AŞAMA 01 &rarr;</div>
+              <div class="font-bold text-slate-900 text-sm mt-1">Güney Yönlü Fiziki Nakit Kaçakçılığı</div>
+              <div class="text-xs text-slate-600 mt-1">10.000$ ABD CTR bildirim eşiğini sınır ötesi kuryelerle aşma</div>
+            </button>
+            <button onclick="selectPlumbingStage(1)" id="plumb-btn-1" class="plumb-step text-left p-4 rounded-xl border-2 border-stone-200 bg-white hover:bg-stone-50 transition cursor-pointer">
+              <div class="text-xs font-bold text-slate-500">AŞAMA 02 &rarr;</div>
+              <div class="font-bold text-slate-900 text-sm mt-1">Meksika CDC &amp; HBMX Yerleştirmesi</div>
+              <div class="text-xs text-slate-600 mt-1">Casas de Cambio, özel vezne kutuları ve Cayman USD hesapları</div>
+            </button>
+            <button onclick="selectPlumbingStage(2)" id="plumb-btn-2" class="plumb-step text-left p-4 rounded-xl border-2 border-stone-200 bg-white hover:bg-stone-50 transition cursor-pointer">
+              <div class="text-xs font-bold text-slate-500">AŞAMA 03 &rarr;</div>
+              <div class="font-bold text-slate-900 text-sm mt-1">Zırhlı Araç &amp; Banknotes Geri Dönüşü</div>
+              <div class="text-xs text-slate-600 mt-1">Wachovia Bulk Cash ve HBUS NY Banknotes toptan dolar alımları</div>
+            </button>
+            <button onclick="selectPlumbingStage(3)" id="plumb-btn-3" class="plumb-step text-left p-4 rounded-xl border-2 border-stone-200 bg-white hover:bg-stone-50 transition cursor-pointer">
+              <div class="text-xs font-bold text-slate-500">AŞAMA 04 &bull;</div>
+              <div class="font-bold text-slate-900 text-sm mt-1">Kaydi Likidite &amp; BMPE Takası</div>
+              <div class="text-xs text-slate-600 mt-1">Misli ABD rezervleri, küresel havaleler ve Karaborsa Peso Borsası</div>
+            </button>
+          </div>
+
+          <div id="plumbing-detail-box" class="mt-4 bg-stone-50 border border-stone-200 rounded-xl p-5">
+            <!-- JS ile doldurulur -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Grafik ve 2007-2009 Düzenleyici Çöküş Kartları -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-white rounded-xl border border-stone-200 p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Fiziki USD Geri Dönüşü ve İzlenmeyen Muhabir Kanalların Ölçeği</h3>
+            <p class="text-xs text-slate-600 mt-1 mb-4">
+              Wachovia (2004&ndash;2007) ve HSBC (2006&ndash;2008) yaptırım dosyalarında belgelenen doğrulanmış fiziki banknot geri dönüş akışları ile izlenmeyen yüksek riskli muhabir kanalların karşılaştırması (Milyar ABD Doları, logaritmik ölçek).
+            </p>
+          </div>
+          <div class="relative w-full max-w-2xl mx-auto h-72 md:h-80">
+            <canvas id="liquidityChart"></canvas>
+          </div>
+          <p class="text-xs text-slate-500 mt-3 italic">
+            Kritik Gösterge: HBUS Banknotes masası yalnızca 2008 yılında HSBC Meksika&rsquo;dan 4,1 milyar doların üzerinde fiziki nakit USD satın almış ve tam da küresel bankalararası dolar kıtlığının zirvesinde rekor kırmıştır.
+          </p>
+        </div>
+
+        <div class="lg:col-span-5 bg-white rounded-xl border border-stone-200 p-6 shadow-sm space-y-4">
+          <h3 class="text-lg font-bold text-slate-900">Likidite Stresi Altında Düzenleyici Çöküş (2007&ndash;2009)</h3>
+          <p class="text-xs text-slate-600">
+            Bilanço baskısı ve gelir koruma güdüsünün KYC, AML ve BSA otomatik uyarı eşiklerini nasıl devre dışı bıraktığı:
+          </p>
+          <div class="space-y-3 text-xs">
+            <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
+              <div class="font-bold text-slate-900">1. Ülke Risk Derecesinin Bastırılması (HSBC)</div>
+              <p class="text-slate-600 mt-1 leading-relaxed">
+                HSBC grup uyum birimi Meksika&rsquo;yı ve HBMX&rsquo;i en düşük risk kademesinde (&ldquo;standart/düşük risk&rdquo;) sınıflandırarak FATF Tavsiye 13 standartlarını ihlal etmiş; Temmuz 2006&ndash;Temmuz 2009 arasında &gt;670 milyar $ havale ile &gt;9,4 milyar $ fiziki USD alımını otomatik BSA izlemesinden tamamen muaf tutmuştur. Şirket içi e-postalar, Meksika USD hesaplarının kapatılmasının yaratacağı <strong>2,6 milyar $ gelir kaybı</strong> endişesini belgelemiştir (Aralık 2008&rsquo;de ~675 şüpheli hesap hâlâ kapatılmayı bekliyordu).
+              </p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
+              <div class="font-bold text-slate-900">2. Ters Seçim ve Muhbir Uyarılarının Susturulması (Wachovia)</div>
+              <p class="text-slate-600 mt-1 leading-relaxed">
+                Union Bank of California&rsquo;nın (Eylül 2007&rsquo;de 10M$ FinCEN cezası) AML riskleri nedeniyle Meksika CDC pazarından çekildiğini Temmuz 2005&rsquo;ten itibaren bilmesine rağmen Wachovia, eski bir UBOC CDC yöneticisini işe alarak 22 CDC&rsquo;lik portföyünü sıfır yazılı fiziki nakit AML politikasıyla büyütmüş; Londra merkezli AML muhbiri Woods&rsquo;un uyarılarını kenara itmiştir.
+              </p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
+              <div class="font-bold text-slate-900">3. Denetim Hoşgörüsü (OCC)</div>
+              <p class="text-slate-600 mt-1 leading-relaxed">
+                ABD Para Birimi Denetçiliği Ofisi (OCC), DOJ savcıları 2012&rsquo;de müdahale edene kadar birbirini izleyen dört denetim döngüsü boyunca HSBC Bank USA&rsquo;deki AML eksikliklerini tespit etmesine rağmen kamuya açık bir yaptırım uygulamamıştır.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- BÖLÜM 3: KRİZ SONRASI BANKA YAPTIRIMLARI VE UZLAŞMA DOSYALARI       -->
+    <!-- =================================================================== -->
+    <section id="sec-enforcement" class="hidden space-y-6">
+      <div class="bg-white rounded-xl border border-stone-200 p-6 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div>
+            <span class="inline-block text-xs font-bold uppercase tracking-wider text-red-800 bg-red-50 border border-red-200 px-2.5 py-1 rounded-md">
+              Modül 2 &bull; Karşılaştırmalı Yaptırım Analizi (2010&ndash;2024)
+            </span>
+            <h2 class="text-2xl font-bold text-slate-900 mt-2">
+              Kriz Sonrası Emsal Banka Yaptırımları Karşılaştırma Tablosu ve Adli Profiller
+            </h2>
+            <p class="text-sm text-slate-600 mt-1 max-w-3xl">
+              Wachovia (2010) uzlaşmasından TD Bank&rsquo;ın tarihi Ekim 2024 suç kabulüne uzanan 15 yıllık ABD BSA/AML ve yaptırım soruşturmalarının tam adli dökümü. Tablodaki herhangi bir satıra veya grafikteki çubuklara tıklayarak ilgili kurumun ayrıntılı mahkeme dosyasını aşağıda açabilirsiniz.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="filterBanks('all')" id="bank-filter-all" class="bank-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white cursor-pointer">Tüm Kurumlar (6)</button>
+            <button onclick="filterBanks('plea')" id="bank-filter-plea" class="bank-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-100 text-slate-700 hover:bg-stone-200 cursor-pointer">Suç Kabulleri (2018&ndash;2024)</button>
+            <button onclick="filterBanks('dpa')" id="bank-filter-dpa" class="bank-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-100 text-slate-700 hover:bg-stone-200 cursor-pointer">DPA &amp; NPA&rsquo;lar (2010&ndash;2019)</button>
+          </div>
+        </div>
+
+        <!-- Banka Cezaları Karşılaştırma Grafiği -->
+        <div class="mt-6 bg-stone-50 border border-stone-200 rounded-xl p-5">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+            <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wider">
+              Kurumlara Göre Toplam Mali Cezalar ve Müsadereler (Milyon ABD Doları)
+            </h3>
+            <span class="text-xs text-slate-500">Tam adli profili yüklemek için grafik çubuklarına veya tablo satırlarına tıklayın</span>
+          </div>
+          <div class="relative w-full max-w-2xl mx-auto h-72 md:h-80">
+            <canvas id="enforcementChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Ana Karşılaştırmalı Banka Yaptırımları Tablosu (7 Zorunlu Sütun) -->
+        <div class="mt-6 overflow-x-auto border border-stone-200 rounded-xl">
+          <table class="min-w-full divide-y divide-stone-200 text-xs">
+            <thead class="bg-slate-900 text-stone-100">
+              <tr>
+                <th class="px-3.5 py-3 text-left font-semibold">Kurum</th>
+                <th class="px-3.5 py-3 text-left font-semibold">Yıl</th>
+                <th class="px-3.5 py-3 text-left font-semibold">Düzenleyici / Adli Kurumlar</th>
+                <th class="px-3.5 py-3 text-left font-semibold">Doğrulanmış Yasa Dışı / İzlenmeyen Hacim</th>
+                <th class="px-3.5 py-3 text-left font-semibold">Toplam Ceza / Müsadere</th>
+                <th class="px-3.5 py-3 text-left font-semibold">Karteller ve Birincil Aklama Mekanizması</th>
+                <th class="px-3.5 py-3 text-left font-semibold">Birincil Belge Atfı</th>
+              </tr>
+            </thead>
+            <tbody id="enforcement-table-body" class="divide-y divide-stone-200 bg-white">
+              <!-- JS ile doldurulur -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Seçili Kurumun Ayrıntılı Adli Dosyası -->
+        <div id="bank-dossier-detail" class="mt-6 bg-stone-50 border-2 border-slate-800 rounded-xl p-6">
+          <!-- JS ile doldurulur -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- BÖLÜM 4: MEKSİKA'NIN "NEKRO-AKLAMA" (KİMLİK HIRSIZLIĞI) DÜZENİ      -->
+    <!-- =================================================================== -->
+    <section id="sec-necro" class="hidden space-y-6">
+      <div class="bg-white rounded-xl border border-stone-200 p-6 shadow-sm space-y-5">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-red-800 bg-red-50 border border-red-200 px-2.5 py-1 rounded-md">
+            Modül 3 &bull; Adli Tıp Çöküşü ve Kayıpların Kimlik Gaspı
+          </span>
+          <h2 class="text-2xl font-bold text-slate-900 mt-2">
+            Meksika&rsquo;nın &ldquo;Nekro-Aklama&rdquo; Mekanizması: Zorla Kaybedilenlerin ve Kimliği Belirsiz Ölülerin Kurumsal Kimlik Gaspı
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 mt-2 leading-relaxed">
+            Meksika&rsquo;nın kurumsal kimlik hırsızlığına dayalı kara para aklama düzeni derin bir demografik ve adli boşluk üzerinde yükselmektedir. Ulusal Arama Komisyonu (CNB / RNPDNO) resmi kayıtları 2022&rsquo;de 100.000 kayıp kişiyi aşmış ve 2026 sonu itibarıyla yaklaşık <strong>134.000 bulunamayan kişiye</strong> ulaşmıştır (<em>Expansión Política</em>&rsquo;ya konuşan arama kolektifleri günlük kayıpların ~25&rsquo;ten 2025 sonunda ~45&rsquo;e çıktığını tahmin etmektedir). BM Zorla Kaybetmeler Komitesi (CED), Nisan 2022 ziyaret raporunun (<code>CED/C/R.9</code>) ardından yaygın veya sistematik kaybetme bulguları nedeniyle 2025&rsquo;te <strong>Madde 34</strong> sürecini (<code>CED/C/MEX/A.34/RI/1</code>) başlatarak Meksika&rsquo;da zorla kaybetmenin <em>&ldquo;kusursuz suçun paradigması&rdquo;</em> olarak işlediği uyarısında bulunmuştur.
+          </p>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+            Eş zamanlı olarak <em>Quinto Elemento Lab</em> (<em>Crisis Forense</em> ve <em>El sexenio de la crisis forense</em>) verileri, eyalet adli tıp kurumlarında (SEMEFO) biriken kimliği belirsiz bedenlerin 2006&ndash;2019 dönemindeki <strong>38.891 kalıntıdan</strong> (en az 27.271&rsquo;i toplu mezarlarda, 5.446&rsquo;sı morg soğuk hava depolarında, 2.589&rsquo;u üniversitelerde, 954&rsquo;ü yakılmış, 999&rsquo;unun akıbeti belirsiz) Eylül 2024 itibarıyla <strong>72.172 kimliği belirsiz bedene</strong> sıçradığını ortaya koymuştur (INEGI yalnızca 2024&rsquo;te 7.174 kimliği belirsiz cenaze bildirmiştir). MEIF Mart 2024&rsquo;te kapanmış, 2019&rsquo;dan beri zorunlu olan Ulusal Adli Veri Bankası (BNDF) ise Mayıs 2026 itibarıyla hâlâ faaliyete geçmemiştir. Meksika idare hukukunda <strong>CURP (RENAPO)</strong>, <strong>INE</strong> seçmen kartı, <strong>RFC / e.firma (SAT)</strong> ve banka hesaplarının iptali resmi <strong>ölüm belgesi (<em>acta de defunción</em>)</strong> gerektirdiğinden, kimliği tespit edilmiş bir cenaze bulunmadıkça kurbanlar tüm KYC ve vergi portallarında hukuken hayatta ve aktif kalmaktadır.
+          </p>
+        </div>
+
+        <!-- 5 Aşamalı Etkileşimli Adli Süreç Haritası -->
+        <div>
+          <h3 class="text-sm font-bold uppercase tracking-wider text-slate-700 mb-3">
+            Adım Adım Adli Süreç Haritası (Kurumsal Zafiyeti ve Suç Mekanizmasını İncelemek İçin Aşamaya Tıklayın)
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+            <button onclick="selectNecroStep(0)" id="necro-btn-0" class="necro-step text-left p-3.5 rounded-xl border-2 border-red-800 bg-red-50 shadow-sm transition cursor-pointer">
+              <div class="text-xs font-bold text-red-800">01. ZORLA KAYBETME</div>
+              <div class="font-bold text-slate-900 text-xs sm:text-sm mt-1">Cenaze Yokluğu ve Kimliklerin Ele Geçirilmesi</div>
+            </button>
+            <button onclick="selectNecroStep(1)" id="necro-btn-1" class="necro-step text-left p-3.5 rounded-xl border-2 border-stone-200 bg-white hover:bg-stone-50 transition cursor-pointer">
+              <div class="text-xs font-bold text-slate-500">02. SİCİL AKTİFLİĞİ</div>
+              <div class="font-bold text-slate-900 text-xs sm:text-sm mt-1">RENAPO / INE / RFC Kayıtlarının Sürekliliği</div>
+            </button>
+            <button onclick="selectNecroStep(2)" id="necro-btn-2" class="necro-step text-left p-3.5 rounded-xl border-2 border-stone-200 bg-white hover:bg-stone-50 transition cursor-pointer">
+              <div class="text-xs font-bold text-slate-500">03. NOTER &amp; E.FIRMA</div>
+              <div class="font-bold text-slate-900 text-xs sm:text-sm mt-1">Boş Folyo ile Geriye Dönük Senet &amp; Dijital Mühür</div>
+            </button>
+            <button onclick="selectNecroStep(3)" id="necro-btn-3" class="necro-step text-left p-3.5 rounded-xl border-2 border-stone-200 bg-white hover:bg-stone-50 transition cursor-pointer">
+              <div class="text-xs font-bold text-slate-500">04. EFOS / FACTURERAS</div>
+              <div class="font-bold text-slate-900 text-xs sm:text-sm mt-1">Paravan Şirket Kuruluşu ve Sahte CFDI Faturaları</div>
+            </button>
+            <button onclick="selectNecroStep(4)" id="necro-btn-4" class="necro-step text-left p-3.5 rounded-xl border-2 border-stone-200 bg-white hover:bg-stone-50 transition cursor-pointer">
+              <div class="text-xs font-bold text-slate-500">05. ENTEGRASYON</div>
+              <div class="font-bold text-slate-900 text-xs sm:text-sm mt-1">Hesap Boşaltma, Mülk Gaspı ve Dış Havaleler</div>
+            </button>
+          </div>
+
+          <div id="necro-step-detail" class="mt-4 bg-stone-50 border border-stone-200 rounded-xl p-5">
+            <!-- JS ile doldurulur -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Ölçek Grafiği ve Doğrulanmış Gerçek Dünya Vaka Çalışmaları -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 bg-white rounded-xl border border-stone-200 p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Meksika&rsquo;nın Adli Boşluk ve Kimlik Hırsızlığı Ölçeği</h3>
+            <p class="text-xs text-slate-600 mt-1 mb-4">
+              RNPDNO, Quinto Elemento Lab (<em>Crisis Forense</em>), eyalet savcılıkları kimlik gaspı şikayetleri ve SAT paravan şirket verileri (2006&ndash;2026, logaritmik ölçek).
+            </p>
+          </div>
+          <div class="relative w-full max-w-xl mx-auto h-72 md:h-80">
+            <canvas id="necroChart"></canvas>
+          </div>
+          <div class="mt-3 p-3.5 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-950 leading-relaxed">
+            <strong>Veri Tabanı Silosu Sınırı:</strong> SAT, EFOS paravan şirketlerinin vefat etmiş kişileri (<em>personas fallecidas</em>) ve çalıntı kimlikleri kaydettiğini resmi olarak doğrulamış olsa da, RNPDNO&rsquo;daki <em>desaparecidos</em> listesi ile Madde 69-B EFOS ortaklarını doğrudan eşleştiren resmi bir SAT/UIF toplu istatistiği kopuk veri tabanları nedeniyle <code class="font-mono bg-amber-100 px-1 py-0.5 rounded-md">[KAMUYA AÇIK KAYITLARDA DOĞRULANMAMIŞTIR]</code>.
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-white rounded-xl border border-stone-200 p-6 shadow-sm space-y-4">
+          <h3 class="text-lg font-bold text-slate-900">Belgelenmiş Vaka İncelemeleri: SAT, UIF, Savcılık ve Araştırmacı Gazetecilik Bulguları</h3>
+          <div class="space-y-3 text-xs max-h-[430px] overflow-y-auto pr-1">
+            <div class="p-4 rounded-xl bg-stone-50 border border-stone-200">
+              <div class="flex flex-wrap justify-between font-bold text-slate-900 gap-2">
+                <span>1. SAT Bulguları: 70.000&ndash;600.000+ Paravan Şirket ve Vefat Etmiş Ortaklar</span>
+                <span class="text-red-800">2017&ndash;2025</span>
+              </div>
+              <p class="text-slate-600 mt-1.5 leading-relaxed">
+                Mayıs 2017&rsquo;de SAT, kimlik hırsızlığı yoluyla kurulan ve <strong>900 milyar MXN</strong> fatura kesen <strong>70.000 paravan şirket</strong> tespit etmiştir. Kasım 2018&rsquo;de ise 30 milyar MXN gelir vergisi kaçıran <strong>600.000&rsquo;den fazla sahte kuruluşluk</strong> ağların açıkça <strong>ölü kişileri (<em>personas fallecidas / muertos</em>) şirket ortağı, hissedar ve çalışan olarak kaydettiğini</strong> ve tek bir işçiyi aynı anda 27 şirketin bordrosunda gösterdiğini açıklamıştır. Eski SAT Başkanı Raquel Buenrostro bu nedenle 18 yaş zorunlu RFC kaydını savunmuş; Ekim 2025&rsquo;teki 24 günlük hızlı dijital mühür askıya alma reformunda SAT, <em>factureras</em> şebekelerinin yaşlıları, kırılgan grupları ve vefat etmiş kişileri kullanmaya devam ettiğini teyit etmiştir.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-stone-50 border border-stone-200">
+              <div class="flex flex-wrap justify-between font-bold text-slate-900 gap-2">
+                <span>2. 29 No&rsquo;lu Noterlik Boş Folyo Yöntemi ve Gayrimenkul Gaspı (Despojo)</span>
+                <span class="text-red-800">FGJEM / 2026</span>
+              </div>
+              <p class="text-slate-600 mt-1.5 leading-relaxed">
+                2026 ilk yarısında ülke genelinde mülk gaspı (<em>despojo</em>) 15.000 mağduru aşmış (Estado de México: 2.449 mağdur, yıllık &gt;7.000 şikayet, 33.000 aktif dosya; CDMX: 2.039 mağdur), mağdurların yalnızca %2&rsquo;si evini geri alabilmiştir. FGJEM&rsquo;in Nezahualcóyotl&rsquo;daki <strong>29 No&rsquo;lu Noterlik</strong> (José Antonio Reyes Duarte) soruşturması tam mekanizmayı ortaya çıkarmıştır: fiziki protokol defterlerinde folyolar ve tarihler arasında kasıtlı boşluklar bırakılarak gasp edilen kimliklerle geriye dönük sahte satış senetleri ve şirket ana sözleşmeleri eklenmiştir. Veracruz Xalapa&rsquo;da benzer noter-hukuk bürosu şebekeleri en az 100 aileyi mülksüzleştirmiştir.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-stone-50 border border-stone-200">
+              <div class="flex flex-wrap justify-between font-bold text-slate-900 gap-2">
+                <span>3. Kaybolma Sonrası Doğrudan Banka Hesabı Boşaltma Vakaları (Jalisco &amp; CDMX)</span>
+                <span class="text-red-800">Haziran&ndash;Ağustos 2026</span>
+              </div>
+              <p class="text-slate-600 mt-1.5 leading-relaxed">
+                30 Temmuz 2026&rsquo;da Zapopan, Jalisco&rsquo;da kaybolan 46 yaşındaki emlak girişimcisi <strong>Ricardo Casas Talavera</strong>&rsquo;nın banka hesapları hiçbir fidye talebi olmaksızın tamamen boşaltılmıştır. Benzer şekilde Haziran 2026&rsquo;da Mexico City&rsquo;de kaybolan Chicago sakinleri <strong>Zafar ve Jafett</strong>&rsquo;in (arama çalışmalarında La Marquesa&rsquo;da dört ceset bulunmuştur) kaybolmalarının ardından banka hesaplarında anormal hareketler tespit edilmiş; Querétaro&rsquo;da seçmen kartları gizli mezarlarda (<em>fosas</em>) bulunan kayıp bir ailenin yakınları da kayıp sonrası banka kayıtlarındaki savcılık karartmasını raporlamıştır.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-stone-50 border border-stone-200">
+              <div class="flex flex-wrap justify-between font-bold text-slate-900 gap-2">
+                <span>4. UIF, OFAC ve HSI New York: Sinaloa ve CJNG Paravan Şirket Ağları</span>
+                <span class="text-red-800">2019&ndash;Aralık 2026</span>
+              </div>
+              <p class="text-slate-600 mt-1.5 leading-relaxed">
+                <em>Reforma</em>, yaşlıların çalıntı kimlikleriyle kurulan en az 45 paravan şirketin uyuşturucu parası akladığını belgelemiştir. UIF Kasım 2019&rsquo;da (~1.000M MXN) ve Kasım 2025&rsquo;te (Sinaloa Karteli bağlantılı 31 şirket) hesapları bloke etmiştir. <strong>Haziran 2026&rsquo;da</strong> UIF ve OFAC, sahte faturalarla (<em>facturas falsas</em>) kaçak akaryakıtı meşrulaştıran 20 CJNG <em>huachicol</em> unsurunu (<em>Centro Cambiario La Peseta, OJ Living Trust, RK Real King, Soma Transporte y Servicios, Jomadi</em> ve İngiltere merkezli <em>Cucumber Sweet Waves Ltd</em>; toplam <strong>7 milyar $</strong> tutarındaki 160+ FinCEN SAR bildirimine bağlı) yaptırım listesine almıştır. <strong>Aralık 2026&rsquo;da</strong> ise HSI New York ve DOJ, Sinaloa/CJNG finans operatörü Zhang (&ldquo;Brother Wang&rdquo;) dosyasında en az <strong>77 milyon $</strong> aklayan <strong>100&rsquo;den fazla <em>empresa fantasma</em></strong> tespit etmiştir.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-stone-50 border border-stone-200">
+              <div class="flex flex-wrap justify-between font-bold text-slate-900 gap-2">
+                <span>5. Kamu İhalelerinde EFOS Ağları: Fantasmas del Erario, Duarte ve Segalmex</span>
+                <span class="text-red-800">2016&ndash;Aralık 2026</span>
+              </div>
+              <p class="text-slate-600 mt-1.5 leading-relaxed">
+                <em>Quinto Elemento Lab</em> ve UNAM OCI (<em>Fantasmas del Erario</em>, Nisan&ndash;Mayıs 2025), dört federal hükümet döneminde (2002&ndash;2022) kesinleşmiş EFOS şirketlerine <strong>11.492 milyon MXN</strong> kamu ihalesi verildiğini ve varlıksız paravanlarda <strong>7.239 milyon MXN</strong> verginin tahsil edilemediğini kanıtlamıştır. <em>Animal Político</em> ve <em>MCCI</em> araştırmaları ise Veracruz Valisi Javier Duarte ağında (~7.000 eyalet kaybı ortamında) <em>prestanombres</em> üzerinden <strong>3.617 milyon MXN</strong>, <em>La Estafa Maestra</em>&rsquo;da 128 paravan şirkette <strong>7.670 milyon MXN</strong>, <strong>Segalmex</strong>&rsquo;te <strong>&gt;11.000 milyon MXN</strong> ve <em>Alimentación para el Bienestar</em>&rsquo;da çalıntı çalışan kimlikleriyle (habersiz bir çağrı merkezi çalışanı dahil) <strong>2.000 milyon MXN</strong> kamu kaynağının hortumlandığını ortaya çıkarmıştır.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- BÖLÜM 5: ERKEN UYARI SİSTEMLERİ (EWS) MATRİSİ VE DOĞRULANMIŞ KAYNAKÇA -->
+    <!-- =================================================================== -->
+    <section id="sec-ews" class="hidden space-y-6">
+      <div class="bg-white rounded-xl border border-stone-200 p-6 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div>
+            <span class="inline-block text-xs font-bold uppercase tracking-wider text-slate-800 bg-stone-200 px-2.5 py-1 rounded-md">
+              Modül 4 &amp; 5 &bull; Kantitatif Özellik Mühendisliği ve Doğrulanmış Kaynakça
+            </span>
+            <h2 class="text-2xl font-bold text-slate-900 mt-2">
+              Erken Uyarı Sistemleri (EWS) İçin Kantitatif Anomali Matrisi ve Birincil Dosya İndeksi
+            </h2>
+            <p class="text-sm text-slate-600 mt-1 max-w-3xl">
+              Finansal denetçiler, merkez bankaları ve mali istihbarat birimleri (FIU) için tarihsel vaka bulgularından türetilen 7 kantitatif makro-bankacılık ve mali-demografik erken uyarı değişkeni. Çok değişkenli modellerde (ör. SAT CFDI fatura ağları ile UIF banka transfer ağlarını birleştiren Isolation Forest veya Çizge Sinir Ağları [GNN]) <strong>Özellik 6</strong> ve <strong>Özellik 7</strong>&rsquo;nin birlikte kullanılması, SAT&rsquo;ın 24 günlük dijital mühür askıya alma penceresi içinde proaktif biyometrik canlılık doğrulaması ve RENAPO PUI çapraz kontrolü tetiklenmesini sağlar.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="filterEWS('all')" id="ews-btn-all" class="ews-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white cursor-pointer">Tüm Değişkenler (7)</button>
+            <button onclick="filterEWS('macro')" id="ews-btn-macro" class="ews-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-100 text-slate-700 hover:bg-stone-200 cursor-pointer">Makro &amp; Banknot</button>
+            <button onclick="filterEWS('banking')" id="ews-btn-banking" class="ews-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-100 text-slate-700 hover:bg-stone-200 cursor-pointer">Şube &amp; Uyum</button>
+            <button onclick="filterEWS('fiscal')" id="ews-btn-fiscal" class="ews-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-100 text-slate-700 hover:bg-stone-200 cursor-pointer">Mali &amp; Adli Sicil</button>
+          </div>
+        </div>
+
+        <!-- Etkileşimli Denetim Anomali Stres Simülatörü -->
+        <div class="mt-6 bg-stone-50 border border-stone-200 rounded-xl p-5">
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-sm font-bold uppercase tracking-wider text-slate-900">
+                Etkileşimli Denetim Anomali Stres Simülatörü
+              </h3>
+              <p class="text-xs text-slate-600">
+                Çoklu sinyal anomalilerinin denetleyici erken uyarı eşiklerini nasıl tetiklediğini test etmek için aşağıdaki kaydırıcıları ayarlayın.
+              </p>
+            </div>
+            <div id="sim-badge" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300">
+              BİLEŞİK RİSK SKORU: 68 / 100 &mdash; YÜKSEK İZLEME
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            <div class="bg-white p-3.5 rounded-xl border border-stone-200">
+              <div class="flex justify-between font-bold text-slate-800 mb-1">
+                <span>Bölgesel Fiziki USD Fazlası (Z-Skoru)</span>
+                <span id="val-usd" class="text-red-800">2.8 &sigma;</span>
+              </div>
+              <input type="range" id="slider-usd" min="0" max="5" step="0.1" value="2.8" oninput="updateSimulator()" class="w-full accent-red-800 cursor-pointer">
+              <div class="text-[11px] text-slate-500 mt-1">Model tetikleme eşiği: Ticaret/turizm bazının &ge; 2.5 &sigma; üzeri</div>
+            </div>
+            <div class="bg-white p-3.5 rounded-xl border border-stone-200">
+              <div class="flex justify-between font-bold text-slate-800 mb-1">
+                <span>İncelenmeyen AML Uyarı Birikimi Artışı</span>
+                <span id="val-alert" class="text-red-800">+%35 Yıllık</span>
+              </div>
+              <input type="range" id="slider-alert" min="0" max="100" step="5" value="35" oninput="updateSimulator()" class="w-full accent-red-800 cursor-pointer">
+              <div class="text-[11px] text-slate-500 mt-1">Model tetikleme eşiği: &ge; %30 yıllık uyarı birikimi büyümesi</div>
+            </div>
+            <div class="bg-white p-3.5 rounded-xl border border-stone-200">
+              <div class="flex justify-between font-bold text-slate-800 mb-1">
+                <span>Noter Senet Tarihi &ndash; Dijital Tescil Farkı</span>
+                <span id="val-notary" class="text-red-800">75 Gün</span>
+              </div>
+              <input type="range" id="slider-notary" min="0" max="180" step="5" value="75" oninput="updateSimulator()" class="w-full accent-red-800 cursor-pointer">
+              <div class="text-[11px] text-slate-500 mt-1">Model tetikleme eşiği: &gt; 60 gün geriye dönük tescil gecikmesi</div>
+            </div>
+          </div>
+          <p id="sim-interpretation" class="text-xs text-slate-700 mt-3 bg-white p-3.5 rounded-xl border border-stone-200 leading-relaxed">
+            <!-- JS ile doldurulur -->
+          </p>
+        </div>
+
+        <!-- 7 EWS Değişken Kartı -->
+        <div id="ews-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
+          <!-- JS ile doldurulur -->
+        </div>
+      </div>
+
+      <!-- Doğrulanmış Kaynakça ve Birincil Dosya İndeksi -->
+      <div class="bg-white rounded-xl border border-stone-200 p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">5. Doğrulanmış Kaynakça ve Birincil Dosya İndeksi</h3>
+            <p class="text-xs text-slate-600">Resmi hükümet/mahkeme/düzenleyici kurum dosyaları ile birinci sınıf araştırmacı gazetecilik ve sivil toplum raporlarında arama yapın.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input type="text" id="bib-search" onkeyup="renderBibliography()" placeholder="Dosya, kurum, yayın ara..." class="px-3 py-1.5 text-xs border border-stone-300 rounded-lg bg-stone-50 focus:outline-none focus:border-slate-800 w-52">
+            <select id="bib-cat" onchange="renderBibliography()" class="px-2.5 py-1.5 text-xs border border-stone-300 rounded-lg bg-stone-50 focus:outline-none focus:border-slate-800">
+              <option value="all">Tüm Kategoriler</option>
+              <option value="official">Resmi Hukuki &amp; Düzenleyici Kayıtlar</option>
+              <option value="journalism">Araştırmacı Gazetecilik &amp; STK Raporları</option>
+            </select>
+          </div>
+        </div>
+        <div id="bib-list" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <!-- JS ile doldurulur -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Alt Bilgi -->
+  <footer class="border-t border-stone-200 bg-white mt-12 py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <div>
+        Adli Finans ve Ulusötesi Organize Suç Araştırması &bull; Çok Yargı Alanlı OSINT Sentezi (2008&ndash;2026)
+      </div>
+      <div>
+        Katı Doğrulama Standardı: Doğrulanamayan kayıtlar açıkça <code class="font-mono text-slate-700">[KAMUYA AÇIK KAYITLARDA DOĞRULANMAMIŞTIR]</code> olarak işaretlenmiştir.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Uygulama Mantığı, Veri Kümesi ve Grafik Başlatıcıları -->
+  <script>
+    // Görünüm durumu: sekmeli mod veya tam rapor okuma modu
+    let isFullReportMode = false;
+
+    // 1. Yönetici Özeti - 5 Temel Yapısal Çıkarım Veri Seti
+    const takeawaysData = [
+      {
+        code: "ÇIKARIM 01 // MAKRO-LİKİDİTE EMİLİMİ",
+        title: "Sistemik Kredi Donmaları Sırasında Konjonktür Karşıtı Yasa Dışı Dolar Arzı",
+        summary: "Uyuşturucu kaçakçılığı, makroekonomik kredi daralmalarından bağımsız olarak kesintisiz fiziki ABD doları nakit fazlası üretir. 2007–2009 likidite sıkışıklığı sırasında küresel bankalar, Meksika'dan yapılan toptan 'Banknotes' alımları ve zırhlı araç sevkiyatları yoluyla milyarlarca fiziki narko-doları emmiş; teminatsız bankalararası kredi piyasaları donmuşken yasa dışı fiziki parayı misli (fungible) kaydi muhabir bakiyelerine dönüştürmüştür.",
+        evidence: "HSBC Bank USA, Temmuz 2006–Aralık 2008 arasında HSBC Meksika'dan 9,4 milyar doların üzerinde fiziki USD satın almış (yalnızca 2008 yılında 4,1 milyar doların üzerine çıkarak zirve yapmıştır); Wachovia ise Meksika döviz büroları (CDC) üzerinden ~373,6 milyar $ havale ve 4,73 milyar $ fiziki nakit işlemiştir.",
+        caveat: "Eski UNODC Başkanı Antonio Maria Costa'nın Aralık 2009'da yıllık ~352 milyar $ suç gelirinden sağlanan fonların belirli bankalararası kredileri finanse ettiği yönündeki iddiasının dayanağı olan spesifik banka listesi [KAMUYA AÇIK KAYITLARDA DOĞRULANMAMIŞTIR]."
+      },
+      {
+        code: "ÇIKARIM 02 // DÜZENLEYİCİ ARBİTRAJ VE TEKERRÜR",
+        title: "Muhabir Bankacılık Sınırlarında Yapısal Düzenleyici Arbitraj ve Uyum Tekerrürü",
+        summary: "Wachovia (2010) ve HSBC'den (2012) Banamex USA (2015–2017), Rabobank (2018), Standard Chartered (2012–2019) ve TD Bank'a (2024) uzanan emsal BSA/AML yaptırımları kalıcı bir teşvik asimetrisini ortaya koymaktadır: ticari birimler yüksek riskli Meksika koridorlarına 'standart risk' derecesi vererek, otomatik uyarıları incelemeden bırakarak veya sınır şubelerindeki 10.000$ altı yapılandırılmış yatırımları normal sayarak anlık kâr ve milyarlarca dolarlık likidite elde etmiştir.",
+        evidence: "Banamex USA >92M$ net MSB kârı elde ederken >18.000 uyarıyı (>142M$ havale) incelemeden bırakmış; Rabobank Calexico ve Tecate sınır şubelerinde 10.000$ altı nakit kabulünü kurumsallaştırmış; HSBC ve Standard Chartered aktif DPA gözetimi altında dahi uyum ihlallerini tekrarlamıştır.",
+        caveat: "TD Bank'ın Ekim 2024'teki tarihi kara para aklama komplosu suç kabulüne (3,09 milyar $ ceza + ABD bireysel varlık tavanı) kadar DPA'lar kurumsal suç kabulü, üst düzey yönetici mahkûmiyeti veya bilanço büyüme tavanı içermemiştir."
+      },
+      {
+        code: "ÇIKARIM 03 // KURUMSAL FATURA KATMANLAŞTIRMASI",
+        title: "Fiziki Nakit Yerleştirmeden Kurumsal Dijital Fatura Katmanlaştırmasına (EFOS) Göç",
+        summary: "ABD ve Meksika'daki denetimlerin döviz büroları ve ticari banka gişelerindeki doğrudan fiziki USD yatırımlarını kısıtlamasıyla birlikte, kartel finans operatörleri sahte dijital vergi makbuzları (CFDI) düzenleyen paravan şirketler (empresas fantasma / factureras / EFOS) üzerinden kurumsal katmanlaştırmayı genişletmiştir.",
+        evidence: "2025–2026 sonuna kadar yürütülen ortak UIF, OFAC ve HSI New York operasyonları, Sinaloa Karteli ve CJNG'nin uyuşturucu gelirlerini ve sınır ötesi kaçak akaryakıtı (huachicol) aklamak için 100'ü aşkın paravan şirketten oluşan ağlar kullandığını (>77M$ HSI NY dosyası; 7 milyar $ tutarında 160+ FinCEN SAR bildirimine bağlı CJNG huachicol ağı) belgelemiştir.",
+        caveat: "Kartel bağlantılı facturera ağları, dört federal hükümet döneminde 11.492 milyon MXN federal ihale alan kamu alımı yolsuzluk ağlarıyla operasyonel olarak kesişmektedir."
+      },
+      {
+        code: "ÇIKARIM 04 // ADLİ TIP ÇÖKÜŞÜ VE KİMLİK GASPİ",
+        title: "Bir Kimlik Hırsızlığı Motoru Olarak Meksika'nın Adli Tıp Çöküşü ('Nekro-Aklama')",
+        summary: "Meksika'da adli tıp korumasında biriken 72.172 kimliği belirsiz beden (2006–2024) ve ~134.000 bulunamayan kişi, iptal edilmemiş devasa bir hukuki kimlik havuzu yaratmaktadır. Resmi ölüm belgesi (acta de defunción) veya mahkeme onaylı Declaración Especial de Ausencia olmadıkça kurbanların CURP, INE ve SAT e.firma kimlikleri operasyonel olarak geçerli kalmaktadır.",
+        evidence: "SAT, >600.000 paravan kuruluşun çalıntı kimlikleri ve vefat etmiş kişileri (personas fallecidas) ortak/çalışan olarak kaydettiğini doğrulamış; FGJEM 29 No'lu Noterlikte geriye dönük senetler için protokol defterlerinde boşluk bırakıldığını saptamış; Jalisco ve CDMX'te (2026) kaybolma sonrası banka hesaplarının boşaltıldığı belgelenmiştir.",
+        caveat: "Kopuk kurumsal veri tabanları nedeniyle RNPDNO'da kayıtlı kayıpların (desaparecidos) tam olarak kaçının Madde 69-B EFOS hissedarı olarak göründüğünü ölçen resmi bir SAT veya UIF toplu çapraz eşleştirmesi [KAMUYA AÇIK KAYITLARDA DOĞRULANMAMIŞTIR]."
+      },
+      {
+        code: "ÇIKARIM 05 // KANTİTATİF ERKEN UYARI SİNYALLERİ",
+        title: "Makro, Bankacılık ve Mali-Demografik Telemetride Kantitatif Gözlemlenebilirlik",
+        summary: "Aklayıcıların ve içerideki işbirlikçilerin kasıtlı gizleme çabalarına rağmen, sınır ötesi narko-likidite enjeksiyonları ve kimlik hırsızlığına dayalı şirketleşmeler resmi veri setlerinde ölçülebilir istatistiksel ayak izleri bırakır.",
+        evidence: "Bölgesel fiziki USD banknot geri dönüşü ile resmi ticaret/turizm gelirleri arasındaki sapmalar, sınır şubelerinde 10.000$ altı nakit yığılması, bastırılmış uyarı/SAR dönüşüm oranları ve yerel kayıp/kimliği belirsiz ceset oranlarına kıyasla sıfır bordrolu yeni şirket kuruluş sıçramaları yüksek sinyalli erken uyarı girdileri sunar.",
+        caveat: "SAT CFDI fatura çizgelerinin RENAPO Plataforma Única de Identidad (PUI) ve IMSS kayıtlarıyla birleştirilmesi, SAT'ın 24 günlük dijital mühür askıya alma penceresi içinde müdahale imkânı tanır."
+      }
+    ];
+
+    // 2. Modül 1 - 4 Aşamalı Dönüşüm Hattı Veri Seti
+    const plumbingStages = [
+      {
+        step: "AŞAMA 01 // YERLEŞTİRME ENGELİNİ AŞMA",
+        title: "ABD–Meksika Sınırı Boyunca Güney Yönlü Fiziki Nakit Kaçakçılığı",
+        mechanics: "ABD şehirlerindeki perakende uyuşturucu satışı devasa hacimde düşük küpürlü fiziki ABD doları üretmiştir. ABD içinde 10.000 doları aşan nakit işlemleri zorunlu Nakit İşlem Raporu (CTR) ve Şüpheli İşlem Bildirimi (SAR) tetiklediğinden, kuryeler toplu ABD banknot sevkiyatlarını birleştirerek kara yoluyla güneye, yerleştirme kontrollerinin çok daha zayıf olduğu Meksika'ya kaçırmıştır.",
+        metrics: "FinCEN, Meksika finans kuruluşlarından ABD'ye geri dönen fiziki dolar sevkiyatlarındaki milyarlarca dolarlık sıçramayı gözlemledikten sonra Nisan 2006'da Meksika'ya Fiziki Nakit Kaçakçılığı Uyarısı yayımlamıştır.",
+        controlsBypassed: "ABD yurt içi perakende CTR (10.000$ eşiği) ve coğrafi hedefleme kontrolleri."
+      },
+      {
+        step: "AŞAMA 02 // MEKSİKA ARACILIĞI",
+        title: "Meksika Döviz Büroları (Casas de Cambio) ve HSBC Meksika (HBMX) Vezne Pencereleri",
+        mechanics: "Meksika sınırları içinde fiziki dolarlar düzenlenmiş kurumlara iki ana kanaldan girmiştir: (1) Casa de Cambio Puebla gibi lisanslı banka dışı döviz büroları (CDC'ler) toplu nakit doları kabul ederek pesoya çevirmiş veya üçüncü şahıslar adına uluslararası havale başlatmıştır; (2) HSBC'nin Bital'i satın alıp 2004 başında yeniden markaladığı HSBC Meksika (HBMX) şubeleri hem yurt içi USD hesaplarına hem de tüm fiziki bankacılığı Meksika şubelerinde yürütülen 35.000 Cayman Adaları USD hesabına nakit kabul etmiştir. Kartel elemanları, HBMX gişe pencerelerinin tam boyutlarına göre özel üretilmiş nakit kutularıyla günde yüz binlerce dolar yatırmıştır.",
+        metrics: "Wachovia'da hizmet verilen 22 Meksika CDC'si; HBMX'te temel KYC belgeleri olmadan ~205 milyon $ tutan 2.200 yüksek riskli Cayman Adaları USD hesabı.",
+        controlsBypassed: "Meksika bankası fiziki USD kaynak doğrulaması, gerçek faydalanıcı (KYC) tespiti ve Cayman kıyı ötesi (offshore) müşteri durum tespiti."
+      },
+      {
+        step: "AŞAMA 03 // FİZİKİ GERİ DÖNÜŞ VE ENSTRÜMAN KATMANLAŞTIRMASI",
+        title: "Zırhlı Araçlarla 'Bulk Cash' ve Toptan 'Banknotes' Fiziki Dolar İhracatı",
+        mechanics: "Meksika CDC'leri ve HBMX kasalarında yerel ticari talebi katbekat aşan fiziki dolar biriktiğinden, fazla banknotlar zırhlı araçlar ve kuryelerle ABD muhabir bankalarına ihraç edilmiştir. Wachovia 22 Meksika CDC'si için özel 'bulk cash' hizmeti yürüterek fiziki banknotları teslim aldığında CDC'lerin ABD muhabir hesaplarına kaydi bakiye alacak kaydetmiştir. Eş zamanlı olarak HSBC Bank USA'in (HBUS) New York merkezli 'Banknotes' toptan masası Meksika'dan yıllık ~7 milyar $ (yarısına yakını HBMX'ten) fiziki dolar satın almıştır.",
+        metrics: "Wachovia'da Mayıs 2004–Mayıs 2007 arasında izlenmeyen 4.728.626.300$ CDC fiziki nakdi (~14 milyar $ toplam yüksek riskli muhabir nakdi içinde) + >40 milyar $ izlenmeyen Uzaktan Mevduat Yakalama (RDC) + 13 CDC'den >20 milyon $ ardışık seyahat çeki (%64'ü olağandışı damgalı/işaretli). HBUS'ta Temmuz 2006–Aralık 2008 arasında HBMX'ten >9,4 milyar $ fiziki USD alımı (2008'de >4,1 milyar $; Sinaloa eyaleti şubelerinden >1,1 milyar $).",
+        controlsBypassed: "Otomatik BSA işlem izleme eşikleri (HBMX 'standart risk' akışlarında tamamen devre dışı; Wachovia fiziki nakit hattında yazılı politika yok)."
+      },
+      {
+        step: "AŞAMA 04 // KAYDİ LİKİDİTE VE BMPE TAKASI",
+        title: "Misli (Fungible) Muhabir Rezervleri, Küresel Havaleler ve Karaborsa Peso Borsası (BMPE)",
+        mechanics: "Wachovia veya HBUS'taki ABD muhabir hesaplarına alacak kaydedilen narko-dolarlar, ABD banka bilançolarında elektronik kaydi rezervlere dönüşerek küresel giden havaleleri finanse etmiştir. Fonların önemli bölümü Karaborsa Peso Borsası (BMPE) ticaret şemalarını kapatmış (HBMX'e yatırılan uyuşturucu dolarlarının peso simsarlarına satılıp HBUS üzerinden ABD'li ticari tedarikçilere havale edilmesi) veya doğrudan kartellere uyuşturucu uçağı tedarik eden ABD havacılık şirketlerine gönderilmiştir.",
+        metrics: "Wachovia'da ~373,6 milyar $ yetersiz izlenen CDC havalesi (>20.000 kg kokain yakalanan uçakların alımına giden havaleler dahil); HBUS'ta >670 milyar $ izlenmeyen HBMX havalesi.",
+        controlsBypassed: "Muhabir havale gönderici taraması, ardışık parasal araç tespiti ve OFAC SWIFT başlık bütünlüğü."
+      }
+    ];
+
+    // 3. Modül 2 - 6 Emsal Banka Yaptırımı Veri Seti
+    const bankDossiers = [
+      {
+        id: "wachovia",
+        name: "Wachovia Bank, N.A.",
+        parent: "Wells Fargo & Co. iştiraki (2008 birleşmesi sonrası)",
+        year: "2010 (16–17 Mart)",
+        type: "dpa",
+        agencies: "DOJ (S.D. Fla. DPA), FinCEN, OCC, DEA, IRS-CID, USPIS",
+        illicitVolume: "~378,4 Milyar $ izlenmeyen/yetersiz izlenen Meksika CDC akışı (~373,63 milyar $ havale + 4,73 milyar $ fiziki nakit) + >20M$ ardışık seyahat çeki; geriye dönük incelemede 8,33 Milyar $ SAR; >20.000 kg el konulan kokain uçaklarına bağlı havaleler.",
+        penaltyNum: 160.0,
+        penaltyText: "160,0 Milyon $ (110M$ FinCEN CMP mahsuplaşmalı DOJ müsaderesi + 50M$ OCC idari para cezası)",
+        cartels: "Meksikalı Uyuşturucu Kartelleri (Casa de Cambio Puebla araştırmacı basında Sinaloa Karteli ile ilişkilendirilmiştir)",
+        mechanism: "22 Meksika CDC'si üzerinden muhabir havaleler, zırhlı araçla fiziki nakit geri dönüşü (toplam ~14 milyar $ yüksek riskli nakit), >40 milyar $ izlenmeyen Uzaktan Mevduat Yakalama (RDC), >20M$ ardışık seyahat çeki (%64'ü anormal işaretli).",
+        forensicNote: "DOJ Maddi Vakıa Beyanı ~378,4 milyar dolarlık toplamı iki akışa ayırır: Mayıs 2004–Mayıs 2007 arasında işlenen ~373,63 milyar $ yetersiz izlenen CDC havalesi ve 4.728.626.300$ izlenmeyen fiziki nakit. Geriye dönük incelemede (lookback) Wachovia 4.200+ havale SAR'ı (4,3 milyar $), 8 fiziki nakit SAR'ı (4.011.256.648$) ve 18 seyahat çeki SAR'ı (23.155.000$) bildirmiştir. Tek bir uçakta ~2.000 kg dahil toplam >20.000 kg kokain yakalanan uçakların alımı Wachovia CDC havalelerine izlenmiştir. 8 milyon sayfayı aşkın belgeye ve muhbir Woods'un uyarılarına rağmen hiçbir bireysel bankacı hakkında ceza davası açılmamıştır.",
+        citation: "United States v. Wachovia Bank, N.A. DPA & Factual Statement (S.D. Fla., 16 Mart 2010); OCC Consent Order AA-EC-10-17; FinCEN CMP (17 Mart 2010)."
+      },
+      {
+        id: "hsbc",
+        name: "HSBC Holdings plc & HSBC Bank USA, N.A.",
+        parent: "HSBC Grubu",
+        year: "2012 (17 Tem PSI; 11 Ara DPA)",
+        type: "dpa",
+        agencies: "ABD Senatosu PSI, DOJ (E.D.N.Y. DPA), OCC, FinCEN (BSA ve OFAC ihlalleri)",
+        illicitVolume: "≥881 Milyon $ doğrudan aklanan kartel geliri; HBMX'ten >670 Milyar $ izlenmeyen havale ve >9,4 Milyar $ fiziki USD (2008'de >4,1 milyar $; Sinaloa'dan >1,1 milyar $); 35.000 Cayman USD hesabı (2.200 yüksek riskli hesapta ~205M$).",
+        penaltyNum: 1921.0,
+        penaltyText: "1,921 Milyar $ (1,256 milyar $ DOJ müsadere + 665M$ idari cezalar) + 5 yıllık bağımsız uyum denetçisi",
+        cartels: "Sinaloa Karteli ve Norte del Valle Karteli",
+        mechanism: "HBMX vezne pencerelerine özel tasarlanmış nakit kutuları, Meksika'ya 'standart/düşük risk' muafiyeti, NY Banknotes fiziki USD geri dönüşü, BMPE havaleleri, Cayman USD hesapları ve İran/Küba/Libya/Sudan/Burma işlemlerinde kasıtlı SWIFT mesaj kırpma (wire stripping).",
+        forensicNote: "Senatör Carl Levin ve Tom Coburn liderliğindeki Senato PSI soruşturması, Meksika emniyetinin bir uyuşturucu baronunun HBMX'i 'para aklanacak yer' olarak tanımladığı telefon dinlemesini HBMX CEO'suna bildirdiğini ortaya koymuştur. Şirket içi e-postalar Meksika USD hesaplarının kapatılmasının 2,6 milyar $ gelir kaybı yaratacağı korkusunu belgelemiştir. Eylül 2020 ICIJ FinCEN Files araştırması, DPA gözetimi sürerken dahi HSBC'nin şüpheli paravan müşteriler için >900M$ ve WCM777 saadet zinciri için milyonlarca dolar transfer ettiğini göstermiştir.",
+        citation: "U.S. Senate PSI Report (17 Temmuz 2012); United States v. HSBC Bank USA, N.A. DPA, Case No. 1:12-cr-00763-ILG (E.D.N.Y., 11 Aralık 2012; onay 2 Temmuz 2013)."
+      },
+      {
+        id: "banamex",
+        name: "Citigroup Inc. (Banamex USA / BUSA)",
+        parent: "Citigroup Inc.",
+        year: "2015 (22 Tem) & 2017 (22 May)",
+        type: "dpa",
+        agencies: "FDIC, California DBO (2015 Ortak Karar); DOJ MLARS & USAO D. Mass. (2017 NPA)",
+        illicitVolume: "2007–2012 arasında >18.000 iç uyarı ile işaretlenen ancak incelenmeden bırakılan >142 Milyon $ şüpheli ABD–Meksika havale işlemi (>92M$ net MSB kârı).",
+        penaltyNum: 237.44,
+        penaltyText: "Toplam 237,44 Milyon $ (2015'te 140M$ idari ceza [40M$ CDBO dahil] + 2017'de 97,44M$ DOJ müsadere) + lisans iadesi/tasfiye",
+        cartels: "ABD–Meksika uyuşturucu havale koridorları (spesifik kartel isimleri [KAMUYA AÇIK KAYITLARDA DOĞRULANMAMIŞTIR])",
+        mechanism: "Yüksek riskli Para Hizmetleri Şirketleri (MSB) havalelerinde BSA inceleme personeli istihdam etmeme, >18.000 otomatik uyarıyı yüzeysel geçiştirme ve zorunlu SAR bildirimlerini yapmama.",
+        forensicNote: "Temmuz 2015'teki 140 milyon dolarlık idari ceza BUSA'nın toplam varlıklarının yaklaşık altıda birine denk gelmiş ve Citigroup aynı gün BUSA'nın tasfiyesini ve bankacılık lisansının iadesini açıklamıştır. Üç eski yönetici bankacılıktan men edilmiş (ikisine 90.000$ ve 70.000$ ceza), dördüncü bir yöneticiye 30.000$ bireysel para cezası kesilmiştir.",
+        citation: "FDIC/CDBO Joint Order to Pay CMP (22 Temmuz 2015); DOJ Banamex USA Non-Prosecution Agreement (22 Mayıs 2017)."
+      },
+      {
+        id: "rabobank",
+        name: "Rabobank, N.A.",
+        parent: "Coöperatieve Rabobank U.A.",
+        year: "2018 (7 Şubat Suç Kabulü)",
+        type: "plea",
+        agencies: "DOJ (S.D. Cal. Suç Kabulü), OCC",
+        illicitVolume: "Meksika kaynaklı 'yüz milyonlarca dolar' izi sürülemeyen fiziki nakit (368,7M$ müsadereyi aşan kesin brüt tutar [KAMUYA AÇIK KAYITLARDA DOĞRULANMAMIŞTIR]).",
+        penaltyNum: 369.2,
+        penaltyText: "369,20 Milyon $ (368.701.259$ DOJ müsadere + 500.000$ yasal üst sınır ceza) + 2 yıl denetimli serbestlik",
+        cartels: "Sınır ötesi Meksikalı DTO nakit kuryeleri (spesifik kartel isimleri [KAMUYA AÇIK KAYITLARDA DOĞRULANMAMIŞTIR])",
+        mechanism: "Calexico (Meksika sınırına iki blok) ve Tecate şubelerinde toplu nakit yerleştirme, 10.000$ altı yapılandırılmış (structuring) yatırımları şüpheli saymayan iç politika ve OCC denetimini engelleme ağır suçu.",
+        forensicNote: "Rabobank, sınır şubelerindeki mevduat artışını korumak amacıyla müşterilerin sınır geçiş evraklarından kaçınmak için 10.000$ altı yatırdığı beyanını yeterli sayan bir iç politika benimsemiş, devam eden şüpheli işlem bildirimlerini (SAR) bastırmış ve iç AML denetim raporlarını OCC müfettişlerinden gizleyerek denetimi engelleme komplosundan suçunu kabul etmiştir.",
+        citation: "United States v. Rabobank, N.A., No. 18-cr-0614 Plea Agreement (S.D. Cal., 7 Şubat 2018); OCC Consent Order AA-WE-2017-82."
+      },
+      {
+        id: "scb",
+        name: "Standard Chartered Bank (SCB)",
+        parent: "Standard Chartered PLC",
+        year: "2012 (Ağu/Ara), 2014 (Ağu), 2019 (9 Nis)",
+        type: "dpa",
+        agencies: "DOJ (DPA'lar), OFAC, NYDFS, Federal Reserve, Manhattan DA, UK FCA",
+        illicitVolume: "IEEPA yaptırımlarını ve muhabir AML kontrollerini ihlal eden yüz milyonlarca dolar değerinde binlerce yasa dışı işlem (2019 uzlaşması).",
+        penaltyNum: 2067.0,
+        penaltyText: "3 dalgada toplam ~2,067 Milyar $ (2012'de ~667M$; 2014'te 300M$ NYDFS; 2019'da ~1,1 milyar $)",
+        cartels: "Meksika karteli bağlantısı [KAMUYA AÇIK KAYITLARDA DOĞRULANMAMIŞTIR]; İran, Sudan, Suriye, Myanmar, Küba, Zimbabve yaptırımları ve BAE/Bahreyn/Uganda/Tanzanya muhabir hesapları",
+        mechanism: "Yaptırımlı devletler adına OFAC filtrelerini aşmak için kasıtlı SWIFT mesaj kırpma (wire stripping) ve 2012 DPA uzlaşmasından sonra da devam eden ağır muhabir KYC/AML zafiyetleri.",
+        forensicNote: "Muhabir bankacılık yönetişiminde yapısal DPA tekerrürünün (recidivism) en net örneğidir: 2012'de ~667M$ (340M$ NYDFS + 327M$ federal) ödeyen banka, AML gözetim sistemlerini düzeltmediği için Ağustos 2014'te 300M$ NYDFS cezası almış, 9 Nisan 2019'da ise yaptırım ve muhabir AML ihlallerinin 2012 sonrasında da sürdüğünün saptanmasıyla ~1,1 milyar $ (592,6M$ DOJ, 360M$ NYDFS, 102,2M£ FCA) ödemiştir.",
+        citation: "2012 DOJ DPA & NYDFS Order; 2014 NYDFS Order; 9 Nisan 2019 Amended DOJ DPA, OFAC Settlement, NYDFS Order & UK FCA Final Notice."
+      },
+      {
+        id: "tdbank",
+        name: "TD Bank, N.A. & TD Bank US Holding Co.",
+        parent: "Toronto-Dominion Bank",
+        year: "2024 (10 Ekim Suç Kabulü; 7 Kasım onay)",
+        type: "plea",
+        agencies: "DOJ (Suç Kabulleri), FinCEN, OCC, Federal Reserve",
+        illicitVolume: "2019–2023 arasında 3 suç ağı üzerinden aklanan >670 Milyon $ (DOJ kararında 671M$; çalışanların çıkardığı ATM kartlarıyla Kolombiya'ya aktarılan 39M$ dahil).",
+        penaltyNum: 3090.0,
+        penaltyText: "~3,09 Milyar $ net koordineli ödeme + zorunlu ABD bireysel bankacılık varlık tavanı (asset cap) + 5 yıl denetimli serbestlik",
+        cartels: "Küresel uyuşturucu kartelleri, Meksika/Çin fentanil ağları ve Kolombiyalı aklayıcılar (spesifik kartel isimleri [KAMUYA AÇIK KAYITLARDA DOĞRULANMAMIŞTIR])",
+        mechanism: "Kronik AML yatırım eksikliği, izlenmeyen işlem kanalları, biriken SAR dosyaları ve hediye kartları/değerli eşyalar karşılığında çalışan rüşvetiyle KYC kontrollerinin aşılması.",
+        forensicNote: "ABD tarihinde BSA programı ihlallerinden suçunu kabul eden en büyük banka ve kara para aklama komplosundan suçunu kabul eden ilk ABD bankasıdır. DOJ ~1,88 milyar $ (1,43 milyar $ ceza + 452,4M$ müsadere), FinCEN rekor 1,3 milyar $, Fed 123,5M$ ve OCC 450M$ ceza ile birlikte ABD bilanço büyümesini durduran emsalsiz bir ABD bireysel bankacılık varlık tavanı getirmiştir. Beş banka çalışanı rüşvet alarak Kolombiya'da 39M$ çekilen ATM kartları düzenlemiş; içerideki personelin de aralarında bulunduğu 24'ten fazla kişiye dava açılmıştır.",
+        citation: "United States v. TD Bank, N.A. & TDBUSH Plea Agreements (10 Ekim 2024); FinCEN Consent Order (10 Ekim 2024); OCC & Fed Orders."
+      }
+    ];
+
+    // 4. Modül 3 - 5 Aşamalı Meksika Kimlik Hırsızlığı ("Nekro-Aklama") Veri Seti
+    const necroSteps = [
+      {
+        code: "AŞAMA 01 // ZORLA KAYBETME VE KİMLİK BELGELERİNİN ELE GEÇİRİLMESİ",
+        title: "Kimliği Tespit Edilmiş Cenaze Yokluğu Resmi Ölüm Kaydını Engeller",
+        registryGap: "Meksika nüfus mevzuatı, kimliği tespit edilmiş bir cenaze olmadan resmi ölüm belgesi (acta de defunción) düzenlenmesini engeller. SEMEFO ve toplu mezarlarda 72.172 kimliği belirsiz beden (2006–2024) ve ~134.000 bulunamayan kişi mevcuttur.",
+        criminalAction: "Failler kurbanı kaçırırken fiziki INE seçmen kartına, cep telefonlarına, banka kartlarına ve kişisel verilerine el koyar (bazı vakalarda bu kimlikler sonradan gizli mezarların [fosas clandestinas] çevresinde bulunmuştur). Gizli mezarlardaki iskelet kalıntılarında parmak izi dokusu bulunmaması ve BNDF'nin Mayıs 2026 itibarıyla hâlâ çalışmaması kimliklendirmeyi tıkar.",
+        artifacts: "Ele geçirilen fiziki INE seçmen kartı, banka kartları, mobil cihazlar ve kişisel kimlik verileri."
+      },
+      {
+        code: "AŞAMA 02 // RENAPO / INE / RFC SİCİL AKTİFLİĞİ",
+        title: "Silo Halindeki Nüfus, Seçmen, Vergi ve Kredi Kayıtlarının Açık Kalması",
+        registryGap: "Ölüm belgesi veya tamamlanmış bir mahkeme kararı (Declaración Especial de Ausencia — kayıp bildiriminden sonra en az 3 ay bekleme süresi, savcılık soruşturma dosyası ve mahkeme ilanları gerektirir) olmadıkça sivil, seçmen ve vergi veri tabanları aktif kalır. IMDHD anketlerine göre kayıpların %59'u hanenin ana gelir kaynağı olduğundan ailelerin %77'si gelir kaybı ve %80'i borç artışıyla karşılaşmakta, adli koruma davası açamamaktadır.",
+        criminalAction: "Suç ağları kurbanın CURP (RENAPO), INE seçmen durumu, SAT RFC vergi kaydı ve kredi bürosu (Sociedad de Información Crediticia) dosyalarının otomatik KYC kontrollerinden geçtiğini doğrular. RENAPO'nun Plataforma Única de Identidad (PUI) sisteminde dahi göçmenler ve savcılık dosyası açılmamış kayıplar dışarıda kalmaktadır (El Clip & WIRED en Español, 2026).",
+        artifacts: "Sorgulamada geçerli CURP, aktif INE doğrulaması, aktif SAT RFC durumu (Ocak–Ekim 2026'da 17.592 kimlik gaspı suç duyurusu)."
+      },
+      {
+        code: "AŞAMA 03 // NOTER VE E.FIRMA KRİPTOGRAFİK ELE GEÇİRME",
+        title: "İşbirlikçi Noterlerde Boş Folyo Yöntemi ve SAT e.firma / Dijital Mühür Gaspı",
+        registryGap: "Archivos Generales de Notarías nezdindeki zayıf denetimler ve SAT e.firma kriptografik anahtarlarının yasa dışı temini veya gasp edilmesi (PRODECON tarafından defalarca raporlanan mali kimlik hırsızlığı vektörü).",
+        criminalAction: "İşbirlikçi noterler (ör. FGJEM'in ortaya çıkardığı Nezahualcóyotl 29 No'lu Noterlik vakası), fiziki protokol defterlerinde folyolar ve tarihler arasında kasıtlı boş alanlar bırakarak gasp edilen kimliklerle geriye dönük sahte satış senetleri veya şirket kuruluş sözleşmeleri ekler; mali şebekeler ise SAT e.firma ve fatura mührünü (sello digital) ele geçirir.",
+        artifacts: "Noter onaylı şirket ana sözleşmesi (acta constitutiva) veya gayrimenkul tapu senedi (escritura pública); aktif SAT e.firma ve dijital mühür."
+      },
+      {
+        code: "AŞAMA 04 // EMPRESA FANTASMA / EFOS VE SAHTE FATURALANDIRMA",
+        title: "Paravan Şirket Kuruluşu ve Simüle Edilmiş Dijital Vergi Faturası (CFDI) Kesimi",
+        registryGap: "SAT'ın Vergi Usul Kanunu Madde 69-B kapsamındaki simüle işlem denetimleri tarihsel olarak şirketler milyarlarca pesoluk sahte fatura kestikten sonra (ex-post) devreye girmiş ve birleşik kamuya açık gerçek faydalanıcı sicili bulunmamıştır.",
+        criminalAction: "Çalıntı, kırılgan veya vefat etmiş kişilere (personas fallecidas) ait kimlikler kağıt üzerinde ortak (prestanombres) veya çalışan olarak kaydedilir (tek bir işçinin aynı anda 27 şirkette görünmesi gibi). Kurulan EFOS paravan şirketleri; karteller, akaryakıt kaçakçıları (huachicol) ve yolsuz kamu görevlileri için sahte dijital faturalar (CFDI) üretir.",
+        artifacts: "Uyuşturucu nakdini, kaçak akaryakıtı veya kamu ihalesi zimmetini meşrulaştıran onaylı CFDI dijital vergi faturaları."
+      },
+      {
+        code: "AŞAMA 05 // BANKACILIK VE SINIR ÖTESİ FİNANSAL ENTEGRASYON",
+        title: "Hesapların Boşaltılması, Mülk Gaspı (Despojo) ve Uluslararası Havaleler",
+        registryGap: "Ticari banka müşteri kabulü (KYC); noter onaylı şirket sözleşmelerine, aktif INE/CURP sorgusuna ve geçerli SAT vergi durum belgesine (constancia de situación fiscal) dayanır.",
+        criminalAction: "Operatörler ya kayıp kurbanın mevcut banka hesaplarını doğrudan boşaltır (Temmuz 2026 Zapopan ve Haziran 2026 CDMX vakaları) ya da yeni kurumsal banka hesapları, kredi hatları ve gayrimenkul devirleri açarak yasa dışı fonları 100'ü aşkın paravan şirket üzerinden lüks gayrimenkullere ve sınır ötesi havalelere entegre eder.",
+        artifacts: "Kurumsal banka hesapları, devredilmiş tapu kayıtları, sınır ötesi havale ve dış ticaret mahsuplaşmaları."
+      }
+    ];
+
+    // 5. Modül 4 - Erken Uyarı Sistemleri (EWS) 7 Kantitatif Değişken Veri Seti
+    const ewsFeatures = [
+      {
+        id: "ews-1",
+        domain: "macro",
+        domainLabel: "Makro / Banknot",
+        name: "1. Sınır Ötesi Fiziki USD Fazlası Oranı",
+        definition: "ABD bankalarına geri gönderilen veya satılan bölgesel fiziki USD banknotlarının, resmi ikili nakit turizm ve sınır perakende USD gelirlerine oranı.",
+        anchor: "Wachovia (4,73 milyar $ CDC fiziki nakit) ve HBUS Banknotes (>9,4 milyar $ HBMX fiziki USD; 2008'de >4,1 milyar $; Sinaloa eyaletinden >1,1 milyar $).",
+        threshold: "Alt-ulusal bir koridordan yapılan fiziki USD banknot ihracatının, özellikle bankalararası USD fonlama makaslarının açıldığı çeyreklerde turizm/ticaret baz değerini ≥ 2,5 standart sapma aşması.",
+        sources: "FinCEN CMIR bildirimleri, Federal Reserve toptan banknot sevkiyat kayıtları, Banco de México / CNBV bölgesel USD nakit serileri, INEGI sınır ticaret/turizm hesapları."
+      },
+      {
+        id: "ews-2",
+        domain: "macro",
+        domainLabel: "Makro-Likidite",
+        name: "2. Bankalararası Stres Mevduat Ayrışması",
+        definition: "Bir bankanın yabancı muhabir/offshore nakit kaynaklı USD mevduat büyümesi ile yurt içi reel sektör ticari mevduat büyümesi arasındaki fonlama makasına koşullu fark.",
+        anchor: "2008 bankalararası kredi donması (UNODC ifşası) ve HBUS'un 205M$ yüksek riskli Cayman USD bakiyeleriyle birlikte 2008 fiziki USD alım sıçraması.",
+        threshold: "Yurt içi reel sektör mevduat daralması sırasında teminatsız bankalararası fonlama makasları (SOFR/LIBOR–OIS) sıçrarken, bankanın yabancı muhabir veya offshore nakit kaynaklı USD girişlerinin emsal grubun en üst %10'luk diliminde (üst desil) yer alması.",
+        sources: "Federal Reserve FR Y-9C / Call Reports, BIS Konumsal Bankacılık İstatistikleri, bankalararası fonlama makası serileri."
+      },
+      {
+        id: "ews-3",
+        domain: "banking",
+        domainLabel: "Bireysel Şube Nakdi",
+        name: "3. CTR Altı Sınır Yapılandırması (Structuring) ve Kasa Oranı",
+        definition: "10.000$ yasal CTR eşiğinin hemen altında kümelenen şube nakit yatırımlarının payı ile şube fiziki nakit giriş/çıkış oranının birleşimi.",
+        anchor: "Rabobank Calexico ve Tecate sınır şubeleri ('yüz milyonlarca dolar' Meksika nakdi; 10.000$ altı yapılandırmayı normal sayan iç politika).",
+        threshold: "Şube nakit giriş/çıkış oranının bölgesel perakende emsal medyanının ≥ 3 katı olması ve yatırımların 10.000$ BSA CTR tetikleyicisinin hemen altındaki 7.500$–9.999$ bandında istatistiksel olarak anlamlı kümelenmesi.",
+        sources: "FinCEN CTR kayıtları, OCC şube nakit sevkiyat telemetrisi, ana bankacılık gişe işlem dağılımları."
+      },
+      {
+        id: "ews-4",
+        domain: "banking",
+        domainLabel: "Uyum Yönetişimi",
+        name: "4. Uyarı/SAR Bastırma Oranı ve Hesap Kapatma Gecikmesi",
+        definition: "Bildirilen SAR sayısının otomatik AML izleme uyarılarına oranı ile AML kaynaklı kapatma bekleyen hesapların medyan bekleme süresi ve AML bütçesinin varlık büyümesine oranı.",
+        anchor: "Banamex USA (>142M$ havalede incelenmeyen >18.000 uyarı), HSBC (kapatılmayı bekleyen ~675 hesap) ve TD Bank (kronik AML yatırım eksikliği ve SAR birikimleri).",
+        threshold: "Otomatik uyarı birikimi yıllık ≥ %30 büyürken uyarı/SAR dönüşüm oranının çökmesi, işaretlenen hesapların kapatılmasının 90 günü aşması veya hızlı varlık büyümesi sırasında reel AML teknoloji/personel harcamasının durağan kalması.",
+        sources: "Denetleyici BSA inceleme kayıtları (OCC/FDIC/Fed), FinCEN SAR üst verileri, banka içi uyum yönetim bilgi sistemleri (MIS)."
+      },
+      {
+        id: "ews-5",
+        domain: "banking",
+        domainLabel: "Muhabir / İçeriden Suistimal",
+        name: "5. Muhabir Enstrüman ve Yabancı ATM Nakit Çekim Hızı",
+        definition: "Muhabir RDC/kurye paketlerindeki ardışık seri numaralı parasal araçların oranı ve yeni açılan hesaplarda sınır ötesi ATM nakit çekim hızı.",
+        anchor: "Wachovia (>20M$ ardışık CDC seyahat çeki, %64'ü anormal işaretli; >40 milyar $ izlenmeyen RDC) ve TD Bank (çalışanların çıkardığı ATM kartlarıyla Kolombiya'da çekilen 39M$).",
+        threshold: "Muhabir çek/RDC parti hacminin %15'inden fazlasının ardışık seri numaralı olması VEYA hızlı yurt içi mevduat geçişinin bağlantılı banka kartlarıyla yüksek frekanslı yabancı ülke ATM çekimleriyle eşleşmesi.",
+        sources: "SWIFT / ISO 20022 havale başlıkları, RDC çek görüntüsü OCR seri numarası kayıtları, uluslararası ATM takas akışları, personel yetki aşımı denetim izleri."
+      },
+      {
+        id: "ews-6",
+        domain: "fiscal",
+        domainLabel: "Mali / Demografik",
+        name: "6. Adli Boşluk Paravan Şirketleşme Esnekliği",
+        definition: "Hissedarlarının geçmiş resmi ücret kaydı bulunmayan (veya aşırı çoklu şirket bordrosunda görünen) yeni kurumsal RFC/e.firma aktivasyonlarının, yerel kayıp ve kimliği belirsiz cenaze oranlarıyla ağırlıklandırılmış bölgesel hızı.",
+        anchor: "SAT (personas fallecidas veya 27 bordroda görünen çalışanları kullanan >600.000 paravan şirket), Crisis Forense (72.172 kimliği belirsiz beden) ve ~134.000 desaparecidos.",
+        threshold: "Belediyenin RNPDNO kayıpları + SEMEFO kimliği belirsiz cenaze girişlerinde en üst çeyrekte yer alırken; sıfır IMSS geçmişli, >5 eşzamanlı bordrolu veya kayıp tarihi sonrası CURP aktivasyonlu ortaklara sahip yeni şirket kuruluşlarında sıçrama görülmesi.",
+        sources: "SAT RFC / e.firma ve Madde 69-B üst verileri, CNB RNPDNO kayıp sicili, INEGI SEMEFO adli tıp raporları, RENAPO PUI kayıtları, IMSS ücret kayıtları."
+      },
+      {
+        id: "ews-7",
+        domain: "fiscal",
+        domainLabel: "Noter / Kadastro",
+        name: "7. Noter Protokol Yoğunlaşması ve Geriye Dönük Tarih Farkı",
+        definition: "Noterlik başına yeni kurulan sıfır varlıklı şirket veya ihtilaflı mülk devri yoğunlaşması ile senette belirtilen düzenleme tarihi ve dijital sicil kaydı arasındaki zaman farkı.",
+        anchor: "Estado de México 29 No'lu Noterlik boş folyo geriye dönük senetleri, Veracruz noter despojo şebekeleri ve EFOS noter kümeleri.",
+        threshold: "Tek bir noterliğin ortak vergi adresi/muhasebeci paylaşan ve sabit varlığı olmadan yüksek hızlı CFDI faturası kesen ilişkisiz şirket kümelerini tescil etmesi VEYA senet (escritura) tarihi ile dijital Tapu Sicili / SAT zaman damgası arasında >60 gün fark bulunması.",
+        sources: "Archivo General de Notarías, Registro Público de la Propiedad y de Comercio, SAT CFDI fatura ağ çizgeleri, UIF Hassas Faaliyetler (Actividades Vulnerables) noter bildirimleri."
+      }
+    ];
+
+    // 6. Modül 5 - Doğrulanmış Kaynakça ve Birincil Dosya İndeksi
+    const bibliographyData = [
+      {
+        cat: "official",
+        title: "Comisión Nacional Bancaria y de Valores (CNBV) [Meksika] — Informe de Actividades 2007, Anexo 2",
+        meta: "Casa de Cambio Puebla tesislerinin özel gözetim altına alınmasını ve Wachovia Bank, N.A. ile muhabir bağlantılarını belgeleyen resmi rapor."
+      },
+      {
+        cat: "official",
+        title: "Comisión Nacional de Búsqueda (CNB) & SEGOB / RENAPO — RNPDNO ve Plataforma Única de Identidad (PUI)",
+        meta: "Ulusal Kayıp ve Bulunamayan Kişiler Sicili (~134.000 kişi) kamuya açık veri tabanı ve RENAPO tarafından yönetilen PUI mimarisi."
+      },
+      {
+        cat: "official",
+        title: "Congreso de la Unión / Diario Oficial de la Federación (DOF) [Meksika] — Kayıp ve EFOS Mevzuatı",
+        meta: "Zorla Kaybetmeler Genel Yasası; Kayıp Kişiler İçin Özel Gaiplik Kararı Federal Yasası (Madde 1, 10, 14, 76, 78, 79) ve Federal Vergi Usul Kanunu (Madde 69-B EFOS düzenlemesi)."
+      },
+      {
+        cat: "official",
+        title: "FDIC & California Department of Business Oversight (CDBO) — Banamex USA Ortak Para Cezası Kararı",
+        meta: "Banamex USA (Century City, CA) hakkında 140 milyon dolarlık ortak idari para cezası kararı (40 milyon $ CDBO payı dahil, 22 Temmuz 2015)."
+      },
+      {
+        cat: "official",
+        title: "FinCEN (ABD Hazine Bakanlığı) — Meksika Nakit Kaçakçılığı Uyarısı, Wachovia ve TD Bank Kararları",
+        meta: "Advisory on Bulk Cash Smuggling into Mexico (Nisan 2006); Wachovia Bank, N.A. 110M$ CMP (17 Mart 2010); TD Bank, N.A. rekor 1,3 milyar $ Consent Order (10 Ekim 2024)."
+      },
+      {
+        cat: "official",
+        title: "INEGI [Meksika] — Adli Tıp Hizmetleri Raporu ve Ekonomik Sayımlar",
+        meta: "Reporte de resultados conjuntos sobre servicios periciales y/o servicio médico forense (2024 yılında adli tıp birimlerinden çıkan 7.174 kimliği belirsiz cenaze) ve Censos Económicos 2024."
+      },
+      {
+        cat: "official",
+        title: "OCC (ABD Hazine Bakanlığı) — Wachovia, Rabobank ve TD Bank Yaptırım ve Varlık Tavanı Kararları",
+        meta: "Wachovia Order No. AA-EC-10-17 (50M$, 17 Mart 2010); Rabobank Order No. AA-WE-2017-82; TD Bank 450M$ CMP ve ABD Bireysel Varlık Tavanı Kararı (10 Ekim 2024)."
+      },
+      {
+        cat: "official",
+        title: "OFAC (ABD Hazine Bakanlığı) — Standard Chartered Uzlaşması ve CJNG Akaryakıt Kaçakçılığı Yaptırımları",
+        meta: "Standard Chartered Bank Uzlaşması (9 Nisan 2019) ve Meksika UIF ile koordineli CJNG Akaryakıt Kaçakçılığı (Huachicol) ve Paravan Şirket Ağı Yaptırımları (Haziran 2026)."
+      },
+      {
+        cat: "official",
+        title: "PRODECON [Meksika] — Vergi Mükellefi Savunma Başsavcılığı Kimlik Hırsızlığı Bültenleri",
+        meta: "Yasa dışı SAT e.firma kullanımı ve Madde 69-B EFOS listelemeleri yoluyla mali kimlik hırsızlığına ilişkin mükellef uyarıları (2018–Temmuz 2026)."
+      },
+      {
+        cat: "official",
+        title: "SAT & UIF (SHCP) [Meksika] — Madde 69-B Paravan Şirket İfşaları ve Kartel Hesap Blokajları",
+        meta: "SAT açıklamaları (Mayıs 2017: 70.000 paravan şirket / 900 milyar MXN; Kasım 2018: personas fallecidas kullanan >600.000 şirket; Ekim 2025: 24 günlük dijital mühür askıya alma) ve UIF Sinaloa/CJNG blokajları (2019, Kasım 2025, Haziran 2026)."
+      },
+      {
+        cat: "official",
+        title: "BM Zorla Kaybetmeler Komitesi (UN CED) — Meksika Ziyareti ve Madde 34 Raporları",
+        meta: "Madde 33 Meksika Ziyaret Raporu, UN Doc. CED/C/R.9 (12 Nisan 2022) ve Meksika Madde 34 Süreç Raporu, UN Doc. CED/C/MEX/A.34/RI/1 (2025)."
+      },
+      {
+        cat: "official",
+        title: "ABD Adalet Bakanlığı (DOJ) — Wachovia (2010) ve HSBC (2012) DPA Dosyaları",
+        meta: "United States v. Wachovia Bank, N.A. DPA & Exhibit A Factual Statement (S.D. Fla., 16 Mart 2010); United States v. HSBC Bank USA, N.A., Case No. 1:12-cr-00763-ILG DPA & Statement of Facts (E.D.N.Y., 11 Aralık 2012)."
+      },
+      {
+        cat: "official",
+        title: "ABD Adalet Bakanlığı (DOJ) — Banamex USA, Rabobank, Standard Chartered ve TD Bank Dosyaları",
+        meta: "Banamex USA NPA (22 Mayıs 2017); Rabobank Plea Agreement No. 18-cr-0614 (7 Şubat 2018); Standard Chartered Amended DPA (9 Nisan 2019); TD Bank, N.A. & TDBUSH Plea Agreements (10 Ekim 2024; onay 7 Kasım 2024)."
+      },
+      {
+        cat: "official",
+        title: "ABD Senatosu Soruşturmalar Daimi Alt Komitesi (PSI) — HSBC Vaka Tarihi Raporu",
+        meta: "U.S. Vulnerabilities to Money Laundering, Drugs, and Terrorist Financing: HSBC Case History (Başkan Sen. Carl Levin, Kıdemli Üye Sen. Tom Coburn, 17 Temmuz 2012)."
+      },
+      {
+        cat: "journalism",
+        title: "Animal Político & MCCI — Duarte'nin Paravan Şirketleri, La Estafa Maestra ve Segalmex Araştırmaları",
+        meta: "Las Empresas Fantasma de Duarte (3.617M MXN, 2016–2018); La Estafa Maestra (128 paravan şirket, 7.670M MXN, 2017); Segalmex (>11.000M MXN) ve Alimentación para el Bienestar (çalışan kimlik hırsızlığıyla 2.000M MXN)."
+      },
+      {
+        cat: "journalism",
+        title: "El Clip & WIRED en Español — Plataforma Única de Identidad (PUI) ve Adli Parmak İzi Araştırması",
+        meta: "Meksika'nın PUI sistemi, RENAPO veri yönetişimi boşlukları, UNFPA parmak izi eşleştirme istatistikleri (>24.000 eşleşme) ve arama kolektiflerinin değerlendirmeleri (2026)."
+      },
+      {
+        cat: "journalism",
+        title: "El País — Transparencia Mexicana Direktörü Eduardo Bohórquez Röportajı",
+        meta: "Mali huachicol, Segalmex skandalı, devletin ele geçirilmesi ve kurumsal gasp arasındaki yakınsama analizi (10 Aralık 2026)."
+      },
+      {
+        cat: "journalism",
+        title: "InSight Crime & ICIJ (FinCEN Files) — Sınır Ötesi Havaleler ve HSBC DPA Sonrası Transferler",
+        meta: "InSight Crime Banamex USA 18.000 incelenmeyen uyarı analizi (2017–2023); Spencer Woodman, ICIJ FinCEN Files: HSBC Moved Vast Sums of Dirty Money After Paying Record Laundering Fine (21 Eylül 2020)."
+      },
+      {
+        cat: "journalism",
+        title: "IMDHD, Red Lupa & Fundar — 134.000 Kayıp Kişi, Aile Ekonomik Etkileri ve Adli Bütçe Raporları",
+        meta: "Meksika'daki 134.000 bulunamayan kişi ve adli kimliklendirme açığı raporları (Mayıs–Kasım 2026) ile Declaración Especial de Ausencia aile gelir anketleri (2025–2026)."
+      },
+      {
+        cat: "journalism",
+        title: "La Jornada, Proceso, Reforma, Expansión Política, Infobae México & Publimetro",
+        meta: "Wachovia 378,4 milyar $ CDC dosyası ve Casa de Cambio Puebla; Reforma yaşlı kimlik hırsızlığıyla 45+ narko-paravan şirket haberi; 29 No'lu Noterlik boş folyo soruşturması; Jalisco/CDMX kayıp sonrası hesap boşaltma (2026) ve HSI NY >100 paravan şirket davası (Aralık 2026)."
+      },
+      {
+        cat: "journalism",
+        title: "Quinto Elemento Lab (A dónde van los desaparecidos, Fundar & UNAM OCI ile) — Crisis Forense & Fantasmas del Erario",
+        meta: "Crisis Forense (2020 & 24 Eylül 2024: 72.172 kimliği belirsiz beden); Fantasmas del Erario (Nisan–Mayıs 2025, V. Santiago, R. Valencia, F. Morales, E. Durón, P. Cárdenas: 11.492M MXN federal EFOS ihalesi ve 7.239M MXN tahsil edilemeyen vergi)."
+      },
+      {
+        cat: "journalism",
+        title: "The Observer / The Guardian — Rajeev Syal (2009) ve Ed Vulliamy (2011) Araştırmaları",
+        meta: "Rajeev Syal, 'Drug money saved banks in global crisis, claims UN advisor' (12–13 Aralık 2009, Antonio Maria Costa'nın 352 milyar $ ifşası); Ed Vulliamy, Wachovia Meksika CDC aklaması ve muhbir Woods araştırması (2–3 Nisan 2011)."
+      }
+    ];
+
+    // Bildirim Kutusu Gösterimi (alert() yerine)
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      const text = document.getElementById('toast-message');
+      text.textContent = msg;
+      box.classList.remove('hidden');
+      setTimeout(() => {
+        box.classList.add('hidden');
+      }, 3200);
+    }
+
+    // Panoya Yönetici Özeti Kopyalama (iFrame uyumlu document.execCommand('copy'))
+    function copySummaryToClipboard() {
+      try {
+        const summaryText = "Adli Finans İstihbarat Özeti (2008-2026): 1) 2008 kredi donmasında Wachovia (~378,4 milyar $ CDC akışı) ve HSBC (>670 milyar $ havale, >9,4 milyar $ fiziki USD; 2008'de >4,1 milyar $) milyarlarca fiziki narko-doları kaydi likiditeye dönüştürdü. 2) 6 emsal banka yaptırımında toplam ~7,85 milyar $ ceza kesildi (TD Bank Ekim 2024: 3,09 milyar $ + varlık tavanı). 3) Meksika'da ~134.000 kayıp kişi ve 72.172 kimliği belirsiz beden ölüm belgesi (acta de defunción) düzenlenemediği için RENAPO/INE/SAT sicillerinde aktif kalmakta; >600.000 paravan şirket (EFOS) ekosisteminde kimlik gaspı ve sahte faturalandırma (factureras) ile kullanılmaktadır.";
+        const tempInput = document.createElement('textarea');
+        tempInput.value = summaryText;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast("Rapor yönetici özeti panoya kopyalandı.");
+      } catch (err) {
+        showToast("Kopyalama işlemi sırasında bir hata oluştu.");
+      }
+    }
+
+    // Sekmeler Arası Geçiş
+    function switchSection(secId) {
+      const sections = ['overview', 'liquidity', 'enforcement', 'necro', 'ews'];
+      isFullReportMode = false;
+      document.getElementById('btn-view-mode').textContent = "Tüm Raporu Tek Sayfada Aç";
+
+      sections.forEach(id => {
+        const secEl = document.getElementById('sec-' + id);
+        const navEl = document.getElementById('nav-' + id);
+        if (id === secId) {
+          secEl.classList.remove('hidden');
+          navEl.className = "nav-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-stone-200 bg-stone-100 text-slate-900 transition cursor-pointer";
+        } else {
+          secEl.classList.add('hidden');
+          navEl.className = "nav-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border border-slate-700 bg-slate-800 text-stone-200 hover:bg-slate-700 transition cursor-pointer";
+        }
+      });
+    }
+
+    // Tam Rapor Okuma Modu Aç/Kapat
+    function toggleFullReportMode() {
+      const sections = ['overview', 'liquidity', 'enforcement', 'necro', 'ews'];
+      const btn = document.getElementById('btn-view-mode');
+      isFullReportMode = !isFullReportMode;
+
+      if (isFullReportMode) {
+        sections.forEach(id => {
+          document.getElementById('sec-' + id).classList.remove('hidden');
+          document.getElementById('nav-' + id).className = "nav-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-amber-400 bg-slate-800 text-amber-300 transition cursor-pointer";
+        });
+        btn.textContent = "Sekmeli Görünüme Dön";
+        showToast("Tam rapor okuma modu açıldı: 5 modülün tamamı tek sayfada listeleniyor.");
+      } else {
+        switchSection('overview');
+      }
+    }
+
+    // Yönetici Özeti Çıkarım Seçici
+    function selectTakeaway(idx) {
+      const btns = document.querySelectorAll('.takeaway-btn');
+      btns.forEach((b, i) => {
+        if (i === idx) {
+          b.className = "takeaway-btn w-full text-left p-3.5 rounded-xl border border-slate-900 bg-slate-900 text-white transition cursor-pointer";
+          b.querySelector('div:first-child').className = "text-xs font-bold uppercase tracking-wider text-amber-400";
+        } else {
+          b.className = "takeaway-btn w-full text-left p-3.5 rounded-xl border border-stone-200 bg-stone-50 text-slate-800 hover:bg-stone-100 transition cursor-pointer";
+          b.querySelector('div:first-child').className = "text-xs font-bold uppercase tracking-wider text-slate-500";
+        }
+      });
+      const d = takeawaysData[idx];
+      document.getElementById('takeaway-detail').innerHTML = `
+        <div class="space-y-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-red-800">${d.code}</span>
+            <h4 class="text-xl font-bold text-slate-900 mt-1">${d.title}</h4>
+          </div>
+          <p class="text-sm text-slate-700 leading-relaxed">${d.summary}</p>
+          <div class="bg-white border border-stone-200 rounded-xl p-4">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-800 mb-1">&#9632; Doğrulanmış Birincil Kayıt Dayanağı</div>
+            <p class="text-xs text-slate-600 leading-relaxed">${d.evidence}</p>
+          </div>
+        </div>
+        <div class="mt-4 pt-3 text-xs text-amber-950 bg-amber-50 p-3.5 rounded-xl border border-amber-200 leading-relaxed">
+          <strong>Epistemik Sınır Notu:</strong> ${d.caveat}
+        </div>
+      `;
+    }
+
+    // Modül 1 - 4 Aşamalı Dönüşüm Hattı Seçici
+    function selectPlumbingStage(idx) {
+      [0, 1, 2, 3].forEach(i => {
+        const btn = document.getElementById('plumb-btn-' + i);
+        if (i === idx) {
+          btn.className = "plumb-step text-left p-4 rounded-xl border-2 border-red-800 bg-red-50 shadow-sm transition cursor-pointer";
+          btn.querySelector('div:first-child').className = "text-xs font-bold text-red-800";
+        } else {
+          btn.className = "plumb-step text-left p-4 rounded-xl border-2 border-stone-200 bg-white hover:bg-stone-50 transition cursor-pointer";
+          btn.querySelector('div:first-child').className = "text-xs font-bold text-slate-500";
+        }
+      });
+      const s = plumbingStages[idx];
+      document.getElementById('plumbing-detail-box').innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+          <div class="lg:col-span-8 space-y-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-red-800">${s.step}</div>
+            <h4 class="text-lg font-bold text-slate-900">${s.title}</h4>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${s.mechanics}</p>
+          </div>
+          <div class="lg:col-span-4 space-y-2.5 bg-white p-4 rounded-xl border border-stone-200 text-xs">
+            <div>
+              <span class="font-bold text-slate-900 block uppercase tracking-wider">Doğrulanmış Hacim Telemetrisi</span>
+              <span class="text-slate-600 mt-1 block leading-relaxed">${s.metrics}</span>
+            </div>
+            <div class="pt-2 border-t border-stone-100">
+              <span class="font-bold text-red-800 block uppercase tracking-wider">Devre Dışı Bırakılan Kontroller</span>
+              <span class="text-slate-600 mt-1 block leading-relaxed">${s.controlsBypassed}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Modül 2 - Banka Yaptırımları Tablosu Oluşturucu
+    function renderBankTable(filter = 'all') {
+      const tbody = document.getElementById('enforcement-table-body');
+      const filtered = filter === 'all' ? bankDossiers : bankDossiers.filter(b => b.type === filter);
+      tbody.innerHTML = filtered.map(b => `
+        <tr onclick="selectBankDossier('${b.id}')" class="hover:bg-amber-50/70 cursor-pointer transition">
+          <td class="px-3.5 py-3 font-bold text-slate-900">
+            ${b.name}
+            <span class="block text-[11px] font-normal text-slate-500 mt-0.5">${b.parent}</span>
+          </td>
+          <td class="px-3.5 py-3 text-slate-700 font-medium whitespace-nowrap">${b.year}</td>
+          <td class="px-3.5 py-3 text-slate-600 max-w-[180px]">${b.agencies}</td>
+          <td class="px-3.5 py-3 text-slate-700 max-w-[240px]">${b.illicitVolume}</td>
+          <td class="px-3.5 py-3 font-bold text-red-800 max-w-[200px]">${b.penaltyText}</td>
+          <td class="px-3.5 py-3 text-slate-600 max-w-[230px]"><strong>${b.cartels};</strong> ${b.mechanism}</td>
+          <td class="px-3.5 py-3 text-slate-500 max-w-[200px]">${b.citation}</td>
+        </tr>
+      `).join('');
+    }
+
+    function filterBanks(type) {
+      ['all', 'plea', 'dpa'].forEach(t => {
+        const btn = document.getElementById('bank-filter-' + t);
+        btn.className = t === type
+          ? "bank-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white cursor-pointer"
+          : "bank-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-100 text-slate-700 hover:bg-stone-200 cursor-pointer";
+      });
+      renderBankTable(type);
+    }
+
+    function selectBankDossier(id) {
+      const b = bankDossiers.find(item => item.id === id);
+      if (!b) return;
+      document.getElementById('bank-dossier-detail').innerHTML = `
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2 pb-4 border-b border-stone-200">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-red-800">Ayrıntılı Adli Dosya Profili &bull; ${b.year}</span>
+            <h4 class="text-xl font-bold text-slate-900 mt-0.5">${b.name} <span class="text-sm font-normal text-slate-500">(${b.parent})</span></h4>
+          </div>
+          <div class="px-3.5 py-1.5 rounded-lg bg-red-900 text-white text-xs font-bold">
+            Toplam Mali Yaptırım: $${b.penaltyNum.toLocaleString('tr-TR')} Milyon USD
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4 text-xs">
+          <div class="bg-white p-4 rounded-xl border border-stone-200">
+            <div class="font-bold text-slate-900 uppercase tracking-wider mb-1.5">Doğrulanmış Yasa Dışı / İzlenmeyen Hacim</div>
+            <p class="text-slate-700 leading-relaxed">${b.illicitVolume}</p>
+          </div>
+          <div class="bg-white p-4 rounded-xl border border-stone-200">
+            <div class="font-bold text-slate-900 uppercase tracking-wider mb-1.5">İlişkili Karteller ve Aklama Mekanizması</div>
+            <p class="text-slate-700 leading-relaxed"><strong>Aktörler:</strong> ${b.cartels}<br><strong class="mt-1 inline-block">Mekanizma:</strong> ${b.mechanism}</p>
+          </div>
+          <div class="bg-white p-4 rounded-xl border border-stone-200">
+            <div class="font-bold text-slate-900 uppercase tracking-wider mb-1.5">Adli ve Denetleyici Bulgular</div>
+            <p class="text-slate-700 leading-relaxed">${b.forensicNote}</p>
+          </div>
+        </div>
+        <div class="mt-3 text-xs text-slate-600 bg-white px-4 py-3 rounded-xl border border-stone-200">
+          <strong>Birincil Hukuki Kaynak Atfı:</strong> ${b.citation}
+        </div>
+      `;
+    }
+
+    // Modül 3 - 5 Aşamalı Nekro-Aklama Süreç Seçici
+    function selectNecroStep(idx) {
+      [0, 1, 2, 3, 4].forEach(i => {
+        const btn = document.getElementById('necro-btn-' + i);
+        if (i === idx) {
+          btn.className = "necro-step text-left p-3.5 rounded-xl border-2 border-red-800 bg-red-50 shadow-sm transition cursor-pointer";
+          btn.querySelector('div:first-child').className = "text-xs font-bold text-red-800";
+        } else {
+          btn.className = "necro-step text-left p-3.5 rounded-xl border-2 border-stone-200 bg-white hover:bg-stone-50 transition cursor-pointer";
+          btn.querySelector('div:first-child').className = "text-xs font-bold text-slate-500";
+        }
+      });
+      const s = necroSteps[idx];
+      document.getElementById('necro-step-detail').innerHTML = `
+        <div class="space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+            <span class="text-xs font-bold uppercase tracking-wider text-red-800">${s.code}</span>
+            <span class="text-xs font-semibold text-slate-500">Meksika İdari, Mali ve Bankacılık Hattı</span>
+          </div>
+          <h4 class="text-lg font-bold text-slate-900">${s.title}</h4>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            <div class="bg-white p-4 rounded-xl border border-stone-200">
+              <div class="font-bold text-slate-900 uppercase tracking-wider mb-1.5">Kurumsal / Sicil Zafiyeti</div>
+              <p class="text-slate-600 leading-relaxed">${s.registryGap}</p>
+            </div>
+            <div class="bg-white p-4 rounded-xl border border-stone-200">
+              <div class="font-bold text-slate-900 uppercase tracking-wider mb-1.5">Suç ve Yolsuzluk Mekanizması</div>
+              <p class="text-slate-600 leading-relaxed">${s.criminalAction}</p>
+            </div>
+            <div class="bg-red-50/70 p-4 rounded-xl border border-red-200">
+              <div class="font-bold text-red-900 uppercase tracking-wider mb-1.5">Üretilen Birincil Belgeler / Çıktılar</div>
+              <p class="text-slate-800 leading-relaxed">${s.artifacts}</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Modül 4 - EWS Denetim Simülatörü
+    function updateSimulator() {
+      const usd = parseFloat(document.getElementById('slider-usd').value);
+      const alertGrowth = parseInt(document.getElementById('slider-alert').value, 10);
+      const notaryLag = parseInt(document.getElementById('slider-notary').value, 10);
+
+      document.getElementById('val-usd').textContent = usd.toFixed(1) + ' \u03C3';
+      document.getElementById('val-alert').textContent = '+%' + alertGrowth + ' Yıllık';
+      document.getElementById('val-notary').textContent = notaryLag + ' Gün';
+
+      const scoreUsd = Math.min(35, Math.round((usd / 5.0) * 35));
+      const scoreAlert = Math.min(35, Math.round((alertGrowth / 100) * 35));
+      const scoreNotary = Math.min(30, Math.round((notaryLag / 180) * 30));
+      const total = scoreUsd + scoreAlert + scoreNotary;
+
+      const badge = document.getElementById('sim-badge');
+      const interp = document.getElementById('sim-interpretation');
+
+      const triggers = [];
+      if (usd >= 2.5) triggers.push('Özellik 1: Sınır Ötesi Fiziki USD Fazlası (\u2265 2,5\u03C3)');
+      if (alertGrowth >= 30) triggers.push('Özellik 4: AML Uyarı Birikimi Bastırması (\u2265 %30 Yıllık)');
+      if (notaryLag > 60) triggers.push('Özellik 7: Noter Geriye Dönük Tescil Farkı (> 60 Gün)');
+
+      if (total >= 70 || triggers.length >= 2) {
+        badge.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-red-900 text-white border border-red-950";
+        badge.textContent = `BİLEŞİK RİSK SKORU: ${total} / 100 \u2014 KRİTİK DENETİM MÜDAHALESİ`;
+      } else if (total >= 40 || triggers.length === 1) {
+        badge.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300";
+        badge.textContent = `BİLEŞİK RİSK SKORU: ${total} / 100 \u2014 YÜKSEK İZLEME`;
+      } else {
+        badge.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-900 border border-emerald-300";
+        badge.textContent = `BİLEŞİK RİSK SKORU: ${total} / 100 \u2014 NORMAL İZLEME`;
+      }
+
+      interp.innerHTML = triggers.length > 0
+        ? `<strong>Aktif EWS Model Tetikleyicileri (${triggers.length}/3):</strong> ${triggers.join(' &bull; ')}. <br><strong>Önerilen Denetim Aksiyonu:</strong> Ortak FinCEN/UIF geriye dönük incelemesi başlatılmalı, SAT'ın 24 günlük penceresi içinde şüpheli dijital fatura mühürleri (sello digital) askıya alınmalı ve yeni şirket RFC ortakları zorunlu biyometrik canlılık testi ile RENAPO PUI ve IMSS ücret sicillerine karşı çapraz kontrol edilmelidir.`
+        : `<strong>Aktif EWS Model Tetikleyicileri (0/3):</strong> Simüle edilen tüm telemetri parametreleri yasal ve istatistiksel erken uyarı eşiklerinin altında seyretmektedir.`;
+    }
+
+    // Modül 4 - EWS Kartları Filtreleme
+    function filterEWS(domain) {
+      ['all', 'macro', 'banking', 'fiscal'].forEach(d => {
+        const btn = document.getElementById('ews-btn-' + d);
+        btn.className = d === domain
+          ? "ews-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white cursor-pointer"
+          : "ews-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-100 text-slate-700 hover:bg-stone-200 cursor-pointer";
+      });
+      const list = domain === 'all' ? ewsFeatures : ewsFeatures.filter(f => f.domain === domain);
+      document.getElementById('ews-grid').innerHTML = list.map(f => `
+        <div class="bg-stone-50 border border-stone-200 rounded-xl p-5 flex flex-col justify-between space-y-3">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-slate-800 text-white">${f.domainLabel}</span>
+              <span class="text-xs font-mono text-slate-500">EWS GÖSTERGESİ</span>
+            </div>
+            <h4 class="text-base font-bold text-slate-900 mt-2">${f.name}</h4>
+            <p class="text-xs text-slate-700 mt-1.5 leading-relaxed"><strong>Kantitatif Tanım:</strong> ${f.definition}</p>
+          </div>
+          <div class="space-y-2 text-xs pt-2 border-t border-stone-200">
+            <div class="bg-amber-50 border border-amber-200 rounded-lg p-2.5 text-amber-950 leading-relaxed">
+              <strong>Anormal Davranış Eşiği (Model Tetikleyicisi):</strong> ${f.threshold}
+            </div>
+            <p class="text-slate-600 leading-relaxed"><strong>Tarihsel Vaka Dayanağı:</strong> ${f.anchor}</p>
+            <p class="text-slate-500 leading-relaxed"><strong>Birincil Veri Kaynakları:</strong> ${f.sources}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Modül 5 - Kaynakça Arama ve Filtreleme
+    function renderBibliography() {
+      const query = document.getElementById('bib-search').value.toLowerCase();
+      const cat = document.getElementById('bib-cat').value;
+      const filtered = bibliographyData.filter(item => {
+        const matchCat = cat === 'all' || item.cat === cat;
+        const matchText = item.title.toLowerCase().includes(query) || item.meta.toLowerCase().includes(query);
+        return matchCat && matchText;
+      });
+      document.getElementById('bib-list').innerHTML = filtered.map(item => `
+        <div class="p-4 rounded-xl bg-stone-50 border border-stone-200">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="text-[11px] font-bold uppercase tracking-wider ${item.cat === 'official' ? 'text-slate-800' : 'text-red-800'}">
+              ${item.cat === 'official' ? '&#9632; Resmi Hükümet / Adli / Düzenleyici Dosya' : '&#9632; Araştırmacı Gazetecilik / Sivil Toplum Raporu'}
+            </span>
+          </div>
+          <div class="font-bold text-slate-900 leading-snug">${item.title}</div>
+          <div class="text-slate-600 mt-1 leading-relaxed">${item.meta}</div>
+        </div>
+      `).join('');
+    }
+
+    // Grafik Etiketlerini Satırlara Bölme Yardımcı Fonksiyonu
+    function wrapLabel(str, maxLen = 18) {
+      if (str.length <= maxLen) return str;
+      const words = str.split(' ');
+      const lines = [];
+      let current = '';
+      words.forEach(w => {
+        if ((current + ' ' + w).trim().length <= maxLen) {
+          current = (current + ' ' + w).trim();
+        } else {
+          if (current) lines.push(current);
+          current = w;
+        }
+      });
+      if (current) lines.push(current);
+      return lines;
+    }
+
+    // Chart.js Grafiklerini Başlatma
+    function initCharts() {
+      try {
+        // Grafik 1: 2008 Fiziki USD ve İzlenmeyen Muhabir Akışları
+        const ctxLiq = document.getElementById('liquidityChart').getContext('2d');
+        new Chart(ctxLiq, {
+          type: 'bar',
+          data: {
+            labels: [
+              wrapLabel('HBUS 2008 Yılı Fiziki USD Alımı'),
+              wrapLabel('Wachovia CDC Fiziki Nakit (2004-07)'),
+              wrapLabel('HBUS Toplam HBMX Fiziki USD (2006-08)'),
+              wrapLabel('Wachovia İzlenmeyen RDC (2004-07)'),
+              wrapLabel('Wachovia CDC Havaleleri (2004-07)'),
+              wrapLabel('HSBC İzlenmeyen HBMX Havaleleri')
+            ],
+            datasets: [{
+              label: 'Doğrulanmış Hacim (Milyar ABD Doları)',
+              data: [4.1, 4.73, 9.4, 40.0, 373.63, 670.0],
+              backgroundColor: ['#b45309', '#991b1b', '#7f1d1d', '#475569', '#1e293b', '#0f172a'],
+              borderRadius: 6
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: ctx => ` ${ctx.parsed.y.toLocaleString('tr-TR')} Milyar ABD Doları`
+                }
+              }
+            },
+            scales: {
+              y: {
+                type: 'logarithmic',
+                title: { display: true, text: 'Milyar USD (Logaritmik Ölçek)', font: { size: 11 } },
+                grid: { color: '#e7e5e4' }
+              },
+              x: {
+                ticks: { font: { size: 10 } },
+                grid: { display: false }
+              }
+            }
+          }
+        });
+
+        // Grafik 2: Banka Yaptırımları Mali Ceza Karşılaştırması
+        const ctxEnf = document.getElementById('enforcementChart').getContext('2d');
+        new Chart(ctxEnf, {
+          type: 'bar',
+          data: {
+            labels: [
+              'Wachovia (2010)',
+              'Banamex USA (2015–17)',
+              'Rabobank (2018)',
+              'HSBC (2012)',
+              'Standard Chartered (2012–19)',
+              'TD Bank (2024)'
+            ],
+            datasets: [{
+              label: 'Toplam Ceza ve Müsadere (Milyon USD)',
+              data: [160, 237.44, 369.2, 1921, 2067, 3090],
+              backgroundColor: ['#64748b', '#475569', '#b45309', '#1e293b', '#334155', '#991b1b'],
+              borderRadius: 6
+            }]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            onClick: (e, elements) => {
+              if (elements.length > 0) {
+                const idx = elements[0].index;
+                const mapIds = ['wachovia', 'banamex', 'rabobank', 'hsbc', 'scb', 'tdbank'];
+                selectBankDossier(mapIds[idx]);
+              }
+            },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: ctx => ` $${ctx.parsed.x.toLocaleString('tr-TR')} Milyon USD (Dosya için tıklayın)`
+                }
+              }
+            },
+            scales: {
+              x: {
+                title: { display: true, text: 'Toplam Mali Yaptırım (Milyon ABD Doları)', font: { size: 11 } },
+                grid: { color: '#e7e5e4' }
+              },
+              y: {
+                ticks: { font: { size: 11, weight: 'bold' } },
+                grid: { display: false }
+              }
+            }
+          }
+        });
+
+        // Grafik 3: Meksika Adli Boşluk ve Paravan Şirket Ölçeği
+        const ctxNecro = document.getElementById('necroChart').getContext('2d');
+        new Chart(ctxNecro, {
+          type: 'bar',
+          data: {
+            labels: [
+              wrapLabel('Kimlik Gaspı Şikayeti (Oca-Eki 2026)'),
+              wrapLabel('Kimliği Belirsiz Beden (2006-2019)'),
+              wrapLabel('Kimliği Belirsiz Beden (2006-Eyl 2024)'),
+              wrapLabel('Bulunamayan Kişi RNPDNO (2026 Sonu)'),
+              wrapLabel('SAT Tespitli Paravan Kuruluşlar')
+            ],
+            datasets: [{
+              label: 'Doğrulanmış Sayı',
+              data: [17592, 38891, 72172, 134000, 600000],
+              backgroundColor: ['#b45309', '#475569', '#991b1b', '#7f1d1d', '#1e293b'],
+              borderRadius: 6
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: ctx => ` ${ctx.parsed.y.toLocaleString('tr-TR')} doğrulanmış vaka / kuruluş`
+                }
+              }
+            },
+            scales: {
+              y: {
+                type: 'logarithmic',
+                title: { display: true, text: 'Vaka / Kuruluş Sayısı (Log Ölçek)', font: { size: 11 } },
+                grid: { color: '#e7e5e4' }
+              },
+              x: {
+                ticks: { font: { size: 10 } },
+                grid: { display: false }
+              }
+            }
+          }
+        });
+      } catch (chartErr) {
+        console.error("Grafik başlatma hatası:", chartErr);
+      }
+    }
+
+    // Sayfa Yüklendiğinde Tüm Bileşenleri Başlat
+    window.onload = function () {
+      try {
+        selectTakeaway(0);
+        selectPlumbingStage(0);
+        renderBankTable('all');
+        selectBankDossier('hsbc');
+        selectNecroStep(0);
+        updateSimulator();
+        filterEWS('all');
+        renderBibliography();
+        initCharts();
+      } catch (initErr) {
+        console.error("Uygulama başlatma hatası:", initErr);
+      }
+    };
+  </script>
+</body>
+</html>

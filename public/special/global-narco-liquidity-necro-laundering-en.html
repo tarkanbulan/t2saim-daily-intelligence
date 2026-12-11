@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script>try{if(localStorage.getItem("site_lang")==="tr"&&!location.search.includes("force=en")){location.replace("/special/kuresel-narko-likidite-ve-nekro-aklama-dosyasi.html");}}catch(e){}</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forensic Intelligence: Global Narco-Liquidity & Necro-Laundering</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  body {
+    background-color: #f8f7f4;
+    color: #1e293b;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .chart-container {
+    position: relative;
+    width: 100%;
+    max-width: 650px;
+    margin-left: auto;
+    margin-right: auto;
+    height: 300px;
+    max-height: 380px;
+  }
+  @media (min-width: 768px) {
+    .chart-container {
+      height: 340px;
+    }
+  }
+  .nav-btn.active {
+    background-color: #1e293b;
+    color: #f8f7f4;
+    border-color: #1e293b;
+  }
+  .pipeline-step.active {
+    border-color: #991b1b;
+    background-color: #fef2f2;
+    box-shadow: 0 4px 6px -1px rgba(153, 27, 27, 0.1);
+  }
+  .tab-badge {
+    font-variant-numeric: tabular-nums;
+  }
+</style>
+</head>
+<body class="antialiased selection:bg-amber-200 selection:text-slate-900">
+
+<!-- Chosen Palette: Warm Alabaster & Slate Forensic Archive (#f8f7f4 background, #ffffff cards, #1e293b primary ink, #991b1b forensic crimson accent, #b45309 amber alert accent, #334155 secondary slate) -->
+<!-- Application Structure Plan: Designed as a modular Forensic Intelligence Command Dashboard divided into five thematic, non-linear exploration views (1. Executive Synthesis & Structural Takeaways, 2. 2008 Liquidity Crisis & Conversion Plumbing, 3. Comparative Bank Enforcement Dossiers, 4. Mexico's "Necro-Laundering" Apparatus, and 5. Early Warning Feature Engineering Matrix & Verified Dossier Index). This architecture transforms dense multi-jurisdictional legal filings and cross-lingual investigative data into interactive telemetry: users can inspect step-by-step laundering pipelines, compare unmonitored illicit volumes against penalties across 6 landmark bank prosecutions, simulate the 5-stage identity-theft lifecycle of Mexico's desaparecidos, and filter quantitative red-flag indicators for mathematical EWS modeling. -->
+<!-- Visualization & Content Choices:
+1. Executive Synthesis -> Goal: Inform -> Interactive Key Takeaway Cards + High-Level Metric Counters -> Click/Hover inspection -> Immediately anchors the dual thesis (2008 macro liquidity absorption vs. post-2010 Mexican identity-theft corporate layering) -> HTML/Tailwind + JS.
+2. 2008 Conversion Pipeline -> Goal: Organize/Change -> Interactive 4-Stage Financial Plumbing Diagram + Chart.js Stacked Bar of HSBC/Wachovia Physical USD & Wire Flows -> Stage click updates technical forensic breakdown -> Clarifies how bulk street cash becomes book-entry interbank liquidity -> HTML/Tailwind + Chart.js (Canvas).
+3. Bank Enforcement Dossiers -> Goal: Compare -> Interactive Chart.js Horizontal Log/Grouped Comparison (Penalties vs. Unmonitored/Illicit Volumes) + Filterable Master Enforcement Table & Deep-Dive Dossier Drawer -> Row/Bar click opens granular legal docket details -> Resolves scale disparities ($378B unmonitored vs. $160M–$3.09B penalties) -> Chart.js (Canvas) + Vanilla JS.
+4. Necro-Laundering Apparatus -> Goal: Organize/Relationships -> Interactive 5-Stage Forensic Flow Explorer + Chart.js Demographic/Fiscal Void Chart (Unlocated Persons vs. Unidentified Cadavers & EFOS Fraud) + Documented Case Cards -> Step selection reveals institutional blind spots (RENAPO/INE/SAT/Notaries) -> HTML/Tailwind + Chart.js (Canvas).
+5. Early Warning Matrix & Bibliography -> Goal: Inform/Organize -> Interactive Domain Filter & Threshold Simulator for 7 Quantitative Red Flags + Categorized Searchable Source Index -> Domain filter & search -> Operationalizes forensic findings for quantitative risk modeling -> Vanilla JS.
+-->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+<header class="bg-slate-900 text-stone-100 border-b border-slate-800 sticky top-0 z-40 shadow-sm">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-2 text-xs uppercase tracking-widest text-amber-400 font-semibold">
+          <span>&#9632; Forensic Financial Intelligence Dossier</span>
+          <span class="text-slate-500">|</span>
+          <span>2008–2026 Cross-Border Audit</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-white mt-1">
+          Global Narco-Liquidity Absorption &amp; Mexico&rsquo;s Identity-Theft Laundering Apparatus
+        </h1>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="px-2.5 py-1 rounded bg-slate-800 border border-slate-700 text-stone-300">
+          Primary Legal &amp; OSINT Verified
+        </span>
+        <span class="px-2.5 py-1 rounded bg-red-950/80 border border-red-800/70 text-red-200">
+          Anti-Hallucination Protocol Active
+        </span>
+      </div>
+    </div>
+
+    <nav class="mt-4 flex flex-wrap gap-1.5 sm:gap-2" aria-label="Primary Sections">
+      <button onclick="switchSection('overview')" id="nav-overview" class="nav-btn active px-3 py-1.5 rounded-md text-xs sm:text-sm font-medium border border-slate-700 bg-slate-800 text-stone-200 hover:bg-slate-700 transition">
+        1. Executive Synthesis
+      </button>
+      <button onclick="switchSection('liquidity')" id="nav-liquidity" class="nav-btn px-3 py-1.5 rounded-md text-xs sm:text-sm font-medium border border-slate-700 bg-slate-800 text-stone-200 hover:bg-slate-700 transition">
+        2. 2008 Liquidity Plumbing
+      </button>
+      <button onclick="switchSection('enforcement')" id="nav-enforcement" class="nav-btn px-3 py-1.5 rounded-md text-xs sm:text-sm font-medium border border-slate-700 bg-slate-800 text-stone-200 hover:bg-slate-700 transition">
+        3. Bank Enforcement Matrix
+      </button>
+      <button onclick="switchSection('necro')" id="nav-necro" class="nav-btn px-3 py-1.5 rounded-md text-xs sm:text-sm font-medium border border-slate-700 bg-slate-800 text-stone-200 hover:bg-slate-700 transition">
+        4. Mexico &ldquo;Necro-Laundering&rdquo;
+      </button>
+      <button onclick="switchSection('ews')" id="nav-ews" class="nav-btn px-3 py-1.5 rounded-md text-xs sm:text-sm font-medium border border-slate-700 bg-slate-800 text-stone-200 hover:bg-slate-700 transition">
+        5. EWS Indicators &amp; Dossiers
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+
+      <section class="bg-[#070b14] text-slate-100 rounded-2xl border border-slate-800 p-5 sm:p-6 shadow-xl space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded bg-red-700 text-white text-[11px] font-bold tracking-wider uppercase">BLUNT REALISM // 4-MIN FILM</span>
+            <span class="text-xs text-amber-300 font-semibold">10 Chapters · Full HD (1920×1080) · Turkish Audio / Verified DOJ &amp; UNODC Data</span>
+          </div>
+          <a href="/special/kuresel-narko-likidite-ve-nekro-aklama-dosyasi.html?force=tr" class="text-xs font-semibold text-sky-300 hover:text-sky-200 underline">Türkçe Rapor ↗</a>
+        </div>
+        <h2 class="text-lg sm:text-xl font-bold text-white">🎬 4-Min Blunt Realism Forensic Documentary (Turkish Audio / Full Data)</h2>
+        <div class="overflow-hidden rounded-xl border border-slate-800 bg-black">
+          <video controls playsInline preload="metadata" class="w-full rounded-xl bg-black max-h-[540px]">
+            <source src="/video/narko-likidite-nekro-aklama-4dk-tr.mp4" type="video/mp4" />
+            Your browser does not support HTML5 video playback.
+          </video>
+        </div>
+      </section>
+
+
+  <!-- SECTION 1: EXECUTIVE SYNTHESIS -->
+  <section id="sec-overview" class="space-y-6">
+    <div class="bg-white rounded-xl border border-stone-200 p-6 shadow-sm">
+      <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
+        <div class="max-w-3xl space-y-3">
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-red-800 bg-red-50 border border-red-200 px-2.5 py-0.5 rounded">
+            Executive Synthesis &amp; Structural Findings
+          </span>
+          <h2 class="text-2xl font-bold text-slate-900">
+            From Emergency Interbank Dollar Liquidity to Disappeared-Identity Shell Laundering
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+            This interactive intelligence synthesis examines two interconnected phases of transnational illicit finance: first, how physical U.S. dollar narcotics proceeds were converted into book-entry correspondent balances across global banks during the 2007&ndash;2009 credit freeze; and second, how post-2010 U.S. regulatory crackdowns drove Mexican cartels toward simulated digital invoicing (<em>factureras</em> / EFOS) powered by the active legal identities of Mexico&rsquo;s forcibly disappeared (<em>desaparecidos</em>) and unidentified deceased. Use the navigation bar above or explore the interactive telemetry cards below to inspect verified legal records and forensic mechanics.
+          </p>
+        </div>
+        <div class="bg-stone-50 border border-stone-200 rounded-lg p-4 lg:w-80 shrink-0 text-xs space-y-2">
+          <div class="font-bold text-slate-800 uppercase tracking-wider">&#9888; Verification Standard</div>
+          <p class="text-slate-600 leading-relaxed">
+            Every figure is anchored in U.S. DOJ Deferred Prosecution Agreements, Senate PSI reports, FinCEN/OCC/OFAC orders, Mexican SAT/UIF/RNPDNO filings, and Tier-1 investigative journalism. Unsubstantiated claims (such as UNODC&rsquo;s underlying interbank loan ledger) are explicitly flagged as <code class="bg-stone-200 px-1 py-0.5 rounded text-slate-800 font-mono">[NOT VERIFIED IN PUBLIC RECORDS]</code>.
+          </p>
+        </div>
+      </div>
+
+      <!-- KPI Strip -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6 pt-6 border-t border-stone-200">
+        <div class="bg-stone-50 rounded-lg p-4 border border-stone-200">
+          <div class="text-xs font-semibold text-slate-500 uppercase">Unmonitored Flows (Wachovia + HSBC)</div>
+          <div class="text-2xl font-extrabold text-slate-900 mt-1 tab-badge">&gt;$1.05 Trillion</div>
+          <p class="text-xs text-slate-600 mt-1">~$378.4B Wachovia CDC flows + &gt;$670B HSBC wires &amp; &gt;$9.4B HBMX bulk USD</p>
+        </div>
+        <div class="bg-stone-50 rounded-lg p-4 border border-stone-200">
+          <div class="text-xs font-semibold text-slate-500 uppercase">Cumulative Bank Penalties (6 Cases)</div>
+          <div class="text-2xl font-extrabold text-red-800 mt-1 tab-badge">~$7.85 Billion</div>
+          <p class="text-xs text-slate-600 mt-1">Spanning Wachovia (2010) through TD Bank&rsquo;s historic $3.09B plea &amp; asset cap (2024)</p>
+        </div>
+        <div class="bg-stone-50 rounded-lg p-4 border border-stone-200">
+          <div class="text-xs font-semibold text-slate-500 uppercase">Mexico Unlocated &amp; Forensic Void</div>
+          <div class="text-2xl font-extrabold text-slate-900 mt-1 tab-badge">~134,000 / 72,172</div>
+          <p class="text-xs text-slate-600 mt-1">~134k unlocated persons (late 2026) &amp; 72,172 unidentified bodies in SEMEFO (2006&ndash;2024)</p>
+        </div>
+        <div class="bg-stone-50 rounded-lg p-4 border border-stone-200">
+          <div class="text-xs font-semibold text-slate-500 uppercase">SAT Shell / EFOS Ecosystem</div>
+          <div class="text-2xl font-extrabold text-amber-800 mt-1 tab-badge">&gt;600,000 Shells</div>
+          <p class="text-xs text-slate-600 mt-1">Documented utilizing stolen &amp; deceased identities; 11,492M MXN in federal contracts</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top 5 Structural Takeaways Interactive Selector -->
+    <div class="bg-white rounded-xl border border-stone-200 p-6 shadow-sm">
+      <div class="mb-4">
+        <h3 class="text-lg font-bold text-slate-900">Top 5 Structural Takeaways (Click to Inspect Forensic Evidence)</h3>
+        <p class="text-sm text-slate-600">Select each structural pillar below to examine how systemic banking incentives and administrative registry gaps converge.</p>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 space-y-2" id="takeaway-buttons">
+          <button onclick="selectTakeaway(0)" class="takeaway-btn w-full text-left p-3.5 rounded-lg border border-slate-900 bg-slate-900 text-white transition">
+            <div class="text-xs font-bold uppercase tracking-wider text-amber-400">Pillar 01</div>
+            <div class="font-semibold text-sm mt-0.5">Counter-Cyclical Illicit Dollar Supply in Credit Freezes</div>
+          </button>
+          <button onclick="selectTakeaway(1)" class="takeaway-btn w-full text-left p-3.5 rounded-lg border border-stone-200 bg-stone-50 text-slate-800 hover:bg-stone-100 transition">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Pillar 02</div>
+            <div class="font-semibold text-sm mt-0.5">Correspondent Regulatory Arbitrage &amp; DPA Recidivism</div>
+          </button>
+          <button onclick="selectTakeaway(2)" class="takeaway-btn w-full text-left p-3.5 rounded-lg border border-stone-200 bg-stone-50 text-slate-800 hover:bg-stone-100 transition">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Pillar 03</div>
+            <div class="font-semibold text-sm mt-0.5">Migration from Bulk Cash to Digital Invoice Layering (EFOS)</div>
+          </button>
+          <button onclick="selectTakeaway(3)" class="takeaway-btn w-full text-left p-3.5 rounded-lg border border-stone-200 bg-stone-50 text-slate-800 hover:bg-stone-100 transition">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Pillar 04</div>
+            <div class="font-semibold text-sm mt-0.5">Mexico&rsquo;s Forensic Collapse as an Identity-Theft Engine</div>
+          </button>
+          <button onclick="selectTakeaway(4)" class="takeaway-btn w-full text-left p-3.5 rounded-lg border border-stone-200 bg-stone-50 text-slate-800 hover:bg-stone-100 transition">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Pillar 05</div>
+            <div class="font-semibold text-sm mt-0.5">Quantitative Telemetry for Supervisory Early Warning</div>
+          </button>
+        </div>
+        <div class="lg:col-span-7 bg-stone-50 border border-stone-200 rounded-xl p-6 flex flex-col justify-between" id="takeaway-detail">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: 2008 LIQUIDITY CRISIS & PLUMBING -->
+  <section id="sec-liquidity" class="hidden space-y-6">
+    <div class="bg-white rounded-xl border border-stone-200 p-6 shadow-sm">
+      <span class="inline-block text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded">
+        Module 1 &bull; Macro-Liquidity &amp; Repatriation Plumbing
+      </span>
+      <h2 class="text-2xl font-bold text-slate-900 mt-2">
+        The 2008 Credit Freeze &amp; Physical Narco-Dollar Conversion Pipeline
+      </h2>
+      <p class="text-sm sm:text-base text-slate-600 mt-2 leading-relaxed">
+        During the late-2008 global interbank credit freeze, former UNODC Executive Director Antonio Maria Costa asserted that organized crime proceeds out of an estimated $352 billion annual criminal pool provided &ldquo;the only liquid investment capital&rdquo; funding interbank loans for distressed banks. While the specific interbank loan ledger cited by Costa remains <code class="bg-stone-100 px-1.5 py-0.5 rounded text-xs font-mono text-slate-800">[NOT VERIFIED IN PUBLIC RECORDS]</code>, U.S. DOJ and Senate PSI filings documented the exact four-stage financial plumbing converting bulk physical street dollars into liquid U.S. book-entry correspondent reserves across 2004&ndash;2009.
+      </p>
+
+      <!-- Interactive 4-Stage Plumbing Pipeline -->
+      <div class="mt-6">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-slate-700">
+            Interactive 4-Stage Conversion Pipeline (Click Stage to Inspect Forensic Mechanics)
+          </h3>
+          <span class="text-xs text-slate-500">Source: DOJ Wachovia &amp; HSBC Factual Statements</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <button onclick="selectPlumbingStage(0)" id="plumb-btn-0" class="pipeline-step active text-left p-4 rounded-lg border-2 border-red-800 bg-red-50 transition">
+            <div class="text-xs font-bold text-red-800">STAGE 01 &rarr;</div>
+            <div class="font-bold text-slate-900 text-sm mt-1">Southbound Bulk Cash Smuggling</div>
+            <div class="text-xs text-slate-600 mt-1">Evading $10,000 U.S. CTR thresholds via cross-border couriers</div>
+          </button>
+          <button onclick="selectPlumbingStage(1)" id="plumb-btn-1" class="pipeline-step text-left p-4 rounded-lg border-2 border-stone-200 bg-white hover:bg-stone-50 transition">
+            <div class="text-xs font-bold text-slate-500">STAGE 02 &rarr;</div>
+            <div class="font-bold text-slate-900 text-sm mt-1">Mexican CDC &amp; HBMX Placement</div>
+            <div class="text-xs text-slate-600 mt-1">Casas de Cambio &amp; custom teller boxes into USD/Cayman accounts</div>
+          </button>
+          <button onclick="selectPlumbingStage(2)" id="plumb-btn-2" class="pipeline-step text-left p-4 rounded-lg border-2 border-stone-200 bg-white hover:bg-stone-50 transition">
+            <div class="text-xs font-bold text-slate-500">STAGE 03 &rarr;</div>
+            <div class="font-bold text-slate-900 text-sm mt-1">Armored USD Repatriation</div>
+            <div class="text-xs text-slate-600 mt-1">Wachovia Bulk Cash &amp; HBUS NY Banknotes wholesale purchases</div>
+          </button>
+          <button onclick="selectPlumbingStage(3)" id="plumb-btn-3" class="pipeline-step text-left p-4 rounded-lg border-2 border-stone-200 bg-white hover:bg-stone-50 transition">
+            <div class="text-xs font-bold text-slate-500">STAGE 04 &bull;</div>
+            <div class="font-bold text-slate-900 text-sm mt-1">Book-Entry &amp; BMPE Clearing</div>
+            <div class="text-xs text-slate-600 mt-1">Fungible U.S. reserves, global wires &amp; Black Market Peso Exchange</div>
+          </button>
+        </div>
+
+        <div id="plumbing-detail-box" class="mt-4 bg-stone-50 border border-stone-200 rounded-xl p-5">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Chart & Regulatory Breakdown Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-7 bg-white rounded-xl border border-stone-200 p-6 shadow-sm flex flex-col justify-between">
+        <div>
+          <h3 class="text-lg font-bold text-slate-900">Physical USD Repatriation &amp; Unmonitored Channel Scale</h3>
+          <p class="text-xs text-slate-600 mt-1 mb-4">
+            Comparison of verified physical banknote repatriation streams versus high-risk unmonitored correspondent channels documented in Wachovia (2004&ndash;2007) and HSBC (2006&ndash;2008) enforcement filings (USD Billions).
+          </p>
+        </div>
+        <div class="chart-container">
+          <canvas id="liquidityChart"></canvas>
+        </div>
+        <p class="text-xs text-slate-500 mt-3 italic">
+          Key Takeaway: HBUS Banknotes purchased &gt;$4.1B in physical USD from HSBC Mexico in 2008 alone—peaking precisely during the acute global interbank dollar shortage.
+        </p>
+      </div>
+
+      <div class="lg:col-span-5 bg-white rounded-xl border border-stone-200 p-6 shadow-sm space-y-4">
+        <h3 class="text-lg font-bold text-slate-900">2007&ndash;2009 Regulatory Breakdown</h3>
+        <p class="text-xs text-slate-600">
+          How balance-sheet stress and revenue protection systematically neutralized BSA/AML thresholds:
+        </p>
+        <div class="space-y-3 text-xs">
+          <div class="p-3.5 rounded-lg bg-stone-50 border border-stone-200">
+            <div class="font-bold text-slate-900">1. Risk-Rating Suppression (HSBC)</div>
+            <p class="text-slate-600 mt-1">
+              Group compliance rated Mexico and HBMX at its lowest tier (&ldquo;standard/low risk&rdquo;), exempting &gt;$670B in wires and &gt;$9.4B in physical USD purchases from automated BSA alerts while executives feared losing $2.6B in Mexican USD account revenue.
+            </p>
+          </div>
+          <div class="p-3.5 rounded-lg bg-stone-50 border border-stone-200">
+            <div class="font-bold text-slate-900">2. Adverse Selection &amp; Whistleblower Sidelining (Wachovia)</div>
+            <p class="text-slate-600 mt-1">
+              After Union Bank of California exited Mexican CDCs under AML scrutiny (2005&ndash;2007), Wachovia hired a UBOC executive to expand its 22-CDC portfolio with zero written bulk-cash AML policies and sidelined London AML whistleblower Woods.
+            </p>
+          </div>
+          <div class="p-3.5 rounded-lg bg-stone-50 border border-stone-200">
+            <div class="font-bold text-slate-900">3. Supervisory Forbearance (OCC)</div>
+            <p class="text-slate-600 mt-1">
+              The OCC cited HSBC Bank USA for AML deficiencies across four consecutive examination cycles without public enforcement action until DOJ criminal prosecutors intervened in 2012.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: BANK ENFORCEMENT MATRIX -->
+  <section id="sec-enforcement" class="hidden space-y-6">
+    <div class="bg-white rounded-xl border border-stone-200 p-6 shadow-sm">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-red-800 bg-red-50 border border-red-200 px-2.5 py-0.5 rounded">
+            Module 2 &bull; Comparative Enforcement Forensics (2010&ndash;2024)
+          </span>
+          <h2 class="text-2xl font-bold text-slate-900 mt-2">
+            Post-Crisis Landmark Bank Enforcement &amp; Settlement Dossiers
+          </h2>
+          <p class="text-sm text-slate-600 mt-1 max-w-3xl">
+            Explore 15 years of landmark U.S. BSA/AML and sanctions prosecutions. Click any institution in the table or filter by resolution outcome to inspect verified illicit volumes, financial penalties, cartel links, and specific laundering mechanics.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="filterBanks('all')" id="bank-filter-all" class="bank-filter-btn px-3 py-1.5 rounded text-xs font-semibold bg-slate-900 text-white">All 6 Institutions</button>
+          <button onclick="filterBanks('plea')" id="bank-filter-plea" class="bank-filter-btn px-3 py-1.5 rounded text-xs font-semibold bg-stone-100 text-slate-700 hover:bg-stone-200">Guilty Pleas (2018&ndash;2024)</button>
+          <button onclick="filterBanks('dpa')" id="bank-filter-dpa" class="bank-filter-btn px-3 py-1.5 rounded text-xs font-semibold bg-stone-100 text-slate-700 hover:bg-stone-200">DPAs &amp; NPAs (2010&ndash;2019)</button>
+        </div>
+      </div>
+
+      <!-- Penalty Chart -->
+      <div class="mt-6 bg-stone-50 border border-stone-200 rounded-xl p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+          <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wider">
+            Total Financial Penalties &amp; Forfeitures by Institution ($ Millions USD)
+          </h3>
+          <span class="text-xs text-slate-500">Escalation from $160M DPA (2010) to $3,090M Guilty Plea + Asset Cap (2024)</span>
+        </div>
+        <div class="chart-container">
+          <canvas id="enforcementChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Master Comparative Table -->
+      <div class="mt-6 overflow-x-auto border border-stone-200 rounded-xl">
+        <table class="min-w-full divide-y divide-stone-200 text-xs sm:text-sm">
+          <thead class="bg-slate-900 text-stone-100">
+            <tr>
+              <th class="px-4 py-3 text-left font-semibold">Institution</th>
+              <th class="px-4 py-3 text-left font-semibold">Year</th>
+              <th class="px-4 py-3 text-left font-semibold">Verified Illicit / Unmonitored Volume</th>
+              <th class="px-4 py-3 text-left font-semibold">Total Penalty / Outcome</th>
+              <th class="px-4 py-3 text-left font-semibold">Cartels &amp; Primary Mechanism</th>
+              <th class="px-4 py-3 text-center font-semibold">Dossier</th>
+            </tr>
+          </thead>
+          <tbody id="enforcement-table-body" class="divide-y divide-stone-200 bg-white">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Selected Bank Granular Forensic Drawer -->
+      <div id="bank-dossier-detail" class="mt-6 bg-stone-50 border-2 border-slate-800 rounded-xl p-6">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: MEXICO NECRO-LAUNDERING -->
+  <section id="sec-necro" class="hidden space-y-6">
+    <div class="bg-white rounded-xl border border-stone-200 p-6 shadow-sm">
+      <span class="inline-block text-xs font-bold uppercase tracking-wider text-red-800 bg-red-50 border border-red-200 px-2.5 py-0.5 rounded">
+        Module 3 &bull; Forensic Collapse &amp; Corporate Identity Usurpation
+      </span>
+      <h2 class="text-2xl font-bold text-slate-900 mt-2">
+        Mexico&rsquo;s &ldquo;Necro-Laundering&rdquo;: Identity Usurpation of the Disappeared &amp; Unidentified Dead
+      </h2>
+      <p class="text-sm sm:text-base text-slate-600 mt-2 leading-relaxed">
+        As post-2010 U.S. regulatory pressure constricted direct bulk-cash deposits at Mexican banks, the Sinaloa Cartel and CJNG pivoted toward corporate layering via simulated digital tax invoices (<em>factureras</em> / EFOS). This apparatus intersects structurally with Mexico&rsquo;s forensic crisis: without an identified body, civil authorities cannot issue a death certificate (<em>acta de defunci&oacute;n</em>), leaving ~134,000 unlocated persons and 72,172 unidentified remains legally alive across RENAPO, INE, SAT, and commercial banking registries.
+      </p>
+
+      <!-- Interactive 5-Stage Forensic Flow -->
+      <div class="mt-6">
+        <h3 class="text-sm font-bold uppercase tracking-wider text-slate-700 mb-3">
+          Step-by-Step Forensic Flow (Select Any Node to Inspect Institutional &amp; Criminal Mechanics)
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+          <button onclick="selectNecroStep(0)" id="necro-btn-0" class="pipeline-step active text-left p-3.5 rounded-lg border-2 border-red-800 bg-red-50 transition">
+            <div class="text-xs font-bold text-red-800">01. DISAPPEARANCE</div>
+            <div class="font-bold text-slate-900 text-xs sm:text-sm mt-1">Corpse Absence &amp; Credential Seizure</div>
+          </button>
+          <button onclick="selectNecroStep(1)" id="necro-btn-1" class="pipeline-step text-left p-3.5 rounded-lg border-2 border-stone-200 bg-white hover:bg-stone-50 transition">
+            <div class="text-xs font-bold text-slate-500">02. REGISTRY VOID</div>
+            <div class="font-bold text-slate-900 text-xs sm:text-sm mt-1">RENAPO / INE / RFC Persistence</div>
+          </button>
+          <button onclick="selectNecroStep(2)" id="necro-btn-2" class="pipeline-step text-left p-3.5 rounded-lg border-2 border-stone-200 bg-white hover:bg-stone-50 transition">
+            <div class="text-xs font-bold text-slate-500">03. KEY HIJACKING</div>
+            <div class="font-bold text-slate-900 text-xs sm:text-sm mt-1">Notarial Backdating &amp; SAT e.firma</div>
+          </button>
+          <button onclick="selectNecroStep(3)" id="necro-btn-3" class="pipeline-step text-left p-3.5 rounded-lg border-2 border-stone-200 bg-white hover:bg-stone-50 transition">
+            <div class="text-xs font-bold text-slate-500">04. EFOS / FACTURERAS</div>
+            <div class="font-bold text-slate-900 text-xs sm:text-sm mt-1">Shell Charters &amp; Simulated CFDIs</div>
+          </button>
+          <button onclick="selectNecroStep(4)" id="necro-btn-4" class="pipeline-step text-left p-3.5 rounded-lg border-2 border-stone-200 bg-white hover:bg-stone-50 transition">
+            <div class="text-xs font-bold text-slate-500">05. INTEGRATION</div>
+            <div class="font-bold text-slate-900 text-xs sm:text-sm mt-1">Account Draining &amp; Cross-Border Wires</div>
+          </button>
+        </div>
+
+        <div id="necro-step-detail" class="mt-4 bg-stone-50 border border-stone-200 rounded-xl p-5">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Forensic Demographics Chart + Documented Case Studies -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-6 bg-white rounded-xl border border-stone-200 p-6 shadow-sm flex flex-col justify-between">
+        <div>
+          <h3 class="text-lg font-bold text-slate-900">Scale of Mexico&rsquo;s Forensic &amp; Identity-Theft Exposure</h3>
+          <p class="text-xs text-slate-600 mt-1 mb-4">
+            Verified milestones from RNPDNO, Quinto Elemento Lab (<em>Crisis Forense</em>), and state prosecutor identity-usurpation complaints (2006&ndash;2026).
+          </p>
+        </div>
+        <div class="chart-container">
+          <canvas id="necroChart"></canvas>
+        </div>
+        <div class="mt-3 p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs text-amber-950">
+          <strong>Database Silo Note:</strong> While SAT explicitly confirmed that EFOS register deceased persons (<em>personas fallecidas</em>) and stolen identities, an aggregate cross-match linking RNPDNO <em>desaparecidos</em> directly to Article 69-B EFOS shareholders remains <code class="font-mono bg-amber-100 px-1 rounded">[NOT VERIFIED IN PUBLIC RECORDS]</code>.
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 bg-white rounded-xl border border-stone-200 p-6 shadow-sm space-y-4">
+        <h3 class="text-lg font-bold text-slate-900">Documented Real-World Case Studies</h3>
+        <p class="text-xs text-slate-600">
+          Verified enforcement actions and investigative journalism exposing identity theft, notarial collusion, and cartel shell networks:
+        </p>
+        <div class="space-y-3 text-xs max-h-[390px] overflow-y-auto pr-1">
+          <div class="p-3.5 rounded-lg bg-stone-50 border border-stone-200">
+            <div class="flex justify-between font-bold text-slate-900">
+              <span>SAT &gt;600,000 Facade Entities &amp; Deceased Shareholders</span>
+              <span class="text-red-800">2017&ndash;2025</span>
+            </div>
+            <p class="text-slate-600 mt-1">
+              SAT uncovered simulation networks exceeding 600,000 facade firms (30B MXN tax evasion) registering dead individuals (<em>personas fallecidas</em>) as partners/workers and single workers on 27 simultaneous payrolls—reaffirmed in Oct 2025 24-day seal-suspension reforms.
+            </p>
+          </div>
+          <div class="p-3.5 rounded-lg bg-stone-50 border border-stone-200">
+            <div class="flex justify-between font-bold text-slate-900">
+              <span>HSI New York &amp; UIF/OFAC Cartel EFOS Networks</span>
+              <span class="text-red-800">2025&ndash;2026</span>
+            </div>
+            <p class="text-slate-600 mt-1">
+              HSI NY &amp; DOJ (Dec 2026) uncovered &gt;100 <em>empresas fantasma</em> laundering &ge;$77M for Sinaloa/CJNG (&ldquo;Brother Wang&rdquo;), following UIF/OFAC&rsquo;s June 2026 sanctions on 20 CJNG <em>huachicol</em> entities using false invoices (tied to $7B in FinCEN SARs).
+            </p>
+          </div>
+          <div class="p-3.5 rounded-lg bg-stone-50 border border-stone-200">
+            <div class="flex justify-between font-bold text-slate-900">
+              <span>Post-Disappearance Bank Account Draining (Jalisco &amp; CDMX)</span>
+              <span class="text-red-800">June&ndash;Aug 2026</span>
+            </div>
+            <p class="text-slate-600 mt-1">
+              Following the July 2026 disappearance of Ricardo Casas Talavera in Zapopan, his bank accounts were emptied without ransom demands; anomalous post-disappearance bank movements were likewise detected after Zafar and Jafett vanished in CDMX (June 2026).
+            </p>
+          </div>
+          <div class="p-3.5 rounded-lg bg-stone-50 border border-stone-200">
+            <div class="flex justify-between font-bold text-slate-900">
+              <span>Notar&iacute;a No. 29 Blank-Folio Backdating &amp; Despojo Rings</span>
+              <span class="text-red-800">FGJEM / 2026</span>
+            </div>
+            <p class="text-slate-600 mt-1">
+              Prosecutors in Estado de M&eacute;xico (2,449 <em>despojo</em> victims in H1 2026) documented Notary Jos&eacute; Antonio Reyes Duarte leaving blank spaces between protocol folios to insert retroactive deeds using usurped identities, mirroring Xalapa rings stripping 100+ families.
+            </p>
+          </div>
+          <div class="p-3.5 rounded-lg bg-stone-50 border border-stone-200">
+            <div class="flex justify-between font-bold text-slate-900">
+              <span>Public Procurement EFOS (<em>Fantasmas del Erario</em> &amp; Duarte)</span>
+              <span class="text-red-800">2016&ndash;2025</span>
+            </div>
+            <p class="text-slate-600 mt-1">
+              <em>Quinto Elemento Lab</em> &amp; UNAM documented 11,492M MXN in federal contracts awarded to SAT-listed EFOS across 4 administrations, alongside 3,617M MXN diverted via <em>prestanombres</em> in Veracruz (amid ~7,000 state <em>desaparecidos</em>) and 2,000M MXN via worker ID theft at <em>Alimentaci&oacute;n para el Bienestar</em>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: EARLY WARNING INDICATORS & BIBLIOGRAPHY -->
+  <section id="sec-ews" class="hidden space-y-6">
+    <div class="bg-white rounded-xl border border-stone-200 p-6 shadow-sm">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-slate-800 bg-stone-200 px-2.5 py-0.5 rounded">
+            Module 4 &amp; 5 &bull; Quantitative Feature Engineering &amp; Verified Sources
+          </span>
+          <h2 class="text-2xl font-bold text-slate-900 mt-2">
+            Early Warning System (EWS) Feature Matrix &amp; Primary Dossier Index
+          </h2>
+          <p class="text-sm text-slate-600 mt-1 max-w-3xl">
+            Seven quantitative macro-banking and fiscal-demographic anomaly variables engineered from the historical cases in Modules 1&ndash;3 for supervisory risk models, paired with the complete verified legal and investigative bibliography.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <button onclick="filterEWS('all')" id="ews-btn-all" class="ews-filter-btn px-3 py-1.5 rounded text-xs font-semibold bg-slate-900 text-white">All 7 Features</button>
+          <button onclick="filterEWS('macro')" id="ews-btn-macro" class="ews-filter-btn px-3 py-1.5 rounded text-xs font-semibold bg-stone-100 text-slate-700 hover:bg-stone-200">Macro &amp; Banknotes</button>
+          <button onclick="filterEWS('banking')" id="ews-btn-banking" class="ews-filter-btn px-3 py-1.5 rounded text-xs font-semibold bg-stone-100 text-slate-700 hover:bg-stone-200">Branch &amp; Compliance</button>
+          <button onclick="filterEWS('fiscal')" id="ews-btn-fiscal" class="ews-filter-btn px-3 py-1.5 rounded text-xs font-semibold bg-stone-100 text-slate-700 hover:bg-stone-200">Fiscal &amp; Forensic</button>
+        </div>
+      </div>
+
+      <!-- EWS Cards Grid -->
+      <div id="ews-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+
+    <!-- Verified Bibliography & Primary Dossier Index -->
+    <div class="bg-white rounded-xl border border-stone-200 p-6 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
+        <div>
+          <h3 class="text-lg font-bold text-slate-900">Verified Bibliography &amp; Primary Dossier Index</h3>
+          <p class="text-xs text-slate-600">Search or filter official government/judicial filings and Tier-1 investigative journalism reports.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <input type="text" id="bib-search" onkeyup="renderBibliography()" placeholder="Search docket, agency, outlet..." class="px-3 py-1.5 text-xs border border-stone-300 rounded-lg bg-stone-50 focus:outline-none focus:border-slate-800 w-56">
+          <select id="bib-cat" onchange="renderBibliography()" class="px-2.5 py-1.5 text-xs border border-stone-300 rounded-lg bg-stone-50 focus:outline-none focus:border-slate-800">
+            <option value="all">All Categories</option>
+            <option value="official">Official Legal &amp; Regulatory</option>
+            <option value="journalism">Investigative Journalism &amp; NGO</option>
+          </select>
+        </div>
+      </div>
+      <div id="bib-list" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="border-t border-stone-200 bg-white mt-12 py-6">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+    <div>
+      Forensic Finance &amp; Transnational Organized Crime Investigation &bull; Multi-Jurisdictional OSINT Synthesis (2008&ndash;2026)
+    </div>
+    <div>
+      Strict Verification Protocol: Unverified records explicitly marked <code class="font-mono text-slate-700">[NOT VERIFIED IN PUBLIC RECORDS]</code>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const takeawaysData = [
+    {
+      code: "PILLAR 01 // MACRO-LIQUIDITY ABSORPTION",
+      title: "Counter-Cyclical Illicit Dollar Supply During Systemic Credit Freezes",
+      summary: "Narcotics trafficking generates uninterrupted physical U.S. dollar cash surpluses independent of macroeconomic credit contractions. During the 2007–2009 interbank freeze, global banks absorbed billions in physical narco-dollars through wholesale Banknotes purchases and armored-car repatriation from Mexico, converting street cash into fungible book-entry correspondent balances.",
+      evidence: "HSBC Bank USA purchased over $9.4B in physical USD from HSBC Mexico (2006–2008), surging to over $4.1B in 2008 alone—the exact year unsecured interbank markets seized—while Wachovia processed $4.73B in Mexican Casa de Cambio bulk cash alongside ~$373.6B in wires.",
+      caveat: "Former UNODC Chief Antonio Maria Costa's Dec 2009 claim that drug profits funded specific interbank loans out of $352B in annual criminal proceeds remains [NOT VERIFIED IN PUBLIC RECORDS] as to exact recipient banks."
+    },
+    {
+      code: "PILLAR 02 // REGULATORY ARBITRAGE",
+      title: "Structural Regulatory Arbitrage & Post-DPA Compliance Recidivism",
+      summary: "Across 15 years of BSA/AML enforcement from Wachovia (2010) to TD Bank (2024), commercial banking divisions captured immediate fee revenue and USD deposit volume by assigning 'standard-risk' ratings to high-risk Mexican corridors, leaving automated alerts uninvestigated, or deeming sub-$10,000 structured border deposits non-suspicious.",
+      evidence: "Banamex USA left >18,000 alerts ($142M+ remittances) uninvestigated while earning >$92M net MSB profit; Rabobank institutionalized sub-$10,000 cash acceptance at Calexico/Tecate branches; HSBC and Standard Chartered both exhibited documented compliance recidivism under active DPAs.",
+      caveat: "Until TD Bank's historic October 2024 felony conspiracy guilty plea ($3.09B payout + mandatory U.S. retail asset cap), DPAs avoided corporate guilty pleas and balance-sheet growth caps."
+    },
+    {
+      code: "PILLAR 03 // CORPORATE LAYERING SHIFT",
+      title: "Migration from Physical Bulk-Cash Placement to Digital Invoice Layering (EFOS)",
+      summary: "As post-2010 U.S. enforcement and Mexican USD cash restrictions curtailed direct teller-window placement, the Sinaloa Cartel and CJNG expanded domestic and cross-border corporate layering via simulated digital tax receipts (CFDIs) emitted by Empresas que Facturan Operaciones Simuladas (EFOS / factureras).",
+      evidence: "Joint UIF, OFAC, and HSI New York actions (2025–2026) documented Sinaloa and CJNG networks exceeding 100 shell entities laundering >$77M in drug proceeds and cross-border fuel contraband (huachicol), linked to over 160 FinCEN SARs totaling $7 billion.",
+      caveat: "Cartel-linked factureras converge operationally with public procurement fraud networks that extracted 11,492M MXN across four federal administrations."
+    },
+    {
+      code: "PILLAR 04 // IDENTITY-THEFT NEXUS",
+      title: "Mexico's Forensic Collapse as an Identity-Theft Enabler ('Necro-Laundering')",
+      summary: "Mexico's accumulation of ~134,000 unlocated persons (late 2026) and 72,172 unidentified remains in forensic custody (2006–2024) creates an expansive pool of uncancelled legal identities. Without an identified corpse, no acta de defunción issues, leaving CURP, INE, and SAT e.firma credentials active across KYC portals.",
+      evidence: "SAT confirmed >600,000 shell entities utilizing stolen identities and deceased persons (personas fallecidas) as partners/employees; FGJEM documented Notary No. 29 leaving blank protocol folios for backdated deeds; prosecutors documented post-disappearance bank account draining in Jalisco and CDMX (2026).",
+      caveat: "An official aggregate cross-match by SAT or UIF quantifying exact RNPDNO-listed desaparecidos registered as Article 69-B EFOS shareholders remains [NOT VERIFIED IN PUBLIC RECORDS] due to disconnected databases."
+    },
+    {
+      code: "PILLAR 05 // QUANTITATIVE EARLY WARNING",
+      title: "Observable Telemetry Across Macro, Banking, and Fiscal-Demographic Signals",
+      summary: "Despite deliberate obfuscation by money launderers and complicit insiders, cross-border narco-liquidity surges and identity-theft corporate charters generate measurable statistical anomalies across regulatory datasets.",
+      evidence: "Key signals include regional physical USD banknote surpluses exceeding tourism baselines during interbank spread spikes, sub-$10,000 branch deposit clustering, collapsed alert-to-SAR ratios, and municipal spikes in zero-payroll corporate charters weighted by disappearance/SEMEFO rates.",
+      caveat: "Combining SAT CFDI graph analytics with RENAPO Plataforma Única de Identidad (PUI) cross-checks enables intervention within SAT's 24-day digital-seal suspension window."
+    }
+  ];
+
+  const plumbingStages = [
+    {
+      step: "STAGE 01 // PLACEMENT EVASION",
+      title: "Southbound Bulk Cash Smuggling Across the U.S.–Mexico Border",
+      mechanics: "Retail narcotics distribution across U.S. cities generated massive volumes of low-denomination physical U.S. currency. Because domestic cash deposits exceeding $10,000 trigger mandatory Currency Transaction Reports (CTRs) and Suspicious Activity Reports (SARs), trafficking cells consolidated bulk USD shipments and smuggled them southward into Mexico via vehicles and couriers.",
+      metrics: "FinCEN issued its formal Advisory on Bulk Cash Smuggling into Mexico in April 2006 after observing multi-billion-dollar surges in physical U.S. banknotes returning from Mexican financial institutions.",
+      controlsBypassed: "U.S. domestic retail CTR ($10,000 threshold) and geographic targeting controls."
+    },
+    {
+      step: "STAGE 02 // MEXICAN INTERMEDIATION",
+      title: "Mexican Casas de Cambio (CDCs) & HSBC Mexico (HBMX) Teller Windows",
+      mechanics: "Once inside Mexico, physical dollars entered regulated institutions via two primary vectors: (1) licensed non-bank currency exchange houses (casas de cambio such as Casa de Cambio Puebla) converting bulk USD into pesos or outbound wires; and (2) commercial bank branches—principally HSBC Mexico (acquired from Bital in 2002/2004)—where cartel operatives deposited hundreds of thousands of dollars daily using custom-built cash boxes engineered to fit teller-window dimensions, including into 35,000 Cayman Islands USD accounts serviced inside Mexico.",
+      metrics: "22 Mexican CDCs serviced at Wachovia; 2,200 high-risk Cayman Islands USD accounts at HBMX holding ~$205M without basic KYC documentation.",
+      controlsBypassed: "Mexican bank physical USD deposit verification, beneficial ownership KYC, and Cayman offshore account due diligence."
+    },
+    {
+      step: "STAGE 03 // PHYSICAL REPATRIATION",
+      title: "Armored-Car Bulk Cash & Wholesale 'Banknotes' Repatriation",
+      mechanics: "Because Mexican CDCs and HBMX vaults accumulated physical USD vastly exceeding local Mexican commercial demand, they exported surplus greenbacks back to U.S. correspondent banks via armored transport and couriers. Wachovia operated a dedicated 'bulk cash' service crediting CDC correspondent accounts upon physical receipt, while HSBC Bank USA's (HBUS) New York 'Banknotes' desk purchased physical currency wholesale from HBMX.",
+      metrics: "Wachovia processed $4,728,626,300 in unmonitored Mexican CDC bulk cash (May 2004–May 2007) within ~$14B total high-risk correspondent bulk cash. HBUS purchased >$9.4B in physical USD from HBMX (July 2006–Dec 2008), including >$4.1B in 2008 alone and >$1.1B exported directly from Sinaloa state branches.",
+      controlsBypassed: "Automated BSA transaction monitoring thresholds (completely disabled for HBMX 'standard-risk' flows and absent for Wachovia bulk cash)."
+    },
+    {
+      step: "STAGE 04 // LIQUIDITY INTEGRATION",
+      title: "Fungible Book-Entry Correspondent Balances, Wires & BMPE Settlement",
+      mechanics: "Once credited to U.S. correspondent accounts at Wachovia or HBUS, repatriated narco-dollars became fungible electronic book-entry reserves on U.S. bank balance sheets while funding global wire transfers. Funds settled Black Market Peso Exchange (BMPE) trade schemes (paying U.S. commercial vendors on behalf of peso brokers) or wired directly to U.S. aviation companies purchasing cartel smuggling aircraft.",
+      metrics: "~$373.6B in inadequately monitored CDC wires + >$40B unmonitored RDC + >$20M sequential traveler's checks at Wachovia (wires tied to aircraft carrying >20,000 kg seized cocaine); >$670B in unmonitored HBMX wires at HBUS.",
+      controlsBypassed: "Correspondent wire-originator screening, sequential monetary instrument detection, and OFAC SWIFT header integrity."
+    }
+  ];
+
+  const bankDossiers = [
+    {
+      id: "wachovia",
+      name: "Wachovia Bank, N.A.",
+      parent: "Wells Fargo & Co. (post-2008 merger)",
+      year: "2010",
+      date: "March 16–17, 2010",
+      type: "dpa",
+      agencies: "DOJ (S.D. Fla. DPA), FinCEN, OCC, DEA, IRS-CID, USPIS",
+      illicitVolume: "~$378.4B unmonitored Mexican CDC flows (~$373.6B wires + $4.73B bulk cash); $8.33B lookback SARs",
+      penaltyNum: 160.0,
+      penaltyText: "$160.0M ($110M DOJ forfeiture crediting $110M FinCEN CMP + $50M OCC CMP)",
+      cartels: "Mexican DTOs (Sinaloa Cartel linked to Casa de Cambio Puebla in investigative press)",
+      mechanism: "Correspondent wires, armored bulk-cash repatriation across 22 Mexican CDCs, >$40B unmonitored Remote Deposit Capture (RDC), >$20M sequential traveler's checks (64% with anomalous markings).",
+      forensicNote: "DOJ Factual Statement breaks down ~$378.4B into ~$373.63B in inadequately monitored CDC wires and $4.73B in bulk cash (May 2004–May 2007). Wires traced directly to U.S. aviation accounts buying aircraft seized with >20,000 kg of cocaine. Zero individual bankers charged despite whistleblower Woods's warnings.",
+      citation: "United States v. Wachovia Bank, N.A. DPA & Factual Statement (S.D. Fla., Mar 16, 2010); OCC Consent Order AA-EC-10-17; FinCEN CMP (Mar 17, 2010)."
+    },
+    {
+      id: "hsbc",
+      name: "HSBC Holdings plc & HBUS",
+      parent: "HSBC Group",
+      year: "2012",
+      date: "July 17, 2012 (PSI) / Dec 11, 2012 (DPA)",
+      type: "dpa",
+      agencies: "U.S. Senate PSI, DOJ (E.D.N.Y. DPA), OCC, FinCEN, OFAC",
+      illicitVolume: "≥$881M laundered cartel proceeds; >$670B unmonitored wires & >$9.4B physical USD from HBMX",
+      penaltyNum: 1921.0,
+      penaltyText: "$1.921B ($1.256B DOJ forfeiture + $665M civil penalties) + 5-yr independent monitor",
+      cartels: "Sinaloa Cartel & Norte del Valle Cartel",
+      mechanism: "Custom teller-window cash boxes at HBMX, 'standard-risk' rating exemption, NY Banknotes physical USD repatriation (>$4.1B in 2008; >$1.1B from Sinaloa), 35,000 Cayman USD accounts, BMPE wires, SWIFT wire stripping.",
+      forensicNote: "Mexican wiretaps recorded a drug lord calling HBMX 'the place to launder money.' Internal emails showed HSBC resistance to closing accounts due to $2.6B in Mexican USD revenue. ICIJ FinCEN Files (2020) later showed >$900M moved for suspect shell clients during DPA probation.",
+      citation: "U.S. Senate PSI Report (Jul 17, 2012); United States v. HSBC Bank USA, N.A. DPA, No. 1:12-cr-00763-ILG (E.D.N.Y., Dec 11, 2012)."
+    },
+    {
+      id: "banamex",
+      name: "Citigroup (Banamex USA)",
+      parent: "Citigroup Inc.",
+      year: "2015–2017",
+      date: "July 22, 2015 (FDIC/CDBO) & May 22, 2017 (DOJ)",
+      type: "dpa",
+      agencies: "FDIC, California DBO, DOJ MLARS & USAO D. Mass.",
+      illicitVolume: ">$142M in potentially suspicious U.S.–Mexico remittances across >18,000 uninvestigated alerts (2007–2012)",
+      penaltyNum: 237.44,
+      penaltyText: "$237.44M cumulative ($140M 2015 CMP + $97.44M 2017 DOJ NPA forfeiture) + charter surrender",
+      cartels: "U.S.–Mexico narcotics remittance corridors (specific cartel names [NOT VERIFIED IN PUBLIC RECORDS])",
+      mechanism: "Willful failure to staff BSA compliance or investigate >18,000 automated alerts on high-risk Money Services Business (MSB) remittances while generating >$92M in net MSB profit.",
+      forensicNote: "The $140M civil penalty equaled one-sixth of BUSA's total assets, prompting Citigroup to liquidate and surrender BUSA's banking charter. Three former executives were banned from banking and four were fined personally ($30k–$90k).",
+      citation: "FDIC/CDBO Joint Order to Pay CMP (Jul 22, 2015); DOJ Banamex USA Non-Prosecution Agreement (May 22, 2017)."
+    },
+    {
+      id: "rabobank",
+      name: "Rabobank, N.A.",
+      parent: "Coöperatieve Rabobank U.A.",
+      year: "2018",
+      date: "February 7, 2018",
+      type: "plea",
+      agencies: "DOJ (S.D. Cal. Guilty Plea), OCC",
+      illicitVolume: "'Hundreds of millions of dollars' in untraceable Mexican cash (exact gross sum beyond $368.7M forfeiture [NOT VERIFIED IN PUBLIC RECORDS])",
+      penaltyNum: 369.2,
+      penaltyText: "$369.20M ($368,701,259 DOJ forfeiture + $500,000 statutory max fine) + 2-yr probation",
+      cartels: "Cross-border Mexican DTO cash couriers (specific cartel names [NOT VERIFIED IN PUBLIC RECORDS])",
+      mechanism: "Bulk cash placement & internal policy treating structured sub-$10,000 border deposits at Calexico (2 blocks from Mexico) and Tecate branches as non-suspicious, plus felony obstruction of OCC examiners.",
+      forensicNote: "Rabobank pleaded guilty to felony conspiracy to obstruct OCC supervision after concealing internal AML audit findings and suppressing continuing-activity SARs to protect border deposit growth.",
+      citation: "United States v. Rabobank, N.A., No. 18-cr-0614 Plea Agreement (S.D. Cal., Feb 7, 2018); OCC Consent Order AA-WE-2017-82."
+    },
+    {
+      id: "scb",
+      name: "Standard Chartered Bank",
+      parent: "Standard Chartered PLC",
+      year: "2012–2019",
+      date: "Aug/Dec 2012, Aug 2014, Apr 9, 2019",
+      type: "dpa",
+      agencies: "DOJ, OFAC, NYDFS, Federal Reserve, Manhattan DA, UK FCA",
+      illicitVolume: "Thousands of illicit transactions worth hundreds of millions of dollars violating IEEPA sanctions & correspondent AML",
+      penaltyNum: 2067.0,
+      penaltyText: "~$2.067B cumulative across 3 waves (~$667M in 2012; $300M in 2014; ~$1.1B in 2019)",
+      cartels: "Mexican cartel nexus [NOT VERIFIED IN PUBLIC RECORDS]; Iran, Sudan, Syria, Myanmar, Cuba, Zimbabwe & UAE/African correspondents",
+      mechanism: "Deliberate SWIFT wire stripping to evade OFAC filters and systemic correspondent KYC/AML failures in UAE, Bahrain, Uganda, and Tanzania persisting after the 2012 DPA.",
+      forensicNote: "Exemplifies structural DPA recidivism: SCB failed to remediate AML surveillance after its 2012 settlement, incurring a $300M NYDFS penalty in 2014 and a third ~$1.1B multi-agency enforcement wave in April 2019.",
+      citation: "2012 DOJ DPA & NYDFS Order; 2014 NYDFS Order; Apr 9, 2019 Amended DOJ DPA, OFAC Settlement, NYDFS Order & UK FCA Final Notice."
+    },
+    {
+      id: "tdbank",
+      name: "TD Bank, N.A. & TDBUSH",
+      parent: "Toronto-Dominion Bank",
+      year: "2024",
+      date: "October 10, 2024 (approved Nov 7, 2024)",
+      type: "plea",
+      agencies: "DOJ (Guilty Pleas), FinCEN, OCC, Federal Reserve",
+      illicitVolume: ">$670M ($671M reported) laundered across 3 criminal networks (2019–2023), incl. $39M via ATM cards in Colombia",
+      penaltyNum: 3090.0,
+      penaltyText: "~$3.09B net payout + mandatory U.S. retail asset cap + 5-yr probation",
+      cartels: "Global drug cartels, Mexican/Chinese fentanyl networks & Colombian launderers (specific cartel names [NOT VERIFIED IN PUBLIC RECORDS])",
+      mechanism: "Chronic AML underinvestment, unmonitored transaction channels, massive SAR backlogs, and employee bribery (gift cards/valuables) to bypass KYC and issue ATM cards for Colombian cash extraction.",
+      forensicNote: "First U.S. bank in history to plead guilty to conspiracy to commit money laundering. OCC imposed an unprecedented U.S. retail asset cap halting balance-sheet growth; over two dozen individuals including 5 bank insiders were prosecuted.",
+      citation: "United States v. TD Bank, N.A. & TDBUSH Plea Agreements (Oct 10, 2024); FinCEN Consent Order (Oct 10, 2024); OCC & Fed Orders."
+    }
+  ];
+
+  const necroSteps = [
+    {
+      code: "STAGE 01 // FORCED DISAPPEARANCE & CREDENTIAL CAPTURE",
+      title: "Absence of Identified Corpse Blocks Death Registration",
+      registryGap: "Mexican civil registry law prohibits issuing an official death certificate (acta de defunción) without an identified human body. Between 2006 and late 2026, ~134,000 persons were registered as unlocated (RNPDNO) while 72,172 unidentified remains accumulated in state forensic facilities (SEMEFO) and common graves.",
+      criminalAction: "Criminal cells abduct victims and seize physical INE voter cards, bank cards, and mobile devices (sometimes later recovered near clandestine graves). Meanwhile, skeletal remains in fosas clandestinas frequently lack soft-tissue fingerprints, and the federal Banco Nacional de Datos Forenses (BNDF) remained non-operational as of May 2026.",
+      impact: "Victims remain legally alive in state and commercial databases indefinitely."
+    },
+    {
+      code: "STAGE 02 // REGISTRY PERSISTENCE & JUDICIAL BARRIERS",
+      title: "Active CURP (RENAPO), INE, and RFC (SAT) Profiles",
+      registryGap: "Siloed civil, electoral, tax, and credit-bureau databases remain query-active. While families can petition courts for a Declaración Especial de Ausencia after 3 months, IMDHD surveys show 59% of disappeared victims were primary household earners, leaving 77% of families with lower income and unable to navigate costly court filings.",
+      criminalAction: "Criminal networks verify that the victim's CURP, INE nominal status, and SAT RFC pass automated KYC onboarding checks. Even after RENAPO launched the Plataforma Única de Identidad (PUI), El Clip and WIRED en Español (2026) documented major blind spots for unreported disappearances and migrants.",
+      impact: "17,592 criminal complaints for identity usurpation were filed across state prosecutors between January and October 2026 alone (~58 daily)."
+    },
+    {
+      code: "STAGE 03 // NOTARIAL & CRYPTOGRAPHIC HIJACKING",
+      title: "Corrupt Notaries (Blank Folios) & SAT e.firma Usurpation",
+      registryGap: "Incorporating a Mexican company or transferring property requires a notario público and a cryptographic SAT e.firma / sello digital. Weak audits at state Archivos Generales de Notarías and identity theft at SAT registration modules enable fraudulent certification.",
+      criminalAction: "FGJEM investigations into Notaría No. 29 (Nezahualcóyotl) revealed corrupt notaries deliberately leaving blank spaces between folios and dates in physical protocol books to retroactively insert backdated deeds and corporate charters using usurped identities, while fiscal syndicates hijack SAT e.firma keys.",
+      impact: "Produces legally valid actas constitutivas and public property deeds (escrituras públicas) without the victim's presence or consent."
+    },
+    {
+      code: "STAGE 04 // EMPRESAS FANTASMA & SIMULATED INVOICING (EFOS)",
+      title: "Chartering Factureras & Emitting Simulated Digital Receipts (CFDIs)",
+      registryGap: "SAT's Article 69-B enforcement historically operated ex-post after shell companies had already issued billions in simulated invoices, lacking a unified public beneficial-ownership registry.",
+      criminalAction: "Disappeared, vulnerable, or deceased identities are registered as nominal partners (prestanombres) or workers (including workers listed on 27 simultaneous payrolls). The resulting EFOS emit simulated digital invoices (CFDIs) to legitimize cartel drug proceeds, fuel contraband (huachicol), and public contract diversions.",
+      impact: "SAT uncovered >600,000 facade entities utilizing stolen and deceased identities (30B MXN tax evasion); Quinto Elemento Lab documented 11,492M MXN in federal contracts awarded to EFOS."
+    },
+    {
+      code: "STAGE 05 // BANKING & CROSS-BORDER INTEGRATION",
+      title: "Direct Account Draining, Real Estate Despojo & International Wires",
+      registryGap: "Commercial bank onboarding relies on notarized corporate deeds, active INE/CURP checks, and valid SAT constancias de situación fiscal.",
+      criminalAction: "Operators either drain the disappeared victim's existing bank accounts directly (as documented in Zapopan, Jalisco and CDMX in June–August 2026) or open new corporate bank accounts and credit lines to layer funds across 100+ shell firms into luxury real estate, property dispossession (despojo, >15,000 victims in H1 2026), and cross-border wires.",
+      impact: "Integrates illicit cartel and corruption proceeds into domestic real estate and global financial channels."
+    }
+  ];
+
+  const ewsFeatures = [
+    {
+      id: "ews-1",
+      domain: "macro",
+      domainLabel: "Macro / Banknotes",
+      name: "1. Cross-Border Physical USD Surplus Ratio",
+      definition: "Ratio of regional physical USD banknotes repatriated or sold to U.S. banks relative to formal bilateral cash tourism and border retail USD receipts.",
+      anchor: "Wachovia ($4.73B CDC bulk cash) & HBUS Banknotes (>$9.4B HBMX physical USD; >$4.1B in 2008; >$1.1B from Sinaloa state).",
+      threshold: "Physical USD banknote exports from a sub-national corridor exceed tourism/trade baseline by ≥ 2.5 standard deviations, especially when interbank USD spreads widen.",
+      sources: "FinCEN CMIR filings, Federal Reserve banknote shipment logs, Banxico / CNBV regional USD cash series, INEGI border trade accounts."
+    },
+    {
+      id: "ews-2",
+      domain: "macro",
+      domainLabel: "Macro-Liquidity",
+      name: "2. Interbank Stress Deposit Divergence",
+      definition: "Spread-conditioned growth differential between a bank's foreign correspondent/offshore cash-funded USD deposits and domestic real-sector commercial deposits.",
+      anchor: "2008 interbank credit freeze (UNODC disclosure) & HBUS 2008 physical USD surge alongside $205M high-risk Cayman USD balances.",
+      threshold: "Foreign correspondent or offshore USD cash-funded deposit inflows rank in top peer decile while unsecured interbank funding spreads (SOFR/LIBOR-OIS) spike during domestic deposit contraction.",
+      sources: "Federal Reserve FR Y-9C / Call Reports, BIS Locational Banking Statistics, interbank funding spread series."
+    },
+    {
+      id: "ews-3",
+      domain: "banking",
+      domainLabel: "Retail Branch Cash",
+      name: "3. Sub-CTR Border Structuring & Vault Ratio",
+      definition: "Share of branch cash deposits clustered just below the $10,000 statutory CTR threshold combined with branch physical cash-in to cash-out ratio.",
+      anchor: "Rabobank Calexico & Tecate border branches ('hundreds of millions' in Mexican cash; internal policy accepting sub-$10,000 structured deposits).",
+      threshold: "Branch cash-in/cash-out ratio ≥ 3x regional retail peer median coupled with statistically significant deposit clustering in the $7,500–$9,999 band below the $10,000 BSA CTR trigger.",
+      sources: "FinCEN CTR filings, OCC branch cash-shipment telemetry, core-banking teller transaction distributions."
+    },
+    {
+      id: "ews-4",
+      domain: "banking",
+      domainLabel: "Compliance Governance",
+      name: "4. Alert-to-SAR Suppression & Closure Lag",
+      definition: "Ratio of filed SARs to automated AML monitoring alerts paired with median aging of accounts pending AML closure and AML budget-to-asset growth.",
+      anchor: "Banamex USA (>18,000 alerts on >$142M remittances uninvestigated), HSBC (~675 accounts pending closure), & TD Bank (chronic AML underinvestment & SAR backlogs).",
+      threshold: "Automated alert backlog expands ≥ 30% YoY while alert-to-SAR conversion collapses, pending closure of flagged accounts exceeds 90 days, or real AML spend stagnates during asset growth.",
+      sources: "Supervisory BSA examination logs (OCC/FDIC/Fed), FinCEN SAR filing metadata, internal bank compliance MIS."
+    },
+    {
+      id: "ews-5",
+      domain: "banking",
+      domainLabel: "Correspondent / Insider",
+      name: "5. Correspondent Instrument & Foreign ATM Velocity",
+      definition: "Proportion of sequentially numbered monetary instruments in correspondent RDC/pouch batches and cross-border ATM cash extraction velocity on new accounts.",
+      anchor: "Wachovia (>$20M sequential CDC traveler's checks, 64% with anomalous markings; >$40B unmonitored RDC) & TD Bank ($39M extracted in Colombia via employee-issued ATM cards).",
+      threshold: "Sequential serial numbers exceed 15% of correspondent check/RDC batch volume, OR rapid domestic deposit pass-through pairs with high-frequency cross-border foreign ATM withdrawals.",
+      sources: "SWIFT / ISO 20022 headers, RDC check-image OCR serial logs, international ATM switch feeds, employee override audit logs."
+    },
+    {
+      id: "ews-6",
+      domain: "fiscal",
+      domainLabel: "Fiscal / Demographic",
+      name: "6. Forensic-Void Shell Incorporation Elasticity",
+      definition: "Regional rate of new corporate RFC/e.firma activations whose shareholders lack prior formal wage history (or appear on multi-company payrolls) weighted by local disappearance/SEMEFO rates.",
+      anchor: "SAT (>600,000 shell firms using personas fallecidas or workers on 27 payrolls), Crisis Forense (72,172 unidentified bodies), & ~134,000 desaparecidos.",
+      threshold: "Municipality ranks in top quartile of RNPDNO disappearances + SEMEFO unidentified cadavers while exhibiting surges in new corporate charters with zero IMSS history, >5 concurrent payrolls, or post-disappearance CURP reactivation.",
+      sources: "SAT RFC / e.firma & Art. 69-B metadata, CNB RNPDNO registry, INEGI SEMEFO reports, RENAPO PUI logs, IMSS wage records."
+    },
+    {
+      id: "ews-7",
+      domain: "fiscal",
+      domainLabel: "Notarial / Cadastral",
+      name: "7. Notarial Protocol Concentration & Backdating Gap",
+      definition: "Concentration of newly incorporated zero-asset firms or contested property transfers per notary office and lag between stated deed execution date and digital registry entry.",
+      anchor: "Notaría No. 29 blank-folio retroactive deeds in Estado de México, Veracruz notarial despojo rings, & EFOS notary clusters.",
+      threshold: "Single notary formalizes clusters of unrelated firms sharing domiciles/accountants emitting high-velocity CFDIs without fixed assets, OR >60-day lag between stated escritura date and digital Registro Público / SAT timestamp.",
+      sources: "Archivo General de Notarías, Registro Público de la Propiedad, SAT CFDI network graphs, UIF Actividades Vulnerables reports."
+    }
+  ];
+
+  const bibliographyData = [
+    { cat: "official", title: "United States v. Wachovia Bank, N.A. — DPA & Exhibit A Factual Statement", meta: "DOJ (S.D. Fla., Mar 16, 2010); OCC Consent Order AA-EC-10-17; FinCEN CMP ($160M total)" },
+    { cat: "official", title: "U.S. Vulnerabilities to Money Laundering, Drugs, and Terrorist Financing: HSBC Case History", meta: "U.S. Senate Permanent Subcommittee on Investigations (PSI), Sen. Carl Levin & Sen. Tom Coburn (Jul 17, 2012)" },
+    { cat: "official", title: "United States v. HSBC Bank USA, N.A. and HSBC Holdings plc — DPA & Statement of Facts", meta: "DOJ (E.D.N.Y., Case No. 1:12-cr-00763-ILG, Dec 11, 2012; $1.921B settlement)" },
+    { cat: "official", title: "Banamex USA Joint Civil Money Penalty Order & DOJ Non-Prosecution Agreement", meta: "FDIC & California DBO ($140M, Jul 22, 2015); DOJ MLARS & USAO D. Mass. ($97.44M NPA, May 22, 2017)" },
+    { cat: "official", title: "United States v. Rabobank, N.A. — Guilty Plea Agreement & OCC Consent Order", meta: "DOJ (S.D. Cal., Case No. 18-cr-0614, Feb 7, 2018); OCC Order AA-WE-2017-82 ($369.2M)" },
+    { cat: "official", title: "Standard Chartered Bank Multi-Agency Sanctions & AML Resolutions (2012, 2014, 2019)", meta: "DOJ Amended DPA, OFAC Settlement, NYDFS Consent Orders & UK FCA Final Notice (Apr 9, 2019; ~$2.067B cumulative)" },
+    { cat: "official", title: "United States v. TD Bank, N.A. & TDBUSH — Historic Guilty Pleas & Asset Cap Orders", meta: "DOJ, FinCEN ($1.3B CMP), OCC ($450M + U.S. Retail Asset Cap), Federal Reserve ($123.5M) (Oct 10, 2024; ~$3.09B net)" },
+    { cat: "official", title: "UN Committee on Enforced Disappearances (CED) — Mexico Visit & Article 34 Reports", meta: "UN Doc. CED/C/R.9 (Apr 12, 2022) & Article 34 Proceedings Report CED/C/MEX/A.34/RI/1 (2025)" },
+    { cat: "official", title: "SAT & UIF Enforcement Disclosures on Article 69-B EFOS & Cartel Facade Networks", meta: "SAT disclosures (2017–2025 on >600,000 shell firms & personas fallecidas); UIF/OFAC CJNG & Sinaloa blocks (2019–2026)" },
+    { cat: "official", title: "RNPDNO, Plataforma Única de Identidad (PUI) & INEGI Forensic Services Reports", meta: "CNB / SEGOB / RENAPO registries (~134,000 unlocated persons) & INEGI SEMEFO reports (7,174 unidentified cadavers in 2024)" },
+    { cat: "journalism", title: "Drug money saved banks in global crisis, claims UN advisor & Wachovia Investigation", meta: "The Observer / The Guardian — Rajeev Syal (Dec 13, 2009) & Ed Vulliamy (Apr 3, 2011)" },
+    { cat: "journalism", title: "Crisis Forense & El sexenio de la crisis forense (72,172 Unidentified Bodies, 2006–2024)", meta: "Quinto Elemento Lab, A dónde van los desaparecidos & Fundar (2020 & Sept 24, 2024)" },
+    { cat: "journalism", title: "Fantasmas del Erario: Cuatro sexenios de destinar recursos públicos a empresas inexistentes", meta: "Quinto Elemento Lab & UNAM OCI — V. Santiago, R. Valencia, F. Morales, E. Durón, P. Cárdenas (Apr–May 2025; 11,492M MXN)" },
+    { cat: "journalism", title: "Las Empresas Fantasma de Duarte, La Estafa Maestra & Segalmex / Alimentación para el Bienestar", meta: "Animal Político & Mexicanos Contra la Corrupción y la Impunidad (MCCI) (2016–2026)" },
+    { cat: "journalism", title: "Plataforma Única de Identidad (PUI) & Forensic Fingerprint Deficit Investigation", meta: "El Clip & WIRED en Español (2026, analyzing RENAPO data governance & UNFPA forensic matching)" },
+    { cat: "journalism", title: "FinCEN Files: HSBC Moved Vast Sums of Dirty Money After Paying Record Laundering Fine", meta: "International Consortium of Investigative Journalists (ICIJ) — Spencer Woodman (Sept 21, 2020)" },
+    { cat: "journalism", title: "Notaría No. 29 Blank-Folio Backdating, Post-Disappearance Account Draining & HSI >100-Shell Case", meta: "Infobae México, Publimetro, El Occidental, Proceso, Reforma & El País (2018–Dec 2026)" }
+  ];
+
+  function switchSection(secId) {
+    ['overview', 'liquidity', 'enforcement', 'necro', 'ews'].forEach(id => {
+      document.getElementById('sec-' + id).classList.add('hidden');
+      document.getElementById('nav-' + id).classList.remove('active');
+    });
+    document.getElementById('sec-' + secId).classList.remove('hidden');
+    document.getElementById('nav-' + secId).classList.add('active');
+  }
+
+  function selectTakeaway(idx) {
+    const btns = document.querySelectorAll('.takeaway-btn');
+    btns.forEach((b, i) => {
+      if (i === idx) {
+        b.className = "takeaway-btn w-full text-left p-3.5 rounded-lg border border-slate-900 bg-slate-900 text-white transition";
+        b.querySelector('div:first-child').className = "text-xs font-bold uppercase tracking-wider text-amber-400";
+      } else {
+        b.className = "takeaway-btn w-full text-left p-3.5 rounded-lg border border-stone-200 bg-stone-50 text-slate-800 hover:bg-stone-100 transition";
+        b.querySelector('div:first-child').className = "text-xs font-bold uppercase tracking-wider text-slate-500";
+      }
+    });
+    const d = takeawaysData[idx];
+    document.getElementById('takeaway-detail').innerHTML = `
+      <div class="space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-red-800">${d.code}</span>
+          <h4 class="text-xl font-bold text-slate-900 mt-1">${d.title}</h4>
+        </div>
+        <p class="text-sm text-slate-700 leading-relaxed">${d.summary}</p>
+        <div class="bg-white border border-stone-200 rounded-lg p-4">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-800 mb-1">&#9632; Verified Primary Record Anchor</div>
+          <p class="text-xs text-slate-600 leading-relaxed">${d.evidence}</p>
+        </div>
+      </div>
+      <div class="mt-4 pt-3 border-t border-stone-200 text-xs text-amber-900 bg-amber-50/80 p-3 rounded-lg border border-amber-200/80">
+        <strong>Epistemic Boundary:</strong> ${d.caveat}
+      </div>
+    `;
+  }
+
+  function selectPlumbingStage(idx) {
+    [0, 1, 2, 3].forEach(i => {
+      const btn = document.getElementById('plumb-btn-' + i);
+      if (i === idx) {
+        btn.className = "pipeline-step active text-left p-4 rounded-lg border-2 border-red-800 bg-red-50 transition";
+        btn.querySelector('div:first-child').className = "text-xs font-bold text-red-800";
+      } else {
+        btn.className = "pipeline-step text-left p-4 rounded-lg border-2 border-stone-200 bg-white hover:bg-stone-50 transition";
+        btn.querySelector('div:first-child').className = "text-xs font-bold text-slate-500";
+      }
+    });
+    const s = plumbingStages[idx];
+    document.getElementById('plumbing-detail-box').innerHTML = `
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <div class="lg:col-span-8 space-y-2">
+          <div class="text-xs font-bold uppercase tracking-wider text-red-800">${s.step}</div>
+          <h4 class="text-lg font-bold text-slate-900">${s.title}</h4>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${s.mechanics}</p>
+        </div>
+        <div class="lg:col-span-4 space-y-2.5 bg-white p-4 rounded-lg border border-stone-200 text-xs">
+          <div>
+            <span class="font-bold text-slate-900 block uppercase tracking-wider">Verified Volume Telemetry</span>
+            <span class="text-slate-600 mt-0.5 block">${s.metrics}</span>
+          </div>
+          <div class="pt-2 border-t border-stone-100">
+            <span class="font-bold text-red-800 block uppercase tracking-wider">Controls Neutralized</span>
+            <span class="text-slate-600 mt-0.5 block">${s.controlsBypassed}</span>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderBankTable(filter = 'all') {
+    const tbody = document.getElementById('enforcement-table-body');
+    const filtered = filter === 'all' ? bankDossiers : bankDossiers.filter(b => b.type === filter);
+    tbody.innerHTML = filtered.map((b, idx) => `
+      <tr onclick="selectBankDossier('${b.id}')" class="hover:bg-amber-50/60 cursor-pointer transition">
+        <td class="px-4 py-3 font-bold text-slate-900">
+          ${b.name}
+          <span class="block text-xs font-normal text-slate-500">${b.agencies}</span>
+        </td>
+        <td class="px-4 py-3 text-slate-700 font-medium whitespace-nowrap">${b.year}</td>
+        <td class="px-4 py-3 text-slate-700 text-xs max-w-xs">${b.illicitVolume}</td>
+        <td class="px-4 py-3 font-bold text-red-800 text-xs max-w-xs">${b.penaltyText}</td>
+        <td class="px-4 py-3 text-slate-600 text-xs max-w-xs">${b.cartels}</td>
+        <td class="px-4 py-3 text-center">
+          <button class="px-2.5 py-1 rounded bg-slate-900 text-white text-xs font-semibold hover:bg-slate-700">Inspect</button>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  function filterBanks(type) {
+    ['all', 'plea', 'dpa'].forEach(t => {
+      const btn = document.getElementById('bank-filter-' + t);
+      btn.className = t === type
+        ? "bank-filter-btn px-3 py-1.5 rounded text-xs font-semibold bg-slate-900 text-white"
+        : "bank-filter-btn px-3 py-1.5 rounded text-xs font-semibold bg-stone-100 text-slate-700 hover:bg-stone-200";
+    });
+    renderBankTable(type);
+  }
+
+  function selectBankDossier(id) {
+    const b = bankDossiers.find(item => item.id === id);
+    if (!b) return;
+    document.getElementById('bank-dossier-detail').innerHTML = `
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2 pb-4 border-b border-stone-200">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-red-800">Granular Forensic Docket &bull; ${b.date}</span>
+          <h4 class="text-xl font-bold text-slate-900 mt-0.5">${b.name} <span class="text-sm font-normal text-slate-500">(${b.parent})</span></h4>
+        </div>
+        <div class="px-3 py-1.5 rounded-lg bg-red-900 text-white text-xs font-bold">
+          Total Resolution: $${b.penaltyNum.toLocaleString()}M
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4 text-xs">
+        <div class="bg-white p-4 rounded-lg border border-stone-200">
+          <div class="font-bold text-slate-900 uppercase tracking-wider mb-1">Verified Illicit / Unmonitored Volume</div>
+          <p class="text-slate-700 leading-relaxed">${b.illicitVolume}</p>
+        </div>
+        <div class="bg-white p-4 rounded-lg border border-stone-200">
+          <div class="font-bold text-slate-900 uppercase tracking-wider mb-1">Associated Cartels &amp; Laundering Mechanics</div>
+          <p class="text-slate-700 leading-relaxed"><strong>Actors:</strong> ${b.cartels}<br><strong>Mechanics:</strong> ${b.mechanism}</p>
+        </div>
+        <div class="bg-white p-4 rounded-lg border border-stone-200">
+          <div class="font-bold text-slate-900 uppercase tracking-wider mb-1">Forensic &amp; Supervisory Findings</div>
+          <p class="text-slate-700 leading-relaxed">${b.forensicNote}</p>
+        </div>
+      </div>
+      <div class="mt-3 text-xs text-slate-600 bg-white px-4 py-2.5 rounded-lg border border-stone-200">
+        <strong>Primary Legal Citation:</strong> ${b.citation}
+      </div>
+    `;
+  }
+
+  function selectNecroStep(idx) {
+    [0, 1, 2, 3, 4].forEach(i => {
+      const btn = document.getElementById('necro-btn-' + i);
+      if (i === idx) {
+        btn.className = "pipeline-step active text-left p-3.5 rounded-lg border-2 border-red-800 bg-red-50 transition";
+        btn.querySelector('div:first-child').className = "text-xs font-bold text-red-800";
+      } else {
+        btn.className = "pipeline-step text-left p-3.5 rounded-lg border-2 border-stone-200 bg-white hover:bg-stone-50 transition";
+        btn.querySelector('div:first-child').className = "text-xs font-bold text-slate-500";
+      }
+    });
+    const s = necroSteps[idx];
+    document.getElementById('necro-step-detail').innerHTML = `
+      <div class="space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+          <span class="text-xs font-bold uppercase tracking-wider text-red-800">${s.code}</span>
+          <span class="text-xs font-semibold text-slate-500">Mexican Administrative &amp; Fiscal Pipeline</span>
+        </div>
+        <h4 class="text-lg font-bold text-slate-900">${s.title}</h4>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div class="bg-white p-4 rounded-lg border border-stone-200">
+            <div class="font-bold text-slate-900 uppercase tracking-wider mb-1">Institutional / Registry Vulnerability</div>
+            <p class="text-slate-600 leading-relaxed">${s.registryGap}</p>
+          </div>
+          <div class="bg-white p-4 rounded-lg border border-stone-200">
+            <div class="font-bold text-slate-900 uppercase tracking-wider mb-1">Criminal &amp; Corrupt Mechanics</div>
+            <p class="text-slate-600 leading-relaxed">${s.criminalAction}</p>
+          </div>
+          <div class="bg-red-50/60 p-4 rounded-lg border border-red-200">
+            <div class="font-bold text-red-900 uppercase tracking-wider mb-1">Verified Forensic Output</div>
+            <p class="text-slate-800 leading-relaxed">${s.impact}</p>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function filterEWS(domain) {
+    ['all', 'macro', 'banking', 'fiscal'].forEach(d => {
+      const btn = document.getElementById('ews-btn-' + d);
+      btn.className = d === domain
+        ? "ews-filter-btn px-3 py-1.5 rounded text-xs font-semibold bg-slate-900 text-white"
+        : "ews-filter-btn px-3 py-1.5 rounded text-xs font-semibold bg-stone-100 text-slate-700 hover:bg-stone-200";
+    });
+    const list = domain === 'all' ? ewsFeatures : ewsFeatures.filter(f => f.domain === domain);
+    document.getElementById('ews-grid').innerHTML = list.map(f => `
+      <div class="bg-stone-50 border border-stone-200 rounded-xl p-5 flex flex-col justify-between space-y-3">
+        <div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-800 text-white">${f.domainLabel}</span>
+            <span class="text-xs font-mono text-slate-500">EWS FEATURE</span>
+          </div>
+          <h4 class="text-base font-bold text-slate-900 mt-2">${f.name}</h4>
+          <p class="text-xs text-slate-700 mt-1.5 leading-relaxed"><strong>Definition:</strong> ${f.definition}</p>
+        </div>
+        <div class="space-y-2 text-xs pt-2 border-t border-stone-200">
+          <div class="bg-amber-50 border border-amber-200 rounded p-2.5 text-amber-950">
+            <strong>Model Trigger Threshold:</strong> ${f.threshold}
+          </div>
+          <p class="text-slate-600"><strong>Historical Anchor:</strong> ${f.anchor}</p>
+          <p class="text-slate-500"><strong>Data Sources:</strong> ${f.sources}</p>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function renderBibliography() {
+    const query = document.getElementById('bib-search').value.toLowerCase();
+    const cat = document.getElementById('bib-cat').value;
+    const filtered = bibliographyData.filter(item => {
+      const matchCat = cat === 'all' || item.cat === cat;
+      const matchText = item.title.toLowerCase().includes(query) || item.meta.toLowerCase().includes(query);
+      return matchCat && matchText;
+    });
+    document.getElementById('bib-list').innerHTML = filtered.map(item => `
+      <div class="p-3.5 rounded-lg bg-stone-50 border border-stone-200">
+        <div class="flex items-center justify-between gap-2 mb-1">
+          <span class="text-[11px] font-bold uppercase tracking-wider ${item.cat === 'official' ? 'text-slate-800' : 'text-red-800'}">
+            ${item.cat === 'official' ? '&#9632; Official Legal / Regulatory Filing' : '&#9632; Investigative Journalism / NGO'}
+          </span>
+        </div>
+        <div class="font-bold text-slate-900">${item.title}</div>
+        <div class="text-slate-600 mt-1">${item.meta}</div>
+      </div>
+    `).join('');
+  }
+
+  function wrapLabel(str, maxLen = 16) {
+    if (str.length <= maxLen) return str;
+    const words = str.split(' ');
+    const lines = [];
+    let current = '';
+    words.forEach(w => {
+      if ((current + ' ' + w).trim().length <= maxLen) {
+        current = (current + ' ' + w).trim();
+      } else {
+        if (current) lines.push(current);
+        current = w;
+      }
+    });
+    if (current) lines.push(current);
+    return lines;
+  }
+
+  function initCharts() {
+    const ctxLiq = document.getElementById('liquidityChart').getContext('2d');
+    new Chart(ctxLiq, {
+      type: 'bar',
+      data: {
+        labels: [
+          wrapLabel('Wachovia CDC Bulk Cash (2004-07)'),
+          wrapLabel('HBUS Banknotes USD from HBMX (2006-08)'),
+          wrapLabel('HBUS Banknotes USD in 2008 Alone'),
+          wrapLabel('Wachovia Unmonitored RDC (2004-07)'),
+          wrapLabel('Wachovia Unmonitored CDC Wires'),
+          wrapLabel('HSBC Unmonitored HBMX Wires')
+        ],
+        datasets: [{
+          label: 'Verified Volume ($ Billions USD)',
+          data: [4.73, 9.4, 4.1, 40.0, 373.63, 670.0],
+          backgroundColor: ['#991b1b', '#991b1b', '#b45309', '#475569', '#1e293b', '#0f172a'],
+          borderRadius: 6
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: ctx => ` $${ctx.parsed.y} Billion USD`
+            }
+          }
+        },
+        scales: {
+          y: {
+            type: 'logarithmic',
+            title: { display: true, text: 'USD Billions (Log Scale)', font: { size: 11 } },
+            grid: { color: '#e7e5e4' }
+          },
+          x: {
+            ticks: { font: { size: 10 } },
+            grid: { display: false }
+          }
+        }
+      }
+    });
+
+    const ctxEnf = document.getElementById('enforcementChart').getContext('2d');
+    new Chart(ctxEnf, {
+      type: 'bar',
+      data: {
+        labels: [
+          'Wachovia (2010)',
+          'Banamex USA (2015–17)',
+          'Rabobank (2018)',
+          'HSBC (2012)',
+          'Standard Chartered (2012–19)',
+          'TD Bank (2024)'
+        ],
+        datasets: [{
+          label: 'Total Penalties & Forfeitures ($ Millions USD)',
+          data: [160, 237.44, 369.2, 1921, 2067, 3090],
+          backgroundColor: ['#64748b', '#64748b', '#b45309', '#1e293b', '#334155', '#991b1b'],
+          borderRadius: 6
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        onClick: (e, elements) => {
+          if (elements.length > 0) {
+            const idx = elements[0].index;
+            const mapIds = ['wachovia', 'banamex', 'rabobank', 'hsbc', 'scb', 'tdbank'];
+            selectBankDossier(mapIds[idx]);
+          }
+        },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: ctx => ` $${ctx.parsed.x.toLocaleString()} Million USD (Click bar for dossier)`
+            }
+          }
+        },
+        scales: {
+          x: {
+            title: { display: true, text: 'Total Financial Resolution ($ Millions USD)', font: { size: 11 } },
+            grid: { color: '#e7e5e4' }
+          },
+          y: {
+            ticks: { font: { size: 11, weight: 'bold' } },
+            grid: { display: false }
+          }
+        }
+      }
+    });
+
+    const ctxNecro = document.getElementById('necroChart').getContext('2d');
+    new Chart(ctxNecro, {
+      type: 'bar',
+      data: {
+        labels: [
+          wrapLabel('Unidentified Remains (2006–2019)'),
+          wrapLabel('Unidentified Remains (2006–Sept 2024)'),
+          wrapLabel('Unlocated Persons RNPDNO (Late 2026)'),
+          wrapLabel('ID Theft Criminal Complaints (Jan–Oct 2026)'),
+          wrapLabel('SAT Facade / Shell Entities Identified')
+        ],
+        datasets: [{
+          label: 'Verified Count',
+          data: [38891, 72172, 134000, 17592, 600000],
+          backgroundColor: ['#475569', '#991b1b', '#7f1d1d', '#b45309', '#1e293b'],
+          borderRadius: 6
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: ctx => ` ${ctx.parsed.y.toLocaleString()} documented cases/entities`
+            }
+          }
+        },
+        scales: {
+          y: {
+            type: 'logarithmic',
+            title: { display: true, text: 'Count (Log Scale)', font: { size: 11 } },
+            grid: { color: '#e7e5e4' }
+          },
+          x: {
+            ticks: { font: { size: 10 } },
+            grid: { display: false }
+          }
+        }
+      }
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    selectTakeaway(0);
+    selectPlumbingStage(0);
+    renderBankTable('all');
+    selectBankDossier('hsbc');
+    selectNecroStep(0);
+    filterEWS('all');
+    renderBibliography();
+    initCharts();
+  });
+</script>
+</body>
+</html>
