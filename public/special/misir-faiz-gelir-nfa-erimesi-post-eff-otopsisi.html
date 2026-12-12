@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SR7 v2 · MISIR · Mısır (EG) Yapısal Otopsisi: %68 Faiz/Gelir Kıskacı, NFA Erimesi &amp; 12 Aylık Öngörü</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .dark-mode { background-color: #0b1120 !important; color: #e2e8f0 !important; }
+    .dark-mode .card { background-color: #111827 !important; border-color: #1f2937 !important; color: #e2e8f0 !important; }
+    .dark-mode .muted { color: #94a3b8 !important; }
+    .dark-mode .subbox { background-color: #172033 !important; border-color: #253349 !important; color: #e2e8f0 !important; }
+    .dark-mode table th { background-color: #1e293b !important; color: #f8fafc !important; }
+    .dark-mode table td { border-color: #1f2937 !important; }
+    .dark-mode details summary { color: #f8fafc !important; }
+    .abbr-term {
+      border-bottom: 1.5px dotted #b45309;
+      cursor: help;
+      font-weight: 600;
+      padding: 0 1px;
+      border-radius: 3px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .abbr-term:hover, .abbr-term:focus {
+      background-color: rgba(180, 83, 9, 0.12);
+      outline: none;
+    }
+    .dark-mode .abbr-term { border-bottom-color: #fbbf24; }
+    .dark-mode .abbr-term:hover, .dark-mode .abbr-term:focus { background-color: rgba(251, 191, 36, 0.18); }
+    #t2-tooltip-pop {
+      position: fixed;
+      z-index: 9999;
+      max-width: min(340px, 92vw);
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 12px 14px;
+      box-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(4px);
+      transition: opacity 0.14s ease, transform 0.14s ease, visibility 0.14s;
+      pointer-events: auto;
+    }
+    #t2-tooltip-pop.is-open { opacity: 1; visibility: visible; transform: translateY(0); }
+    details > summary { cursor: pointer; list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+  </style>
+</head>
+<body class="bg-[#f8f7f4] text-slate-800 antialiased min-h-screen flex flex-col">
+
+<header class="bg-slate-900 text-stone-100 border-b border-slate-800 relative lg:sticky lg:top-0 z-40 shadow-md">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <div>
+        <div class="flex flex-wrap items-center gap-2 text-xs uppercase tracking-widest text-amber-400 font-semibold">
+          <span>&#9632; SR7 v2 · MISIR (T2SAIM-SR7 v2 CANLI OTOPSİ · MISIR EG)</span>
+          <span class="text-slate-500">|</span>
+          <span>CRON-ULKE-32 + CORE-12 + YEREL MEDYA 12/12 (%100 STRES) + TAKVİM TURUNCU (68.44)</span>
+        </div>
+        <h1 class="text-lg sm:text-2xl font-bold tracking-tight text-white mt-1">
+          Mısır Yapısal Otopsisi (1991–2026): %68 Faiz/Gelir Kıskacı, $27,01B → $19,83B NFA Erimesi &amp; Post-EFF 12 Aylık Öngörü
+        </h1>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <a href="/ews-takvim" target="_top" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-stone-200 font-semibold">← 23 Ülke EWS Takvimi</a>
+        <button onclick="document.body.classList.toggle('dark-mode')" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold cursor-pointer">Aydınlık / Karanlık</button>
+      </div>
+    </div>
+    <nav class="mt-3 flex flex-wrap gap-1.5 text-xs">
+      <a href="#sec-kpi" class="px-3 py-1.5 rounded-lg bg-stone-100 text-slate-900 font-semibold">1. Kırılma Göstergeleri</a>
+      <a href="#sec-bluf" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white font-bold">2. 12 Aylık Öngörü (A/B/C)</a>
+      <a href="#sec-charts" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-stone-200 border border-slate-700">3. NFA &amp; Karanlık Madde</a>
+      <a href="#sec-fay" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-stone-200 border border-slate-700">4. Kıyı Arazisi &amp; SOE</a>
+      <a href="#sec-lm4" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-stone-200 border border-slate-700">5. Arapça LM-4 Medya</a>
+      <a href="#sec-crit" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-stone-200 border border-slate-700">6. Red Team H1–H5</a>
+      <a href="#sec-seal" class="px-3 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-emerald-100 border border-emerald-600 font-semibold">7. RFC 3161 Mühür</a>
+    </nav>
+  </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 space-y-7 flex-1 w-full">
+
+  <section class="subbox rounded-xl border border-amber-300 bg-amber-50 p-4 text-xs sm:text-sm text-amber-950 space-y-2">
+    <div>
+      <strong>[VERITAS PER SE · ÇOKLU-SENSÖR ÖZEL DOSYASI]:</strong> Mısır (<code>EG</code>), 12 Aralık 2026 günü Arapça yerel medyada <strong><code>12/12 (%100)</code> temiz stres eşleşmesi</strong>, <code>CRON-ULKE-32</code> yapısal otopsisi ve <code>CORE-12</code> bankacılık dış varlık alarmının aynı anda çakıştığı birincil kırılma odağıdır. Tarihsel ve makro veriler <code>CRON-ULKE-32</code>, <code>CORE-12</code> ve 30 yıllık <span class="abbr-term" role="button" tabindex="0" data-term="Karanlık Madde / NHN" data-def="Ödemeler dengesinde resmi ticaret ve sermaye hesaplarıyla açıklanamayan Net Hata ve Noksan (NHN) kalemi.">Karanlık Madde</span> panelinden; 12 aylık olasılıklar <code>eg_ai_simulations_20261212.json</code> (<span class="abbr-term" role="button" tabindex="0" data-term="Monte Carlo (N=50.000)" data-def="Gerçek bilançolara çıpalı 50.000 paralel gelecek senaryosu çalıştırarak P10/P50/P90 ve kuyruk olasılıklarını hesaplayan sayısal simülasyon.">Monte Carlo</span> + <span class="abbr-term" role="button" tabindex="0" data-term="Bayesian ACH+" data-def="Alternatif Hipotezlerin Analizi (ACH) yönteminde her doğrulanmış kanıtla A, B, C senaryo olasılıklarının Bayes kuralıyla güncellenmesi.">Bayesian ACH+</span>) çıktısından alınmıştır. <em>Not: EG 7 ülkeli Amigdala parquet panelinde yer almadığından sentetik <span class="abbr-term" role="button" tabindex="0" data-term="Markov Zinciri" data-def="Tarihsel rejim geçiş matrisiyle psikolojik/piyasa fazlarını modelleyen olasılık zinciri; EG için veri olmadığı açıkça işaretlenmiştir.">Markov</span> üretilmemiştir.</em>
+    </div>
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/90 text-slate-800 border border-amber-300 text-xs font-medium">
+      <span>&#128161; İpucu: Altı noktalı teknik terimlerin üzerine gelin veya dokunun — sade Türkçe tanımı açılır.</span>
+    </div>
+  </section>
+
+  <!-- BÖLÜM 1: KPI -->
+  <section id="sec-kpi" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="card bg-white border border-stone-200 rounded-xl p-5 shadow-sm">
+      <div class="text-xs font-bold uppercase text-red-700">[GERÇEK VERİ] Kamu Faiz Yükü</div>
+      <div class="text-2xl font-extrabold mt-1">%68 <span class="text-sm font-semibold text-slate-500">Gelire Oran (2025/26)</span></div>
+      <p class="text-xs muted text-slate-600 mt-1">S&amp;P / Al-Shorouk: 2026/27 beklentisi <strong>%60</strong>; kamu borcu/GSYH <strong>%87</strong>. <span class="abbr-term" role="button" tabindex="0" data-term="IMF EFF" data-def="Extended Fund Facility: IMF'nin orta vadeli yapısal reform şartlı Genişletilmiş Fon Kolaylığı programı.">IMF EFF</span> <code>%5</code> <span class="abbr-term" role="button" tabindex="0" data-term="Faiz Dışı Fazla" data-def="Devletin faiz ödemeleri hariç bütçe gelirlerinin harcamalarından büyük olması; borcu çevirmek için kemer sıkma ölçütüdür.">faiz dışı fazla</span> şartı koşuyor.</p>
+    </div>
+    <div class="card bg-white border border-stone-200 rounded-xl p-5 shadow-sm">
+      <div class="text-xs font-bold uppercase text-amber-700">[GERÇEK VERİ] Bankacılık <span class="abbr-term" role="button" tabindex="0" data-term="NFA (Net Dış Varlıklar)" data-def="Net Foreign Assets: Bankacılık sisteminin döviz cinsinden dış varlıkları eksi dış yükümlülükleri. Sıcak para çıkışı ve ithalat baskısının ilk göstergesidir.">NFA</span> Erimesi</div>
+      <div class="text-2xl font-extrabold mt-1">$19,83B <span class="text-sm font-semibold text-red-600">(-$7,18B / 1 ay)</span></div>
+      <p class="text-xs muted text-slate-600 mt-1"><span class="abbr-term" role="button" tabindex="0" data-term="CBE (Mısır Merkez Bankası)" data-def="Central Bank of Egypt: Para politikası, EGP kuru ve bankacılık net dış varlık verilerini açıklayan kurum.">CBE</span> verisi: Eylül 2026'daki <code>$27,01B</code> seviyesinden Ekim'de <strong><code>$19,83B</code></strong>'a düştü; Şubat 2026 savaşında <code>$9,5B</code> <span class="abbr-term" role="button" tabindex="0" data-term="Sıcak Para (Carry Trade)" data-def="Yüksek yerel tahvil faizinden yararlanmak için kısa vadeyle gelen ve kriz anında hızla kaçan yabancı portföy sermayesi.">sıcak para</span> çıktı.</p>
+    </div>
+    <div class="card bg-white border border-stone-200 rounded-xl p-5 shadow-sm">
+      <div class="text-xs font-bold uppercase text-indigo-700">[GERÇEK VERİ] Süveyş &amp; Gıda Enflasyonu</div>
+      <div class="text-2xl font-extrabold mt-1">$4,67B <span class="text-sm font-semibold text-slate-500">(vs 2023 $10,2B)</span></div>
+      <p class="text-xs muted text-slate-600 mt-1"><span class="abbr-term" role="button" tabindex="0" data-term="Süveyş Kanalı Geliri" data-def="Küresel ticaretin %12'sinin geçtiği kanalın transit döviz geliri; Kızıldeniz saldırıları nedeniyle yarıdan fazla gerilemiştir.">Süveyş</span> henüz yarı kapasitenin altında. Kasım manşet/çekirdek TÜFE <strong>%14,3</strong>, taze meyve-sebze <strong>%27,8</strong>.</p>
+    </div>
+    <div class="card bg-white border border-stone-200 rounded-xl p-5 shadow-sm">
+      <div class="text-xs font-bold uppercase text-sky-700">[GERÇEK VERİ] <span class="abbr-term" role="button" tabindex="0" data-term="EGX30 / Arapça Medya" data-def="Kahire Borsası ana endeksi (10 Ara: 50.725,17) ve yerel Arapça ekonomi basını stres taraması.">Yerel Medya</span> &amp; <span class="abbr-term" role="button" tabindex="0" data-term="MFRI_23C" data-def="23 ülkenin sıfır-ileriye-bakış nedensel Makro-Adli Risk Endeksi (EG güncel 0.647, yıllık WB gecikmesi nedeniyle takipte).">MFRI_23C</span></div>
+      <div class="text-2xl font-extrabold mt-1">12/12 <span class="text-sm font-semibold text-red-600">(%100 Stres)</span></div>
+      <p class="text-xs muted text-slate-600 mt-1">Takvim: <strong>TURUNCU (68.44)</strong> · <code>MFRI=0.647</code> · 12 Ara IMF son dilimi <strong>$2,3B</strong> serbest bıraktı (toplam <code>$9,5B</code>).</p>
+    </div>
+  </section>
+
+  <!-- BÖLÜM 2: 12 AYLIK ÖNGÖRÜ -->
+  <section id="sec-bluf" class="card bg-white border-2 border-amber-500/70 rounded-2xl p-6 shadow-md space-y-5">
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2 border-b border-stone-200 pb-3">
+      <div>
+        <span class="text-xs font-mono uppercase tracking-wider text-amber-700 font-bold">BİLİMSEL ÖNGÖRÜ MOTORU (SEED: 20261212 · N=50.000 MONTE CARLO + BAYESIAN ACH+)</span>
+        <h2 class="text-xl sm:text-2xl font-bold mt-0.5">2. Bu Veriler Ne Anlama Geliyor? Post-EFF 12 Aylık 3 Senaryo (A / B / C)</h2>
+      </div>
+      <div class="text-xs font-mono px-3 py-1.5 rounded-lg bg-amber-100 text-amber-900 font-bold">
+        Ana Senaryo (B): Bayesian ACH+ %83,93 · MC %47,29
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+      <div class="subbox rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase text-emerald-800">Senaryo A · Yumuşak Stabilizasyon</span>
+          <span class="px-2 py-0.5 rounded bg-emerald-700 text-white text-xs font-mono font-bold">ACH+ %0,06</span>
+        </div>
+        <div class="text-xs font-mono text-emerald-800">Monte Carlo Rejim Payı: <strong>%11,14</strong></div>
+        <p class="text-xs muted text-slate-700 leading-relaxed">
+          Kızıldeniz trafiğinin hızla açılmasıyla Süveyş gelirleri toparlanır, yeni Körfez sermayesi girer; 12 ay sonunda <span class="abbr-term" role="button" tabindex="0" data-term="NFA Eşikleri" data-def="Senaryo A için NFA'nın $21,5B üstüne çıkması ve faiz/gelir oranının %58,5 altına inmesi şartı aranmıştır.">NFA <code>$21,5B+</code></span> üzerine döner ve faiz/gelir <code>%58,5</code> altına gevşer. <strong>Neden olasılığı düşük?</strong> Tek ayda <code>-$7,18B</code> NFA erimesi ve <code>%68</code> faiz yükü bu iyimserliği şimdilik marjinalleştiriyor.
+        </p>
+      </div>
+
+      <div class="subbox rounded-xl border-2 border-amber-500 bg-amber-50/80 p-4 space-y-2 shadow-sm">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase text-amber-900">Senaryo B · Varlık Satışı &amp; Faiz Kıskacı (ANA)</span>
+          <span class="px-2 py-0.5 rounded bg-amber-600 text-white text-xs font-mono font-bold">ACH+ %83,93</span>
+        </div>
+        <div class="text-xs font-mono text-amber-900">Monte Carlo Rejim Payı: <strong>%47,29</strong></div>
+        <p class="text-xs muted text-slate-800 leading-relaxed">
+          12 Aralık'ta <span class="abbr-term" role="button" tabindex="0" data-term="Post-EFF Dönemi" data-def="IMF Genişletilmiş Fon Kolaylığı programının 8. ve son gözden geçirme sonrası bitmesiyle Mısır'ın yeni dış çapa olmadan kendi finansmanını yönettiği dönem.">EFF</span> sonrası dönemde Mısır büyük patlama yaşamaz ama boğulmaz da: kamu gelirlerinin <code>%64,34</code> (P50) faize giderken, bütçe ve cari açık (<code>%5,1</code>) yeni Körfez arazi/varlık devirleriyle (<span class="abbr-term" role="button" tabindex="0" data-term="Cebel El-Zeyt" data-def="Ras El-Hekma (BAE) ve Katar gayrimenkul satışı sonrasında gelirlerinin %50'sinin borç azaltımına ayrılması planlanan stratejik rüzgâr/arazi özelleştirme hattı.">Cebel El-Zeyt</span> vb.) yamalanır; <span class="abbr-term" role="button" tabindex="0" data-term="EGP (Mısır Lirası)" data-def="Mart 2024'te 30,8'den 49,5'e devalüe edilen ve Şubat 2026 savaş şokunda %15 değer kaybeden ulusal para birimi.">EGP</span> P50 medyan <code>%16,51</code> aşınır.
+        </p>
+      </div>
+
+      <div class="subbox rounded-xl border border-red-300 bg-red-50/80 p-4 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase text-red-800">Senaryo C · Post-EFF NFA &amp; Kur Sıkışması</span>
+          <span class="px-2 py-0.5 rounded bg-red-700 text-white text-xs font-mono font-bold">ACH+ %16,01</span>
+        </div>
+        <div class="text-xs font-mono text-red-800">Monte Carlo Rejim Payı: <strong>%41,57</strong> (Kuyruk!)</div>
+        <p class="text-xs muted text-slate-700 leading-relaxed">
+          Bölgesel çatışma tırmanır, Şubat 2026 benzeri yeni bir sıcak para çıkışı tetiklenir ve yeni arazi satışı gecikirse; simülasyon yollarının <strong><code>%41,15</code></strong>'inde NFA <code>$12B</code> altına iner (P10 = <code>$3,74B</code>), EGP değer kaybı P90'da <code>%30,79</code>'a tırmanır. <strong>Kritik uyarı:</strong> <span class="abbr-term" role="button" tabindex="0" data-term="Bayesian vs Monte Carlo Ayrışması" data-def="ACH+ geçmiş kurumsal direnç/Körfez desteği nedeniyle B'yi %83,93 önde tutarken, Monte Carlo fiziksel nakit/şok dağılımında %41,57 ile ağır bir C kuyruk riski uyarısı verir.">Fiziksel nakit riski</span>, anlatı olasılığından çok daha yüksektir.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-2">
+      <div class="subbox bg-stone-50 border border-stone-200 rounded-xl p-4">
+        <h3 class="text-sm font-bold mb-2">Bayesian ACH+ vs. Monte Carlo Rejim Olasılıkları (%)</h3>
+        <div class="h-60"><canvas id="chartEgScenario"></canvas></div>
+      </div>
+      <div class="subbox bg-stone-50 border border-stone-200 rounded-xl p-4">
+        <h3 class="text-sm font-bold mb-2">12 Aylık Stres Bandı (N=50.000: P10 / P50 / P90)</h3>
+        <div class="h-60"><canvas id="chartEgRanges"></canvas></div>
+      </div>
+    </div>
+
+    <details class="subbox rounded-xl border border-stone-200 bg-stone-50 p-4 text-xs">
+      <summary class="font-bold text-slate-800">Kanıt Zincirini Göster: 6 Adımlı Bayesian ACH+ Güncellemesi &amp; MC Çıktı Tablosu ▾</summary>
+      <div class="mt-3 overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-stone-200 text-slate-700 uppercase">
+              <th class="p-2">Doğrulanmış Kanıt (<code>CRON-ULKE-32</code> &amp; <code>CORE-12</code>)</th>
+              <th class="p-2">Senaryo A</th>
+              <th class="p-2">Senaryo B (ANA)</th>
+              <th class="p-2">Senaryo C</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-stone-200 font-mono">
+            <tr><td class="p-2 font-sans">Başlangıç Önsel (Prior)</td><td class="p-2">%25,00</td><td class="p-2">%50,00</td><td class="p-2">%25,00</td></tr>
+            <tr><td class="p-2 font-sans">1. 2025/26 Faiz/Gelir %68 (2026/27 baz %60) [S&amp;P]</td><td class="p-2">%9,05</td><td class="p-2">%64,20</td><td class="p-2">%26,75</td></tr>
+            <tr><td class="p-2 font-sans">2. Bankacılık NFA 1 ayda $27,01B → $19,83B (-$7,18B) [CBE]</td><td class="p-2">%2,32</td><td class="p-2">%65,73</td><td class="p-2">%31,95</td></tr>
+            <tr><td class="p-2 font-sans">3. 28 Şub 2026 savaş şokunda $9,5B sıcak para çıkışı</td><td class="p-2">%0,78</td><td class="p-2">%65,91</td><td class="p-2">%33,32</td></tr>
+            <tr><td class="p-2 font-sans">4. 41 SOE'den 13 satış; Ras El-Hekma $35B + Katar $3,5B</td><td class="p-2">%0,31</td><td class="p-2">%75,12</td><td class="p-2">%24,57</td></tr>
+            <tr><td class="p-2 font-sans">5. Arapça yerel medya 12/12 (%100) stres eşleşmesi</td><td class="p-2">%0,08</td><td class="p-2">%76,28</td><td class="p-2">%23,64</td></tr>
+            <tr class="bg-amber-50 font-bold"><td class="p-2 font-sans">6. NİHAİ POSTERİOR (IMF $2,3B finali; program bitti)</td><td class="p-2 text-emerald-700">%0,06</td><td class="p-2 text-amber-800">%83,93</td><td class="p-2 text-red-700">%16,01</td></tr>
+          </tbody>
+        </table>
+        <div class="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-2 font-mono">
+          <div class="p-2 rounded bg-white border border-stone-200"><strong>12A NFA ($B):</strong> P10=3.74 | P50=13.68 | P90=25.71</div>
+          <div class="p-2 rounded bg-white border border-stone-200"><strong>Faiz/Gelir (%):</strong> P10=57.32 | P50=64.34 | P90=70.63</div>
+          <div class="p-2 rounded bg-white border border-stone-200"><strong>EGP Kayıp (%):</strong> P10=6.15 | P50=16.51 | P90=30.79</div>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- BÖLÜM 3: GRAFİKLER -->
+  <section id="sec-charts" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div class="card bg-white border border-stone-200 rounded-2xl p-6 shadow-sm">
+      <h3 class="text-base font-bold mb-1">3.1 Döviz Şoku &amp; Bütçe Kıskacı (Milyar USD / %)</h3>
+      <p class="text-xs muted text-slate-500 mb-3">Ras El-Hekma ($35B), Süveyş kaybı ($10,2B → $4,67B) ve 1 aylık NFA düşüşü ($27,01B → $19,83B)</p>
+      <div class="h-64"><canvas id="chartEgShock"></canvas></div>
+    </div>
+    <div class="card bg-white border border-stone-200 rounded-2xl p-6 shadow-sm">
+      <h3 class="text-base font-bold mb-1">3.2 30 Yıllık <span class="abbr-term" role="button" tabindex="0" data-term="Karanlık Madde (NHN + Rezerv)" data-def="2020–2025 arası Dünya Bankası / T2SAIM Karanlık Madde panelindeki yıllık Mısır Net Hata Noksan ve brüt rezerv verileri.">Karanlık Madde Paneli</span> (2020–2025)</h3>
+      <p class="text-xs muted text-slate-500 mb-3"><code>karanlik_madde_23ulke_1996_2025.csv</code>: 2020–2023 net çıkış, 2024–2025 Ras El-Hekma dönemi artışı</p>
+      <div class="h-64"><canvas id="chartEgKm"></canvas></div>
+    </div>
+  </section>
+
+  <!-- BÖLÜM 4: YAPISAL FAY HATLARI -->
+  <section id="sec-fay" class="card bg-white border border-stone-200 rounded-2xl p-6 shadow-sm space-y-4">
+    <h2 class="text-xl font-bold">4. Yapısal Fay Hatları: 1991 Paris Kulübü'nden Kıyı Arazisi Takasına</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+      <div class="subbox p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-1.5">
+        <div class="font-bold text-amber-800">1991 vs. 2024–2026: Borç Affından Toprak Likiditesine</div>
+        <p class="muted text-slate-600">1991 <span class="abbr-term" role="button" tabindex="0" data-term="Paris Kulübü (1991)" data-def="Körfez Savaşı sonrası alacaklı ülkelerin Mısır'ın 21,164 milyar USD dış borcunu yapılandırıp dış borç/GSYH oranını %75'ten %47'ye düşürdüğü anlaşma.">Paris Kulübü</span> anlaşması borcu doğrudan silmişti; 2024–2026'da ise <span class="abbr-term" role="button" tabindex="0" data-term="Ras El-Hekma ($35B)" data-def="Şubat 2024'te Abu Dabi egemen fonu ADQ'ya 24B $ taze döviz + 11B $ BAE mevduatı dönüşümüyle verilen Akdeniz kıyı geliştirme anlaşması.">Ras El-Hekma ($35B)</span> ve Haziran 2025 Katar ($3,5B) egemen kıyı satışları cari açık ve geçmiş borç faturasını kapatmak için kullanıldı <code>[VERIFIED]</code>.</p>
+      </div>
+      <div class="subbox p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-1.5">
+        <div class="font-bold text-red-800"><span class="abbr-term" role="button" tabindex="0" data-term="SOP &amp; EGA/NSPO (SOE)" data-def="Devlet Mülkiyet Politikası (SOP) ve devlet/askeri bağlantılı iktisadi teşebbüsler (EGA/NSPO/SOE).">SOE</span> Direnci ve Bütçe Servet Transferi</div>
+        <p class="muted text-slate-600"><span class="abbr-term" role="button" tabindex="0" data-term="Devlet Mülkiyet Politikası (SOP)" data-def="IMF programında kamunun ekonomideki ayak izini küçültmek için hedeflenen 41 şirketlik özelleştirme listesi.">SOP</span> kapsamındaki 41 şirketten yalnızca 13 işlem (<code>$5,7B</code>) tamamlandı; haziran 2025 hedefi kaçırılınca Katar satışı devreye sokuldu. Dolaylı vergi ve zamlarla toplanan gelirler <code>%68</code> oranında <span class="abbr-term" role="button" tabindex="0" data-term="Hazine Bonosu (T-bill)" data-def="Yüksek yerel faizle iç bankalara ve yabancı portföy fonlarına satılan kısa vadeli devlet borçlanma senedi.">T-bill</span> faizine aktarılmaktadır <code>[VERIFIED]</code>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BÖLÜM 5: ARAPÇA LM-4 -->
+  <section id="sec-lm4" class="card bg-white border border-stone-200 rounded-2xl p-6 shadow-sm space-y-4">
+    <h2 class="text-xl font-bold">5. Arapça (<code>ar</code>) Yerel Medya Otopsisi (<span class="abbr-term" role="button" tabindex="0" data-term="LM-4" data-def="Anlatı, Dağıtım, Etki ve Meşrulaştırma olmak üzere 4 motorlu T2SAIM yerel medya analiz çerçevesi.">LM-4</span> &amp; <span class="abbr-term" role="button" tabindex="0" data-term="SCAME / TAAW" data-def="Sistematik Sorunu Örtme, Gerekçe Uydurma ve Dışsal Günah Keçisine Yönlendirme analizi.">SCAME</span>)</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+      <div class="subbox p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-1.5">
+        <div class="font-bold text-amber-800">1. Anlatı Motoru (Narrative)</div>
+        <p class="muted text-slate-600"><em>Al-Masry Al-Youm</em> ve <em>Al-Shorouk</em> (12 Ara 2026), IMF'nin <code>$2,3B</code> son dilim onayını "ekonomik direnç ve reform zaferi" olarak manşet yaparken <code>%5,1</code> cari açık ve <code>%5</code> faiz dışı fazla baskısını alt paragraflarda verir <code>[VERIFIED]</code>.</p>
+      </div>
+      <div class="subbox p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-1.5">
+        <div class="font-bold text-amber-800">2. Dağıtım Motoru (Distribution)</div>
+        <p class="muted text-slate-600">Maliye Bakanlığı ve <em>Al-Mal</em>, varlık satış gelirlerinin <code>%50</code>'sinin borç azaltımına ayrılacağını yayarak Cebel El-Zeyt ve özelleştirme hattını mali disiplin çerçevesine oturtur <code>[VERIFIED]</code>.</p>
+      </div>
+      <div class="subbox p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-1.5">
+        <div class="font-bold text-red-800">3. Etki Motoru (Socioeconomic Impact)</div>
+        <p class="muted text-slate-600"><em>Al-Masry Al-Youm</em>'da "yakıt fiyat düzeltmesi" (<code>تصحيح أسعار الوقود</code>) örtmecesiyle verilen 10 Aralık akaryakıt zammı, ulaşım ve taze gıda maliyetini (<strong>%27,8</strong>) doğrudan hanehalkına yansıtmaktadır <code>[VERIFIED]</code>.</p>
+      </div>
+      <div class="subbox p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-1.5">
+        <div class="font-bold text-indigo-800">4. Meşrulaştırma Motoru (Shielding)</div>
+        <p class="muted text-slate-600">S&amp;P "<code>BB</code>" teyidi ve "esnek kur şok emicidir" söylemi, Şubat 2026'daki <code>$9,5B</code> çıkışa ve <code>%68</code> faiz yüküne karşı tek makul politika kalkanı olarak sunulur <code>[VERIFIED]</code>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BÖLÜM 6: RED TEAM H1-H5 -->
+  <section id="sec-crit" class="card bg-white border border-stone-200 rounded-2xl p-6 shadow-sm space-y-3">
+    <h2 class="text-xl font-bold">6. Red Team Hipotez Değerlendirmesi (H1–H5) &amp; Verisiz Alanlar</h2>
+    <div class="space-y-2 text-xs sm:text-sm text-slate-700 muted">
+      <p><strong>H1 (Öncelikli Baz Hipotez — Dışsal Jeopolitik Şoklar):</strong> Ukrayna savaşı, Kızıldeniz/Babülmendep kesintisi (Süveyş <code>-%64,4</code> kargo) ve 28 Şubat 2026 savaşının ithalat bağımlı ekonomide yarattığı doğal makro şok. <em>Yanlışlama:</em> Kızıldeniz normale dönmesine rağmen faiz yükü <code>%50+</code> kalır ve SOE satışları ilerlemezse H1 çöker.</p>
+      <p><strong>H2 (SOE/Askeri Holding Rant Koruması [VERIFIED]):</strong> Arazi satışlarının reform aciliyetini azaltması (<code>41</code> hedeften <code>13</code> satış).</p>
+      <p><strong>H3 (Körfez Egemen Varlık Takası [VERIFIED]):</strong> BAE/Katar sermayesinin döviz ihtiyacı üzerinden stratejik kıyı hakları edinmesi.</p>
+      <p><strong>H4–H5 ([ASSUMED]):</strong> Arapça medyada yumuşak çerçeveleme örtüşmesi (H4) ve program sonrası 2027 <span class="abbr-term" role="button" tabindex="0" data-term="Brüt Finansman İhtiyacı" data-def="Devletin bir yılda bütçe açığını kapatmak ve vadesi gelen borç anaparasını çevirmek için bulması gereken toplam kaynak.">brüt finansman</span> sıkışması kuyruk riski (H5).</p>
+      <p class="pt-2 text-amber-800 font-mono text-xs"><strong>[UNVERIFIED] Açık Verisiz 3 Alan:</strong> (1) EGA/NSPO askeri holdinglerinin 2026 GSYH payı ve vergi muafiyeti tutarı, (2) CAPMAS 2026 güncel ulusal yoksulluk oranı (HIECS hâlâ 2017/18 ağırlıklı), (3) FRA 2026 NBFI denetim/yaptırım dökümü.</p>
+    </div>
+  </section>
+
+  <!-- BÖLÜM 7: KRİPTOGRAFİK ZAMAN MÜHRÜ -->
+  <section id="sec-seal" class="card bg-emerald-50/70 border border-emerald-300 rounded-2xl p-6 shadow-sm space-y-3">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h2 class="text-lg sm:text-xl font-bold text-emerald-950">7. Kriptografik Zaman Mührü &amp; Doğrulama Rozeti <code>[VERIFIED]</code></h2>
+      <span class="px-3 py-1 rounded-full bg-emerald-700 text-white text-xs font-mono font-bold">DigiCert RFC 3161 GRANTED=True</span>
+    </div>
+    <p class="text-xs sm:text-sm text-slate-700 muted">
+      Bu analiz dosyası, geri dönük tarih değiştirmeyi ve sonradan manipülasyonu imkânsız kılan T2SAIM çift imzalı kriptografik mühür zincirine bağlıdır:
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs font-mono">
+      <div class="subbox p-3.5 rounded-xl bg-white border border-emerald-200 space-y-1">
+        <div class="font-bold text-emerald-800">12 Aralık 2026 Günlük Tutanak Mührü</div>
+        <div>Belge: <code>GUNLUK_KRIZ_TAKIP_20261212.md</code></div>
+        <div class="break-all">SHA-256: <code>f3e7197b0e988dba6702ef401169557f74dbb4e6c1722425a77e180c5bd22cee</code></div>
+        <div>TSA Zamanı: <code>Dec 12 06:35:07 2026 GMT</code> (<code>GUNLUK_KRIZ_TAKIP_20261212.md.tsr</code>)</div>
+      </div>
+      <div class="subbox p-3.5 rounded-xl bg-white border border-emerald-200 space-y-1">
+        <div class="font-bold text-emerald-800">Referans Kriz Takvimi (v1) &amp; Çift Ed25519 İmza</div>
+        <div>Ufuk: <code>2026-12-10 → 2027-12-10</code></div>
+        <div class="break-all">Takvim SHA-256: <code>61a76ce48eb1d78d39d6fc660f8543f04acf8daaabe3105cec7f0281333a9580</code></div>
+        <div>İmzalar: <strong>Kaptan Tarco</strong> + <strong>James William (DZV)</strong> (<code>f38ae243...69e4</code>)</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- INTERAKTIF TERIM POPOVER -->
+<div id="t2-tooltip-pop" role="dialog" aria-live="polite">
+  <div class="flex items-start justify-between gap-2 mb-1">
+    <strong id="t2-tt-title" class="text-xs font-bold text-amber-300"></strong>
+    <button id="t2-tt-close" type="button" class="text-xs text-slate-400 hover:text-white px-1">✕</button>
+  </div>
+  <p id="t2-tt-body" class="text-xs leading-relaxed text-slate-200"></p>
+</div>
+
+<script>
+  // Chart 1: EG Scenario A/B/C Probabilities
+  new Chart(document.getElementById('chartEgScenario'), {
+    type: 'bar',
+    data: {
+      labels: ['Senaryo A (Stabilizasyon)', 'Senaryo B (Varlık Satışı / Ana)', 'Senaryo C (Post-EFF Sıkışma)'],
+      datasets: [
+        { label: 'Bayesian ACH+ (%)', data: [0.06, 83.93, 16.01], backgroundColor: ['#10b981', '#d97706', '#dc2626'], borderRadius: 5 },
+        { label: 'Monte Carlo Rejim (%)', data: [11.14, 47.29, 41.57], backgroundColor: ['rgba(16,185,129,0.4)', 'rgba(217,119,6,0.45)', 'rgba(220,38,38,0.45)'], borderRadius: 5 }
+      ]
+    },
+    options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, max: 100 } } }
+  });
+
+  // Chart 2: EG 12M P10/P50/P90
+  new Chart(document.getElementById('chartEgRanges'), {
+    type: 'bar',
+    data: {
+      labels: ['12A NFA (Milyar $)', 'Faiz / Kamu Geliri (%)', 'EGP Ek Değer Kaybı (%)'],
+      datasets: [
+        { label: 'P10 İyimser / Alt Bant', data: [3.74, 57.32, 6.15], backgroundColor: '#64748b', borderRadius: 4 },
+        { label: 'P50 Medyan', data: [13.68, 64.34, 16.51], backgroundColor: '#d97706', borderRadius: 4 },
+        { label: 'P90 Üst Bant / Stres', data: [25.71, 70.63, 30.79], backgroundColor: '#b91c1c', borderRadius: 4 }
+      ]
+    },
+    options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, max: 75 } } }
+  });
+
+  // Chart 3: EG Shocks ($B)
+  new Chart(document.getElementById('chartEgShock'), {
+    type: 'bar',
+    data: {
+      labels: ['Ras El-Hekma (BAE)', 'NFA Eylül 2026', 'NFA Ekim 2026', 'Süveyş 2023', 'Süveyş 2025/26', 'Şubat Sıcak Para Çıkışı', 'Katar Satışı', 'IMF Son Dilim'],
+      datasets: [{
+        label: 'Milyar USD',
+        data: [35.0, 27.01, 19.83, 10.2, 4.67, 9.5, 3.5, 2.3],
+        backgroundColor: ['#0284c7', '#059669', '#dc2626', '#475569', '#f59e0b', '#b91c1c', '#0ea5e9', '#10b981'],
+        borderRadius: 5
+      }]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+  });
+
+  // Chart 4: EG Dark Matter 2020-2025
+  new Chart(document.getElementById('chartEgKm'), {
+    type: 'bar',
+    data: {
+      labels: ['2020', '2021', '2022', '2023', '2024', '2025'],
+      datasets: [
+        { label: 'NHN / Karanlık Madde ($B)', data: [-2.62, -6.64, -2.57, -2.07, 1.32, 2.45], backgroundColor: '#d97706', borderRadius: 4 },
+        { label: 'Brüt Rezerv ($B)', data: [38.97, 39.82, 32.14, 33.07, 44.92, 48.88], backgroundColor: '#0369a1', borderRadius: 4 }
+      ]
+    },
+    options: { responsive: true, maintainAspectRatio: false }
+  });
+
+  // Interactive Glossary Popover
+  (function () {
+    var pop = document.getElementById('t2-tooltip-pop');
+    var titleEl = document.getElementById('t2-tt-title');
+    var bodyEl = document.getElementById('t2-tt-body');
+    var closeBtn = document.getElementById('t2-tt-close');
+    var activeTarget = null;
+    var hoverTimer = null;
+
+    function positionPop(target) {
+      var rect = target.getBoundingClientRect();
+      var popRect = pop.getBoundingClientRect();
+      var vw = window.innerWidth;
+      var vh = window.innerHeight;
+      var left = Math.max(12, Math.min(rect.left + rect.width / 2 - popRect.width / 2, vw - popRect.width - 12));
+      var top = rect.bottom + 8;
+      if (top + popRect.height > vh - 12) top = Math.max(12, rect.top - popRect.height - 8);
+      pop.style.left = left + 'px';
+      pop.style.top = top + 'px';
+    }
+    function openPop(target) {
+      if (!target) return;
+      clearTimeout(hoverTimer);
+      activeTarget = target;
+      titleEl.textContent = target.getAttribute('data-term') || target.textContent;
+      bodyEl.textContent = target.getAttribute('data-def') || '';
+      pop.classList.add('is-open');
+      positionPop(target);
+    }
+    function closePop() { activeTarget = null; pop.classList.remove('is-open'); }
+
+    document.querySelectorAll('.abbr-term').forEach(function (el) {
+      el.addEventListener('mouseenter', function () { openPop(el); });
+      el.addEventListener('focusin', function () { openPop(el); });
+      el.addEventListener('mouseleave', function () { hoverTimer = setTimeout(function () { if (!pop.matches(':hover')) closePop(); }, 160); });
+      el.addEventListener('click', function (e) {
+        e.preventDefault(); e.stopPropagation();
+        if (activeTarget === el && pop.classList.contains('is-open')) closePop(); else openPop(el);
+      });
+      el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPop(el); } });
+    });
+    pop.addEventListener('mouseenter', function () { clearTimeout(hoverTimer); });
+    pop.addEventListener('mouseleave', function () { hoverTimer = setTimeout(closePop, 160); });
+    closeBtn.addEventListener('click', function (e) { e.stopPropagation(); closePop(); });
+    document.addEventListener('click', function (e) { if (!pop.contains(e.target) && !e.target.classList.contains('abbr-term')) closePop(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePop(); });
+    window.addEventListener('scroll', function () { if (activeTarget) closePop(); }, { passive: true });
+  })();
+</script>
+</body>
+</html>

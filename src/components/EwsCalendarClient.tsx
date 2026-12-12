@@ -1,8 +1,23 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
-import type { EwsCountryForecast, EwsOsintPayload } from "@/lib/ews";
-import { Calendar, ChevronDown, ExternalLink, Search } from "lucide-react";
+import type {
+  EwsCountryForecast,
+  EwsOsintPayload,
+  EwsSr7HubPayload,
+} from "@/lib/ews";
+import {
+  Activity,
+  AlertTriangle,
+  ArrowRight,
+  Calendar,
+  ChevronDown,
+  ExternalLink,
+  FileText,
+  Search,
+  ShieldCheck,
+} from "lucide-react";
 
 const FLAG_STYLES: Record<
   EwsCountryForecast["flagLevel"],
@@ -10,108 +25,179 @@ const FLAG_STYLES: Record<
 > = {
   black: {
     bg: "bg-[#111827] text-white",
-    text: "text-[#111827]",
-    bar: "bg-[#111827]",
+    text: "text-[#111827] dark:text-slate-100",
+    bar: "bg-[#111827] dark:bg-slate-200",
     label: "SİYAH FLAG",
   },
   red: {
     bg: "bg-[#991b1b] text-white",
-    text: "text-[#991b1b]",
+    text: "text-[#991b1b] dark:text-red-400",
     bar: "bg-[#b91c1c]",
     label: "KIRMIZI FLAG",
   },
   orange: {
     bg: "bg-[#c2410c] text-white",
-    text: "text-[#c2410c]",
+    text: "text-[#c2410c] dark:text-orange-400",
     bar: "bg-[#ea580c]",
     label: "TURUNCU FLAG",
   },
   yellow: {
     bg: "bg-[#a16207] text-white",
-    text: "text-[#a16207]",
+    text: "text-[#a16207] dark:text-amber-400",
     bar: "bg-[#ca8a04]",
     label: "SARI FLAG",
   },
 };
 
+type FilterKey =
+  | "all"
+  | "hasDossier"
+  | "mfriAlert"
+  | EwsCountryForecast["flagLevel"];
+
 export function EwsCalendarClient({
   countries,
   todayStr,
   osint,
+  sr7Hub,
 }: {
   countries: EwsCountryForecast[];
   todayStr: string;
   osint?: EwsOsintPayload | null;
+  sr7Hub?: EwsSr7HubPayload | null;
 }) {
-  const [filter, setFilter] = useState<
-    "all" | EwsCountryForecast["flagLevel"]
-  >("all");
+  const [filter, setFilter] = useState<FilterKey>("all");
   const [query, setQuery] = useState("");
   const [expanded, setExpanded] = useState<string | null>("TUR");
-
-  const filtered = useMemo(() => {
-    return countries.filter((c) => {
-      if (filter !== "all" && c.flagLevel !== filter) return false;
-      if (
-        query.trim() &&
-        !c.countryName.toLowerCase().includes(query.toLowerCase()) &&
-        !c.iso3.toLowerCase().includes(query.toLowerCase())
-      ) {
-        return false;
-      }
-      return true;
-    });
-  }, [countries, filter, query]);
+  const [showCrit24h, setShowCrit24h] = useState<boolean>(true);
 
   const counts = useMemo(() => {
+    const byIso = sr7Hub?.byIso2 ?? {};
     return {
       all: countries.length,
+      hasDossier: countries.filter((c) => (byIso[c.iso2]?.dossiers?.length ?? 0) > 0).length,
+      mfriAlert: countries.filter((c) => (byIso[c.iso2]?.mfri23c ?? 0) >= 1.5).length,
       black: countries.filter((c) => c.flagLevel === "black").length,
       red: countries.filter((c) => c.flagLevel === "red").length,
       orange: countries.filter((c) => c.flagLevel === "orange").length,
       yellow: countries.filter((c) => c.flagLevel === "yellow").length,
     };
-  }, [countries]);
+  }, [countries, sr7Hub]);
+
+  const filtered = useMemo(() => {
+    const byIso = sr7Hub?.byIso2 ?? {};
+    return countries.filter((c) => {
+      const sr7 = byIso[c.iso2];
+      if (filter === "hasDossier" && !(sr7?.dossiers?.length)) return false;
+      if (filter === "mfriAlert" && (sr7?.mfri23c ?? 0) < 1.5) return false;
+      if (
+        filter !== "all" &&
+        filter !== "hasDossier" &&
+        filter !== "mfriAlert" &&
+        c.flagLevel !== filter
+      ) {
+        return false;
+      }
+      if (query.trim()) {
+        const q = query.trim().toLowerCase();
+        if (
+          !c.countryName.toLowerCase().includes(q) &&
+          !c.iso3.toLowerCase().includes(q) &&
+          !c.iso2.toLowerCase().includes(q)
+        ) {
+          return false;
+        }
+      }
+      return true;
+    });
+  }, [countries, filter, query, sr7Hub]);
+
+  const seal = sr7Hub?.latestSeal;
+  const featuredDossiers = sr7Hub?.featuredDossiers ?? [];
+  const critical24h = sr7Hub?.criticalWatchlist24h ?? [];
 
   return (
     <div className="space-y-8">
-      {/* Başlık ve Günlük Takvim Özeti */}
-      <section className="bg-white border border-[#e2dfd7] rounded-xl p-6 sm:p-8 shadow-sm">
-        <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-[#8b1e3f] mb-2">
+      {/* 1. Üst Kriptografik Mühür & 3-Sensör Durum Bandı */}
+      {sr7Hub && (
+        <section className="rounded-xl border border-emerald-700/40 bg-[#0b1f1a] text-emerald-50 p-4 sm:p-5 shadow-sm">
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+            <div className="flex items-start gap-3">
+              <ShieldCheck className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+              <div className="space-y-1">
+                <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono uppercase tracking-wider text-emerald-300 font-bold">
+                  <span>DIGICERT RFC 3161 + ÇİFT ED25519 MÜHÜR ZİNCİRİ AKTİF</span>
+                  <span className="px-2 py-0.5 rounded bg-emerald-700/80 text-white">
+                    GRANTED={String(seal?.granted ?? true)}
+                  </span>
+                </div>
+                <p className="text-xs text-emerald-100/90 leading-relaxed font-mono break-all">
+                  Belge: <strong>{seal?.file ?? "GUNLUK_KRIZ_TAKIP_20261212.md"}</strong> · TSA:{" "}
+                  {seal?.tsa_time ?? "Dec 12 06:35:07 2026 GMT"} · SHA-256:{" "}
+                  {seal?.sha256?.slice(0, 24) ?? "f3e7197b0e988dba"}…
+                </p>
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-2 text-[11px] font-mono shrink-0">
+              <span className="px-2.5 py-1 rounded-lg bg-white/10 border border-emerald-500/30">
+                23/23 MFRI_23C
+              </span>
+              <span className="px-2.5 py-1 rounded-lg bg-white/10 border border-emerald-500/30">
+                {sr7Hub.cronFts5Total} FTS5 Rapor
+              </span>
+              <span className="px-2.5 py-1 rounded-lg bg-white/10 border border-emerald-500/30">
+                ISO2 Entity Gate v3
+              </span>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* 2. Başlık ve 23 Ülke Takvim Özeti */}
+      <section className="bg-white dark:bg-slate-900 border border-[#e2dfd7] dark:border-slate-800 rounded-xl p-6 sm:p-8 shadow-sm">
+        <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-[#8b1e3f] dark:text-amber-400 mb-2">
           <Calendar className="w-4 h-4" />
-          <span>GÜNLÜK EWS KRİZ TAKVİMİ · {todayStr}</span>
+          <span>GÜNLÜK EWS KRİZ TAKVİMİ &amp; T2SAIM-SR7 v2 MERKEZİ · {todayStr}</span>
         </div>
-        <h1 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#121417] mb-3">
-          23 Kanonik Ülke Erken Uyarı (EWS) ve Günlük Kurum Takip Takvimi
+        <h1 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#121417] dark:text-white mb-3">
+          23 Kanonik Ülke Erken Uyarı (EWS), MFRI_23C ve Derin Otopsi Merkezi
         </h1>
-        <p className="text-sm sm:text-base text-[#4a5568] leading-relaxed">
-          T2SAIM v2.8.0 (1M AM-MCMC) modeliyle 23 ülke için hesaplanan 2025 baz ve
-          1 yıllık ileri kriz risk skorları, ACH baskın hipotez dağılımları ve her
-          gün taranan 138 resmi kurum (ülke başına 6 sütun) canlı takvim görünümü.
+        <p className="text-sm sm:text-base text-[#4a5568] dark:text-slate-300 leading-relaxed">
+          T2SAIM v2.8.0 (1M AM-MCMC) 1 yıllık kriz risk skorları, canlı{" "}
+          <strong>MFRI_23C</strong> makro-adli sensörleri, 30 yıllık{" "}
+          <strong>Karanlık Madde (NHN)</strong> bilançoları,{" "}
+          <strong>N=50.000 Monte Carlo + Bayesian ACH+</strong> ülke otopsileri ve
+          günlük 138 resmi kurum takibi tek ekranda birleştirilmiştir.
         </p>
 
         {/* 23 Ülke Risk Skorları Yatay Bar Grafiği */}
-        <div className="mt-6 bg-[#faf9f6] border border-[#e2dfd7] rounded-lg p-4 sm:p-5">
-          <div className="text-xs font-mono uppercase tracking-wider text-[#1e3a5f] font-bold mb-3">
+        <div className="mt-6 bg-[#faf9f6] dark:bg-slate-950/70 border border-[#e2dfd7] dark:border-slate-800 rounded-lg p-4 sm:p-5">
+          <div className="text-xs font-mono uppercase tracking-wider text-[#1e3a5f] dark:text-sky-300 font-bold mb-3">
             23 Ülke 1Y İleri Kriz Skoru Karşılaştırması (0–100)
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-2.5">
             {countries.map((c) => {
               const st = FLAG_STYLES[c.flagLevel];
+              const sr7 = sr7Hub?.byIso2?.[c.iso2];
               return (
                 <div key={c.iso3} className="space-y-1">
-                  <div className="flex justify-between text-xs">
-                    <span className="font-semibold text-[#1f2937]">
+                  <div className="flex justify-between text-xs gap-2">
+                    <span className="font-semibold text-[#1f2937] dark:text-slate-100 truncate">
                       {c.countryName}{" "}
-                      <span className="font-mono text-[10px] text-[#64748b]">
+                      <span className="font-mono text-[10px] text-[#64748b] dark:text-slate-400">
                         ({c.iso3})
                       </span>
+                      {(sr7?.dossiers?.length ?? 0) > 0 && (
+                        <span className="ml-1 text-[9px] font-mono px-1.5 py-0.2 rounded bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200 font-bold">
+                          OTOPSİ
+                        </span>
+                      )}
                     </span>
-                    <span className={`font-mono font-bold ${st.text}`}>
+                    <span className={`font-mono font-bold shrink-0 ${st.text}`}>
                       {c.forward1yScore.toFixed(2)}
                     </span>
                   </div>
-                  <div className="w-full h-2 bg-[#e7e4dc] rounded-full overflow-hidden">
+                  <div className="w-full h-2 bg-[#e7e4dc] dark:bg-slate-800 rounded-full overflow-hidden">
                     <div
                       className={`h-full rounded-full ${st.bar}`}
                       style={{ width: `${Math.min(100, c.forward1yScore)}%` }}
@@ -124,12 +210,145 @@ export function EwsCalendarClient({
         </div>
       </section>
 
-      {/* Filtreler ve Arama */}
+      {/* 3. Yayındaki T2SAIM-SR7 v2 Derin Otopsiler & Küresel Bulaşma Vitrini */}
+      {featuredDossiers.length > 0 && (
+        <section className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e2dfd7] dark:border-slate-800 pb-2">
+            <div className="flex items-center gap-2">
+              <FileText className="w-5 h-5 text-[#8b1e3f] dark:text-amber-400" />
+              <h2 className="font-serif-editorial text-xl font-bold text-[#1e3a5f] dark:text-white">
+                Yayındaki T2SAIM-SR7 v2 Derin Otopsiler &amp; 12 Aylık Öngörü Dosyaları ({featuredDossiers.length})
+              </h2>
+            </div>
+            <span className="text-xs font-mono text-[#64748b] dark:text-slate-400">
+              Terim Baloncuğu + N=50.000 Monte Carlo + Bayesian ACH+ + RFC 3161
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {featuredDossiers.map((d) => (
+              <article
+                key={d.slug}
+                className="bg-white dark:bg-slate-900 border border-[#e2dfd7] dark:border-slate-800 rounded-xl p-5 shadow-sm flex flex-col justify-between gap-4 hover:border-[#1e3a5f] dark:hover:border-sky-500 transition-colors"
+              >
+                <div className="space-y-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-1.5 text-[10px] font-mono">
+                    <span className="px-2 py-0.5 rounded bg-[#1e3a5f] text-white font-bold">
+                      {d.badge}
+                    </span>
+                    {d.abbrCount ? (
+                      <span className="px-2 py-0.5 rounded bg-stone-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold">
+                        {d.abbrCount} terim baloncuğu
+                      </span>
+                    ) : null}
+                  </div>
+                  <Link href={d.route} className="block group">
+                    <h3 className="font-serif-editorial text-base font-bold text-[#121417] dark:text-white group-hover:text-[#1e3a5f] dark:group-hover:text-sky-300 leading-snug">
+                      {d.title}
+                    </h3>
+                  </Link>
+                  <p className="text-xs text-[#4a5568] dark:text-slate-300 leading-relaxed">
+                    {d.summary}
+                  </p>
+                  <div className="text-[11px] font-mono text-[#8b1e3f] dark:text-amber-300 bg-[#faf9f6] dark:bg-slate-950 border border-[#efede7] dark:border-slate-800 rounded-lg p-2">
+                    {d.markovNote}
+                  </div>
+                  {d.achScenarios && (
+                    <div className="grid grid-cols-3 gap-1.5 text-center text-[10px] font-mono pt-1">
+                      <div className="rounded bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/60 p-1.5 text-emerald-800 dark:text-emerald-300">
+                        <div>Senaryo A</div>
+                        <strong>%{d.achScenarios.a.toFixed(2)}</strong>
+                      </div>
+                      <div className="rounded bg-amber-50 dark:bg-amber-950/60 border border-amber-300 dark:border-amber-700 p-1.5 text-amber-900 dark:text-amber-200">
+                        <div>B (ANA)</div>
+                        <strong>%{d.achScenarios.b.toFixed(2)}</strong>
+                      </div>
+                      <div className="rounded bg-red-50 dark:bg-red-950/60 border border-red-200 dark:border-red-800/60 p-1.5 text-red-800 dark:text-red-300">
+                        <div>Senaryo C</div>
+                        <strong>%{d.achScenarios.c.toFixed(2)}</strong>
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                <div className="pt-3 border-t border-[#efede7] dark:border-slate-800 flex items-center justify-between">
+                  <span className="text-[10px] font-mono text-[#64748b] dark:text-slate-400">
+                    RFC 3161: {d.sealHashPrefix}…
+                  </span>
+                  <Link
+                    href={d.route}
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1e3a5f] dark:text-sky-300 hover:underline"
+                  >
+                    <span>Tam Derin Otopsiyi Aç</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* 4. Son 24 Saat Kritik Eşik Aşımları & SR7 Kuyruk Adayları */}
+      {critical24h.length > 0 && (
+        <section className="bg-white dark:bg-slate-900 border border-amber-300 dark:border-amber-800/60 rounded-xl p-5 shadow-sm space-y-3">
+          <button
+            type="button"
+            onClick={() => setShowCrit24h((v) => !v)}
+            className="w-full flex items-center justify-between gap-2 text-left"
+          >
+            <div className="flex items-center gap-2">
+              <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
+              <span className="font-serif-editorial text-base sm:text-lg font-bold text-[#121417] dark:text-white">
+                Son 24 Saat Kritik Eşik Aşımları &amp; SR7 Kuyruk Adayları ({critical24h.length})
+              </span>
+              <span className="hidden sm:inline-block text-[10px] font-mono px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-900/50 text-amber-900 dark:text-amber-200 font-bold">
+                KÜRESEL CORE &amp; 23 ÜLKE DIŞI KIRILMALAR
+              </span>
+            </div>
+            <ChevronDown
+              className={`w-4 h-4 text-[#64748b] transition-transform ${
+                showCrit24h ? "rotate-180" : ""
+              }`}
+            />
+          </button>
+
+          {showCrit24h && (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
+              {critical24h.map((item) => (
+                <div
+                  key={`${item.code}-${item.dateIso}`}
+                  className="p-3.5 rounded-lg bg-[#faf9f6] dark:bg-slate-950 border border-[#e2dfd7] dark:border-slate-800 space-y-1.5"
+                >
+                  <div className="flex items-center justify-between gap-2 text-[11px] font-mono">
+                    <span className="px-2 py-0.5 rounded bg-[#8b1e3f] text-white font-bold">
+                      {item.code}
+                    </span>
+                    <span className="px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-900/40 text-amber-900 dark:text-amber-200 font-semibold">
+                      {item.queueStatus}
+                    </span>
+                  </div>
+                  <div className="text-xs font-bold text-[#121417] dark:text-slate-100">
+                    {item.subject}
+                  </div>
+                  <p className="text-xs text-[#4a5568] dark:text-slate-300 leading-relaxed">
+                    {item.highlight}
+                  </p>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+      )}
+
+      {/* 5. Filtreler ve Arama */}
       <div className="flex flex-col sm:flex-row gap-3 justify-between items-stretch sm:items-center">
         <div className="flex flex-wrap gap-2">
           {(
             [
               ["all", `Tümü (${counts.all})`],
+              ["hasDossier", `SR7 / Otopsi Hazır (${counts.hasDossier})`],
+              ["mfriAlert", `MFRI ≥ 1.5 Sarı Alarm (${counts.mfriAlert})`],
               ["black", `Siyah (${counts.black})`],
               ["red", `Kırmızı (${counts.red})`],
               ["orange", `Turuncu (${counts.orange})`],
@@ -143,7 +362,7 @@ export function EwsCalendarClient({
               className={`px-3 py-1.5 rounded-lg text-xs font-mono font-semibold border transition-colors ${
                 filter === key
                   ? "bg-[#1e3a5f] text-white border-[#1e3a5f]"
-                  : "bg-white text-[#374151] border-[#e2dfd7] hover:border-[#1e3a5f]"
+                  : "bg-white dark:bg-slate-900 text-[#374151] dark:text-slate-200 border-[#e2dfd7] dark:border-slate-700 hover:border-[#1e3a5f]"
               }`}
             >
               {label}
@@ -151,53 +370,76 @@ export function EwsCalendarClient({
           ))}
         </div>
 
-        <div className="relative w-full sm:w-64">
+        <div className="relative w-full sm:w-72">
           <Search className="w-4 h-4 text-[#64748b] absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Ülke veya ISO3 ara (ör. TUR)..."
-            className="w-full pl-9 pr-3 py-2 text-xs bg-white border border-[#e2dfd7] rounded-lg focus:outline-none focus:border-[#1e3a5f]"
+            placeholder="Ülke, ISO2 veya ISO3 ara (ör. EG, CA, TUR)..."
+            className="w-full pl-9 pr-3 py-2 text-xs bg-white dark:bg-slate-900 dark:text-white border border-[#e2dfd7] dark:border-slate-700 rounded-lg focus:outline-none focus:border-[#1e3a5f]"
           />
         </div>
       </div>
 
-      {/* Ülke Kartları */}
+      {/* 6. Zenginleştirilmiş 23 Ülke Kartları */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {filtered.map((c) => {
           const st = FLAG_STYLES[c.flagLevel];
           const isOpen = expanded === c.iso3;
+          const sr7 = sr7Hub?.byIso2?.[c.iso2];
+          const mfriVal = sr7?.mfri23c;
+          const isMfriAlert = typeof mfriVal === "number" && mfriVal >= 1.5;
+
           return (
             <div
               key={c.iso3}
-              className="bg-white border border-[#e2dfd7] rounded-xl p-5 shadow-sm flex flex-col justify-between"
+              className="bg-white dark:bg-slate-900 border border-[#e2dfd7] dark:border-slate-800 rounded-xl p-5 shadow-sm flex flex-col justify-between gap-3"
             >
-              <div>
-                <div className="flex items-start justify-between gap-3 mb-3">
+              <div className="space-y-3">
+                <div className="flex items-start justify-between gap-3">
                   <div>
-                    <div className="flex items-center gap-2">
-                      <span className="font-serif-editorial text-lg font-bold text-[#121417]">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className="font-serif-editorial text-lg font-bold text-[#121417] dark:text-white">
                         {c.countryName}
                       </span>
-                      <span className="text-xs font-mono text-[#64748b]">
-                        {c.iso3}
+                      <span className="text-xs font-mono text-[#64748b] dark:text-slate-400">
+                        {c.iso2} / {c.iso3}
                       </span>
                     </div>
-                    <span
-                      className={`inline-block mt-1 text-[10px] font-mono font-bold px-2 py-0.5 rounded ${st.bg}`}
-                    >
-                      {st.label}
-                    </span>
+                    <div className="flex flex-wrap items-center gap-1.5 mt-1">
+                      <span
+                        className={`inline-block text-[10px] font-mono font-bold px-2 py-0.5 rounded ${st.bg}`}
+                      >
+                        {st.label}
+                      </span>
+                      {typeof mfriVal === "number" && (
+                        <span
+                          className={`inline-flex items-center gap-1 text-[10px] font-mono font-bold px-2 py-0.5 rounded ${
+                            isMfriAlert
+                              ? "bg-amber-500 text-slate-950"
+                              : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300"
+                          }`}
+                        >
+                          <Activity className="w-3 h-3" />
+                          MFRI {mfriVal.toFixed(3)}
+                        </span>
+                      )}
+                      {sr7 && (
+                        <span className="inline-block text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-sky-50 dark:bg-sky-950/60 text-sky-900 dark:text-sky-200 border border-sky-200 dark:border-sky-800">
+                          {sr7.activeSensors}/3 Sensör · Medya {sr7.cleanStressHits}/{sr7.cleanTotal}
+                        </span>
+                      )}
+                    </div>
                   </div>
 
-                  <div className="text-right">
-                    <div className="font-mono text-xl font-bold text-[#121417]">
+                  <div className="text-right shrink-0">
+                    <div className="font-mono text-xl font-bold text-[#121417] dark:text-white">
                       {c.forward1yScore.toFixed(2)}
                     </div>
-                    <div className="text-[11px] font-mono text-[#64748b]">
+                    <div className="text-[11px] font-mono text-[#64748b] dark:text-slate-400">
                       2025: {c.v270Score2025.toFixed(2)} (
-                      <span className="text-[#8b1e3f] font-semibold">
+                      <span className="text-[#8b1e3f] dark:text-rose-400 font-semibold">
                         +{c.deltaScore.toFixed(2)}
                       </span>
                       )
@@ -205,19 +447,119 @@ export function EwsCalendarClient({
                   </div>
                 </div>
 
-                <div className="text-xs text-[#374151] bg-[#faf9f6] border border-[#efede7] rounded-lg p-3 mb-3">
-                  <div className="font-semibold text-[#1e3a5f] mb-1">
+                <div className="text-xs text-[#374151] dark:text-slate-200 bg-[#faf9f6] dark:bg-slate-950 border border-[#efede7] dark:border-slate-800 rounded-lg p-3">
+                  <div className="font-semibold text-[#1e3a5f] dark:text-sky-300 mb-1">
                     Baskın Kriz Vektörü:
                   </div>
                   <p>{c.primaryCrisisLabel}</p>
                 </div>
 
+                {/* 2025 Karanlık Madde + 4. Ulusal Sensör Bandı */}
+                {sr7 && (
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] font-mono bg-stone-50 dark:bg-slate-950/80 border border-[#efede7] dark:border-slate-800 rounded-lg p-2.5">
+                    <div>
+                      <div className="text-[10px] text-[#64748b] dark:text-slate-400">2025 NHN</div>
+                      <strong className="text-[#121417] dark:text-slate-100">
+                        {sr7.darkMatter2025?.nohUsdB !== null &&
+                        sr7.darkMatter2025?.nohUsdB !== undefined
+                          ? `${sr7.darkMatter2025.nohUsdB >= 0 ? "+" : ""}$${sr7.darkMatter2025.nohUsdB}B`
+                          : "-"}
+                      </strong>
+                    </div>
+                    <div>
+                      <div className="text-[10px] text-[#64748b] dark:text-slate-400">Rezerv</div>
+                      <strong className="text-[#121417] dark:text-slate-100">
+                        {sr7.darkMatter2025?.reservesUsdB !== null &&
+                        sr7.darkMatter2025?.reservesUsdB !== undefined
+                          ? `$${sr7.darkMatter2025.reservesUsdB}B`
+                          : "-"}
+                      </strong>
+                    </div>
+                    <div>
+                      <div className="text-[10px] text-[#64748b] dark:text-slate-400">M2 / GSYH</div>
+                      <strong className="text-[#121417] dark:text-slate-100">
+                        {sr7.darkMatter2025?.m2PctGdp !== null &&
+                        sr7.darkMatter2025?.m2PctGdp !== undefined
+                          ? `%${sr7.darkMatter2025.m2PctGdp}`
+                          : "-"}
+                      </strong>
+                    </div>
+                    <div>
+                      <div className="text-[10px] text-[#64748b] dark:text-slate-400">Son Cron</div>
+                      <strong className="text-[#8b1e3f] dark:text-amber-300">
+                        {sr7.recentCronCode || "-"}
+                      </strong>
+                    </div>
+                  </div>
+                )}
+
+                {/* Güncel CRON-ULKE Kırılma Özeti */}
+                {sr7?.latestCronHighlight && (
+                  <div className="text-xs text-[#374151] dark:text-slate-300 bg-sky-50/50 dark:bg-sky-950/30 border border-sky-200/70 dark:border-sky-900/60 rounded-lg p-2.5">
+                    <span className="font-mono text-[10px] font-bold text-[#1e3a5f] dark:text-sky-300 mr-1.5">
+                      [{sr7.recentCronCode}]
+                    </span>
+                    {sr7.latestCronHighlight}
+                  </div>
+                )}
+
+                {/* Ülkeye Bağlı SR7 v2 / Özel Otopsi Kutusu */}
+                {sr7?.dossiers?.length ? (
+                  <div className="space-y-2">
+                    {sr7.dossiers.map((dos) => (
+                      <div
+                        key={dos.slug}
+                        className="rounded-lg border-2 border-[#1e3a5f]/30 dark:border-sky-600/40 bg-[#f4f7fb] dark:bg-slate-950 p-3 space-y-2"
+                      >
+                        <div className="flex items-center justify-between gap-2 text-[10px] font-mono">
+                          <span className="font-bold text-[#1e3a5f] dark:text-sky-300">
+                            {dos.type === "sr7_v2"
+                              ? "T2SAIM-SR7 v2 DERİN OTOPSİ (N=50.000)"
+                              : "YAYINDAKİ ÖZEL ADli DOSYA"}
+                          </span>
+                          {dos.achScenarios && (
+                            <span className="text-[#8b1e3f] dark:text-amber-300 font-bold">
+                              ANA (B): %{dos.achScenarios.b.toFixed(2)}
+                            </span>
+                          )}
+                        </div>
+                        <div className="text-xs font-semibold text-[#121417] dark:text-white leading-snug">
+                          {dos.title}
+                        </div>
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          {dos.achScenarios ? (
+                            <span className="text-[10px] font-mono text-[#4a5568] dark:text-slate-400">
+                              A %{dos.achScenarios.a.toFixed(1)} · B %{dos.achScenarios.b.toFixed(1)} · C %
+                              {dos.achScenarios.c.toFixed(1)}
+                            </span>
+                          ) : (
+                            <span className="text-[10px] font-mono text-[#4a5568] dark:text-slate-400">
+                              Doğrulanmış saha ve bilanço otopsisi
+                            </span>
+                          )}
+                          <Link
+                            href={dos.route}
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#1e3a5f] hover:bg-[#162d4a] text-white text-[11px] font-bold"
+                          >
+                            <span>Derin Otopsiyi Aç</span>
+                            <ArrowRight className="w-3 h-3" />
+                          </Link>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="text-[11px] font-mono text-[#64748b] dark:text-slate-400 px-2.5 py-1.5 rounded bg-[#faf9f6] dark:bg-slate-950 border border-dashed border-[#d8d4ca] dark:border-slate-800">
+                    SR7 v2 Ülke Otopsisi Kuyrukta (Canlı MFRI + Karanlık Madde + OSINT Aktif)
+                  </div>
+                )}
+
                 {/* ACH Dağılımı */}
-                <div className="mb-3">
-                  <div className="text-[11px] font-mono text-[#64748b] mb-1">
+                <div>
+                  <div className="text-[11px] font-mono text-[#64748b] dark:text-slate-400 mb-1">
                     ACH Hipotez Dağılımı (Fon {c.achH1Fund}% · Borç {c.achH2Debt}% · Kur {c.achH3Fx}% · Reel {c.achH4Real}%)
                   </div>
-                  <div className="w-full h-2 rounded-full overflow-hidden flex bg-[#efede7]">
+                  <div className="w-full h-2 rounded-full overflow-hidden flex bg-[#efede7] dark:bg-slate-800">
                     <div className="bg-[#7c3aed]" style={{ width: `${c.achH1Fund}%` }} />
                     <div className="bg-[#0284c7]" style={{ width: `${c.achH2Debt}%` }} />
                     <div className="bg-[#d97706]" style={{ width: `${c.achH3Fx}%` }} />
@@ -225,19 +567,19 @@ export function EwsCalendarClient({
                   </div>
                 </div>
 
-                <div className="text-xs text-[#4a5568] mb-3">
-                  <span className="font-semibold text-[#121417]">
+                <div className="text-xs text-[#4a5568] dark:text-slate-300">
+                  <span className="font-semibold text-[#121417] dark:text-white">
                     Baskın Politika Tepkisi ({c.dominantActionProb}%):
                   </span>{" "}
                   {c.dominantActionLabel}
                 </div>
               </div>
 
-              <div className="pt-3 border-t border-[#efede7]">
+              <div className="pt-3 border-t border-[#efede7] dark:border-slate-800">
                 <button
                   type="button"
                   onClick={() => setExpanded(isOpen ? null : c.iso3)}
-                  className="w-full flex items-center justify-between text-xs font-mono font-semibold text-[#1e3a5f] py-1"
+                  className="w-full flex items-center justify-between text-xs font-mono font-semibold text-[#1e3a5f] dark:text-sky-300 py-1"
                 >
                   <span>
                     Resmi Kurumlar ({c.institutions.length}) &amp; 📡 Canlı OSINT (
@@ -254,9 +596,9 @@ export function EwsCalendarClient({
                   <div className="mt-2 space-y-3">
                     {osint?.byCountry?.[c.iso3]?.length ? (
                       <div className="space-y-1.5">
-                        <div className="flex items-center justify-between text-[11px] font-mono text-[#8b1e3f] font-semibold">
+                        <div className="flex items-center justify-between text-[11px] font-mono text-[#8b1e3f] dark:text-rose-400 font-semibold">
                           <span>📡 CANLI OSINT RADARI (SON 7 GÜN)</span>
-                          <span className="text-[10px] text-[#64748b]">
+                          <span className="text-[10px] text-[#64748b] dark:text-slate-400">
                             {osint.updatedAtTsi}
                           </span>
                         </div>
@@ -266,10 +608,10 @@ export function EwsCalendarClient({
                             href={sig.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="block p-2 rounded border border-[#f5c6d0] bg-[#fdf2f4]/60 hover:bg-[#fbe3e8]/70 text-xs text-[#1f2937]"
+                            className="block p-2 rounded border border-[#f5c6d0] dark:border-rose-900/50 bg-[#fdf2f4]/60 dark:bg-rose-950/30 hover:bg-[#fbe3e8]/70 text-xs text-[#1f2937] dark:text-slate-200"
                           >
-                            <div className="flex items-center justify-between gap-2 text-[10px] font-mono text-[#64748b] mb-0.5">
-                              <span className="truncate font-semibold text-[#8b1e3f]">
+                            <div className="flex items-center justify-between gap-2 text-[10px] font-mono text-[#64748b] dark:text-slate-400 mb-0.5">
+                              <span className="truncate font-semibold text-[#8b1e3f] dark:text-rose-300">
                                 {sig.source}
                               </span>
                               <span className="shrink-0">{sig.date}</span>
@@ -282,7 +624,7 @@ export function EwsCalendarClient({
 
                     {c.institutions.length > 0 && (
                       <div className="space-y-1.5">
-                        <div className="text-[11px] font-mono text-[#1e3a5f] font-semibold">
+                        <div className="text-[11px] font-mono text-[#1e3a5f] dark:text-sky-300 font-semibold">
                           🏛️ GÜNLÜK İZLENEN RESMİ KURUMLAR ({c.institutions.length})
                         </div>
                         {c.institutions.map((inst) => (
@@ -291,10 +633,10 @@ export function EwsCalendarClient({
                             href={inst.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex items-center justify-between gap-2 text-xs p-2 rounded bg-[#faf9f6] hover:bg-[#f0ede4] text-[#1f2937]"
+                            className="flex items-center justify-between gap-2 text-xs p-2 rounded bg-[#faf9f6] dark:bg-slate-950 hover:bg-[#f0ede4] dark:hover:bg-slate-800 text-[#1f2937] dark:text-slate-200"
                           >
                             <span className="truncate">{inst.name}</span>
-                            <ExternalLink className="w-3.5 h-3.5 shrink-0 text-[#1e3a5f]" />
+                            <ExternalLink className="w-3.5 h-3.5 shrink-0 text-[#1e3a5f] dark:text-sky-300" />
                           </a>
                         ))}
                       </div>

@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SR7 v2 · KANADA · Kanada (CA) Yapısal Otopsisi: Snow Washing, FINTRAC C$198M+, 946 İcra &amp; 12 Aylık Simülasyon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .dark-mode { background-color: #0b1120 !important; color: #e2e8f0 !important; }
+    .dark-mode .card { background-color: #111827 !important; border-color: #1f2937 !important; color: #e2e8f0 !important; }
+    .dark-mode .muted { color: #94a3b8 !important; }
+    .dark-mode .subbox { background-color: #172033 !important; border-color: #253349 !important; color: #e2e8f0 !important; }
+    .dark-mode table th { background-color: #1e293b !important; color: #f8fafc !important; }
+    .dark-mode table td { border-color: #1f2937 !important; }
+    .dark-mode details summary { color: #f8fafc !important; }
+    .abbr-term {
+      border-bottom: 1.5px dotted #0369a1;
+      cursor: help;
+      font-weight: 600;
+      padding: 0 1px;
+      border-radius: 3px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .abbr-term:hover, .abbr-term:focus {
+      background-color: rgba(3, 105, 161, 0.12);
+      outline: none;
+    }
+    .dark-mode .abbr-term {
+      border-bottom-color: #38bdf8;
+    }
+    .dark-mode .abbr-term:hover, .dark-mode .abbr-term:focus {
+      background-color: rgba(56, 189, 248, 0.18);
+    }
+    #t2-tooltip-pop {
+      position: fixed;
+      z-index: 9999;
+      max-width: min(340px, 92vw);
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 12px 14px;
+      box-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(4px);
+      transition: opacity 0.14s ease, transform 0.14s ease, visibility 0.14s;
+      pointer-events: auto;
+    }
+    #t2-tooltip-pop.is-open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    details > summary { cursor: pointer; list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+  </style>
+</head>
+<body class="bg-[#f8f7f4] text-slate-800 antialiased min-h-screen flex flex-col">
+
+<header class="bg-slate-900 text-stone-100 border-b border-slate-800 relative lg:sticky lg:top-0 z-40 shadow-md">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <div>
+        <div class="flex flex-wrap items-center gap-2 text-xs uppercase tracking-widest text-amber-400 font-semibold">
+          <span>&#9632; SR7 v2 · KANADA (T2SAIM-SR7 v2 CANLI OTOPSİ · v2 SİMÜLASYON + TERİM SÖZLÜĞÜ) · KANADA</span>
+          <span class="text-slate-500">|</span>
+          <span>CRON-ULKE-31 + MFRI_23C CA = 2.466 (#1 SARI ALARM)</span>
+        </div>
+        <h1 class="text-lg sm:text-2xl font-bold tracking-tight text-white mt-1">
+          Kanada Yapısal Otopsisi (1990–2026): Snow Washing, FINTRAC C$198M+ Cezaları, 946 İcra Rekoru &amp; 12 Aylık Öngörü
+        </h1>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <a href="/ews-takvim" target="_top" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-stone-200 font-semibold">← 23 Ülke EWS Takvimi</a>
+        <button onclick="document.body.classList.toggle('dark-mode')" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold cursor-pointer">Aydınlık / Karanlık</button>
+      </div>
+    </div>
+    <nav class="mt-3 flex flex-wrap gap-1.5 text-xs">
+      <a href="#sec-kpi" class="px-3 py-1.5 rounded-lg bg-stone-100 text-slate-900 font-semibold">1. Temel Göstergeler</a>
+      <a href="#sec-bluf" class="px-3 py-1.5 rounded-lg bg-sky-700 hover:bg-sky-600 text-white font-bold">2. 12 Aylık Öngörü (A/B/C)</a>
+      <a href="#sec-charts" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-stone-200 border border-slate-700">3. FINTRAC &amp; İpotek</a>
+      <a href="#sec-fay" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-stone-200 border border-slate-700">4. Yapısal Fay Hatları</a>
+      <a href="#sec-lm4" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-stone-200 border border-slate-700">5. en-CA / fr-CA Medya</a>
+      <a href="#sec-crit" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-stone-200 border border-slate-700">6. Red Team H1–H5</a>
+      <a href="#sec-seal" class="px-3 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-emerald-100 border border-emerald-600 font-semibold">7. RFC 3161 Mühür</a>
+    </nav>
+  </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 space-y-7 flex-1 w-full">
+
+  <section class="subbox rounded-xl border border-amber-300 bg-amber-50 p-4 text-xs sm:text-sm text-amber-950 space-y-2">
+    <div>
+      <strong>[VERITAS PER SE · CANLI YAYIN · DIGICERT RFC 3161 MÜHÜRLÜ]:</strong> Kanada, canlı <span class="abbr-term" role="button" tabindex="0" data-term="MFRI_23C" data-def="23 ülkeyi günlük tarayan T2SAIM Makro-Adli Risk Endeksi. Eşik 1.5 üzerinde SARI ALARM üretir; ileriye dönük bilgi sızdırmayan nedensel Z-skorlarına dayanır.">MFRI_23C</span> tablomuzda <code>2.466</code> skoru ile küresel <strong>#1 SARI ALARM</strong> ülkesidir (<span class="abbr-term" role="button" tabindex="0" data-term="FINTRAC" data-def="Financial Transactions and Reports Analysis Centre of Canada: Kanada'nın kara para aklama ve terörizm finansmanıyla mücadele mali istihbarat kurumu.">FINTRAC</span> <code>MSB_REG</code> yerel sensörü <code>Z = 14.27</code>). Tüm tarihsel veriler doğrudan <code>CRON-ULKE-31</code> (12 Aralık 2026) ve <code>country_amigdala_signals.parquet</code> (7.542 günlük gözlem) dosyalarındandır; gelecek öngörüleri ise <code>country_simulations_20261212.json</code> (<span class="abbr-term" role="button" tabindex="0" data-term="Markov Zinciri (5×5)" data-def="Bir sistemin bugünkü psikolojik/piyasa fazından yarın başka bir faza geçme olasılıklarını gerçek geçmiş günlerden öğrenen 5x5 olasılık matrisi modeli.">5×5 Amigdala Markov</span> + <span class="abbr-term" role="button" tabindex="0" data-term="Monte Carlo (N=50.000)" data-def="Rastgele olasılık dağılımlarından 50.000 paralel gelecek yolu üreterek olası uç riskleri ve medyan değerleri hesaplayan sayısal simülasyon yöntemi.">Monte Carlo</span> + <span class="abbr-term" role="button" tabindex="0" data-term="Bayesian ACH+" data-def="Alternatif Hipotezlerin Analizi yönteminin Bayesçi olasılık güncellemesiyle birleştirilmiş biçimi. Her kanıtla A, B, C olasılıklarını matematiksel olarak günceller.">Bayesian ACH+</span>) çıktısıdır.
+    </div>
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/90 text-slate-800 border border-sky-300 text-xs font-medium">
+      <span>&#128161; İpucu: Altı noktalı teknik terimlerin üzerine gelin veya dokunun — anında sade Türkçe açıklaması açılır.</span>
+    </div>
+  </section>
+
+  <!-- BÖLÜM 1: KPI -->
+  <section id="sec-kpi" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="card bg-white border border-stone-200 rounded-xl p-5 shadow-sm">
+      <div class="text-xs font-bold uppercase text-amber-700">[GERÇEK VERİ] FINTRAC 2025–26 <span class="abbr-term" role="button" tabindex="0" data-term="MSB (Money Services Business)" data-def="Kanada'da döviz bürosu, para transferi ve kripto varlık hizmeti sunan finansal aracı kuruluş statüsü. FINTRAC'a büyük işlem bildirmek zorundadır.">MSB</span> Cezası</div>
+      <div class="text-2xl font-extrabold mt-1">C$198M+ <span class="text-sm font-semibold text-slate-500">(9 MSB)</span></div>
+      <p class="text-xs muted text-slate-600 mt-1">Cryptomus (Xeltox): <strong>C$176,96M</strong> (2.593 ihlal) · KuCoin: <strong>C$19,55M</strong> · TD Bank: <strong>C$9,2M</strong> + ABD fentanil soruşturması.</p>
+    </div>
+    <div class="card bg-white border border-stone-200 rounded-xl p-5 shadow-sm">
+      <div class="text-xs font-bold uppercase text-red-700">[GERÇEK VERİ] BC Lower Mainland İpotek İcrası</div>
+      <div class="text-2xl font-extrabold mt-1">946 İlan <span class="text-sm font-semibold text-slate-500">(Oca–Eyl 2026)</span></div>
+      <p class="text-xs muted text-slate-600 mt-1">10 yılın rekoru; icralar müstakil evlere sıçradı. <span class="abbr-term" role="button" tabindex="0" data-term="BoC (Bank of Canada)" data-def="Kanada Merkez Bankası. Politika faizini belirler ve her yıl Finansal Sistem Değerlendirmesi (FSR) raporunu yayımlar.">BoC</span> 9 Ara faizi <strong>%2,75</strong>'e (<span class="abbr-term" role="button" tabindex="0" data-term="Prime Faiz" data-def="Ticari bankaların en düşük riskli müşterilere uyguladığı baz kredi faizi; değişken faizli konut kredilerini doğrudan belirler.">prime</span> <strong>%4,95</strong>) çıkardı.</p>
+    </div>
+    <div class="card bg-white border border-stone-200 rounded-xl p-5 shadow-sm">
+      <div class="text-xs font-bold uppercase text-indigo-700">[GERÇEK VERİ] Bütçe 2026 Açık &amp; <span class="abbr-term" role="button" tabindex="0" data-term="DSRB-9" data-def="Defence, Security and Resilience Bank: Kanada merkezli, Lüksemburg Avrupa hub'lı, aralarında Türkiye'nin de bulunduğu 9 ülkelik yeni çok taraflı savunma kalkınma bankası girişimi.">DSRB-9</span></div>
+      <div class="text-2xl font-extrabold mt-1">C$62,3B <span class="text-sm font-semibold text-slate-500">(%1,8 GSYH)</span></div>
+      <p class="text-xs muted text-slate-600 mt-1"><span class="abbr-term" role="button" tabindex="0" data-term="PBO (Parliamentary Budget Officer)" data-def="Kanada Parlamentosu Bütçe Ofisi: hükümet harcamalarının uzun vadeli borç ve açık etkisini bağımsız hesaplayan kurum.">PBO</span> hesabına göre NATO %5 taahhüdü 2035–36'ya dek açığı <strong>+C$63,0B</strong> ve borcu <strong>+%6,3 GSYH</strong> artıracak.</p>
+    </div>
+    <div class="card bg-white border border-stone-200 rounded-xl p-5 shadow-sm">
+      <div class="text-xs font-bold uppercase text-emerald-700">[GERÇEK VERİ] 2027 <span class="abbr-term" role="button" tabindex="0" data-term="İpotek Yenileme Duvarı (Renewal Cliff)" data-def="Kanada'da konut kredilerinin 5 yılda bir güncel piyasa faizinden yeniden fiyatlanması. Pandemide %2,45 ile çekilen krediler %4,95+ banda çarpınca taksit şoku doğar.">İpotek Yenileme Duvarı</span></div>
+      <div class="text-2xl font-extrabold mt-1">Toronto %9–12 <span class="text-sm font-semibold text-slate-500">vs %4–7 Ulusal</span></div>
+      <p class="text-xs muted text-slate-600 mt-1">Aylık taksitlerde <strong>C$930</strong>'a varan sıçrama (CBC); Quebec satılık stok artışı Trois-Rivières <strong>+%54</strong>, Quebec City <strong>+%49</strong>.</p>
+    </div>
+  </section>
+
+  <!-- BÖLÜM 2: BLUF 12 AYLIK ÖNGÖRÜ + AMİGDALA MARKOV + SİMÜLASYONLAR -->
+  <section id="sec-bluf" class="card bg-white border-2 border-sky-400 rounded-2xl p-6 shadow-md space-y-6">
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 border-b border-stone-200 pb-4">
+      <div>
+        <div class="text-xs font-mono uppercase tracking-widest text-sky-700 font-bold">
+          [BLUF · KARAR DESTEK ÖZETİ] · [SİMÜLASYON MODELİ · N=50.000 · seed=20261212]
+        </div>
+        <h2 class="text-xl sm:text-2xl font-extrabold mt-1">
+          PEKİ ŞİMDİ NE OLACAK? 12 AYLIK ÖNGÖRÜ: A / B / C SENARYOLARI &amp; AMİGDALA MARKOV SİMÜLASYONU
+        </h2>
+      </div>
+      <div class="px-3 py-1.5 rounded-lg bg-sky-50 border border-sky-200 text-sky-900 text-xs font-bold">
+        Ana Senaryo: B (%89,85 Bayesian ACH+ · %80,62 Monte Carlo)
+      </div>
+    </div>
+
+    <!-- GERÇEK AMİGDALA & KARANLIK MADDE BANTI -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs sm:text-sm">
+      <div class="subbox rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-1.5">
+        <div class="font-bold text-slate-900">[GERÇEK VERİ] <span class="abbr-term" role="button" tabindex="0" data-term="Amigdala Fazı" data-def="T2SAIM'in 7.542 günlük Kanada piyasa ve stres verisinden türettiği 5 aşamalı davranışsal korku/apati fazı ölçümü.">Amigdala Durumu</span> (<code>1996-09-17 → 2026-09-24</code> · 7.542 Gün)</div>
+        <p class="muted text-slate-600">
+          Son faz: <span class="abbr-term" role="button" tabindex="0" data-term="5_DEPRESYON_APATI" data-def="Akut panik satışından sonraki donukluk ve likidite çekilmesi evresi; aktörler borç/kayıp karşısında hareketsiz kalır.">5_DEPRESYON_APATI</span> · Sinyal: <span class="abbr-term" role="button" tabindex="0" data-term="Kinetik Donma" data-def="Stres birikmesine rağmen işlem hacmi ve kredi akışının kilitlenerek yüzeyde sahte durgunluk görüntüsü vermesi.">KINETIK_DONMA</span> · <code>a_load = 0,2659</code> · <span class="abbr-term" role="button" tabindex="0" data-term="PFC Kontrol" data-def="Prefrontal Korteks (PFC) Kontrolü: kurumsal/politika mekanizmalarının piyasadaki paniği baskılama katsayısı (0–1 arası).">PFC Kontrol</span> = <code>0,8994</code> · <span class="abbr-term" role="button" tabindex="0" data-term="Kuramoto r" data-def="Piyasa ve makro göstergelerin aynı yönde kilitlenme/senkronizasyon derecesi (0 = dağınık, 1 = tam sürü davranışı).">Kuramoto r</span> = <code>0,3861</code> · <span class="abbr-term" role="button" tabindex="0" data-term="Glauber m" data-def="İstatistiksel fizik kaynaklı sürü mıknatıslanma parametresi; panik/iyimserlik yöneliminin net şiddetini ölçer.">Glauber m</span> = <code>0,054</code>.
+        </p>
+      </div>
+      <div class="subbox rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-1.5">
+        <div class="font-bold text-slate-900">[GERÇEK VERİ] <span class="abbr-term" role="button" tabindex="0" data-term="Karanlık Madde / NHN" data-def="Ödemeler dengesindeki Net Hata ve Noksan (NHN) kalemi: resmi ticaret ve sermaye akımlarıyla açıklanamayan net döviz giriş-çıkışı.">Karanlık Madde / NHN</span> 2025 Çıtası (`CA`)</div>
+        <p class="muted text-slate-600">
+          <code>NHN = +$8,7157B</code> · <code>Rezerv = $125,6269B</code> · <span class="abbr-term" role="button" tabindex="0" data-term="Sensör A1" data-def="Net Hata ve Noksan anomali katsayısı; ülkenin tarihsel ortalamasına kıyasla kayıt dışı sermaye akışı sıçramasını ölçer (2,189x yüksek anomali).">Sensör A1</span> = <code>2,189x</code> · <code>Rezervuar H = %13,83</code> · <span class="abbr-term" role="button" tabindex="0" data-term="Sifon Riski" data-def="Kayıt dışı akışların veya ani fon çıkışının finansal tamponları zorlama riski (2025: %7,61; 2024 zirvesinde %40,34 idi).">Sifon Riski</span> = <code>%7,61</code>.
+        </p>
+      </div>
+    </div>
+
+    <!-- A / B / C SENARYO KARTLARI -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+      <div class="subbox rounded-xl border border-emerald-300 bg-emerald-50/70 p-4 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase text-emerald-800">Senaryo A · Yumuşak İniş</span>
+          <span class="px-2 py-0.5 rounded bg-emerald-600 text-white text-xs font-extrabold">%1,80 ACH+</span>
+        </div>
+        <div class="text-xs font-mono text-emerald-900">Monte Carlo Rejim Payı: <strong>%6,89</strong> (A_Soft)</div>
+        <p class="text-xs text-slate-700 muted">ABD tarifeleri gevşer, enflasyon hızla %2 bandına döner, BoC faizi hızlıca indirir ve konut fiyatları +%1,98 (P90) bandında dengelenir.</p>
+        <div class="pt-2 border-t border-emerald-200 text-xs text-slate-800">
+          <strong>Vatandaş / Yatırımcı / Karar Verici:</strong> Yenileme taksit şoku yumuşar, icra ilanları hızla geri çekilir; ancak <span class="abbr-term" role="button" tabindex="0" data-term="Snow Washing" data-def="Kanada'nın anonim şirket ve gayrimenkul kayıt şeffaflığı zafiyetleri üzerinden kirli paranın 'kar gibi bembeyaz' aklanması olgusu.">Snow Washing</span> yapısal sorunu çözümsüz kalır.
+        </div>
+      </div>
+
+      <div class="subbox rounded-xl border-2 border-amber-500 bg-amber-50/80 p-4 space-y-2 shadow-sm">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase text-amber-900">Senaryo B · K-Tipi İpotek Ezilmesi (ANA)</span>
+          <span class="px-2 py-0.5 rounded bg-amber-600 text-white text-xs font-extrabold">%89,85 ACH+</span>
+        </div>
+        <div class="text-xs font-mono text-amber-950">Monte Carlo Rejim Payı: <strong>%80,62</strong> (B_Grinding_Squeeze)</div>
+        <p class="text-xs text-slate-700 muted"><span class="abbr-term" role="button" tabindex="0" data-term="Big Six" data-def="Kanada bankacılık varlıklarının %90+'ını kontrol eden 6 dev banka (RBC, TD, BMO, Scotiabank, CIBC, National Bank).">Big Six</span> ayakta kalırken konut %4,23 (P50) geriler, Toronto'da %10,76 (medyan) hanehalkı yenilemede tökezler ve aylık C$757–C$940 taksit şoku iç tüketimi öğütür.</p>
+        <div class="pt-2 border-t border-amber-300 text-xs text-slate-800">
+          <strong>Vatandaş / Yatırımcı / Karar Verici:</strong> Ücretli orta sınıfın alım gücü erir, konut müstakil segmentinde icra arzı büyür, savunma bütçesi (C$75,1B) borcu büyütür.
+        </div>
+      </div>
+
+      <div class="subbox rounded-xl border border-red-400 bg-red-50/70 p-4 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase text-red-800">Senaryo C · Sistemik Konut-AML Şoku</span>
+          <span class="px-2 py-0.5 rounded bg-red-700 text-white text-xs font-extrabold">%8,35 ACH+</span>
+        </div>
+        <div class="text-xs font-mono text-red-950">Monte Carlo Rejim Payı: <strong>%12,49</strong> (C_Tail_Shock)</div>
+        <p class="text-xs text-slate-700 muted">Konut -%10,32 (P10) bandına iner, Toronto yenileme başarısızlığı %13,06 (P90) olur, <span class="abbr-term" role="button" tabindex="0" data-term="Repo Kaldıracı" data-def="Hedge fonların tahvil teminatı göstererek kısa vadeli repo piyasasından yüksek kaldıraçlı nakit borçlanması; BoC FSR tarafından kırılganlık alanı olarak uyarıldı.">repo kaldıracı</span> ile finansal likidite sıkışır ve <span class="abbr-term" role="button" tabindex="0" data-term="4_KACIS_PANIK" data-def="Amigdala modelinde aktörlerin panik satışına ve nakde kaçışa geçtiği 4. faz. Kanada simülasyonunda 12 ayda temas olasılığı %62,17.">4_KACIS_PANIK</span> tetiklenir.</p>
+        <div class="pt-2 border-t border-red-200 text-xs text-slate-800">
+          <strong>Vatandaş / Yatırımcı / Karar Verici:</strong> <span class="abbr-term" role="button" tabindex="0" data-term="OSFI (Office of the Superintendent of Financial Institutions)" data-def="Kanada Federal Bankacılık ve Sigortacılık Denetim Kurumu. Big Six bankalarının sermaye yeterliliğini denetler.">OSFI</span> zorunlu karşılık artışı, <span class="abbr-term" role="button" tabindex="0" data-term="CMHC (Canada Mortgage and Housing Corp.)" data-def="Kanada Ulusal İpotek ve Konut Kurumu; yüksek riskli ipoteklerin devlet sigortasını yönetir.">CMHC</span> ipotek sigortası hasarı ve FINTRAC/RCMP eşzamanlı varlık dondurma dalgası.
+        </div>
+      </div>
+    </div>
+
+    <!-- AMIGDALA MARKOV 252G + MONTE CARLO TABLO VE GRAFİKLER -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="space-y-4">
+        <h3 class="text-base font-bold">[SİMÜLASYON MODELİ] 12 Aylık Amigdala Markov &amp; Makro Monte Carlo (<code>N=50.000</code>)</h3>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
+          <div class="subbox p-3 rounded-lg bg-rose-50 border border-rose-200">
+            <div class="text-slate-500">12 Ay Panik Teması</div>
+            <div class="text-lg font-extrabold text-rose-700">%62,17</div>
+          </div>
+          <div class="subbox p-3 rounded-lg bg-emerald-50 border border-emerald-200">
+            <div class="text-slate-500">Sonu 1_SAKINLIK</div>
+            <div class="text-lg font-extrabold text-emerald-700">%46,30</div>
+          </div>
+          <div class="subbox p-3 rounded-lg bg-indigo-50 border border-indigo-200">
+            <div class="text-slate-500">Sonu 5_APATI</div>
+            <div class="text-lg font-extrabold text-indigo-700">%32,22</div>
+          </div>
+          <div class="subbox p-3 rounded-lg bg-amber-50 border border-amber-200">
+            <div class="text-slate-500">Stres/Panik Gün</div>
+            <div class="text-lg font-extrabold text-amber-800">50,9 gün <span class="text-[11px] font-normal">(%20,55 son)</span></div>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm border-collapse">
+            <thead>
+              <tr class="bg-slate-100 text-left">
+                <th class="p-2.5 border border-stone-200">Makro Gösterge (12 Ay İleri)</th>
+                <th class="p-2.5 border border-stone-200"><span class="abbr-term" role="button" tabindex="0" data-term="P10 / P50 / P90" data-def="50.000 simülasyon sonucunun %10'luk alt sınırı (P10), medyanı (P50) ve %90'lık üst sınırı (P90).">P10</span></th>
+                <th class="p-2.5 border border-stone-200">P50 (Medyan)</th>
+                <th class="p-2.5 border border-stone-200">P90</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="p-2.5 border border-stone-200 font-semibold">Konut Fiyat Değişimi (%)</td><td class="p-2.5 border border-stone-200 text-red-700 font-bold">-%10,32</td><td class="p-2.5 border border-stone-200 font-bold text-amber-700">-%4,23</td><td class="p-2.5 border border-stone-200 text-emerald-700 font-bold">+%1,98</td></tr>
+              <tr><td class="p-2.5 border border-stone-200 font-semibold">Toronto Yenileme Başarısızlığı</td><td class="p-2.5 border border-stone-200">%8,45</td><td class="p-2.5 border border-stone-200 font-bold text-amber-700">%10,76</td><td class="p-2.5 border border-stone-200 text-red-700 font-bold">%13,06</td></tr>
+              <tr><td class="p-2.5 border border-stone-200 font-semibold">Ulusal Yenileme Başarısızlığı</td><td class="p-2.5 border border-stone-200">%3,58</td><td class="p-2.5 border border-stone-200 font-bold text-amber-700">%5,36</td><td class="p-2.5 border border-stone-200 text-red-700 font-bold">%7,12</td></tr>
+              <tr><td class="p-2.5 border border-stone-200 font-semibold">Aylık İpotek Taksit Şoku</td><td class="p-2.5 border border-stone-200 text-slate-400">—</td><td class="p-2.5 border border-stone-200 font-bold text-amber-700">C$757</td><td class="p-2.5 border border-stone-200 text-red-700 font-bold">C$940</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="subbox rounded-xl bg-sky-50 border border-sky-200 p-3.5 text-xs space-y-1">
+          <div class="font-bold text-sky-900">Yanlışlama Tetikleri (Olasılıklar Ne Zaman Değişir?)</div>
+          <p class="text-slate-700 muted"><strong>Senaryo C'ye Kayış (&gt;%25):</strong> <span class="abbr-term" role="button" tabindex="0" data-term="CREA (Canadian Real Estate Assoc.)" data-def="Kanada Ulusal Emlak Birliği; aylık konut satış ve fiyat istatistiklerini yayımlar.">CREA</span> konut fiyat düşüşü -%10 sınırını aşar, OSFI Big Six karşılıklarında sert sıçrama açıklar ve Amigdala <code>4_KACIS_PANIK</code> fazına yerleşirse.</p>
+          <p class="text-slate-700 muted"><strong>Senaryo A'ya Kayış (&gt;%25):</strong> BoC ardışık faiz indirimine geçer, Lower Mainland icraları %30+ düşer ve ABD tarife anlaşmazlığı kapanırsa.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4">
+        <div class="subbox rounded-xl bg-stone-50 border border-stone-200 p-4">
+          <div class="text-xs font-bold mb-2">A / B / C Olasılık Karşılaştırması (% · Bayesian ACH+ vs Monte Carlo)</div>
+          <div class="h-44"><canvas id="chartCaScenario"></canvas></div>
+        </div>
+        <div class="subbox rounded-xl bg-stone-50 border border-stone-200 p-4">
+          <div class="text-xs font-bold mb-2">12 Aylık Yenileme Başarısızlığı &amp; Amigdala Markov Özeti (%)</div>
+          <div class="h-44"><canvas id="chartCaMacroRange"></canvas></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AÇILIR/KAPANIR 5x5 AMIGDALA MARKOV & BAYESIAN ACH+ KANIT İZİ -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <details class="subbox rounded-xl border border-stone-200 bg-stone-50 p-4">
+        <summary class="font-bold text-sm flex items-center justify-between">
+          <span>&#129504; Gerçek 5×5 Amigdala Markov Geçiş Matrisi (7.542 Günlük Veri) — Tıkla Aç/Kapat</span>
+          <span class="text-xs text-sky-700 font-mono">[GERÇEK VERİ]</span>
+        </summary>
+        <div class="overflow-x-auto mt-3">
+          <table class="w-full text-[11px] border-collapse">
+            <thead>
+              <tr class="bg-slate-200 text-left">
+                <th class="p-1.5 border border-stone-300">Başlangıç → Yarın</th>
+                <th class="p-1.5 border border-stone-300">1_SAKIN</th>
+                <th class="p-1.5 border border-stone-300">2_HIRS</th>
+                <th class="p-1.5 border border-stone-300">3_STRES</th>
+                <th class="p-1.5 border border-stone-300">4_PANIK</th>
+                <th class="p-1.5 border border-stone-300">5_APATI</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="p-1.5 border border-stone-300 font-bold">1_SAKINLIK</td><td class="p-1.5 border border-stone-300">0.8966</td><td class="p-1.5 border border-stone-300">0.0063</td><td class="p-1.5 border border-stone-300">0.0241</td><td class="p-1.5 border border-stone-300">0.0074</td><td class="p-1.5 border border-stone-300">0.0656</td></tr>
+              <tr><td class="p-1.5 border border-stone-300 font-bold">2_HIRS_FOMO</td><td class="p-1.5 border border-stone-300">0.3288</td><td class="p-1.5 border border-stone-300">0.6575</td><td class="p-1.5 border border-stone-300">0.0137</td><td class="p-1.5 border border-stone-300">0.0000</td><td class="p-1.5 border border-stone-300">0.0000</td></tr>
+              <tr><td class="p-1.5 border border-stone-300 font-bold">3_GIZLI_STRES</td><td class="p-1.5 border border-stone-300">0.0636</td><td class="p-1.5 border border-stone-300">0.0023</td><td class="p-1.5 border border-stone-300">0.8798</td><td class="p-1.5 border border-stone-300">0.0016</td><td class="p-1.5 border border-stone-300">0.0527</td></tr>
+              <tr><td class="p-1.5 border border-stone-300 font-bold">4_KACIS_PANIK</td><td class="p-1.5 border border-stone-300">0.1007</td><td class="p-1.5 border border-stone-300">0.0000</td><td class="p-1.5 border border-stone-300">0.0075</td><td class="p-1.5 border border-stone-300">0.8918</td><td class="p-1.5 border border-stone-300">0.0000</td></tr>
+              <tr><td class="p-1.5 border border-stone-300 font-bold">5_DEPRESYON_APATI</td><td class="p-1.5 border border-stone-300">0.0943</td><td class="p-1.5 border border-stone-300">0.0000</td><td class="p-1.5 border border-stone-300">0.0281</td><td class="p-1.5 border border-stone-300">0.0004</td><td class="p-1.5 border border-stone-300">0.8772</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <details class="subbox rounded-xl border border-stone-200 bg-stone-50 p-4">
+        <summary class="font-bold text-sm flex items-center justify-between">
+          <span>&#128269; Adım Adım Bayesian ACH+ Kanıt İzi (0.34 / 0.46 / 0.20 → B %89,85) — Tıkla Aç/Kapat</span>
+          <span class="text-xs text-sky-700 font-mono">[E1–E5 Kanıt Zinciri]</span>
+        </summary>
+        <div class="overflow-x-auto mt-3">
+          <table class="w-full text-[11px] border-collapse">
+            <thead>
+              <tr class="bg-slate-200 text-left">
+                <th class="p-1.5 border border-stone-300">Kanıt</th>
+                <th class="p-1.5 border border-stone-300">A (%)</th>
+                <th class="p-1.5 border border-stone-300">B (%)</th>
+                <th class="p-1.5 border border-stone-300">C (%)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="p-1.5 border border-stone-300">E1: BoC 9 Ara %2,75'e 2. faiz artışı &amp; %3,1 Ekim TÜFE</td><td class="p-1.5 border border-stone-300">%19,29</td><td class="p-1.5 border border-stone-300 font-bold">%59,64</td><td class="p-1.5 border border-stone-300">%21,07</td></tr>
+              <tr><td class="p-1.5 border border-stone-300">E2: BC Lower Mainland 946 icra &amp; CREA -%5,2</td><td class="p-1.5 border border-stone-300">%7,00</td><td class="p-1.5 border border-stone-300 font-bold">%70,98</td><td class="p-1.5 border border-stone-300">%22,02</td></tr>
+              <tr><td class="p-1.5 border border-stone-300">E3: FINTRAC C$198M+ ceza &amp; MFRI_23C CA=2.466</td><td class="p-1.5 border border-stone-300">%2,99</td><td class="p-1.5 border border-stone-300 font-bold">%75,72</td><td class="p-1.5 border border-stone-300">%21,30</td></tr>
+              <tr><td class="p-1.5 border border-stone-300">E4: Amigdala 5_DEPRESYON_APATI &amp; %9,2–%12 Toronto duvarı</td><td class="p-1.5 border border-stone-300">%1,57</td><td class="p-1.5 border border-stone-300 font-bold">%81,41</td><td class="p-1.5 border border-stone-300">%17,03</td></tr>
+              <tr><td class="p-1.5 border border-stone-300">E5: Big Six tamponları &amp; federal mali kapasite</td><td class="p-1.5 border border-stone-300">%1,80</td><td class="p-1.5 border border-stone-300 font-extrabold text-amber-700">%89,85</td><td class="p-1.5 border border-stone-300">%8,35</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- BÖLÜM 3: GRAFİKLER -->
+  <section id="sec-charts" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div class="card bg-white border border-stone-200 rounded-2xl p-6 shadow-sm space-y-4">
+      <h2 class="text-lg font-bold">3A. FINTRAC Cezaları ve RCMP Kripto El Koymaları (Milyon CAD)</h2>
+      <div class="h-64"><canvas id="chartFintrac"></canvas></div>
+      <p class="text-xs muted text-slate-600"><code>[GERÇEK VERİ]</code> Cryptomus (Xeltox, C$176,96M) tek başına Kanada tarihinin rekor <span class="abbr-term" role="button" tabindex="0" data-term="AML / CFT" data-def="Anti-Money Laundering / Countering the Financing of Terrorism: Kara Para Aklamayı ve Terörizm Finansmanını Önleme mevzuat ve denetim rejimi.">AML / CFT</span> cezasıdır; KuCoin C$19,55M ceza alırken 2.952 büyük kripto işlemini ve 33 şüpheli işlemi bildirmemiştir.</p>
+    </div>
+    <div class="card bg-white border border-stone-200 rounded-2xl p-6 shadow-sm space-y-4">
+      <h2 class="text-lg font-bold">3B. 2027 İpotek Yenileyememe Riski (% · BoC FSR 2026) &amp; Quebec Stok Artışı</h2>
+      <div class="h-64"><canvas id="chartBoC"></canvas></div>
+      <p class="text-xs muted text-slate-600"><code>[GERÇEK VERİ]</code> Konut fiyatlarında %10 ilave düşüş halinde 2027 ipotek yenilemede başarısızlık riski ulusalda %4'ten %7'ye, Toronto'da %9'dan %12'ye tırmanmaktadır.</p>
+    </div>
+  </section>
+
+  <!-- BÖLÜM 4: YAPISAL FAY HATLARI & SERVET TRANSFERİ -->
+  <section id="sec-fay" class="card bg-white border border-stone-200 rounded-2xl p-6 shadow-sm space-y-4">
+    <h2 class="text-xl font-bold">4. 1990–2026 Tarihsel Kırılma, Snow Washing ve DSRB-9 Dönüşümü</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700 muted">
+      <div class="subbox p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-2">
+        <h3 class="font-bold text-slate-900">1995 Disiplininden 2026 Savunma-Borç Rejimine</h3>
+        <p>1995/96 Bütçesi federal açığı C$32,7B'den %3 altına çekmek için savunma ve kamu giderlerini sertçe kesmişti (IMF 1995). 2026'da tam tersine çekirdek savunma C$43,9B'den <strong>C$75,1B</strong>'ye çıkarken Bill C-40 ile DIA kamu yatırım şirketine dönüştürülmüş ve <strong>DSRB-9</strong> (<span class="abbr-term" role="button" tabindex="0" data-term="FINA Komitesi" data-def="Kanada Avam Kamarası Daimi Finans Komitesi: TD Bank gibi bankaların AML uyum başarısızlıklarını ve bütçe yükünü sorgulayan parlamento komitesi.">FINA Komitesi</span> ve Bütçe 2026 gündeminde) teyit edilmiştir.</p>
+      </div>
+      <div class="subbox p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-2">
+        <h3 class="font-bold text-slate-900">"Snow Washing" ve Ücretli Orta Sınıfın Sıkışması</h3>
+        <p>Vancouver'da en değerli mülklerin neredeyse yarısının anonim şirketlerde toplanması fiyatları 2019'da %7,5 şişirdi. Bill C-42 yabancı yasağını 1 Ocak 2029'a uzatsa da pandemi dönemi %2,45 faizle borçlanan haneler bugün %4,95 prime ve %6,5 belediye emlak vergisi artışıyla aylık C$930 ek yük altında icra piyasasına varlık devrediyor.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BÖLÜM 5: LM-4 4 MOTOR (en-CA & fr-CA) -->
+  <section id="sec-lm4" class="card bg-white border border-stone-200 rounded-2xl p-6 shadow-sm space-y-4">
+    <h2 class="text-xl font-bold">5. Çift Dilli Yerel Medya Otopsisi (<code>en-CA</code> &amp; <code>fr-CA</code> — <span class="abbr-term" role="button" tabindex="0" data-term="LM-4" data-def="Bir ülkenin yerel medyasını Anlatı, Dağıtım, Etki ve Meşrulaştırma olmak üzere 4 motorda inceleyen T2SAIM adli analiz yöntemi.">LM-4</span> &amp; <span class="abbr-term" role="button" tabindex="0" data-term="SCAME" data-def="Krizdeki sistemik sorunun adını gizleyip teknik normalize etme veya dışsal günah keçisine yönlendirme stratejisi.">SCAME</span>)</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+      <div class="subbox p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-1.5">
+        <div class="font-bold text-amber-800">1. Anlatı Motoru (Narrative)</div>
+        <p class="muted text-slate-600"><em>La Presse Canadienne / Le Courrier du Sud</em> (10 Ara): Başkan Tiff Macklem'in %2,75 artışını "ekonomiyi soğutma değil, nötr aralıkta normalleşme" olarak sunar; <em>La Liberté</em> ise suçu Orta Doğu petrolü ve AI bileşen maliyetine yıkar <code>[VERIFIED]</code>.</p>
+      </div>
+      <div class="subbox p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-1.5">
+        <div class="font-bold text-amber-800">2. Dağıtım Motoru (Distribution)</div>
+        <p class="muted text-slate-600">Bütçe 2026'da +C$300M ek fon alan <em>CBC/Radio-Canada</em> İngilizce ağda bireysel ipotek acısını, Fransızca <em>AFP / La Presse</em> ağı ise proaktif merkez bankası anlatısını eşzamanlı yayar <code>[VERIFIED]</code>.</p>
+      </div>
+      <div class="subbox p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-1.5">
+        <div class="font-bold text-red-800">3. Etki Motoru (Socioeconomic Impact)</div>
+        <p class="muted text-slate-600">CREA 2026 konut satış tahminini yıl içinde 3 kez düşürdü (-%5,2 yıllık, Eylül -%7,7); Quebec kentlerinde satılık stok Montreal +%24, Quebec City +%49, Trois-Rivières +%54 fırladı <code>[VERIFIED]</code>.</p>
+      </div>
+      <div class="subbox p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-1.5">
+        <div class="font-bold text-indigo-800">4. Meşrulaştırma Motoru (Shielding)</div>
+        <p class="muted text-slate-600"><em>"Le Budget en bref | Budget 2026"</em>, savunma alımlarının %70'ini yerli firmalara ayırarak ve C$300M kültür fonuyla devasa savunma-borç dönüşümünü "egemenlik yatırımı" diye meşrulaştırır <code>[VERIFIED]</code>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BÖLÜM 6: 20 KRİTER & RED TEAM H1-H5 -->
+  <section id="sec-crit" class="card bg-white border border-stone-200 rounded-2xl p-6 shadow-sm space-y-4">
+    <h2 class="text-xl font-bold">6. Red Team H1–H5 Değerlendirmesi &amp; Doğrulanamayan Alanlar</h2>
+    <div class="space-y-2 text-xs sm:text-sm text-slate-700 muted">
+      <p><strong>H1 (Öncelikli Organik Makro Hipotez):</strong> ABD tarifeleri, Orta Doğu petrol şoku, %3,1 Ekim enflasyonu ve 5 yıllık ipotek yenileme duvarının doğal sonucu. <em>Yanlışlama:</em> Enflasyon %2'ye inse dahi icralar hızlanırsa ve Big Six sermaye tamponu erirse H1 düşer.</p>
+      <p><strong>H2 — Konut Finansallaşması &amp; Gecikmeli AML [VERIFIED]:</strong> FINTRAC C$198M+ cezaları ve Vancouver %7,5 aklama fiyat şişmesi.</p>
+      <p><strong>H3 — Savunma-Finans Kayması [VERIFIED]:</strong> DSRB-9, Bill C-40 DIA ve PBO +C$63,0B / +%6,3 GSYH projeksiyonu.</p>
+      <p><strong>H4 — Medya Yumuşatması [ASSUMED]:</strong> "Nötr normalleşme" dili mevcut, editoryal bağımsızlık ihlali kanıtlanamaz.</p>
+      <p><strong>H5 — Kuyruk Riski [ASSUMED]:</strong> BoC'nin uyardığı hedge fon repo kaldıracı + %10+ konut fiyat düşüşü çakışması.</p>
+      <p class="pt-2 text-amber-800 font-mono text-xs"><strong>[UNVERIFIED] Eksik 3 Kalem:</strong> (1) 30 Kasım 2026 sonrası DSRB-9 nihai imza/sermaye dökümü, (2) OSFI Q4 2026 Big Six CET1/karşılık verisi, (3) StatCan 2026Q4 kesin hanehalkı borç/gelir oranı.</p>
+    </div>
+  </section>
+
+  <!-- BÖLÜM 7: KRİPTOGRAFİK ZAMAN MÜHRÜ & DOĞRULAMA ROZETİ -->
+  <section id="sec-seal" class="card bg-emerald-50/70 border border-emerald-300 rounded-2xl p-6 shadow-sm space-y-3">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h2 class="text-lg sm:text-xl font-bold text-emerald-950">7. Kriptografik Zaman Mührü &amp; Doğrulama Rozeti <code>[VERIFIED]</code></h2>
+      <span class="px-3 py-1 rounded-full bg-emerald-700 text-white text-xs font-mono font-bold">DigiCert RFC 3161 GRANTED=True</span>
+    </div>
+    <p class="text-xs sm:text-sm text-slate-700 muted">
+      Bu analiz dosyası, geri dönük tarih değiştirmeyi ve sonradan manipülasyonu imkânsız kılan T2SAIM çift imzalı kriptografik mühür zincirine bağlıdır:
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs font-mono">
+      <div class="subbox p-3.5 rounded-xl bg-white border border-emerald-200 space-y-1">
+        <div class="font-bold text-emerald-800">12 Aralık 2026 Günlük Tutanak Mührü</div>
+        <div>Belge: <code>GUNLUK_KRIZ_TAKIP_20261212.md</code></div>
+        <div class="break-all">SHA-256: <code>f3e7197b0e988dba6702ef401169557f74dbb4e6c1722425a77e180c5bd22cee</code></div>
+        <div>TSA Zamanı: <code>Dec 12 06:35:07 2026 GMT</code> (<code>GUNLUK_KRIZ_TAKIP_20261212.md.tsr</code>)</div>
+      </div>
+      <div class="subbox p-3.5 rounded-xl bg-white border border-emerald-200 space-y-1">
+        <div class="font-bold text-emerald-800">Referans Kriz Takvimi (v1) &amp; Çift Ed25519 İmza</div>
+        <div>Ufuk: <code>2026-12-10 → 2027-12-10</code></div>
+        <div class="break-all">Takvim SHA-256: <code>61a76ce48eb1d78d39d6fc660f8543f04acf8daaabe3105cec7f0281333a9580</code></div>
+        <div>İmzalar: <strong>Kaptan Tarco</strong> + <strong>James William (DZV)</strong> (<code>f38ae243...69e4</code>)</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- INTERAKTIF TERIM POPOVER -->
+<div id="t2-tooltip-pop" role="dialog" aria-live="polite">
+  <div class="flex items-start justify-between gap-2 mb-1">
+    <strong id="t2-tt-title" class="text-xs font-bold text-sky-300"></strong>
+    <button id="t2-tt-close" type="button" class="text-xs text-slate-400 hover:text-white px-1">✕</button>
+  </div>
+  <p id="t2-tt-body" class="text-xs leading-relaxed text-slate-200"></p>
+</div>
+
+<script>
+  // Chart 1: Scenario A/B/C Probabilities
+  new Chart(document.getElementById('chartCaScenario'), {
+    type: 'bar',
+    data: {
+      labels: ['Senaryo A (Yumuşak İniş)', 'Senaryo B (K-Tipi Ezilme)', 'Senaryo C (Sistemik Şok)'],
+      datasets: [
+        { label: 'Bayesian ACH+ (%)', data: [1.80, 89.85, 8.35], backgroundColor: ['#10b981', '#0284c7', '#dc2626'], borderRadius: 5 },
+        { label: 'Monte Carlo Rejim (%)', data: [6.89, 80.62, 12.49], backgroundColor: ['rgba(16,185,129,0.4)', 'rgba(2,132,199,0.45)', 'rgba(220,38,38,0.45)'], borderRadius: 5 }
+      ]
+    },
+    options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, max: 100 } } }
+  });
+
+  // Chart 2: CA Renewal Fail P10/P50/P90 & Amigdala Touch Panic
+  new Chart(document.getElementById('chartCaMacroRange'), {
+    type: 'bar',
+    data: {
+      labels: ['Ulusal Yenileme Başarısızlığı (%)', 'Toronto Yenileme Başarısızlığı (%)'],
+      datasets: [
+        { label: 'P10 İyimser', data: [3.58, 8.45], backgroundColor: '#64748b', borderRadius: 4 },
+        { label: 'P50 Medyan', data: [5.36, 10.76], backgroundColor: '#0284c7', borderRadius: 4 },
+        { label: 'P90 Stres', data: [7.12, 13.06], backgroundColor: '#dc2626', borderRadius: 4 }
+      ]
+    },
+    options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, max: 16 } } }
+  });
+
+  // Chart 3: FINTRAC
+  new Chart(document.getElementById('chartFintrac'), {
+    type: 'bar',
+    data: {
+      labels: ['Cryptomus (Xeltox)', 'RCMP Kripto El Koyma', 'KuCoin Ceza', 'TD Bank FINTRAC'],
+      datasets: [{
+        label: 'Milyon CAD',
+        data: [176.96, 56.0, 19.55, 9.2],
+        backgroundColor: ['#b45309', '#0369a1', '#dc2626', '#4f46e5'],
+        borderRadius: 6
+      }]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+  });
+
+  // Chart 4: BoC FSR & Quebec Stock
+  new Chart(document.getElementById('chartBoC'), {
+    type: 'bar',
+    data: {
+      labels: ['Ulusal (Baz)', 'Ulusal (-%10 Fiyat)', 'Toronto (Baz)', 'Toronto (-%10 Fiyat)', 'Montreal Stok +%', 'Quebec City Stok +%', 'Trois-Rivières Stok +%'],
+      datasets: [{
+        label: 'Yüzde (%)',
+        data: [4, 7, 9, 12, 24, 49, 54],
+        backgroundColor: ['#0ea5e9', '#0284c7', '#f59e0b', '#dc2626', '#64748b', '#475569', '#334155'],
+        borderRadius: 6
+      }]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+  });
+
+  // Self-contained Hover / Focus / Tap Glossary Tooltip Engine
+  (function () {
+    var pop = document.getElementById('t2-tooltip-pop');
+    var titleEl = document.getElementById('t2-tt-title');
+    var bodyEl = document.getElementById('t2-tt-body');
+    var closeBtn = document.getElementById('t2-tt-close');
+    var activeTarget = null;
+    var hoverTimer = null;
+
+    function positionPop(target) {
+      var rect = target.getBoundingClientRect();
+      var popRect = pop.getBoundingClientRect();
+      var vw = window.innerWidth;
+      var vh = window.innerHeight;
+      var left = Math.max(12, Math.min(rect.left + rect.width / 2 - popRect.width / 2, vw - popRect.width - 12));
+      var top = rect.bottom + 8;
+      if (top + popRect.height > vh - 12) {
+        top = Math.max(12, rect.top - popRect.height - 8);
+      }
+      pop.style.left = left + 'px';
+      pop.style.top = top + 'px';
+    }
+
+    function openPop(target) {
+      if (!target) return;
+      clearTimeout(hoverTimer);
+      activeTarget = target;
+      titleEl.textContent = target.getAttribute('data-term') || target.textContent;
+      bodyEl.textContent = target.getAttribute('data-def') || '';
+      pop.classList.add('is-open');
+      positionPop(target);
+    }
+
+    function closePop() {
+      activeTarget = null;
+      pop.classList.remove('is-open');
+    }
+
+    document.querySelectorAll('.abbr-term').forEach(function (el) {
+      el.addEventListener('mouseenter', function () { openPop(el); });
+      el.addEventListener('focusin', function () { openPop(el); });
+      el.addEventListener('mouseleave', function () {
+        hoverTimer = setTimeout(function () {
+          if (!pop.matches(':hover')) closePop();
+        }, 160);
+      });
+      el.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (activeTarget === el && pop.classList.contains('is-open')) {
+          closePop();
+        } else {
+          openPop(el);
+        }
+      });
+      el.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openPop(el);
+        }
+      });
+    });
+
+    pop.addEventListener('mouseenter', function () { clearTimeout(hoverTimer); });
+    pop.addEventListener('mouseleave', function () { hoverTimer = setTimeout(closePop, 160); });
+    closeBtn.addEventListener('click', function (e) { e.stopPropagation(); closePop(); });
+    document.addEventListener('click', function (e) {
+      if (!pop.contains(e.target) && !e.target.classList.contains('abbr-term')) closePop();
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePop(); });
+    window.addEventListener('scroll', function () { if (activeTarget) closePop(); }, { passive: true });
+  })();
+</script>
+</body>
+</html>

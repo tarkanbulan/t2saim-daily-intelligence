@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SR7 v2 · GÜNEY KORE · Güney Kore (KR) Otopsisi: 2.019,8T Won Borç, %46,93 Köprü Kredisi PF Temerrüdü &amp; 12 Aylık Simülasyon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .dark-mode { background-color: #0b1120 !important; color: #e2e8f0 !important; }
+    .dark-mode .card { background-color: #111827 !important; border-color: #1f2937 !important; color: #e2e8f0 !important; }
+    .dark-mode .muted { color: #94a3b8 !important; }
+    .dark-mode .subbox { background-color: #172033 !important; border-color: #253349 !important; color: #e2e8f0 !important; }
+    .dark-mode table th { background-color: #1e293b !important; color: #f8fafc !important; }
+    .dark-mode table td { border-color: #1f2937 !important; }
+    .dark-mode details summary { color: #f8fafc !important; }
+    .abbr-term {
+      border-bottom: 1.5px dotted #be123c;
+      cursor: help;
+      font-weight: 600;
+      padding: 0 1px;
+      border-radius: 3px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .abbr-term:hover, .abbr-term:focus {
+      background-color: rgba(190, 18, 60, 0.11);
+      outline: none;
+    }
+    .dark-mode .abbr-term {
+      border-bottom-color: #fbbf24;
+    }
+    .dark-mode .abbr-term:hover, .dark-mode .abbr-term:focus {
+      background-color: rgba(251, 191, 36, 0.18);
+    }
+    #t2-tooltip-pop {
+      position: fixed;
+      z-index: 9999;
+      max-width: min(340px, 92vw);
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 12px 14px;
+      box-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(4px);
+      transition: opacity 0.14s ease, transform 0.14s ease, visibility 0.14s;
+      pointer-events: auto;
+    }
+    #t2-tooltip-pop.is-open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    details > summary { cursor: pointer; list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+  </style>
+</head>
+<body class="bg-[#f8f7f4] text-slate-800 antialiased min-h-screen flex flex-col">
+
+<header class="bg-slate-900 text-stone-100 border-b border-slate-800 relative lg:sticky lg:top-0 z-40 shadow-md">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <div>
+        <div class="flex flex-wrap items-center gap-2 text-xs uppercase tracking-widest text-amber-400 font-semibold">
+          <span>&#9632; SR7 v2 · GÜNEY KORE (T2SAIM-SR7 v2 CANLI OTOPSİ · v2 SİMÜLASYON + TERİM SÖZLÜĞÜ) · GÜNEY KORE</span>
+          <span class="text-slate-500">|</span>
+          <span>CRON-ULKE-13 + MFRI_23C KR = 1.514 (#4 SARI ALARM)</span>
+        </div>
+        <h1 class="text-lg sm:text-2xl font-bold tracking-tight text-white mt-1">
+          Güney Kore Yapısal Otopsisi (1979–2026): 2.019,8 Trilyon Won Borç, %46,93 Köprü Kredisi PF Temerrüdü &amp; 12 Aylık Öngörü
+        </h1>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <a href="/ews-takvim" target="_top" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-stone-200 font-semibold">← 23 Ülke EWS Takvimi</a>
+        <button onclick="document.body.classList.toggle('dark-mode')" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold cursor-pointer">Aydınlık / Karanlık</button>
+      </div>
+    </div>
+    <nav class="mt-3 flex flex-wrap gap-1.5 text-xs">
+      <a href="#sec-kpi" class="px-3 py-1.5 rounded-lg bg-stone-100 text-slate-900 font-semibold">1. Kırılma Göstergeleri</a>
+      <a href="#sec-bluf" class="px-3 py-1.5 rounded-lg bg-rose-700 hover:bg-rose-600 text-white font-bold">2. 12 Aylık Öngörü (A/B/C)</a>
+      <a href="#sec-charts" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-stone-200 border border-slate-700">3. PF Temerrüt &amp; Borç</a>
+      <a href="#sec-krono" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-stone-200 border border-slate-700">4. 7 Krizlik Otopsi</a>
+      <a href="#sec-lm4" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-stone-200 border border-slate-700">5. Korece LM-4 Denetimi</a>
+      <a href="#sec-rt" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-stone-200 border border-slate-700">6. Red Team H1–H5</a>
+      <a href="#sec-seal" class="px-3 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-emerald-100 border border-emerald-600 font-semibold">7. RFC 3161 Mühür</a>
+    </nav>
+  </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 space-y-7 flex-1 w-full">
+
+  <section class="subbox rounded-xl border border-amber-300 bg-amber-50 p-4 text-xs sm:text-sm text-amber-950 space-y-2">
+    <div>
+      <strong>[VERITAS PER SE · CANLI YAYIN · DIGICERT RFC 3161 MÜHÜRLÜ]:</strong> Güney Kore canlı <span class="abbr-term" role="button" tabindex="0" data-term="MFRI_23C" data-def="23 ülkeyi günlük tarayan T2SAIM Makro-Adli Risk Endeksi. Eşik 1.5 üzerinde SARI ALARM üretir; ileriye dönük bilgi sızdırmayan (zero-look-ahead) nedensel Z-skorlarına dayanır.">MFRI_23C</span> radarımızda <code>1.514</code> skoru ile <strong>SARI ALARM (#4)</strong> seviyesindedir. Tarihsel olgular 12 Aralık 2026 tarihli <code>CRON-ULKE-13</code> dosyasından (<span class="abbr-term" role="button" tabindex="0" data-term="FSS (Financial Supervisory Service)" data-def="Güney Kore Finansal Denetim Kurumu. Bankalar, aracı kurumlar ve proje finansmanı temerrüt verilerini yayımlar.">FSS</span>, <span class="abbr-term" role="button" tabindex="0" data-term="BoK (Bank of Korea)" data-def="Güney Kore Merkez Bankası. Politika faizini belirler ve çeyreklik hanehalkı borç istatistiklerini yayımlar.">BoK</span>, Hankyung, MK, Yonhap, The Power) ve 30 yıllık <span class="abbr-term" role="button" tabindex="0" data-term="Karanlık Madde / NHN" data-def="Ödemeler dengesindeki Net Hata ve Noksan (NHN) kalemi: resmi ticaret ve sermaye akımlarıyla açıklanamayan net döviz giriş-çıkışı.">Karanlık Madde / NHN</span> veri setinden alınmıştır; gelecek projeksiyonları ise <code>country_simulations_20261212.json</code> (<span class="abbr-term" role="button" tabindex="0" data-term="Monte Carlo (N=50.000)" data-def="Rastgele olasılık dağılımlarından 50.000 paralel gelecek yolu üreterek olası uç riskleri ve medyan değerleri hesaplayan sayısal simülasyon yöntemi.">Monte Carlo</span> + <span class="abbr-term" role="button" tabindex="0" data-term="Bayesian ACH+" data-def="Alternatif Hipotezlerin Analizi (Analysis of Competing Hypotheses) yönteminin Bayesçi olasılık güncellemesiyle birleştirilmiş biçimi. Her yeni kanıtla A, B, C senaryo olasılıklarını günceller.">Bayesian ACH+</span>) çıktısıdır.
+    </div>
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/90 text-slate-800 border border-amber-300 text-xs font-medium">
+      <span>&#128161; İpucu: Altı noktalı teknik terimlerin üzerine gelin veya dokunun — anında sade Türkçe açıklaması açılır.</span>
+    </div>
+  </section>
+
+  <!-- BÖLÜM 1: KPI -->
+  <section id="sec-kpi" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="card bg-white border border-stone-200 rounded-xl p-5 shadow-sm">
+      <div class="text-xs font-bold uppercase text-red-700">[GERÇEK VERİ] Hanehalkı Kredisi (2Ç26 Rekor)</div>
+      <div class="text-2xl font-extrabold mt-1">2.019,8T ₩ <span class="text-sm font-semibold text-slate-500">(+25,9T 1Ç→2Ç)</span></div>
+      <p class="text-xs muted text-slate-600 mt-1"><span class="abbr-term" role="button" tabindex="0" data-term="Bittu" data-def="Korece 'borçla yatırım yapma' (bitnaeseo tuja). Bireylerin banka kredisi veya aracı kurum marjıyla hisse senedi almasını ifade eder.">Bittu</span> kredili hisse/diğer borçlar (<strong>+12,8T</strong>) ~5 yıl sonra ilk kez konut kredisini (<strong>+12,2T</strong>) geçti.</p>
+    </div>
+    <div class="card bg-white border border-stone-200 rounded-xl p-5 shadow-sm">
+      <div class="text-xs font-bold uppercase text-amber-700">[GERÇEK VERİ] <span class="abbr-term" role="button" tabindex="0" data-term="PF (Proje Finansmanı)" data-def="Real Estate Project Financing: İnşaat şirketlerinin yalnızca gelecekteki satış gelirine dayanarak banka ve aracı kurumlardan aldığı yüksek riskli gayrimenkul geliştirme kredisi.">PF</span> <span class="abbr-term" role="button" tabindex="0" data-term="Köprü Kredisi (Bridge Loan)" data-def="Arsa alımı ve ruhsat aşamasında kullanılan kısa vadeli, yüksek faizli ilk aşama inşaat kredisi. Ana PF kredisine devredilemezse hızla batığa düşer.">Köprü Kredisi</span> Temerrüdü</div>
+      <div class="text-2xl font-extrabold mt-1">%46,93 <span class="text-sm font-semibold text-slate-500">(Aracı Kurum %30,43)</span></div>
+      <p class="text-xs muted text-slate-600 mt-1">Finansal sektör ortalaması <strong>%4,65</strong> ile 10 yıl zirvesinde; karşılıklı finans %0,17'den <strong>%5,51</strong>'e çıktı.</p>
+    </div>
+    <div class="card bg-white border border-stone-200 rounded-xl p-5 shadow-sm">
+      <div class="text-xs font-bold uppercase text-indigo-700">[GERÇEK VERİ] BoK %3,25 &amp; 11 Ara KOSPI Şoku</div>
+      <div class="text-2xl font-extrabold mt-1">-%5,36 <span class="text-sm font-semibold text-slate-500">(5.064,32)</span></div>
+      <p class="text-xs muted text-slate-600 mt-1">BoK 4 ayda 75 bp artırdı (%3,25); 11 Aralık'ta KOSPI -286,77 puan çakıldı (yılın 35. <span class="abbr-term" role="button" tabindex="0" data-term="Sidecar" data-def="Kore Borsası'nda vadeli fiyatlar %5+ sert düştüğünde programlı satış emirlerini 5 dakika donduran otomatik devre kesici mekanizma.">sidecar</span> freni), USD/KRW <strong>1.335+</strong>.</p>
+    </div>
+    <div class="card bg-white border border-stone-200 rounded-xl p-5 shadow-sm">
+      <div class="text-xs font-bold uppercase text-emerald-700">[GERÇEK VERİ] <span class="abbr-term" role="button" tabindex="0" data-term="K-Tipi Ekonomi" data-def="Bir kesim (AI/yarı-iletken devleri) hızla yükselirken diğer kesimin (inşaat, KOBİ, borçlu hanehalkı) aşağı çökmesiyle oluşan ikili ayrışma.">K-Tipi Yarılma</span> &amp; <span class="abbr-term" role="button" tabindex="0" data-term="Politika Finansmanı" data-def="Kamu bankalarının (KDB, IBK vb.) devlet yönlendirmesiyle stratejik sektörlere sübvansiyonlu veya uzun vadeli kredi açması.">Politika Finansmanı</span></div>
+      <div class="text-2xl font-extrabold mt-1">170,9T ₩ <span class="text-sm font-semibold text-slate-500">/ 252T Plan</span></div>
+      <p class="text-xs muted text-slate-600 mt-1">4 kamu bankası 10 ayda 5 stratejik sektöre 170,9T won aktardı; yarı-iletken devleri +%3,9 büyümeyi sürüklerken inşaat/PF çöküyor.</p>
+    </div>
+  </section>
+
+  <!-- BÖLÜM 2: BLUF 12 AYLIK ÖNGÖRÜ VE SİMÜLASYONLAR -->
+  <section id="sec-bluf" class="card bg-white border-2 border-rose-300 rounded-2xl p-6 shadow-md space-y-6">
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 border-b border-stone-200 pb-4">
+      <div>
+        <div class="text-xs font-mono uppercase tracking-widest text-rose-700 font-bold">
+          [BLUF · KARAR DESTEK ÖZETİ] · [SİMÜLASYON MODELİ · N=50.000 · seed=20261212]
+        </div>
+        <h2 class="text-xl sm:text-2xl font-extrabold mt-1">
+          PEKİ ŞİMDİ NE OLACAK? 12 AYLIK ÖNGÖRÜ: A / B / C SENARYOLARI &amp; SİMÜLASYON SONUÇLARI
+        </h2>
+      </div>
+      <div class="px-3 py-1.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-900 text-xs font-bold">
+        Ana Senaryo: B (%91,61 Bayesian ACH+ · %86,35 Monte Carlo)
+      </div>
+    </div>
+
+    <!-- ŞEFFAFLIK VE KARANLIK MADDE GERÇEK VERİ BANTI -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs sm:text-sm">
+      <div class="subbox rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-1.5">
+        <div class="font-bold text-slate-900">Yöntem Şeffaflığı (`country_amigdala_signals.parquet`)</div>
+        <p class="muted text-slate-600">
+          <code>country_amigdala_signals.parquet</code> yalnızca 7 ülke (<code>CA, DE, HK, JP, TR, UK, US</code>) içerdiğinden Güney Kore için <span class="abbr-term" role="button" tabindex="0" data-term="Amigdala Fazı" data-def="T2SAIM'in günlük piyasa ve makro stres sinyallerinden ürettiği 5 rejimli davranışsal faz göstergesi (Sakinlik'ten Depresyon/Apati'ye).">Amigdala fazı</span> sentetik olarak UYDURULMAMIŞTIR; bunun yerine 30 yıllık Karanlık Madde verisi + FSS/BoK Yapısal Monte Carlo (N=50.000) + Bayesian ACH+ koşulmuştur.
+        </p>
+      </div>
+      <div class="subbox rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-1.5">
+        <div class="font-bold text-slate-900">[GERÇEK VERİ] Karanlık Madde 2025 Çıtası (`KR`)</div>
+        <p class="muted text-slate-600">
+          <code>NHN = -$3,5483B</code> · <code>Rezerv = $436,5728B</code> · <code>GSYH = $1.872,37B</code> · <code>Sensör A1 = 0,663x</code> · <span class="abbr-term" role="button" tabindex="0" data-term="Rezervuar Seviyesi (H)" data-def="Ülkenin brüt döviz rezervlerinin GSYH'ye veya kısa vadeli şok tamponuna göre doluluk oranı.">Rezervuar H</span> = <code>%8,07</code> · <span class="abbr-term" role="button" tabindex="0" data-term="Sifon Riski" data-def="Kayıt dışı döviz çıkışının veya ani sıcak para kaçışının rezerv tamponunu eritme ihtimalini ölçen erken uyarı yüzdesi.">Sifon Riski</span> = <code>%5,0</code>. Güçlü $436,6B dış tampon döviz krizini frenlerken kriz iç borç/PF kanalında sıkışıyor.
+        </p>
+      </div>
+    </div>
+
+    <!-- A / B / C SENARYO KARTLARI -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+      <div class="subbox rounded-xl border border-emerald-300 bg-emerald-50/70 p-4 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase text-emerald-800">Senaryo A · Yumuşak İniş</span>
+          <span class="px-2 py-0.5 rounded bg-emerald-600 text-white text-xs font-extrabold">%2,33 ACH+</span>
+        </div>
+        <div class="text-xs font-mono text-emerald-900">Monte Carlo Rejim Payı: <strong>%11,18</strong> (A_Soft)</div>
+        <p class="text-xs text-slate-700 muted">AI yarı-iletken ihracatı beklenenden hızlı nakit yaratır, BoK %3,25'te durur ve 252T wonluk kamu kredisi köprü kredisi batıklarını kalıcı kurtarır.</p>
+        <div class="pt-2 border-t border-emerald-200 text-xs text-slate-800">
+          <strong>Vatandaş / Yatırımcı / Karar Verici:</strong> Kredi faizleri gevşer, KOSPI 6.000+ bandına toparlar; ancak <span class="abbr-term" role="button" tabindex="0" data-term="Kredi Temerrüt Oranı" data-def="Vadesi geçtiği halde tahsil edilemeyen sorunlu kredilerin toplam kredi stoğuna oranı.">PF temerrütleri</span> yapısal tasfiye olmadan ertelenir.
+        </div>
+      </div>
+
+      <div class="subbox rounded-xl border-2 border-amber-500 bg-amber-50/80 p-4 space-y-2 shadow-sm">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase text-amber-900">Senaryo B · <span class="abbr-term" role="button" tabindex="0" data-term="Bileşik Sıkışma (Grinding Squeeze)" data-def="Ani tam çöküş yerine yüksek faiz, yavaşlayan iç talep ve kısmi temerrütlerin borçlu haneleri ve küçük kurumları aylarca öğüttüğü aşındırıcı rejim.">K-Tipi Bileşik Sıkışma</span> (ANA)</span>
+          <span class="px-2 py-0.5 rounded bg-amber-600 text-white text-xs font-extrabold">%91,61 ACH+</span>
+        </div>
+        <div class="text-xs font-mono text-amber-950">Monte Carlo Rejim Payı: <strong>%86,35</strong> (B_K_Grind)</div>
+        <p class="text-xs text-slate-700 muted">BoK %3,50–%3,75 bandına yürür; dev <span class="abbr-term" role="button" tabindex="0" data-term="Chaebol" data-def="Samsung, Hyundai, SK, LG gibi aile kontrolündeki dev Güney Kore sanayi holdingleri.">Chaebol</span> AI ihracatı ayakta kalırken yerel inşaat, aracı kurum köprü kredileri (%54,10 medyan) ve <em>Bittu/Yeongkkeul</em> haneleri ezilir.</p>
+        <div class="pt-2 border-t border-amber-300 text-xs text-slate-800">
+          <strong>Vatandaş / Yatırımcı / Karar Verici:</strong> Vatandaşta ek faiz yükü (medyan <strong>+2,93T ₩</strong>), yatırımcıda aracı kurum/inşaat hisse ayrışması, devlette seçici PF kurtarma zorunluluğu.
+        </div>
+      </div>
+
+      <div class="subbox rounded-xl border border-red-400 bg-red-50/70 p-4 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase text-red-800">Senaryo C · Sistemik PF-Bittu Şoku</span>
+          <span class="px-2 py-0.5 rounded bg-red-700 text-white text-xs font-extrabold">%6,06 ACH+</span>
+        </div>
+        <div class="text-xs font-mono text-red-950">Monte Carlo Rejim Payı: <strong>%2,48</strong> (C_Tail_Break)</div>
+        <p class="text-xs text-slate-700 muted">Köprü kredisi temerrüdü %64,72 (P90) sınırına vurur, 2022 benzeri <span class="abbr-term" role="button" tabindex="0" data-term="ABCP" data-def="Varlığa Dayalı Finansman Bonosu: PF projelerini kısa vadeli borçla fonlamak için çıkarılan ve güven krizinde ilk donan menkul kıymet.">ABCP</span> donması tetiklenir ve KOSPI 4.504 (P10) bandında <span class="abbr-term" role="button" tabindex="0" data-term="Margin Call" data-def="Teminat tamamlama çağrısı: hisse değerleri düşünce aracı kurumun yatırımcıdan nakit eklemesini istemesi, aksi halde hisseleri zorla satması.">margin call</span> zinciri patlar.</p>
+        <div class="pt-2 border-t border-red-200 text-xs text-slate-800">
+          <strong>Vatandaş / Yatırımcı / Karar Verici:</strong> <span class="abbr-term" role="button" tabindex="0" data-term="Jeonse" data-def="Kore'ye özgü toplu kira depozitosu sistemi; kiracı ev değerinin %50–%80'ini tek seferde verir. Ev sahibi batarsa depozito yanar.">Jeonse</span> + Bittu çift kaybı, tasarruf bankası/aracı kurum devri, acil <span class="abbr-term" role="button" tabindex="0" data-term="HUG (Korea Housing & Urban Guarantee Corp.)" data-def="Kiracıların Jeonse depozitolarını sigortalayan Kore kamu garanti kurumu; temerrütler artınca kamu maliyesine doğrudan yük biner.">HUG</span> ve BoK likidite müdahalesi.
+        </div>
+      </div>
+    </div>
+
+    <!-- MONTE CARLO DAĞILIM TABLOSU + GRAFİKLER -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="space-y-4">
+        <h3 class="text-base font-bold">[SİMÜLASYON MODELİ] 12 Aylık Monte Carlo Dağılımı (<span class="abbr-term" role="button" tabindex="0" data-term="P10 / P50 / P90" data-def="50.000 simülasyon sonucunun %10'luk iyimser/kötümser alt sınırı (P10), tam orta medyan değeri (P50) ve %90'lık üst kuyruk değeri (P90).">P10 / P50 / P90</span>)</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm border-collapse">
+            <thead>
+              <tr class="bg-slate-100 text-left">
+                <th class="p-2.5 border border-stone-200">Gösterge (12 Ay İleri)</th>
+                <th class="p-2.5 border border-stone-200">P10</th>
+                <th class="p-2.5 border border-stone-200">P50 (Medyan)</th>
+                <th class="p-2.5 border border-stone-200">P90</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="p-2.5 border border-stone-200 font-semibold">Genel PF Temerrüt Oranı</td><td class="p-2.5 border border-stone-200">%4,34</td><td class="p-2.5 border border-stone-200 font-bold text-amber-700">%6,49</td><td class="p-2.5 border border-stone-200 text-red-700 font-bold">%8,70</td></tr>
+              <tr><td class="p-2.5 border border-stone-200 font-semibold">Aracı Kurum PF Temerrüdü</td><td class="p-2.5 border border-stone-200">%27,65</td><td class="p-2.5 border border-stone-200 font-bold text-amber-700">%36,13</td><td class="p-2.5 border border-stone-200 text-red-700 font-bold">%44,53</td></tr>
+              <tr><td class="p-2.5 border border-stone-200 font-semibold">Köprü Kredisi PF Temerrüdü</td><td class="p-2.5 border border-stone-200">%43,38</td><td class="p-2.5 border border-stone-200 font-bold text-red-700">%54,10</td><td class="p-2.5 border border-stone-200 text-red-900 font-extrabold">%64,72</td></tr>
+              <tr><td class="p-2.5 border border-stone-200 font-semibold">KOSPI Endeksi</td><td class="p-2.5 border border-stone-200 text-red-700 font-bold">4.504</td><td class="p-2.5 border border-stone-200 font-bold">5.489</td><td class="p-2.5 border border-stone-200 text-emerald-700 font-bold">6.469</td></tr>
+              <tr><td class="p-2.5 border border-stone-200 font-semibold">USD / KRW Kuru</td><td class="p-2.5 border border-stone-200">1.300,4</td><td class="p-2.5 border border-stone-200 font-bold">1.351,8</td><td class="p-2.5 border border-stone-200 text-red-700 font-bold">1.404,8</td></tr>
+              <tr><td class="p-2.5 border border-stone-200 font-semibold">Ek Hanehalkı Faiz Yükü</td><td class="p-2.5 border border-stone-200 text-slate-400">—</td><td class="p-2.5 border border-stone-200 font-bold text-amber-700">+2,93T ₩</td><td class="p-2.5 border border-stone-200 text-red-700 font-bold">+5,86T ₩</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="subbox rounded-xl bg-rose-50 border border-rose-200 p-3.5 text-xs space-y-1">
+          <div class="font-bold text-rose-900">Yanlışlama Tetikleri (Olasılıklar Ne Zaman Değişir?)</div>
+          <p class="text-slate-700 muted"><strong>Senaryo C'ye Kayış (&gt;%25):</strong> Aracı kurum/tasarruf bankası kamu kayyumuna devredilirse, köprü kredisi temerrüdü %55+ kırarsa ve <span class="abbr-term" role="button" tabindex="0" data-term="Yabancı Çıkışı" data-def="Yabancı fonların Kore hisse ve tahvil piyasasından net satış yapıp döviz talebini artırması (ör. 7 günde 6,3 trilyon won çıkış).">yabancı çıkışı</span> ile USD/KRW 1.405+ kalıcılaşırsa.</p>
+          <p class="text-slate-700 muted"><strong>Senaryo A'ya Kayış (&gt;%25):</strong> BoK faiz artırımını %3,25'te durdurur, Fed gevşeme sinyali verir ve Aracı Kurum PF temerrüdü %25 altına inerse.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4">
+        <div class="subbox rounded-xl bg-stone-50 border border-stone-200 p-4">
+          <div class="text-xs font-bold mb-2">A / B / C Olasılık Karşılaştırması (% · Bayesian ACH+ vs Monte Carlo)</div>
+          <div class="h-44"><canvas id="chartKrScenario"></canvas></div>
+        </div>
+        <div class="subbox rounded-xl bg-stone-50 border border-stone-200 p-4">
+          <div class="text-xs font-bold mb-2">12 Aylık PF Temerrüt Dağılımı (% · P10 / P50 / P90)</div>
+          <div class="h-44"><canvas id="chartKrPfRange"></canvas></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AÇILIR/KAPANIR BAYESIAN ACH+ KANIT İZİ -->
+    <details class="subbox rounded-xl border border-stone-200 bg-stone-50 p-4">
+      <summary class="font-bold text-sm flex items-center justify-between">
+        <span>&#128269; Adım Adım Bayesian ACH+ Kanıt Güncelleme İzi (Başlangıç 0.32 / 0.48 / 0.20 → B %91,61) — Tıkla Aç/Kapat</span>
+        <span class="text-xs text-rose-700 font-mono">[E1–E5 Kanıt Zinciri]</span>
+      </summary>
+      <div class="overflow-x-auto mt-3">
+        <table class="w-full text-xs border-collapse">
+          <thead>
+            <tr class="bg-slate-200 text-left">
+              <th class="p-2 border border-stone-300">Kanıt Adımı</th>
+              <th class="p-2 border border-stone-300">Olabilirlik (A / B / C)</th>
+              <th class="p-2 border border-stone-300">Sonrası A (%)</th>
+              <th class="p-2 border border-stone-300">Sonrası B (%)</th>
+              <th class="p-2 border border-stone-300">Sonrası C (%)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="p-2 border border-stone-300">E1: Hanehalkı kredisi tarihte ilk kez 2.019,8T won (Bittu +12,8T &gt; Konut +12,2T)</td><td class="p-2 border border-stone-300">0.30 / 0.80 / 0.75</td><td class="p-2 border border-stone-300">%15,24</td><td class="p-2 border border-stone-300 font-bold">%60,95</td><td class="p-2 border border-stone-300">%23,81</td></tr>
+            <tr><td class="p-2 border border-stone-300">E2: 1Ç26 PF köprü kredisi %46,93 &amp; aracı kurum %30,43 (10 yıl zirvesi)</td><td class="p-2 border border-stone-300">0.22 / 0.78 / 0.85</td><td class="p-2 border border-stone-300">%4,71</td><td class="p-2 border border-stone-300 font-bold">%66,83</td><td class="p-2 border border-stone-300">%28,45</td></tr>
+            <tr><td class="p-2 border border-stone-300">E3: BoK %3,25'e 3. artırım (15/21 kurul %3,50–%3,75) &amp; 11 Ara KOSPI -%5,36</td><td class="p-2 border border-stone-300">0.32 / 0.82 / 0.70</td><td class="p-2 border border-stone-300">%1,98</td><td class="p-2 border border-stone-300 font-bold">%71,90</td><td class="p-2 border border-stone-300">%26,13</td></tr>
+            <tr><td class="p-2 border border-stone-300">E4: AI/yarı-iletken %3,9 büyüme + 252T won politika finansmanı kalkanı</td><td class="p-2 border border-stone-300">0.82 / 0.74 / 0.25</td><td class="p-2 border border-stone-300">%2,65</td><td class="p-2 border border-stone-300 font-bold">%86,71</td><td class="p-2 border border-stone-300">%10,65</td></tr>
+            <tr><td class="p-2 border border-stone-300">E5: MFRI_23C KR=1.514 (SARI ALARM #4) &amp; dış fazla +$436,6B rezerv</td><td class="p-2 border border-stone-300">0.65 / 0.78 / 0.42</td><td class="p-2 border border-stone-300">%2,33</td><td class="p-2 border border-stone-300 font-extrabold text-amber-700">%91,61</td><td class="p-2 border border-stone-300">%6,06</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <!-- BÖLÜM 3: GRAFİKLER -->
+  <section id="sec-charts" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div class="card bg-white border border-stone-200 rounded-2xl p-6 shadow-sm space-y-4">
+      <h2 class="text-lg font-bold">3A. 1Ç26 Gayrimenkul PF Temerrüt Oranları (Alt Sektör Bazlı · % · FSS)</h2>
+      <div class="h-64"><canvas id="chartPfSub"></canvas></div>
+      <p class="text-xs muted text-slate-600"><code>[GERÇEK VERİ]</code> Resmî söylem "toplam PF bakiyesi 115,5T wona düştü" derken, kalan stoktaki köprü kredisi temerrüdü %46,93 ile 10 yıl zirvesindedir (<span class="abbr-term" role="button" tabindex="0" data-term="SCAME" data-def="Sorunlu veriyi maskelemek için büyük toplamı gösterip alt kırılımdaki çürümeyi gizleyen kurumsal iletişim çerçevesi.">SCAME</span> maskelemesi).</p>
+    </div>
+    <div class="card bg-white border border-stone-200 rounded-2xl p-6 shadow-sm space-y-4">
+      <h2 class="text-lg font-bold">3B. 2Ç26 Hanehalkı Kredi Patlaması: Bittu (+12,8T) vs Konut (+12,2T)</h2>
+      <div class="h-64"><canvas id="chartDebtSplit"></canvas></div>
+      <p class="text-xs muted text-slate-600"><code>[GERÇEK VERİ]</code> 2Ç26'da borsa %67,8 yükselince genç yatırımcıların FOMO ile aldığı kredili hisse borçları 5 yıl sonra ilk kez konut kredisini aştı; <span class="abbr-term" role="button" tabindex="0" data-term="DSR (Debt Service Ratio)" data-def="Borç Servis Oranı: hanehalkının yıllık anapara ve faiz ödemelerinin yıllık net gelirine oranı.">DSR</span> baskısı hemen ardından BoK %3,25'e çıkınca sertleşti.</p>
+    </div>
+  </section>
+
+  <!-- BÖLÜM 4: 7 KRİZLİK TARİHSEL KRONOLOJİ -->
+  <section id="sec-krono" class="card bg-white border border-stone-200 rounded-2xl p-6 shadow-sm space-y-4">
+    <h2 class="text-xl font-bold">4. Güney Kore'nin 7 Krizlik Yapısal Otopsisi (1979–2026)</h2>
+    <div class="overflow-x-auto">
+      <table class="w-full text-xs sm:text-sm border-collapse">
+        <thead>
+          <tr class="bg-slate-100 text-left">
+            <th class="p-3 border border-stone-200">Dönem</th>
+            <th class="p-3 border border-stone-200">Tetikleyici &amp; Yapısal Kök Neden</th>
+            <th class="p-3 border border-stone-200">Servet Transferi &amp; Kurumsal Sonuç</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="p-3 border border-stone-200 font-bold">1979–80 Şoku</td><td class="p-3 border border-stone-200">İran petrol şoku, Park suikastı &amp; dış borçlu ağır-kimya sanayi hamlesi.</td><td class="p-3 border border-stone-200">Devlet destekli Chaebol konsolidasyonu.</td></tr>
+          <tr><td class="p-3 border border-stone-200 font-bold">1997 IMF Krizi</td><td class="p-3 border border-stone-200">Hanbo/Kia iflası, %400+ borç/özkaynak kaldıraçları &amp; kısa vadeli döviz borcu.</td><td class="p-3 border border-stone-200">$58B IMF paketi, yabancıya kelepir varlık, Chaebol tekelleşmesi.</td></tr>
+          <tr><td class="p-3 border border-stone-200 font-bold">2003 LG Card</td><td class="p-3 border border-stone-200">Denetimsiz bireysel kredi kartı dağıtımı sonrası temerrüt patlaması.</td><td class="p-3 border border-stone-200">Milyonlarca hanehalkı temerrüdü, KDB ile kurumsal kurtarma.</td></tr>
+          <tr><td class="p-3 border border-stone-200 font-bold">2008 <span class="abbr-term" role="button" tabindex="0" data-term="KIKO" data-def="Knock-In Knock-Out: 2008'de ihracatçı KOBİ'lere satılan ve kur sıçrayınca şirketleri sınırsız zarara sokan zehirli döviz opsiyon sözleşmeleri.">KIKO</span> Şoku</td><td class="p-3 border border-stone-200">Lehman sonrası bankaların dolar fonlamasının donması &amp; KOBİ KIKO türevleri.</td><td class="p-3 border border-stone-200">KIKO mağduru KOBİ iflasları, Fed swap ile bankaların kurtarılması.</td></tr>
+          <tr><td class="p-3 border border-stone-200 font-bold">2022–26 PF</td><td class="p-3 border border-stone-200">Legoland ABCP temerrüdü &amp; banka dışı aracı kurum köprü kredileri.</td><td class="p-3 border border-stone-200">2026'da <strong>%46,93 köprü</strong> / <strong>%30,43 aracı kurum</strong> temerrüdü.</td></tr>
+          <tr><td class="p-3 border border-stone-200 font-bold">2023–25 Jeonse</td><td class="p-3 border border-stone-200">Konut düşüşüyle ev sahiplerinin yüksek toplu kira depozitosunu ödeyememesi.</td><td class="p-3 border border-stone-200">Genç kiracı birikim kaybı, zararın HUG kamu fonuna yıkılması.</td></tr>
+          <tr><td class="p-3 border border-stone-200 font-bold">2026 K-Yarılma</td><td class="p-3 border border-stone-200"><strong>2.019,8T won</strong> borç, BoK %3,25 &amp; 11 Ara KOSPI <strong>-%5,36</strong>.</td><td class="p-3 border border-stone-200">Yarı-iletken devleri 170,9T kamu kredisi toplarken <span class="abbr-term" role="button" tabindex="0" data-term="Yeongkkeul" data-def="Korece 'ruhunu bile çekip koymak': gençlerin ev alabilmek için tüm kredi limitlerini son kuruşuna dek tüketmesi.">Yeongkkeul</span> / Bittu yatırımcısı çifte kıskaçta.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- BÖLÜM 5: KORECE LM-4 -->
+  <section id="sec-lm4" class="card bg-white border border-stone-200 rounded-2xl p-6 shadow-sm space-y-4">
+    <h2 class="text-xl font-bold">5. Korece (<code>ko</code>) <span class="abbr-term" role="button" tabindex="0" data-term="LM-4 (Local Media 4 Engines)" data-def="Bir ülkenin kendi dilindeki yerel medyayı Anlatı, Dağıtım, Etki ve Meşrulaştırma olmak üzere 4 motorda denetleyen T2SAIM epistemik çerçevesi.">LM-4</span> Analizi &amp; <span class="abbr-term" role="button" tabindex="0" data-term="Chemyon" data-def="Kore kültüründe toplumsal itibar ve 'yüzünü koruma' kodu; finansal sıkıntının gizlenmesine ve borçla statü tüketimine yol açabilir.">Chemyon</span> / <span class="abbr-term" role="button" tabindex="0" data-term="Inhwa" data-def="Kore kurumsal kültüründe üstlerle ve grupla uyumu bozmama normu; kurum içi kriz uyarılarının geç duyulmasına neden olur.">Inhwa</span> Kodları</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+      <div class="subbox p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-1">
+        <div class="font-bold text-indigo-800">1. Anlatı — 연합뉴스 (Yonhap)</div>
+        <p class="muted text-slate-600">170,9T wonluk kamu kredi akışını ve %3,9 AI büyümesini "üretken finans ve yapısal dönüşüm zaferi" olarak çerçeveler <code>[VERIFIED]</code>.</p>
+      </div>
+      <div class="subbox p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-1">
+        <div class="font-bold text-red-800">2. Dağıtım — 한국경제 (Hankyung)</div>
+        <p class="muted text-slate-600"><em>Yeongkkeul</em> ve <em>Bittu</em> akınının hanehalkı borcunu tarihte ilk kez 2 katrilyon wona taşıdığını belgeler <code>[VERIFIED]</code>.</p>
+      </div>
+      <div class="subbox p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-1">
+        <div class="font-bold text-amber-800">3. Etki — 매일경제 (MK) &amp; 연합뉴스TV</div>
+        <p class="muted text-slate-600">PF temerrüdünün aracı kurumlarda %30,43, köprü kredilerinde %46,93'e fırladığını ve Bakan adayının "2–4 yılda zorunlu taşınma" savunmasının yarattığı Jeonse tepkisini taşır <code>[VERIFIED]</code>.</p>
+      </div>
+      <div class="subbox p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-1">
+        <div class="font-bold text-slate-800">4. Meşrulaştırma — 더파워 (The Power)</div>
+        <p class="muted text-slate-600">Fed'in Aralık artırımıyla açılan %1,00 puanlık ABD–Kore faiz farkını kullanarak iç tüketim zayıfken yapılan %3,25'e artışları dışsal mecburiyet diye meşrulaştırır <code>[VERIFIED]</code>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BÖLÜM 6: RED TEAM H1-H5 -->
+  <section id="sec-rt" class="card bg-white border border-stone-200 rounded-2xl p-6 shadow-sm space-y-3">
+    <h2 class="text-xl font-bold">6. Red Team Hipotez Testi (H1–H5) &amp; Açık Verisiz Alanlar</h2>
+    <div class="space-y-2 text-xs sm:text-sm text-slate-700 muted">
+      <p><strong>H1 (Öncelikli Baz Hipotez — Organik Döngüsel Tepki):</strong> Güçlü AI çip ihracatı (%3,9 büyüme), 252T wonluk politika finansmanı kalkanı ve daralan PF toplam bakiyesi (115,5T won) altında BoK %3,25'e çıkışı ve KOSPI -%5,36 düzeltmesi doğal kâr realizasyonudur. <em>Yanlışlama:</em> 2027 ilk yarısında aracı kurum/tasarruf bankası kamu yönetimine geçerse, USD/KRW 1.450+ kalırsa ve çip ihracatı daralırsa H1 yanlışlanır.</p>
+      <p><strong>H2 (Hanehalkı Bittu/Yeongkkeul Tasfiyesi):</strong> BoK'un %3,50–%3,75 bandına çıkmasıyla 2.019,8T won borç ve kredili hisse hesaplarında <em>margin call</em> zinciri.</p>
+      <p><strong>H3 (Banka Dışı PF Bulaşması):</strong> %46,93 köprü kredisi temerrüdünün 2022 Legoland benzeri CP/ABCP donmasına yol açması.</p>
+      <p><strong>H4–H5:</strong> 2027 küresel AI capex soğuması + vadesi dolan Jeonse depozito dalgası.</p>
+      <p class="pt-2 text-amber-800 font-mono text-xs"><strong>[UNVERIFIED] 4 Eksik Kalem:</strong> 3Ç–4Ç26 FSS nihai PF temerrüt verisi, 4Ç26 BoK hanehalkı borcu kapanışı, Aralık 2026 KOSTAT TÜFE ve 2026 tam yıl HUG Jeonse bilanço zararı (<code>VERİ YOK / DOĞRULANAMADI</code>).</p>
+    </div>
+  </section>
+
+  <!-- BÖLÜM 7: KRİPTOGRAFİK ZAMAN MÜHRÜ & DOĞRULAMA ROZETİ -->
+  <section id="sec-seal" class="card bg-emerald-50/70 border border-emerald-300 rounded-2xl p-6 shadow-sm space-y-3">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h2 class="text-lg sm:text-xl font-bold text-emerald-950">7. Kriptografik Zaman Mührü &amp; Doğrulama Rozeti <code>[VERIFIED]</code></h2>
+      <span class="px-3 py-1 rounded-full bg-emerald-700 text-white text-xs font-mono font-bold">DigiCert RFC 3161 GRANTED=True</span>
+    </div>
+    <p class="text-xs sm:text-sm text-slate-700 muted">
+      Bu analiz dosyası, geri dönük tarih değiştirmeyi ve sonradan manipülasyonu imkânsız kılan T2SAIM çift imzalı kriptografik mühür zincirine bağlıdır:
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs font-mono">
+      <div class="subbox p-3.5 rounded-xl bg-white border border-emerald-200 space-y-1">
+        <div class="font-bold text-emerald-800">12 Aralık 2026 Günlük Tutanak Mührü</div>
+        <div>Belge: <code>GUNLUK_KRIZ_TAKIP_20261212.md</code></div>
+        <div class="break-all">SHA-256: <code>f3e7197b0e988dba6702ef401169557f74dbb4e6c1722425a77e180c5bd22cee</code></div>
+        <div>TSA Zamanı: <code>Dec 12 06:35:07 2026 GMT</code> (<code>GUNLUK_KRIZ_TAKIP_20261212.md.tsr</code>)</div>
+      </div>
+      <div class="subbox p-3.5 rounded-xl bg-white border border-emerald-200 space-y-1">
+        <div class="font-bold text-emerald-800">Referans Kriz Takvimi (v1) &amp; Çift Ed25519 İmza</div>
+        <div>Ufuk: <code>2026-12-10 → 2027-12-10</code></div>
+        <div class="break-all">Takvim SHA-256: <code>61a76ce48eb1d78d39d6fc660f8543f04acf8daaabe3105cec7f0281333a9580</code></div>
+        <div>İmzalar: <strong>Kaptan Tarco</strong> + <strong>James William (DZV)</strong> (<code>f38ae243...69e4</code>)</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- INTERAKTIF TERIM POPOVER -->
+<div id="t2-tooltip-pop" role="dialog" aria-live="polite">
+  <div class="flex items-start justify-between gap-2 mb-1">
+    <strong id="t2-tt-title" class="text-xs font-bold text-amber-300"></strong>
+    <button id="t2-tt-close" type="button" class="text-xs text-slate-400 hover:text-white px-1">✕</button>
+  </div>
+  <p id="t2-tt-body" class="text-xs leading-relaxed text-slate-200"></p>
+</div>
+
+<script>
+  // Chart 1: Scenario A/B/C Probabilities
+  new Chart(document.getElementById('chartKrScenario'), {
+    type: 'bar',
+    data: {
+      labels: ['Senaryo A (Yumuşak İniş)', 'Senaryo B (K-Tipi Sıkışma)', 'Senaryo C (Sistemik Kırılma)'],
+      datasets: [
+        { label: 'Bayesian ACH+ (%)', data: [2.33, 91.61, 6.06], backgroundColor: ['#10b981', '#d97706', '#dc2626'], borderRadius: 5 },
+        { label: 'Monte Carlo Rejim (%)', data: [11.18, 86.35, 2.48], backgroundColor: ['rgba(16,185,129,0.4)', 'rgba(217,119,6,0.45)', 'rgba(220,38,38,0.45)'], borderRadius: 5 }
+      ]
+    },
+    options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, max: 100 } } }
+  });
+
+  // Chart 2: PF P10 / P50 / P90 12m
+  new Chart(document.getElementById('chartKrPfRange'), {
+    type: 'bar',
+    data: {
+      labels: ['Genel PF (%)', 'Aracı Kurum PF (%)', 'Köprü Kredisi PF (%)'],
+      datasets: [
+        { label: 'P10 İyimser', data: [4.34, 27.65, 43.38], backgroundColor: '#64748b', borderRadius: 4 },
+        { label: 'P50 Medyan', data: [6.49, 36.13, 54.10], backgroundColor: '#d97706', borderRadius: 4 },
+        { label: 'P90 Stres', data: [8.70, 44.53, 64.72], backgroundColor: '#b91c1c', borderRadius: 4 }
+      ]
+    },
+    options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, max: 70 } } }
+  });
+
+  // Chart 3: PF Subsectors 1Q26
+  new Chart(document.getElementById('chartPfSub'), {
+    type: 'bar',
+    data: {
+      labels: ['Bankalar', 'Tasarruf Bank.', 'Sektör Ort.', 'Kredi Uzman', 'Karşılıklı Fin.', 'Aracı Kurumlar', 'Köprü Kredileri'],
+      datasets: [{
+        label: '1Ç26 PF Temerrüt (%)',
+        data: [1.32, 3.12, 4.65, 4.91, 5.51, 30.43, 46.93],
+        backgroundColor: ['#64748b', '#94a3b8', '#f59e0b', '#f97316', '#ea580c', '#dc2626', '#7f1d1d'],
+        borderRadius: 6
+      }]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, max: 52 } } }
+  });
+
+  // Chart 4: Debt Split 2Q26
+  new Chart(document.getElementById('chartDebtSplit'), {
+    type: 'bar',
+    data: {
+      labels: ['2Ç26 Toplam Sıçrama', 'Diğer / Kredili Hisse (Bittu)', 'Konut İpoteği'],
+      datasets: [{
+        label: 'Trilyon Won (Çeyreklik Artış)',
+        data: [25.9, 12.8, 12.2],
+        backgroundColor: ['#1e3a5f', '#dc2626', '#059669'],
+        borderRadius: 6
+      }]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+  });
+
+  // Self-contained Hover / Focus / Tap Glossary Tooltip Engine
+  (function () {
+    var pop = document.getElementById('t2-tooltip-pop');
+    var titleEl = document.getElementById('t2-tt-title');
+    var bodyEl = document.getElementById('t2-tt-body');
+    var closeBtn = document.getElementById('t2-tt-close');
+    var activeTarget = null;
+    var hoverTimer = null;
+
+    function positionPop(target) {
+      var rect = target.getBoundingClientRect();
+      var popRect = pop.getBoundingClientRect();
+      var vw = window.innerWidth;
+      var vh = window.innerHeight;
+      var left = Math.max(12, Math.min(rect.left + rect.width / 2 - popRect.width / 2, vw - popRect.width - 12));
+      var top = rect.bottom + 8;
+      if (top + popRect.height > vh - 12) {
+        top = Math.max(12, rect.top - popRect.height - 8);
+      }
+      pop.style.left = left + 'px';
+      pop.style.top = top + 'px';
+    }
+
+    function openPop(target) {
+      if (!target) return;
+      clearTimeout(hoverTimer);
+      activeTarget = target;
+      titleEl.textContent = target.getAttribute('data-term') || target.textContent;
+      bodyEl.textContent = target.getAttribute('data-def') || '';
+      pop.classList.add('is-open');
+      positionPop(target);
+    }
+
+    function closePop() {
+      activeTarget = null;
+      pop.classList.remove('is-open');
+    }
+
+    document.querySelectorAll('.abbr-term').forEach(function (el) {
+      el.addEventListener('mouseenter', function () { openPop(el); });
+      el.addEventListener('focusin', function () { openPop(el); });
+      el.addEventListener('mouseleave', function () {
+        hoverTimer = setTimeout(function () {
+          if (!pop.matches(':hover')) closePop();
+        }, 160);
+      });
+      el.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (activeTarget === el && pop.classList.contains('is-open')) {
+          closePop();
+        } else {
+          openPop(el);
+        }
+      });
+      el.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openPop(el);
+        }
+      });
+    });
+
+    pop.addEventListener('mouseenter', function () { clearTimeout(hoverTimer); });
+    pop.addEventListener('mouseleave', function () { hoverTimer = setTimeout(closePop, 160); });
+    closeBtn.addEventListener('click', function (e) { e.stopPropagation(); closePop(); });
+    document.addEventListener('click', function (e) {
+      if (!pop.contains(e.target) && !e.target.classList.contains('abbr-term')) closePop();
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePop(); });
+    window.addEventListener('scroll', function () { if (activeTarget) closePop(); }, { passive: true });
+  })();
+</script>
+</body>
+</html>

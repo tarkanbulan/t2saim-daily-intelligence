@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SR7 v2 · KÜRESEL AI KREDİ · Küresel AI Veri Merkezi Kredi Çatlağı &amp; Asya Çip Aktarımı (12 Aylık Simülasyon)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .dark-mode { background-color: #0b1120 !important; color: #e2e8f0 !important; }
+    .dark-mode .card { background-color: #111827 !important; border-color: #1f2937 !important; color: #e2e8f0 !important; }
+    .dark-mode .muted { color: #94a3b8 !important; }
+    .dark-mode .subbox { background-color: #172033 !important; border-color: #253349 !important; color: #e2e8f0 !important; }
+    .dark-mode table th { background-color: #1e293b !important; color: #f8fafc !important; }
+    .dark-mode table td { border-color: #1f2937 !important; }
+    .dark-mode details summary { color: #f8fafc !important; }
+    .abbr-term {
+      border-bottom: 1.5px dotted #4338ca;
+      cursor: help;
+      font-weight: 600;
+      padding: 0 1px;
+      border-radius: 3px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .abbr-term:hover, .abbr-term:focus {
+      background-color: rgba(67, 56, 202, 0.12);
+      outline: none;
+    }
+    .dark-mode .abbr-term { border-bottom-color: #818cf8; }
+    .dark-mode .abbr-term:hover, .dark-mode .abbr-term:focus { background-color: rgba(129, 140, 248, 0.18); }
+    #t2-tooltip-pop {
+      position: fixed;
+      z-index: 9999;
+      max-width: min(340px, 92vw);
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 12px 14px;
+      box-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(4px);
+      transition: opacity 0.14s ease, transform 0.14s ease, visibility 0.14s;
+      pointer-events: auto;
+    }
+    #t2-tooltip-pop.is-open { opacity: 1; visibility: visible; transform: translateY(0); }
+    details > summary { cursor: pointer; list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+  </style>
+</head>
+<body class="bg-[#f8f7f4] text-slate-800 antialiased min-h-screen flex flex-col">
+
+<header class="bg-slate-900 text-stone-100 border-b border-slate-800 relative lg:sticky lg:top-0 z-40 shadow-md">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <div>
+        <div class="flex flex-wrap items-center gap-2 text-xs uppercase tracking-widest text-indigo-400 font-semibold">
+          <span>&#9632; SR7 v2 · KÜRESEL AI KREDİ (T2SAIM-SR7 v2 CANLI OTOPSİ · KÜRESEL BULAŞMA DOSYASI)</span>
+          <span class="text-slate-500">|</span>
+          <span>CORE-12 (23 ÜLKE) + CRON-ULKE-18 (NL/ASML) + US/JP AMİGDALA MARKOV</span>
+        </div>
+        <h1 class="text-lg sm:text-2xl font-bold tracking-tight text-white mt-1">
+          Yapay Zekâ Veri Merkezi Kredi Çatlağı: Nscale -%75, Nvidia $518B 10-Q, KOSPI -%5,36 &amp; 12 Aylık Öngörü
+        </h1>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <a href="/ews-takvim" target="_top" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-stone-200 font-semibold">← 23 Ülke EWS Takvimi</a>
+        <button onclick="document.body.classList.toggle('dark-mode')" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold cursor-pointer">Aydınlık / Karanlık</button>
+      </div>
+    </div>
+    <nav class="mt-3 flex flex-wrap gap-1.5 text-xs">
+      <a href="#sec-kpi" class="px-3 py-1.5 rounded-lg bg-stone-100 text-slate-900 font-semibold">1. Küresel Şok Göstergeleri</a>
+      <a href="#sec-bluf" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-bold">2. 12 Aylık Öngörü (A/B/C)</a>
+      <a href="#sec-charts" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-stone-200 border border-slate-700">3. Çip &amp; CapEx Riskleri</a>
+      <a href="#sec-chain" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-stone-200 border border-slate-700">4. 5 Ülkeli Bulaşma Zinciri</a>
+      <a href="#sec-crit" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-stone-200 border border-slate-700">5. Red Team H1–H5</a>
+      <a href="#sec-seal" class="px-3 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-emerald-100 border border-emerald-600 font-semibold">6. RFC 3161 Mühür</a>
+    </nav>
+  </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 space-y-7 flex-1 w-full">
+
+  <section class="subbox rounded-xl border border-indigo-300 bg-indigo-50 p-4 text-xs sm:text-sm text-indigo-950 space-y-2">
+    <div>
+      <strong>[VERITAS PER SE · KÜRESEL AKTARIM OTOPSİSİ]:</strong> 10–12 Aralık 2026 arasında gerçekleşen şok, basit bir borsa düzeltmesi değil; <span class="abbr-term" role="button" tabindex="0" data-term="Fed %4,00–%4,25" data-def="Kevin Warsh yönetimindeki Fed'in 9 Aralık'ta 25 bp artırımla çıkardığı politika faizi bandı; aynı hafta ABD 10 yıllık tahvil getirisi %4,99'u test etti.">Fed'in faiz artışı</span> altında borçla finanse edilen <span class="abbr-term" role="button" tabindex="0" data-term="AI CapEx" data-def="Artificial Intelligence Capital Expenditure: Veri merkezi inşaatı, GPU kümesi ve yüksek gerilim trafo yatırımları için harcanan dev sabit sermaye tutarı.">AI CapEx</span> zincirinin ABD → Norveç → Hollanda → Japonya/Kore hattında verdiği ilk eşzamanlı kredi çatlağıdır. Sayısal projeksiyonlar <code>eg_ai_simulations_20261212.json</code> (<span class="abbr-term" role="button" tabindex="0" data-term="5×5 Amigdala Markov" data-def="Gerçek 7.553 günlük ABD (US) ve 7.349 günlük Japonya (JP) piyasa psikoloji fazı verisinden çıkarılan 252 günlük geçiş matrisi simülasyonu.">US &amp; JP Amigdala Markov</span> + <span class="abbr-term" role="button" tabindex="0" data-term="Monte Carlo (N=50.000)" data-def="50.000 paralel 12 aylık kredi/faiz/çip şoku senaryosu üreterek P10/P50/P90 aralıklarını hesaplayan istatistiksel yöntem.">Monte Carlo</span> + <span class="abbr-term" role="button" tabindex="0" data-term="Bayesian ACH+" data-def="Alternatif Hipotezlerin Analizi (ACH) matrisinde her yeni kanıtla A, B, C olasılıklarının Bayes teoremiyle güncellenmesi.">Bayesian ACH+</span>) çıktısıdır.
+    </div>
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/90 text-slate-800 border border-indigo-300 text-xs font-medium">
+      <span>&#128161; İpucu: Altı noktalı teknik terimlerin üzerine gelin veya dokunun — anında açıklaması açılır.</span>
+    </div>
+  </section>
+
+  <!-- BÖLÜM 1: KPI -->
+  <section id="sec-kpi" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="card bg-white border border-stone-200 rounded-xl p-5 shadow-sm">
+      <div class="text-xs font-bold uppercase text-red-700">[GERÇEK VERİ] <span class="abbr-term" role="button" tabindex="0" data-term="Nscale / Aker ASA" data-def="ABD'de veri merkezi inşaatını durduran Nscale altyapı şirketi (defter değeri 32B NOK → ~8B NOK fiyatlandı) ve ana ortağı Norveçli Aker ASA (zirveden -%43).">Nscale</span> Değer Çöküşü</div>
+      <div class="text-2xl font-extrabold mt-1">-%75 <span class="text-sm font-semibold text-slate-500">(Aker -%43)</span></div>
+      <p class="text-xs muted text-slate-600 mt-1"><em>Finansavisen</em> (11 Ara): ABD veri merkezi inşaat durdurması sonrası piyasa Aker'in <code>32B NOK</code> payını ~<code>8B NOK</code>'a indirdi.</p>
+    </div>
+    <div class="card bg-white border border-stone-200 rounded-xl p-5 shadow-sm">
+      <div class="text-xs font-bold uppercase text-amber-700">[GERÇEK VERİ] Nvidia &amp; Broadcom Yükümlülük</div>
+      <div class="text-2xl font-extrabold mt-1">$518B <span class="text-sm font-semibold text-slate-500">(+ $50B Garanti)</span></div>
+      <p class="text-xs muted text-slate-600 mt-1"><span class="abbr-term" role="button" tabindex="0" data-term="10-Q Yükümlülüğü" data-def="ABD SEC çeyreklik mali raporunda (Form 10-Q) açıklanan uzun vadeli tedarik/satın alma taahhüdü ve iç kontrol notu.">Nvidia 10-Q</span> raporu (<code>$518B</code> gelecek yükümlülüğü &amp; iç kontrol notu) + <span class="abbr-term" role="button" tabindex="0" data-term="Müşteri Finansman Garantisi" data-def="Broadcom'un 2027'ye kadar müşterilerinin çip ekipmanı alabilmesi için üstlenebileceği 50 milyar USD'ye varan finansal garanti riski (Seeking Alpha, 12 Ara).">Broadcom $50B garanti</span> riski.</p>
+    </div>
+    <div class="card bg-white border border-stone-200 rounded-xl p-5 shadow-sm">
+        <div class="text-xs font-bold uppercase text-indigo-700">[GERÇEK VERİ] Asya Çip Vekili (<span class="abbr-term" role="button" tabindex="0" data-term="Sidecar" data-def="KRX borsasında vadeli ve spot fiyatlarda ani %5+ oynaklık oluştuğunda programlı algoritmik satış emirlerini 5 dakika durduran devre kesici.">Sidecar</span>)</div>
+      <div class="text-2xl font-extrabold mt-1">-%5,36 <span class="text-sm font-semibold text-slate-500">(<span class="abbr-term" role="button" tabindex="0" data-term="KOSPI" data-def="Korea Composite Stock Price Index: Güney Kore ana borsa endeksi; 11 Aralık'ta yabancıların 2,69 trilyon won satışıyla yılın 35. satış sidecar'ını tetikledi.">KOSPI</span> 5.064)</span></div>
+      <p class="text-xs muted text-slate-600 mt-1">11 Ara: SK Hynix <strong>-%8,1</strong>, Samsung <strong>-%5,9</strong>, <span class="abbr-term" role="button" tabindex="0" data-term="Nikkei 225" data-def="Tokyo Borsası'nın 225 büyük şirketten oluşan gösterge endeksi; 11 Aralık'ta SoftBank ve Kioxia liderliğinde -%3,8 (-2.249 yen) düştü.">Nikkei</span> <strong>-%3,8</strong> (-2.249 yen), <span class="abbr-term" role="button" tabindex="0" data-term="STI (Straits Times Endeksi)" data-def="Singapur Borsası'nın ana endeksi; bölgesel teknoloji/banka satışıyla -%2,7 düşerek 9 ayın dibine geriledi.">STI</span> <strong>-%2,7</strong> (9 ayın dibi). FT: Kore &amp; Tayvan yüksek kaldıraçlı <span class="abbr-term" role="button" tabindex="0" data-term="SOX (PHLX Semiconductor)" data-def="ABD Philadelphia Yarı İletken Endeksi. FT analizine göre KOSPI, SOX ile rekor korelasyona ulaşarak kaldıraçlı bir vekile dönüştü.">SOX</span> vekiline döndü.</p>
+    </div>
+    <div class="card bg-white border border-stone-200 rounded-xl p-5 shadow-sm">
+      <div class="text-xs font-bold uppercase text-sky-700">[GERÇEK VERİ] Makro Faiz &amp; <span class="abbr-term" role="button" tabindex="0" data-term="MATCH Act" data-def="ABD Kongresi'ndeki yeni yasa tasarısı; ASML'nin Çin'deki eski nesil litografi makinelerine bakım ve yazılım güncellemesini dahi yasaklama riski taşıyor (CRON-ULKE-18).">MATCH Act</span></div>
+      <div class="text-2xl font-extrabold mt-1">%4,99 <span class="text-sm font-semibold text-slate-500">(ABD 10Y Test)</span></div>
+      <p class="text-xs muted text-slate-600 mt-1">Fed <strong>%4,00–%4,25</strong> (+25 bp); <code>USD/JPY 161</code> (<span class="abbr-term" role="button" tabindex="0" data-term="BoJ %1,25" data-def="Japonya Merkez Bankası politika faizi; yenin 161'e gerilemesiyle gelecek hafta yeni artış fiyatlanıyor.">BoJ</span> artışı masada); Hollanda Ticaret Bakanı <span class="abbr-term" role="button" tabindex="0" data-term="ASML" data-def="Hollandalı dünyanın tek EUV litografi tekel üreticisi; ABD MATCH Act ile Çin'deki eski makinelerin bakımı bile kısıtlanma tehdidi altında.">ASML</span> için Washington'da.</p>
+    </div>
+  </section>
+
+  <!-- BÖLÜM 2: 12 AYLIK ÖNGÖRÜ -->
+  <section id="sec-bluf" class="card bg-white border-2 border-indigo-500/70 rounded-2xl p-6 shadow-md space-y-5">
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2 border-b border-stone-200 pb-3">
+      <div>
+        <span class="text-xs font-mono uppercase tracking-wider text-indigo-700 font-bold">BİLİMSEL ÖNGÖRÜ MOTORU (SEED: 20261212 · N=50.000 + US/JP AMİGDALA MARKOV)</span>
+        <h2 class="text-xl sm:text-2xl font-bold mt-0.5">2. Bu Veriler Ne Anlama Geliyor? 12 Aylık 3 Senaryo (A / B / C)</h2>
+      </div>
+      <div class="text-xs font-mono px-3 py-1.5 rounded-lg bg-indigo-100 text-indigo-900 font-bold">
+        Ana Senaryo (B): Bayesian ACH+ %89,33 · MC %50,57
+      </div>
+    </div>
+
+    <!-- US & JP AMIGDALA MARKOV KUTUSU -->
+    <div class="subbox rounded-xl border border-indigo-200 bg-indigo-50/70 p-4 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+      <div class="space-y-1">
+        <div class="font-bold text-indigo-900">ABD (US) — 7.553 Gerçek Günlük Amigdala Markov (son: 2026-09-24)</div>
+        <p class="muted text-slate-700">Mevcut faz: <strong><code>5_DEPRESYON_APATI</code></strong> (<code>a_load=0.2433</code>, <code>pfc_control=0.9093</code>). 252 işlem günü boyunca <code>4_KACIS_PANIK</code> fazına temas olasılığı <strong>%55,72</strong>; yıl içi ortalama stres/panik süresi <strong>44,3 gün</strong>.</p>
+      </div>
+      <div class="space-y-1">
+        <div class="font-bold text-indigo-900">Japonya (JP) — 7.349 Gerçek Günlük Amigdala Markov (son: 2026-09-18)</div>
+        <p class="muted text-slate-700">Mevcut faz: <strong><code>1_SAKINLIK</code></strong> (<code>a_load=0.1892</code>, <code>pfc_control=0.9294</code>). 252 günde paniğe temas olasılığı <strong>%49,07</strong>; stres/panik süresi ortalaması <strong>22,0 gün</strong> (<span class="abbr-term" role="button" tabindex="0" data-term="Yen Carry Çözülmesi" data-def="USD/JPY 161'de BoJ'un faiz artırmasıyla küresel riskli teknoloji hisselerine borçlanan yen pozisyonlarının zorunlu kapanması.">Yen Carry</span> şoku riski açık).</p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+      <div class="subbox rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase text-emerald-800">Senaryo A · Seçici CapEx Sürüşü</span>
+          <span class="px-2 py-0.5 rounded bg-emerald-700 text-white text-xs font-mono font-bold">ACH+ %0,23</span>
+        </div>
+        <div class="text-xs font-mono text-emerald-800">Monte Carlo Rejim Payı: <strong>%10,34</strong></div>
+        <p class="text-xs muted text-slate-700 leading-relaxed">
+          Broadcom'un <code>$125B</code> AI hedefi ve nakit zengini devlerin özsermaye yatırımıyla sektör yoluna devam eder; ertelenen projeler <code>%14,5</code> ve <span class="abbr-term" role="button" tabindex="0" data-term="HY Spread (Yüksek Getirili Tahvil Makası)" data-def="Yatırım yapılabilir seviye altındaki AI altyapı/veri merkezi tahvillerinin devlet tahvili üzerindeki ek risk primi (baz puan).">HY spread</span> artışı <code>+95 bp</code> altında kalır. Nscale çöküşü ve Fed'in <code>%4,00–%4,25</code> duruşu bunu şimdilik daraltıyor.
+        </p>
+      </div>
+
+      <div class="subbox rounded-xl border-2 border-indigo-500 bg-indigo-50/80 p-4 space-y-2 shadow-sm">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase text-indigo-950">Senaryo B · Kredi Seçiciliği &amp; Erteleme (ANA)</span>
+          <span class="px-2 py-0.5 rounded bg-indigo-700 text-white text-xs font-mono font-bold">ACH+ %89,33</span>
+        </div>
+        <div class="text-xs font-mono text-indigo-900">Monte Carlo Rejim Payı: <strong>%50,57</strong></div>
+        <p class="text-xs muted text-slate-800 leading-relaxed">
+          AI talebi bitmez ama <strong>borçlu ve elektrik şebekesi bağlantısı zayıf <span class="abbr-term" role="button" tabindex="0" data-term="Neo-bulut (Neocloud)" data-def="Nscale veya CoreWeave benzeri, yalnızca yüksek borçla GPU kiralayan ve hiper-ölçekli teknoloji devleri kadar nakit tamponu olmayan yeni nesil veri merkezi işletmecileri.">neo-bulut</span>/veri merkezi oyuncuları ayıklanır</strong>. Simülasyon <span class="abbr-term" role="button" tabindex="0" data-term="P10 / P50 / P90 Bantları" data-def="50.000 simülasyonun en iyimser %10 (P10), medyan %50 (P50) ve en stresli %10 kuyruk (P90) eşikleri.">medyanında (P50)</span> projelerin <strong><code>%19,51</code></strong>'i ertelenir/iptal olur, HY altyapı kredi makası <strong><code>+146,4 bp</code></strong> açılır ve Asya <span class="abbr-term" role="button" tabindex="0" data-term="HBM (High Bandwidth Memory)" data-def="SK Hynix ve Samsung'un ürettiği, yapay zekâ hızlandırıcılarında kullanılan yüksek bant genişlikli bellek yongaları.">HBM</span>/çip sepeti yıl içi en sert tepeden <strong><code>-%24,94</code></strong> çekilme yaşar.
+        </p>
+      </div>
+
+      <div class="subbox rounded-xl border border-red-300 bg-red-50/80 p-4 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase text-red-800">Senaryo C · AI Kredi &amp; Çip Çözülmesi</span>
+          <span class="px-2 py-0.5 rounded bg-red-700 text-white text-xs font-mono font-bold">ACH+ %10,44</span>
+        </div>
+        <div class="text-xs font-mono text-red-800">Monte Carlo Rejim Payı: <strong>%39,09</strong> (Ağır Kuyruk)</div>
+        <p class="text-xs muted text-slate-700 leading-relaxed">
+          Fed + BoJ sıkılaşmasıyla <span class="abbr-term" role="button" tabindex="0" data-term="Vendor Financing" data-def="Tedarikçinin müşteriye ekipman alabilmesi için garanti veya kredi açması; satış geliri hızlanırken bilanço karşı-taraf riskini büyütür.">tedarikçi finansmanı</span> garantileri patlarsa P90'da proje ertelenmesi <strong><code>%26,45</code></strong>'e, kredi spread açılması <strong><code>+231,4 bp</code></strong>'e ve Asya çip sepeti kaybı <strong><code>-%33,31</code></strong>'e derinleşir.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-2">
+      <div class="subbox bg-stone-50 border border-stone-200 rounded-xl p-4">
+        <h3 class="text-sm font-bold mb-2">Bayesian ACH+ vs. Monte Carlo Rejim Olasılıkları (%)</h3>
+        <div class="h-60"><canvas id="chartAiScenario"></canvas></div>
+      </div>
+      <div class="subbox bg-stone-50 border border-stone-200 rounded-xl p-4">
+        <h3 class="text-sm font-bold mb-2">12 Aylık P10 / P50 / P90 Proje İptal &amp; Asya Çip Çekilme Bandı (%)</h3>
+        <div class="h-60"><canvas id="chartAiRanges"></canvas></div>
+      </div>
+    </div>
+
+    <details class="subbox rounded-xl border border-stone-200 bg-stone-50 p-4 text-xs">
+      <summary class="font-bold text-slate-800">Kanıt Zincirini Göster: 6 Adımlı Bayesian ACH+ &amp; Spread/Markov Özeti ▾</summary>
+      <div class="mt-3 overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-stone-200 text-slate-700 uppercase">
+              <th class="p-2">Doğrulanmış Kanıt (<code>CORE-12</code> &amp; <code>CRON-ULKE-18</code>)</th>
+              <th class="p-2">Senaryo A</th>
+              <th class="p-2">Senaryo B (ANA)</th>
+              <th class="p-2">Senaryo C</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-stone-200 font-mono">
+            <tr><td class="p-2 font-sans">Önsel (Prior)</td><td class="p-2">%25,00</td><td class="p-2">%50,00</td><td class="p-2">%25,00</td></tr>
+            <tr><td class="p-2 font-sans">1. Fed %4,00–%4,25 (+25bp) &amp; ABD 10Y %4,99</td><td class="p-2">%11,54</td><td class="p-2">%61,54</td><td class="p-2">%26,92</td></tr>
+            <tr><td class="p-2 font-sans">2. Nscale %75 değer kaybı (Aker -%43)</td><td class="p-2">%2,84</td><td class="p-2">%65,50</td><td class="p-2">%31,66</td></tr>
+            <tr><td class="p-2 font-sans">3. Nvidia $518B 10-Q + Broadcom $50B garanti</td><td class="p-2">%1,02</td><td class="p-2">%68,94</td><td class="p-2">%30,04</td></tr>
+            <tr><td class="p-2 font-sans">4. KOSPI -%5,36 (35. sidecar), SK Hynix -%8,1, Nikkei -%3,8</td><td class="p-2">%0,33</td><td class="p-2">%68,48</td><td class="p-2">%31,18</td></tr>
+            <tr><td class="p-2 font-sans">5. ABD MATCH Act / ASML eski makine kısıt baskısı</td><td class="p-2">%0,16</td><td class="p-2">%71,50</td><td class="p-2">%28,34</td></tr>
+            <tr class="bg-indigo-50 font-bold"><td class="p-2 font-sans">6. NİHAİ POSTERİOR (Broadcom $125B 2027 hedefi dahil)</td><td class="p-2 text-emerald-700">%0,23</td><td class="p-2 text-indigo-800">%89,33</td><td class="p-2 text-red-700">%10,44</td></tr>
+          </tbody>
+        </table>
+        <div class="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-2 font-mono">
+          <div class="p-2 rounded bg-white border border-stone-200"><strong>Erteleme/İptal (%):</strong> P10=12.82 | P50=19.51 | P90=26.45</div>
+          <div class="p-2 rounded bg-white border border-stone-200"><strong>HY Spread (+bp):</strong> P10=66.0 | P50=146.4 | P90=231.4</div>
+          <div class="p-2 rounded bg-white border border-stone-200"><strong>Asya Çip Max DD (%):</strong> P10=-16.75 | P50=-24.94 | P90=-33.31</div>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- BÖLÜM 3: GRAFİKLER -->
+  <section id="sec-charts" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div class="card bg-white border border-stone-200 rounded-2xl p-6 shadow-sm">
+      <h3 class="text-base font-bold mb-1">3.1 10–12 Aralık Piyasa Tepkisi (% Kayıp / Değerleme Şoku)</h3>
+      <p class="text-xs muted text-slate-500 mb-3"><code>CORE-12</code> kanıtlı gerçek piyasa hareketleri: Nscale'den STI'ye eşzamanlı satış</p>
+      <div class="h-64"><canvas id="chartAiDrop"></canvas></div>
+    </div>
+    <div class="card bg-white border border-stone-200 rounded-2xl p-6 shadow-sm">
+      <h3 class="text-base font-bold mb-1">3.2 Bilanço Taahhütleri &amp; HY Kredi Spread Açılması</h3>
+      <p class="text-xs muted text-slate-500 mb-3">Sol: Nvidia 10-Q ($518B) vs Broadcom garantisi ($50B); Sağ: HY Spread P10/P50/P90 (bp)</p>
+      <div class="h-64"><canvas id="chartAiSpread"></canvas></div>
+    </div>
+  </section>
+
+  <!-- BÖLÜM 4: BULAŞMA ZİNCİRİ -->
+  <section id="sec-chain" class="card bg-white border border-stone-200 rounded-2xl p-6 shadow-sm space-y-4">
+    <h2 class="text-xl font-bold">4. 5 Ülkeli Küresel Bulaşma Zinciri (<span class="abbr-term" role="button" tabindex="0" data-term="MFRI_23C" data-def="KR (1.514 SARI), NL (1.062), NO (0.909), US (0.338), SG (0.295), JP (0.166) günlük risk skorları.">MFRI_23C</span> &amp; Bilanço Aktarımı)</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs sm:text-sm">
+      <div class="subbox p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-1">
+        <div class="font-bold text-indigo-800">1. ABD (US · Merkez &amp; Finansman)</div>
+        <p class="muted text-slate-600">Fed <code>%4,00–%4,25</code>, 10Y <code>%4,99</code>; Nvidia <code>$518B</code> 10-Q yükümlülüğü ve Broadcom'un <code>$50B</code> ekipman garantisi yüksek faizde sermaye maliyetini sorgulattı.</p>
+      </div>
+      <div class="subbox p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-1">
+        <div class="font-bold text-red-800">2. Norveç (NO · Altyapı Yatırımcısı)</div>
+        <p class="muted text-slate-600">Nscale ABD veri merkezi inşaatını durdurunca Aker ASA 930 NOK'a (<code>-%43</code>) düştü; Aker'in Nscale defter değeri piyasa fiyatlamasında <code>%75</code> eridi.</p>
+      </div>
+      <div class="subbox p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-1">
+        <div class="font-bold text-amber-800">3. Hollanda (NL · Litografi Darboğazı)</div>
+        <p class="muted text-slate-600"><span class="abbr-term" role="button" tabindex="0" data-term="AEX 1.101,97" data-def="Euronext Amsterdam ana borsa endeksi; Hollandalı çip ekipmanı üreticilerinin ağırlığı nedeniyle MATCH Act haberlerine yüksek duyarlılık gösterir."><code>AEX 1.101,97</code></span>'ye indi (BESI -%4,4, ASM -%2,6, ASML -%1,6); ABD MATCH Act tasarısı Çin'deki mevcut ASML makinelerinin bakımını bile tehdit ediyor.</p>
+      </div>
+      <div class="subbox p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-1">
+        <div class="font-bold text-rose-800">4. Güney Kore (KR · MFRI 1.514 SARI)</div>
+        <p class="muted text-slate-600">KOSPI <code>-%5,36</code> çakıldı (yılın 35. sidecar'ı), yabancılar <code>2,69T won</code> sattı; SK Hynix <code>-%8,1</code>, Samsung <code>-%5,9</code> düştü.</p>
+      </div>
+      <div class="subbox p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-1">
+        <div class="font-bold text-sky-800">5. Japonya &amp; Singapur (JP / SG)</div>
+        <p class="muted text-slate-600">Nikkei <code>-%3,8</code> (Kioxia, SoftBank, Advantest liderliğinde); SG STI bankalar öncülüğünde <code>-%2,7</code> ile 9 ayın en düşüğünde.</p>
+      </div>
+      <div class="subbox p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-1">
+        <div class="font-bold text-emerald-800">Karşı Sinyal (Sektör Ayrışması)</div>
+        <p class="muted text-slate-600">Broadcom <code>Q4 $35,44B</code> gelirle 2027 AI hedefini <code>$125B</code>'a çıkardı (+%3); nakit akışı güçlü şirketler ile borçlu kurucular arasındaki makas açılıyor.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BÖLÜM 5: RED TEAM H1-H5 -->
+  <section id="sec-crit" class="card bg-white border border-stone-200 rounded-2xl p-6 shadow-sm space-y-3">
+    <h2 class="text-xl font-bold">5. Red Team Hipotez Testi (H1–H5) &amp; Açık Verisiz Alanlar</h2>
+    <div class="space-y-2 text-xs sm:text-sm text-slate-700 muted">
+      <p><strong>H1 (Öncelikli Baz Hipotez — Sağlıklı Değerleme &amp; Faiz Rekalibrasyonu):</strong> Fed <code>%4,00–%4,25</code>'e çıkınca pahalı AI altyapı çarpanlarının doğal düzeltmesi; nakit üreten devler (Broadcom <code>$125B</code> hedef) büyümeye devam eder. <em>Yanlışlama:</em> 2027 1Ç'de 3+ büyük neo-bulut/veri merkezi şirketi borç temerrüdüne düşer veya HBM siparişleri iptal olursa H1 çöker.</p>
+      <p><strong>H2 (<span class="abbr-term" role="button" tabindex="0" data-term="Özel Kredi (Private Credit)" data-def="Bankalar dışındaki alternatif borç fonlarının doğrudan verdiği, kamuya açık ikincil piyasası sığ olan yüksek faizli kurumsal krediler.">Özel Kredi</span> &amp; Tedarikçi Finansmanı Kaldıraç Çatlağı [VERIFIED]):</strong> Nvidia <code>$518B</code> 10-Q taahhüdü ve Broadcom <code>$50B</code> garanti riskinin yüksek faizle çarpışması.</p>
+      <p><strong>H3 (Elektrik Şebekesi &amp; İzin Fiziksel Duvarı [VERIFIED]):</strong> <span class="abbr-term" role="button" tabindex="0" data-term="Teksas 11 GW Darboğazı" data-def="ERCOT şebekesinde yaklaşık 11 gigawattlık veri merkezi bağlantı talebinin yüksek gerilim trafo ve izin darboğazı nedeniyle ertelenmesi (CORE-12).">Teksas 11 GW</span> bağlantı gecikmeleri ve Nscale ABD inşaat durdurmasının kredi akışını kilitlemesi.</p>
+      <p><strong>H4–H5 ([ASSUMED]):</strong> Asya <span class="abbr-term" role="button" tabindex="0" data-term="Çip Vekili Riski" data-def="Kore ve Tayvan borsalarının ABD çip hisselerine göre daha sığ likiditeyle yüksek beta/kaldıraçlı tepki vermesi.">SOX vekili</span> aşırı satışı + BoJ %1,25 → artış yen carry darbesi.</p>
+      <p class="pt-2 text-amber-800 font-mono text-xs"><strong>[UNVERIFIED] Eksik 3 Kalem:</strong> (1) Özel kredi (private credit) fonlarındaki AI veri merkezi teminat oranı ve ikincil piyasa iskontosu, (2) Nscale alacaklı bankaların gizli kredi sözleşme (<span class="abbr-term" role="button" tabindex="0" data-term="Covenant (Kredi Taahhüdü)" data-def="Borç sözleşmesinde borçlunun korumak zorunda olduğu borç/FAVÖK veya nakit tamponu eşikleri; aşılırsa kredi geri çağrılabilir.">covenant</span>) eşikleri, (3) 17–18 Ara <span class="abbr-term" role="button" tabindex="0" data-term="ECB / BoE / BoJ" data-def="Avrupa Merkez Bankası, İngiltere Merkez Bankası ve Japonya Merkez Bankası'nın 17–18 Aralık 2026 faiz kararları.">ECB/BoE/BoJ</span> sonrası nihai yıl sonu fon çıkış toplamı.</p>
+    </div>
+  </section>
+
+  <!-- BÖLÜM 6: KRİPTOGRAFİK ZAMAN MÜHRÜ -->
+  <section id="sec-seal" class="card bg-emerald-50/70 border border-emerald-300 rounded-2xl p-6 shadow-sm space-y-3">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h2 class="text-lg sm:text-xl font-bold text-emerald-950">6. Kriptografik Zaman Mührü &amp; Doğrulama Rozeti <code>[VERIFIED]</code></h2>
+      <span class="px-3 py-1 rounded-full bg-emerald-700 text-white text-xs font-mono font-bold">DigiCert RFC 3161 GRANTED=True</span>
+    </div>
+    <p class="text-xs sm:text-sm text-slate-700 muted">
+      Bu analiz dosyası, geri dönük tarih değiştirmeyi ve sonradan manipülasyonu imkânsız kılan T2SAIM çift imzalı kriptografik mühür zincirine bağlıdır:
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs font-mono">
+      <div class="subbox p-3.5 rounded-xl bg-white border border-emerald-200 space-y-1">
+        <div class="font-bold text-emerald-800">12 Aralık 2026 Günlük Tutanak Mührü</div>
+        <div>Belge: <code>GUNLUK_KRIZ_TAKIP_20261212.md</code></div>
+        <div class="break-all">SHA-256: <code>f3e7197b0e988dba6702ef401169557f74dbb4e6c1722425a77e180c5bd22cee</code></div>
+        <div>TSA Zamanı: <code>Dec 12 06:35:07 2026 GMT</code> (<code>GUNLUK_KRIZ_TAKIP_20261212.md.tsr</code>)</div>
+      </div>
+      <div class="subbox p-3.5 rounded-xl bg-white border border-emerald-200 space-y-1">
+        <div class="font-bold text-emerald-800">Referans Kriz Takvimi (v1) &amp; Çift Ed25519 İmza</div>
+        <div>Ufuk: <code>2026-12-10 → 2027-12-10</code></div>
+        <div class="break-all">Takvim SHA-256: <code>61a76ce48eb1d78d39d6fc660f8543f04acf8daaabe3105cec7f0281333a9580</code></div>
+        <div>İmzalar: <strong>Kaptan Tarco</strong> + <strong>James William (DZV)</strong> (<code>f38ae243...69e4</code>)</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- INTERAKTIF TERIM POPOVER -->
+<div id="t2-tooltip-pop" role="dialog" aria-live="polite">
+  <div class="flex items-start justify-between gap-2 mb-1">
+    <strong id="t2-tt-title" class="text-xs font-bold text-indigo-300"></strong>
+    <button id="t2-tt-close" type="button" class="text-xs text-slate-400 hover:text-white px-1">✕</button>
+  </div>
+  <p id="t2-tt-body" class="text-xs leading-relaxed text-slate-200"></p>
+</div>
+
+<script>
+  // Chart 1: Scenario A/B/C
+  new Chart(document.getElementById('chartAiScenario'), {
+    type: 'bar',
+    data: {
+      labels: ['Senaryo A (Seçici Sürüş)', 'Senaryo B (Kredi Seçiciliği / Ana)', 'Senaryo C (Kredi & Çip Çözülmesi)'],
+      datasets: [
+        { label: 'Bayesian ACH+ (%)', data: [0.23, 89.33, 10.44], backgroundColor: ['#10b981', '#4338ca', '#dc2626'], borderRadius: 5 },
+        { label: 'Monte Carlo Rejim (%)', data: [10.34, 50.57, 39.09], backgroundColor: ['rgba(16,185,129,0.4)', 'rgba(67,56,202,0.45)', 'rgba(220,38,38,0.45)'], borderRadius: 5 }
+      ]
+    },
+    options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, max: 100 } } }
+  });
+
+  // Chart 2: Project Deferral & Asia Chip Max DD
+  new Chart(document.getElementById('chartAiRanges'), {
+    type: 'bar',
+    data: {
+      labels: ['Veri Merkezi Erteleme/İptal (%)', 'Asya Çip Vekili Max Çekilme (Mutlak %)'],
+      datasets: [
+        { label: 'P10 İyimser', data: [12.82, 16.75], backgroundColor: '#64748b', borderRadius: 4 },
+        { label: 'P50 Medyan', data: [19.51, 24.94], backgroundColor: '#4338ca', borderRadius: 4 },
+        { label: 'P90 Stres', data: [26.45, 33.31], backgroundColor: '#dc2626', borderRadius: 4 }
+      ]
+    },
+    options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, max: 40 } } }
+  });
+
+  // Chart 3: Real Market Drops
+  new Chart(document.getElementById('chartAiDrop'), {
+    type: 'bar',
+    data: {
+      labels: ['Nscale Değer', 'Aker ASA (Zirve)', 'SK Hynix', 'Samsung', 'KOSPI', 'Nikkei 225', 'S&P 500 (10 Ara)', 'Singapur STI'],
+      datasets: [{
+        label: 'Düşüş (%)',
+        data: [-75.0, -43.0, -8.1, -5.9, -5.36, -3.8, -2.9, -2.7],
+        backgroundColor: ['#7f1d1d', '#991b1b', '#dc2626', '#ef4444', '#f97316', '#f59e0b', '#6366f1', '#64748b'],
+        borderRadius: 5
+      }]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+  });
+
+  // Chart 4: HY Spread P10/P50/P90
+  new Chart(document.getElementById('chartAiSpread'), {
+    type: 'bar',
+    data: {
+      labels: ['HY Spread P10 (+bp)', 'HY Spread P50 (+bp)', 'HY Spread P90 (+bp)'],
+      datasets: [{
+        label: 'Baz Puan (bp)',
+        data: [66.0, 146.4, 231.4],
+        backgroundColor: ['#64748b', '#4338ca', '#dc2626'],
+        borderRadius: 6
+      }]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, max: 260 } } }
+  });
+
+  // Interactive Glossary Popover
+  (function () {
+    var pop = document.getElementById('t2-tooltip-pop');
+    var titleEl = document.getElementById('t2-tt-title');
+    var bodyEl = document.getElementById('t2-tt-body');
+    var closeBtn = document.getElementById('t2-tt-close');
+    var activeTarget = null;
+    var hoverTimer = null;
+
+    function positionPop(target) {
+      var rect = target.getBoundingClientRect();
+      var popRect = pop.getBoundingClientRect();
+      var vw = window.innerWidth;
+      var vh = window.innerHeight;
+      var left = Math.max(12, Math.min(rect.left + rect.width / 2 - popRect.width / 2, vw - popRect.width - 12));
+      var top = rect.bottom + 8;
+      if (top + popRect.height > vh - 12) top = Math.max(12, rect.top - popRect.height - 8);
+      pop.style.left = left + 'px';
+      pop.style.top = top + 'px';
+    }
+    function openPop(target) {
+      if (!target) return;
+      clearTimeout(hoverTimer);
+      activeTarget = target;
+      titleEl.textContent = target.getAttribute('data-term') || target.textContent;
+      bodyEl.textContent = target.getAttribute('data-def') || '';
+      pop.classList.add('is-open');
+      positionPop(target);
+    }
+    function closePop() { activeTarget = null; pop.classList.remove('is-open'); }
+
+    document.querySelectorAll('.abbr-term').forEach(function (el) {
+      el.addEventListener('mouseenter', function () { openPop(el); });
+      el.addEventListener('focusin', function () { openPop(el); });
+      el.addEventListener('mouseleave', function () { hoverTimer = setTimeout(function () { if (!pop.matches(':hover')) closePop(); }, 160); });
+      el.addEventListener('click', function (e) {
+        e.preventDefault(); e.stopPropagation();
+        if (activeTarget === el && pop.classList.contains('is-open')) closePop(); else openPop(el);
+      });
+      el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPop(el); } });
+    });
+    pop.addEventListener('mouseenter', function () { clearTimeout(hoverTimer); });
+    pop.addEventListener('mouseleave', function () { hoverTimer = setTimeout(closePop, 160); });
+    closeBtn.addEventListener('click', function (e) { e.stopPropagation(); closePop(); });
+    document.addEventListener('click', function (e) { if (!pop.contains(e.target) && !e.target.classList.contains('abbr-term')) closePop(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePop(); });
+    window.addEventListener('scroll', function () { if (activeTarget) closePop(); }, { passive: true });
+  })();
+</script>
+</body>
+</html>

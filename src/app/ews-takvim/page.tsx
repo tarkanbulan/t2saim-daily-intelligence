@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getEws23Countries, getEwsLiveOsint } from "@/lib/ews";
+import { getEws23Countries, getEwsLiveOsint, getEwsSr7Hub } from "@/lib/ews";
 import { EwsCalendarClient } from "@/components/EwsCalendarClient";
 import JsonLd from "@/components/JsonLd";
 import {
@@ -30,6 +30,7 @@ export const metadata: Metadata = buildPageMetadata({
 export default function EwsTakvimPage() {
   const countries = getEws23Countries();
   const osint = getEwsLiveOsint();
+  const sr7Hub = getEwsSr7Hub();
   const todayStr = new Date().toLocaleDateString("tr-TR", {
     day: "2-digit",
     month: "2-digit",
@@ -64,6 +65,7 @@ export default function EwsTakvimPage() {
         countries={countries}
         todayStr={todayStr}
         osint={osint}
+        sr7Hub={sr7Hub}
       />
     </>
   );

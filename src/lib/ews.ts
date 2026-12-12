@@ -26,6 +26,102 @@ export function getEwsLiveOsint(): EwsOsintPayload | null {
   }
 }
 
+export interface EwsSr7AchScenarios {
+  a: number;
+  b: number;
+  c: number;
+  dominantLabel: string;
+}
+
+export interface EwsSr7DossierCard {
+  slug: string;
+  route: string;
+  title: string;
+  type: "sr7_v2" | "special";
+  achScenarios: EwsSr7AchScenarios | null;
+  nSim: number | null;
+  abbrCount: number | null;
+}
+
+export interface EwsSr7FeaturedDossier {
+  slug: string;
+  route: string;
+  countryIso2: string;
+  affectedIso2s: string[];
+  badge: string;
+  title: string;
+  summary: string;
+  nSim: number | null;
+  abbrCount: number | null;
+  achScenarios: EwsSr7AchScenarios | null;
+  markovNote: string;
+  sealHashPrefix: string;
+}
+
+export interface EwsCriticalWatchItem {
+  code: string;
+  subject: string;
+  dateIso: string;
+  highlight: string;
+  queueStatus: string;
+}
+
+export interface EwsSr7CountryData {
+  iso2: string;
+  country: string;
+  mfri23c: number | null;
+  mfriAlert: string;
+  local4thHook: string;
+  bisYoyPct: number | null;
+  nhnGdpPct: number | null;
+  activeSensors: number;
+  sensorsTriggered: string[];
+  cleanStressHits: number;
+  cleanTotal: number;
+  quarantined: number;
+  recentCronCode: string;
+  recentCronDate: string | null;
+  latestCronHighlight: string | null;
+  topHeadline: string;
+  darkMatter2025: {
+    year: number;
+    gdpUsdB: number | null;
+    reservesUsdB: number | null;
+    nohUsdB: number | null;
+    m2PctGdp: number | null;
+    reservoirHPct: number | null;
+    siphonRegime: number | null;
+  } | null;
+  dossiers: EwsSr7DossierCard[];
+}
+
+export interface EwsSr7HubPayload {
+  generatedUtc: string;
+  cronFts5Total: number;
+  latestSeal: {
+    date_utc?: string;
+    file?: string;
+    sha256?: string;
+    tsa_name?: string;
+    tsa_time?: string;
+    granted?: boolean;
+    calendarSha256?: string;
+  };
+  featuredDossiers: EwsSr7FeaturedDossier[];
+  criticalWatchlist24h: EwsCriticalWatchItem[];
+  byIso2: Record<string, EwsSr7CountryData>;
+}
+
+export function getEwsSr7Hub(): EwsSr7HubPayload | null {
+  const p = path.join(process.cwd(), "content", "ews", "ews_sr7_hub.json");
+  if (!fs.existsSync(p)) return null;
+  try {
+    return JSON.parse(fs.readFileSync(p, "utf-8")) as EwsSr7HubPayload;
+  } catch {
+    return null;
+  }
+}
+
 export interface EwsCountryForecast {
   iso2: string;
   iso3: string;
