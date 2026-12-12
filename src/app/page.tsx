@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { getAllReports } from "@/lib/reports";
 import { getEws23Countries, getEwsLiveOsint } from "@/lib/ews";
@@ -6,6 +7,8 @@ import { getChokepointRadarData } from "@/lib/chokepoints";
 import { getConflictRadarData } from "@/lib/conflicts";
 import { getInterdictionRadarData } from "@/lib/interdiction";
 import { buildOgImageUrl } from "@/lib/og";
+import JsonLd from "@/components/JsonLd";
+import { buildPageMetadata, SITE_URL } from "@/lib/seo";
 import WhatsappStatusCard from "@/components/WhatsappStatusCard";
 import SpecialWhatsappShareBar from "@/components/SpecialWhatsappShareBar";
 import {
@@ -16,6 +19,16 @@ import {
 import { ArrowRight, Calendar, FileSearch, Globe2, ShieldAlert } from "lucide-react";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = buildPageMetadata({
+  title:
+    "T2SAIM Günlük Stratejik İstihbarat Brifingi | OSINT, 28 Boğaz & 23 Ülke EWS",
+  description:
+    "Günlük açık kaynak stratejik istihbarat (OSINT), Hürmüz dahil 28 deniz boğazı AIS radarı, 8 cephe çatışma haritası, OFAC/FinCEN yaptırım radarı, 23 ülke MFRI_23C takvimi ve adli finans dosyaları. Non-profit global OSINT platform.",
+  path: "/",
+  enPath: "/en",
+  ogCategory: "T2SAIM GÜNLÜK BRİFİNG",
+});
 
 export default function HomePage() {
   const reports = getAllReports();
@@ -47,6 +60,17 @@ export default function HomePage() {
 
   return (
     <div className="space-y-8 sm:space-y-10">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          name: "T2SAIM Günlük Stratejik İstihbarat Ana Sayfası",
+          url: `${SITE_URL}/`,
+          inLanguage: ["tr-TR", "en-US"],
+          isPartOf: { "@id": `${SITE_URL}/#website` },
+          publisher: { "@id": `${SITE_URL}/#organization` },
+        }}
+      />
       {/* Tek Bakışta Canlı Komuta Telemetri Şeridi */}
       <section className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <Link

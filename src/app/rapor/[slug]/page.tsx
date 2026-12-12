@@ -3,6 +3,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAllReports, getReportBySlug } from "@/lib/reports";
 import { buildOgImageUrl } from "@/lib/og";
+import JsonLd from "@/components/JsonLd";
+import {
+  buildArticleJsonLd,
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+} from "@/lib/seo";
 import { GlossaryArticle } from "@/components/GlossaryArticle";
 import {
   MarketMetricsPanel,
@@ -25,27 +31,15 @@ export async function generateMetadata({
   const report = getReportBySlug(slug);
   if (!report) return {};
   const title = report.headline || report.title;
-  const ogImg = buildOgImageUrl({
+  return buildPageMetadata({
     title,
-    summary: report.blufPreview,
-    date: report.date || report.cutoff,
-    category: "GÜNLÜK BRİFİNG",
-  });
-  return {
-    title: `${title} · T2SAIM`,
     description: report.blufPreview,
-    openGraph: {
-      title,
-      description: report.blufPreview,
-      images: [{ url: ogImg, width: 1200, height: 630, alt: title }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description: report.blufPreview,
-      images: [ogImg],
-    },
-  };
+    path: `/rapor/${report.slug}`,
+    ogCategory: "GÜNLÜK BRİFİNG",
+    ogDate: report.date || report.cutoff,
+    type: "article",
+    publishedTime: report.date || undefined,
+  });
 }
 
 export default async function ReportDetailPage({
@@ -60,8 +54,32 @@ export default async function ReportDetailPage({
     notFound();
   }
 
+  const reportTitle = report.headline || report.title;
+  const reportOgImg = buildOgImageUrl({
+    title: reportTitle,
+    summary: report.blufPreview,
+    date: report.date || report.cutoff,
+    category: "GÜNLÜK BRİFİNG",
+  });
+
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+      <JsonLd
+        data={buildArticleJsonLd({
+          title: reportTitle,
+          description: report.blufPreview,
+          path: `/rapor/${report.slug}`,
+          datePublished: report.date || report.cutoff,
+          imageUrl: reportOgImg,
+          section: "Günlük Stratejik İstihbarat Brifingi",
+        })}
+      />
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Ana Sayfa", path: "/" },
+          { name: reportTitle, path: `/rapor/${report.slug}` },
+        ])}
+      />
       {/* Sol İçindekiler (Masaüstü) */}
       <aside className="hidden lg:block lg:col-span-3 sticky top-24 bg-white border border-[#e2dfd7] rounded-xl p-5">
         <Link

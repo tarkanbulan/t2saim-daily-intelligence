@@ -1,11 +1,26 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import radarFeed from "../../../content/radar-feed/feed.json";
+import JsonLd from "@/components/JsonLd";
+import {
+  buildBreadcrumbJsonLd,
+  buildDatasetJsonLd,
+  buildPageMetadata,
+} from "@/lib/seo";
 
-export const metadata = {
-  title: "Canlı Sinyal Akışı — Günlük Stratejik İstihbarat",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Canlı Sinyal Akışı | Live Multi-Layer OSINT Signal Stream",
   description:
-    "Gölge filo, yaptırımlar, yüksek hacimli stablecoin akışları ve sınır ötesi AML/regülasyon sinyallerinin sürekli güncellenen açık kaynak akışı.",
-};
+    "Gölge filo, yaptırımlar, yüksek hacimli stablecoin akışları ve sınır ötesi AML/regülasyon sinyallerinin sürekli güncellenen açık kaynak akışı. Live multi-layer convergence feed.",
+  path: "/radar-akisi",
+  ogCategory: "CANLI SİNYAL AKIŞI",
+  keywords: [
+    "Dark Fleet Monitor",
+    "Stablecoin Illicit Flows",
+    "AML Alerts",
+    "Open Source Signal Feed",
+  ],
+});
 
 interface RadarItem {
   id: string;
@@ -54,6 +69,22 @@ export default function RadarAkisiPage() {
 
   return (
     <div className="space-y-6">
+      <JsonLd
+        data={buildDatasetJsonLd({
+          name: "T2SAIM Live Multi-Layer OSINT Signal Stream",
+          alternateName: "Canlı Çok Katmanlı Sinyal Akışı",
+          description:
+            "Continuously updated open-source feed tracking shadow tankers, sanctions designations, stablecoin surges, and AML regulatory alerts.",
+          path: "/radar-akisi",
+          keywords: ["OSINT", "Shadow Fleet", "Sanctions", "AML", "Stablecoin"],
+        })}
+      />
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Ana Sayfa", path: "/" },
+          { name: "Canlı Akış", path: "/radar-akisi" },
+        ])}
+      />
       <section className="bg-white border border-[#e2dfd7] rounded-2xl p-6 sm:p-8 shadow-xs">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
           <span className="text-[11px] font-mono uppercase tracking-widest px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 font-semibold">

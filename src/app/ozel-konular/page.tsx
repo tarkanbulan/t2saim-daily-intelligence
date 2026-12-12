@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import {
   getPublishedSpecialTopics,
@@ -5,10 +6,25 @@ import {
   getUpcomingSpecialTopics,
 } from "@/lib/specials";
 import { buildOgImageUrl } from "@/lib/og";
+import JsonLd from "@/components/JsonLd";
+import {
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  SITE_URL,
+} from "@/lib/seo";
 import SpecialWhatsappShareBar from "@/components/SpecialWhatsappShareBar";
 import { ArrowRight, Calendar, Clock, FileSearch } from "lucide-react";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = buildPageMetadata({
+  title:
+    "Özel Adli Finans & Stratejik İnceleme Dosyaları | Special Forensic Dossiers",
+  description:
+    "Türkiye ve küresel finans sistemi, Varlık Barışı, Sayıştay (5.507 rapor) denetimi, kara para aklama, yargı/bürokrasi ve kayıt dışı sermaye akımları üzerine etkileşimli özel dosyalar.",
+  path: "/ozel-konular",
+  ogCategory: "ÖZEL DOSYALAR ARŞİVİ",
+});
 
 export default function OzelKonularPage() {
   const today = getTodayIstanbulIso();
@@ -17,6 +33,22 @@ export default function OzelKonularPage() {
 
   return (
     <div className="space-y-8">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          name: "T2SAIM Özel İnceleme Dosyaları Arşivi",
+          url: `${SITE_URL}/ozel-konular`,
+          inLanguage: ["tr-TR", "en-US"],
+          isPartOf: { "@id": `${SITE_URL}/#website` },
+        }}
+      />
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Ana Sayfa", path: "/" },
+          { name: "Özel Konular", path: "/ozel-konular" },
+        ])}
+      />
       <section className="bg-white border border-[#e2dfd7] rounded-xl p-6 sm:p-8 shadow-sm">
         <div className="inline-flex items-center gap-2 text-xs font-mono text-[#8b1e3f] font-bold mb-2">
           <FileSearch className="w-4 h-4" />

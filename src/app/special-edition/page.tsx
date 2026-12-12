@@ -1,10 +1,55 @@
+import type { Metadata } from "next";
 import { Scale } from "lucide-react";
 import SpecialWhatsappShareBar from "@/components/SpecialWhatsappShareBar";
 import SpecialDossierFrame from "@/components/SpecialDossierFrame";
+import JsonLd from "@/components/JsonLd";
+import { buildOgImageUrl } from "@/lib/og";
+import {
+  buildArticleJsonLd,
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+} from "@/lib/seo";
+
+const TITLE = "Türkiye Adli Finans Mekanizmaları İncelemesi (2012–2026)";
+const DESC =
+  "Serbest Fonlar, SPK 2026/61 Tasfiyeleri, E-Para Lisans Zinciri, Kapalıçarşı ve 2012–2016 Zarrab/Halkbank yapısal karşılaştırması. Forensic finance analysis of Turkey (2012–2026).";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: TITLE,
+  description: DESC,
+  path: "/special-edition",
+  ogCategory: "SPECIAL EDITION",
+  ogDate: "2026-11-26",
+  type: "article",
+  publishedTime: "2026-11-26",
+});
 
 export default function SpecialEditionPage() {
+  const ogImg = buildOgImageUrl({
+    title: TITLE,
+    summary: DESC,
+    date: "2026-11-26",
+    category: "SPECIAL EDITION",
+  });
   return (
     <div className="space-y-4 sm:space-y-6">
+      <JsonLd
+        data={buildArticleJsonLd({
+          title: TITLE,
+          description: DESC,
+          path: "/special-edition",
+          datePublished: "2026-11-26",
+          imageUrl: ogImg,
+          section: "Adli Finans Dosyası",
+        })}
+      />
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Ana Sayfa", path: "/" },
+          { name: "Özel Konular", path: "/ozel-konular" },
+          { name: TITLE, path: "/special-edition" },
+        ])}
+      />
       <section className="bg-white border border-[#e2dfd7] rounded-xl p-4 sm:p-6 shadow-sm space-y-2.5">
         <div className="flex items-center justify-between gap-3">
           <div className="inline-flex items-center gap-2 text-xs font-mono text-[#8b1e3f] font-bold">

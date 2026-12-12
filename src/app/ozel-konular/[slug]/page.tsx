@@ -2,6 +2,12 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getAllSpecialTopics, getSpecialTopicBySlug } from "@/lib/specials";
 import { buildOgImageUrl } from "@/lib/og";
+import JsonLd from "@/components/JsonLd";
+import {
+  buildArticleJsonLd,
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+} from "@/lib/seo";
 import SpecialWhatsappShareBar from "@/components/SpecialWhatsappShareBar";
 import SpecialDossierFrame from "@/components/SpecialDossierFrame";
 import { Calendar } from "lucide-react";
@@ -20,27 +26,15 @@ export async function generateMetadata({
   const { slug } = await params;
   const item = getSpecialTopicBySlug(slug);
   if (!item) return {};
-  const ogImg = buildOgImageUrl({
+  return buildPageMetadata({
     title: item.title,
-    summary: item.summary,
-    date: item.publishDate,
-    category: "ÖZEL KONU",
-  });
-  return {
-    title: `${item.title} · T2SAIM`,
     description: item.summary,
-    openGraph: {
-      title: item.title,
-      description: item.summary,
-      images: [{ url: ogImg, width: 1200, height: 630, alt: item.title }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: item.title,
-      description: item.summary,
-      images: [ogImg],
-    },
-  };
+    path: item.route,
+    ogCategory: "ÖZEL KONU",
+    ogDate: item.publishDate,
+    type: "article",
+    publishedTime: item.publishDate,
+  });
 }
 
 export default async function OzelKonuDetayPage({
@@ -55,8 +49,32 @@ export default async function OzelKonuDetayPage({
     notFound();
   }
 
+  const ogImg = buildOgImageUrl({
+    title: item.title,
+    summary: item.summary,
+    date: item.publishDate,
+    category: "ÖZEL KONU",
+  });
+
   return (
     <div className="space-y-4 sm:space-y-6">
+      <JsonLd
+        data={buildArticleJsonLd({
+          title: item.title,
+          description: item.summary,
+          path: item.route,
+          datePublished: item.publishDate,
+          imageUrl: ogImg,
+          section: "Özel İnceleme Dosyası",
+        })}
+      />
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Ana Sayfa", path: "/" },
+          { name: "Özel Konular", path: "/ozel-konular" },
+          { name: item.title, path: item.route },
+        ])}
+      />
       <section className="bg-white border border-[#e2dfd7] rounded-xl p-4 sm:p-6 shadow-sm space-y-2.5">
         <div className="flex items-center justify-between gap-3">
           <div className="inline-flex items-center gap-2 text-xs font-mono text-[#8b1e3f] font-bold">

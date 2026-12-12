@@ -1,7 +1,30 @@
+import type { Metadata } from "next";
 import { getLatestLm4Telemetry, getLatestRadar20 } from "@/lib/lm4";
 import { Activity, ExternalLink, FileCheck2, Radio, ShieldAlert } from "lucide-react";
+import JsonLd from "@/components/JsonLd";
+import {
+  buildBreadcrumbJsonLd,
+  buildDatasetJsonLd,
+  buildPageMetadata,
+} from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = buildPageMetadata({
+  title:
+    "LM-4 Adli Medya & Dezenformasyon Telemetrisi | Multilingual Media Forensics",
+  description:
+    "Çok dilli yerel medya 4 motorlu adli denetimi (Anlatı, Dağıtım, Etki, Meşrulaştırma), GDELT zaman serisi ve 105 kalıplı epistemik hijyen taraması. LM-4 multilingual media forensic telemetry.",
+  path: "/lm4-adli",
+  ogCategory: "LM-4 MEDIA FORENSICS",
+  keywords: [
+    "LM-4 Media Forensics",
+    "GDELT Telemetry",
+    "Multilingual Propaganda Detection",
+    "Epistemic Hygiene",
+    "Adli Medya Analizi",
+  ],
+});
 
 export default function Lm4AdliPage() {
   const data = getLatestLm4Telemetry();
@@ -30,6 +53,22 @@ export default function Lm4AdliPage() {
 
   return (
     <div className="space-y-8">
+      <JsonLd
+        data={buildDatasetJsonLd({
+          name: "T2SAIM LM-4 Forensic Local Media Audit Telemetry",
+          alternateName: "LM-4 Adli Medya Telemetrisi",
+          description:
+            "Daily SHA-256 verified multilingual media framing, GDELT volume timeline, and 105-pattern disinformation detection telemetry.",
+          path: "/lm4-adli",
+          keywords: ["LM-4", "GDELT", "Media Forensics", "Disinformation Audit"],
+        })}
+      />
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Ana Sayfa", path: "/" },
+          { name: "LM-4 Adli Medya", path: "/lm4-adli" },
+        ])}
+      />
       {/* Üst Özet & Daubert SHA-256 Mührü */}
       <section className="bg-white border border-[#e2dfd7] rounded-xl p-5 sm:p-8 shadow-sm space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
