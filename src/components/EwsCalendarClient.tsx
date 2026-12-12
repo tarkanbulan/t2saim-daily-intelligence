@@ -114,6 +114,7 @@ export function EwsCalendarClient({
   }, [countries, filter, query, sr7Hub]);
 
   const seal = sr7Hub?.latestSeal;
+  const nonInv = sr7Hub?.nonInvestmentPolicy ?? null;
   const valSuite = sr7Hub?.validationSuite ?? null;
   const featuredDossiers = sr7Hub?.featuredDossiers ?? [];
   const critical24h = sr7Hub?.criticalWatchlist24h ?? [];
@@ -237,7 +238,24 @@ export function EwsCalendarClient({
           </button>
 
           {showValidation && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
+            <div className="space-y-3 pt-1">
+              {nonInv && (
+                <div className="rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-3 space-y-1">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono">
+                    <span className="px-2 py-0.5 rounded bg-[#111827] dark:bg-slate-800 text-amber-300 font-bold">
+                      {nonInv.badge}
+                    </span>
+                    <span className="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-300 font-bold">
+                      TEKİL TICKER: {nonInv.tickersExposed}
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-[#374151] dark:text-slate-300 leading-relaxed">
+                    {nonInv.statement}
+                  </p>
+                </div>
+              )}
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
               {/* Kart 1 */}
               <div className="rounded-lg border border-emerald-200 dark:border-emerald-800/60 bg-emerald-50/40 dark:bg-emerald-950/20 p-3.5 space-y-2">
                 <div className="flex items-center justify-between gap-2 text-[10px] font-mono">
@@ -270,7 +288,7 @@ export function EwsCalendarClient({
               <div className="rounded-lg border border-emerald-200 dark:border-emerald-800/60 bg-emerald-50/40 dark:bg-emerald-950/20 p-3.5 space-y-2">
                 <div className="flex items-center justify-between gap-2 text-[10px] font-mono">
                   <span className="font-bold text-[#1e3a5f] dark:text-sky-300">
-                    2. {valSuite.herdingLockIn.totalStocks.toLocaleString("tr-TR")} HİSSE ÇÖKÜŞ (≤ -%45)
+                    2. ANONİM PANEL KIRILGANLIK TESTİ (≤ -%45)
                   </span>
                   <span className="px-1.5 py-0.5 rounded bg-emerald-700 text-white font-bold">
                     {valSuite.stockCrashDd45.verdict}
@@ -284,18 +302,18 @@ export function EwsCalendarClient({
                     NVIDIA kumo-tabular (Lojistik {valSuite.stockCrashDd45.linearRocAuc.toFixed(4)})
                   </div>
                   <div>
-                    Top-%25 İsabet:{" "}
+                    Top-%25 Yapısal Stres Yakalama:{" "}
                     <strong className="text-emerald-800 dark:text-emerald-300">
                       %{valSuite.stockCrashDd45.kumoTop25HitPct.toFixed(1)}
                     </strong>
                   </div>
                   <div>
-                    {valSuite.stockCrashDd45.nBlindOos} kör hisse · d&apos;:{" "}
+                    {valSuite.stockCrashDd45.nBlindOos} anonim kör şirket · d&apos;:{" "}
                     <strong>{valSuite.stockCrashDd45.kumoDprime.toFixed(3)}</strong>
                   </div>
                 </div>
                 <div className="text-[10px] font-mono text-[#64748b] dark:text-slate-400 pt-1 border-t border-emerald-200/70 dark:border-emerald-800/40">
-                  {valSuite.stockCrashDd45.scope}
+                  Tekil ticker gizlidir · Al/sat sinyali üretmez; yalnızca sistemik çöküş eşiği stres testi
                 </div>
               </div>
 
@@ -303,7 +321,7 @@ export function EwsCalendarClient({
               <div className="rounded-lg border border-amber-200 dark:border-amber-800/60 bg-amber-50/40 dark:bg-amber-950/20 p-3.5 space-y-2">
                 <div className="flex items-center justify-between gap-2 text-[10px] font-mono">
                   <span className="font-bold text-[#1e3a5f] dark:text-sky-300">
-                    3. 2008 SÜRÜ KİLİTLENMESİ &amp; BIST
+                    3. 2008 FİYAT KEŞFİ KAYBI &amp; ANONİM BIST
                   </span>
                   <span className="px-1.5 py-0.5 rounded bg-amber-600 text-white font-bold">
                     AMPİRİK KANIT
@@ -318,19 +336,19 @@ export function EwsCalendarClient({
                     {valSuite.herdingLockIn.lehmanTStat} (p={valSuite.herdingLockIn.lehmanPVal})
                   </div>
                   <div>
-                    TR {valSuite.herdingLockIn.trBistEventStudy.nStocks} BIST VB hacim:{" "}
+                    TR {valSuite.herdingLockIn.trBistEventStudy.nStocks} anonim BIST paneli · VB hacim şoku:{" "}
                     <strong>
                       +~%{valSuite.herdingLockIn.trBistEventStudy.volBoostPct} (
                       {valSuite.herdingLockIn.trBistEventStudy.volPVal})
                     </strong>
                   </div>
                   <div>
-                    Nominal TL getiri: +{valSuite.herdingLockIn.trBistEventStudy.activeRetMoPct}% vs +
+                    Nominal akım farkı: +{valSuite.herdingLockIn.trBistEventStudy.activeRetMoPct}% vs +
                     {valSuite.herdingLockIn.trBistEventStudy.inactiveRetMoPct}%
                   </div>
                 </div>
                 <div className="text-[10px] font-mono text-[#64748b] dark:text-slate-400 pt-1 border-t border-amber-200/70 dark:border-amber-800/40">
-                  {valSuite.herdingLockIn.trBistEventStudy.caveat}
+                  Makro likidite akış göstergesi (nominal TL; tekil hisse / getiri tavsiyesi değildir)
                 </div>
               </div>
 
@@ -362,6 +380,7 @@ export function EwsCalendarClient({
                 <div className="text-[10px] font-mono text-[#64748b] dark:text-slate-400 pt-1 border-t border-rose-200/70 dark:border-rose-900/40">
                   {valSuite.shortTerm3mRejected.scope}
                 </div>
+              </div>
               </div>
             </div>
           )}
@@ -651,40 +670,50 @@ export function EwsCalendarClient({
                   </div>
                 )}
 
-                {/* 2008 Sürü Kilitlenmesi & Gölge Likidite Bandı */}
+                {/* Anonim Makro-Sistemik Hisse Sensörü Bandı (Yatırım Tavsiyesi Değildir) */}
                 {sr7?.shadowLiquidity && (
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] font-mono bg-[#f7f8fa] dark:bg-slate-950/90 border border-[#e2e8f0] dark:border-slate-800 rounded-lg p-2.5">
-                    <div>
-                      <div className="text-[10px] text-[#64748b] dark:text-slate-400">Hisse Havuzu</div>
-                      <strong className="text-[#121417] dark:text-slate-100">
-                        {sr7.shadowLiquidity.nStocks} ({sr7.shadowLiquidity.nWithPre08} pre-08)
-                      </strong>
+                  <div className="bg-[#f7f8fa] dark:bg-slate-950/90 border border-[#e2e8f0] dark:border-slate-800 rounded-lg p-2.5 space-y-2">
+                    <div className="text-[9px] font-mono uppercase tracking-wider text-[#475569] dark:text-slate-400 font-bold">
+                      ANONİM MAKRO-SİSTEMİK HİSSE SENSÖRÜ · YATIRIM TAVSİYESİ DEĞİLDİR
                     </div>
-                    <div>
-                      <div className="text-[10px] text-[#64748b] dark:text-slate-400">2008 Sürü Kilit</div>
-                      <strong
-                        className={
-                          sr7.shadowLiquidity.pctStocksHerdingUp >= 80
-                            ? "text-[#b91c1c] dark:text-amber-300"
-                            : "text-[#121417] dark:text-slate-100"
-                        }
-                      >
-                        %{sr7.shadowLiquidity.pctStocksHerdingUp.toFixed(1)} (Δr{" "}
-                        {sr7.shadowLiquidity.deltaHerding >= 0 ? "+" : ""}
-                        {sr7.shadowLiquidity.deltaHerding.toFixed(3)})
-                      </strong>
-                    </div>
-                    <div>
-                      <div className="text-[10px] text-[#64748b] dark:text-slate-400">Emilim Endeksi</div>
-                      <strong className="text-[#121417] dark:text-slate-100">
-                        {sr7.shadowLiquidity.meanAbsorptionIdx.toFixed(1)}/100
-                      </strong>
-                    </div>
-                    <div>
-                      <div className="text-[10px] text-[#64748b] dark:text-slate-400">Aşırı Kriz Akışı</div>
-                      <strong className="text-[#121417] dark:text-slate-100">
-                        %{sr7.shadowLiquidity.extCrashBleedPct.toFixed(2)}
-                      </strong>
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] font-mono">
+                      <div>
+                        <div className="text-[10px] text-[#64748b] dark:text-slate-400">Anonim Panel</div>
+                        <strong className="text-[#121417] dark:text-slate-100">
+                          {sr7.shadowLiquidity.nStocks} şirket ({sr7.shadowLiquidity.nWithPre08} pre-08)
+                        </strong>
+                      </div>
+                      <div>
+                        <div className="text-[10px] text-[#64748b] dark:text-slate-400">Fiyat Keşfi Kaybı</div>
+                        <strong
+                          className={
+                            sr7.shadowLiquidity.pctStocksHerdingUp >= 80
+                              ? "text-[#b91c1c] dark:text-amber-300"
+                              : "text-[#121417] dark:text-slate-100"
+                          }
+                        >
+                          %{sr7.shadowLiquidity.pctStocksHerdingUp.toFixed(1)} (Δr{" "}
+                          {sr7.shadowLiquidity.deltaHerding >= 0 ? "+" : ""}
+                          {sr7.shadowLiquidity.deltaHerding.toFixed(3)})
+                        </strong>
+                      </div>
+                      <div>
+                        <div className="text-[10px] text-[#64748b] dark:text-slate-400">Gölge Emilim</div>
+                        <strong className="text-[#121417] dark:text-slate-100">
+                          {sr7.shadowLiquidity.meanAbsorptionIdx.toFixed(1)}/100
+                          {typeof sr7.shadowLiquidity.pctHighAbsorption === "number"
+                            ? ` · ≥60: %${sr7.shadowLiquidity.pctHighAbsorption.toFixed(0)}`
+                            : ""}
+                        </strong>
+                      </div>
+                      <div>
+                        <div className="text-[10px] text-[#64748b] dark:text-slate-400">Yapısal Oynaklık</div>
+                        <strong className="text-[#121417] dark:text-slate-100">
+                          {typeof sr7.shadowLiquidity.medianVolAnnPct === "number"
+                            ? `%${sr7.shadowLiquidity.medianVolAnnPct.toFixed(1)} med. · Akış %${sr7.shadowLiquidity.extCrashBleedPct.toFixed(2)}`
+                            : `Akış %${sr7.shadowLiquidity.extCrashBleedPct.toFixed(2)}`}
+                        </strong>
+                      </div>
                     </div>
                   </div>
                 )}

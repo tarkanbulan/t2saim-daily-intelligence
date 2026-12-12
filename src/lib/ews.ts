@@ -76,6 +76,17 @@ export interface EwsShadowLiquidityCountry {
   extCrashBleedPct: number;
   shadowYrVolZSpread: number;
   meanAbsorptionIdx: number;
+  pctHighAbsorption?: number | null;
+  medianVolAnnPct?: number | null;
+}
+
+export interface EwsNonInvestmentPolicy {
+  enforced: boolean;
+  tickersExposed: number;
+  investmentSignalsAllowed: boolean;
+  role: string;
+  badge: string;
+  statement: string;
 }
 
 export interface EwsValidationSuite {
@@ -179,6 +190,7 @@ export interface EwsSr7HubPayload {
     calendarSha256?: string;
   };
   validationSuite?: EwsValidationSuite | null;
+  nonInvestmentPolicy?: EwsNonInvestmentPolicy | null;
   featuredDossiers: EwsSr7FeaturedDossier[];
   criticalWatchlist24h: EwsCriticalWatchItem[];
   byIso2: Record<string, EwsSr7CountryData>;
