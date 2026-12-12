@@ -11,6 +11,7 @@ import {
   Square,
   Trash2,
 } from "lucide-react";
+import { trackGaEvent } from "./GoogleAnalytics";
 
 const CATEGORIES = [
   { value: "Hata Bildirimi", en: "Error / Data Bug Report" },
@@ -298,6 +299,11 @@ export default function FeedbackFormClient() {
       const data = await res.json().catch(() => ({}));
 
       if (res.ok && data?.ok) {
+        trackGaEvent("feedback_submit", {
+          category,
+          has_audio: Boolean(audioFile),
+          has_image: Boolean(imageFile),
+        });
         setStatusMsg({
           kind: "success",
           text:

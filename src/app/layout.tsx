@@ -6,6 +6,7 @@ import { Analytics } from "@vercel/analytics/next";
 import ReaderDzvWidget from "../components/ReaderDzvWidget";
 import SiteHeader from "../components/SiteHeader";
 import MissionBanner from "../components/MissionBanner";
+import GoogleAnalytics from "../components/GoogleAnalytics";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
@@ -76,6 +77,7 @@ export default function RootLayout({
         <ReaderDzvWidget />
         <SpeedInsights />
         <Analytics />
+        <GoogleAnalytics />
       </body>
     </html>
   );

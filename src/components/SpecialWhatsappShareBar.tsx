@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Check, Link2, Maximize2 } from "lucide-react";
+import { trackGaEvent } from "./GoogleAnalytics";
 
 interface SpecialWhatsappShareBarProps {
   title: string;
@@ -86,6 +87,7 @@ export default function SpecialWhatsappShareBar({
   const handleCopy = async () => {
     try {
       await copyTextSafe(fullUrl);
+      trackGaEvent("share_click", { channel: "copy", slug, route });
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -201,6 +203,7 @@ export default function SpecialWhatsappShareBar({
 
   const handleDownloadStatusPng = () => {
     setDownloading(true);
+    trackGaEvent("share_click", { channel: "wa_png", slug, route });
     try {
       renderStatusCardAndDownload("wa-durum-9x16");
     } finally {
@@ -210,6 +213,7 @@ export default function SpecialWhatsappShareBar({
 
   const handleInstagramShare = async () => {
     setDownloading(true);
+    trackGaEvent("share_click", { channel: "instagram", slug, route });
     try {
       renderStatusCardAndDownload("instagram-story-9x16");
       await copyTextSafe(waText);
@@ -232,6 +236,7 @@ export default function SpecialWhatsappShareBar({
         href={waHref}
         target="_blank"
         rel="noopener noreferrer"
+        onClick={() => trackGaEvent("share_click", { channel: "whatsapp", slug, route })}
         title={isEn ? "Share on WhatsApp" : "WhatsApp'ta Paylaş"}
         aria-label={isEn ? "Share on WhatsApp" : "WhatsApp'ta Paylaş"}
         className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#16a34a] hover:bg-[#15803d] text-white transition-colors shadow-xs"
@@ -275,6 +280,7 @@ export default function SpecialWhatsappShareBar({
         href={liHref}
         target="_blank"
         rel="noopener noreferrer"
+        onClick={() => trackGaEvent("share_click", { channel: "linkedin", slug, route })}
         title={isEn ? "Share on LinkedIn" : "LinkedIn'de Paylaş"}
         aria-label={isEn ? "Share on LinkedIn" : "LinkedIn'de Paylaş"}
         className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#0a66c2] hover:bg-[#004182] text-white text-[11px] font-sans font-extrabold transition-colors shadow-xs"
@@ -287,6 +293,7 @@ export default function SpecialWhatsappShareBar({
         href={fbHref}
         target="_blank"
         rel="noopener noreferrer"
+        onClick={() => trackGaEvent("share_click", { channel: "facebook", slug, route })}
         title={isEn ? "Share on Facebook" : "Facebook'ta Paylaş"}
         aria-label={isEn ? "Share on Facebook" : "Facebook'ta Paylaş"}
         className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#1877f2] hover:bg-[#0d5bd9] text-white text-xs font-sans font-extrabold transition-colors shadow-xs"
@@ -355,6 +362,7 @@ export default function SpecialWhatsappShareBar({
           href={fullscreenHref}
           target="_blank"
           rel="noopener noreferrer"
+          onClick={() => trackGaEvent("share_click", { channel: "fullscreen", slug, route })}
           title={isEn ? "Open Fullscreen" : "Tam Ekran Aç"}
           aria-label={isEn ? "Open Fullscreen" : "Tam Ekran Aç"}
           className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#0b1628] hover:bg-[#1e3a5f] text-white transition-colors shadow-xs"

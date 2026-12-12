@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { Bot, X, Send, ShieldCheck } from "lucide-react";
+import { trackGaEvent } from "./GoogleAnalytics";
 
 interface SourceRef {
   title: string;
@@ -108,6 +109,7 @@ export default function ReaderDzvWidget() {
     const currentLang: "tr" | "en" = detectEn() ? "en" : lang;
     if (currentLang !== lang) setLang(currentLang);
     const activeCopy = UI_COPY[currentLang];
+    trackGaEvent("dzv_ask", { question_len: q.length, lang: currentLang });
 
     setMessages((prev) => [...prev, { role: "user", text: q }]);
     if (!questionText) setInput("");
@@ -157,7 +159,10 @@ export default function ReaderDzvWidget() {
         {!open ? (
           <button
             type="button"
-            onClick={() => setOpen(true)}
+            onClick={() => {
+              setOpen(true);
+              trackGaEvent("dzv_open", { source: "fab" });
+            }}
             title={copy.openLabel}
             aria-label={copy.openLabel}
             className="relative flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#0b1628] hover:bg-[#1e3a5f] text-white shadow-xl border-2 border-amber-400/70 opacity-90 hover:opacity-100 transition-all active:scale-95 cursor-pointer"
