@@ -70,6 +70,7 @@ export function EwsCalendarClient({
   const [query, setQuery] = useState("");
   const [expanded, setExpanded] = useState<string | null>("TUR");
   const [showCrit24h, setShowCrit24h] = useState<boolean>(true);
+  const [showValidation, setShowValidation] = useState<boolean>(true);
 
   const counts = useMemo(() => {
     const byIso = sr7Hub?.byIso2 ?? {};
@@ -113,6 +114,7 @@ export function EwsCalendarClient({
   }, [countries, filter, query, sr7Hub]);
 
   const seal = sr7Hub?.latestSeal;
+  const valSuite = sr7Hub?.validationSuite ?? null;
   const featuredDossiers = sr7Hub?.featuredDossiers ?? [];
   const critical24h = sr7Hub?.criticalWatchlist24h ?? [];
 
@@ -209,6 +211,162 @@ export function EwsCalendarClient({
           </div>
         </div>
       </section>
+
+      {/* 2B. Bilimsel Doğrulama Karnesi & Model Sınırları (Veritas Per Se) */}
+      {valSuite && (
+        <section className="bg-white dark:bg-slate-900 border border-[#e2dfd7] dark:border-slate-800 rounded-xl p-5 shadow-sm space-y-4">
+          <button
+            type="button"
+            onClick={() => setShowValidation((v) => !v)}
+            className="w-full flex items-center justify-between gap-2 text-left"
+          >
+            <div className="flex flex-wrap items-center gap-2">
+              <Activity className="w-4 h-4 text-[#1e3a5f] dark:text-sky-400 shrink-0" />
+              <span className="font-serif-editorial text-base sm:text-lg font-bold text-[#121417] dark:text-white">
+                Bilimsel Doğrulama Karnesi &amp; Model Sınırları (Veritas Per Se)
+              </span>
+              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-100 dark:bg-sky-900/50 text-[#1e3a5f] dark:text-sky-200 font-bold">
+                KÖR OOS · {valSuite.verifiedDate}
+              </span>
+            </div>
+            <ChevronDown
+              className={`w-4 h-4 text-[#64748b] transition-transform shrink-0 ${
+                showValidation ? "rotate-180" : ""
+              }`}
+            />
+          </button>
+
+          {showValidation && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
+              {/* Kart 1 */}
+              <div className="rounded-lg border border-emerald-200 dark:border-emerald-800/60 bg-emerald-50/40 dark:bg-emerald-950/20 p-3.5 space-y-2">
+                <div className="flex items-center justify-between gap-2 text-[10px] font-mono">
+                  <span className="font-bold text-[#1e3a5f] dark:text-sky-300">
+                    1. 23 ÜLKE 1Y MAKRO KRİZ
+                  </span>
+                  <span className="px-1.5 py-0.5 rounded bg-emerald-700 text-white font-bold">
+                    {valSuite.macroMoa3.verdict}
+                  </span>
+                </div>
+                <div className="font-mono text-lg font-bold text-[#121417] dark:text-white">
+                  ROC-AUC {valSuite.macroMoa3.rocAuc.toFixed(4)}
+                </div>
+                <div className="text-[11px] font-mono text-[#374151] dark:text-slate-300 space-y-0.5">
+                  <div>Motor: ULTIMATE_MoA3 (E1+E2+E3)</div>
+                  <div>
+                    FDM-01 d&apos;: <strong>{valSuite.macroMoa3.fdm01Dprime.toFixed(3)}</strong> · Rank BSS:{" "}
+                    <strong>+{valSuite.macroMoa3.rankBssVsClim.toFixed(4)}</strong>
+                  </div>
+                  <div>
+                    E1 Top-%25 İsabet: <strong>%{valSuite.macroMoa3.e1Top25HitPct.toFixed(1)}</strong>
+                  </div>
+                </div>
+                <div className="text-[10px] font-mono text-[#64748b] dark:text-slate-400 pt-1 border-t border-emerald-200/70 dark:border-emerald-800/40">
+                  {valSuite.macroMoa3.scope}
+                </div>
+              </div>
+
+              {/* Kart 2 */}
+              <div className="rounded-lg border border-emerald-200 dark:border-emerald-800/60 bg-emerald-50/40 dark:bg-emerald-950/20 p-3.5 space-y-2">
+                <div className="flex items-center justify-between gap-2 text-[10px] font-mono">
+                  <span className="font-bold text-[#1e3a5f] dark:text-sky-300">
+                    2. {valSuite.herdingLockIn.totalStocks.toLocaleString("tr-TR")} HİSSE ÇÖKÜŞ (≤ -%45)
+                  </span>
+                  <span className="px-1.5 py-0.5 rounded bg-emerald-700 text-white font-bold">
+                    {valSuite.stockCrashDd45.verdict}
+                  </span>
+                </div>
+                <div className="font-mono text-lg font-bold text-[#121417] dark:text-white">
+                  ROC-AUC {valSuite.stockCrashDd45.kumoRocAuc.toFixed(4)}
+                </div>
+                <div className="text-[11px] font-mono text-[#374151] dark:text-slate-300 space-y-0.5">
+                  <div>
+                    NVIDIA kumo-tabular (Lojistik {valSuite.stockCrashDd45.linearRocAuc.toFixed(4)})
+                  </div>
+                  <div>
+                    Top-%25 İsabet:{" "}
+                    <strong className="text-emerald-800 dark:text-emerald-300">
+                      %{valSuite.stockCrashDd45.kumoTop25HitPct.toFixed(1)}
+                    </strong>
+                  </div>
+                  <div>
+                    {valSuite.stockCrashDd45.nBlindOos} kör hisse · d&apos;:{" "}
+                    <strong>{valSuite.stockCrashDd45.kumoDprime.toFixed(3)}</strong>
+                  </div>
+                </div>
+                <div className="text-[10px] font-mono text-[#64748b] dark:text-slate-400 pt-1 border-t border-emerald-200/70 dark:border-emerald-800/40">
+                  {valSuite.stockCrashDd45.scope}
+                </div>
+              </div>
+
+              {/* Kart 3 */}
+              <div className="rounded-lg border border-amber-200 dark:border-amber-800/60 bg-amber-50/40 dark:bg-amber-950/20 p-3.5 space-y-2">
+                <div className="flex items-center justify-between gap-2 text-[10px] font-mono">
+                  <span className="font-bold text-[#1e3a5f] dark:text-sky-300">
+                    3. 2008 SÜRÜ KİLİTLENMESİ &amp; BIST
+                  </span>
+                  <span className="px-1.5 py-0.5 rounded bg-amber-600 text-white font-bold">
+                    AMPİRİK KANIT
+                  </span>
+                </div>
+                <div className="font-mono text-lg font-bold text-[#121417] dark:text-white">
+                  %{valSuite.herdingLockIn.pctHerdingUp.toFixed(1)} Kilitlenme
+                </div>
+                <div className="text-[11px] font-mono text-[#374151] dark:text-slate-300 space-y-0.5">
+                  <div>
+                    {valSuite.herdingLockIn.totalWithPre08}/{valSuite.herdingLockIn.totalStocks} hisse · t=+
+                    {valSuite.herdingLockIn.lehmanTStat} (p={valSuite.herdingLockIn.lehmanPVal})
+                  </div>
+                  <div>
+                    TR {valSuite.herdingLockIn.trBistEventStudy.nStocks} BIST VB hacim:{" "}
+                    <strong>
+                      +~%{valSuite.herdingLockIn.trBistEventStudy.volBoostPct} (
+                      {valSuite.herdingLockIn.trBistEventStudy.volPVal})
+                    </strong>
+                  </div>
+                  <div>
+                    Nominal TL getiri: +{valSuite.herdingLockIn.trBistEventStudy.activeRetMoPct}% vs +
+                    {valSuite.herdingLockIn.trBistEventStudy.inactiveRetMoPct}%
+                  </div>
+                </div>
+                <div className="text-[10px] font-mono text-[#64748b] dark:text-slate-400 pt-1 border-t border-amber-200/70 dark:border-amber-800/40">
+                  {valSuite.herdingLockIn.trBistEventStudy.caveat}
+                </div>
+              </div>
+
+              {/* Kart 4 */}
+              <div className="rounded-lg border border-rose-200 dark:border-rose-900/60 bg-rose-50/40 dark:bg-rose-950/20 p-3.5 space-y-2">
+                <div className="flex items-center justify-between gap-2 text-[10px] font-mono">
+                  <span className="font-bold text-[#8b1e3f] dark:text-rose-300">
+                    4. 3-AYLIK -%10 ZAMANLAMA
+                  </span>
+                  <span className="px-1.5 py-0.5 rounded bg-rose-700 text-white font-bold">
+                    {valSuite.shortTerm3mRejected.verdict}
+                  </span>
+                </div>
+                <div className="font-mono text-lg font-bold text-[#8b1e3f] dark:text-rose-300">
+                  AUC {valSuite.shortTerm3mRejected.linearRocAuc.toFixed(4)} /{" "}
+                  {valSuite.shortTerm3mRejected.kumoRocAuc.toFixed(4)}
+                </div>
+                <div className="text-[11px] font-mono text-[#374151] dark:text-slate-300 space-y-0.5">
+                  <div>
+                    {valSuite.shortTerm3mRejected.nBlindQuarters} kör çeyrek · BSS:{" "}
+                    {valSuite.shortTerm3mRejected.linearBss.toFixed(3)} /{" "}
+                    {valSuite.shortTerm3mRejected.kumoBss.toFixed(3)}
+                  </div>
+                  <div>
+                    Net sınır: 3 aylık gürültü zamanlayıcısı değildir; 1Y makro + çok-yıllık yapısal
+                    kırılganlık radarıdır.
+                  </div>
+                </div>
+                <div className="text-[10px] font-mono text-[#64748b] dark:text-slate-400 pt-1 border-t border-rose-200/70 dark:border-rose-900/40">
+                  {valSuite.shortTerm3mRejected.scope}
+                </div>
+              </div>
+            </div>
+          )}
+        </section>
+      )}
 
       {/* 3. Yayındaki T2SAIM-SR7 v2 Derin Otopsiler & Küresel Bulaşma Vitrini */}
       {featuredDossiers.length > 0 && (
@@ -493,6 +651,44 @@ export function EwsCalendarClient({
                   </div>
                 )}
 
+                {/* 2008 Sürü Kilitlenmesi & Gölge Likidite Bandı */}
+                {sr7?.shadowLiquidity && (
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] font-mono bg-[#f7f8fa] dark:bg-slate-950/90 border border-[#e2e8f0] dark:border-slate-800 rounded-lg p-2.5">
+                    <div>
+                      <div className="text-[10px] text-[#64748b] dark:text-slate-400">Hisse Havuzu</div>
+                      <strong className="text-[#121417] dark:text-slate-100">
+                        {sr7.shadowLiquidity.nStocks} ({sr7.shadowLiquidity.nWithPre08} pre-08)
+                      </strong>
+                    </div>
+                    <div>
+                      <div className="text-[10px] text-[#64748b] dark:text-slate-400">2008 Sürü Kilit</div>
+                      <strong
+                        className={
+                          sr7.shadowLiquidity.pctStocksHerdingUp >= 80
+                            ? "text-[#b91c1c] dark:text-amber-300"
+                            : "text-[#121417] dark:text-slate-100"
+                        }
+                      >
+                        %{sr7.shadowLiquidity.pctStocksHerdingUp.toFixed(1)} (Δr{" "}
+                        {sr7.shadowLiquidity.deltaHerding >= 0 ? "+" : ""}
+                        {sr7.shadowLiquidity.deltaHerding.toFixed(3)})
+                      </strong>
+                    </div>
+                    <div>
+                      <div className="text-[10px] text-[#64748b] dark:text-slate-400">Emilim Endeksi</div>
+                      <strong className="text-[#121417] dark:text-slate-100">
+                        {sr7.shadowLiquidity.meanAbsorptionIdx.toFixed(1)}/100
+                      </strong>
+                    </div>
+                    <div>
+                      <div className="text-[10px] text-[#64748b] dark:text-slate-400">Aşırı Kriz Akışı</div>
+                      <strong className="text-[#121417] dark:text-slate-100">
+                        %{sr7.shadowLiquidity.extCrashBleedPct.toFixed(2)}
+                      </strong>
+                    </div>
+                  </div>
+                )}
+
                 {/* Güncel CRON-ULKE Kırılma Özeti */}
                 {sr7?.latestCronHighlight && (
                   <div className="text-xs text-[#374151] dark:text-slate-300 bg-sky-50/50 dark:bg-sky-950/30 border border-sky-200/70 dark:border-sky-900/60 rounded-lg p-2.5">
@@ -515,7 +711,7 @@ export function EwsCalendarClient({
                           <span className="font-bold text-[#1e3a5f] dark:text-sky-300">
                             {dos.type === "sr7_v2"
                               ? "T2SAIM-SR7 v2 DERİN OTOPSİ (N=50.000)"
-                              : "YAYINDAKİ ÖZEL ADli DOSYA"}
+                              : "YAYINDAKİ ÖZEL ADLİ DOSYA"}
                           </span>
                           {dos.achScenarios && (
                             <span className="text-[#8b1e3f] dark:text-amber-300 font-bold">

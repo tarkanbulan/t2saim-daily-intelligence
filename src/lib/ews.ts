@@ -66,6 +66,76 @@ export interface EwsCriticalWatchItem {
   queueStatus: string;
 }
 
+export interface EwsShadowLiquidityCountry {
+  nStocks: number;
+  nWithPre08: number;
+  herdingPre08: number;
+  herdingPost08: number;
+  deltaHerding: number;
+  pctStocksHerdingUp: number;
+  extCrashBleedPct: number;
+  shadowYrVolZSpread: number;
+  meanAbsorptionIdx: number;
+}
+
+export interface EwsValidationSuite {
+  verifiedDate: string;
+  macroMoa3: {
+    rocAuc: number;
+    prAuc: number;
+    bssVsClim: number;
+    fdm01Dprime: number;
+    rankBssVsClim: number;
+    e1Top25HitPct: number;
+    scope: string;
+    verdict: string;
+  };
+  stockCrashDd45: {
+    nTotal: number;
+    nBlindOos: number;
+    scope: string;
+    kumoRocAuc: number;
+    kumoPrAuc: number;
+    kumoBss: number;
+    kumoTop25HitPct: number;
+    kumoDprime: number;
+    linearRocAuc: number;
+    linearTop25HitPct: number;
+    verdict: string;
+  };
+  shortTerm3mRejected: {
+    nBlindQuarters: number;
+    scope: string;
+    linearRocAuc: number;
+    kumoRocAuc: number;
+    linearBss: number;
+    kumoBss: number;
+    linearTop25HitPct: number;
+    kumoTop25HitPct: number;
+    verdict: string;
+  };
+  herdingLockIn: {
+    totalStocks: number;
+    totalWithPre08: number;
+    pctHerdingUp: number;
+    meanDeltaHerding: number;
+    topCountries: string[];
+    lehmanTStat: number;
+    lehmanPVal: string;
+    trBistEventStudy: {
+      nStocks: number;
+      activeMonths: number;
+      inactiveMonths: number;
+      activeRetMoPct: number;
+      inactiveRetMoPct: number;
+      retPVal: number;
+      volBoostPct: number;
+      volPVal: string;
+      caveat: string;
+    };
+  };
+}
+
 export interface EwsSr7CountryData {
   iso2: string;
   country: string;
@@ -92,6 +162,7 @@ export interface EwsSr7CountryData {
     reservoirHPct: number | null;
     siphonRegime: number | null;
   } | null;
+  shadowLiquidity?: EwsShadowLiquidityCountry | null;
   dossiers: EwsSr7DossierCard[];
 }
 
@@ -107,6 +178,7 @@ export interface EwsSr7HubPayload {
     granted?: boolean;
     calendarSha256?: string;
   };
+  validationSuite?: EwsValidationSuite | null;
   featuredDossiers: EwsSr7FeaturedDossier[];
   criticalWatchlist24h: EwsCriticalWatchItem[];
   byIso2: Record<string, EwsSr7CountryData>;

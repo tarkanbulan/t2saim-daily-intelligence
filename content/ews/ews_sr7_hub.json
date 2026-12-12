@@ -1,5 +1,5 @@
 {
-  "generatedUtc": "2026-12-12T21:39:13.030382+00:00",
+  "generatedUtc": "2026-12-12T22:11:21.936337+00:00",
   "cronFts5Total": 226,
   "latestSeal": {
     "date_utc": "2026-12-12T06:34:25Z",
@@ -12,6 +12,69 @@
     "raw_stress_hits": 81,
     "quarantined_cross_country": 21,
     "calendarSha256": "61a76ce48eb1d78d39d6fc660f8543f04acf8daaabe3105cec7f0281333a9580"
+  },
+  "validationSuite": {
+    "verifiedDate": "2026-12-13",
+    "macroMoa3": {
+      "rocAuc": 0.7486,
+      "prAuc": 0.7416,
+      "bssVsClim": 0.1443,
+      "fdm01Dprime": 1.012,
+      "rankBssVsClim": 0.2529,
+      "e1Top25HitPct": 75.6,
+      "scope": "2006–17 → 2018–24 (n=161 kör OOS)",
+      "verdict": "ÇALIŞIYOR"
+    },
+    "stockCrashDd45": {
+      "nTotal": 1385,
+      "nBlindOos": 558,
+      "scope": "2010–19 → 2020–26 (≤ -%45 çöküş)",
+      "kumoRocAuc": 0.7519,
+      "kumoPrAuc": 0.8789,
+      "kumoBss": 0.151,
+      "kumoTop25HitPct": 92.9,
+      "kumoDprime": 0.934,
+      "linearRocAuc": 0.6971,
+      "linearTop25HitPct": 87.9,
+      "verdict": "ÇALIŞIYOR"
+    },
+    "shortTerm3mRejected": {
+      "nBlindQuarters": 782,
+      "scope": "2008–17 → 2018–26 (3 ay -%10)",
+      "linearRocAuc": 0.4609,
+      "kumoRocAuc": 0.3538,
+      "linearBss": -0.0667,
+      "kumoBss": -0.4337,
+      "linearTop25HitPct": 6.1,
+      "kumoTop25HitPct": 3.6,
+      "verdict": "REDDEDİLDİ"
+    },
+    "herdingLockIn": {
+      "totalStocks": 1509,
+      "totalWithPre08": 1157,
+      "pctHerdingUp": 80.6,
+      "meanDeltaHerding": 0.094,
+      "topCountries": [
+        "CH %96.7",
+        "US %95.4",
+        "CA %92.0",
+        "AU %91.4",
+        "IT %89.7"
+      ],
+      "lehmanTStat": 28.33,
+      "lehmanPVal": "1.52e-134",
+      "trBistEventStudy": {
+        "nStocks": 87,
+        "activeMonths": 85,
+        "inactiveMonths": 165,
+        "activeRetMoPct": 3.29,
+        "inactiveRetMoPct": 0.49,
+        "retPVal": 0.0167,
+        "volBoostPct": 69,
+        "volPVal": "< 0.0001",
+        "caveat": "Nominal TL bazlı; enflasyon/USD kontrolü ayrı yapılır"
+      }
+    }
   },
   "featuredDossiers": [
     {
@@ -194,6 +257,17 @@
         "reservoirHPct": 5.0,
         "siphonRegime": 2
       },
+      "shadowLiquidity": {
+        "nStocks": 40,
+        "nWithPre08": 35,
+        "herdingPre08": 0.4334,
+        "herdingPost08": 0.5228,
+        "deltaHerding": 0.0982,
+        "pctStocksHerdingUp": 91.4,
+        "extCrashBleedPct": 1.05,
+        "shadowYrVolZSpread": -0.035,
+        "meanAbsorptionIdx": 43.61
+      },
       "dossiers": []
     },
     "BR": {
@@ -223,6 +297,17 @@
         "m2PctGdp": 118.58,
         "reservoirHPct": 26.24,
         "siphonRegime": 1
+      },
+      "shadowLiquidity": {
+        "nStocks": 41,
+        "nWithPre08": 31,
+        "herdingPre08": 0.6075,
+        "herdingPost08": 0.6439,
+        "deltaHerding": 0.0693,
+        "pctStocksHerdingUp": 80.6,
+        "extCrashBleedPct": 2.7,
+        "shadowYrVolZSpread": 0.003,
+        "meanAbsorptionIdx": 54.09
       },
       "dossiers": []
     },
@@ -255,6 +340,17 @@
         "m2PctGdp": null,
         "reservoirHPct": 13.83,
         "siphonRegime": 1
+      },
+      "shadowLiquidity": {
+        "nStocks": 59,
+        "nWithPre08": 50,
+        "herdingPre08": 0.3879,
+        "herdingPost08": 0.5301,
+        "deltaHerding": 0.1503,
+        "pctStocksHerdingUp": 92.0,
+        "extCrashBleedPct": 2.06,
+        "shadowYrVolZSpread": 0.055,
+        "meanAbsorptionIdx": 50.97
       },
       "dossiers": [
         {
@@ -301,6 +397,17 @@
         "reservoirHPct": 28.6,
         "siphonRegime": 1
       },
+      "shadowLiquidity": {
+        "nStocks": 34,
+        "nWithPre08": 30,
+        "herdingPre08": 0.5185,
+        "herdingPost08": 0.6135,
+        "deltaHerding": 0.1103,
+        "pctStocksHerdingUp": 96.7,
+        "extCrashBleedPct": 2.45,
+        "shadowYrVolZSpread": 0.181,
+        "meanAbsorptionIdx": 55.24
+      },
       "dossiers": []
     },
     "CL": {
@@ -330,6 +437,17 @@
         "m2PctGdp": 69.41,
         "reservoirHPct": 5.0,
         "siphonRegime": 2
+      },
+      "shadowLiquidity": {
+        "nStocks": 31,
+        "nWithPre08": 26,
+        "herdingPre08": 0.5207,
+        "herdingPost08": 0.5885,
+        "deltaHerding": 0.0704,
+        "pctStocksHerdingUp": 84.6,
+        "extCrashBleedPct": 1.7,
+        "shadowYrVolZSpread": -0.267,
+        "meanAbsorptionIdx": 46.49
       },
       "dossiers": []
     },
@@ -362,6 +480,17 @@
         "reservoirHPct": 21.88,
         "siphonRegime": 1
       },
+      "shadowLiquidity": {
+        "nStocks": 69,
+        "nWithPre08": 53,
+        "herdingPre08": 0.4866,
+        "herdingPost08": 0.5901,
+        "deltaHerding": 0.1184,
+        "pctStocksHerdingUp": 84.9,
+        "extCrashBleedPct": 2.88,
+        "shadowYrVolZSpread": 0.159,
+        "meanAbsorptionIdx": 54.1
+      },
       "dossiers": []
     },
     "EG": {
@@ -392,6 +521,17 @@
         "m2PctGdp": 77.35,
         "reservoirHPct": 9.7,
         "siphonRegime": 1
+      },
+      "shadowLiquidity": {
+        "nStocks": 25,
+        "nWithPre08": 18,
+        "herdingPre08": 0.5373,
+        "herdingPost08": 0.5709,
+        "deltaHerding": 0.0918,
+        "pctStocksHerdingUp": 77.8,
+        "extCrashBleedPct": 0.67,
+        "shadowYrVolZSpread": -0.115,
+        "meanAbsorptionIdx": 41.45
       },
       "dossiers": [
         {
@@ -438,6 +578,17 @@
         "reservoirHPct": 17.31,
         "siphonRegime": 1
       },
+      "shadowLiquidity": {
+        "nStocks": 33,
+        "nWithPre08": 25,
+        "herdingPre08": 0.5548,
+        "herdingPost08": 0.604,
+        "deltaHerding": 0.0652,
+        "pctStocksHerdingUp": 76.0,
+        "extCrashBleedPct": 2.58,
+        "shadowYrVolZSpread": -0.009,
+        "meanAbsorptionIdx": 49.41
+      },
       "dossiers": []
     },
     "FR": {
@@ -467,6 +618,17 @@
         "m2PctGdp": null,
         "reservoirHPct": 7.18,
         "siphonRegime": 1
+      },
+      "shadowLiquidity": {
+        "nStocks": 45,
+        "nWithPre08": 40,
+        "herdingPre08": 0.5701,
+        "herdingPost08": 0.6305,
+        "deltaHerding": 0.0818,
+        "pctStocksHerdingUp": 70.0,
+        "extCrashBleedPct": 2.93,
+        "shadowYrVolZSpread": 0.257,
+        "meanAbsorptionIdx": 53.15
       },
       "dossiers": []
     },
@@ -499,6 +661,17 @@
         "reservoirHPct": 13.31,
         "siphonRegime": 1
       },
+      "shadowLiquidity": {
+        "nStocks": 90,
+        "nWithPre08": 48,
+        "herdingPre08": 0.5248,
+        "herdingPost08": 0.5546,
+        "deltaHerding": 0.0592,
+        "pctStocksHerdingUp": 75.0,
+        "extCrashBleedPct": 2.43,
+        "shadowYrVolZSpread": 0.195,
+        "meanAbsorptionIdx": 44.33
+      },
       "dossiers": []
     },
     "GR": {
@@ -528,6 +701,17 @@
         "m2PctGdp": null,
         "reservoirHPct": 89.01,
         "siphonRegime": 1
+      },
+      "shadowLiquidity": {
+        "nStocks": 37,
+        "nWithPre08": 28,
+        "herdingPre08": 0.6286,
+        "herdingPost08": 0.6504,
+        "deltaHerding": 0.0163,
+        "pctStocksHerdingUp": 67.9,
+        "extCrashBleedPct": 2.5,
+        "shadowYrVolZSpread": -0.128,
+        "meanAbsorptionIdx": 50.4
       },
       "dossiers": []
     },
@@ -559,6 +743,17 @@
         "reservoirHPct": 5.12,
         "siphonRegime": 1
       },
+      "shadowLiquidity": {
+        "nStocks": 45,
+        "nWithPre08": 38,
+        "herdingPre08": 0.5411,
+        "herdingPost08": 0.5458,
+        "deltaHerding": -0.0026,
+        "pctStocksHerdingUp": 39.5,
+        "extCrashBleedPct": 1.72,
+        "shadowYrVolZSpread": -0.149,
+        "meanAbsorptionIdx": 38.48
+      },
       "dossiers": []
     },
     "IT": {
@@ -588,6 +783,17 @@
         "m2PctGdp": null,
         "reservoirHPct": 25.99,
         "siphonRegime": 1
+      },
+      "shadowLiquidity": {
+        "nStocks": 39,
+        "nWithPre08": 29,
+        "herdingPre08": 0.504,
+        "herdingPost08": 0.6257,
+        "deltaHerding": 0.1353,
+        "pctStocksHerdingUp": 89.7,
+        "extCrashBleedPct": 2.81,
+        "shadowYrVolZSpread": -0.0,
+        "meanAbsorptionIdx": 56.09
       },
       "dossiers": []
     },
@@ -619,6 +825,17 @@
         "m2PctGdp": 246.78,
         "reservoirHPct": 9.45,
         "siphonRegime": 1
+      },
+      "shadowLiquidity": {
+        "nStocks": 75,
+        "nWithPre08": 71,
+        "herdingPre08": 0.5569,
+        "herdingPost08": 0.6487,
+        "deltaHerding": 0.0948,
+        "pctStocksHerdingUp": 87.3,
+        "extCrashBleedPct": 1.27,
+        "shadowYrVolZSpread": 0.201,
+        "meanAbsorptionIdx": 50.26
       },
       "dossiers": [
         {
@@ -665,6 +882,17 @@
         "m2PctGdp": null,
         "reservoirHPct": 8.07,
         "siphonRegime": 1
+      },
+      "shadowLiquidity": {
+        "nStocks": 50,
+        "nWithPre08": 40,
+        "herdingPre08": 0.5128,
+        "herdingPost08": 0.5154,
+        "deltaHerding": 0.0078,
+        "pctStocksHerdingUp": 55.0,
+        "extCrashBleedPct": 1.52,
+        "shadowYrVolZSpread": 0.498,
+        "meanAbsorptionIdx": 40.05
       },
       "dossiers": [
         {
@@ -725,6 +953,17 @@
         "reservoirHPct": 7.67,
         "siphonRegime": 1
       },
+      "shadowLiquidity": {
+        "nStocks": 40,
+        "nWithPre08": 34,
+        "herdingPre08": 0.4675,
+        "herdingPost08": 0.5342,
+        "deltaHerding": 0.0784,
+        "pctStocksHerdingUp": 70.6,
+        "extCrashBleedPct": 2.02,
+        "shadowYrVolZSpread": 0.041,
+        "meanAbsorptionIdx": 46.08
+      },
       "dossiers": [
         {
           "slug": "kuresel-narko-likidite-ve-nekro-aklama-dosyasi",
@@ -766,6 +1005,17 @@
         "reservoirHPct": 5.0,
         "siphonRegime": 1
       },
+      "shadowLiquidity": {
+        "nStocks": 25,
+        "nWithPre08": 20,
+        "herdingPre08": 0.5087,
+        "herdingPost08": 0.4757,
+        "deltaHerding": -0.0224,
+        "pctStocksHerdingUp": 45.0,
+        "extCrashBleedPct": 0.56,
+        "shadowYrVolZSpread": -0.109,
+        "meanAbsorptionIdx": 34.26
+      },
       "dossiers": []
     },
     "NL": {
@@ -795,6 +1045,17 @@
         "m2PctGdp": null,
         "reservoirHPct": 5.0,
         "siphonRegime": 2
+      },
+      "shadowLiquidity": {
+        "nStocks": 38,
+        "nWithPre08": 21,
+        "herdingPre08": 0.5261,
+        "herdingPost08": 0.5466,
+        "deltaHerding": 0.0779,
+        "pctStocksHerdingUp": 71.4,
+        "extCrashBleedPct": 2.76,
+        "shadowYrVolZSpread": -0.288,
+        "meanAbsorptionIdx": 44.87
       },
       "dossiers": [
         {
@@ -841,6 +1102,17 @@
         "reservoirHPct": 21.18,
         "siphonRegime": 1
       },
+      "shadowLiquidity": {
+        "nStocks": 22,
+        "nWithPre08": 15,
+        "herdingPre08": 0.4737,
+        "herdingPost08": 0.5421,
+        "deltaHerding": 0.088,
+        "pctStocksHerdingUp": 86.7,
+        "extCrashBleedPct": 2.42,
+        "shadowYrVolZSpread": 0.117,
+        "meanAbsorptionIdx": 46.5
+      },
       "dossiers": [
         {
           "slug": "kuresel-ai-veri-merkezi-kredi-catlagi-ve-asya-cip-aktarimi",
@@ -886,6 +1158,17 @@
         "reservoirHPct": 5.0,
         "siphonRegime": 2
       },
+      "shadowLiquidity": {
+        "nStocks": 53,
+        "nWithPre08": 25,
+        "herdingPre08": 0.5099,
+        "herdingPost08": 0.4461,
+        "deltaHerding": -0.0298,
+        "pctStocksHerdingUp": 44.0,
+        "extCrashBleedPct": 1.82,
+        "shadowYrVolZSpread": 0.054,
+        "meanAbsorptionIdx": 35.23
+      },
       "dossiers": []
     },
     "SG": {
@@ -916,6 +1199,17 @@
         "m2PctGdp": null,
         "reservoirHPct": 8.92,
         "siphonRegime": 1
+      },
+      "shadowLiquidity": {
+        "nStocks": 28,
+        "nWithPre08": 25,
+        "herdingPre08": 0.5314,
+        "herdingPost08": 0.5657,
+        "deltaHerding": 0.0338,
+        "pctStocksHerdingUp": 80.0,
+        "extCrashBleedPct": 1.08,
+        "shadowYrVolZSpread": -0.182,
+        "meanAbsorptionIdx": 44.92
       },
       "dossiers": [
         {
@@ -962,6 +1256,17 @@
         "reservoirHPct": 8.76,
         "siphonRegime": 2
       },
+      "shadowLiquidity": {
+        "nStocks": 87,
+        "nWithPre08": 42,
+        "herdingPre08": 0.6923,
+        "herdingPost08": 0.553,
+        "deltaHerding": -0.0915,
+        "pctStocksHerdingUp": 14.3,
+        "extCrashBleedPct": 1.17,
+        "shadowYrVolZSpread": -0.298,
+        "meanAbsorptionIdx": 37.07
+      },
       "dossiers": [
         {
           "slug": "turkiye-varlik-barisi-sayistay-ve-mfri-23c-otopsisi",
@@ -1002,6 +1307,17 @@
         "m2PctGdp": 99.72,
         "reservoirHPct": 5.0,
         "siphonRegime": 2
+      },
+      "shadowLiquidity": {
+        "nStocks": 503,
+        "nWithPre08": 413,
+        "herdingPre08": 0.4651,
+        "herdingPost08": 0.5978,
+        "deltaHerding": 0.1503,
+        "pctStocksHerdingUp": 95.4,
+        "extCrashBleedPct": 2.91,
+        "shadowYrVolZSpread": 0.198,
+        "meanAbsorptionIdx": 57.85
       },
       "dossiers": [
         {
