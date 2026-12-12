@@ -4,6 +4,8 @@ import {
   getTodayIstanbulIso,
   getUpcomingSpecialTopics,
 } from "@/lib/specials";
+import { buildOgImageUrl } from "@/lib/og";
+import SpecialWhatsappShareBar from "@/components/SpecialWhatsappShareBar";
 import { ArrowRight, Calendar, Clock, FileSearch } from "lucide-react";
 
 export const dynamic = "force-dynamic";
@@ -36,30 +38,61 @@ export default function OzelKonularPage() {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {published.map((item) => (
-            <Link
+            <article
               key={item.slug}
-              href={item.route}
-              className="group bg-white border border-[#e2dfd7] rounded-xl p-5 hover:border-[#1e3a5f] transition-colors flex flex-col justify-between shadow-sm"
+              className="group bg-white border border-[#e2dfd7] rounded-xl overflow-hidden hover:border-[#1e3a5f] transition-colors flex flex-col justify-between shadow-sm"
             >
               <div>
-                <div className="inline-flex items-center gap-1.5 text-xs font-mono text-[#8b1e3f] font-semibold mb-2">
-                  <Calendar className="w-3.5 h-3.5" />
-                  <span>{item.publishDate}</span>
+                <Link href={item.route} className="block overflow-hidden border-b border-[#efede7]">
+                  <img
+                    src={buildOgImageUrl({
+                      title: item.title,
+                      summary: item.summary,
+                      date: item.publishDate,
+                      category: "ÖZEL DOSYA",
+                    })}
+                    alt={item.title}
+                    className="w-full aspect-[1200/630] object-cover group-hover:scale-[1.01] transition-transform"
+                    loading="lazy"
+                  />
+                </Link>
+                <div className="p-5 pb-2 space-y-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="inline-flex items-center gap-1.5 text-xs font-mono text-[#8b1e3f] font-semibold">
+                      <Calendar className="w-3.5 h-3.5" />
+                      <span>{item.publishDate}</span>
+                    </div>
+                    <SpecialWhatsappShareBar
+                      title={item.title}
+                      summary={item.summary}
+                      publishDate={item.publishDate}
+                      route={item.route}
+                      slug={item.slug}
+                      fullscreenHref={item.file}
+                    />
+                  </div>
+                  <Link href={item.route} className="block">
+                    <h3 className="font-serif-editorial text-lg font-bold text-[#121417] group-hover:text-[#1e3a5f] transition-colors">
+                      {item.title}
+                    </h3>
+                  </Link>
+                  <p className="text-xs sm:text-sm text-[#4a5568] leading-relaxed">
+                    {item.summary}
+                  </p>
                 </div>
-                <h3 className="font-serif-editorial text-lg font-bold text-[#121417] group-hover:text-[#1e3a5f] transition-colors mb-2">
-                  {item.title}
-                </h3>
-                <p className="text-xs sm:text-sm text-[#4a5568] leading-relaxed">
-                  {item.summary}
-                </p>
               </div>
-              <div className="mt-4 pt-3 border-t border-[#efede7] flex items-center justify-between text-xs font-semibold text-[#1e3a5f]">
-                <span>Dosyayı Aç</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              <div className="mx-5 mb-5 mt-3 pt-3 border-t border-[#efede7] flex items-center justify-between text-xs font-semibold text-[#1e3a5f]">
+                <Link
+                  href={item.route}
+                  className="inline-flex items-center gap-1.5 hover:text-[#8b1e3f] transition-colors"
+                >
+                  <span>Dosyayı Aç</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </Link>
               </div>
-            </Link>
+            </article>
           ))}
         </div>
       </section>

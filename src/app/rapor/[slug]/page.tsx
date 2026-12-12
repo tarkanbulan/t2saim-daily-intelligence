@@ -1,6 +1,8 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAllReports, getReportBySlug } from "@/lib/reports";
+import { buildOgImageUrl } from "@/lib/og";
 import { GlossaryArticle } from "@/components/GlossaryArticle";
 import {
   MarketMetricsPanel,
@@ -12,6 +14,38 @@ import SpecialWhatsappShareBar from "@/components/SpecialWhatsappShareBar";
 
 export function generateStaticParams() {
   return getAllReports().map((r) => ({ slug: r.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const report = getReportBySlug(slug);
+  if (!report) return {};
+  const title = report.headline || report.title;
+  const ogImg = buildOgImageUrl({
+    title,
+    summary: report.blufPreview,
+    date: report.date || report.cutoff,
+    category: "GÜNLÜK BRİFİNG",
+  });
+  return {
+    title: `${title} · T2SAIM`,
+    description: report.blufPreview,
+    openGraph: {
+      title,
+      description: report.blufPreview,
+      images: [{ url: ogImg, width: 1200, height: 630, alt: title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: report.blufPreview,
+      images: [ogImg],
+    },
+  };
 }
 
 export default async function ReportDetailPage({
@@ -106,6 +140,20 @@ export default async function ReportDetailPage({
         <h1 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#121417] leading-tight pb-5 border-b border-[#e2dfd7]">
           {report.title}
         </h1>
+
+        <div className="rounded-lg overflow-hidden border border-[#e2dfd7]">
+          <img
+            src={buildOgImageUrl({
+              title: report.headline || report.title,
+              summary: report.blufPreview,
+              date: report.date || report.cutoff,
+              category: "GÜNLÜK BRİFİNG",
+            })}
+            alt={report.headline || report.title}
+            className="w-full h-auto object-cover"
+            loading="lazy"
+          />
+        </div>
 
         <div className="flex items-start gap-2 text-xs bg-[#f4f7fb] border border-[#d6e2f0] text-[#1e3a5f] rounded-lg p-3">
           <Info className="w-4 h-4 shrink-0 mt-0.5" />

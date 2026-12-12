@@ -1,5 +1,7 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getAllSpecialTopics, getSpecialTopicBySlug } from "@/lib/specials";
+import { buildOgImageUrl } from "@/lib/og";
 import SpecialWhatsappShareBar from "@/components/SpecialWhatsappShareBar";
 import SpecialDossierFrame from "@/components/SpecialDossierFrame";
 import { Calendar } from "lucide-react";
@@ -8,6 +10,37 @@ export function generateStaticParams() {
   return getAllSpecialTopics()
     .filter((item) => item.route.startsWith("/ozel-konular/"))
     .map((item) => ({ slug: item.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const item = getSpecialTopicBySlug(slug);
+  if (!item) return {};
+  const ogImg = buildOgImageUrl({
+    title: item.title,
+    summary: item.summary,
+    date: item.publishDate,
+    category: "ÖZEL KONU",
+  });
+  return {
+    title: `${item.title} · T2SAIM`,
+    description: item.summary,
+    openGraph: {
+      title: item.title,
+      description: item.summary,
+      images: [{ url: ogImg, width: 1200, height: 630, alt: item.title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: item.title,
+      description: item.summary,
+      images: [ogImg],
+    },
+  };
 }
 
 export default async function OzelKonuDetayPage({

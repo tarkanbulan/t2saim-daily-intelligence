@@ -5,6 +5,7 @@ import { getPublishedSpecialTopics } from "@/lib/specials";
 import { getChokepointRadarData } from "@/lib/chokepoints";
 import { getConflictRadarData } from "@/lib/conflicts";
 import { getInterdictionRadarData } from "@/lib/interdiction";
+import { buildOgImageUrl } from "@/lib/og";
 import WhatsappStatusCard from "@/components/WhatsappStatusCard";
 import SpecialWhatsappShareBar from "@/components/SpecialWhatsappShareBar";
 import {
@@ -29,9 +30,7 @@ export default function HomePage() {
   const usdTry = chokepoints?.energyFx?.usdTry ?? null;
   const topRisk = ewsCountries.slice(0, 4);
   const publishedSpecials = getPublishedSpecialTopics();
-  const featuredSpecial =
-    publishedSpecials.find((s) => s.slug === "dsrb-9-ulke-narko-finans-analizi") ||
-    publishedSpecials[0];
+  const featuredSpecial = publishedSpecials[0];
   const otherSpecials = publishedSpecials
     .filter((s) => s.slug !== featuredSpecial?.slug)
     .slice(0, 4);
@@ -271,6 +270,23 @@ export default function HomePage() {
           />
         </div>
 
+        <Link
+          href={`/rapor/${latest.slug}`}
+          className="block rounded-xl overflow-hidden border border-[#e2dfd7]"
+        >
+          <img
+            src={buildOgImageUrl({
+              title: latest.headline || latest.title,
+              summary: latest.blufPreview,
+              date: latest.date || latest.cutoff,
+              category: "SON BÜLTEN",
+            })}
+            alt={latest.headline || latest.title}
+            className="w-full aspect-[1200/630] max-h-[340px] object-cover"
+            loading="lazy"
+          />
+        </Link>
+
         <h1 className="font-serif-editorial text-2xl sm:text-4xl font-bold text-[#121417] leading-tight">
           {latest.headline || latest.title}
         </h1>
@@ -325,6 +341,23 @@ export default function HomePage() {
             />
           </div>
 
+          <Link
+            href={featuredSpecial.route}
+            className="block rounded-xl overflow-hidden border border-[#e2dfd7]"
+          >
+            <img
+              src={buildOgImageUrl({
+                title: featuredSpecial.title,
+                summary: featuredSpecial.summary,
+                date: featuredSpecial.publishDate,
+                category: "GÜNÜN ÖZEL HABERİ",
+              })}
+              alt={featuredSpecial.title}
+              className="w-full aspect-[1200/630] max-h-[340px] object-cover"
+              loading="lazy"
+            />
+          </Link>
+
           <div className="space-y-3">
             <h2 className="font-serif-editorial text-xl sm:text-3xl font-bold text-[#121417] leading-snug">
               {featuredSpecial.title}
@@ -350,26 +383,60 @@ export default function HomePage() {
               <div className="text-xs font-mono font-bold text-[#64748b] uppercase tracking-wider mb-3">
                 Son Yayımlanan Diğer Özel Dosyalar
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {otherSpecials.map((item) => (
-                  <Link
+                  <article
                     key={item.slug}
-                    href={item.route}
-                    className="group rounded-lg border border-[#e2dfd7] bg-[#faf9f6] p-3.5 hover:border-[#1e3a5f] transition-colors flex flex-col justify-between"
+                    className="group rounded-lg border border-[#e2dfd7] bg-[#faf9f6] overflow-hidden hover:border-[#1e3a5f] transition-colors flex flex-col justify-between"
                   >
                     <div>
-                      <div className="text-[11px] font-mono text-[#8b1e3f] mb-1">
-                        {item.publishDate}
-                      </div>
-                      <div className="text-xs font-bold text-[#121417] group-hover:text-[#1e3a5f] line-clamp-2">
-                        {item.title}
+                      <Link href={item.route} className="block border-b border-[#e2dfd7]">
+                        <img
+                          src={buildOgImageUrl({
+                            title: item.title,
+                            summary: item.summary,
+                            date: item.publishDate,
+                            category: "ÖZEL DOSYA",
+                          })}
+                          alt={item.title}
+                          className="w-full aspect-[1200/630] object-cover"
+                          loading="lazy"
+                        />
+                      </Link>
+                      <div className="p-3.5 space-y-2">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="text-[11px] font-mono text-[#8b1e3f] font-semibold">
+                            {item.publishDate}
+                          </span>
+                          <SpecialWhatsappShareBar
+                            title={item.title}
+                            summary={item.summary}
+                            publishDate={item.publishDate}
+                            route={item.route}
+                            slug={item.slug}
+                            fullscreenHref={item.file}
+                          />
+                        </div>
+                        <Link href={item.route} className="block">
+                          <div className="text-sm font-bold text-[#121417] group-hover:text-[#1e3a5f] line-clamp-2">
+                            {item.title}
+                          </div>
+                        </Link>
+                        <p className="text-xs text-[#4a5568] line-clamp-2 leading-relaxed">
+                          {item.summary}
+                        </p>
                       </div>
                     </div>
-                    <div className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-[#1e3a5f]">
-                      <span>İncele</span>
-                      <ArrowRight className="w-3 h-3" />
+                    <div className="px-3.5 pb-3.5 pt-1">
+                      <Link
+                        href={item.route}
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#1e3a5f] hover:text-[#8b1e3f]"
+                      >
+                        <span>Raporu Aç</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
                     </div>
-                  </Link>
+                  </article>
                 ))}
               </div>
             </div>
@@ -437,27 +504,57 @@ export default function HomePage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {reports.map((rep) => (
-            <Link
+            <article
               key={rep.slug}
-              href={`/rapor/${rep.slug}`}
-              className="group bg-white border border-[#e2dfd7] rounded-lg p-5 hover:border-[#1e3a5f] transition-colors flex flex-col justify-between"
+              className="group bg-white border border-[#e2dfd7] rounded-lg overflow-hidden hover:border-[#1e3a5f] transition-colors flex flex-col justify-between"
             >
               <div>
-                <div className="text-xs font-mono text-[#8b1e3f] mb-2">
-                  {rep.cutoff}
+                <Link href={`/rapor/${rep.slug}`} className="block border-b border-[#efede7]">
+                  <img
+                    src={buildOgImageUrl({
+                      title: rep.headline || rep.title,
+                      summary: rep.blufPreview,
+                      date: rep.date || rep.cutoff,
+                      category: "GÜNLÜK BRİFİNG",
+                    })}
+                    alt={rep.headline || rep.title}
+                    className="w-full aspect-[1200/630] object-cover"
+                    loading="lazy"
+                  />
+                </Link>
+                <div className="p-5 pb-2 space-y-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="text-xs font-mono text-[#8b1e3f]">
+                      {rep.cutoff}
+                    </div>
+                    <SpecialWhatsappShareBar
+                      title={rep.headline || rep.title}
+                      summary={rep.blufPreview}
+                      publishDate={rep.date || rep.cutoff}
+                      route={`/rapor/${rep.slug}`}
+                      slug={rep.slug}
+                    />
+                  </div>
+                  <Link href={`/rapor/${rep.slug}`} className="block">
+                    <h3 className="font-serif-editorial text-lg font-bold text-[#121417] group-hover:text-[#1e3a5f] transition-colors">
+                      {rep.headline || rep.title}
+                    </h3>
+                  </Link>
+                  <p className="text-sm text-[#4a5568] line-clamp-3">
+                    {rep.blufPreview}
+                  </p>
                 </div>
-                <h3 className="font-serif-editorial text-lg font-bold text-[#121417] group-hover:text-[#1e3a5f] transition-colors mb-2">
-                  {rep.headline || rep.title}
-                </h3>
-                <p className="text-sm text-[#4a5568] line-clamp-3">
-                  {rep.blufPreview}
-                </p>
               </div>
-              <div className="mt-4 pt-3 border-t border-[#efede7] flex items-center justify-between text-xs font-semibold text-[#1e3a5f]">
-                <span>Raporu Aç</span>
-                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+              <div className="mx-5 mb-5 mt-3 pt-3 border-t border-[#efede7] flex items-center justify-between text-xs font-semibold text-[#1e3a5f]">
+                <Link
+                  href={`/rapor/${rep.slug}`}
+                  className="inline-flex items-center gap-1.5 hover:text-[#8b1e3f]"
+                >
+                  <span>Raporu Aç</span>
+                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                </Link>
               </div>
-            </Link>
+            </article>
           ))}
         </div>
       </section>

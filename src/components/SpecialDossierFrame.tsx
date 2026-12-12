@@ -79,6 +79,27 @@ export default function SpecialDossierFrame({
         });
       };
 
+      const syncTheme = (isDark: boolean) => {
+        try {
+          doc.body.classList.toggle("dark-mode", isDark);
+          doc.documentElement.classList.toggle("dark", isDark);
+        } catch {
+          // ignore
+        }
+      };
+      syncTheme(document.documentElement.classList.contains("dark"));
+
+      const onThemeEvt = (evt: Event) => {
+        const ce = evt as CustomEvent<{ dark?: boolean }>;
+        const isDark =
+          typeof ce?.detail?.dark === "boolean"
+            ? ce.detail.dark
+            : document.documentElement.classList.contains("dark");
+        syncTheme(isDark);
+        window.setTimeout(measureAndSync, 80);
+      };
+      window.addEventListener("t2saim-theme-change", onThemeEvt);
+
       doc.addEventListener("click", handleAnchorClick);
 
       const resizeObs =
@@ -107,6 +128,7 @@ export default function SpecialDossierFrame({
       measureAndSync();
 
       cleanupRef.current = () => {
+        window.removeEventListener("t2saim-theme-change", onThemeEvt);
         doc.removeEventListener("click", handleAnchorClick);
         resizeObs?.disconnect();
         mutObs?.disconnect();

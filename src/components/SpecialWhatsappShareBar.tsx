@@ -49,6 +49,7 @@ export default function SpecialWhatsappShareBar({
   fullscreenHref,
 }: SpecialWhatsappShareBarProps) {
   const [copied, setCopied] = useState(false);
+  const [igShared, setIgShared] = useState(false);
   const [downloading, setDownloading] = useState(false);
   const [isEn, setIsEn] = useState(false);
 
@@ -64,21 +65,27 @@ export default function SpecialWhatsappShareBar({
     ? `📊 ${title}\n\n${summary}\n\n🔗 Interactive Report: ${fullUrl}`
     : `📊 ${title}\n\n${summary}\n\n🔗 Etkileşimli Rapor: ${fullUrl}`;
   const waHref = `https://wa.me/?text=${encodeURIComponent(waText)}`;
+  const liHref = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(fullUrl)}`;
+  const fbHref = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(fullUrl)}`;
+
+  const copyTextSafe = async (txt: string) => {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(txt);
+    } else {
+      const ta = document.createElement("textarea");
+      ta.value = txt;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+    }
+  };
 
   const handleCopy = async () => {
     try {
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(fullUrl);
-      } else {
-        const ta = document.createElement("textarea");
-        ta.value = fullUrl;
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        document.body.removeChild(ta);
-      }
+      await copyTextSafe(fullUrl);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -86,119 +93,130 @@ export default function SpecialWhatsappShareBar({
     }
   };
 
+  const renderStatusCardAndDownload = (suffix: string) => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 1080;
+    canvas.height = 1920;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const grad = ctx.createLinearGradient(0, 0, 1080, 1920);
+    grad.addColorStop(0, "#0b1628");
+    grad.addColorStop(0.55, "#152a47");
+    grad.addColorStop(1, "#1e3a5f");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 1080, 1920);
+
+    ctx.fillStyle = "#f59e0b";
+    ctx.fillRect(0, 0, 1080, 18);
+
+    ctx.fillStyle = "rgba(245, 158, 11, 0.16)";
+    ctx.strokeStyle = "#f59e0b";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.roundRect(80, 120, 620, 64, 32);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = "#fcd34d";
+    ctx.font = "bold 28px monospace";
+    ctx.fillText(
+      isEn
+        ? `SPECIAL INTELLIGENCE BRIEF · ${publishDate}`
+        : `ÖZEL ARAŞTIRMA DOSYASI · ${publishDate}`,
+      114,
+      162
+    );
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 66px Georgia, serif";
+    const titleLines = wrapCanvasText(ctx, title, 920, 5);
+    let y = 300;
+    for (const line of titleLines) {
+      ctx.fillText(line, 80, y);
+      y += 84;
+    }
+
+    y += 28;
+    ctx.fillStyle = "#f59e0b";
+    ctx.fillRect(80, y, 160, 8);
+    y += 72;
+
+    const boxHeight = Math.min(540, Math.max(300, 1490 - y));
+    const maxSummaryLines = Math.max(4, Math.floor((boxHeight - 96) / 56));
+    ctx.fillStyle = "rgba(255, 255, 255, 0.08)";
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.18)";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.roundRect(80, y, 920, boxHeight, 28);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = "#e2e8f0";
+    ctx.font = "38px system-ui, -apple-system, sans-serif";
+    const sumLines = wrapCanvasText(ctx, summary, 840, maxSummaryLines);
+    let sy = y + 84;
+    for (const line of sumLines) {
+      ctx.fillText(line, 120, sy);
+      sy += 56;
+    }
+
+    ctx.fillStyle = "rgba(15, 23, 42, 0.72)";
+    ctx.beginPath();
+    ctx.roundRect(80, 1540, 920, 220, 24);
+    ctx.fill();
+
+    ctx.fillStyle = "#34d399";
+    ctx.font = "bold 30px monospace";
+    ctx.fillText(
+      isEn ? "READ FULL INTERACTIVE REPORT" : "ETKİLEŞİMLİ TAM RAPORU OKU",
+      120,
+      1615
+    );
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "28px monospace";
+    const urlLines = wrapCanvasText(ctx, fullUrl.replace("https://", ""), 840, 2);
+    let uy = 1672;
+    for (const ul of urlLines) {
+      ctx.fillText(ul, 120, uy);
+      uy += 40;
+    }
+
+    ctx.fillStyle = "#94a3b8";
+    ctx.font = "24px monospace";
+    ctx.fillText(
+      isEn
+        ? "Daily Strategic Intelligence · Open-Source Research Platform"
+        : "Günlük Stratejik İstihbarat · Açık Kaynak İnceleme Platformu",
+      80,
+      1845
+    );
+
+    const link = document.createElement("a");
+    link.download = `${slug}-${suffix}.png`;
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+  };
+
   const handleDownloadStatusPng = () => {
     setDownloading(true);
     try {
-      const canvas = document.createElement("canvas");
-      canvas.width = 1080;
-      canvas.height = 1920;
-      const ctx = canvas.getContext("2d");
-      if (!ctx) return;
+      renderStatusCardAndDownload("wa-durum-9x16");
+    } finally {
+      setTimeout(() => setDownloading(false), 600);
+    }
+  };
 
-      // Arka plan: Koyu lacivert editoryal degrade
-      const grad = ctx.createLinearGradient(0, 0, 1080, 1920);
-      grad.addColorStop(0, "#0b1628");
-      grad.addColorStop(0.55, "#152a47");
-      grad.addColorStop(1, "#1e3a5f");
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, 1080, 1920);
-
-      // Üst amber vurgu şeridi
-      ctx.fillStyle = "#f59e0b";
-      ctx.fillRect(0, 0, 1080, 18);
-
-      // Rozet
-      ctx.fillStyle = "rgba(245, 158, 11, 0.16)";
-      ctx.strokeStyle = "#f59e0b";
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.roundRect(80, 120, 620, 64, 32);
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.fillStyle = "#fcd34d";
-      ctx.font = "bold 28px monospace";
-      ctx.fillText(
-        isEn
-          ? `SPECIAL INTELLIGENCE BRIEF · ${publishDate}`
-          : `ÖZEL ARAŞTIRMA DOSYASI · ${publishDate}`,
-        114,
-        162
-      );
-
-      // Ana Başlık
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 66px Georgia, serif";
-      const titleLines = wrapCanvasText(ctx, title, 920, 5);
-      let y = 300;
-      for (const line of titleLines) {
-        ctx.fillText(line, 80, y);
-        y += 84;
-      }
-
-      // Ayırıcı çizgi
-      y += 28;
-      ctx.fillStyle = "#f59e0b";
-      ctx.fillRect(80, y, 160, 8);
-      y += 72;
-
-      // Özet kutusu (alt bantla çakışmayacak dinamik yükseklik)
-      const boxHeight = Math.min(540, Math.max(300, 1490 - y));
-      const maxSummaryLines = Math.max(4, Math.floor((boxHeight - 96) / 56));
-      ctx.fillStyle = "rgba(255, 255, 255, 0.08)";
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.18)";
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.roundRect(80, y, 920, boxHeight, 28);
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.fillStyle = "#e2e8f0";
-      ctx.font = "38px system-ui, -apple-system, sans-serif";
-      const sumLines = wrapCanvasText(ctx, summary, 840, maxSummaryLines);
-      let sy = y + 84;
-      for (const line of sumLines) {
-        ctx.fillText(line, 120, sy);
-        sy += 56;
-      }
-
-      // Alt bilgi & URL bandı
-      ctx.fillStyle = "rgba(15, 23, 42, 0.72)";
-      ctx.beginPath();
-      ctx.roundRect(80, 1540, 920, 220, 24);
-      ctx.fill();
-
-      ctx.fillStyle = "#34d399";
-      ctx.font = "bold 30px monospace";
-      ctx.fillText(
-        isEn ? "READ FULL INTERACTIVE REPORT" : "ETKİLEŞİMLİ TAM RAPORU OKU",
-        120,
-        1615
-      );
-
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "28px monospace";
-      const urlLines = wrapCanvasText(ctx, fullUrl.replace("https://", ""), 840, 2);
-      let uy = 1672;
-      for (const ul of urlLines) {
-        ctx.fillText(ul, 120, uy);
-        uy += 40;
-      }
-
-      ctx.fillStyle = "#94a3b8";
-      ctx.font = "24px monospace";
-      ctx.fillText(
-        isEn
-          ? "Daily Strategic Intelligence · Open-Source Research Platform"
-          : "Günlük Stratejik İstihbarat · Açık Kaynak İnceleme Platformu",
-        80,
-        1845
-      );
-
-      const link = document.createElement("a");
-      link.download = `${slug}-wa-durum-9x16.png`;
-      link.href = canvas.toDataURL("image/png");
-      link.click();
+  const handleInstagramShare = async () => {
+    setDownloading(true);
+    try {
+      renderStatusCardAndDownload("instagram-story-9x16");
+      await copyTextSafe(waText);
+      setIgShared(true);
+      setTimeout(() => setIgShared(false), 2200);
+    } catch {
+      // ignore clipboard restriction errors
     } finally {
       setTimeout(() => setDownloading(false), 600);
     }
@@ -206,7 +224,7 @@ export default function SpecialWhatsappShareBar({
 
   return (
     <div
-      className="inline-flex items-center gap-1.5 shrink-0 notranslate"
+      className="inline-flex flex-wrap items-center gap-1.5 shrink-0 notranslate"
       translate="no"
     >
       {/* 1. Green WhatsApp icon */}
@@ -252,7 +270,51 @@ export default function SpecialWhatsappShareBar({
         <span>{downloading ? "…" : "PNG"}</span>
       </button>
 
-      {/* 3. Link copy icon */}
+      {/* 3. LinkedIn share */}
+      <a
+        href={liHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        title={isEn ? "Share on LinkedIn" : "LinkedIn'de Paylaş"}
+        aria-label={isEn ? "Share on LinkedIn" : "LinkedIn'de Paylaş"}
+        className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#0a66c2] hover:bg-[#004182] text-white text-[11px] font-sans font-extrabold transition-colors shadow-xs"
+      >
+        in
+      </a>
+
+      {/* 4. Facebook share */}
+      <a
+        href={fbHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        title={isEn ? "Share on Facebook" : "Facebook'ta Paylaş"}
+        aria-label={isEn ? "Share on Facebook" : "Facebook'ta Paylaş"}
+        className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#1877f2] hover:bg-[#0d5bd9] text-white text-xs font-sans font-extrabold transition-colors shadow-xs"
+      >
+        f
+      </a>
+
+      {/* 5. Instagram (downloads 9:16 PNG + copies caption & link) */}
+      <button
+        type="button"
+        onClick={handleInstagramShare}
+        disabled={downloading}
+        title={
+          igShared
+            ? isEn
+              ? "Story PNG & Caption Copied!"
+              : "Story PNG İndirildi & Metin Kopyalandı!"
+            : isEn
+            ? "Instagram Story Card + Copy Caption"
+            : "Instagram Story Kartı + Açıklama Kopyala"
+        }
+        aria-label={isEn ? "Share to Instagram" : "Instagram İçin Hazırla"}
+        className="inline-flex items-center justify-center h-8 px-2 rounded-lg bg-gradient-to-tr from-[#f58529] via-[#dd2a7b] to-[#8134af] hover:opacity-90 text-white text-[10px] font-mono font-bold transition-opacity cursor-pointer shadow-xs disabled:opacity-50"
+      >
+        {igShared ? "IG ✓" : "IG"}
+      </button>
+
+      {/* 6. Link copy icon */}
       <button
         type="button"
         onClick={handleCopy}
