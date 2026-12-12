@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { getAllSpecialTopics, getSpecialTopicBySlug } from "@/lib/specials";
 import SpecialWhatsappShareBar from "@/components/SpecialWhatsappShareBar";
+import SpecialDossierFrame from "@/components/SpecialDossierFrame";
 import { Calendar } from "lucide-react";
 
 export function generateStaticParams() {
@@ -22,8 +23,8 @@ export default async function OzelKonuDetayPage({
   }
 
   return (
-    <div className="space-y-6">
-      <section className="bg-white border border-[#e2dfd7] rounded-xl p-5 sm:p-7 shadow-sm space-y-2.5">
+    <div className="space-y-4 sm:space-y-6">
+      <section className="bg-white border border-[#e2dfd7] rounded-xl p-4 sm:p-6 shadow-sm space-y-2.5">
         <div className="flex items-center justify-between gap-3">
           <div className="inline-flex items-center gap-2 text-xs font-mono text-[#8b1e3f] font-bold">
             <Calendar className="w-4 h-4 shrink-0" />
@@ -49,11 +50,7 @@ export default async function OzelKonuDetayPage({
       </section>
 
       <div className="bg-white border border-[#e2dfd7] rounded-xl overflow-hidden shadow-sm">
-        <iframe
-          src={item.file}
-          title={item.title}
-          className="w-full h-[82vh] min-h-[680px] border-0"
-        />
+        <SpecialDossierFrame src={item.file} title={item.title} />
       </div>
     </div>
   );

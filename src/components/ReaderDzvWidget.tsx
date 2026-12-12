@@ -90,6 +90,15 @@ export default function ReaderDzvWidget() {
     }
   }, [messages, open]);
 
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
+
   const copy = UI_COPY[lang];
 
   async function ask(questionText?: string) {
@@ -136,51 +145,60 @@ export default function ReaderDzvWidget() {
   }
 
   return (
-    <div className="fixed bottom-4 right-4 z-50 font-sans notranslate" translate="no">
-      {!open ? (
-        <button
-          type="button"
-          onClick={() => setOpen(true)}
-          title={copy.openLabel}
-          aria-label={copy.openLabel}
-          className="relative flex items-center justify-center w-12 h-12 rounded-full bg-[#0b1628] hover:bg-[#1e3a5f] text-white shadow-xl border-2 border-amber-400/70 transition-transform active:scale-95 cursor-pointer"
-        >
-          <Bot className="w-6 h-6 text-amber-300" />
-          <span
-            className="absolute top-0.5 right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-[#0b1628]"
-            aria-hidden="true"
-          />
-        </button>
-      ) : (
-        <div className="w-[calc(100vw-2rem)] sm:w-[390px] max-h-[78vh] flex flex-col bg-white rounded-2xl shadow-2xl border border-[#d9d4c9] overflow-hidden">
-          {/* Header */}
-          <div className="bg-[#0b1628] text-white px-4 py-3 flex items-center justify-between">
-            <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-full bg-white/10 border border-amber-300/40 flex items-center justify-center shrink-0">
-                <Bot className="w-4 h-4 text-amber-300" />
-              </div>
-              <div>
-                <div className="text-xs sm:text-sm font-bold leading-tight">
-                  {copy.title}
+    <>
+      {open && (
+        <div
+          className="fixed inset-0 bg-slate-950/40 z-40"
+          onClick={() => setOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+      <div className="fixed bottom-3 right-3 sm:bottom-4 sm:right-4 z-50 font-sans notranslate" translate="no">
+        {!open ? (
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            title={copy.openLabel}
+            aria-label={copy.openLabel}
+            className="relative flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#0b1628] hover:bg-[#1e3a5f] text-white shadow-xl border-2 border-amber-400/70 opacity-90 hover:opacity-100 transition-all active:scale-95 cursor-pointer"
+          >
+            <Bot className="w-5 h-5 sm:w-6 sm:h-6 text-amber-300" />
+            <span
+              className="absolute top-0.5 right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-[#0b1628]"
+              aria-hidden="true"
+            />
+          </button>
+        ) : (
+          <div className="w-[calc(100vw-1.5rem)] sm:w-[390px] max-h-[72dvh] flex flex-col bg-white rounded-2xl shadow-2xl border border-[#d9d4c9] overflow-hidden">
+            {/* Header */}
+            <div className="bg-[#0b1628] text-white px-4 py-3 flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="w-8 h-8 rounded-full bg-white/10 border border-amber-300/40 flex items-center justify-center shrink-0">
+                  <Bot className="w-4 h-4 text-amber-300" />
                 </div>
-                <div className="text-[10px] text-slate-300 flex items-center gap-1">
-                  <ShieldCheck className="w-3 h-3 text-emerald-300 shrink-0" />
-                  <span>{copy.subtitle}</span>
+                <div className="min-w-0">
+                  <div className="text-xs sm:text-sm font-bold leading-tight truncate">
+                    {copy.title}
+                  </div>
+                  <div className="text-[10px] text-slate-300 flex items-center gap-1">
+                    <ShieldCheck className="w-3 h-3 text-emerald-300 shrink-0" />
+                    <span className="truncate">{copy.subtitle}</span>
+                  </div>
                 </div>
               </div>
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                aria-label={copy.closeLabel}
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition-colors cursor-pointer shrink-0"
+              >
+                <X className="w-4 h-4" />
+                <span>{copy.closeLabel}</span>
+              </button>
             </div>
-            <button
-              type="button"
-              onClick={() => setOpen(false)}
-              aria-label={copy.closeLabel}
-              className="p-1 rounded-lg hover:bg-white/15 transition-colors cursor-pointer"
-            >
-              <X className="w-4 h-4" />
-            </button>
-          </div>
 
-          {/* Messages */}
-          <div className="flex-1 overflow-y-auto p-3.5 space-y-3 bg-[#faf9f5] min-h-[240px] max-h-[46vh]">
+            {/* Messages */}
+            <div className="flex-1 overflow-y-auto p-3.5 space-y-3 bg-[#faf9f5] min-h-[160px] max-h-[38dvh]">
             {messages.map((m, idx) => (
               <div
                 key={idx}
@@ -263,6 +281,7 @@ export default function ReaderDzvWidget() {
           </form>
         </div>
       )}
-    </div>
+      </div>
+    </>
   );
 }

@@ -1,10 +1,11 @@
 import { Scale } from "lucide-react";
 import SpecialWhatsappShareBar from "@/components/SpecialWhatsappShareBar";
+import SpecialDossierFrame from "@/components/SpecialDossierFrame";
 
 export default function OzelKutuplasmaPage() {
   return (
-    <div className="space-y-6">
-      <section className="bg-white border border-[#e2dfd7] rounded-xl p-5 sm:p-7 shadow-sm space-y-2.5">
+    <div className="space-y-4 sm:space-y-6">
+      <section className="bg-white border border-[#e2dfd7] rounded-xl p-4 sm:p-6 shadow-sm space-y-2.5">
         <div className="flex items-center justify-between gap-3">
           <div className="inline-flex items-center gap-2 text-xs font-mono text-[#8b1e3f] font-bold">
             <Scale className="w-4 h-4 shrink-0" />
@@ -30,10 +31,9 @@ export default function OzelKutuplasmaPage() {
       </section>
 
       <div className="bg-white border border-[#e2dfd7] rounded-xl overflow-hidden shadow-sm">
-        <iframe
+        <SpecialDossierFrame
           src="/special/kutuplasma-neet-finansal-suclar.html"
           title="Siyasal Kutuplaşma, NEET ve Finansal Suçlar (2010–2026)"
-          className="w-full h-[82vh] min-h-[680px] border-0"
         />
       </div>
     </div>
