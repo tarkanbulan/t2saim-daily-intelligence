@@ -44,6 +44,28 @@ export default function SpecialDossierFrame({
       if (!doc || !doc.head || !doc.body) return;
 
       if (!doc.getElementById("t2saim-embed-unstick")) {
+        const hasOwnDark =
+          doc.head.innerHTML.includes("dark-mode") ||
+          doc.body.innerHTML.includes("dark-mode");
+        const fallbackDarkCss = hasOwnDark
+          ? ""
+          : `
+          body.dark-mode, html.dark body {
+            background: #0f172a !important;
+            color: #e2e8f0 !important;
+          }
+          body.dark-mode main, body.dark-mode section, body.dark-mode article,
+          body.dark-mode .card, body.dark-mode table, body.dark-mode .bg-white {
+            background-color: #1e293b !important;
+            color: #e2e8f0 !important;
+            border-color: #334155 !important;
+          }
+          body.dark-mode th, body.dark-mode td, body.dark-mode p, body.dark-mode li,
+          body.dark-mode h1, body.dark-mode h2, body.dark-mode h3, body.dark-mode h4 {
+            color: #e2e8f0 !important;
+          }
+          body.dark-mode a { color: #38bdf8 !important; }
+        `;
         const style = doc.createElement("style");
         style.id = "t2saim-embed-unstick";
         style.textContent = `
@@ -57,6 +79,7 @@ export default function SpecialDossierFrame({
             height: auto !important;
             min-height: 0 !important;
           }
+          ${fallbackDarkCss}
         `;
         doc.head.appendChild(style);
       }
