@@ -1,14 +1,14 @@
 {
   "schemaVersion": "1.0",
-  "updatedAtUtc": "2026-12-10T05:00:24Z",
-  "updatedAtTsi": "10.12.2026 08:00 UTC+3",
+  "updatedAtUtc": "2026-12-13T11:37:02Z",
+  "updatedAtTsi": "13.12.2026 14:37 UTC+3",
   "generator": "gcp-free-tier-interdiction-radar",
   "scheduleTsi": "Her gün 08:00 TSİ (05:00 UTC)",
   "summary": {
     "totalAlerts": 60,
-    "vectorA": 49,
+    "vectorA": 48,
     "vectorB": 8,
-    "vectorC": 3,
+    "vectorC": 4,
     "countriesCovered": 17
   },
   "feeds": [
@@ -86,6 +86,152 @@
     }
   ],
   "alerts": [
+    {
+      "id": "usdt-trc20-c5133d681b",
+      "date": "2026-12-13",
+      "vector": "C",
+      "vectorLabel": "Zincir İçi / TRC-20 Kara Liste",
+      "severity": "high",
+      "agency": "Tron / Tether Public Blacklist",
+      "title": "Kamusal TRC-20 USDT Kara Liste Güncellemesi (99 adres görüntülendi)",
+      "summary": "usdtbanlist.com kamusal akışında 99 Tron TRC-20 kara liste adresi tespit edildi. Örnek düğümler: TUeRVV51GdgVHknvRLp5QqLmbGSgKParpq, TB6hPUngrhNPoCY6bQ888tes8eLexfjySQ, TYKfat6mmQEoyvpx2gWxy2fUXrUZSbVo9q, TVFNMGLdsCCiQiSyb4Sxj1MYbn5adndRGo.",
+      "country": "Küresel / Zincir İçi",
+      "iso3": "USA",
+      "lat": 22.3193,
+      "lon": 114.1694,
+      "entities": [
+        "TUeRVV51GdgVHknvRLp5QqLmbGSgKParpq",
+        "TB6hPUngrhNPoCY6bQ888tes8eLexfjySQ",
+        "TYKfat6mmQEoyvpx2gWxy2fUXrUZSbVo9q",
+        "TVFNMGLdsCCiQiSyb4Sxj1MYbn5adndRGo"
+      ],
+      "sourceName": "usdtbanlist.com",
+      "sourceUrl": "https://usdtbanlist.com/latest-tron-blacklist-events"
+    },
+    {
+      "id": "tr-legal-en-5f1dd63f41",
+      "date": "2026-12-12",
+      "vector": "A",
+      "vectorLabel": "Türkiye Hukuk, Tahkim & Soruşturma",
+      "severity": "high",
+      "agency": "Uluslararası Hukuk & Tahkim Radarı",
+      "title": "From exit after Op Sindoor to arbitration: Why Turkey’s Celebi is seeking damages from India - The Indian Express",
+      "summary": "From exit after Op Sindoor to arbitration: Why Turkey’s Celebi is seeking damages from India The Indian Express",
+      "country": "Türkiye",
+      "iso3": "TUR",
+      "lat": 39.9334,
+      "lon": 32.8597,
+      "entities": [
+        "Uluslararası Hukuk & Tahkim Radarı",
+        "Türkiye",
+        "Türkiye Hukuk & Tahkim"
+      ],
+      "sourceName": "Türkiye Uluslararası Mahkeme & Tahkim (Halkbank / ICSID / DOJ / ECHR)",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQcXVVVXAxZkhrM2hiRXljcElUQUZBTVU3dEliSTlqWHVZNTJUV2FCb3BQdXVzRHpFZzVNSDFaU3lPUnpRV0V4Tm5FNDRTNWctUm10QmFWOHJGV1dNZVpPRW9LTWx2RzlaYXRPbjNnZkdMLUxYNk5hV01aQjJtWkFHd3ZubHZ0VG41cXRoNjJBM1Q1VXNyeEN3d3NFcXFPQ3pJYUpBYURqdmFpY2kwOFFwVkhaZjVpUmVSWnBsUHVBcTDSAccBQVVfeXFMTnF1VVZxQlRKem5GdmstYmRYRGkzNkdFaGJWSGxQSlFnajFYb2dmRXNPODA1U0R5NU1Sa0pDdzk5RDhhU0YwQVppYjV2anljRWRtU19TWFBGbGx0Tms4YUoyNFloU2FTN21SRXdaUHR3MW5lR2F4c2xwZVJNaDZqWnhoeHNGM19iRGtJaUhiRTB6R1Nsd3kxSEVGOVIyY285TGVkTHpTdjlwRGdIdE1XcENrVnFKbkoxT1V2Yy1ldGpwb3htanBaQQ?oc=5"
+    },
+    {
+      "id": "tr-legal-tr-4d8324fc2c",
+      "date": "2026-12-11",
+      "vector": "A",
+      "vectorLabel": "Türkiye Hukuk, Tahkim & Soruşturma",
+      "severity": "high",
+      "agency": "Türkiye Hukuk & Soruşturma Radarı",
+      "title": "AİHM Gülmen ve Özakça davasında Türkiye için 28 bin 800 avro tazminata hükmetti - Bianet",
+      "summary": "AİHM Gülmen ve Özakça davasında Türkiye için 28 bin 800 avro tazminata hükmetti Bianet",
+      "country": "Türkiye",
+      "iso3": "TUR",
+      "lat": 39.9334,
+      "lon": 32.8597,
+      "entities": [
+        "Türkiye Hukuk & Soruşturma Radarı",
+        "Türkiye",
+        "Türkiye Hukuk & Tahkim"
+      ],
+      "sourceName": "Türkiye Mahkeme, Tahkim, MASAK & Soruşturma (TR)",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQSnNoOU1ldnRGTUxvc2JUVVpMYlZYa2w1YnBDNVBOUlRuN0hrc0E5UmpQSVhmYlNLamFSV2czVFN1Z0pWcUNpSTZJM1QtQTdNVmNnYkpUSDBwYnhqakpYSGRDSFBuVmNzT0tzWlNGQUtsUXJBdTB1MERfeHlacU1QbWVuWEs4YTVscEtjejVVU3Q1V011eUdxMlBXSU94VS02bmlJLUt0THNzcmthaF9tOQ?oc=5"
+    },
+    {
+      "id": "tr-legal-en-fbfbf107fb",
+      "date": "2026-12-10",
+      "vector": "A",
+      "vectorLabel": "Türkiye Hukuk, Tahkim & Soruşturma",
+      "severity": "high",
+      "agency": "Uluslararası Hukuk & Tahkim Radarı",
+      "title": "Turkey: European Court of Human Rights Finds Violation of Property Rights of Two Christian Foundations - European Centre for Law and Justice | ECLJ",
+      "summary": "Turkey: European Court of Human Rights Finds Violation of Property Rights of Two Christian Foundations European Centre for Law and Justice | ECLJ",
+      "country": "Türkiye",
+      "iso3": "TUR",
+      "lat": 39.9334,
+      "lon": 32.8597,
+      "entities": [
+        "Uluslararası Hukuk & Tahkim Radarı",
+        "Türkiye",
+        "Türkiye Hukuk & Tahkim"
+      ],
+      "sourceName": "Türkiye Uluslararası Mahkeme & Tahkim (Halkbank / ICSID / DOJ / ECHR)",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPZHlDek44enRfVFF3cWNqZGxYXzRGVzk4Yy1WRHU5NXZjVjVQUTdmeVZweDdYN0hzUkEyYTNIbVlmT3Rjbi15S1lvdndtbkx1REN1alVRS001M3ZOQkFlSlpGRjNXVkhPaE1ZcG5xai1uR2NWazJDcUZlTkVGVmlXbVRKZFVERWN0dERQSDZvQmQ5dFVKWXMwLUlfRUp5ODBrMWV3U2ttaGw1cFRfdWkwTmRlcF8weUFvanZNRGlKMEFBWUFORHd5b2R2ZUR2dw?oc=5"
+    },
+    {
+      "id": "tr-legal-en-049f556476",
+      "date": "2026-12-10",
+      "vector": "A",
+      "vectorLabel": "Türkiye Hukuk, Tahkim & Soruşturma",
+      "severity": "high",
+      "agency": "Uluslararası Hukuk & Tahkim Radarı",
+      "title": "ECHR Finds Turkey Violated Greek Orthodox Foundations’ Property Rights - tovima.com",
+      "summary": "ECHR Finds Turkey Violated Greek Orthodox Foundations’ Property Rights tovima.com",
+      "country": "Türkiye",
+      "iso3": "TUR",
+      "lat": 39.9334,
+      "lon": 32.8597,
+      "entities": [
+        "Uluslararası Hukuk & Tahkim Radarı",
+        "Türkiye",
+        "Türkiye Hukuk & Tahkim"
+      ],
+      "sourceName": "Türkiye Uluslararası Mahkeme & Tahkim (Halkbank / ICSID / DOJ / ECHR)",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOYUpfV2ZpbUVYcTFWdGhLcDRjYU04aDM1ZHdXRWtQWEpRYlJSNFhwallhS0k1dnFrWkJwYnhSd0xYTV9BaW1fN2tCYk5jRi1tZkpockhLSXY5LTNEVHI2eWVUWTJjeEttTkZtbHltMzZMcS1MSHNydFNyNmMxeGUtcWIwTWQwZlFTYWh6VWg1c2Y0ZkQ5bExvYWRvNE1hdS1vYVg2OWdXaW1STG8zQW1XX1Vuaw?oc=5"
+    },
+    {
+      "id": "ofac-f4e13e2814",
+      "date": "2026-12-10",
+      "vector": "A",
+      "vectorLabel": "Resmi Yaptırım & Statü",
+      "severity": "critical",
+      "agency": "US OFAC",
+      "title": "Counter Terrorism Designations and Designation Update; Issuance of Amended Venezuela-related General License and Frequently Asked Question",
+      "summary": "US OFAC Resmi Güncelleme (2026-12-10): Counter Terrorism Designations and Designation Update; Issuance of Amended Venezuela-related General License and Frequently Asked Question",
+      "country": "Venezuela",
+      "iso3": "VEN",
+      "lat": 10.4806,
+      "lon": -66.9036,
+      "entities": [
+        "US OFAC",
+        "Venezuela"
+      ],
+      "sourceName": "US OFAC Recent Actions",
+      "sourceUrl": "https://ofac.treasury.gov/recent-actions/20261210"
+    },
+    {
+      "id": "icij-feed-19a6405497",
+      "date": "2026-12-10",
+      "vector": "B",
+      "vectorLabel": "Büyük Veri Sızıntısı & Araştırma",
+      "severity": "high",
+      "agency": "ICIJ",
+      "title": "International watchdog warns of major gap in US fight against money laundering",
+      "summary": "The Financial Action Task Force knocked Trump admin exemptions to the Corporate Transparency Act — changes now being challenged in court.",
+      "country": "Küresel / Çoklu Bölge",
+      "iso3": "USA",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "entities": [
+        "ICIJ",
+        "Küresel / Çoklu Bölge"
+      ],
+      "sourceName": "ICIJ Investigative Feed",
+      "sourceUrl": "https://www.icij.org/investigations/fincen-files/international-watchdog-warns-of-major-gap-in-u-s-fight-against-money-laundering/"
+    },
     {
       "id": "tr-legal-tr-beb8d11d0e",
       "date": "2026-12-09",
@@ -1180,151 +1326,6 @@
       ],
       "sourceName": "US Treasury / FinCEN",
       "sourceUrl": "https://ofac.treasury.gov/recent-actions"
-    },
-    {
-      "id": "tr-legal-tr-54982553c9",
-      "date": "2026-11-22",
-      "vector": "A",
-      "vectorLabel": "Türkiye Hukuk, Tahkim & Soruşturma",
-      "severity": "high",
-      "agency": "Türkiye Hukuk & Soruşturma Radarı",
-      "title": "TBB Tahkim Merkezi Yürütme Kurulu Toplandı - Türkiye Barolar Birliği",
-      "summary": "TBB Tahkim Merkezi Yürütme Kurulu Toplandı Türkiye Barolar Birliği",
-      "country": "Türkiye",
-      "iso3": "TUR",
-      "lat": 39.9334,
-      "lon": 32.8597,
-      "entities": [
-        "Türkiye Hukuk & Soruşturma Radarı",
-        "Türkiye",
-        "Türkiye Hukuk & Tahkim"
-      ],
-      "sourceName": "Türkiye Mahkeme, Tahkim, MASAK & Soruşturma (TR)",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNWGRVdVpMOFBrZHFzQThOSzZEYXEwN1lVWGlhSFRoNkZoaER4amZJLUdtLTk1Z0xySG82b042M1I4MlJxdGZibU1mOExSbDgyYVVtZjRlaVBaWWNpWGJKQm9xWWtHbTBnS3VWSWVMaFpsWGE5NFZQRzZDa3B3VEdJVXRLNDBTNmUta3Zn?oc=5"
-    },
-    {
-      "id": "tr-legal-tr-3de3181c09",
-      "date": "2026-11-22",
-      "vector": "A",
-      "vectorLabel": "Türkiye Hukuk, Tahkim & Soruşturma",
-      "severity": "high",
-      "agency": "Türkiye Hukuk & Soruşturma Radarı",
-      "title": "Terörsüz Türkiye hedefi milli barışı tahkim etmektir - Anadolu Ajansı",
-      "summary": "Terörsüz Türkiye hedefi milli barışı tahkim etmektir Anadolu Ajansı",
-      "country": "Türkiye",
-      "iso3": "TUR",
-      "lat": 39.9334,
-      "lon": 32.8597,
-      "entities": [
-        "Türkiye Hukuk & Soruşturma Radarı",
-        "Türkiye",
-        "Türkiye Hukuk & Tahkim"
-      ],
-      "sourceName": "Türkiye Mahkeme, Tahkim, MASAK & Soruşturma (TR)",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPcGhIV1lNRXJQdXMzb3pwdTQ4NFVoQVhqcmppNVZTa2RhTUQ4b09mZHBpQU5qZTB1Yld5YXctZ2xzQ2h2RjFPVVN3NkxRakFTcFUyRFI2UkZTaF9YYkwxSEdlZGtaNWViX01FY2pKYXltOGMwVHROcHZnTWNIS2hRM1ZtdjNhSlhfd1JtbjhuUUs2MDZXRUZF?oc=5"
-    },
-    {
-      "id": "sy-afp-2026-11-22-captagon-400m",
-      "date": "2026-11-22",
-      "vector": "B",
-      "vectorLabel": "Orta Doğu Sentetik Akışı (AFP)",
-      "severity": "critical",
-      "agency": "AFP (Suriye Narkotik İdaresi Kaynaklı)",
-      "title": "Suriye: 400 Milyon Captagon Hapı ve 12,2 Ton Esrar İmha Edildi",
-      "summary": "Suriye makamları, oyuncak, nargile ve yalıtım malzemelerine gizlenmiş halde yakalanan 400 milyon adet Captagon hapı, 12,2 ton esrar ve 5,4 milyon narkotik hapın imha edildiğini açıkladı.",
-      "country": "Suriye",
-      "iso3": "SYR",
-      "lat": 33.5138,
-      "lon": 36.2765,
-      "entities": [
-        "400M Captagon",
-        "12,2 Ton Esrar",
-        "Doğu Sınır Koridoru"
-      ],
-      "sourceName": "AFP / Times of Israel",
-      "sourceUrl": "https://www.timesofisrael.com/liveblog_entry/syria-destroys-400-million-captagon-pills-in-major-drug-haul/"
-    },
-    {
-      "id": "tr-legal-tr-96fbb3dadd",
-      "date": "2026-11-21",
-      "vector": "A",
-      "vectorLabel": "Türkiye Hukuk, Tahkim & Soruşturma",
-      "severity": "high",
-      "agency": "Türkiye Hukuk & Soruşturma Radarı",
-      "title": "Tutuklu Can Atalay AİHM hükmü sonrası sordu: Hakkımda daha kaç karar verilmeli? - DW.com",
-      "summary": "Tutuklu Can Atalay AİHM hükmü sonrası sordu: Hakkımda daha kaç karar verilmeli? DW.com",
-      "country": "Türkiye",
-      "iso3": "TUR",
-      "lat": 39.9334,
-      "lon": 32.8597,
-      "entities": [
-        "Türkiye Hukuk & Soruşturma Radarı",
-        "Küresel / Çoklu Bölge",
-        "Türkiye Hukuk & Tahkim"
-      ],
-      "sourceName": "Türkiye Mahkeme, Tahkim, MASAK & Soruşturma (TR)",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQaVFtaHdwRWhvUHhYSUttT0hwOTUza01hMURjQ1JjQ3BhQlVoWUo4NlFJVDRhbW1rN3BUcmJBekdFTnBGMGZ1cnBvakNHZlNUaUpkNGRfazd1QUtoY19feGZueHJWeXVQcTlqdDR1SU1sdlY2UVMxcXhybXo5NmJrTjJ0TGZuMm01SkFuREJ0Qk5lY2lHSGJ1Sjh1dld2SDdnZWhsQUhR0gGmAUFVX3lxTE43ZUFpdkljOFVuWFhlU01RYjFwVW9NT01WQ1NwdzJGZnA1QXdjQ0tUOHFGc1VzSjZPd2puQzdGa3hFWTNwdXVZcGFRa0xwZXZqWmZfZjc2aVlFWmZxeVlaSm01NXFFdklOVVkyd000cXl2aTJINkVBUFZOcGg3Zk1QVEtmVFN4YUtwbVBNeHNuS0x4bDZJMk9FWVJRMVhXRlNhQmRZS3c?oc=5"
-    },
-    {
-      "id": "ofac-2026-11-21-iran-oil-aviation",
-      "date": "2026-11-21",
-      "vector": "A",
-      "vectorLabel": "Resmi Yaptırım & Statü",
-      "severity": "high",
-      "agency": "US OFAC",
-      "title": "US OFAC, 4 İran Petrol ve Havacılık Aktörüne Yaptırım Uyguladı; Küba FAQ Güncellemesi Yayımladı",
-      "summary": "OFAC, İran enerji ve havacılık lojistiğinde yer alan dört aktöre ikincil yaptırım riski doğuran SDN kararları açıkladı.",
-      "country": "İran",
-      "iso3": "IRN",
-      "lat": 32.4279,
-      "lon": 53.688,
-      "entities": [
-        "Iranian Oil & Aviation Insiders (4)"
-      ],
-      "sourceName": "US OFAC Recent Actions",
-      "sourceUrl": "https://ofac.treasury.gov/recent-actions"
-    },
-    {
-      "id": "tr-legal-tr-93a3d2aee8",
-      "date": "2026-11-20",
-      "vector": "A",
-      "vectorLabel": "Türkiye Hukuk, Tahkim & Soruşturma",
-      "severity": "high",
-      "agency": "Türkiye Hukuk & Soruşturma Radarı",
-      "title": "\"AİHM kararı derhal uygulanmalı, Atalay tahliye edilmeli\" - agos.com.tr",
-      "summary": "\"AİHM kararı derhal uygulanmalı, Atalay tahliye edilmeli\" agos.com.tr",
-      "country": "Türkiye",
-      "iso3": "TUR",
-      "lat": 39.9334,
-      "lon": 32.8597,
-      "entities": [
-        "Türkiye Hukuk & Soruşturma Radarı",
-        "Küresel / Çoklu Bölge",
-        "Türkiye Hukuk & Tahkim"
-      ],
-      "sourceName": "Türkiye Mahkeme, Tahkim, MASAK & Soruşturma (TR)",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQM2wzVlJTeHFmLW5EYVljNmM1QURtc2tIVGJ2QjJCUGFkY2FOUWtYMXA4UV8tdUZFcDVTRlRLQS1sakhrU2Zac0xnaWN2QzlXT1VYYmQ4N0tXaVcyS2xyQWp5eFJvMkI3bllJbWR0cDdXcDlDMWJtQW5BaklCeFdOZG5wSENRMXJrTUZSLVMtZEdELXJFSF91SQ?oc=5"
-    },
-    {
-      "id": "tr-legal-en-a59dfab06c",
-      "date": "2026-11-20",
-      "vector": "A",
-      "vectorLabel": "Türkiye Hukuk, Tahkim & Soruşturma",
-      "severity": "high",
-      "agency": "Uluslararası Hukuk & Tahkim Radarı",
-      "title": "The Force of Recognition and the Limits of Remedy: The Atalay v. Türkiye Case - Verfassungsblog",
-      "summary": "The Force of Recognition and the Limits of Remedy: The Atalay v. Türkiye Case Verfassungsblog",
-      "country": "Türkiye",
-      "iso3": "TUR",
-      "lat": 39.9334,
-      "lon": 32.8597,
-      "entities": [
-        "Uluslararası Hukuk & Tahkim Radarı",
-        "Türkiye",
-        "Türkiye Hukuk & Tahkim"
-      ],
-      "sourceName": "Türkiye Uluslararası Mahkeme & Tahkim (Halkbank / ICSID / DOJ / ECHR)",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE8zMmVHX3VjVDdrZXFrMm5UWVFzY2JNZTR0MVBoWHY3Wk5RZVdwOVM1WmNsbE5kVXNnNndBSlV2TVZSWkVkNTJlMGVxY3FOclRsUVF2bzhOZkdGUzQ?oc=5"
     }
   ]
 }
