@@ -53,7 +53,22 @@ type FilterKey =
   | "all"
   | "hasDossier"
   | "mfriAlert"
+  | "dsrStress"
   | EwsCountryForecast["flagLevel"];
+
+const CHOKEPOINT_LABELS: Record<string, string> = {
+  HORMUZ: "Hürmüz Boğazı",
+  BOSPORUS: "İstanbul Boğazı",
+  BAB_MANDEB: "Bab el-Mandeb",
+  SUEZ: "Süveyş Kanalı",
+};
+
+const FRED_SERIES_ORDER: { id: string; title: string; unitPrefix: string; unitSuffix: string }[] = [
+  { id: "DCOILBRENTEU", title: "Brent Petrol", unitPrefix: "$", unitSuffix: "/bbl" },
+  { id: "PNGASEUUSDM", title: "Avrupa TTF Gaz", unitPrefix: "$", unitSuffix: "/MMBtu" },
+  { id: "BAMLH0A0HYM2", title: "ABD HY Kredi Makası", unitPrefix: "%", unitSuffix: "" },
+  { id: "BAMLHE00EHYIOAS", title: "Avrupa HY Kredi Makası", unitPrefix: "%", unitSuffix: "" },
+];
 
 export function EwsCalendarClient({
   countries,
@@ -70,6 +85,7 @@ export function EwsCalendarClient({
   const [query, setQuery] = useState("");
   const [expanded, setExpanded] = useState<string | null>("TUR");
   const [showCrit24h, setShowCrit24h] = useState<boolean>(true);
+  const [showShockStrip, setShowShockStrip] = useState<boolean>(true);
   const [showValidation, setShowValidation] = useState<boolean>(true);
 
   const counts = useMemo(() => {
@@ -78,6 +94,7 @@ export function EwsCalendarClient({
       all: countries.length,
       hasDossier: countries.filter((c) => (byIso[c.iso2]?.dossiers?.length ?? 0) > 0).length,
       mfriAlert: countries.filter((c) => (byIso[c.iso2]?.mfri23c ?? 0) >= 1.5).length,
+      dsrStress: countries.filter((c) => (byIso[c.iso2]?.annex3Layer?.bisDsrPct ?? 0) >= 20).length,
       black: countries.filter((c) => c.flagLevel === "black").length,
       red: countries.filter((c) => c.flagLevel === "red").length,
       orange: countries.filter((c) => c.flagLevel === "orange").length,
@@ -91,10 +108,12 @@ export function EwsCalendarClient({
       const sr7 = byIso[c.iso2];
       if (filter === "hasDossier" && !(sr7?.dossiers?.length)) return false;
       if (filter === "mfriAlert" && (sr7?.mfri23c ?? 0) < 1.5) return false;
+      if (filter === "dsrStress" && (sr7?.annex3Layer?.bisDsrPct ?? 0) < 20) return false;
       if (
         filter !== "all" &&
         filter !== "hasDossier" &&
         filter !== "mfriAlert" &&
+        filter !== "dsrStress" &&
         c.flagLevel !== filter
       ) {
         return false;
@@ -115,6 +134,7 @@ export function EwsCalendarClient({
 
   const seal = sr7Hub?.latestSeal;
   const nonInv = sr7Hub?.nonInvestmentPolicy ?? null;
+  const shockStrip = sr7Hub?.physicalShockStrip ?? null;
   const valSuite = sr7Hub?.validationSuite ?? null;
   const featuredDossiers = sr7Hub?.featuredDossiers ?? [];
   const critical24h = sr7Hub?.criticalWatchlist24h ?? [];
@@ -212,6 +232,127 @@ export function EwsCalendarClient({
           </div>
         </div>
       </section>
+
+      {/* 2A. Küresel Fiziksel Şok & Enerji/Kredi Şeridi (IMF PortWatch + FRED) */}
+      {shockStrip && (
+        <section className="bg-white dark:bg-slate-900 border border-[#e2dfd7] dark:border-slate-800 rounded-xl p-5 shadow-sm space-y-4">
+          <button
+            type="button"
+            onClick={() => setShowShockStrip((v) => !v)}
+            className="w-full flex items-center justify-between gap-2 text-left"
+          >
+            <div className="flex flex-wrap items-center gap-2">
+              <AlertTriangle className="w-4 h-4 text-[#b91c1c] dark:text-rose-400 shrink-0" />
+              <span className="font-serif-editorial text-base sm:text-lg font-bold text-[#121417] dark:text-white">
+                Küresel Fiziksel Şok &amp; Enerji/Kredi Şeridi (IMF PortWatch + FRED)
+              </span>
+              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-rose-100 dark:bg-rose-950/60 text-[#8b1e3f] dark:text-rose-300 font-bold">
+                4 STRATEJİK BOĞAZ · 4 ENERJİ/KREDİ MAKASI
+              </span>
+            </div>
+            <ChevronDown
+              className={`w-4 h-4 text-[#64748b] transition-transform shrink-0 ${
+                showShockStrip ? "rotate-180" : ""
+              }`}
+            />
+          </button>
+
+          {showShockStrip && (
+            <div className="space-y-3 pt-1">
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                {shockStrip.chokepoints.map((cp) => {
+                  const dev = cp.devVs5yPct;
+                  const severe = typeof dev === "number" && dev <= -40;
+                  const warn = typeof dev === "number" && dev <= -15 && dev > -40;
+                  return (
+                    <div
+                      key={cp.chokepoint}
+                      className={`rounded-lg border p-3 space-y-1 font-mono ${
+                        severe
+                          ? "border-rose-300 dark:border-rose-800/70 bg-rose-50/50 dark:bg-rose-950/30"
+                          : warn
+                          ? "border-amber-300 dark:border-amber-800/60 bg-amber-50/40 dark:bg-amber-950/20"
+                          : "border-[#e2dfd7] dark:border-slate-800 bg-[#faf9f6] dark:bg-slate-950"
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-1 text-[10px]">
+                        <span className="font-bold text-[#1e3a5f] dark:text-sky-300 truncate">
+                          {CHOKEPOINT_LABELS[cp.chokepoint] ?? cp.chokepoint}
+                        </span>
+                        <span className="text-[#64748b] dark:text-slate-400 shrink-0">
+                          {cp.latestDate}
+                        </span>
+                      </div>
+                      <div
+                        className={`text-base font-bold ${
+                          severe
+                            ? "text-[#991b1b] dark:text-rose-300"
+                            : warn
+                            ? "text-[#c2410c] dark:text-amber-300"
+                            : "text-[#121417] dark:text-white"
+                        }`}
+                      >
+                        {typeof dev === "number"
+                          ? `5Y Sapma: ${dev > 0 ? "+" : ""}${dev.toFixed(1)}%`
+                          : "5Y Sapma: —"}
+                      </div>
+                      <div className="text-[11px] text-[#4a5568] dark:text-slate-300">
+                        30G Ort:{" "}
+                        <strong>
+                          {typeof cp.avg30dVessels === "number"
+                            ? `${cp.avg30dVessels.toFixed(1)} gemi/gün`
+                            : "—"}
+                        </strong>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                {FRED_SERIES_ORDER.map((meta) => {
+                  const s = shockStrip.fredEnergyAndCredit?.[meta.id];
+                  if (!s) return null;
+                  const z = s.zVsHist;
+                  const highZ = typeof z === "number" && z >= 2.0;
+                  return (
+                    <div
+                      key={meta.id}
+                      className="rounded-lg border border-[#e2dfd7] dark:border-slate-800 bg-[#faf9f6] dark:bg-slate-950 p-3 space-y-1 font-mono"
+                    >
+                      <div className="flex items-center justify-between gap-1 text-[10px]">
+                        <span className="font-bold text-[#1e3a5f] dark:text-sky-300 truncate">
+                          {meta.title}
+                        </span>
+                        <span className="text-[#64748b] dark:text-slate-400 shrink-0">
+                          {s.latestDate}
+                        </span>
+                      </div>
+                      <div className="text-base font-bold text-[#121417] dark:text-white">
+                        {typeof s.value === "number"
+                          ? `${meta.unitPrefix}${s.value.toFixed(2)}${meta.unitSuffix}`
+                          : "—"}
+                      </div>
+                      <div className="flex items-center justify-between text-[11px]">
+                        <span className="text-[#64748b] dark:text-slate-400">{meta.id}</span>
+                        <span
+                          className={`px-1.5 py-0.5 rounded font-bold ${
+                            highZ
+                              ? "bg-amber-500 text-slate-950"
+                              : "bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200"
+                          }`}
+                        >
+                          Z: {typeof z === "number" ? `${z >= 0 ? "+" : ""}${z.toFixed(2)}` : "—"}
+                        </span>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+        </section>
+      )}
 
       {/* 2B. Bilimsel Doğrulama Karnesi & Model Sınırları (Veritas Per Se) */}
       {valSuite && (
@@ -526,6 +667,7 @@ export function EwsCalendarClient({
               ["all", `Tümü (${counts.all})`],
               ["hasDossier", `SR7 / Otopsi Hazır (${counts.hasDossier})`],
               ["mfriAlert", `MFRI ≥ 1.5 Sarı Alarm (${counts.mfriAlert})`],
+              ["dsrStress", `DSR ≥ %20 (${counts.dsrStress})`],
               ["black", `Siyah (${counts.black})`],
               ["red", `Kırmızı (${counts.red})`],
               ["orange", `Turuncu (${counts.orange})`],
@@ -717,6 +859,130 @@ export function EwsCalendarClient({
                     </div>
                   </div>
                 )}
+
+                {/* 3 Yeni EWS Katmanı: BIS DSR · Saf Reel Konut · LDI · 74Y WUI · Musluk Kesilmesi */}
+                {sr7?.annex3Layer && (() => {
+                  const ax = sr7.annex3Layer;
+                  const ss = ax.suddenStopDosage;
+                  const rh = ax.bisRealHouse;
+                  const ldi = ax.bisLdi;
+                  const wui = ax.wui74y;
+                  const dsrVal = ax.bisDsrPct;
+                  const dsrCrit = ax.bisDsrTier === "KRITIK_BOGULMA" || (typeof dsrVal === "number" && dsrVal >= 25);
+                  const dsrWarn = !dsrCrit && (ax.bisDsrTier === "YUKSEK_BASKI" || (typeof dsrVal === "number" && dsrVal >= 20));
+                  const highWui = typeof wui?.wuiZ74y === "number" && wui.wuiZ74y >= 2.0;
+
+                  return (
+                    <div className="bg-[#f4f6f9] dark:bg-slate-950/95 border border-[#dbe2ea] dark:border-slate-800 rounded-lg p-2.5 space-y-2">
+                      <div className="flex flex-wrap items-center justify-between gap-1.5 text-[9px] font-mono">
+                        <span className="uppercase tracking-wider text-[#475569] dark:text-slate-400 font-bold">
+                          BIS DSR · SAF REEL KONUT · LDI · 74Y WUI · MUSLUK KESİLMESİ
+                        </span>
+                        <div className="flex flex-wrap gap-1">
+                          {dsrCrit && (
+                            <span className="px-1.5 py-0.5 rounded bg-[#991b1b] text-white font-bold">
+                              DSR KRİTİK BOĞULMA
+                            </span>
+                          )}
+                          {dsrWarn && (
+                            <span className="px-1.5 py-0.5 rounded bg-amber-500 text-slate-950 font-bold">
+                              DSR YÜKSEK BASKI
+                            </span>
+                          )}
+                          {ss?.suddenStopAlert && (
+                            <span className="px-1.5 py-0.5 rounded bg-[#8b1e3f] text-white font-bold">
+                              MUSLUK KESİLMESİ
+                            </span>
+                          )}
+                          {ss?.inParasiteBand && (
+                            <span className="px-1.5 py-0.5 rounded bg-amber-100 dark:bg-amber-900/60 text-amber-900 dark:text-amber-200 font-bold">
+                              PARAZİT BANDI (%0,6–2,5)
+                            </span>
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] font-mono">
+                        <div>
+                          <div className="text-[10px] text-[#64748b] dark:text-slate-400">BIS DSR</div>
+                          <strong
+                            className={
+                              dsrCrit
+                                ? "text-[#991b1b] dark:text-rose-300"
+                                : dsrWarn
+                                ? "text-[#c2410c] dark:text-amber-300"
+                                : "text-[#121417] dark:text-slate-100"
+                            }
+                          >
+                            {typeof dsrVal === "number"
+                              ? `%${dsrVal.toFixed(1)} (${ax.bisDsrQ ?? "-"})`
+                              : "—"}
+                          </strong>
+                        </div>
+                        <div>
+                          <div className="text-[10px] text-[#64748b] dark:text-slate-400">
+                            Reel Konut (BIS R)
+                          </div>
+                          <strong
+                            className={
+                              typeof rh?.realYoyPct === "number" && rh.realYoyPct < 0
+                                ? "text-[#8b1e3f] dark:text-rose-300"
+                                : "text-[#121417] dark:text-slate-100"
+                            }
+                          >
+                            {rh && typeof rh.realYoyPct === "number"
+                              ? `YoY ${rh.realYoyPct > 0 ? "+" : ""}${rh.realYoyPct.toFixed(1)}% · 3Y ${
+                                  typeof rh.real3yPct === "number"
+                                    ? `${rh.real3yPct > 0 ? "+" : ""}${rh.real3yPct.toFixed(1)}%`
+                                    : "—"
+                                }`
+                              : "—"}
+                          </strong>
+                        </div>
+                        <div>
+                          <div className="text-[10px] text-[#64748b] dark:text-slate-400">
+                            BIS LDI / 74Y WUI
+                          </div>
+                          <strong
+                            className={
+                              highWui
+                                ? "text-[#c2410c] dark:text-amber-300"
+                                : "text-[#121417] dark:text-slate-100"
+                            }
+                          >
+                            {ldi && typeof ldi.ldiRatio === "number"
+                              ? `LDI ${ldi.ldiRatio.toFixed(2)}`
+                              : "LDI —"}
+                            {" · "}
+                            {wui && typeof wui.wuiZ74y === "number"
+                              ? `WUI ${wui.wuiZ74y >= 0 ? "+" : ""}${wui.wuiZ74y.toFixed(2)}`
+                              : "WUI —"}
+                          </strong>
+                        </div>
+                        <div>
+                          <div className="text-[10px] text-[#64748b] dark:text-slate-400">
+                            |NHN|/GSYH Dozaj
+                          </div>
+                          <strong
+                            className={
+                              ss?.suddenStopAlert
+                                ? "text-[#991b1b] dark:text-rose-300"
+                                : "text-[#121417] dark:text-slate-100"
+                            }
+                          >
+                            {ss && typeof ss.nhnAbsPctGdp === "number"
+                              ? `%${ss.nhnAbsPctGdp.toFixed(2)} (${
+                                  typeof ss.nhnDelta1yPctGdp === "number"
+                                    ? `1Y ${ss.nhnDelta1yPctGdp >= 0 ? "+" : ""}${ss.nhnDelta1yPctGdp.toFixed(2)}p`
+                                    : ss.year
+                                })`
+                              : "—"}
+                          </strong>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })()}
 
                 {/* Güncel CRON-ULKE Kırılma Özeti */}
                 {sr7?.latestCronHighlight && (

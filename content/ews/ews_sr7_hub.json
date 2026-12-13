@@ -1,5 +1,5 @@
 {
-  "generatedUtc": "2026-12-13T00:45:25.790473+00:00",
+  "generatedUtc": "2026-12-13T01:14:46.070136+00:00",
   "cronFts5Total": 226,
   "latestSeal": {
     "date_utc": "2026-12-12T06:34:25Z",
@@ -24,11 +24,11 @@
   "validationSuite": {
     "verifiedDate": "2026-12-13",
     "macroMoa3": {
-      "rocAuc": 0.7486,
-      "prAuc": 0.7416,
-      "bssVsClim": 0.1443,
-      "fdm01Dprime": 1.012,
-      "rankBssVsClim": 0.2529,
+      "rocAuc": 0.7801,
+      "prAuc": 0.7732,
+      "bssVsClim": 0.1598,
+      "fdm01Dprime": 1.148,
+      "rankBssVsClim": 0.2929,
       "e1Top25HitPct": 75.6,
       "scope": "2006–17 → 2018–24 (n=161 kör OOS)",
       "verdict": "ÇALIŞIYOR"
@@ -83,6 +83,61 @@
         "caveat": "Nominal TL bazlı; enflasyon/USD kontrolü ayrı yapılır"
       }
     }
+  },
+  "physicalShockStrip": {
+    "chokepoints": [
+      {
+        "chokepoint": "HORMUZ",
+        "latestDate": "2026-12-06",
+        "avg30dVessels": 2.4,
+        "devVs5yPct": -96.9
+      },
+      {
+        "chokepoint": "BOSPORUS",
+        "latestDate": "2026-12-06",
+        "avg30dVessels": 44.6,
+        "devVs5yPct": -51.0
+      },
+      {
+        "chokepoint": "BAB_MANDEB",
+        "latestDate": "2026-12-06",
+        "avg30dVessels": 26.6,
+        "devVs5yPct": -46.0
+      },
+      {
+        "chokepoint": "SUEZ",
+        "latestDate": "2026-12-06",
+        "avg30dVessels": 45.5,
+        "devVs5yPct": -14.2
+      }
+    ],
+    "fredEnergyAndCredit": {
+      "DCOILBRENTEU": {
+        "label": "BRENT_CRUDE_USD_BBL",
+        "latestDate": "2026-12-08",
+        "value": 101.36,
+        "zVsHist": 1.41
+      },
+      "PNGASEUUSDM": {
+        "label": "EU_TTF_GAS_USD_MMBTU",
+        "latestDate": "2026-10-01",
+        "value": 28.63,
+        "zVsHist": 2.82
+      },
+      "BAMLH0A0HYM2": {
+        "label": "US_HY_OAS_SPREAD",
+        "latestDate": "2026-12-10",
+        "value": 3.76,
+        "zVsHist": 2.18
+      },
+      "BAMLHE00EHYIOAS": {
+        "label": "EU_HY_OAS_SPREAD",
+        "latestDate": "2026-12-10",
+        "value": 3.61,
+        "zVsHist": 1.19
+      }
+    },
+    "source": "ISOLATED_ANNEX_DB (BIS_DSR + BIS_SPP_R + BIS_LBS + IMF_PORTWATCH + FRED)"
   },
   "featuredDossiers": [
     {
@@ -278,6 +333,34 @@
         "pctHighAbsorption": 12.5,
         "medianVolAnnPct": 28.2
       },
+      "annex3Layer": {
+        "bisDsrPct": 20.9,
+        "bisDsrQ": "2026-Q2",
+        "bisDsrTier": "YUKSEK_BASKI",
+        "bisRealHouse": {
+          "latestQ": "2026-Q2",
+          "realYoyPct": 4.16,
+          "real3yPct": 11.32
+        },
+        "bisLdi": {
+          "latestQ": "2026-Q2",
+          "ldiRatio": -0.2706,
+          "ldiDelta1y": -0.0042
+        },
+        "wui74y": {
+          "latestQ": "2026q2",
+          "wuiVal": 0.085,
+          "wuiZ74y": -0.34
+        },
+        "suddenStopDosage": {
+          "year": 2025,
+          "nhnPctGdp": -0.45,
+          "nhnAbsPctGdp": 0.45,
+          "nhnDelta1yPctGdp": -0.024,
+          "suddenStopAlert": false,
+          "inParasiteBand": false
+        }
+      },
       "dossiers": []
     },
     "BR": {
@@ -320,6 +403,34 @@
         "meanAbsorptionIdx": 54.09,
         "pctHighAbsorption": 26.8,
         "medianVolAnnPct": 40.4
+      },
+      "annex3Layer": {
+        "bisDsrPct": 30.2,
+        "bisDsrQ": "2026-Q2",
+        "bisDsrTier": "KRITIK_BOGULMA",
+        "bisRealHouse": {
+          "latestQ": "2026-Q2",
+          "realYoyPct": 0.92,
+          "real3yPct": 2.85
+        },
+        "bisLdi": {
+          "latestQ": "2026-Q2",
+          "ldiRatio": -0.62,
+          "ldiDelta1y": -0.0306
+        },
+        "wui74y": {
+          "latestQ": "2026q2",
+          "wuiVal": 1.1252,
+          "wuiZ74y": 3.52
+        },
+        "suddenStopDosage": {
+          "year": 2025,
+          "nhnPctGdp": 0.12,
+          "nhnAbsPctGdp": 0.12,
+          "nhnDelta1yPctGdp": 0.379,
+          "suddenStopAlert": false,
+          "inParasiteBand": false
+        }
       },
       "dossiers": []
     },
@@ -365,6 +476,34 @@
         "meanAbsorptionIdx": 50.97,
         "pctHighAbsorption": 32.2,
         "medianVolAnnPct": 25.9
+      },
+      "annex3Layer": {
+        "bisDsrPct": 25.3,
+        "bisDsrQ": "2026-Q2",
+        "bisDsrTier": "KRITIK_BOGULMA",
+        "bisRealHouse": {
+          "latestQ": "2026-Q2",
+          "realYoyPct": -6.72,
+          "real3yPct": -15.78
+        },
+        "bisLdi": {
+          "latestQ": "2026-Q2",
+          "ldiRatio": -0.3321,
+          "ldiDelta1y": -0.0341
+        },
+        "wui74y": {
+          "latestQ": "2026q2",
+          "wuiVal": 1.902,
+          "wuiZ74y": 7.67
+        },
+        "suddenStopDosage": {
+          "year": 2025,
+          "nhnPctGdp": 0.38,
+          "nhnAbsPctGdp": 0.38,
+          "nhnDelta1yPctGdp": 0.548,
+          "suddenStopAlert": false,
+          "inParasiteBand": false
+        }
       },
       "dossiers": [
         {
@@ -424,6 +563,34 @@
         "pctHighAbsorption": 44.1,
         "medianVolAnnPct": 29.1
       },
+      "annex3Layer": {
+        "bisDsrPct": 19.6,
+        "bisDsrQ": "2026-Q2",
+        "bisDsrTier": "NORMAL",
+        "bisRealHouse": {
+          "latestQ": "2026-Q2",
+          "realYoyPct": 2.95,
+          "real3yPct": 8.06
+        },
+        "bisLdi": {
+          "latestQ": "2026-Q2",
+          "ldiRatio": 0.1022,
+          "ldiDelta1y": -0.0011
+        },
+        "wui74y": {
+          "latestQ": "2026q2",
+          "wuiVal": 2.1519,
+          "wuiZ74y": 6.5
+        },
+        "suddenStopDosage": {
+          "year": 2025,
+          "nhnPctGdp": 2.39,
+          "nhnAbsPctGdp": 2.39,
+          "nhnDelta1yPctGdp": 5.18,
+          "suddenStopAlert": false,
+          "inParasiteBand": true
+        }
+      },
       "dossiers": []
     },
     "CL": {
@@ -466,6 +633,34 @@
         "meanAbsorptionIdx": 46.49,
         "pctHighAbsorption": 12.9,
         "medianVolAnnPct": 28.5
+      },
+      "annex3Layer": {
+        "bisDsrPct": null,
+        "bisDsrQ": null,
+        "bisDsrTier": "NORMAL",
+        "bisRealHouse": {
+          "latestQ": "2026-Q2",
+          "realYoyPct": 2.94,
+          "real3yPct": 8.04
+        },
+        "bisLdi": {
+          "latestQ": "2026-Q2",
+          "ldiRatio": -0.3803,
+          "ldiDelta1y": 0.0012
+        },
+        "wui74y": {
+          "latestQ": "2026q2",
+          "wuiVal": 0.6073,
+          "wuiZ74y": 1.54
+        },
+        "suddenStopDosage": {
+          "year": 2025,
+          "nhnPctGdp": -0.51,
+          "nhnAbsPctGdp": 0.51,
+          "nhnDelta1yPctGdp": 0.251,
+          "suddenStopAlert": false,
+          "inParasiteBand": false
+        }
       },
       "dossiers": []
     },
@@ -511,6 +706,34 @@
         "pctHighAbsorption": 31.9,
         "medianVolAnnPct": 33.3
       },
+      "annex3Layer": {
+        "bisDsrPct": 12.1,
+        "bisDsrQ": "2026-Q2",
+        "bisDsrTier": "NORMAL",
+        "bisRealHouse": {
+          "latestQ": "2026-Q2",
+          "realYoyPct": -1.95,
+          "real3yPct": -5.42
+        },
+        "bisLdi": {
+          "latestQ": "2026-Q2",
+          "ldiRatio": 0.0649,
+          "ldiDelta1y": 0.0181
+        },
+        "wui74y": {
+          "latestQ": "2026q2",
+          "wuiVal": 0.5212,
+          "wuiZ74y": 2.09
+        },
+        "suddenStopDosage": {
+          "year": 2025,
+          "nhnPctGdp": 2.5,
+          "nhnAbsPctGdp": 2.5,
+          "nhnDelta1yPctGdp": 2.119,
+          "suddenStopAlert": false,
+          "inParasiteBand": true
+        }
+      },
       "dossiers": []
     },
     "EG": {
@@ -554,6 +777,30 @@
         "meanAbsorptionIdx": 41.45,
         "pctHighAbsorption": 8.0,
         "medianVolAnnPct": 38.1
+      },
+      "annex3Layer": {
+        "bisDsrPct": null,
+        "bisDsrQ": null,
+        "bisDsrTier": "NORMAL",
+        "bisRealHouse": null,
+        "bisLdi": {
+          "latestQ": "2026-Q2",
+          "ldiRatio": -0.1868,
+          "ldiDelta1y": -0.0054
+        },
+        "wui74y": {
+          "latestQ": "2026q2",
+          "wuiVal": 0.6537,
+          "wuiZ74y": 3.61
+        },
+        "suddenStopDosage": {
+          "year": 2025,
+          "nhnPctGdp": 0.67,
+          "nhnAbsPctGdp": 0.67,
+          "nhnDelta1yPctGdp": 0.332,
+          "suddenStopAlert": false,
+          "inParasiteBand": true
+        }
       },
       "dossiers": [
         {
@@ -613,6 +860,34 @@
         "pctHighAbsorption": 24.2,
         "medianVolAnnPct": 31.7
       },
+      "annex3Layer": {
+        "bisDsrPct": 11.8,
+        "bisDsrQ": "2026-Q2",
+        "bisDsrTier": "NORMAL",
+        "bisRealHouse": {
+          "latestQ": "2026-Q2",
+          "realYoyPct": 8.63,
+          "real3yPct": 25.11
+        },
+        "bisLdi": {
+          "latestQ": "2026-Q2",
+          "ldiRatio": -0.0514,
+          "ldiDelta1y": 0.0273
+        },
+        "wui74y": {
+          "latestQ": "2026q2",
+          "wuiVal": 0.7285,
+          "wuiZ74y": 3.15
+        },
+        "suddenStopDosage": {
+          "year": 2025,
+          "nhnPctGdp": 0.18,
+          "nhnAbsPctGdp": 0.18,
+          "nhnDelta1yPctGdp": -0.754,
+          "suddenStopAlert": false,
+          "inParasiteBand": false
+        }
+      },
       "dossiers": []
     },
     "FR": {
@@ -655,6 +930,34 @@
         "meanAbsorptionIdx": 53.15,
         "pctHighAbsorption": 28.9,
         "medianVolAnnPct": 30.5
+      },
+      "annex3Layer": {
+        "bisDsrPct": 20.3,
+        "bisDsrQ": "2026-Q2",
+        "bisDsrTier": "YUKSEK_BASKI",
+        "bisRealHouse": {
+          "latestQ": "2026-Q2",
+          "realYoyPct": -2.84,
+          "real3yPct": -9.44
+        },
+        "bisLdi": {
+          "latestQ": "2026-Q2",
+          "ldiRatio": -0.1663,
+          "ldiDelta1y": 0.0084
+        },
+        "wui74y": {
+          "latestQ": "2026q2",
+          "wuiVal": 0.7222,
+          "wuiZ74y": 2.97
+        },
+        "suddenStopDosage": {
+          "year": 2025,
+          "nhnPctGdp": 0.47,
+          "nhnAbsPctGdp": 0.47,
+          "nhnDelta1yPctGdp": 0.597,
+          "suddenStopAlert": false,
+          "inParasiteBand": false
+        }
       },
       "dossiers": []
     },
@@ -700,6 +1003,34 @@
         "pctHighAbsorption": 12.2,
         "medianVolAnnPct": 29.0
       },
+      "annex3Layer": {
+        "bisDsrPct": 13.0,
+        "bisDsrQ": "2026-Q2",
+        "bisDsrTier": "NORMAL",
+        "bisRealHouse": {
+          "latestQ": "2026-Q2",
+          "realYoyPct": 0.1,
+          "real3yPct": -2.97
+        },
+        "bisLdi": {
+          "latestQ": "2026-Q2",
+          "ldiRatio": -0.0022,
+          "ldiDelta1y": -0.0101
+        },
+        "wui74y": {
+          "latestQ": "2026q2",
+          "wuiVal": 1.4189,
+          "wuiZ74y": 4.35
+        },
+        "suddenStopDosage": {
+          "year": 2025,
+          "nhnPctGdp": 0.45,
+          "nhnAbsPctGdp": 0.45,
+          "nhnDelta1yPctGdp": 0.673,
+          "suddenStopAlert": false,
+          "inParasiteBand": false
+        }
+      },
       "dossiers": []
     },
     "GR": {
@@ -742,6 +1073,34 @@
         "meanAbsorptionIdx": 50.4,
         "pctHighAbsorption": 24.3,
         "medianVolAnnPct": 38.9
+      },
+      "annex3Layer": {
+        "bisDsrPct": null,
+        "bisDsrQ": null,
+        "bisDsrTier": "NORMAL",
+        "bisRealHouse": {
+          "latestQ": "2026-Q2",
+          "realYoyPct": 0.45,
+          "real3yPct": 13.44
+        },
+        "bisLdi": {
+          "latestQ": "2026-Q2",
+          "ldiRatio": 0.1498,
+          "ldiDelta1y": 0.02
+        },
+        "wui74y": {
+          "latestQ": "2026q2",
+          "wuiVal": 0.2598,
+          "wuiZ74y": 0.72
+        },
+        "suddenStopDosage": {
+          "year": 2025,
+          "nhnPctGdp": 1.02,
+          "nhnAbsPctGdp": 1.02,
+          "nhnDelta1yPctGdp": 0.027,
+          "suddenStopAlert": false,
+          "inParasiteBand": true
+        }
       },
       "dossiers": []
     },
@@ -786,6 +1145,34 @@
         "pctHighAbsorption": 20.0,
         "medianVolAnnPct": 30.9
       },
+      "annex3Layer": {
+        "bisDsrPct": 12.5,
+        "bisDsrQ": "2026-Q2",
+        "bisDsrTier": "NORMAL",
+        "bisRealHouse": {
+          "latestQ": "2026-Q2",
+          "realYoyPct": -0.28,
+          "real3yPct": 3.02
+        },
+        "bisLdi": {
+          "latestQ": "2026-Q2",
+          "ldiRatio": -0.2697,
+          "ldiDelta1y": -0.0271
+        },
+        "wui74y": {
+          "latestQ": "2026q2",
+          "wuiVal": 0.4428,
+          "wuiZ74y": 1.58
+        },
+        "suddenStopDosage": {
+          "year": 2025,
+          "nhnPctGdp": -0.05,
+          "nhnAbsPctGdp": 0.05,
+          "nhnDelta1yPctGdp": -0.105,
+          "suddenStopAlert": false,
+          "inParasiteBand": false
+        }
+      },
       "dossiers": []
     },
     "IT": {
@@ -828,6 +1215,34 @@
         "meanAbsorptionIdx": 56.09,
         "pctHighAbsorption": 38.5,
         "medianVolAnnPct": 32.9
+      },
+      "annex3Layer": {
+        "bisDsrPct": 9.5,
+        "bisDsrQ": "2026-Q2",
+        "bisDsrTier": "NORMAL",
+        "bisRealHouse": {
+          "latestQ": "2026-Q2",
+          "realYoyPct": 0.97,
+          "real3yPct": 5.3
+        },
+        "bisLdi": {
+          "latestQ": "2026-Q2",
+          "ldiRatio": -0.2479,
+          "ldiDelta1y": -0.019
+        },
+        "wui74y": {
+          "latestQ": "2026q2",
+          "wuiVal": 0.2253,
+          "wuiZ74y": 0.26
+        },
+        "suddenStopDosage": {
+          "year": 2025,
+          "nhnPctGdp": -0.01,
+          "nhnAbsPctGdp": 0.01,
+          "nhnDelta1yPctGdp": -1.234,
+          "suddenStopAlert": true,
+          "inParasiteBand": false
+        }
       },
       "dossiers": []
     },
@@ -872,6 +1287,34 @@
         "meanAbsorptionIdx": 50.26,
         "pctHighAbsorption": 25.3,
         "medianVolAnnPct": 34.2
+      },
+      "annex3Layer": {
+        "bisDsrPct": 15.6,
+        "bisDsrQ": "2026-Q2",
+        "bisDsrTier": "NORMAL",
+        "bisRealHouse": {
+          "latestQ": "2025-Q4",
+          "realYoyPct": 2.43,
+          "real3yPct": 1.35
+        },
+        "bisLdi": {
+          "latestQ": "2026-Q2",
+          "ldiRatio": -0.2216,
+          "ldiDelta1y": 0.0376
+        },
+        "wui74y": {
+          "latestQ": "2026q2",
+          "wuiVal": 0.2844,
+          "wuiZ74y": 0.69
+        },
+        "suddenStopDosage": {
+          "year": 2025,
+          "nhnPctGdp": -0.31,
+          "nhnAbsPctGdp": 0.31,
+          "nhnDelta1yPctGdp": 0.33,
+          "suddenStopAlert": false,
+          "inParasiteBand": false
+        }
       },
       "dossiers": [
         {
@@ -931,6 +1374,34 @@
         "meanAbsorptionIdx": 40.05,
         "pctHighAbsorption": 6.0,
         "medianVolAnnPct": 39.5
+      },
+      "annex3Layer": {
+        "bisDsrPct": 18.6,
+        "bisDsrQ": "2026-Q2",
+        "bisDsrTier": "NORMAL",
+        "bisRealHouse": {
+          "latestQ": "2026-Q2",
+          "realYoyPct": -0.47,
+          "real3yPct": -5.83
+        },
+        "bisLdi": {
+          "latestQ": "2026-Q2",
+          "ldiRatio": -0.4107,
+          "ldiDelta1y": -0.1204
+        },
+        "wui74y": {
+          "latestQ": "2026q2",
+          "wuiVal": 0.0713,
+          "wuiZ74y": -0.27
+        },
+        "suddenStopDosage": {
+          "year": 2025,
+          "nhnPctGdp": -0.19,
+          "nhnAbsPctGdp": 0.19,
+          "nhnDelta1yPctGdp": -0.009,
+          "suddenStopAlert": false,
+          "inParasiteBand": false
+        }
       },
       "dossiers": [
         {
@@ -1004,6 +1475,34 @@
         "pctHighAbsorption": 17.5,
         "medianVolAnnPct": 31.7
       },
+      "annex3Layer": {
+        "bisDsrPct": 5.1,
+        "bisDsrQ": "2026-Q2",
+        "bisDsrTier": "NORMAL",
+        "bisRealHouse": {
+          "latestQ": "2026-Q2",
+          "realYoyPct": 3.24,
+          "real3yPct": 12.4
+        },
+        "bisLdi": {
+          "latestQ": "2026-Q2",
+          "ldiRatio": 0.1371,
+          "ldiDelta1y": 0.0618
+        },
+        "wui74y": {
+          "latestQ": "2026q2",
+          "wuiVal": 1.5828,
+          "wuiZ74y": 5.82
+        },
+        "suddenStopDosage": {
+          "year": 2025,
+          "nhnPctGdp": 0.27,
+          "nhnAbsPctGdp": 0.27,
+          "nhnDelta1yPctGdp": 0.022,
+          "suddenStopAlert": false,
+          "inParasiteBand": false
+        }
+      },
       "dossiers": [
         {
           "slug": "kuresel-narko-likidite-ve-nekro-aklama-dosyasi",
@@ -1058,6 +1557,34 @@
         "pctHighAbsorption": 0.0,
         "medianVolAnnPct": 22.9
       },
+      "annex3Layer": {
+        "bisDsrPct": 15.3,
+        "bisDsrQ": "2026-Q2",
+        "bisDsrTier": "NORMAL",
+        "bisRealHouse": {
+          "latestQ": "2026-Q2",
+          "realYoyPct": -0.99,
+          "real3yPct": 2.86
+        },
+        "bisLdi": {
+          "latestQ": "2026-Q2",
+          "ldiRatio": -0.3883,
+          "ldiDelta1y": -0.0027
+        },
+        "wui74y": {
+          "latestQ": "2026q2",
+          "wuiVal": 0.9411,
+          "wuiZ74y": 3.14
+        },
+        "suddenStopDosage": {
+          "year": 2025,
+          "nhnPctGdp": -0.43,
+          "nhnAbsPctGdp": 0.43,
+          "nhnDelta1yPctGdp": -0.496,
+          "suddenStopAlert": false,
+          "inParasiteBand": false
+        }
+      },
       "dossiers": []
     },
     "NL": {
@@ -1100,6 +1627,34 @@
         "meanAbsorptionIdx": 44.87,
         "pctHighAbsorption": 23.7,
         "medianVolAnnPct": 34.0
+      },
+      "annex3Layer": {
+        "bisDsrPct": 26.2,
+        "bisDsrQ": "2026-Q2",
+        "bisDsrTier": "KRITIK_BOGULMA",
+        "bisRealHouse": {
+          "latestQ": "2026-Q2",
+          "realYoyPct": 1.21,
+          "real3yPct": 12.17
+        },
+        "bisLdi": {
+          "latestQ": "2026-Q2",
+          "ldiRatio": -0.0067,
+          "ldiDelta1y": 0.0179
+        },
+        "wui74y": {
+          "latestQ": "2026q2",
+          "wuiVal": 1.0685,
+          "wuiZ74y": 4.84
+        },
+        "suddenStopDosage": {
+          "year": 2025,
+          "nhnPctGdp": -0.6,
+          "nhnAbsPctGdp": 0.6,
+          "nhnDelta1yPctGdp": 0.218,
+          "suddenStopAlert": false,
+          "inParasiteBand": true
+        }
       },
       "dossiers": [
         {
@@ -1159,6 +1714,34 @@
         "pctHighAbsorption": 13.6,
         "medianVolAnnPct": 36.7
       },
+      "annex3Layer": {
+        "bisDsrPct": 28.4,
+        "bisDsrQ": "2026-Q2",
+        "bisDsrTier": "KRITIK_BOGULMA",
+        "bisRealHouse": {
+          "latestQ": "2026-Q2",
+          "realYoyPct": 1.29,
+          "real3yPct": 1.38
+        },
+        "bisLdi": {
+          "latestQ": "2026-Q2",
+          "ldiRatio": -0.1634,
+          "ldiDelta1y": 0.0478
+        },
+        "wui74y": {
+          "latestQ": "2026q2",
+          "wuiVal": 0.0917,
+          "wuiZ74y": -0.38
+        },
+        "suddenStopDosage": {
+          "year": 2025,
+          "nhnPctGdp": 4.06,
+          "nhnAbsPctGdp": 4.06,
+          "nhnDelta1yPctGdp": 5.783,
+          "suddenStopAlert": false,
+          "inParasiteBand": false
+        }
+      },
       "dossiers": [
         {
           "slug": "kuresel-ai-veri-merkezi-kredi-catlagi-ve-asya-cip-aktarimi",
@@ -1217,6 +1800,34 @@
         "pctHighAbsorption": 5.7,
         "medianVolAnnPct": 37.2
       },
+      "annex3Layer": {
+        "bisDsrPct": 6.2,
+        "bisDsrQ": "2026-Q2",
+        "bisDsrTier": "NORMAL",
+        "bisRealHouse": {
+          "latestQ": "2026-Q2",
+          "realYoyPct": 3.29,
+          "real3yPct": 18.75
+        },
+        "bisLdi": {
+          "latestQ": "2026-Q2",
+          "ldiRatio": -0.1845,
+          "ldiDelta1y": 0.0259
+        },
+        "wui74y": {
+          "latestQ": "2026q2",
+          "wuiVal": 0.1608,
+          "wuiZ74y": 0.15
+        },
+        "suddenStopDosage": {
+          "year": 2025,
+          "nhnPctGdp": -1.08,
+          "nhnAbsPctGdp": 1.08,
+          "nhnDelta1yPctGdp": 0.12,
+          "suddenStopAlert": false,
+          "inParasiteBand": true
+        }
+      },
       "dossiers": []
     },
     "SG": {
@@ -1260,6 +1871,34 @@
         "meanAbsorptionIdx": 44.92,
         "pctHighAbsorption": 17.9,
         "medianVolAnnPct": 23.9
+      },
+      "annex3Layer": {
+        "bisDsrPct": null,
+        "bisDsrQ": null,
+        "bisDsrTier": "NORMAL",
+        "bisRealHouse": {
+          "latestQ": "2026-Q2",
+          "realYoyPct": 1.05,
+          "real3yPct": 6.98
+        },
+        "bisLdi": {
+          "latestQ": "2026-Q2",
+          "ldiRatio": -0.0144,
+          "ldiDelta1y": -0.0717
+        },
+        "wui74y": {
+          "latestQ": "2026q2",
+          "wuiVal": 0.6506,
+          "wuiZ74y": 2.64
+        },
+        "suddenStopDosage": {
+          "year": 2025,
+          "nhnPctGdp": -0.18,
+          "nhnAbsPctGdp": 0.18,
+          "nhnDelta1yPctGdp": -0.695,
+          "suddenStopAlert": false,
+          "inParasiteBand": false
+        }
       },
       "dossiers": [
         {
@@ -1319,6 +1958,34 @@
         "pctHighAbsorption": 0.0,
         "medianVolAnnPct": 44.2
       },
+      "annex3Layer": {
+        "bisDsrPct": 27.4,
+        "bisDsrQ": "2026-Q2",
+        "bisDsrTier": "KRITIK_BOGULMA",
+        "bisRealHouse": {
+          "latestQ": "2026-Q2",
+          "realYoyPct": -5.46,
+          "real3yPct": -19.92
+        },
+        "bisLdi": {
+          "latestQ": "2026-Q2",
+          "ldiRatio": -0.4013,
+          "ldiDelta1y": -0.1045
+        },
+        "wui74y": {
+          "latestQ": "2026q2",
+          "wuiVal": 0.5422,
+          "wuiZ74y": 1.68
+        },
+        "suddenStopDosage": {
+          "year": 2025,
+          "nhnPctGdp": -0.37,
+          "nhnAbsPctGdp": 0.37,
+          "nhnDelta1yPctGdp": 0.198,
+          "suddenStopAlert": false,
+          "inParasiteBand": false
+        }
+      },
       "dossiers": [
         {
           "slug": "turkiye-varlik-barisi-sayistay-ve-mfri-23c-otopsisi",
@@ -1372,6 +2039,34 @@
         "meanAbsorptionIdx": 57.85,
         "pctHighAbsorption": 46.9,
         "medianVolAnnPct": 32.9
+      },
+      "annex3Layer": {
+        "bisDsrPct": 14.2,
+        "bisDsrQ": "2026-Q2",
+        "bisDsrTier": "NORMAL",
+        "bisRealHouse": {
+          "latestQ": "2026-Q2",
+          "realYoyPct": -2.6,
+          "real3yPct": -1.6
+        },
+        "bisLdi": {
+          "latestQ": "2026-Q2",
+          "ldiRatio": -0.252,
+          "ldiDelta1y": -0.0032
+        },
+        "wui74y": {
+          "latestQ": "2026q2",
+          "wuiVal": 1.4068,
+          "wuiZ74y": 4.85
+        },
+        "suddenStopDosage": {
+          "year": 2025,
+          "nhnPctGdp": -0.41,
+          "nhnAbsPctGdp": 0.41,
+          "nhnDelta1yPctGdp": -0.241,
+          "suddenStopAlert": false,
+          "inParasiteBand": false
+        }
       },
       "dossiers": [
         {

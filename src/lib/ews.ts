@@ -89,6 +89,55 @@ export interface EwsNonInvestmentPolicy {
   statement: string;
 }
 
+export interface EwsChokepointShock {
+  chokepoint: string;
+  latestDate: string;
+  avg30dVessels: number | null;
+  devVs5yPct: number | null;
+}
+
+export interface EwsFredShockSeries {
+  label: string;
+  latestDate: string;
+  value: number | null;
+  zVsHist: number | null;
+}
+
+export interface EwsPhysicalShockStrip {
+  chokepoints: EwsChokepointShock[];
+  fredEnergyAndCredit: Record<string, EwsFredShockSeries>;
+  source: string;
+}
+
+export interface EwsAnnex3Layer {
+  bisDsrPct: number | null;
+  bisDsrQ: string | null;
+  bisDsrTier: string;
+  bisRealHouse: {
+    latestQ: string;
+    realYoyPct: number | null;
+    real3yPct: number | null;
+  } | null;
+  bisLdi: {
+    latestQ: string;
+    ldiRatio: number | null;
+    ldiDelta1y: number | null;
+  } | null;
+  wui74y: {
+    latestQ: string;
+    wuiVal: number | null;
+    wuiZ74y: number | null;
+  } | null;
+  suddenStopDosage: {
+    year: number;
+    nhnPctGdp: number | null;
+    nhnAbsPctGdp: number | null;
+    nhnDelta1yPctGdp: number | null;
+    suddenStopAlert: boolean;
+    inParasiteBand: boolean;
+  } | null;
+}
+
 export interface EwsValidationSuite {
   verifiedDate: string;
   macroMoa3: {
@@ -174,6 +223,7 @@ export interface EwsSr7CountryData {
     siphonRegime: number | null;
   } | null;
   shadowLiquidity?: EwsShadowLiquidityCountry | null;
+  annex3Layer?: EwsAnnex3Layer | null;
   dossiers: EwsSr7DossierCard[];
 }
 
@@ -191,6 +241,7 @@ export interface EwsSr7HubPayload {
   };
   validationSuite?: EwsValidationSuite | null;
   nonInvestmentPolicy?: EwsNonInvestmentPolicy | null;
+  physicalShockStrip?: EwsPhysicalShockStrip | null;
   featuredDossiers: EwsSr7FeaturedDossier[];
   criticalWatchlist24h: EwsCriticalWatchItem[];
   byIso2: Record<string, EwsSr7CountryData>;
