@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kuzey Atlantik'ten Türkiye'ye Eşzamanlı Mali Denetim Dalgası: Kanada MSB Dondurması, Lüksemburg 6,81T € Fon Ağı, AMLA 2027 ve Kripto Bahis Operasyonları</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  :root {
+    --bg:#F8FAFC; --surface:#FFFFFF; --surface-alt:#F1F5F9; --text:#0F172A;
+    --muted:#475569; --border:#CBD5E1; --accent:#1E3A8A; --amber:#B45309; --rose:#9F1239; --teal:#0F766E;
+  }
+  html.dark {
+    --bg:#090E1A; --surface:#111827; --surface-alt:#1E293B; --text:#F1F5F9;
+    --muted:#94A3B8; --border:#334155; --accent:#60A5FA; --amber:#FBBF24; --rose:#FB7185; --teal:#2DD4BF;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:'Inter',system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.68; }
+  .top-ethic { background:#0F172A; color:#E2E8F0; font-size:12px; padding:10px 16px; border-bottom:1px solid #334155; }
+  .wrap { max-width:1160px; margin:0 auto; padding:0 16px; }
+  .row-between { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+  .pill { display:inline-flex; align-items:center; gap:5px; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:600; border:1px solid var(--border); background:var(--surface); color:var(--text); text-decoration:none; cursor:pointer; }
+  .hero { background:var(--surface); border-bottom:1px solid var(--border); padding:24px 0 20px; }
+  .badge { display:inline-block; padding:3px 9px; border-radius:999px; font-size:11px; font-weight:700; letter-spacing:.03em; }
+  .b-ver { background:#DCFCE7; color:#166534; }
+  .b-warn { background:#FEF3C7; color:#92400E; }
+  html.dark .b-ver { background:#064E3B; color:#A7F3D0; }
+  html.dark .b-warn { background:#78350F; color:#FDE68A; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:20px; margin-top:20px; box-shadow:0 2px 8px rgba(15,23,42,.04); }
+  .grid-4 { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-top:16px; }
+  .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:18px; margin-top:16px; }
+  .grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin-top:12px; }
+  .kpi { background:var(--surface-alt); border:1px solid var(--border); border-radius:12px; padding:14px; }
+  .kpi-label { font-size:11px; font-weight:700; text-transform:uppercase; color:var(--muted); }
+  .kpi-val { font-size:24px; font-weight:800; margin:4px 0; color:var(--accent); }
+  .kpi-sub { font-size:12px; color:var(--muted); }
+  .chart-wrap { position:relative; height:300px; width:100%; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { padding:10px 12px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top; }
+  th { background:var(--surface-alt); font-weight:700; }
+  .term-tip { border-bottom:1.5px dotted var(--accent); cursor:help; position:relative; font-weight:700; outline:none; }
+  .term-tip .tip-body { display:none; position:absolute; left:0; bottom:130%; width:270px; background:#0F172A; color:#F8FAFC; padding:9px 11px; border-radius:8px; font-size:11.5px; font-weight:400; line-height:1.45; z-index:50; border:1px solid #334155; box-shadow:0 10px 24px rgba(0,0,0,.4); }
+  .term-tip:hover .tip-body, .term-tip:focus .tip-body { display:block; }
+  .why-box { background:var(--surface-alt); border:1px solid var(--border); border-left:4px solid var(--accent); border-radius:10px; padding:14px; }
+  @keyframes flowDash { to { stroke-dashoffset:-48; } }
+  .anim-flow { stroke-dasharray:8 6; animation:flowDash 1.4s linear infinite; }
+  .en { display:none; }
+  html.lang-en .tr { display:none; }
+  html.lang-en .en { display:inline; }
+  html.lang-en .en-block { display:block; }
+  html.lang-en .tr-block { display:none; }
+  .en-block { display:none; }
+  .tr-block { display:block; }
+</style>
+</head>
+<body>
+
+<div class="top-ethic">
+  <div class="wrap row-between">
+    <div>
+      <span class="tr">Bu sayfa bilimsel tarafsızlık ilkesiyle, İnsan Hakları Evrensel Beyannamesi'ni şiar edinmiş kâr amacı gütmeyen bağımsız açık kaynak araştırma ve haber sayfasıdır.</span>
+      <span class="en">Non-profit independent open-source investigative news page guided by scientific neutrality and the Universal Declaration of Human Rights.</span>
+      <a href="/katki-ve-elestiri" style="color:#7DD3FC;margin-left:6px;font-weight:700;">
+        <span class="tr">Öneri ve hata bildirimi →</span>
+        <span class="en">Feedback &amp; corrections →</span>
+      </a>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+      <button class="pill" onclick="toggleLang()" id="langBtn">🌐 EN-US</button>
+      <button class="pill" onclick="toggleTheme()" id="themeBtn">🌙 Karanlık Mod</button>
+      <a id="sh-wa" target="_blank" rel="noopener" class="pill">WhatsApp</a>
+      <a id="sh-li" target="_blank" rel="noopener" class="pill">LinkedIn</a>
+      <a id="sh-x" target="_blank" rel="noopener" class="pill">X</a>
+      <a id="sh-fb" target="_blank" rel="noopener" class="pill">Facebook</a>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px;">
+      <span class="badge b-ver">[VERIFIED] 14 ARALIK 2026 ÖZEL DOSYA</span>
+      <span class="badge b-warn"><span class="term-tip" tabindex="0">DSRB-9<span class="tip-body">Defence, Security and Resilience Bank: 30 Kasım 2026'da Lüksemburg'da 9 kurucu ülke (CA, LU, BE, GR, TR, AL, RO, LV, UA) tarafından imzalanan 100 milyar € ölçekli çok taraflı savunma bankası.</span></span> KURUCU HATTI · CA · LU · EU · TR</span>
+      <span style="font-size:12px;color:var(--muted);">💡 <span class="tr">Altı çizili kısaltmaların üzerine gelerek veya dokunarak tanımlarını okuyabilirsiniz.</span><span class="en">Hover or tap underlined acronyms for definitions.</span></span>
+    </div>
+    <h1 style="margin:0 0 8px 0;font-size:clamp(1.35rem,2.6vw,2rem);line-height:1.25;">
+      <span class="tr">Kuzey Atlantik'ten Türkiye'ye Eşzamanlı Mali Denetim Dalgası: Kanada MSB Dondurması, Lüksemburg 6,81T € Fon Ağı, AMLA 2027 ve Kripto Bahis Operasyonları</span>
+      <span class="en">Transatlantic to Türkiye Financial Oversight Wave: Canada's MSB Registration Freeze, Luxembourg's €6.81T Fund Hub, AMLA 2027 &amp; Crypto Betting Crackdowns</span>
+    </h1>
+    <p style="margin:0;color:var(--muted);font-size:0.95rem;">
+      <span class="tr">Aralık 2026'nın ilk iki haftasında Kanada, Lüksemburg/AB ve Türkiye'de açıklanan resmi kararlar ve adli operasyonlar; <span class="term-tip" tabindex="0">MSB<span class="tip-body">Money Services Business: Döviz alım-satımı, havale ve kripto/sanal varlık transferi sunan kayıtlı para hizmetleri işletmeleri.</span></span> lisans arbitrajı, 6,813 trilyon €'luk fon yoğunlaşması ve blokzincir tahmin piyasaları üzerinden yürütülen milyarlarca liralık akışı aynı nedensellik zincirinde birleştirdi.</span>
+      <span class="en">Official actions across Canada, Luxembourg/EU, and Türkiye in early December 2026 expose a single causal chain linking MSB license arbitrage, a €6.813T fund hub, and multi-billion-lira crypto prediction market probes.</span>
+    </p>
+
+    <div class="grid-4">
+      <div class="kpi">
+        <div class="kpi-label"><span class="tr">Kanada <span class="term-tip" tabindex="0">FINTRAC<span class="tip-body">Financial Transactions and Reports Analysis Centre of Canada: Kanada Mali İstihbarat ve Kara Para Aklamayla Mücadele Kurumu.</span></span></span><span class="en">Canada <span class="term-tip" tabindex="0">FINTRAC<span class="tip-body">Financial Transactions and Reports Analysis Centre of Canada: Canada's FIU and AML regulator.</span></span></span></div>
+        <div class="kpi-val">+%175,2</div>
+        <div class="kpi-sub"><span class="tr">Yeni MSB başvurusu (509→1.401); 2026 <span class="term-tip" tabindex="0">YTD<span class="tip-body">Year-to-Date: Yılbaşından (1 Ocak 2026) bu yana geçen dönem.</span></span> 168 iptal &amp; C$198M+ ceza</span><span class="en">New MSBs (509→1,401); 168 revocations YTD &amp; C$198M+ fines</span></div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label"><span class="tr">Lüksemburg <span class="term-tip" tabindex="0">CSSF<span class="tip-body">Commission de Surveillance du Secteur Financier: Lüksemburg Mali Sektör Denetim Komisyonu.</span></span></span><span class="en">Luxembourg <span class="term-tip" tabindex="0">CSSF<span class="tip-body">Commission de Surveillance du Secteur Financier: Luxembourg's financial regulator.</span></span></span></div>
+        <div class="kpi-val">6,813 T€</div>
+        <div class="kpi-sub"><span class="tr">Ekim 2026 net varlık (+%10,56 <span class="term-tip" tabindex="0">YoY<span class="tip-body">Year-over-Year: Bir önceki yılın aynı dönemine göre yıllık değişim oranı.</span></span> · 13.213 birim)</span><span class="en">Oct 2026 net assets (+10.56% YoY · 13,213 active units)</span></div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label"><span class="tr">İstanbul + Mersin <span class="term-tip" tabindex="0">CBS<span class="tip-body">Cumhuriyet Başsavcılığı: Türkiye'de adli soruşturmaları koordine eden yargı makamı.</span></span></span><span class="en">Istanbul + Mersin Probes</span></div>
+        <div class="kpi-val">9,6 Mr TL</div>
+        <div class="kpi-sub"><span class="tr">8,1 Mr TL (tahmin piyasası, 18 gözaltı) + 1,5 Mr TL / $29M (55 gözaltı)</span><span class="en">TRY 8.1B (prediction mkts, 18 held) + TRY 1.5B / $29M (55 held)</span></div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label"><span class="tr">AB <span class="term-tip" tabindex="0">AMLA<span class="tip-body">Authority for Anti-Money Laundering and Countering the Financing of Terrorism: Frankfurt merkezli AB Kara Para Aklamayla Mücadele Otoritesi.</span></span> Takvimi</span><span class="en">EU <span class="term-tip" tabindex="0">AMLA<span class="tip-body">Authority for Anti-Money Laundering and Countering the Financing of Terrorism (Frankfurt).</span></span> Schedule</span></div>
+        <div class="kpi-val">2027–2028</div>
+        <div class="kpi-sub"><span class="tr">10.07.2027 <span class="term-tip" tabindex="0">AMLR<span class="tip-body">Anti-Money Laundering Regulation (EU) 2024/1624: AB Tek Kural Kitabı Kara Para Aklama Tüzüğü.</span></span> · 01.01.2028 <span class="term-tip" tabindex="0">BWRA<span class="tip-body">Business-Wide Risk Assessment: Kurumların tüm iş kollarını kapsayan zorunlu kara para risk değerlendirmesi.</span></span></span><span class="en">Jul 10, 2027 AMLR · Jan 1, 2028 BWRA &amp; Monitoring</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" style="padding-bottom:44px;">
+
+  <!-- ANIMATED SVG MAP -->
+  <section class="card">
+    <h2 style="margin-top:0;font-size:1.15rem;">
+      <span class="tr">Animasyonlu Sistem Haritası: DSRB-9 Kurucu Hatlarında 4 Cepheli Denetim Kıskacı (Aralık 2026)</span>
+      <span class="en">Animated System Map: Four-Front Oversight Convergence Across DSRB-9 Jurisdictions (Dec 2026)</span>
+    </h2>
+    <div style="overflow-x:auto;background:#090E1A;border:1px solid #334155;border-radius:12px;padding:12px;">
+      <svg viewBox="0 0 960 220" style="width:100%;min-width:660px;height:auto;">
+        <rect x="20" y="24" width="210" height="68" rx="10" fill="#1E3A8A"/>
+        <text x="125" y="49" fill="#F8FAFC" font-size="12" font-weight="bold" text-anchor="middle">1. Kanada (DSRB Genel Merkez)</text>
+        <text x="125" y="68" fill="#BAE6FD" font-size="10" text-anchor="middle">7 Ara: Yeni MSB Donduruldu · 168 İptal</text>
+
+        <rect x="265" y="24" width="210" height="68" rx="10" fill="#0F766E"/>
+        <text x="370" y="49" fill="#F8FAFC" font-size="12" font-weight="bold" text-anchor="middle">2. Lüksemburg (CSSF 26/22)</text>
+        <text x="370" y="68" fill="#CCFBF1" font-size="10" text-anchor="middle">6,813T € Fon · 2.950 UCI / 13.213 Birim</text>
+
+        <rect x="510" y="24" width="210" height="68" rx="10" fill="#B45309"/>
+        <text x="615" y="49" fill="#F8FAFC" font-size="12" font-weight="bold" text-anchor="middle">3. Frankfurt (AB AMLA)</text>
+        <text x="615" y="68" fill="#FEF3C7" font-size="10" text-anchor="middle">BWRA &amp; İzleme Kılavuzu (AMLR Md.3 Riski)</text>
+
+        <rect x="755" y="24" width="185" height="68" rx="10" fill="#9F1239"/>
+        <text x="847" y="49" fill="#F8FAFC" font-size="12" font-weight="bold" text-anchor="middle">4. Türkiye (İst &amp; Mersin)</text>
+        <text x="847" y="68" fill="#FECDD3" font-size="10" text-anchor="middle">73 Gözaltı · 9,6 Mr TL Kripto/Bahis</text>
+
+        <line x1="230" y1="58" x2="265" y2="58" stroke="#38BDF8" stroke-width="3" class="anim-flow"/>
+        <line x1="475" y1="58" x2="510" y2="58" stroke="#34D399" stroke-width="3" class="anim-flow"/>
+        <line x1="720" y1="58" x2="755" y2="58" stroke="#FBBF24" stroke-width="3" class="anim-flow"/>
+
+        <rect x="145" y="132" width="670" height="64" rx="10" fill="#1E293B" stroke="#64748B" stroke-width="1.5"/>
+        <text x="480" y="158" fill="#F8FAFC" font-size="12" font-weight="bold" text-anchor="middle">Ortak Nedensellik: Lisans Arbitrajı Kapanırken Kayıt Dışı Akış Kripto/Fon Raylarına Kayıyor</text>
+        <text x="480" y="177" fill="#CBD5E1" font-size="10.5" text-anchor="middle">Kanada MSB rozetini dondurdu; Türkiye kripto bahis/tahmin hatlarına vurdu; AB ise 2027 AMLR öncesi denetim boşluğunu kapatıyor.</text>
+        <path d="M 125 92 L 125 112 L 847 112 L 847 92" fill="none" stroke="#38BDF8" stroke-width="2" class="anim-flow"/>
+        <line x1="480" y1="112" x2="480" y2="132" stroke="#38BDF8" stroke-width="2" class="anim-flow"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- CHARTS -->
+  <section class="grid-2">
+    <div class="card" style="margin-top:0;">
+      <h3 style="margin-top:0;font-size:1rem;">
+        <span class="tr">Kanada FINTRAC: Yeni MSB Kayıtları &amp; İptal Dalgası</span>
+        <span class="en">Canada FINTRAC: New MSB Registrations vs. Revocations</span>
+      </h3>
+      <div class="chart-wrap"><canvas id="caChart"></canvas></div>
+    </div>
+    <div class="card" style="margin-top:0;">
+      <h3 style="margin-top:0;font-size:1rem;">
+        <span class="tr">Türkiye Kripto / Bahis Soruşturmaları (Milyar TL)</span>
+        <span class="en">Türkiye Crypto &amp; Betting Investigations (TRY Billion)</span>
+      </h3>
+      <div class="chart-wrap"><canvas id="trChart"></canvas></div>
+    </div>
+  </section>
+
+  <!-- 1. CANADA -->
+  <section class="card">
+    <h2 style="margin-top:0;font-size:1.2rem;">
+      <span class="tr">1. Kanada: "Lisans Arbitrajı"na Karşı Süresiz <span class="term-tip" tabindex="0">MSB<span class="tip-body">Money Services Business: Kanada'da FINTRAC'a kayıtlı döviz, havale ve kripto para transferi işletmeleri.</span></span> Dondurması (7–11 Aralık 2026)</span>
+      <span class="en">1. Canada: Indefinite Freeze on New <span class="term-tip" tabindex="0">MSB<span class="tip-body">Money Services Business: FX, remittance, and virtual asset service providers registered with FINTRAC.</span></span> Registrations (Dec 7–11, 2026)</span>
+    </h2>
+    <div class="tr-block">
+      <p>Kanada Maliye ve Ulusal Gelirler Bakanı <strong>François-Philippe Champagne</strong>, 7 Aralık 2026 tarihli direktifiyle <span class="term-tip" tabindex="0">FINTRAC<span class="tip-body">Financial Transactions and Reports Analysis Centre of Canada: Kanada Mali İstihbarat Birimi.</span></span>'a yeni MSB kayıtlarını süresiz dondurma talimatı verdi. Mevcut uyumlu MSB'lerin yenileme hakları korunurken, denetim kaynakları mevcut kütükteki suistimalleri temizlemeye kaydırıldı.</p>
+      <p>Yeni MSB başvuruları 2024–25'teki <strong>509</strong> düzeyinden 2025–26'da <strong>1.401</strong>'e (+%175,2), toplam kayıtlı MSB sayısı Mart 2025–Mart 2026'da 2.778'den 3.396'ya (+%22,2) çıktı. İptaller ise 12'den 82'ye ve <strong>11 Aralık 2026 itibarıyla yılbaşından beri 168'e</strong> fırladı; 9 MSB'ye kesilen toplam ceza <strong>198 milyon CAD</strong>'ı aştı.</p>
+    </div>
+    <div class="en-block">
+      <p>On December 7, 2026, Canada's Minister of Finance and National Revenue <strong>François-Philippe Champagne</strong> instructed <span class="term-tip" tabindex="0">FINTRAC<span class="tip-body">Financial Transactions and Reports Analysis Centre of Canada.</span></span> to indefinitely freeze new MSB registrations to stop criminal <span class="term-tip" tabindex="0">license arbitrage<span class="tip-body">Exploiting a Canadian MSB registration as a low-barrier global legitimacy badge.</span></span>. Compliant MSBs may still renew while FINTRAC audits the existing registry.</p>
+      <p>New registrations surged <strong>+175.2%</strong> from 509 (2024–25) to 1,401 (2025–26), total MSBs grew from 2,778 to 3,396 (+22.2%), and <strong>168 registrations were revoked in 2026 YTD</strong> (exceeding the prior three years combined), alongside over <strong>CAD 198 million</strong> in penalties on nine MSBs.</p>
+    </div>
+  </section>
+
+  <!-- 2. TURKIYE -->
+  <section class="card">
+    <h2 style="margin-top:0;font-size:1.2rem;">
+      <span class="tr">2. Türkiye: Tahmin Piyasaları (8,1 Mr TL) ve Mersin Kripto/Şike Operasyonu (1,5 Mr TL)</span>
+      <span class="en">2. Türkiye: Crypto Prediction Markets (TRY 8.1B) &amp; Mersin Match-Fixing Probe (TRY 1.5B)</span>
+    </h2>
+    <div class="tr-block">
+      <p><strong>İstanbul <span class="term-tip" tabindex="0">CBS<span class="tip-body">Cumhuriyet Başsavcılığı.</span></span> (11 Aralık 2026):</strong> Kripto varlıklar ve blokzincir tabanlı <span class="term-tip" tabindex="0">tahmin piyasaları<span class="tip-body">Prediction Markets: Gerçek dünya olaylarının sonucuna blokzincir kontratlarıyla bahis/pozisyon açılan platformlar.</span></span> üzerinden yasa dışı bahis oynatıldığı şüphesiyle 12 ilde operasyon düzenlendi; 22 şüpheliden <strong>18'i gözaltına alındı</strong> (4 firari). 2017–2026 banka hareketlerinde <strong>8,1 milyar TL</strong> hacim tespit edildi. <em>(Epistemik Ayrım: Küresel 17 tahmin piyasasının 2025–2026 toplam hacmi olan 185,7 milyar USD şüphelilerin hesabına atfedilmemiştir.)</em></p>
+      <p><strong>Mersin CBS (10 Aralık 2026):</strong> 25 ilde jandarma tarafından yürütülen bahis/şike operasyonunda 62 yakalama kararından <strong>55 şüpheli</strong> (20 futbolcu ve 4 hakem dahil) yakalandı. 13 şüphelinin kripto platformları ve dijital cüzdanlar üzerinden <strong>1,5 milyar TL (29 milyon $)</strong> yasa dışı geliri bankalara soktuğu iddia ediliyor.</p>
+    </div>
+    <div class="en-block">
+      <p><strong>Istanbul Chief Public Prosecutor's Office (Dec 11, 2026):</strong> Across 12 provinces, <strong>18 of 22 suspects</strong> were detained in a probe into blockchain <span class="term-tip" tabindex="0">prediction markets<span class="tip-body">Decentralized or crypto-settled platforms allowing wagers on real-world event outcomes.</span></span> suspected of illegal betting, covering <strong>TRY 8.1 billion</strong> in 2017–2026 bank flows. <em>(Global $185.7B market volume across 17 platforms is cited separately and not attributed to suspects.)</em></p>
+      <p><strong>Mersin Chief Public Prosecutor's Office (Dec 10, 2026):</strong> Across 25 provinces, <strong>55 of 62 suspects</strong> (including 20 footballers and 4 referees) were detained; 13 suspects allegedly laundered <strong>TRY 1.5 billion ($29 million)</strong> via crypto platforms and digital wallets into banks.</p>
+    </div>
+  </section>
+
+  <!-- 3. LUXEMBOURG & AMLA -->
+  <section class="card">
+    <h2 style="margin-top:0;font-size:1.2rem;">
+      <span class="tr">3. Lüksemburg <span class="term-tip" tabindex="0">CSSF<span class="tip-body">Commission de Surveillance du Secteur Financier: Lüksemburg Mali Denetim Otoritesi.</span></span> (6,813T €) ve Frankfurt <span class="term-tip" tabindex="0">AMLA<span class="tip-body">AB Kara Para Aklamayla Mücadele Otoritesi (Frankfurt).</span></span> 2027–2028 Takvimi</span>
+      <span class="en">3. Luxembourg <span class="term-tip" tabindex="0">CSSF<span class="tip-body">Commission de Surveillance du Secteur Financier.</span></span> (€6.813T) &amp; Frankfurt <span class="term-tip" tabindex="0">AMLA<span class="tip-body">EU Anti-Money Laundering Authority.</span></span> 2027–2028 Schedule</span>
+    </h2>
+    <div class="tr-block">
+      <p><strong>Lüksemburg CSSF Bülten 26/22 (2 Aralık 2026):</strong> 31 Ekim 2026 itibarıyla <span class="term-tip" tabindex="0">UCI<span class="tip-body">Undertakings for Collective Investment: Kolektif yatırım kuruluşları (2010 Yasası kapsamındaki fonlar).</span></span>, <span class="term-tip" tabindex="0">SIF<span class="tip-body">Specialised Investment Funds: Nitelikli/kurumsal yatırımcılara özel Lüksemburg yatırım fonları.</span></span> ve <span class="term-tip" tabindex="0">SICAR<span class="tip-body">Société d'Investissement en Capital à Risque: Risk sermayesi yatırım şirketleri.</span></span> toplam net varlığı <strong>6.813,053 milyar EUR</strong>'ya (+%10,56 <span class="term-tip" tabindex="0">YoY<span class="tip-body">Year-over-Year: Yıllık değişim.</span></span>) ulaştı; Ekim'deki +16,364 milyar EUR artışın 5,393 milyar EUR'su net yeni sermaye girişinden geldi. Merkezde 2.950 UCI altında <strong>13.213 aktif fon birimi</strong> bulunuyor.</p>
+      <p><strong>AB AMLA Kılavuzları (2 Aralık 2026):</strong> <span class="term-tip" tabindex="0">AMLR<span class="tip-body">Regulation (EU) 2024/1624: 10 Temmuz 2027'de AB'de doğrudan yürürlüğe girecek Tek Kural Kitabı Tüzüğü.</span></span> Md. 10(4) <span class="term-tip" tabindex="0">BWRA<span class="tip-body">Business-Wide Risk Assessment: Kurumların ürün, müşteri ve coğrafi risklerini ölçen yıllık öz-değerlendirme.</span></span> ve Md. 26(5) Sürekli İzleme kılavuzları yayımlandı. <strong>10 Temmuz 2027</strong>'de AMLR yürürlüğe girecek, <strong>1 Ocak 2028</strong>'de AMLA kılavuzları eski <span class="term-tip" tabindex="0">EBA<span class="tip-body">European Banking Authority: Avrupa Bankacılık Otoritesi.</span></span> kılavuzlarının yerini alacak ve uyum <strong>31 Aralık 2028</strong>'de tamamlanacak.</p>
+    </div>
+    <div class="en-block">
+      <p><strong>Luxembourg CSSF Bulletin 26/22 (Dec 2, 2026):</strong> Net assets of <span class="term-tip" tabindex="0">UCI<span class="tip-body">Undertakings for Collective Investment.</span></span>, <span class="term-tip" tabindex="0">SIF<span class="tip-body">Specialised Investment Funds.</span></span>, and <span class="term-tip" tabindex="0">SICAR<span class="tip-body">Société d'Investissement en Capital à Risque.</span></span> vehicles reached <strong>EUR 6,813.053 billion</strong> (+10.56% <span class="term-tip" tabindex="0">YoY<span class="tip-body">Year-over-Year.</span></span>), with EUR 5.393B in net inflows in October across 2,950 UCIs and <strong>13,213 fund units</strong>.</p>
+      <p><strong>EU AMLA Guidelines (Dec 2, 2026):</strong> Final <span class="term-tip" tabindex="0">AMLR<span class="tip-body">Regulation (EU) 2024/1624.</span></span> Art. 10(4) <span class="term-tip" tabindex="0">BWRA<span class="tip-body">Business-Wide Risk Assessment.</span></span> and Art. 26(5) Ongoing Monitoring guidelines will replace existing <span class="term-tip" tabindex="0">EBA<span class="tip-body">European Banking Authority.</span></span> guidelines on <strong>Jan 1, 2028</strong> following direct AMLR application on <strong>Jul 10, 2027</strong> (BWRA deadline: <strong>Dec 31, 2028</strong>).</p>
+    </div>
+  </section>
+
+  <!-- 4. WHY THIS IS HAPPENING NOW (CAUSAL ANALYSIS) -->
+  <section class="card">
+    <h2 style="margin-top:0;font-size:1.2rem;">
+      <span class="tr">4. Yapısal Neden-Sonuç Analizi: Bu Dört Cephe Neden Aralık 2026'da Aynı Anda Hareketlendi?</span>
+      <span class="en">4. Structural Causal Analysis: Why Did All Four Fronts Move Simultaneously in December 2026?</span>
+    </h2>
+    <p style="font-size:0.9rem;color:var(--muted);">
+      <span class="tr">Kanada, Lüksemburg, Frankfurt ve Türkiye'deki bu kararlar birbirinden kopuk tesadüfler değil; 2025–2026 boyunca kayıt dışı sermayenin düzenleme boşluklarına ("su yatağı etkisi") yönelmesine karşı dört ayrı yargı çevresinin verdiği senkronize kurumsal reflekstir:</span>
+      <span class="en">These actions are not isolated coincidences; they represent synchronized institutional reflexes across four jurisdictions responding to illicit capital migrating toward regulatory gaps throughout 2025–2026:</span>
+    </p>
+    <div class="grid-3">
+      <div class="why-box">
+        <div style="font-size:11px;font-weight:800;color:var(--accent);text-transform:uppercase;">Neden 1 · Lisans Arbitrajının Çöküşü</div>
+        <h4 style="margin:6px 0;"><span class="tr">Neden Kanada Kayıt Kapısını Kapattı?</span><span class="en">Why Canada Closed Its Registry</span></h4>
+        <p style="font-size:12.5px;color:var(--muted);margin:0;">
+          <span class="tr">Düşük giriş bariyeri nedeniyle yabancı kripto/ödeme ağları Kanada MSB kaydını küresel bir "meşruiyet rozeti" gibi kullanmaya başladı (+%175,2 sıçrama). Kanada'nın 2026'da DSRB genel merkez ev sahibi rolünü üstlenmesi ve C$198M+ rekor cezaların ardından FINTRAC, daha fazla itibar ve ulusal güvenlik açığı doğmadan yeni girişi dondurdu.</span>
+          <span class="en">Low entry barriers turned Canadian MSB status into a global "legitimacy badge" (+175.2% surge). Following C$198M+ fines and Canada's role as DSRB host, FINTRAC froze new entries to stop systemic abuse.</span>
+        </p>
+      </div>
+      <div class="why-box" style="border-left-color:var(--teal);">
+        <div style="font-size:11px;font-weight:800;color:var(--teal);text-transform:uppercase;">Neden 2 · Kanal Göçü &amp; Kripto Bahis</div>
+        <h4 style="margin:6px 0;"><span class="tr">Neden Türkiye'de Tahmin Piyasaları Hedeflendi?</span><span class="en">Why Türkiye Targeted Prediction Markets</span></h4>
+        <p style="font-size:12.5px;color:var(--muted);margin:0;">
+          <span class="tr">E-para ve sanal POS kuruluşlarına yönelik 2025–2026 TMSF/MASAK operasyonları klasik bahis ödeme raylarını daraltınca, yasa dışı bahis ve şike gelirleri blokzincir tahmin piyasalarına (İstanbul 8,1 Mr TL) ve kripto cüzdan/borsa katmanlarına (Mersin 1,5 Mr TL) göç etti. Savcılık operasyonları doğrudan bu yeni göç yolunu kesmeyi amaçlıyor.</span>
+          <span class="en">As e-money and virtual POS crackdowns narrowed legacy channels, illicit betting flows migrated to blockchain prediction markets (TRY 8.1B) and crypto wallets (TRY 1.5B), prompting synchronized prosecutor raids.</span>
+        </p>
+      </div>
+      <div class="why-box" style="border-left-color:var(--amber);">
+        <div style="font-size:11px;font-weight:800;color:var(--amber);text-transform:uppercase;">Neden 3 · 6,81T € Fon Ağı vs. Statü Boşluğu</div>
+        <h4 style="margin:6px 0;"><span class="tr">Neden AMLA &amp; DSRB Aynı Çerçevede İzleniyor?</span><span class="en">Why AMLA &amp; DSRB Share One Radar</span></h4>
+        <p style="font-size:12.5px;color:var(--muted);margin:0;">
+          <span class="tr">Lüksemburg 6,813 trilyon €'luk fon hacmine ulaşırken AB, AMLA ile 2027–2028'de ulusal yorum farklarını sıfırlayan Tek Kural Kitabı'na (AMLR) geçiyor. Ancak 100 milyar €'luk DSRB gibi çok taraflı yapıların AMLR Md. 3 "yükümlü kuruluş" kapsamı dışında kalabilmesi, sıkılaşan denetimler arasında yeni bir kurumsal gri alan riski yaratıyor.</span>
+          <span class="en">As Luxembourg reaches €6.813T in funds and AMLA enforces uniform EU rules for 2027–2028, multilateral entities like the €100B DSRB risk falling outside AMLR Art. 3 obliged-entity scope, creating a structural oversight question.</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOURCES -->
+  <section class="card">
+    <h2 style="margin-top:0;font-size:1.1rem;">
+      <span class="tr">Birincil Resmî ve Basın Kaynakları (Sıfır Uydurma İlkesi)</span>
+      <span class="en">Primary Official &amp; Press Sources (Zero-Fabrication Standard)</span>
+    </h2>
+    <table>
+      <thead>
+        <tr><th>Ülke / Kurum</th><th>Tarih</th><th>Belge / Haber</th><th>Durum</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>CA · Dept. of Finance / FINTRAC</td><td>07–11 Ara 2026</td><td><a href="https://www.canada.ca/en/department-finance/programs/financial-sector-policy/action-minister-finance-national-revenue-combat-financial-crime.html" target="_blank" rel="noopener">Action to Combat Financial Crime (MSB Freeze)</a> &amp; <a href="https://gofaizen-sherle.com/canada-freezes-new-msb-registrations" target="_blank" rel="noopener">Gofaizen &amp; Sherle Data</a></td><td><span class="badge b-ver">[VERIFIED]</span></td></tr>
+        <tr><td>TR · İstanbul CBS (Cumhuriyet / LexVira)</td><td>11 Ara 2026</td><td><a href="https://www.lexvira.com/en/pulse/turkey-18-detained-in-illegal-betting-investigation" target="_blank" rel="noopener">12 İlde Tahmin Piyasası / Bahis Operasyonu (8,1 Mr TL)</a></td><td><span class="badge b-ver">[VERIFIED]</span></td></tr>
+        <tr><td>TR · Mersin CBS (Hürriyet Daily News)</td><td>10 Ara 2026</td><td><a href="https://www.hurriyetdailynews.com/55-detained-in-illegal-betting-match-fixing-probe-230334" target="_blank" rel="noopener">25 İlde Bahis &amp; Şike Operasyonu (55 Gözaltı, 1,5 Mr TL)</a></td><td><span class="badge b-ver">[VERIFIED]</span></td></tr>
+        <tr><td>LU · CSSF Bülten 26/22</td><td>02 Ara 2026</td><td><a href="https://www.cssf.lu/en/2026/12/global-situation-of-undertakings-for-collective-investment-at-the-end-of-october-2026/" target="_blank" rel="noopener">Global Situation of UCIs — Oct 2026 (€6.813T)</a></td><td><span class="badge b-ver">[VERIFIED]</span></td></tr>
+        <tr><td>EU · AMLA (Frankfurt)</td><td>02 Ara 2026</td><td><a href="https://www.amla.europa.eu/press-release-amla-publishes-guidelines-assessing-and-monitoring-money-laundering-risks_en" target="_blank" rel="noopener">BWRA &amp; Ongoing Monitoring Guidelines (AMLR)</a></td><td><span class="badge b-ver">[VERIFIED]</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+</main>
+
+<script>
+function toggleTheme() {
+  const isDark = document.documentElement.classList.toggle('dark');
+  localStorage.setItem('t2_news_dark', isDark ? '1' : '0');
+  document.getElementById('themeBtn').textContent = isDark ? '☀️ Aydınlık Mod' : '🌙 Karanlık Mod';
+}
+function toggleLang() {
+  const isEn = document.documentElement.classList.toggle('lang-en');
+  document.getElementById('langBtn').textContent = isEn ? '🌐 TR' : '🌐 EN-US';
+}
+(function() {
+  if (localStorage.getItem('t2_news_dark') === '1') {
+    document.documentElement.classList.add('dark');
+    document.getElementById('themeBtn').textContent = '☀️ Aydınlık Mod';
+  }
+  const u = encodeURIComponent(window.location.href);
+  const t = encodeURIComponent(document.title);
+  document.getElementById('sh-wa').href = 'https://wa.me/?text=' + t + '%20' + u;
+  document.getElementById('sh-li').href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + u;
+  document.getElementById('sh-x').href = 'https://twitter.com/intent/tweet?text=' + t + '&url=' + u;
+  document.getElementById('sh-fb').href = 'https://www.facebook.com/sharer/sharer.php?u=' + u;
+
+  new Chart(document.getElementById('caChart'), {
+    type: 'bar',
+    data: {
+      labels: ['Yeni MSB (2024-25)', 'Yeni MSB (2025-26)', 'İptal (2024-25)', 'İptal (2025-26)', 'İptal (2026 YTD)'],
+      datasets: [{ label: 'Adet', data: [509, 1401, 12, 82, 168], backgroundColor: ['#64748B', '#1E3A8A', '#94A3B8', '#D97706', '#9F1239'] }]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+  });
+
+  new Chart(document.getElementById('trChart'), {
+    type: 'bar',
+    data: {
+      labels: ['İstanbul CBS (Tahmin Piyasası 2017-26)', 'Mersin CBS (Kripto Bahis/Şike)'],
+      datasets: [{ label: 'Milyar TL', data: [8.1, 1.5], backgroundColor: ['#1E3A8A', '#0F766E'] }]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+  });
+})();
+</script>
+</body>
+</html>
