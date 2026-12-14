@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forensic Maritime Registry Archaeology: Narcotics Logistics & Shadow Fleet Analysis (1990–2026)</title>
+<meta name="description" content="Forensic OSINT investigation into Turkish-linked vessel registries, single-ship SPV financing, lay-up economics, and shadow fleet mechanisms across the Atlantic–Mediterranean–Black Sea corridors (1990–2026).">
+<meta property="og:title" content="Forensic Maritime Registry Archaeology & Shadow Fleet Analysis (1990–2026)">
+<meta property="og:description" content="Interactive OSINT dossier examining IMO/MMSI ownership chains, non-IACS class shifts, SPV transfer-to-seizure windows, and idle lay-up economics.">
+<meta property="og:type" content="article">
+
+<!-- Load Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Load Inter Font -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Load Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+  body {
+    background-color: #FAF8F5;
+    color: #1E293B;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .chart-container {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    height: 300px;
+    max-height: 400px;
+  }
+  @media (min-width: 768px) {
+    .chart-container {
+      height: 340px;
+    }
+  }
+  .tab-active {
+    border-bottom: 3px solid #1E3A8A;
+    color: #1E3A8A;
+    font-weight: 600;
+  }
+  .tab-inactive {
+    border-bottom: 3px solid transparent;
+    color: #64748B;
+  }
+  .tab-inactive:hover {
+    color: #1E293B;
+    border-bottom-color: #CBD5E1;
+  }
+  .badge-verified {
+    background-color: #DCFCE7;
+    color: #166534;
+    border: 1px solid #BBF7D0;
+  }
+  .badge-corroborated {
+    background-color: #FEF3C7;
+    color: #92400E;
+    border: 1px solid #FDE68A;
+  }
+  .badge-unverified {
+    background-color: #F1F5F9;
+    color: #475569;
+    border: 1px solid #CBD5E1;
+  }
+  .node-card {
+    transition: all 0.2s ease;
+  }
+  .node-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
+  }
+</style>
+
+<style id="maritime-theme-and-anim">
+  :root { --bg-page:#FAF8F5; --bg-card:#FFFFFF; --txt-main:#1E293B; --txt-muted:#475569; --border-c:#E2E8F0; }
+  html.dark body { background-color:#0B1120 !important; color:#E2E8F0 !important; }
+  html.dark header, html.dark .bg-white { background-color:#111827 !important; color:#E2E8F0 !important; border-color:#1E293B !important; }
+  html.dark .bg-stone-50, html.dark .bg-slate-50 { background-color:#1E293B !important; color:#E2E8F0 !important; border-color:#334155 !important; }
+  html.dark .text-slate-900, html.dark .text-slate-800 { color:#F8FAFC !important; }
+  html.dark .text-slate-600, html.dark .text-slate-700, html.dark .text-slate-500 { color:#CBD5E1 !important; }
+  html.dark .border-stone-200, html.dark .border-slate-200 { border-color:#334155 !important; }
+  @keyframes flowDash { to { stroke-dashoffset: -48; } }
+  .anim-flow { stroke-dasharray: 8 6; animation: flowDash 1.4s linear infinite; }
+  .anim-pulse { animation: pulseNode 2.4s ease-in-out infinite; }
+  @keyframes pulseNode { 0%,100% { opacity: 0.92; } 50% { opacity: 1; filter: drop-shadow(0 0 8px rgba(56,189,248,0.45)); } }
+  .share-pill { display:inline-flex; align-items:center; gap:5px; padding:5px 10px; border-radius:999px; font-size:12px; font-weight:600; border:1px solid #CBD5E1; cursor:pointer; text-decoration:none; }
+  html.dark .share-pill { border-color:#334155; color:#E2E8F0; background:#1E293B; }
+</style>
+
+</head>
+<body class="antialiased selection:bg-blue-100 selection:text-blue-900">
+
+<!-- Toast Notification for Citation Copy (No alert() used) -->
+<div id="copy-toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white text-xs font-medium px-4 py-3 rounded-xl shadow-lg border border-slate-700 transition-opacity">
+  Citation copied to clipboard.
+</div>
+
+<!-- Sticky Navigation & Header -->
+
+<div class="bg-slate-900 text-slate-100 text-xs py-2.5 px-4 border-b border-slate-700">
+  <div class="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+    <div>
+      Non-profit independent open-source forensic research reporting guided by scientific neutrality and the Universal Declaration of Human Rights.
+      <a href="/katki-ve-elestiri" class="underline text-sky-300 font-semibold ml-1">Submit feedback &amp; corrections →</a>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <button onclick="toggleTheme()" id="themeToggleBtn" class="px-2.5 py-1 rounded bg-slate-800 border border-slate-600 text-slate-100 hover:bg-slate-700">🌙 Dark Mode</button>
+      <a id="sh-wa" target="_blank" rel="noopener" class="share-pill bg-emerald-950 text-emerald-200 border-emerald-700">WhatsApp</a>
+      <a id="sh-li" target="_blank" rel="noopener" class="share-pill bg-sky-950 text-sky-200 border-sky-700">LinkedIn</a>
+      <a id="sh-x" target="_blank" rel="noopener" class="share-pill bg-slate-800 text-slate-200 border-slate-600">X</a>
+      <a id="sh-fb" target="_blank" rel="noopener" class="share-pill bg-blue-950 text-blue-200 border-blue-700">Facebook</a>
+    </div>
+  </div>
+</div>
+
+<header class="bg-white border-b border-stone-200 sticky top-0 z-30 shadow-sm">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between py-4 gap-3">
+      <div>
+        <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-blue-900">
+          <span>⚓ Forensic Maritime OSINT Dossier</span>
+          <span class="text-stone-300">|</span>
+          <span>1990–2026 Registry Archaeology</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">
+          Turkish-Linked Vessel Registries in Narcotics Logistics &amp; Sanctions Evasion Networks
+        </h1>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="px-2.5 py-1 rounded-full font-medium badge-verified">[VERIFIED] Official Registry / Law Enforcement</span>
+        <span class="px-2.5 py-1 rounded-full font-medium badge-corroborated">[CORROBORATED_OSINT]</span>
+        <span class="px-2.5 py-1 rounded-full font-medium badge-unverified">[UNVERIFIED]</span>
+        <button onclick="copyCitation()" class="px-3 py-1 rounded-full bg-slate-900 text-white font-medium hover:bg-slate-800 transition-colors cursor-pointer">
+          Cite Report
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Workspace Tabs -->
+    <nav class="flex overflow-x-auto space-x-6 border-t border-stone-100 text-sm" aria-label="Primary Sections">
+      <button onclick="switchTab('overview')" id="tab-overview" class="py-3 whitespace-nowrap tab-active transition-colors cursor-pointer">
+        1. Executive Summary &amp; Network Architecture
+      </button>
+      <button onclick="switchTab('vessels')" id="tab-vessels" class="py-3 whitespace-nowrap tab-inactive transition-colors cursor-pointer">
+        2. Vessel Registry Archaeology (1990–2026)
+      </button>
+      <button onclick="switchTab('economics')" id="tab-economics" class="py-3 whitespace-nowrap tab-inactive transition-colors cursor-pointer">
+        3. Financing, Lay-Up Economics &amp; Law
+      </button>
+      <button onclick="switchTab('redflags')" id="tab-redflags" class="py-3 whitespace-nowrap tab-inactive transition-colors cursor-pointer">
+        4. Red-Flag Comparison Matrix
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+  <!-- SECTION 1: EXECUTIVE SUMMARY & NETWORK ARCHITECTURE -->
+  <section id="section-overview" class="space-y-8">
+
+  <div class="bg-white rounded-xl border border-stone-200 p-6 shadow-sm mb-8">
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2 mb-3">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-blue-900">🎬 5-Minute Animated Documentary (TR Audio · WhatsApp Ready)</span>
+        <h2 class="text-lg font-bold text-slate-900">Turkish-Linked Vessel Registry Archaeology, Triple-Mirror SPVs &amp; Shadow Fleet Autopsy</h2>
+      </div>
+      <span class="text-xs px-2.5 py-1 rounded-full bg-stone-100 text-slate-700 border border-stone-200">H.264 / AAC · 854×480</span>
+    </div>
+    <div class="rounded-xl overflow-hidden bg-slate-950 border border-slate-800">
+      <video id="maritimeDocVideo" controls preload="metadata" style="width:100%;max-height:460px;display:block;" src="/media/maritime/turk_gemileri_sicil_arkeolojisi_5dk_whatsapp.mp4"></video>
+    </div>
+    <div class="mt-6">
+      <h3 class="text-sm font-bold text-slate-900 mb-2">Animated Flow Map: Triple-Mirror SPV &amp; Flag-Hopping Window (64–218 Days)</h3>
+      <div class="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950 p-3">
+        <svg viewBox="0 0 960 230" style="width:100%;min-width:660px;height:auto;">
+          <rect x="20" y="25" width="195" height="62" rx="10" fill="#1E3A8A" class="anim-pulse"/>
+          <text x="117" y="50" fill="#F8FAFC" font-size="12" font-weight="bold" text-anchor="middle">1. Germany (Flensburg)</text>
+          <text x="117" y="69" fill="#BAE6FD" font-size="10" text-anchor="middle">Tunaryan / Firat / Zeynep SPV</text>
+          <rect x="260" y="25" width="195" height="62" rx="10" fill="#0F766E" class="anim-pulse"/>
+          <text x="357" y="50" fill="#F8FAFC" font-size="12" font-weight="bold" text-anchor="middle">2. Turkey (ISM &amp; Port Exit)</text>
+          <text x="357" y="69" fill="#CCFBF1" font-size="10" text-anchor="middle">Gaziantep Nisa / TR Departures</text>
+          <rect x="500" y="25" width="205" height="62" rx="10" fill="#B45309" class="anim-pulse"/>
+          <text x="602" y="50" fill="#F8FAFC" font-size="12" font-weight="bold" text-anchor="middle">3. Non-IACS &amp; FoC Hopping</text>
+          <text x="602" y="69" fill="#FEF3C7" font-size="10" text-anchor="middle">TZ / KM / SL / TG (Med Lloyd)</text>
+          <rect x="745" y="25" width="195" height="62" rx="10" fill="#991B1B" class="anim-pulse"/>
+          <text x="842" y="50" fill="#F8FAFC" font-size="12" font-weight="bold" text-anchor="middle">4. Seizure (64–89 Days)</text>
+          <text x="842" y="69" fill="#FECACA" font-size="10" text-anchor="middle">Arconian 30.2t / Halic 9t</text>
+          <line x1="215" y1="56" x2="260" y2="56" stroke="#38BDF8" stroke-width="3" class="anim-flow"/>
+          <line x1="455" y1="56" x2="500" y2="56" stroke="#34D399" stroke-width="3" class="anim-flow"/>
+          <line x1="705" y1="56" x2="745" y2="56" stroke="#FBBF24" stroke-width="3" class="anim-flow"/>
+          <rect x="140" y="135" width="290" height="64" rx="10" fill="#1E293B" stroke="#38BDF8" stroke-width="1.5"/>
+          <text x="285" y="160" fill="#F8FAFC" font-size="11.5" font-weight="bold" text-anchor="middle">Freetown Lay-Up Economics ($2,105/day)</text>
+          <text x="285" y="179" fill="#94A3B8" font-size="10" text-anchor="middle">White Eagle 197d · White Labeille 77d · Arconian 18d</text>
+          <rect x="520" y="135" width="320" height="64" rx="10" fill="#1E293B" stroke="#F59E0B" stroke-width="1.5"/>
+          <text x="680" y="160" fill="#F8FAFC" font-size="11.5" font-weight="bold" text-anchor="middle">Dual-Use Shadow Fleet Convergence</text>
+          <text x="680" y="179" fill="#FDE68A" font-size="10" text-anchor="middle">TURBO-SM (ex-Aressa): 5t Cocaine → Samsun Coal</text>
+          <path d="M 602 87 L 602 112 L 285 112 L 285 135" fill="none" stroke="#38BDF8" stroke-width="2" class="anim-flow"/>
+          <path d="M 602 87 L 602 112 L 680 112 L 680 135" fill="none" stroke="#F59E0B" stroke-width="2" class="anim-flow"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+    <div class="bg-white rounded-xl border border-stone-200 p-6 shadow-sm">
+      <h2 class="text-lg font-bold text-slate-900 mb-2">Research Scope &amp; Core Forensic Findings</h2>
+      <p class="text-sm text-slate-600 leading-relaxed">
+        This interactive forensic dossier investigates how transnational narcotics cartels and sanctions-evasion ("shadow fleet") syndicates operating across the Latin America–West Africa–Mediterranean/Black Sea corridors acquire and manage aging coasters and small tankers passing through Turkish ports or Turkey-based maritime management entities. Findings rely strictly on primary maritime registries, Port State Control (PSC) records, law enforcement bulletins (MAOC-N, Spanish Agencia Tributaria / Guardia Civil, French Navy, Hellenic Coast Guard, Ukrainian GUR), and investigative reporting (GI-TOC June 2026 report, Canary Maritime, Robin des Bois, Reuters).
+      </p>
+
+      <!-- KPI Strip -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+        <div class="bg-stone-50 rounded-xl p-4 border border-stone-200">
+          <div class="text-xs font-semibold text-slate-500 uppercase">Seized Across 7 Core Vessels</div>
+          <div class="text-2xl font-bold text-blue-900 mt-1">62.2+ Tons</div>
+          <div class="text-xs text-slate-600 mt-1">Cocaine + 6t cannabis &amp; 3M Captagon <span class="badge-verified px-1.5 py-0.5 rounded text-[10px]">[VERIFIED]</span></div>
+        </div>
+        <div class="bg-stone-50 rounded-xl p-4 border border-stone-200">
+          <div class="text-xs font-semibold text-slate-500 uppercase">SPV Transfer → Seizure Window</div>
+          <div class="text-2xl font-bold text-amber-700 mt-1">121.4 Days</div>
+          <div class="text-xs text-slate-600 mt-1"><strong>64–89 days</strong> in 2024–26 mega-loads <span class="badge-corroborated px-1.5 py-0.5 rounded text-[10px]">[CORROBORATED]</span></div>
+        </div>
+        <div class="bg-stone-50 rounded-xl p-4 border border-stone-200">
+          <div class="text-xs font-semibold text-slate-500 uppercase">Target Fleet Age &amp; Tonnage</div>
+          <div class="text-2xl font-bold text-slate-800 mt-1">32–53 Years</div>
+          <div class="text-xs text-slate-600 mt-1">1,000–4,347 DWT; €635K–$2.0M CAPEX <span class="badge-verified px-1.5 py-0.5 rounded text-[10px]">[VERIFIED]</span></div>
+        </div>
+        <div class="bg-stone-50 rounded-xl p-4 border border-stone-200">
+          <div class="text-xs font-semibold text-slate-500 uppercase">Consortium Logistics Share</div>
+          <div class="text-2xl font-bold text-emerald-800 mt-1">5% Gross Cut</div>
+          <div class="text-xs text-slate-600 mt-1">50% Colombian cartel / 45% Albanian network <span class="badge-corroborated px-1.5 py-0.5 rounded text-[10px]">[CORROBORATED]</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Mirror SPV Architecture & Dual Underground Economy -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div class="lg:col-span-2 bg-white rounded-xl border border-stone-200 p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">Tripartite "Mirror" Shell Ownership Architecture (GI-TOC June 2026)</h3>
+            <p class="text-xs text-slate-500">Click any corporate layer below to inspect how ownership, ISM management, and flags are compartmentalized.</p>
+          </div>
+          <span class="badge-corroborated px-2 py-1 rounded-lg text-xs font-medium self-start">[CORROBORATED_OSINT]</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <!-- Layer 1 -->
+          <div onclick="selectNetworkNode('ubo')" class="node-card cursor-pointer bg-amber-50/70 border border-amber-200 rounded-xl p-4">
+            <div class="font-bold text-amber-900 uppercase tracking-wide mb-1">Layer 1: Financing &amp; UBO</div>
+            <div class="text-slate-700 font-semibold mb-2">West Africa – Turkey Capital Alliance</div>
+            <ul class="space-y-1.5 text-slate-600">
+              <li>• <strong>Jos Leijdekkers</strong> (Sierra Leone base)</li>
+              <li>• <strong>Harry Leijdekkers</strong> (Turkey base until May 2026)</li>
+              <li>• <strong>Abdullah Alp Üstün</strong> (Turkish capital ties)</li>
+            </ul>
+            <div class="mt-3 text-[11px] text-amber-800 font-medium">Click to inspect layer →</div>
+          </div>
+
+          <!-- Layer 2 -->
+          <div onclick="selectNetworkNode('management')" class="node-card cursor-pointer bg-blue-50/70 border border-blue-200 rounded-xl p-4">
+            <div class="font-bold text-blue-900 uppercase tracking-wide mb-1">Layer 2: Commercial &amp; ISM</div>
+            <div class="text-slate-700 font-semibold mb-2">Germany (Flensburg) &amp; Turkey (Gaziantep)</div>
+            <ul class="space-y-1.5 text-slate-600">
+              <li>• <strong>Commercial:</strong> Tunaryan Schifffahrts GmbH (Eckernfoerder Landstr. 65)</li>
+              <li>• <strong>Holding Entities:</strong> Firat, Zeynep, Toprak Shipping</li>
+              <li>• <strong>ISM Safety:</strong> Nisa Uluslararası Deniz (Gaziantep)</li>
+            </ul>
+            <div class="mt-3 text-[11px] text-blue-800 font-medium">Click to inspect layer →</div>
+          </div>
+
+          <!-- Layer 3 -->
+          <div onclick="selectNetworkNode('spv')" class="node-card cursor-pointer bg-slate-100 border border-slate-300 rounded-xl p-4">
+            <div class="font-bold text-slate-900 uppercase tracking-wide mb-1">Layer 3: Final SPV &amp; Flag</div>
+            <div class="text-slate-700 font-semibold mb-2">Sierra Leone SPV &amp; Comoros Flag</div>
+            <ul class="space-y-1.5 text-slate-600">
+              <li>• <strong>Serenity Shipping SL</strong> → <em>Arconian</em> (30.2t)</li>
+              <li>• <strong>Diamond Line Shipping</strong> → <em>White Labeille</em></li>
+              <li>• <strong>Imperial Shipping</strong> → 3rd mirror shell</li>
+            </ul>
+            <div class="mt-3 text-[11px] text-slate-800 font-medium">Click to inspect layer →</div>
+          </div>
+        </div>
+
+        <!-- Detail Output Panel -->
+        <div id="network-detail-box" class="mt-4 bg-stone-50 border border-stone-200 rounded-xl p-4 text-sm text-slate-700">
+          <div class="font-bold text-slate-900 mb-1">🔍 Structural Analysis: How the Tripartite Mirror Shield Operates</div>
+          <p class="text-xs leading-relaxed text-slate-600">
+            To prevent sister-ship arrests from collapsing the entire fleet upon a single interdiction, the syndicate registered three twin holding companies at the exact same address in Flensburg, Germany (<em>Firat Shipping Co. Ltd.</em>, <em>Zeynep Shipping Co. Ltd.</em>, <em>Toprak Shipping Inc.</em>), centralized technical ISM safety management under <em>Nisa Uluslararası Deniz</em> in Gaziantep, Turkey, and transferred vessels immediately prior to smuggling voyages to three newly minted Sierra Leone shells (<em>Serenity</em>, <em>Diamond Line</em>, <em>Imperial</em>) under the Comoros flag.
+          </p>
+        </div>
+      </div>
+
+      <!-- Dual Underground Economy Convergence Card -->
+      <div class="bg-white rounded-xl border border-stone-200 p-6 shadow-sm flex flex-col justify-between">
+        <div>
+          <h3 class="text-base font-bold text-slate-900 mb-2">Convergence of Two Illicit Economies</h3>
+          <p class="text-xs text-slate-600 leading-relaxed mb-4">
+            The exact same pool of 40-to-50-year-old scrap-value coasters is recycled across both the Atlantic cocaine drop-off corridor and Black Sea sanctions-evasion trade routes.
+          </p>
+          <div class="bg-stone-50 border border-stone-200 rounded-xl p-3.5 mb-3">
+            <div class="text-xs font-bold text-blue-900">Empirical Crossover Case: IMO 7612498</div>
+            <div class="text-xs text-slate-700 mt-1">
+              <strong>Feb 2020 (MV ARESSA):</strong> Intercepted off Aruba with <strong>5 tons of cocaine</strong> after departing Venezuela (BVI / Kherson ownership links).
+            </div>
+            <div class="text-xs text-slate-700 mt-1.5">
+              <strong>2025–2026 (TURBO-SM):</strong> Re-flagged to Comoros under a Marshall Islands SPV (<em>Altar Shipping</em>) and Turkish ISM management (<em>Efem Gemi Kiralama</em>); sanctioned by Ukraine's GUR for shipping 2,400 tons of coal from Kavkaz, Russia to Samsun, Turkey.
+            </div>
+          </div>
+        </div>
+        <div class="text-xs text-slate-500 border-t border-stone-100 pt-3">
+          Primary Record: <a href="https://shipwatch.ronaldliive.ee/vessel.html?imo=7612498&lang=en" target="_blank" rel="noopener noreferrer" class="text-blue-800 underline hover:text-blue-600">Ukrainian GUR / ShipWatch IMO 7612498</a> <span class="badge-verified px-1.5 py-0.5 rounded text-[10px]">[VERIFIED]</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: VESSEL REGISTRY ARCHAEOLOGY (1990-2026) -->
+  <section id="section-vessels" class="hidden space-y-8">
+    <div class="bg-white rounded-xl border border-stone-200 p-6 shadow-sm">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">Chronological Registry &amp; Transfer Archaeology of the 7 Core Vessels (1990–2026)</h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Filter vessels that exited the Turkish flag or Turkish-based management chains into flags of convenience prior to interdiction or sanctions designation. Select any vessel to inspect its full forensic chain.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <select id="filter-status" onchange="renderVesselList()" class="bg-stone-50 border border-stone-300 text-slate-800 text-xs rounded-lg px-3 py-2 focus:outline-none focus:border-blue-800">
+            <option value="all">All Statuses (7 Core Vessels)</option>
+            <option value="active">2025–2026 Re-emerged on AIS</option>
+            <option value="seized">Seized / Scrapped / Out of Service</option>
+            <option value="sanctioned">Sanctioned / Paris MoU Banned</option>
+          </select>
+          <input type="text" id="filter-search" oninput="renderVesselList()" placeholder="Search IMO, Vessel, or Company..." class="bg-stone-50 border border-stone-300 text-slate-800 text-xs rounded-lg px-3 py-2 focus:outline-none focus:border-blue-800">
+        </div>
+      </div>
+
+      <!-- Master-Detail Explorer -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6">
+        <!-- Vessel List (Left 5 Columns) -->
+        <div id="vessel-list" class="lg:col-span-5 space-y-3"></div>
+
+        <!-- Vessel Forensic Dossier (Right 7 Columns) -->
+        <div id="vessel-detail" class="lg:col-span-7 bg-stone-50 rounded-xl border border-stone-200 p-6"></div>
+      </div>
+    </div>
+
+    <!-- Extended Scan: 2018-2026 Turkish Port & Operator Linked Seizures -->
+    <div class="bg-white rounded-xl border border-stone-200 p-6 shadow-sm">
+      <div class="mb-4">
+        <h3 class="text-base font-bold text-slate-900">Extended Scan (2018–2026): Additional Seizures &amp; Abandonments Linked to Turkish Ports or Operators</h3>
+        <p class="text-xs text-slate-600 mt-1">
+          Secondary cases linked to Zeytinburnu, Ahırkapı, Mersin, İskenderun, and Aliağa departures or Turkish-based ownership chains. Immediate crew abandonment of sister vessels following an arrest is a recurring structural signature.
+        </p>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="border-b-2 border-stone-200 bg-stone-50 text-slate-700">
+              <th class="py-3 px-3 font-bold">Vessel / IMO</th>
+              <th class="py-3 px-3 font-bold">Flag / Build</th>
+              <th class="py-3 px-3 font-bold">Turkish Port / Corporate Link</th>
+              <th class="py-3 px-3 font-bold">Interdiction / Abandonment Event</th>
+              <th class="py-3 px-3 font-bold">Verification &amp; Record</th>
+            </tr>
+          </thead>
+          <tbody id="secondary-vessels-tbody" class="divide-y divide-stone-200"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: FINANCING, LAY-UP ECONOMICS & LEGAL RE-EMERGENCE -->
+  <section id="section-economics" class="hidden space-y-8">
+    <div class="bg-white rounded-xl border border-stone-200 p-6 shadow-sm">
+      <h2 class="text-lg font-bold text-slate-900 mb-2">Acquisition Financing, SPV Transfer Windows &amp; Idle Lay-Up Economics</h2>
+      <p class="text-sm text-slate-600 leading-relaxed">
+        Because 32-to-53-year-old vessels stripped of IACS classification and International Group (IG) P&amp;I coverage cannot pass 5-layer maritime banking compliance for ship mortgages or Letters of Credit, acquisitions rely on multinational cartel equity pools, cross-border mirror capital injections, and rapid cash settlements in state forfeiture auctions. Note that direct cryptocurrency, TBML invoice manipulation, or seller's credit in the Memorandum of Agreement (MoA) of the 7 core vessels remains <strong>UNVERIFIED</strong> in public registries.
+      </p>
+
+      <!-- Charts Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-6">
+        <!-- Chart 1: SPV Transfer-to-Seizure Window -->
+        <div class="bg-stone-50 rounded-xl border border-stone-200 p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <h3 class="text-sm font-bold text-slate-900">SPV / Name Transfer-to-Seizure Window (Days)</h3>
+              <span class="badge-corroborated px-2 py-0.5 rounded text-[10px]">[CORROBORATED_OSINT]</span>
+            </div>
+            <p class="text-xs text-slate-500 mb-4">
+              The 4-case SPV transfer average is <strong>121.4 days</strong>, compressing to <strong>64–89 days</strong> (~75-day average) in 2024–2026 mega cocaine shipments.
+            </p>
+          </div>
+          <div class="chart-container">
+            <canvas id="windowChart"></canvas>
+          </div>
+          <div class="text-[11px] text-slate-500 mt-3 border-t border-stone-200 pt-2">
+            Note: The 388-day figure for <em>MV RAS</em> measures from its withdrawal from Türk Loydu (IACS) class (12.09.2023); others reflect final SPV/flag transfer midpoints.
+          </div>
+        </div>
+
+        <!-- Chart 2: Daily Operating Cost Breakdown -->
+        <div class="bg-stone-50 rounded-xl border border-stone-200 p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <h3 class="text-sm font-bold text-slate-900">Small Coaster Daily Base Cost Breakdown ($/Day)</h3>
+              <span class="badge-corroborated px-2 py-0.5 rounded text-[10px]">[CORROBORATED_OSINT]</span>
+            </div>
+            <p class="text-xs text-slate-500 mb-4">
+              Active steaming base cost is <strong>$5,705/day</strong> ($8,000–$10,000/day adjusted for aging hull maintenance), whereas sitting idle at anchor eliminates main engine fuel ($3,600/day), dropping base holding OPEX to <strong>~$2,105/day</strong>.
+            </p>
+          </div>
+          <div class="chart-container">
+            <canvas id="opexChart"></canvas>
+          </div>
+          <div class="text-[11px] text-slate-500 mt-3 border-t border-stone-200 pt-2">
+            Source: Mediterranean small general cargo financial modeling &amp; Drewry benchmarks. (Isolated auxiliary generator fuel sub-breakdown: UNVERIFIED).
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Lay-Up ROI & Asymmetry Simulator -->
+      <div class="mt-8 bg-blue-950 text-white rounded-xl p-6 shadow-md">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 class="text-base font-bold text-amber-300">🧮 Interactive Simulator: Idle Lay-Up Cost vs. Cartel Payout Asymmetry</h3>
+            <p class="text-xs text-blue-200 mt-0.5">
+              Adjust the parameters below to test why syndicates keep vessels out of commercial freight circulation for months prior to a drop-off run.
+            </p>
+          </div>
+          <span class="text-xs bg-blue-900 border border-blue-700 px-3 py-1 rounded-full text-blue-100">
+            Logistics Cut: 5% of Gross Consortium Revenue
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+          <div class="space-y-4 bg-blue-900/60 p-4 rounded-xl border border-blue-800">
+            <div>
+              <label class="flex justify-between text-xs font-medium mb-1">
+                <span>Idle Lay-Up Duration (Days):</span>
+                <span id="sim-days-val" class="text-amber-300 font-bold">90 Days</span>
+              </label>
+              <input type="range" id="sim-days" min="30" max="240" step="5" value="90" oninput="updateSimulator()" class="w-full accent-amber-400">
+            </div>
+            <div>
+              <label class="flex justify-between text-xs font-medium mb-1">
+                <span>Daily Idle OPEX ($/Day):</span>
+                <span id="sim-opex-val" class="text-amber-300 font-bold">$2,105 / day</span>
+              </label>
+              <input type="range" id="sim-opex" min="1500" max="6000" step="50" value="2105" oninput="updateSimulator()" class="w-full accent-amber-400">
+            </div>
+            <div>
+              <label class="flex justify-between text-xs font-medium mb-1">
+                <span>Shipment Volume (Tons of Cocaine):</span>
+                <span id="sim-tons-val" class="text-amber-300 font-bold">9.0 Tons</span>
+              </label>
+              <input type="range" id="sim-tons" min="4" max="30.2" step="0.5" value="9" oninput="updateSimulator()" class="w-full accent-amber-400">
+            </div>
+          </div>
+
+          <div class="md:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="bg-blue-900/40 border border-blue-800 rounded-xl p-4">
+              <div class="text-xs text-blue-300">Total Idle Holding Expense</div>
+              <div id="sim-total-opex" class="text-xl font-bold text-white mt-1">$189,450</div>
+              <div class="text-[11px] text-blue-300 mt-1">PSC inspection avoidance premium</div>
+            </div>
+            <div class="bg-blue-900/40 border border-blue-800 rounded-xl p-4">
+              <div class="text-xs text-blue-300">Estimated Cargo Market Value</div>
+              <div id="sim-cargo-val" class="text-xl font-bold text-amber-300 mt-1">$270.0 Million</div>
+              <div class="text-[11px] text-blue-300 mt-1">~$30M/ton European wholesale/street</div>
+            </div>
+            <div class="bg-emerald-950/80 border border-emerald-700 rounded-xl p-4">
+              <div class="text-xs text-emerald-300">Maritime Logistics Share (5%)</div>
+              <div id="sim-cut-val" class="text-xl font-bold text-emerald-300 mt-1">$13.50 Million</div>
+              <div id="sim-roi-text" class="text-[11px] text-emerald-200 mt-1">71.3x the idle holding cost</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Legal Mechanisms of Re-emergence -->
+    <div class="bg-white rounded-xl border border-stone-200 p-6 shadow-sm">
+      <h3 class="text-base font-bold text-slate-900 mb-2">Legal Mechanisms of Post-Seizure Re-emergence (The 2025–2026 AIS Anomaly)</h3>
+      <p class="text-xs text-slate-600 mb-5">
+        Why vessels officially reported as interdicted with multi-ton narcotics loads (such as <em>MV RAS → ADRIANA</em>, <em>MV HALİÇ-EQUALITY → HALIC</em>, and <em>MV RAIDER</em>) reappear on AIS months later is explained by three concrete legal and administrative mechanisms:
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="border border-stone-200 rounded-xl p-4 bg-stone-50">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold text-blue-900 uppercase">1. UNCLOS &amp; Flag-State Refusal</span>
+            <span class="badge-verified px-1.5 py-0.5 rounded text-[10px]">[VERIFIED]</span>
+          </div>
+          <p class="text-xs text-slate-700 leading-relaxed">
+            <strong>Precedent: MV RAIDER (IMO 9032824, South Pacific).</strong> When the French Navy discovered 4.87 tons of cocaine on the high seas in Jan 2026, flag state <strong>Togo</strong> (privatized IRB registry) refused authorization to seize the hull or arrest the crew. France destroyed the cocaine and released the ship, which dropped 1+ ton more off Australia before being towed into Sydney on 13 March 2026.
+          </p>
+        </div>
+        <div class="border border-stone-200 rounded-xl p-4 bg-stone-50">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold text-amber-800 uppercase">2. Sinking Liability &amp; Hull Release</span>
+            <span class="badge-verified px-1.5 py-0.5 rounded text-[10px]">[VERIFIED]</span>
+          </div>
+          <p class="text-xs text-slate-700 leading-relaxed">
+            <strong>Precedent: MV UNITED S (IMO 7359149) &amp; HALİÇ-EQUALITY.</strong> Impounding uninsured 50-year-old hulls creates severe environmental and financial liability (<em>United S</em> nearly sank at berth in Tenerife on 04.03.2026, forcing emergency state salvage). Coastal prosecutors frequently confiscate the narcotics and crew while administratively releasing the hull.
+          </p>
+        </div>
+        <div class="border border-stone-200 rounded-xl p-4 bg-stone-50">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold text-emerald-900 uppercase">3. Public Forfeiture Auction Recycling</span>
+            <span class="badge-verified px-1.5 py-0.5 rounded text-[10px]">[VERIFIED]</span>
+          </div>
+          <p class="text-xs text-slate-700 leading-relaxed">
+            <strong>Precedent: MV ESER → WHITE LABEILLE (IMO 8415158).</strong> Seized with 9.5 tons of cocaine in 2019, the vessel was auctioned by Cape Verde's Ministry of Finance at a €635,000 reserve price (25% cash in 24h, 75% in 10d). By Feb 2022, it entered the Flensburg–Gaziantep network and returned to the West Africa corridor as <em>Hyrax / White Labeille</em>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: RED-FLAG COMPARISON MATRIX -->
+  <section id="section-redflags" class="hidden space-y-8">
+    <div class="bg-white rounded-xl border border-stone-200 p-6 shadow-sm">
+      <div class="mb-5">
+        <h2 class="text-lg font-bold text-slate-900">Legitimate Single-Ship SPVs vs. Criminal Network SPVs: Red-Flag Matrix</h2>
+        <p class="text-sm text-slate-600 mt-1">
+          In legitimate commercial shipping (e.g., Dutch KvK, Malta, or White-List Marshall Islands registries), single-ship SPVs are standard legal vehicles used to ring-fence sister-ship arrest liabilities. However, cross-referencing IMO Resolution A.1192(33) against 2018–2026 forensic case files reveals nine structural red-flag divergences.
+        </p>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="border-b-2 border-stone-300 bg-stone-100 text-slate-800">
+              <th class="py-3 px-3 font-bold w-1/5">Structural Criterion</th>
+              <th class="py-3 px-3 font-bold w-1/3 text-emerald-900 bg-emerald-50/60">Legitimate Single-Ship SPV (Dutch KvK / Malta)</th>
+              <th class="py-3 px-3 font-bold w-1/3 text-amber-900 bg-amber-50/60">Narcotics / Sanctions Evasion SPV (2018–2026)</th>
+              <th class="py-3 px-3 font-bold">Empirical Case Evidence</th>
+            </tr>
+          </thead>
+          <tbody id="matrix-tbody" class="divide-y divide-stone-200"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Interactive Audit Simulator: The Zero Detention Paradox -->
+    <div class="bg-white rounded-xl border border-stone-200 p-6 shadow-sm">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+        <div>
+          <h3 class="text-base font-bold text-slate-900">🛡️ Forensic KYB &amp; Maritime Intelligence Early-Warning Filter ("The Zero-Detention Paradox")</h3>
+          <p class="text-xs text-slate-600 mt-1">
+            Both <em>MV RAS</em> and <em>MV ARCONIAN</em> had <strong>zero sanctions hits</strong> and <strong>"0 PSC detentions"</strong> over the prior 36 months on the day they were interdicted. Toggle the forensic indicators below to test composite risk scoring:
+          </p>
+        </div>
+        <div id="audit-score-badge" class="px-4 py-2 rounded-xl bg-stone-100 border border-stone-300 text-sm font-bold text-slate-800 whitespace-nowrap">
+          Risk Score: 0 / 100 (Low)
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs" id="audit-checklist">
+        <label class="flex items-start gap-2.5 p-3 rounded-xl border border-stone-200 bg-stone-50 cursor-pointer hover:bg-stone-100">
+          <input type="checkbox" value="20" onchange="calculateAuditScore()" class="mt-0.5 accent-blue-900">
+          <span><strong>Age 30+ Years &amp; &lt;5,000 DWT:</strong> End-of-life coaster or bunker tanker trading near scrap demolition value.</span>
+        </label>
+        <label class="flex items-start gap-2.5 p-3 rounded-xl border border-stone-200 bg-stone-50 cursor-pointer hover:bg-stone-100">
+          <input type="checkbox" value="25" onchange="calculateAuditScore()" class="mt-0.5 accent-blue-900">
+          <span><strong>IACS Class Exit:</strong> Withdrawal from an IACS society (e.g., Türk Loydu, GL, DNV) to Med Lloyd, Dromon, IRS, or unclassed status.</span>
+        </label>
+        <label class="flex items-start gap-2.5 p-3 rounded-xl border border-stone-200 bg-stone-50 cursor-pointer hover:bg-stone-100">
+          <input type="checkbox" value="20" onchange="calculateAuditScore()" class="mt-0.5 accent-blue-900">
+          <span><strong>Missing IG P&amp;I Blue Card:</strong> No verifiable coverage with any of the 12 International Group P&amp;I Clubs.</span>
+        </label>
+        <label class="flex items-start gap-2.5 p-3 rounded-xl border border-stone-200 bg-stone-50 cursor-pointer hover:bg-stone-100">
+          <input type="checkbox" value="20" onchange="calculateAuditScore()" class="mt-0.5 accent-blue-900">
+          <span><strong>&lt;90-Day SPV Transfer + Convenience Flag:</strong> Transfer to an unseasoned African/offshore SPV and Comoros/Tanzania/Togo re-flagging.</span>
+        </label>
+        <label class="flex items-start gap-2.5 p-3 rounded-xl border border-stone-200 bg-stone-50 cursor-pointer hover:bg-stone-100">
+          <input type="checkbox" value="15" onchange="calculateAuditScore()" class="mt-0.5 accent-blue-900">
+          <span><strong>Idle Lay-Up &amp; AIS Dark Activity:</strong> Months at anchor without commercial fixtures, &gt;30-day AIS blackout, or false destination declaration.</span>
+        </label>
+        <label class="flex items-start gap-2.5 p-3 rounded-xl border border-stone-200 bg-stone-50 cursor-pointer hover:bg-stone-100">
+          <input type="checkbox" value="0" onchange="calculateAuditScore()" class="mt-0.5 accent-emerald-700">
+          <span><strong>"0 PSC Detentions" in Last 36 Months:</strong> Legacy compliance treats this as safe, yet it reflects avoidance of major PSC ports (deducts 0 points).</span>
+        </label>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Footer -->
+<footer class="bg-white border-t border-stone-200 mt-12 py-6">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+    <div>
+      Forensic Maritime OSINT Registry Archaeology (1990–2026) — Compiled exclusively from primary registries, law enforcement disclosures, and corroborated investigative files.
+    </div>
+    <div class="flex items-center gap-3">
+      <span>[VERIFIED]</span>
+      <span>•</span>
+      <span>[CORROBORATED_OSINT]</span>
+      <span>•</span>
+      <span>[UNVERIFIED]</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Core 7 Vessels Dataset (1990-2026 Forensic Archaeology)
+const coreVessels = [
+  {
+    imo: "9040663",
+    currentName: "ADRIANA",
+    formerNames: "RAS, ZEYBE, Bluemarine, Nermin N, Paradise, Marine Jade",
+    built: "1994 (Ningbo, China)",
+    tonnage: "2,478 DWT / 1,531 GT (General Cargo)",
+    statusCategory: "active",
+    statusLabel: "2025–26 Active on AIS (Comoros)",
+    flagChain: "Turkey (MMSI 271042650) → Tanzania (MMSI 677020800) → Comoros (2025–26, MMSI 620800649)",
+    spvChain: "Zeybe: Doğru Denizcilik (Istanbul) → Ras/Adriana Registered Owner: Marmara Denizcilik ve Dış Tic. (Turkey); Commercial/ISM: Ras Marine Denizcilik Ltd. (Turkey). Natural-person UBO: UNVERIFIED [UNVERIFIED]",
+    classPi: "Former: Türk Loydu (IACS). Withdrawn on 12.09.2023 due to transfer to a non-IACS society (New society name: UNVERIFIED). P&I Club: UNVERIFIED [UNVERIFIED]",
+    seizureEvent: "04.10.2024: Intercepted 130 NM NE of Lanzarote by Spanish DAVA (Petrel) and French DNRED (Operation Pascal-Lino 2024) with 4,000 kg of cocaine in a concealed compartment; towed to Arrecife. 2025–26: Re-emerged on AIS as Adriana under Comoros flag calling Penang/Batu Maung (Malaysia) and off Canary Islands/West Africa.",
+    pscNote: "0 PSC detentions in prior 36 months (Zero-Detention Paradox), despite a technical condition score of 36/100 (Poor).",
+    verification: "VERIFIED",
+    sourceLabel: "Agencia Tributaria / MAOC-N / Rynda",
+    sourceUrl: "https://rynda.io/vessels/9040663-ras"
+  },
+  {
+    imo: "7615749",
+    currentName: "HALIC / MT EVAHERTY",
+    formerNames: "HALİÇ-EQUALITY, HALİÇ, Halicz",
+    built: "1976 (1975 keel, Poland)",
+    tonnage: "1,000 DWT (Oil Products / Bunker Tanker)",
+    statusCategory: "active",
+    statusLabel: "2025–26 Active on AIS (Tanzania)",
+    flagChain: "Poland (MMSI 261000270) → Tanzania (2010) → Turkey (MMSI 271047206) → Tanzania/Zanzibar (11/2024, MMSI 677029600)",
+    spvChain: "Pre-11/2024: ATN Denizcilik (Turkey; shareholders Hüseyin Burak Taflı, Aydın K., Tuğçe H.T.). 04–07.11.2024 Transfer: Intershipping Oil & Bunker Supply Co, S.A. (Punta Paitilla, Panama). Panama UBO: UNVERIFIED [UNVERIFIED]",
+    classPi: "Classification Society: UNVERIFIED [UNVERIFIED]. P&I Club: UNVERIFIED [UNVERIFIED].",
+    seizureEvent: "Departed Ahırkapı anchorage (Istanbul) on 12.11.2024 declaring Skikda, Algeria, but diverted straight to Bissau, Guinea-Bissau (10–13.12.2024). Intercepted on 10.01.2025 by the French Navy off Martinique with 9 tons of cocaine (64–67 days post-transfer). Re-appeared on AIS at Tema, Ghana (28.04.2025) and in the Gulf of Guinea (2026).",
+    pscNote: "False port clearance declaration and ultra-short 64–67 day SPV transfer-to-seizure window.",
+    verification: "CORROBORATED_OSINT",
+    sourceLabel: "VesselFinder / MarineTraffic / Turkish Trade Registry",
+    sourceUrl: "https://www.vesselfinder.com/vessels/details/7615749"
+  },
+  {
+    imo: "8415158",
+    currentName: "WHITE LABEILLE",
+    formerNames: "HYRAX, ESER, Esery, Nauticast, Bosphorus Prodigy, Kattegat, Bremer Flagge, Santa Helena",
+    built: "1985 (Cassens Werft, Germany)",
+    tonnage: "3,800 DWT / 2,995 GT (General Cargo)",
+    statusCategory: "active",
+    statusLabel: "2026 Active / Casablanca (Comoros)",
+    flagChain: "Antigua & Barbuda → Panama (Eser, MMSI 353595000) → Sierra Leone / Togo (09/2022 Hyrax) → Comoros (10/2024 White Labeille, MMSI 620999546)",
+    spvChain: "Eser Registry: Gemiciler Denizcilik (Istanbul). 04.02.2022: Zeynep Shipping Co. Ltd. (Flensburg); Commercial: Tunaryan Schifffahrts GmbH; ISM (03.09.2022): Nisa Uluslararası Deniz (Gaziantep). 10/2024: Diamond Line Shipping Ltd. (Sierra Leone). Network UBOs: Jos & Harry Leijdekkers / A. Alp Üstün.",
+    classPi: "Eser: Germanischer Lloyd (IACS). Hyrax: Dromon Bureau of Shipping (Non-IACS, ID: DB1673, Inactive). 2026 Class: Blank (-), P&I: UNVERIFIED [UNVERIFIED]",
+    seizureEvent: "31.01.2019: Seized as Eser in Praia, Cape Verde with 9.5 tons of cocaine; auctioned in 2021 by Cape Verde's DGPCP at a €635,000 reserve price. Acquired for $2M in 2022–24 as Hyrax/White Labeille for the Freetown–North Africa corridor.",
+    pscNote: "Textbook case of state forfeiture auction recycling back into a transnational cartel fleet.",
+    verification: "VERIFIED",
+    sourceLabel: "Dromon Eretes / Cape Verde DGPCP / GI-TOC",
+    sourceUrl: "https://eretes.dromon.com/vessel/imo/number/8415158"
+  },
+  {
+    imo: "7612498",
+    currentName: "TURBO-SM",
+    formerNames: "ARESSA, Baltiyskiy-103",
+    built: "1978 (Turku, Finland)",
+    tonnage: "2,649 DWT / 1,926 GT (General Cargo)",
+    statusCategory: "sanctioned",
+    statusLabel: "Sanctioned & Paris MoU Banned (Comoros)",
+    flagChain: "Russia → Togo (01/2019) → Cameroon (02/2020) → Comoros (12/2020–2026, MMSI 620798000)",
+    spvChain: "2019–20: Aressa Shipping Ltd. (BVI; linked to Sergey Sergeyev / Ingria Shipping & Vyacheslav Fesko) & Tommy Marine LLC (Kherson). 10.11.2025–2026: Altar Shipping & Trading Co. (Marshall Islands); Commercial/ISM: Efem Gemi Kiralama ve Deniz. (Turkey).",
+    classPi: "2026 Class: Blank (-) in MagicPort, UNVERIFIED [UNVERIFIED]. P&I: UNVERIFIED [UNVERIFIED].",
+    seizureEvent: "25.02.2020: Intercepted off Aruba with 5 tons of cocaine after departing Guaranao, Venezuela declaring Thessaloniki. 2025–26: Designated on Ukraine's GUR shadow-fleet list; transported 2,400t of sanctioned coal from Kavkaz, Russia to Samsun, Turkey in May 2026; active in Sea of Azov Dec 2026.",
+    pscNote: "Detained in UK (Jan–Feb 2019); active Paris MoU Ban; 56.2–102.3 knot AIS speed anomalies in Sea of Azov.",
+    verification: "VERIFIED",
+    sourceLabel: "Ukrainian GUR (ShipWatch) / UK MCA / MagicPort",
+    sourceUrl: "https://shipwatch.ronaldliive.ee/vessel.html?imo=7612498&lang=en"
+  },
+  {
+    imo: "8807349",
+    currentName: "ARCONIAN",
+    formerNames: "ASTRO, Nawal-F, Jade, Baltimar Boreas, Boreas Scan, Industrial Bridge, Superseven, Perla",
+    built: "1989",
+    tonnage: "4,347 DWT / 2,881 GT (General Cargo)",
+    statusCategory: "seized",
+    statusLabel: "01.05.2026 Seized (Las Palmas)",
+    flagChain: "6 Prior Flags (Panama, Togo, Cook Islands, Sierra Leone, etc.) → Comoros (02/2026, MMSI 620800347)",
+    spvChain: "20.12.2018–01/2026: Firat Shipping Co. Ltd. (Flensburg); Commercial: Tunaryan Schifffahrts GmbH; ISM (late 2022–): Nisa Uluslararası Deniz (Gaziantep). Early Feb 2026: Serenity Shipping SL Ltd. (Sierra Leone). Network UBOs: Jos & Harry Leijdekkers / A. Alp Üstün.",
+    classPi: "11.03.2022: Dromon Bureau of Shipping (Non-IACS) → 02/2026: Med Lloyd Classification (Non-IACS). P&I: UNVERIFIED [UNVERIFIED]",
+    seizureEvent: "01.05.2026: Departed Freetown declaring Benghazi; boarded off Western Sahara (Dakhla) by Spanish Guardia Civil with 30,215 kg (30.2+ tons) of cocaine (>€800M) and 6 armed guards; towed to Las Palmas.",
+    pscNote: "Seized 80–89 days after Feb 2026 SPV transfer; preceded by >1 month AIS blackout and 0 PSC detentions.",
+    verification: "VERIFIED",
+    sourceLabel: "GI-TOC (June 2026) / Rynda / Guardia Civil",
+    sourceUrl: "https://rynda.io/vessels/8807349-arconian"
+  },
+  {
+    imo: "7703015",
+    currentName: "ATHINA D",
+    formerNames: "NOKA, OLA, ANAS J, Bengalen, Zomerhof, Sylvia Omega",
+    built: "1978 (Kootstertille, Netherlands)",
+    tonnage: "3,265 DWT / 1,951 GT (General Cargo)",
+    statusCategory: "seized",
+    statusLabel: "09.03.2025 Scrapped at Aliağa",
+    flagChain: "Netherlands → Syria (2011) → St. Kitts & Nevis (2011–18) → Comoros (05/2018, MMSI 620285000) → Tanzania / Syria (2023–25, MMSI 468403000)",
+    spvChain: "1978: Sylvia Cargo B.V. (NL) → Ola: North Sea Capital Group (Sidon, Lebanon) → 05/2018 (Noka): Medlevante Overseas Ltd. (Comoros). UBO: UNVERIFIED [UNVERIFIED]",
+    classPi: "1977 Keel: Türk Loydu note → Ola/Noka: International Register of Shipping - IRS (Non-IACS). P&I: UNVERIFIED [UNVERIFIED]",
+    seizureEvent: "05.12.2018: En route from Latakia, Syria to Benghazi, Libya; intercepted off Crete by Hellenic Coast Guard with 6 tons of processed cannabis and 3 million Captagon pills ($113M). Held in Heraklion until late 2022; arrived at Aliağa, Turkey for demolition on 09.03.2025 as Athina D.",
+    pscNote: "Interdicted 188–218 days (~204-day midpoint) after Comoros SPV transfer.",
+    verification: "VERIFIED",
+    sourceLabel: "Marhisdata / Maritime-Pics / Hellenic Coast Guard",
+    sourceUrl: "https://www.marhisdata.nl/schip?id=6371"
+  },
+  {
+    imo: "7300992",
+    currentName: "ORION V",
+    formerNames: "F.M. SPIRIDON, Vera Mukhina",
+    built: "1973 (Converted to Livestock Carrier in 2009)",
+    tonnage: "4,054 DWT (REMPEC: 3,527 t)",
+    statusCategory: "seized",
+    statusLabel: "Out of Service / Sea of Marmara (2023–26)",
+    flagChain: "USSR/Russia → Belize/Comoros/Panama (F.M. Spiridon) → Togo (09/2022, MMSI 671637000) → Flag Unknown (late 2023–26)",
+    spvChain: "09/2022 SPV Registered Owner, Operator & UBO: Concealed in public registries / UNVERIFIED [UNVERIFIED]",
+    classPi: "Former: EU-approved livestock carrier certification. 2022–23 Class & P&I: UNVERIFIED [UNVERIFIED]",
+    seizureEvent: "25.01.2023: Carrying live cattle from Colombia; intercepted off the Canary Islands by Spanish SVA (Fulmar) and Guardia Civil with 4.5 tons of cocaine. Transited from Aliağa to Tuzla shipyards (25.05–01.06.2023); out of service in the Sea of Marmara since 2023.",
+    pscNote: "Interdicted 117–146 days (~131.5-day midpoint) after Togo re-flagging and renaming.",
+    verification: "VERIFIED",
+    sourceLabel: "REMPEC MedGISMAR / Robin des Bois",
+    sourceUrl: "https://robindesbois.org/wp-content/uploads/shipbreaking69.pdf"
+  }
+];
+
+// Secondary Extended Scan Dataset (2018-2026)
+const secondaryVessels = [
+  {
+    name: "UNITED S",
+    imo: "7359149",
+    flagBuilt: "Cameroon (MMSI 613003409) / 1975",
+    trLink: "Departed Turkey under guise of a pre-demolition 'final voyage'; 5 suspects including the shipowner arrested in Turkey on 17.01.2026.",
+    event: "Jan 2026: Seized west of the Canary Islands (towed to Tenerife) with 10 tons of cocaine loaded off Brazil; suffered near-sinking flooding at berth on 04.03.2026.",
+    badge: "VERIFIED",
+    url: "https://www.vesseltracker.com/en/Ships/Unitud-S-7359149.html"
+  },
+  {
+    name: "AZRA C",
+    imo: "8518560",
+    flagBuilt: "Mongolia (MMSI 457538000) / LOA 100 m",
+    trLink: "Anchored off Zeytinburnu (Istanbul) in Aug 2025; abandoned after its owner was arrested in Turkey during the United S probe.",
+    event: "17.01.2026 – 08.06.2026: Barred from port entry due to class/safety deficiencies; 4 stranded Indian seafarers evacuated on 8 June 2026 after 10 months.",
+    badge: "CORROBORATED_OSINT",
+    url: "https://www.vesseltracker.com/en/Ships/Azra-C-8518560.html"
+  },
+  {
+    name: "BLUME",
+    imo: "8649993",
+    flagBuilt: "Togo / 2005 / 4,325 DWT",
+    trLink: "Acquired in 2022 by Marshall Islands entities (Rentoor Chartering); sold to a Turkish company in May 2023; 4th suspect traced to Turkey in court filings.",
+    event: "18.01.2023: Intercepted off the Canary Islands on a Brazil–Russia voyage by Spanish authorities with 4.5 tons of cocaine (~$200M).",
+    badge: "CORROBORATED_OSINT",
+    url: "https://substandard.sub.jp/smuggle_ship2.htm"
+  },
+  {
+    name: "MED SEA LION & MED SEA EAGLE",
+    imo: "LION: UNVERIFIED | EAGLE: 8356443",
+    flagBuilt: "Med Sea Eagle: Panama (MMSI 352003555)",
+    trLink: "Turkey-based Sea Lion Shipping Co. (acquired late 2022; corporate website and operations shut down in June 2023).",
+    event: "Apr 2023: Med Sea Lion seized off Sierra Leone with 4 tons of cocaine. June 2023: Sister ship Med Sea Eagle abandoned unpaid off the UAE.",
+    badge: "CORROBORATED_OSINT",
+    url: "https://www.vesseltracker.com/en/Ships/Med-Sea-Eagle-8356443.html"
+  },
+  {
+    name: "PLUTUS, WHITE EAGLE & WHITE ARROW",
+    imo: "UNVERIFIED",
+    flagBuilt: "White Eagle: Comoros | White Arrow: Gambia",
+    trLink: "Plutus: Turkish-linked drop-off network. White Eagle & White Arrow: Flensburg (Tunaryan) & Gaziantep (Nisa) management network.",
+    event: "July 2022: Plutus seized south of Sicily transferring 5.3 tons of cocaine. 01.01.2025: White Eagle (Nador) and White Arrow (Benghazi) abandoned with crew.",
+    badge: "CORROBORATED_OSINT",
+    url: "https://globalinitiative.net/analysis/the-arconian-operation/"
+  },
+  {
+    name: "Mersin Bulk Carrier & İskenderun Scan",
+    imo: "UNVERIFIED",
+    flagBuilt: "Bulk Carrier (Name/Flag: UNVERIFIED)",
+    trLink: "Mersin Port underwater hull inspection. No verified primary IMO record found for open-sea seizures originating directly from İskenderun Port (UNVERIFIED).",
+    event: "12.09.2026: Turkish Police divers recovered 350 kg of cocaine ($31M) concealed inside a bulk carrier's sea chest at Mersin Port.",
+    badge: "UNVERIFIED",
+    url: "https://apeks.net/news/"
+  }
+];
+
+// Red-Flag Comparison Matrix Dataset (9 Structural Criteria)
+const matrixRows = [
+  {
+    criterion: "1. Corporate Purpose & UBO Transparency",
+    legit: "Legal liability ring-fencing against maritime liens/sister-ship arrest. Ownership chain resolves transparently to an established parent group or natural-person UBO (complete SOLAS XI-1/5 CSR).",
+    illicit: "'Mirror' or multi-jurisdictional compartmentalization to obscure UBOs: Paper owner in one state (Flensburg, BVI, Sierra Leone), ISM manager in another (Gaziantep, Istanbul); unseasoned final SPVs.",
+    evidence: "Arconian: Firat Shipping (Flensburg) → Serenity Shipping SL (Sierra Leone) + Nisa (Gaziantep) [CORROBORATED_OSINT]"
+  },
+  {
+    criterion: "2. Sale / SPV Transfer-to-Operation Window",
+    legit: "Long-term (5–15+ year) commercial operating horizon; continuous spot/time-charter fixtures and registered bank ship mortgages.",
+    illicit: "Ultra-short 'acquire-and-burn' window: 121.4-day average between final SPV/name transfer and seizure; 64–89 days in 2024–2026 mega cocaine runs.",
+    evidence: "Haliç-Equality: 64–67 days; Arconian: 80–89 days; Orion V: 117–146 days; Noka: ~204 days [CORROBORATED_OSINT]"
+  },
+  {
+    criterion: "3. Classification Quality & IACS Membership",
+    legit: "Continuous membership in IACS classification societies (DNV, Lloyd's Register, ABS, BV, Türk Loydu) with timely special and annual surveys.",
+    illicit: "Exit from IACS class following sale or >6-month lay-up into lightly supervised non-IACS societies (Med Lloyd, Dromon, IRS) or completely unclassed trading.",
+    evidence: "Ras: 12.09.2023 Türk Loydu class withdrawal; Arconian: 02/2026 shift to Med Lloyd [VERIFIED]"
+  },
+  {
+    criterion: "4. P&I Liability Insurance",
+    legit: "Active entry in one of the 12 International Group of P&I Clubs (IG P&I), verifiable Blue Card, and $1B+ pollution liability cover.",
+    illicit: "P&I concealed/absent, completely uninsured navigation, or sanctioned/unproven offshore insurers (e.g., Seychelles-based Ascent General Insurance).",
+    evidence: "Raider: Uninsured; Adriana, White Labeille, Turbo-SM, Arconian: P&I concealed/UNVERIFIED [CORROBORATED_OSINT]"
+  },
+  {
+    criterion: "5. Flag Registry Quality & Tenure",
+    legit: "Multi-year stability under Paris/Tokyo MoU White-List registries (Netherlands, Malta, White-List Marshall Islands).",
+    illicit: "Rapid flag-hopping (4–6 former flags per hull) and last-minute shifts to Black-List or privatized flags of convenience (Comoros, Tanzania, Togo, Sierra Leone).",
+    evidence: "Arconian: 6 prior flags → Comoros; Raider: Togo IRB refusal of high-seas seizure authorization [VERIFIED]"
+  },
+  {
+    criterion: "6. PSC Detention History & 'Zero-Detention Paradox'",
+    legit: "Routine Paris/Tokyo MoU inspections at major commercial ports with low deficiency ratios and high technical condition scores.",
+    illicit: "Two extremes: (a) Severe detention record & Paris MoU Ban; or (b) 'Zero-Detention Paradox'—showing '0 detentions' by avoiding major PSC ports while carrying poor hull scores.",
+    evidence: "Turbo-SM: Paris MoU Ban; Ras: 0 detentions in 36m yet technical condition score 36/100 Poor [VERIFIED]"
+  },
+  {
+    criterion: "7. Vessel Age & Capital (CAPEX) Profile",
+    legit: "Economically viable commercial tonnage (typically 0–20 years old), fuel-efficient, and bank-mortgageable.",
+    illicit: "End-of-life hulls aged 32–53 years (exception: 2005-built Blume), <5,000 DWT, acquired near scrap value (€635K–$2.0M) as expendable single-trip assets.",
+    evidence: "Orion V (53 yrs), United S (51 yrs), Haliç (50 yrs), Turbo-SM (48 yrs), Arconian (37 yrs) [VERIFIED]"
+  },
+  {
+    criterion: "8. AIS & Voyage / Bill of Lading Behavior",
+    legit: "Continuous AIS transmission, verifiable Bill of Lading (B/L) cargo cycles, and accurate destination declarations.",
+    illicit: ">1-month AIS blackouts during refit/transfer, false port clearance destinations, offshore loitering off West Africa, and impossible AIS speed anomalies/spoofing.",
+    evidence: "Haliç-Equality: Declared Algeria, diverted to Guinea-Bissau; Turbo-SM: 56.2–102.3 kt AIS speeds [CORROBORATED_OSINT]"
+  },
+  {
+    criterion: "9. Post-Voyage Lifecycle",
+    legit: "Scheduled dry-docking or compliant end-of-life ship recycling.",
+    illicit: "Abandonment of hull and unpaid crew at anchorages upon voyage completion or owner arrest, or rapid transfer to Aliağa/Tuzla scrapyards.",
+    evidence: "White Eagle & White Arrow abandoned 01.01.2025; Azra C stranded 10m off Zeytinburnu; Athina D scrapped at Aliağa [CORROBORATED_OSINT]"
+  }
+];
+
+let selectedVesselIndex = 0;
+
+// Switch Workspace Tabs
+function switchTab(tabId) {
+  const tabs = ['overview', 'vessels', 'economics', 'redflags'];
+  tabs.forEach(id => {
+    const btn = document.getElementById('tab-' + id);
+    const sec = document.getElementById('section-' + id);
+    if (id === tabId) {
+      btn.classList.remove('tab-inactive');
+      btn.classList.add('tab-active');
+      sec.classList.remove('hidden');
+    } else {
+      btn.classList.remove('tab-active');
+      btn.classList.add('tab-inactive');
+      sec.classList.add('hidden');
+    }
+  });
+}
+
+// Copy Citation Utility using document.execCommand('copy') for iframe compatibility
+function copyCitation() {
+  const citationText = "Forensic Maritime OSINT Dossier (2026). Turkish-Linked Vessel Registries in Narcotics Logistics & Sanctions Evasion Networks (1990–2026): IMO/MMSI Archaeology, SPV Financing & Lay-Up Economics.";
+  const tempInput = document.createElement("textarea");
+  tempInput.value = citationText;
+  document.body.appendChild(tempInput);
+  tempInput.select();
+  try {
+    document.execCommand("copy");
+    const toast = document.getElementById("copy-toast");
+    toast.classList.remove("hidden");
+    setTimeout(() => toast.classList.add("hidden"), 2800);
+  } catch (err) {
+    console.error("Clipboard copy failed", err);
+  }
+  document.body.removeChild(tempInput);
+}
+
+// Interactive Mirror SPV Network Layer Selector
+function selectNetworkNode(layer) {
+  const box = document.getElementById('network-detail-box');
+  if (layer === 'ubo') {
+    box.innerHTML = `
+      <div class="font-bold text-amber-900 mb-1">Layer 1: Financing &amp; Ultimate Beneficial Ownership (UBO) Network</div>
+      <p class="text-xs leading-relaxed text-slate-700">
+        According to Canary Maritime and GI-TOC (June 2026) investigations, strategic leadership and capital coordination linked Dutch fugitive <strong>Jos Leijdekkers</strong> (residing in Sierra Leone), his brother <strong>Harry Leijdekkers</strong> (who used Turkey as an operational base until his arrest in May 2026), and brother-in-law <strong>Abdullah Alp Üstün</strong>, who forged local business alliances in Turkey. Within this network, <em>Hyrax</em> (IMO 8415158) was documented as having been purchased for <strong>$2 million USD</strong> prior to arriving in Sierra Leone.
+      </p>`;
+  } else if (layer === 'management') {
+    box.innerHTML = `
+      <div class="font-bold text-blue-900 mb-1">Layer 2: Germany (Flensburg) &amp; Turkey (Gaziantep) Intermediate Management</div>
+      <p class="text-xs leading-relaxed text-slate-700">
+        Three paper shipowning companies registered at the exact same address in Flensburg, Germany (<em>Eckernfoerder Landstrasse 65</em> — <em>Firat Shipping Co. Ltd.</em>, <em>Zeynep Shipping Co. Ltd.</em>, and <em>Toprak Shipping Inc.</em>) alongside commercial manager <strong>Tunaryan Schifffahrts GmbH</strong> were operationally unified through a single ISM safety manager in Gaziantep, Turkey: <strong>Nisa Uluslararası Deniz ve Kara Teknik Servis Hizmetleri Ltd. Şti.</strong>
+      </p>`;
+  } else if (layer === 'spv') {
+    box.innerHTML = `
+      <div class="font-bold text-slate-900 mb-1">Layer 3: Final Sierra Leone SPVs &amp; Comoros Flag Transition</div>
+      <p class="text-xs leading-relaxed text-slate-700">
+        Immediately prior to final smuggling operations, hulls were transferred to three newly formed Sierra Leone shell companies with zero commercial shipping track record (<em>Serenity Shipping SL Ltd.</em>, <em>Diamond Line Shipping Ltd.</em>, and <em>Imperial Shipping</em>) and re-flagged to Comoros. When <em>Arconian</em> was seized with 30.2 tons of cocaine, sister assets remained legally insulated.
+      </p>`;
+  }
+}
+
+function getBadgeClass(ver) {
+  if (ver === 'VERIFIED') return 'badge-verified';
+  if (ver === 'CORROBORATED_OSINT') return 'badge-corroborated';
+  return 'badge-unverified';
+}
+
+// Render Master-Detail Core Vessel List
+function renderVesselList() {
+  const statusFilter = document.getElementById('filter-status').value;
+  const searchQuery = document.getElementById('filter-search').value.toLowerCase();
+  const listEl = document.getElementById('vessel-list');
+
+  const filtered = coreVessels.map((v, idx) => ({ ...v, originalIndex: idx })).filter(v => {
+    const matchesStatus = statusFilter === 'all' || v.statusCategory === statusFilter;
+    const textBlob = `${v.imo} ${v.currentName} ${v.formerNames} ${v.spvChain} ${v.flagChain}`.toLowerCase();
+    const matchesSearch = textBlob.includes(searchQuery);
+    return matchesStatus && matchesSearch;
+  });
+
+  if (filtered.length === 0) {
+    listEl.innerHTML = `<div class="p-4 text-xs text-slate-500 bg-stone-50 rounded-xl border border-stone-200">No vessels match your current filter criteria.</div>`;
+    return;
+  }
+
+  if (!filtered.some(v => v.originalIndex === selectedVesselIndex)) {
+    selectedVesselIndex = filtered[0].originalIndex;
+  }
+
+  listEl.innerHTML = filtered.map(v => {
+    const isSelected = v.originalIndex === selectedVesselIndex;
+    return `
+      <div onclick="selectVessel(${v.originalIndex})" class="cursor-pointer rounded-xl p-4 border transition-all ${isSelected ? 'bg-blue-50/80 border-blue-800 shadow-sm' : 'bg-white border-stone-200 hover:border-stone-300'}">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-mono font-bold text-blue-900">IMO ${v.imo}</span>
+          <span class="px-2 py-0.5 rounded text-[10px] font-semibold ${getBadgeClass(v.verification)}">[${v.verification}]</span>
+        </div>
+        <div class="text-sm font-bold text-slate-900 mt-1">${v.currentName}</div>
+        <div class="text-[11px] text-slate-500 truncate mt-0.5">Ex: ${v.formerNames}</div>
+        <div class="mt-2 flex items-center justify-between text-[11px]">
+          <span class="text-slate-600 font-medium">${v.tonnage.split('/')[0]}</span>
+          <span class="text-amber-800 font-semibold">${v.statusLabel}</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  renderVesselDetail();
+}
+
+function selectVessel(idx) {
+  selectedVesselIndex = idx;
+  renderVesselList();
+}
+
+// Render Selected Vessel Forensic Dossier
+function renderVesselDetail() {
+  const v = coreVessels[selectedVesselIndex];
+  const detailEl = document.getElementById('vessel-detail');
+  detailEl.innerHTML = `
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-stone-200 pb-4">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 bg-blue-900 text-white text-xs font-mono font-bold rounded">IMO ${v.imo}</span>
+          <span class="text-xs text-slate-500">${v.built}</span>
+        </div>
+        <h3 class="text-xl font-bold text-slate-900 mt-1">${v.currentName}</h3>
+        <div class="text-xs text-slate-600 mt-0.5"><strong>Chronological Names:</strong> ${v.formerNames}</div>
+      </div>
+      <div class="self-start sm:self-center">
+        <span class="px-2.5 py-1 rounded-full text-xs font-semibold ${getBadgeClass(v.verification)}">[${v.verification}]</span>
+      </div>
+    </div>
+
+    <div class="space-y-4 mt-4 text-xs">
+      <div class="bg-white p-3.5 rounded-xl border border-stone-200">
+        <div class="font-bold text-slate-800 uppercase tracking-wider text-[11px] mb-1">🚩 Flag &amp; MMSI Transition Chain</div>
+        <div class="text-slate-700 leading-relaxed">${v.flagChain}</div>
+      </div>
+
+      <div class="bg-white p-3.5 rounded-xl border border-stone-200">
+        <div class="font-bold text-slate-800 uppercase tracking-wider text-[11px] mb-1">🏢 Ownership (SPV), ISM Management &amp; UBO Chain</div>
+        <div class="text-slate-700 leading-relaxed">${v.spvChain}</div>
+      </div>
+
+      <div class="bg-white p-3.5 rounded-xl border border-stone-200">
+        <div class="font-bold text-slate-800 uppercase tracking-wider text-[11px] mb-1">📋 Classification Society (IACS vs. Non-IACS) &amp; P&amp;I Insurance</div>
+        <div class="text-slate-700 leading-relaxed">${v.classPi}</div>
+      </div>
+
+      <div class="bg-amber-50/80 p-3.5 rounded-xl border border-amber-200">
+        <div class="font-bold text-amber-900 uppercase tracking-wider text-[11px] mb-1">🚨 Seizure / Sanctions Event &amp; 2026 Status</div>
+        <div class="text-slate-800 leading-relaxed">${v.seizureEvent}</div>
+        <div class="text-amber-900 font-medium mt-2 pt-2 border-t border-amber-200/70">Forensic Note: ${v.pscNote}</div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2 text-[11px] text-slate-500">
+        <span><strong>Primary Authority / Registry:</strong> ${v.sourceLabel}</span>
+        <a href="${v.sourceUrl}" target="_blank" rel="noopener noreferrer" class="text-blue-800 font-semibold underline hover:text-blue-600">
+          Open Primary Registry Record ↗
+        </a>
+      </div>
+    </div>
+  `;
+}
+
+// Render Secondary Turkish Port Scan Table
+function renderSecondaryTable() {
+  const tbody = document.getElementById('secondary-vessels-tbody');
+  tbody.innerHTML = secondaryVessels.map(item => `
+    <tr class="hover:bg-stone-50">
+      <td class="py-3 px-3 font-bold text-slate-900">
+        ${item.name}<br>
+        <span class="font-mono font-normal text-[11px] text-blue-900">IMO: ${item.imo}</span>
+      </td>
+      <td class="py-3 px-3 text-slate-600">${item.flagBuilt}</td>
+      <td class="py-3 px-3 text-slate-700">${item.trLink}</td>
+      <td class="py-3 px-3 text-slate-700">${item.event}</td>
+      <td class="py-3 px-3">
+        <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold ${getBadgeClass(item.badge)}">[${item.badge}]</span><br>
+        <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="text-blue-800 underline text-[11px] mt-1 inline-block">Registry URL ↗</a>
+      </td>
+    </tr>
+  `).join('');
+}
+
+// Render Red-Flag Matrix Table
+function renderMatrixTable() {
+  const tbody = document.getElementById('matrix-tbody');
+  tbody.innerHTML = matrixRows.map(row => `
+    <tr class="hover:bg-stone-50">
+      <td class="py-3 px-3 font-bold text-slate-900 align-top">${row.criterion}</td>
+      <td class="py-3 px-3 text-slate-700 bg-emerald-50/30 align-top leading-relaxed">${row.legit}</td>
+      <td class="py-3 px-3 text-slate-800 bg-amber-50/30 align-top leading-relaxed">${row.illicit}</td>
+      <td class="py-3 px-3 text-slate-600 align-top leading-relaxed">${row.evidence}</td>
+    </tr>
+  `).join('');
+}
+
+// Interactive Lay-Up ROI Simulator
+function updateSimulator() {
+  const days = parseInt(document.getElementById('sim-days').value, 10);
+  const opex = parseInt(document.getElementById('sim-opex').value, 10);
+  const tons = parseFloat(document.getElementById('sim-tons').value);
+
+  document.getElementById('sim-days-val').textContent = `${days} Days`;
+  document.getElementById('sim-opex-val').textContent = `$${opex.toLocaleString('en-US')} / day`;
+  document.getElementById('sim-tons-val').textContent = `${tons.toLocaleString('en-US')} Tons`;
+
+  const totalOpex = days * opex;
+  const cargoValMillions = tons * 30;
+  const logisticsCutMillions = cargoValMillions * 0.05;
+  const multiple = (logisticsCutMillions * 1000000) / totalOpex;
+
+  document.getElementById('sim-total-opex').textContent = `$${totalOpex.toLocaleString('en-US')}`;
+  document.getElementById('sim-cargo-val').textContent = `$${cargoValMillions.toLocaleString('en-US', { maximumFractionDigits: 1 })} Million`;
+  document.getElementById('sim-cut-val').textContent = `$${logisticsCutMillions.toLocaleString('en-US', { maximumFractionDigits: 2 })} Million`;
+  document.getElementById('sim-roi-text').textContent = `${multiple.toFixed(1)}x the idle holding cost`;
+}
+
+// Interactive Zero-Detention Paradox Audit Score Calculator
+function calculateAuditScore() {
+  const checkboxes = document.querySelectorAll('#audit-checklist input[type="checkbox"]');
+  let score = 0;
+  checkboxes.forEach(cb => {
+    if (cb.checked) score += parseInt(cb.value, 10);
+  });
+  const badge = document.getElementById('audit-score-badge');
+  if (score >= 65) {
+    badge.className = "px-4 py-2 rounded-xl bg-red-100 border border-red-300 text-sm font-bold text-red-900 whitespace-nowrap";
+    badge.textContent = `Risk Score: ${score} / 100 (CRITICAL SHADOW FLEET)`;
+  } else if (score >= 40) {
+    badge.className = "px-4 py-2 rounded-xl bg-amber-100 border border-amber-300 text-sm font-bold text-amber-900 whitespace-nowrap";
+    badge.textContent = `Risk Score: ${score} / 100 (High Forensic Risk)`;
+  } else {
+    badge.className = "px-4 py-2 rounded-xl bg-stone-100 border border-stone-300 text-sm font-bold text-slate-800 whitespace-nowrap";
+    badge.textContent = `Risk Score: ${score} / 100 (Low / Watchlist)`;
+  }
+}
+
+function wrapLabel(str, maxLen = 18) {
+  if (str.length <= maxLen) return str;
+  const words = str.split(' ');
+  const lines = [];
+  let current = '';
+  words.forEach(w => {
+    if ((current + ' ' + w).trim().length <= maxLen) {
+      current = (current + ' ' + w).trim();
+    } else {
+      if (current) lines.push(current);
+      current = w;
+    }
+  });
+  if (current) lines.push(current);
+  return lines;
+}
+
+// Initialize Chart.js Visualizations
+function initCharts() {
+  const ctxWindow = document.getElementById('windowChart').getContext('2d');
+  new Chart(ctxWindow, {
+    type: 'bar',
+    data: {
+      labels: [
+        wrapLabel('HALİÇ-EQUALITY (2025)'),
+        wrapLabel('ARCONIAN (2026)'),
+        wrapLabel('4-Case SPV Average'),
+        wrapLabel('ORION V (2023)'),
+        wrapLabel('NOKA (2018)'),
+        wrapLabel('RAS - Class Exit (2024)')
+      ],
+      datasets: [{
+        label: 'Days from Transfer to Seizure',
+        data: [65.5, 84.5, 121.4, 131.5, 204, 388],
+        backgroundColor: [
+          '#B45309',
+          '#B45309',
+          '#1E3A8A',
+          '#475569',
+          '#475569',
+          '#94A3B8'
+        ],
+        borderRadius: 6
+      }]
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: function(context) {
+              const notes = [
+                '64–67 days (Midpoint: 65.5 days) — 9t cocaine',
+                '80–89 days (Midpoint: 84.5 days) — 30.2t cocaine',
+                '121.4 days (Mean across 4 documented SPV transfers)',
+                '117–146 days (Midpoint: 131.5 days) — 4.5t cocaine',
+                '188–218 days (May 15 midpoint: 204 days) — 6t cannabis + 3M Captagon',
+                '388 days (Measured from 12.09.2023 Türk Loydu IACS withdrawal)'
+              ];
+              return notes[context.dataIndex];
+            }
+          }
+        }
+      },
+      scales: {
+        x: {
+          title: { display: true, text: 'Days', font: { size: 11 } },
+          grid: { color: '#E2E8F0' }
+        },
+        y: {
+          grid: { display: false },
+          ticks: { font: { size: 11 } }
+        }
+      }
+    }
+  });
+
+  const ctxOpex = document.getElementById('opexChart').getContext('2d');
+  new Chart(ctxOpex, {
+    type: 'doughnut',
+    data: {
+      labels: [
+        wrapLabel('Steaming Fuel (Saved at Anchor: $3,600/d)'),
+        wrapLabel('Crew Wages ($1,600/d)'),
+        wrapLabel('Maintenance, Stores & Spares ($400/d)'),
+        wrapLabel('Port / Canal Allocation ($80/d)'),
+        wrapLabel('H&M + P&I Insurance ($25/d)')
+      ],
+      datasets: [{
+        data: [3600, 1600, 400, 80, 25],
+        backgroundColor: [
+          '#CBD5E1',
+          '#1E3A8A',
+          '#B45309',
+          '#0F766E',
+          '#64748B'
+        ],
+        borderWidth: 2,
+        borderColor: '#FFFFFF'
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          position: 'right',
+          labels: { font: { size: 10 }, boxWidth: 12 }
+        },
+        tooltip: {
+          callbacks: {
+            label: function(context) {
+              return `${context.label}: $${context.parsed.toLocaleString('en-US')}/day`;
+            }
+          }
+        }
+      }
+    }
+  });
+}
+
+window.onload = function () {
+  renderVesselList();
+  renderSecondaryTable();
+  renderMatrixTable();
+  initCharts();
+  updateSimulator();
+};
+</script>
+
+<script>
+function toggleTheme() {
+  const isDark = document.documentElement.classList.toggle('dark');
+  localStorage.setItem('t2_maritime_dark', isDark ? '1' : '0');
+  const btn = document.getElementById('themeToggleBtn');
+  if (btn) btn.textContent = isDark ? '☀️ Aydınlık Mod' : '🌙 Karanlık Mod';
+}
+(function() {
+  if (localStorage.getItem('t2_maritime_dark') === '1') {
+    document.documentElement.classList.add('dark');
+    const btn = document.getElementById('themeToggleBtn');
+    if (btn) btn.textContent = '☀️ Aydınlık Mod';
+  }
+  const u = encodeURIComponent(window.location.href);
+  const t = encodeURIComponent(document.title);
+  const setH = (id, url) => { const el = document.getElementById(id); if (el) el.href = url; };
+  setH('sh-wa', 'https://wa.me/?text=' + t + '%20' + u);
+  setH('sh-li', 'https://www.linkedin.com/sharing/share-offsite/?url=' + u);
+  setH('sh-x', 'https://twitter.com/intent/tweet?text=' + t + '&url=' + u);
+  setH('sh-fb', 'https://www.facebook.com/sharer/sharer.php?u=' + u);
+})();
+</script>
+
+</body>
+</html>
