@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>2025–2026 Küresel Gölge Bankacılık (NBFI), Özel Kredi ve CRE Kaldıraç Kırılganlıkları</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  :root {
+    --bg:#F8FAFC; --surface:#FFFFFF; --surface-alt:#F1F5F9; --text:#0F172A;
+    --muted:#475569; --border:#CBD5E1; --accent:#1E3A8A; --amber:#B45309; --rose:#9F1239; --teal:#0F766E;
+  }
+  html.dark {
+    --bg:#090E1A; --surface:#111827; --surface-alt:#1E293B; --text:#F1F5F9;
+    --muted:#94A3B8; --border:#334155; --accent:#60A5FA; --amber:#FBBF24; --rose:#FB7185; --teal:#2DD4BF;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:'Inter',system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.66; }
+  .top-ethic { background:#0F172A; color:#E2E8F0; font-size:12px; padding:10px 16px; border-bottom:1px solid #334155; }
+  .wrap { max-width:1180px; margin:0 auto; padding:0 16px; }
+  .row-between { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+  .pill { display:inline-flex; align-items:center; gap:5px; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:600; border:1px solid var(--border); background:var(--surface); color:var(--text); text-decoration:none; cursor:pointer; }
+  .btn { padding:7px 12px; border-radius:8px; border:1px solid var(--border); background:var(--surface-alt); color:var(--text); font-size:12px; font-weight:700; cursor:pointer; }
+  .btn.active { background:var(--accent); color:#FFFFFF; border-color:var(--accent); }
+  .hero { background:var(--surface); border-bottom:1px solid var(--border); padding:22px 0 18px; }
+  .badge { display:inline-block; padding:3px 9px; border-radius:999px; font-size:11px; font-weight:700; }
+  .b-ver { background:#DCFCE7; color:#166534; }
+  .b-warn { background:#FEF3C7; color:#92400E; }
+  .b-risk { background:#FFE4E6; color:#9F1239; }
+  html.dark .b-ver { background:#064E3B; color:#A7F3D0; }
+  html.dark .b-warn { background:#78350F; color:#FDE68A; }
+  html.dark .b-risk { background:#881337; color:#FECDD3; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:20px; margin-top:20px; box-shadow:0 2px 8px rgba(15,23,42,.04); }
+  .grid-4 { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-top:16px; }
+  .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(330px,1fr)); gap:18px; margin-top:16px; }
+  .kpi { background:var(--surface-alt); border:1px solid var(--border); border-radius:12px; padding:14px; }
+  .kpi-label { font-size:11px; font-weight:700; text-transform:uppercase; color:var(--muted); }
+  .kpi-val { font-size:24px; font-weight:800; margin:4px 0; color:var(--accent); font-variant-numeric:tabular-nums; }
+  .kpi-sub { font-size:12px; color:var(--muted); }
+  .chart-wrap { position:relative; height:295px; width:100%; }
+  .table-wrap { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { padding:9px 11px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top; }
+  th { background:var(--surface-alt); font-weight:700; }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  .term-tip { border-bottom:1.5px dotted var(--accent); cursor:pointer; position:relative; font-weight:700; outline:none; }
+  .term-tip .tip-body { display:none; position:absolute; left:0; bottom:130%; width:275px; background:#0F172A; color:#F8FAFC; padding:9px 11px; border-radius:8px; font-size:11.5px; font-weight:400; line-height:1.45; z-index:50; border:1px solid #334155; box-shadow:0 10px 24px rgba(0,0,0,.45); }
+  .term-tip:hover .tip-body, .term-tip:focus .tip-body, .term-tip.open .tip-body { display:block; }
+  .svg-node { cursor:pointer; transition:filter .18s ease; }
+  .svg-node:hover { filter:brightness(1.22); }
+  .note-box { background:var(--surface-alt); border:1px solid var(--border); border-left:4px solid var(--accent); border-radius:10px; padding:13px; margin-top:14px; font-size:13px; }
+  @keyframes flowDash { to { stroke-dashoffset:-48; } }
+  .anim-flow { stroke-dasharray:8 6; animation:flowDash 1.4s linear infinite; }
+  .en { display:none; }
+  html.lang-en .tr { display:none; }
+  html.lang-en .en { display:inline; }
+</style>
+</head>
+<body>
+
+<div class="top-ethic">
+  <div class="wrap row-between">
+    <div>
+      <span class="tr">Bu sayfa bilimsel tarafsızlık ilkesiyle, İnsan Hakları Evrensel Beyannamesi'ni şiar edinmiş kâr amacı gütmeyen bağımsız açık kaynak araştırma sayfasıdır.</span>
+      <span class="en">Non-profit independent open-source strategic intelligence &amp; quantitative analysis page guided by scientific neutrality and the UDHR.</span>
+      <a href="/katki-ve-elestiri" style="color:#7DD3FC;margin-left:6px;font-weight:700;">
+        <span class="tr">Öneri ve hata bildirimi →</span>
+        <span class="en">Feedback &amp; corrections →</span>
+      </a>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+      <button class="pill" onclick="toggleLang()" id="langBtn">🌐 EN-US</button>
+      <button class="pill" onclick="toggleTheme()" id="themeBtn">🌙 Karanlık Mod</button>
+      <a id="sh-wa" target="_blank" rel="noopener" class="pill">WhatsApp</a>
+      <a id="sh-li" target="_blank" rel="noopener" class="pill">LinkedIn</a>
+      <a id="sh-x" target="_blank" rel="noopener" class="pill">X</a>
+      <a id="sh-fb" target="_blank" rel="noopener" class="pill">Facebook</a>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px;">
+      <span class="badge b-ver">[VERIFIED PRIMARY SOURCES] · 15 ARALIK 2026</span>
+      <span class="badge b-warn">FSB · BIS · IMF GFSR · BOE SWES · FED · EBA · ECB · GAO</span>
+      <span style="font-size:12px;color:var(--muted);">💡 <span class="tr">Altı çizili terimlerin üzerine gelerek veya dokunarak açıklamalarını okuyun.</span><span class="en">Hover or tap underlined terms for definitions.</span></span>
+    </div>
+    <h1 style="margin:0 0 8px 0;font-size:clamp(1.35rem,2.6vw,2.05rem);line-height:1.25;">
+      <span class="tr">2025–2026 Küresel Gölge Bankacılık (NBFI), Özel Kredi ve CRE Kaldıraç Kırılganlıkları</span>
+      <span class="en">2025–2026 Global Shadow Banking (NBFI), Private Credit &amp; CRE Leverage Vulnerabilities</span>
+    </h1>
+    <p style="margin:0;color:var(--muted);font-size:0.95rem;">
+      <span class="tr">Yalnızca birincil merkez bankası ve regülatör raporlarına dayalı makroihtiyati analiz: <span class="term-tip" tabindex="0">NBFI<span class="tip-body"><span class="tr">Non-Bank Financial Intermediation: Geleneksel mevduat bankaları dışında kredi ve likidite aracılığı yapan fon, hedge fon ve aracı kurum ekosistemi.</span><span class="en">Non-Bank Financial Intermediation ecosystem.</span></span></span> sektörünün 2024 sonu <strong>$256,8T</strong> (%51 pay; dar ölçüm <strong>$76,3T</strong>) seviyesinden Aralık 2025'te <strong>$298,1T</strong> büyüklüğe ulaşması; <span class="term-tip" tabindex="0">SWES<span class="tip-body"><span class="tr">System-Wide Exploratory Scenario: İngiltere Merkez Bankası'nın banka dışı fonları kapsayan sistem çaplı stres testi.</span><span class="en">Bank of England System-Wide Exploratory Scenario stress test.</span></span></span> testinde <strong>%85</strong> teminat şoku; <span class="term-tip" tabindex="0">Private Credit<span class="tip-body"><span class="tr">Özel Kredi: Banka dışı fonların orta ölçekli şirketlere verdiği doğrudan, genellikle değişken faizli ve ikincil piyasası sığ krediler.</span><span class="en">Direct non-bank corporate lending outside public bond markets.</span></span></span> pazarında çöken <span class="term-tip" tabindex="0">ICR<span class="tip-body"><span class="tr">Interest Coverage Ratio: Operasyonel kârın (FAVÖK/EBITDA) dönem faiz giderine oranı; <1,0x şirketin faizi dahi karşılayamadığını gösterir.</span><span class="en">Interest Coverage Ratio (EBITDA / Interest Expense).</span></span></span> ve <span class="term-tip" tabindex="0">CRE<span class="tip-body"><span class="tr">Commercial Real Estate: Ofis, perakende ve lojistik binalarını kapsayan ticari gayrimenkul finansmanı.</span><span class="en">Commercial Real Estate sector.</span></span></span> vade duvarı incelenmiştir.</span>
+      <span class="en">Primary regulatory synthesis across FSB, BIS, IMF GFSR, Bank of England SWES, Federal Reserve, EBA, ECB, and GAO: NBFI growth from $256.8T (end-2024) to $298.1T (Dec 2025), 85% variation margin liquidity shock, Private Credit ICR collapse, €1.74T EU bank exposure, and the $1.2T U.S. CRE maturity wall.</span>
+    </p>
+
+    <div class="grid-4">
+      <div class="kpi">
+        <div class="kpi-label"><span class="tr">Küresel NBFI Varlıkları</span><span class="en">Global NBFI Assets</span></div>
+        <div class="kpi-val">$298,1T</div>
+        <div class="kpi-sub"><span class="tr">Ara 2025 (2024 sonu: $256,8T / dar ölçüm $76,3T)</span><span class="en">Dec 2025 (End-2024: $256.8T / narrow $76.3T)</span></div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label"><span class="tr">BoE SWES Margin Şoku</span><span class="en">BoE SWES Margin Shock</span></div>
+        <div class="kpi-val" style="color:var(--rose);">%85,0</div>
+        <div class="kpi-sub"><span class="tr">Likidite krizi itfadan değil teminat çağrısından</span><span class="en">Liquidity drain driven by variation margin calls</span></div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label"><span class="tr">EBA AB/AEA Banka Maruziyeti</span><span class="en">EBA EU Bank NBFI Exposure</span></div>
+        <div class="kpi-val" style="color:var(--amber);">€1,74T</div>
+        <div class="kpi-sub"><span class="tr">+%18,5 artış · Stage 2 CRE %16,1 / CRE NPL %4,36</span><span class="en">+18.5% jump · Stage 2 CRE 16.1% / NPL 4.36%</span></div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label"><span class="tr">Özel Kredi &amp; ABD CRE Duvarı</span><span class="en">Private Credit &amp; CRE Wall</span></div>
+        <div class="kpi-val" style="color:var(--teal);">$2,5T / $1,2T</div>
+        <div class="kpi-sub"><span class="tr">%27 borçlu &lt;1,0x ICR · ABD CRE %20 vade duvarı</span><span class="en">27% borrowers &lt;1.0x ICR · $1.2T U.S. CRE maturing</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" style="padding-bottom:44px;">
+
+  <div class="card">
+    <div class="row-between">
+      <div>
+        <span class="badge b-ver">🎬 5 DK ANİMASYONLU BELGESEL · WHATSAPP UYUMLU</span>
+        <h2 style="margin:6px 0 4px;font-size:1.15rem;"><span class="tr">Gölge Bankacılık, Özel Kredi ve CRE Kaldıraç Trileması Belgeseli</span><span class="en">Global Shadow Banking, Private Credit &amp; CRE Leverage Documentary (TR Audio)</span></h2>
+      </div>
+      <span style="font-size:12px;color:var(--muted);">4.59 Dk (275s) · 7.52 MB · H.264/AAC 854×480</span>
+    </div>
+    <div style="margin-top:10px;border-radius:12px;overflow:hidden;background:#090E1A;border:1px solid #334155;">
+      <video controls preload="metadata" style="width:100%;max-height:460px;display:block;" src="/media/nbfi-cre/nbfi_cre_leverage_5dk_whatsapp.mp4"></video>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row-between">
+      <h2 style="margin:0;font-size:1.15rem;"><span class="tr">Tıklanabilir &amp; Animasyonlu Sistemik Bulaşma Haritası</span><span class="en">Clickable &amp; Animated Systemic Contagion Map</span></h2>
+      <span style="font-size:12px;color:var(--muted);">👆 <span class="tr">Halkalara tıklayarak regülatör verisini açın</span><span class="en">Click any node for primary regulatory data</span></span>
+    </div>
+    <div style="overflow-x:auto;background:#090E1A;border:1px solid #334155;border-radius:12px;padding:12px;margin-top:10px;">
+      <svg viewBox="0 0 980 235" style="width:100%;min-width:680px;height:auto;">
+        <g class="svg-node" onclick="showNodeDetail('nbfi')">
+          <rect x="20" y="25" width="205" height="68" rx="10" fill="#1E3A8A"/>
+          <text x="122" y="50" fill="#F8FAFC" font-size="11.5" font-weight="bold" text-anchor="middle">NBFI ($298,1T / EF1 $58,1T)</text>
+          <text x="122" y="69" fill="#BAE6FD" font-size="10" text-anchor="middle">FSB 2024→2025 · Tıkla →</text>
+        </g>
+        <g class="svg-node" onclick="showNodeDetail('swes')">
+          <rect x="265" y="25" width="215" height="68" rx="10" fill="#9F1239"/>
+          <text x="372" y="50" fill="#F8FAFC" font-size="11.5" font-weight="bold" text-anchor="middle">BoE SWES: %85 Margin Call</text>
+          <text x="372" y="69" fill="#FECDD3" font-size="10" text-anchor="middle">Türev &amp; Repo Şoku · Tıkla →</text>
+        </g>
+        <g class="svg-node" onclick="showNodeDetail('basis')">
+          <rect x="520" y="25" width="215" height="68" rx="10" fill="#B45309"/>
+          <text x="627" y="50" fill="#F8FAFC" font-size="11.5" font-weight="bold" text-anchor="middle">Baz Ticareti (12x–13x)</text>
+          <text x="627" y="69" fill="#FEF3C7" font-size="10" text-anchor="middle">Fed FSR + BoE £100B · Tıkla →</text>
+        </g>
+        <g class="svg-node" onclick="showNodeDetail('pc')">
+          <rect x="20" y="138" width="235" height="68" rx="10" fill="#0F766E"/>
+          <text x="137" y="163" fill="#F8FAFC" font-size="11.5" font-weight="bold" text-anchor="middle">Özel Kredi ($2,5T / %27 &lt;1x ICR)</text>
+          <text x="137" y="182" fill="#CCFBF1" font-size="10" text-anchor="middle">PIK + BDC $1,2T + CLO · Tıkla →</text>
+        </g>
+        <g class="svg-node" onclick="showNodeDetail('cre')">
+          <rect x="295" y="138" width="235" height="68" rx="10" fill="#334155" stroke="#FB7185" stroke-width="1.5"/>
+          <text x="412" y="163" fill="#F8FAFC" font-size="11.5" font-weight="bold" text-anchor="middle">CRE Vade Duvarı ($1,2T)</text>
+          <text x="412" y="182" fill="#FECDD3" font-size="10" text-anchor="middle">Stage 2 %16,1 / Ofis %6,6 · Tıkla →</text>
+        </g>
+        <g class="svg-node" onclick="showNodeDetail('banks')">
+          <rect x="765" y="78" width="195" height="75" rx="10" fill="#1E293B" stroke="#FBBF24" stroke-width="1.8"/>
+          <text x="862" y="106" fill="#F8FAFC" font-size="11.5" font-weight="bold" text-anchor="middle">Geleneksel Bankalar</text>
+          <text x="862" y="125" fill="#FDE68A" font-size="10" text-anchor="middle">EBA €1,74T · NAV $220–500B →</text>
+        </g>
+        <line x1="225" y1="59" x2="265" y2="59" stroke="#38BDF8" stroke-width="3" class="anim-flow"/>
+        <line x1="480" y1="59" x2="520" y2="59" stroke="#FB7185" stroke-width="3" class="anim-flow"/>
+        <path d="M 735 59 L 750 59 L 750 115 L 765 115" fill="none" stroke="#FBBF24" stroke-width="2.5" class="anim-flow"/>
+        <line x1="255" y1="172" x2="295" y2="172" stroke="#2DD4BF" stroke-width="3" class="anim-flow"/>
+        <path d="M 530 172 L 750 172 L 750 115 L 765 115" fill="none" stroke="#FB7185" stroke-width="2.5" class="anim-flow"/>
+      </svg>
+    </div>
+    <div id="nodeDetailPanel" class="note-box">
+      <strong>FSB Yıllık Ölçek Ayrımı (2024 vs 2025):</strong> FSB'nin 16 Aralık 2025 raporunda 2024 sonu küresel NBFI varlıkları <strong>$256,8 Trilyon</strong> (küresel finansal varlıkların %51'i; dar ölçüm <strong>$76,3T</strong>, +%12,7), Aralık 2025 tarihli geniş toplam ise <strong>$298,1 Trilyon</strong> olarak raporlanmıştır. Detay için düğümlere tıklayın.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row-between">
+      <div>
+        <h2 style="margin:0;font-size:1.15rem;"><span class="tr">Etkileşimli <span class="term-tip" tabindex="0">BIS<span class="tip-body"><span class="tr">Bank for International Settlements: Uluslararası Ödemeler Bankası.</span><span class="en">Bank for International Settlements.</span></span></span> Borç Servis Oranı (<span class="term-tip" tabindex="0">DSR<span class="tip-body"><span class="tr">Debt Service Ratio: Hanehalkı ve şirket gelirlerinin borç anapara + faiz ödemelerine giden payı.</span><span class="en">Debt Service Ratio.</span></span></span>) &amp; Faiz Şoku Simülatörü</span><span class="en">Interactive BIS Debt Service Ratio (DSR) &amp; +250 bps Rate Shock Simulator</span></h2>
+        <p style="margin:4px 0 0;font-size:13px;color:var(--muted);"><code>DSR = (i · D) / ((1 - (1+i)^(-n)) · Y)</code> — <span class="tr">BIS/Dünya Bankası <strong>+250 baz puan</strong> stres testi ve makro parametreleri canlı test edin.</span><span class="en">Test the +250 bps BIS interest shock and maturity wall stress below.</span></p>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="btn active" onclick="setDsrPreset(3.0, 150, 8, this)">2021 Düşük Faiz (%3)</button>
+        <button class="btn" onclick="setDsrPreset(6.5, 165, 7, this)">2026 Mevcut Rejim (%6,5)</button>
+        <button class="btn" onclick="setDsrPreset(9.0, 165, 6, this)">BIS +250 bp Şoku (%9)</button>
+      </div>
+    </div>
+    <div class="grid-4" style="margin-top:14px;">
+      <div class="kpi"><label style="font-size:12px;font-weight:700;">Efektif Faiz (i): <span id="lbl-i">6,5</span>%</label><input type="range" id="rng-i" min="1.5" max="15.0" step="0.25" value="6.5" style="width:100%;"/></div>
+      <div class="kpi"><label style="font-size:12px;font-weight:700;">Özel Borç / GSYH (D/Y): <span id="lbl-dy">165</span>%</label><input type="range" id="rng-dy" min="60" max="260" step="5" value="165" style="width:100%;"/></div>
+      <div class="kpi"><label style="font-size:12px;font-weight:700;">Ortalama Kalan Vade (n): <span id="lbl-n">7</span> Yıl</label><input type="range" id="rng-n" min="2" max="20" step="1" value="7" style="width:100%;"/></div>
+      <div class="kpi" style="border-left:4px solid var(--rose);">
+        <div class="kpi-label">Hesaplanan DSR / Yük</div>
+        <div class="kpi-val" id="out-dsr" style="color:var(--rose);">%30,08</div>
+        <div class="kpi-sub" id="out-status">Yüksek Refinansman Baskısı (ICR Daralması ile Korele)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0;font-size:1.15rem;"><span class="tr">Ampirik Grafikler: BoE SWES Şoku, ICR Çöküşü &amp; Avrupa CRE Bozulması</span><span class="en">Empirical Charts: BoE SWES Shock, ICR Collapse &amp; EU CRE Deterioration</span></h2>
+    <div class="grid-2">
+      <div class="chart-wrap"><canvas id="swesChart"></canvas></div>
+      <div class="chart-wrap"><canvas id="creChart"></canvas></div>
+    </div>
+    <div style="margin-top:18px;text-align:center;">
+      <img src="/media/nbfi-cre/trilemma_scale_2025_2026.png" alt="NBFI, Private Credit and CRE Trilemma Scale" style="max-width:100%;border-radius:10px;border:1px solid var(--border);" />
+      <div style="font-size:12px;color:var(--muted);margin-top:6px;">Kaynak: FSB (NBFI &amp; Özel Kredi), Trepp / ABD GAO (CRE $1,2T Vade Duvarı) · 2024 Sonu Baz Ölçeği</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0;font-size:1.15rem;"><span class="tr">Üçlü Sistemik Kırılganlık Tablosu (Yıl Ayrımı Netleştirilmiş)</span><span class="en">Three-Pillar Vulnerability Table (Year-Reconciled)</span></h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Sektör</th><th>2024 Sonu</th><th>2025–2026 Güncel</th><th>Yapısal Kırılganlık &amp; Bulaşma Kanalı</th><th>Birincil Kaynaklar</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Gölge Bankacılık (NBFI)</strong></td>
+            <td><strong>$256,8T</strong> (%51 pay)<br/>Dar ölçüm: <strong>$76,3T</strong> (+%12,7)</td>
+            <td><strong>$298,1T</strong> (Ara 2025)<br/><span class="term-tip" tabindex="0">EF1<span class="tip-body"><span class="tr">Ani yatırımcı çıkışına (run-prone) açık kısa vadeli likit yükümlülüklü yatırım fonları.</span><span class="en">Run-prone collective investment vehicles.</span></span></span>: <strong>$58,1T</strong> (%76,1 pay)</td>
+            <td>BoE SWES likidite krizinin <strong>%85'i değişimli teminat çağrısı</strong>; Fed FSR top-15 hedge fonda <strong>12x–13x</strong> <span class="term-tip" tabindex="0">Basis Trade<span class="tip-body"><span class="tr">Nakit Hazine tahvili alıp vadeli piyasada satarak küçük makası repo kaldıracıyla büyüten arbitraj stratejisi.</span><span class="en">Cash-futures Treasury basis trade financed via repo leverage.</span></span></span>; BoE Gilt repo <strong>~£100B/ay</strong>.</td>
+            <td>FSB P161225 · BoE SWES · Fed FSR</td>
+          </tr>
+          <tr>
+            <td><strong>Özel Kredi (Private Credit)</strong></td>
+            <td><strong>$1,5T – $2,0T</strong> (FSB)<br/><span class="term-tip" tabindex="0">BDC<span class="tip-body"><span class="tr">Business Development Company: Orta ölçekli şirketlere borç veren kapalı uçlu kredi fonu yapısı ($1,2T).</span><span class="en">Business Development Company.</span></span></span> $1,2T · <span class="term-tip" tabindex="0">CLO<span class="tip-body"><span class="tr">Collateralized Loan Obligation: Kredilerin dilimlenerek menkulleştirildiği yapı ($300B).</span><span class="en">Collateralized Loan Obligation.</span></span></span> $300B</td>
+            <td><strong>$2,5+ Trilyon</strong> (BIS)<br/>ABD fon varlığı: <strong>$940B</strong> (Kıdemli kredi: $350B)</td>
+            <td>Ortalama ICR <strong>3,2x → 1,5x</strong>; borçluların <strong>%27'si &lt;1,0x</strong>, <strong>&gt;%40'ı</strong> negatif nakit akışı; <span class="term-tip" tabindex="0">PIK<span class="tip-body"><span class="tr">Payment-in-Kind: Nakit faiz ödenemediğinde faizin anaparaya eklenip borcun bileşik büyümesi.</span><span class="en">Payment-in-Kind capitalization of unpaid cash interest.</span></span></span> makyajı; bankalara <strong>$220B–$500B</strong> NAV hattı &amp; EBA <strong>€1,74T</strong> (+%18,5) maruziyet.</td>
+            <td>BIS · FSB · IMF GFSR · Fed · EBA</td>
+          </tr>
+          <tr>
+            <td><strong>Ticari Gayrimenkul (CRE)</strong></td>
+            <td>ABD CRE: <strong>$20,5T</strong> (-%5,6 değer)<br/>2024–25 vade: <strong>$1,2T</strong> (%20)</td>
+            <td>Ofis gecikme: %2,4 → <strong>%6,6</strong><br/>Alman ABD CRE <span class="term-tip" tabindex="0">NPL<span class="tip-body"><span class="tr">Non-Performing Loan: Takipteki / sorunlu kredi oranı.</span><span class="en">Non-Performing Loan ratio.</span></span></span>: <strong>%10</strong></td>
+            <td>EBA <span class="term-tip" tabindex="0">Stage 2<span class="tip-body"><span class="tr">Henüz temerrüde düşmemiş ama kredi kalitesinde anlamlı bozulma tespit edilen erken risk sınıfı.</span><span class="en">IFRS 9 Stage 2 credit deterioration classification.</span></span></span> CRE <strong>%16,1</strong> (KOBİ %14,2); CRE NPL <strong>%4,36</strong> (genel banka %2,17); Euro açık uçlu <span class="term-tip" tabindex="0">REIF<span class="tip-body"><span class="tr">Real Estate Investment Fund: Gayrimenkul yatırım fonu (€121B Euro bölgesi banka kredisi).</span><span class="en">Real Estate Investment Fund.</span></span></span> itfa-<span class="term-tip" tabindex="0">LTV<span class="tip-body"><span class="tr">Loan-to-Value: Kredi tutarının teminat gayrimenkul değerine oranı.</span><span class="en">Loan-to-Value ratio.</span></span></span> yangın satışı riski.</td>
+            <td>ABD GAO · Fed · IMF · EBA · ECB</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0;font-size:1.15rem;"><span class="tr">4 Makroihtiyati Savunma Hattı, Siber/AI Riski &amp; Veri Sınırları</span><span class="en">4 Macroprudential Defenses, Cyber/AI Risks &amp; Data Gaps</span></h2>
+    <div class="grid-2">
+      <div class="note-box" style="margin-top:0;border-left-color:var(--teal);">
+        <strong>[VERIFIED] Regülatör Politika Çıktıları:</strong>
+        <ul style="margin:6px 0 0 18px;padding:0;">
+          <li><strong>1. <span class="term-tip" tabindex="0">AIFMD<span class="tip-body"><span class="tr">Alternative Investment Fund Managers Directive: AB fon likidite yönetimi ve itfa kapısı çerçevesi.</span><span class="en">Alternative Investment Fund Managers Directive.</span></span></span> İtfa Kapıları (ECB):</strong> Açık uçlu REIF ve EF1 fonlarında geri çekme kapıları ve ön bildirim sürelerinin standartlaştırılması.</li>
+          <li><strong>2. Teminat &amp; Şeffaflık (FSB 9 Tavsiye):</strong> Baz ticareti kaldıracına başlangıç teminatı kalkanı ve banka-NBFI sentetik risk transferi raporlaması.</li>
+          <li><strong>3. Sektörel Tampon (<span class="term-tip" tabindex="0">sSyRB<span class="tip-body"><span class="tr">Sectoral Systemic Risk Buffer: Aşırı borçlu kurumsal/fonlama sektörlerine karşı bankalardan istenen ek sermaye tamponu.</span><span class="en">Sectoral Systemic Risk Buffer.</span></span></span> / <span class="term-tip" tabindex="0">CCyB<span class="tip-body"><span class="tr">Countercyclical Capital Buffer: Basel III karşı döngüsel sermaye tamponu.</span><span class="en">Countercyclical Capital Buffer.</span></span></span>):</strong> Fransa Merkez Bankası'nın aşırı borçlu kesimlere karşı uyguladığı <strong>%3 sSyRB</strong> modeli.</li>
+          <li><strong>4. CRE Stage 3 Temizliği &amp; Siber/GenAI:</strong> "Uzat ve gizle" yerine Stage 3 karşılıkları; IMF siber (finans %20, $2,5B) ve BIS 120 GenAI borçlu capex takibi.</li>
+        </ul>
+      </div>
+      <div class="note-box" style="margin-top:0;border-left-color:var(--amber);">
+        <strong>[DOĞRULANAMADI] Açık Veri Boşlukları &amp; Bölgesel Asimetri:</strong>
+        <ul style="margin:6px 0 0 18px;padding:0;">
+          <li><strong>Asya-Pasifik PIK Oranları [DOĞRULANAMADI]:</strong> Küresel özel kredi analizinde Asya-Pasifik bölgesi güncel kesin PIK kullanım oranları veri kısıtı nedeniyle doğrulanamadı.</li>
+          <li><strong>Konsolide Küresel CRE Net Zarar Tutarı [DOĞRULANAMADI]:</strong> Tüm kıtaları tek muhasebe standardında toplayan net CRE bilanço kaybı tutarı ulusal tanım farkları nedeniyle doğrulanamadı.</li>
+          <li><strong>Bölgesel Asimetri [VERIFIED]:</strong> BCB (Brezilya, Mayıs 2026) yüksek sermaye tamponu bildirirken Portekiz Merkez Bankası yerel konut/CRE endeksinde +%3,7 ayrışma kaydetmiştir.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0;font-size:1.15rem;"><span class="tr">Birincil Resmî ve Regülatör Kaynak Hiyerarşisi (İkincil Bloglardan Arındırılmış)</span><span class="en">Primary Official &amp; Regulatory Source Hierarchy (Cleaned of Secondary Blogs)</span></h2>
+    <ul style="font-size:13px;line-height:1.75;padding-left:20px;">
+      <li><a href="https://www.fsb.org/uploads/P161225.pdf" target="_blank" rel="noopener">FSB — Global Monitoring Report on NBFI (Aralık 2025 · P161225) ↗</a></li>
+<li><a href="https://www.fsb.org/2025/12/global-monitoring-report-on-nonbank-financial-intermediation-2025/" target="_blank" rel="noopener">FSB — Global Monitoring Report Summary (Aralık 2025) ↗</a></li>
+<li><a href="https://www.fsb.org/2025/07/leverage-in-nonbank-financial-intermediation-final-report/" target="_blank" rel="noopener">FSB — Leverage in Nonbank Financial Intermediation Final Report (Temmuz 2025) ↗</a></li>
+<li><a href="https://www.fsb.org/2026/05/fsb-warns-on-private-credit-vulnerabilities/" target="_blank" rel="noopener">FSB — Private Credit Vulnerabilities Warning (Mayıs 2026) ↗</a></li>
+<li><a href="https://www.bankofengland.co.uk/-/media/boe/files/financial-stability/system-wide-exploratory-scenario/boe-swes-final-report.pdf" target="_blank" rel="noopener">Bank of England — SWES Final Report (Kasım 2024 / PM SWES 2025–2026) ↗</a></li>
+<li><a href="https://www.bankofengland.co.uk/financial-stability-report/2025/december-2025" target="_blank" rel="noopener">Bank of England — Financial Stability Report (Aralık 2025 · £100B Gilt Repo) ↗</a></li>
+<li><a href="https://www.federalreserve.gov/publications/files/financial-stability-report-20261113.pdf" target="_blank" rel="noopener">ABD Federal Reserve — Financial Stability Report (13 Kasım 2026 · 12x–13x Baz Ticareti) ↗</a></li>
+<li><a href="https://www.federalreserve.gov/econres/notes/feds-notes/u-s-private-credit-vehicles-institutional-structure-and-aggregate-balance-sheets-20261109.html" target="_blank" rel="noopener">ABD Federal Reserve — U.S. Private Credit Balance Sheets (9 Kasım 2026 · $940B/$350B) ↗</a></li>
+<li><a href="https://www.eba.europa.eu/publications-and-media/publications/risk-assessment-report-autumn-2026" target="_blank" rel="noopener">EBA — Risk Assessment Report (2026 · €1,74T NBFI Maruziyeti & %16,1 Stage 2 CRE) ↗</a></li>
+<li><a href="https://www.ecb.europa.eu/press/financial-stability-publications/fsr/pdf/ecb.fsr202505~0cde5244f6.en.pdf" target="_blank" rel="noopener">ECB — Financial Stability Review (Kasım 2024 & Mayıs 2025 · REIF €121B & AIFMD) ↗</a></li>
+<li><a href="https://www.ecb.europa.eu/press/financial-stability-publications/macroprudential-bulletin/focus/2024/html/ecb.mpbu202411_focus01.en.html" target="_blank" rel="noopener">ECB — Macroprudential Bulletin: Open-End REIF Liquidity Mismatch ↗</a></li>
+<li><a href="https://www.bis.org/publications/qr-202503/global-drivers-private-credit" target="_blank" rel="noopener">BIS — Global Drivers of Private Credit (Mart 2025 · $2,5T+ Genişleme) ↗</a></li>
+<li><a href="https://www.imf.org/en/publications/gfsr" target="_blank" rel="noopener">IMF — Global Financial Stability Report (GFSR · Private Credit ICR & Siber Riskler) ↗</a></li>
+<li><a href="https://www.gao.gov/assets/gao-24-107282.pdf" target="_blank" rel="noopener">ABD GAO — Commercial Real Estate Maturity Wall ($1,2T / %6,6 Ofis Gecikmesi) ↗</a></li>
+<li><a href="https://www.banque-france.fr/system/files/2024-06/RSF%20Juin%202024.pdf" target="_blank" rel="noopener">Banque de France — %3 Sektörel Sistemik Risk Tamponu (sSyRB) ↗</a></li>
+<li><a href="https://www.rba.gov.au/publications/fsr/2026/mar/the-global-macro-financial-environment.html" target="_blank" rel="noopener">Reserve Bank of Australia — FSR (Mart 2026 · Cayman Baz Ticareti) ↗</a></li>
+<li><a href="https://www.bcb.gov.br/content/publications/financialstabilityreport/202605/fsrFullRep.pdf" target="_blank" rel="noopener">Banco Central do Brasil & Banco de Portugal — Bölgesel Dayanıklılık Asimetrisi (2025–2026) ↗</a></li>
+    </ul>
+  </div>
+
+</main>
+
+<script>
+const NODE_DETAILS = {
+  nbfi: "<strong>FSB NBFI Ekosistemi:</strong> 2024 sonu $256,8 Trilyon (%51 pay; dar ölçüm $76,3T, +%12,7), Aralık 2025 geniş toplam $298,1 Trilyon. Ani çıkışa duyarlı EF1 yatırım fonları $58,1T ile dar havuzun %76,1'ini kaplıyor.",
+  swes: "<strong>BoE SWES Stres Testi:</strong> Şiddetli şok anında banka dışı fonların likidite baskısının yalnızca %15'i yatırımcı çekişinden; <strong>%85'i türev ve repo pozisyonlarındaki değişimli teminat (variation margin) çağrılarından</strong> kaynaklandı.",
+  basis: "<strong>Fed FSR &amp; BoE Baz Ticareti:</strong> En büyük 15 hedge fonun kaldıracı 2013'ten bu yana zirve olan <strong>12x–13x</strong>'e çıktı; İngiltere gilt repo borçlanması ayda ~£100 milyar düzeyinde.",
+  pc: "<strong>Özel Kredi ($1,5T–$2,5T):</strong> Ortalama ICR 2021'deki 3,2x seviyesinden 1,5x'e çöktü. Borçluların %27'si &lt;1,0x ICR, %40+'ı negatif nakit akışında; PIK mekanizması temerrüdü borca ekleyerek gizliyor.",
+  cre: "<strong>CRE Vade Duvarı ($1,2T):</strong> ABD'de ofis gecikmeleri %2,4'ten %6,6'ya, Alman bankalarının ABD CRE NPL oranı %10'a yükseldi. Avrupa'da EBA Stage 2 CRE payı %16,1, CRE NPL %4,36 (genel %2,17).",
+  banks: "<strong>Geleneksel Bankalara Bulaşma:</strong> EBA 2026 raporuna göre AB/AEA bankalarının NBFI maruziyeti +%18,5 artışla <strong>€1,74 Trilyon</strong>; küresel bankaların özel kredi NAV/abonelik hatları tahmini $220B–$500B."
+};
+function showNodeDetail(k) {
+  const b = document.getElementById('nodeDetailPanel');
+  if (b && NODE_DETAILS[k]) b.innerHTML = NODE_DETAILS[k];
+}
+
+function calcDsr() {
+  const iPct = parseFloat(document.getElementById('rng-i').value);
+  const dyPct = parseFloat(document.getElementById('rng-dy').value);
+  const n = parseFloat(document.getElementById('rng-n').value);
+  document.getElementById('lbl-i').textContent = iPct.toFixed(2).replace('.', ',');
+  document.getElementById('lbl-dy').textContent = dyPct.toFixed(0);
+  document.getElementById('lbl-n').textContent = n.toFixed(0);
+  const i = iPct / 100.0;
+  const dy = dyPct / 100.0;
+  const dsr = (i * dy) / (1.0 - Math.pow(1.0 + i, -n)) * 100.0;
+  const out = document.getElementById('out-dsr');
+  const st = document.getElementById('out-status');
+  out.textContent = '%' + dsr.toFixed(2).replace('.', ',');
+  if (dsr >= 32) {
+    out.style.color = 'var(--rose)';
+    st.textContent = 'KRİTİK BOĞULMA EŞİĞİ — Özel Kredi ICR <1,0x & CRE Zorunlu Satış Riski';
+  } else if (dsr >= 24) {
+    out.style.color = 'var(--amber)';
+    st.textContent = 'Yüksek Refinansman Baskısı (ICR Daralması ile Korele)';
+  } else {
+    out.style.color = 'var(--teal)';
+    st.textContent = 'Ilımlı Servis Yükü (Tarihsel Düşük Faiz Bandı)';
+  }
+}
+function setDsrPreset(iVal, dyVal, nVal, btn) {
+  btn.parentElement.querySelectorAll('.btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('rng-i').value = iVal;
+  document.getElementById('rng-dy').value = dyVal;
+  document.getElementById('rng-n').value = nVal;
+  calcDsr();
+}
+['rng-i', 'rng-dy', 'rng-n'].forEach(id => document.getElementById(id).addEventListener('input', calcDsr));
+
+function toggleTheme() {
+  const isDark = document.documentElement.classList.toggle('dark');
+  localStorage.setItem('t2_nbfi_dark', isDark ? '1' : '0');
+  document.getElementById('themeBtn').textContent = isDark ? '☀️ Aydınlık Mod' : '🌙 Karanlık Mod';
+}
+function toggleLang() {
+  const isEn = document.documentElement.classList.toggle('lang-en');
+  document.getElementById('langBtn').textContent = isEn ? '🌐 TR' : '🌐 EN-US';
+}
+
+document.querySelectorAll('.term-tip').forEach(el => {
+  el.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const wasOpen = el.classList.contains('open');
+    document.querySelectorAll('.term-tip.open').forEach(o => o.classList.remove('open'));
+    if (!wasOpen) el.classList.add('open');
+  });
+});
+document.addEventListener('click', () => {
+  document.querySelectorAll('.term-tip.open').forEach(o => o.classList.remove('open'));
+});
+
+(function init() {
+  if (localStorage.getItem('t2_nbfi_dark') === '1') {
+    document.documentElement.classList.add('dark');
+    document.getElementById('themeBtn').textContent = '☀️ Aydınlık Mod';
+  }
+  const u = encodeURIComponent(window.location.href);
+  const t = encodeURIComponent(document.title);
+  document.getElementById('sh-wa').href = 'https://wa.me/?text=' + t + '%20' + u;
+  document.getElementById('sh-li').href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + u;
+  document.getElementById('sh-x').href = 'https://twitter.com/intent/tweet?text=' + t + '&url=' + u;
+  document.getElementById('sh-fb').href = 'https://www.facebook.com/sharer/sharer.php?u=' + u;
+  calcDsr();
+
+  new Chart(document.getElementById('swesChart'), {
+    type: 'doughnut',
+    data: {
+      labels: ['Değişimli Teminat Çağrısı (%85)', 'Yatırımcı İtfası / Para Çekme (%15)'],
+      datasets: [{ data: [85, 15], backgroundColor: ['#9F1239', '#1E3A8A'] }]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { title: { display: true, text: 'BoE SWES Stres Testi: NBFI Likidite Şok Kaynağı (%)' }, legend: { position: 'bottom' } } }
+  });
+
+  new Chart(document.getElementById('creChart'), {
+    type: 'bar',
+    data: {
+      labels: ['EBA Stage 2 CRE', 'EBA Stage 2 KOBİ', 'Alman ABD CRE NPL', 'ABD Ofis Gecikme', 'Euro CRE NPL', 'Euro Genel NPL'],
+      datasets: [{ label: 'Oran (%)', data: [16.1, 14.2, 10.0, 6.6, 4.36, 2.17], backgroundColor: ['#9F1239', '#B45309', '#1E3A8A', '#0F766E', '#64748B', '#94A3B8'] }]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { title: { display: true, text: 'CRE Kredi Bozulma & Takipteki Kredi Oranları (%)' }, legend: { display: false } } }
+  });
+})();
+</script>
+</body>
+</html>
