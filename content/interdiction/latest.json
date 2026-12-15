@@ -1,15 +1,15 @@
 {
   "schemaVersion": "1.0",
-  "updatedAtUtc": "2026-12-14T05:00:26Z",
-  "updatedAtTsi": "14.12.2026 08:00 UTC+3",
+  "updatedAtUtc": "2026-12-15T05:00:27Z",
+  "updatedAtTsi": "15.12.2026 08:00 UTC+3",
   "generator": "gcp-free-tier-interdiction-radar",
   "scheduleTsi": "Her gün 08:00 TSİ (05:00 UTC)",
   "summary": {
     "totalAlerts": 60,
-    "vectorA": 48,
-    "vectorB": 8,
-    "vectorC": 4,
-    "countriesCovered": 17
+    "vectorA": 51,
+    "vectorB": 6,
+    "vectorC": 3,
+    "countriesCovered": 16
   },
   "feeds": [
     {
@@ -33,8 +33,8 @@
       "name": "BM Güvenlik Konseyi Yaptırım Akışı",
       "vector": "A",
       "url": "https://news.un.org/feed/subscribe/en/news/topic/peace-and-security/feed/rss.xml",
-      "status": "err:ParseError",
-      "itemsFetched": 0
+      "status": "ok",
+      "itemsFetched": 4
     },
     {
       "id": "icij-feed",
@@ -86,6 +86,66 @@
     }
   ],
   "alerts": [
+    {
+      "id": "unsc-sanctions-8f21469eee",
+      "date": "2026-12-14",
+      "vector": "A",
+      "vectorLabel": "Resmi Yaptırım & Statü",
+      "severity": "high",
+      "agency": "BM Güvenlik Konseyi",
+      "title": "Syria finds two more suspected chemical bombs, watchdog tells Security Council",
+      "summary": "Syrian authorities have found two more large chemical bombs of the type used in the deadly 2017 sarin attack on Khan Shaykhun, the head of the global chemical weapons watchdog told the UN Security Council on Monday, hailing the work as “successful multilateralism in action”.",
+      "country": "Suriye",
+      "iso3": "SYR",
+      "lat": 33.5138,
+      "lon": 36.2765,
+      "entities": [
+        "BM Güvenlik Konseyi",
+        "Suriye"
+      ],
+      "sourceName": "BM Güvenlik Konseyi Yaptırım Akışı",
+      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169002"
+    },
+    {
+      "id": "unsc-sanctions-833b62c7f2",
+      "date": "2026-12-14",
+      "vector": "A",
+      "vectorLabel": "Resmi Yaptırım & Statü",
+      "severity": "high",
+      "agency": "BM Güvenlik Konseyi",
+      "title": "Security Council LIVE: Ukraine under fire",
+      "summary": "Russian attacks are ramping up, with intensifying drone attacks and strikes on civilians and growing casualties and widespread damage. On Monday, the Security Council heard the latest briefings on developments on the ground in Ukraine.",
+      "country": "Rusya",
+      "iso3": "RUS",
+      "lat": 55.7558,
+      "lon": 37.6173,
+      "entities": [
+        "BM Güvenlik Konseyi",
+        "Rusya"
+      ],
+      "sourceName": "BM Güvenlik Konseyi Yaptırım Akışı",
+      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1168998"
+    },
+    {
+      "id": "ofac-db62b52018",
+      "date": "2026-12-14",
+      "vector": "A",
+      "vectorLabel": "Resmi Yaptırım & Statü",
+      "severity": "critical",
+      "agency": "US OFAC",
+      "title": "Issuance of Amended Russia-related General Licenses and Frequently Asked Questions; Publication of OFAC/OFSI Joint Blog Post",
+      "summary": "US OFAC Resmi Güncelleme (2026-12-14): Issuance of Amended Russia-related General Licenses and Frequently Asked Questions; Publication of OFAC/OFSI Joint Blog Post",
+      "country": "Rusya",
+      "iso3": "RUS",
+      "lat": 55.7558,
+      "lon": 37.6173,
+      "entities": [
+        "US OFAC",
+        "Rusya"
+      ],
+      "sourceName": "US OFAC Recent Actions",
+      "sourceUrl": "https://ofac.treasury.gov/recent-actions/20261214"
+    },
     {
       "id": "usdt-trc20-c5133d681b",
       "date": "2026-12-13",
@@ -149,6 +209,46 @@
       ],
       "sourceName": "Türkiye Uluslararası Mahkeme & Tahkim (Halkbank / ICSID / DOJ / ECHR)",
       "sourceUrl": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQcXVVVXAxZkhrM2hiRXljcElUQUZBTVU3dEliSTlqWHVZNTJUV2FCb3BQdXVzRHpFZzVNSDFaU3lPUnpRV0V4Tm5FNDRTNWctUm10QmFWOHJGV1dNZVpPRW9LTWx2RzlaYXRPbjNnZkdMLUxYNk5hV01aQjJtWkFHd3ZubHZ0VG41cXRoNjJBM1Q1VXNyeEN3d3NFcXFPQ3pJYUpBYURqdmFpY2kwOFFwVkhaZjVpUmVSWnBsUHVBcTDSAccBQVVfeXFMTnF1VVZxQlRKem5GdmstYmRYRGkzNkdFaGJWSGxQSlFnajFYb2dmRXNPODA1U0R5NU1Sa0pDdzk5RDhhU0YwQVppYjV2anljRWRtU19TWFBGbGx0Tms4YUoyNFloU2FTN21SRXdaUHR3MW5lR2F4c2xwZVJNaDZqWnhoeHNGM19iRGtJaUhiRTB6R1Nsd3kxSEVGOVIyY285TGVkTHpTdjlwRGdIdE1XcENrVnFKbkoxT1V2Yy1ldGpwb3htanBaQQ?oc=5"
+    },
+    {
+      "id": "unsc-sanctions-a0c75272eb",
+      "date": "2026-12-11",
+      "vector": "A",
+      "vectorLabel": "Resmi Yaptırım & Statü",
+      "severity": "high",
+      "agency": "BM Güvenlik Konseyi",
+      "title": "Security Council LIVE: Syria’s fragile progress",
+      "summary": "Syria continues to grapple with peace, humanitarian needs and a fragile security landscape two years after the fall of the Bashar Al-Assad regime following more than a decade of war. The Security Council heard the latest updates from top UN officials on Friday afternoon.",
+      "country": "Suriye",
+      "iso3": "SYR",
+      "lat": 33.5138,
+      "lon": 36.2765,
+      "entities": [
+        "BM Güvenlik Konseyi",
+        "Suriye"
+      ],
+      "sourceName": "BM Güvenlik Konseyi Yaptırım Akışı",
+      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1168990"
+    },
+    {
+      "id": "unsc-sanctions-064ab63be2",
+      "date": "2026-12-11",
+      "vector": "A",
+      "vectorLabel": "Resmi Yaptırım & Statü",
+      "severity": "high",
+      "agency": "BM Güvenlik Konseyi",
+      "title": "Security Council LIVE: Armed violence wreaking havoc in Central Africa",
+      "summary": "The UN Security Council heard on Friday the latest updates on efforts to tackle the scourge of the Lord’s Resistance Army (LRA) and other armed groups that have been spreading terror and lawlessness in Central Africa.",
+      "country": "Küresel / Çoklu Bölge",
+      "iso3": "USA",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "entities": [
+        "BM Güvenlik Konseyi",
+        "Küresel / Çoklu Bölge"
+      ],
+      "sourceName": "BM Güvenlik Konseyi Yaptırım Akışı",
+      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1168985"
     },
     {
       "id": "tr-legal-tr-4d8324fc2c",
@@ -294,6 +394,27 @@
       ],
       "sourceName": "Türkiye Mahkeme, Tahkim, MASAK & Soruşturma (TR)",
       "sourceUrl": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1yWGdpMXBsMlZIZHFYT1FkLWNBZEVhRS1aYUd6NGRETzV0VFFxY3VyYlFnY19EMnhrNFBtTUc2V2UtQ1BSaGZGNmFCZnVQREFERy04aVFLUHQ3VkN0aWdxeDVuTUxCZG1ScnJhYnR0UmtZYUk?oc=5"
+    },
+    {
+      "id": "tr-legal-en-c856c392dd",
+      "date": "2026-12-09",
+      "vector": "A",
+      "vectorLabel": "Türkiye Hukuk, Tahkim & Soruşturma",
+      "severity": "high",
+      "agency": "Uluslararası Hukuk & Tahkim Radarı",
+      "title": "ECHR: Turkey Found in Violation of Property Rights of Two Greek Orthodox Foundations in Istanbul - Greek News USA",
+      "summary": "ECHR: Turkey Found in Violation of Property Rights of Two Greek Orthodox Foundations in Istanbul Greek News USA",
+      "country": "Türkiye",
+      "iso3": "TUR",
+      "lat": 39.9334,
+      "lon": 32.8597,
+      "entities": [
+        "Uluslararası Hukuk & Tahkim Radarı",
+        "Türkiye",
+        "Türkiye Hukuk & Tahkim"
+      ],
+      "sourceName": "Türkiye Uluslararası Mahkeme & Tahkim (Halkbank / ICSID / DOJ / ECHR)",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNQWFYeEd4QjVpblhCTWVFdmhvMnRGUjJGQjZJcHQ4T181TGo2WkhqZ3IzV1NXU2Y3b1VMcGY3cUI1aVJ4WWdCa0hPeVRQWk5QNDJkRXB0M3lLMmo2eEp0RWpBU2t3MTBjWGUwdFVBeTRrRGJxYkVXRXlZeXlBdm9yQzlVcXdpT0ZXUHdwYk96MHJ6QTJCNzM0QURJX05xLUQxT0U3Tm9SWGxaN3hZUnE3b0hOOXZhUFN1U0k2Y2hDUDZsLTQ?oc=5"
     },
     {
       "id": "ofac-392a875792",
@@ -1204,131 +1325,6 @@
       ],
       "sourceName": "ICIJ Investigative Feed",
       "sourceUrl": "https://www.icij.org/inside-icij/2026/11/statement-icij-battles-to-protect-source-behind-pornhub-documents-story/"
-    },
-    {
-      "id": "icij-feed-19f0422dbb",
-      "date": "2026-11-25",
-      "vector": "B",
-      "vectorLabel": "Büyük Veri Sızıntısı & Araştırma",
-      "severity": "high",
-      "agency": "ICIJ",
-      "title": "New study shows proposed UN tax convention could see countries recover nearly $400B in taxes",
-      "summary": "Research by advocacy group Tax Justice Network found that the regions that stand to gain the most in taxes lost to profit shifting, like the EU and the UK, are those most opposed.",
-      "country": "Küresel / Çoklu Bölge",
-      "iso3": "USA",
-      "lat": 38.9072,
-      "lon": -77.0369,
-      "entities": [
-        "ICIJ",
-        "Küresel / Çoklu Bölge"
-      ],
-      "sourceName": "ICIJ Investigative Feed",
-      "sourceUrl": "https://www.icij.org/news/2026/11/new-study-shows-proposed-un-tax-convention-could-see-countries-recover-nearly-400-billion-in-taxes/"
-    },
-    {
-      "id": "eu-europol-2026-11-25-atlantic-11t",
-      "date": "2026-11-25",
-      "vector": "A",
-      "vectorLabel": "Narkotrafik Yakalama & Paravan Şirket",
-      "severity": "critical",
-      "agency": "Avrupa Komisyonu (DG HOME) / Europol",
-      "title": "Europol Atlantik Hattı: 11 Ton Kokain, 8,5 Ton Esrar ve 20.000+ Litre Kimyasal Öncül",
-      "summary": "Ekvador/Peru çıkışlı, Portekiz–İspanya–Antwerp–Hollanda–BAE hattında İsviçre ve Hollanda paravan şirketleriyle yürütülen 3 aşamalı deniz transferinde 11 ton kokain ve 8,5 ton esrar yakalandı.",
-      "country": "Belçika / AB Koridoru",
-      "iso3": "BEL",
-      "lat": 51.2194,
-      "lon": 4.4025,
-      "entities": [
-        "Europol",
-        "11 Ton Kokain",
-        "İsviçre/Hollanda Paravan Şirketler"
-      ],
-      "sourceName": "European Commission DG HOME",
-      "sourceUrl": "https://home-affairs.ec.europa.eu/news/europol-connects-police-across-borders-tackle-drug-trafficking-2026-11-25_en"
-    },
-    {
-      "id": "ec-insightcrime-2026-11-25-tiguerones",
-      "date": "2026-11-25",
-      "vector": "B",
-      "vectorLabel": "Kartel Lideri İadesi (InSight Crime)",
-      "severity": "high",
-      "agency": "InSight Crime",
-      "title": "Los Tiguerones Lideri 'El Negro Willy' İspanya'dan Ekvador'a Sınır Dışı Edildi",
-      "summary": "Ekvador çıkışlı Avrupa kokain koridorunun kilit aktörlerinden Los Tiguerones (FTO) lideri William Joffre Alcívar Bautista İspanya tarafından Guayaquil'e teslim edildi.",
-      "country": "Ekvador",
-      "iso3": "ECU",
-      "lat": -2.1894,
-      "lon": -79.8891,
-      "entities": [
-        "Los Tiguerones",
-        "Guayaquil ↔ İspanya"
-      ],
-      "sourceName": "InSight Crime",
-      "sourceUrl": "https://insightcrime.org/ecuador-organized-crime-news/william-joffre-alcivar-bautista-alias-willy/"
-    },
-    {
-      "id": "tr-ticaret-2026-11-24-gurbulak-kapikule-465kg",
-      "date": "2026-11-24",
-      "vector": "A",
-      "vectorLabel": "Narkotrafik Yakalama & Rota",
-      "severity": "high",
-      "agency": "T.C. Ticaret Bakanlığı (Gümrükler Muhafaza)",
-      "title": "Gürbulak, Kapıkule ve Hamzabeyli Sınır Kapılarında 465 kg Uyuşturucu Yakalandı",
-      "summary": "Doğu ve Batı kara sınır hattında üç ayrı operasyonda 121,4 kg metamfetamin (Gürbulak tanker gizlemesi) ve 344 kg 88 g esrar olmak üzere toplam 465 kg 88 g uyuşturucu ele geçirildi.",
-      "country": "Türkiye",
-      "iso3": "TUR",
-      "lat": 39.4139,
-      "lon": 44.3775,
-      "entities": [
-        "Gürbulak",
-        "Kapıkule",
-        "Hamzabeyli",
-        "121,4 kg Metamfetamin"
-      ],
-      "sourceName": "T.C. Ticaret Bakanlığı",
-      "sourceUrl": "https://ticaret.gov.tr/haberler/ticaret-bakanligi-gumrukler-muhafaza-ekipleri-uc-ayri-operasyonla-465-kiloyu-asan-uyusturucu-madde-ele-gecirdi"
-    },
-    {
-      "id": "tr-legal-tr-128c19c518",
-      "date": "2026-11-24",
-      "vector": "A",
-      "vectorLabel": "Türkiye Hukuk, Tahkim & Soruşturma",
-      "severity": "high",
-      "agency": "Türkiye Hukuk & Soruşturma Radarı",
-      "title": "Ulaştırma Bakanı: HGS'yle ilgili usulsüz bütün ödemeleri geri iade ettireceğiz - BBC",
-      "summary": "Ulaştırma Bakanı: HGS'yle ilgili usulsüz bütün ödemeleri geri iade ettireceğiz BBC",
-      "country": "Türkiye",
-      "iso3": "TUR",
-      "lat": 39.9334,
-      "lon": 32.8597,
-      "entities": [
-        "Türkiye Hukuk & Soruşturma Radarı",
-        "Küresel / Çoklu Bölge",
-        "Türkiye Hukuk & Tahkim"
-      ],
-      "sourceName": "Türkiye Mahkeme, Tahkim, MASAK & Soruşturma (TR)",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9McEtMcGFIQmZLTThHTmxBNWlyWXo0Zk1BN3Zra2Qzdl8wMVBPZlRTSDkzZWdORDY0c1NnTDBtV0xSRWJ6aThpQTRCMS1rZDVtNG5nRmpUdTBOSl9BUGfSAWNBVV95cUxQZlNaODVjVC0yVjk5TmQtM0cxZExRWlE4aDEtUUw3WGFRdU9hVG0tYmdtQmpmQzBXbHBtRlA0SkdhRmRMWDZhTXdRVVdlbnNRbVNrTHQxLU8xQkU0S0RQMlhuSDg?oc=5"
-    },
-    {
-      "id": "us-doj-2026-11-23-mexico-crypto-laundering",
-      "date": "2026-11-23",
-      "vector": "C",
-      "vectorLabel": "Kripto & Banka Kara Para Aklama",
-      "severity": "critical",
-      "agency": "ABD Adalet Bakanlığı (DOJ) / DEA / IRS-CI",
-      "title": "ABD DOJ: Milyonlarca Dolarlık Narkotik Gelirini Kripto ve Havale ile Meksika'ya Aklayan 3 Komisyoncu Suçunu Kabul Etti",
-      "summary": "ABD şehirlerinde toplanan fentanil, kokain, eroin ve metamfetamin nakit gelirlerini komisyon karşılığı kripto para ve banka havaleleriyle Meksika kartellerine aktaran 3 Meksika vatandaşı suçunu kabul etti.",
-      "country": "Meksika / ABD",
-      "iso3": "MEX",
-      "lat": 19.4326,
-      "lon": -99.1332,
-      "entities": [
-        "DOJ / DEA / IRS-CI",
-        "Kripto Para Komisyoncuları",
-        "ABD → Meksika"
-      ],
-      "sourceName": "US Department of Justice",
-      "sourceUrl": "https://www.justice.gov/opa/pr/3-mexican-nationals-plead-guilty-laundering-millions-dollars-drug-proceeds-united-states"
     }
   ]
 }
