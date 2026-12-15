@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>G20 Miami S-400 &amp; F-35 Süreci: Doğrulanmış OSINT Envanteri ve Çok Katmanlı Bayesyen Simülasyon</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  :root {
+    --bg:#F8FAFC; --surface:#FFFFFF; --surface-alt:#F1F5F9; --text:#0F172A;
+    --muted:#475569; --border:#CBD5E1; --accent:#1E3A8A; --amber:#B45309; --rose:#9F1239; --teal:#0F766E;
+  }
+  html.dark {
+    --bg:#090E1A; --surface:#111827; --surface-alt:#1E293B; --text:#F1F5F9;
+    --muted:#94A3B8; --border:#334155; --accent:#60A5FA; --amber:#FBBF24; --rose:#FB7185; --teal:#2DD4BF;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:'Inter',system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.66; }
+  .top-ethic { background:#0F172A; color:#E2E8F0; font-size:12px; padding:10px 16px; border-bottom:1px solid #334155; }
+  .wrap { max-width:1180px; margin:0 auto; padding:0 16px; }
+  .row-between { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+  .pill { display:inline-flex; align-items:center; gap:5px; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:600; border:1px solid var(--border); background:var(--surface); color:var(--text); text-decoration:none; cursor:pointer; }
+  .btn { padding:7px 12px; border-radius:8px; border:1px solid var(--border); background:var(--surface-alt); color:var(--text); font-size:12px; font-weight:700; cursor:pointer; }
+  .btn.active { background:var(--accent); color:#FFFFFF; border-color:var(--accent); }
+  .hero { background:var(--surface); border-bottom:1px solid var(--border); padding:22px 0 18px; }
+  .badge { display:inline-block; padding:3px 9px; border-radius:999px; font-size:11px; font-weight:700; }
+  .b-ver { background:#DCFCE7; color:#166534; }
+  .b-warn { background:#FEF3C7; color:#92400E; }
+  .b-risk { background:#FFE4E6; color:#9F1239; }
+  html.dark .b-ver { background:#064E3B; color:#A7F3D0; }
+  html.dark .b-warn { background:#78350F; color:#FDE68A; }
+  html.dark .b-risk { background:#881337; color:#FECDD3; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:20px; margin-top:20px; box-shadow:0 2px 8px rgba(15,23,42,.04); }
+  .grid-4 { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-top:16px; }
+  .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(330px,1fr)); gap:18px; margin-top:16px; }
+  .kpi { background:var(--surface-alt); border:1px solid var(--border); border-radius:12px; padding:14px; }
+  .kpi-label { font-size:11px; font-weight:700; text-transform:uppercase; color:var(--muted); }
+  .kpi-val { font-size:24px; font-weight:800; margin:4px 0; color:var(--accent); font-variant-numeric:tabular-nums; }
+  .kpi-sub { font-size:12px; color:var(--muted); }
+  .chart-wrap { position:relative; height:300px; width:100%; }
+  .table-wrap { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { padding:9px 11px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top; }
+  th { background:var(--surface-alt); font-weight:700; }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  .term-tip { border-bottom:1.5px dotted var(--accent); cursor:pointer; position:relative; font-weight:700; outline:none; }
+  .term-tip .tip-body { display:none; position:absolute; left:0; bottom:130%; width:275px; background:#0F172A; color:#F8FAFC; padding:9px 11px; border-radius:8px; font-size:11.5px; font-weight:400; line-height:1.45; z-index:50; border:1px solid #334155; box-shadow:0 10px 24px rgba(0,0,0,.45); }
+  .term-tip:hover .tip-body, .term-tip:focus .tip-body, .term-tip.open .tip-body { display:block; }
+  .svg-gate { cursor:pointer; transition:filter .18s ease; }
+  .svg-gate:hover { filter:brightness(1.22); }
+  .note-box { background:var(--surface-alt); border:1px solid var(--border); border-left:4px solid var(--accent); border-radius:10px; padding:13px; margin-top:14px; font-size:13px; }
+  .tab-bar { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+  section.panel { display:none; }
+  section.panel.active { display:block; }
+  @keyframes flowDash { to { stroke-dashoffset:-48; } }
+  .anim-flow { stroke-dasharray:8 6; animation:flowDash 1.4s linear infinite; }
+  .en { display:none; }
+  .en-block { display:none; }
+  .tr-block { display:block; }
+  html.lang-en .tr { display:none; }
+  html.lang-en .en { display:inline; }
+  html.lang-en .en-block { display:block; }
+  html.lang-en .tr-block { display:none; }
+</style>
+</head>
+<body>
+
+<div class="top-ethic">
+  <div class="wrap row-between">
+    <div>
+      <span class="tr">Bu sayfa bilimsel tarafsızlık ilkesiyle, İnsan Hakları Evrensel Beyannamesi'ni şiar edinmiş kâr amacı gütmeyen bağımsız açık kaynak araştırma sayfasıdır.</span>
+      <span class="en">Non-profit independent open-source strategic intelligence &amp; quantitative analysis page guided by scientific neutrality and the UDHR.</span>
+      <a href="/katki-ve-elestiri" style="color:#7DD3FC;margin-left:6px;font-weight:700;">
+        <span class="tr">Öneri ve hata bildirimi →</span>
+        <span class="en">Feedback &amp; corrections →</span>
+      </a>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+      <button class="pill" onclick="toggleLang()" id="langBtn">🌐 EN-US</button>
+      <button class="pill" onclick="toggleTheme()" id="themeBtn">🌙 Karanlık Mod</button>
+      <a id="sh-wa" target="_blank" rel="noopener" class="pill">WhatsApp</a>
+      <a id="sh-li" target="_blank" rel="noopener" class="pill">LinkedIn</a>
+      <a id="sh-x" target="_blank" rel="noopener" class="pill">X</a>
+      <a id="sh-fb" target="_blank" rel="noopener" class="pill">Facebook</a>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px;">
+      <span class="badge b-ver">[VERIFIED OSINT] · 15 ARALIK 2026 TSİ 13:26</span>
+      <span class="badge b-warn">S-400 &amp; F-35 · 4-KAPI BAYESYEN + COPULA MODELİ</span>
+      <span style="font-size:12px;color:var(--muted);">💡 <span class="tr">Altı çizili teknik terimlerin üzerine gelerek veya dokunarak açıklamalarını okuyabilirsiniz.</span><span class="en">Hover or tap underlined terms for definitions.</span></span>
+    </div>
+    <h1 style="margin:0 0 8px 0;font-size:clamp(1.35rem,2.6vw,2.05rem);line-height:1.25;">
+      <span class="tr">G20 Miami Erdoğan–Trump Görüşmesi Sonrası S-400 Devri ve F-35 Süreci: Doğrulanmış OSINT Envanteri ve Çok Katmanlı Bayesyen Simülasyon</span>
+      <span class="en">Post-G20 Miami S-400 Divestment &amp; F-35 Process: Verified OSINT Inventory and Multi-Layer Bayesian Simulation</span>
+    </h1>
+    <p style="margin:0;color:var(--muted);font-size:0.95rem;">
+      <span class="tr">1999 <span class="term-tip" tabindex="0">JSF<span class="tip-body"><span class="tr">Joint Strike Fighter: Müşterek Taarruz Uçağı (F-35) programı; Türkiye 1999 konsept ve 2002 SDD fazında 3. Seviye kurucu ortak olarak katıldı.</span><span class="en">Joint Strike Fighter (F-35) program; Türkiye joined in 1999 concept phase and 2002 SDD as a Tier-3 partner.</span></span></span> girişinden 2019 ihracına ve 14 Aralık 2026 Miami görüşmesine uzanan süreç: Trump'ın sözlü beyanı, Ankara'nın ihtiyatlı özeti, Endonezya <span class="term-tip" tabindex="0">MSB<span class="tip-body"><span class="tr">Millî Savunma Bakanlığı (Endonezya / Türkiye)</span><span class="en">Ministry of National Defense</span></span></span> yalanlaması, <span class="term-tip" tabindex="0">114-FZ<span class="tip-body"><span class="tr">Rusya Federasyonu 19 Temmuz 1998 tarihli Askerî-Teknik İşbirliği Federal Yasası; yabancıya yeniden ihracatı Rus yazılı iznine bağlar (Büyükelçi Sergey Tolchenov ve Bakan Lavrov tarafından hatırlatıldı).</span><span class="en">Russian Federal Law No. 114-FZ requiring Moscow's written EUC consent for third-country transfers.</span></span></span> <span class="term-tip" tabindex="0">EUC<span class="tip-body"><span class="tr">End-User Certificate (Son Kullanıcı Sertifikası): Silah alıcısının sistemi üçüncü tarafa devretmesini yasaklayan egemen sözleşme belgesi.</span><span class="en">End-User Certificate: Binding sovereign clause barring re-export without exporter approval.</span></span></span> vetosu, <span class="term-tip" tabindex="0">FY2020 NDAA m. 1245<span class="tip-body"><span class="tr">Public Law 116-92: Türkiye'de S-400 bulunduğu sürece F-35 transferini yasaklayan ve ortak bakanlık tasdiki sonrası zorunlu 90 gün bekleme getiren bağlayıcı ABD yasası.</span><span class="en">U.S. statutory bar prohibiting F-35 transfers while Turkey possesses S-400s, requiring a 90-day waiting period after certification.</span></span></span> kilidi ve 3 Ocak 2027'de açılacak 120. ABD Kongresi (Senato 56–44, Meclis 260–175 Demokrat) denetimi hem 4-Kapı Copula hem Simpleks Uyarlanabilir Metropolis (AM) çekimleriyle test edilmiştir.</span>
+      <span class="en">Tracing the full arc from 1999 JSF entry and 2019 expulsion to the Dec 14, 2026 G20 Miami summit: Trump's verbal claim, Ankara's restrained readout, Indonesia's formal denial, Russia's 114-FZ EUC veto (Tolchenov/Lavrov warnings), FY2020 NDAA Sec. 1245 (90-day statutory lock), Lockheed Martin's 156/yr cap, and the incoming 120th Democratic U.S. Congress (56–44 Senate, 260–175 House) are evaluated via both Simplex Adaptive Metropolis and 4-Gate Gaussian Copula draws.</span>
+    </p>
+
+    <div class="grid-4">
+      <div class="kpi">
+        <div class="kpi-label"><span class="tr">&lt;90 Gün F-35 Teslimatı</span><span class="en">&lt;90 Days F-35 Delivery</span></div>
+        <div class="kpi-val" style="color:var(--rose);">%0,00</div>
+        <div class="kpi-sub"><span class="tr">15 Mart 2027 öncesi imkânsız (NDAA m.1245(b) zorunlu yasal kilit)</span><span class="en">Strictly blocked pre-Mar 15, 2027 (NDAA Sec.1245 90-day lock)</span></div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label"><span class="tr">Fiziki S-400 Çıkışı (2027)</span><span class="en">Physical S-400 Exit (2027)</span></div>
+        <div class="kpi-val">%43.41</div>
+        <div class="kpi-sub"><span class="tr">%95 <span class="term-tip" tabindex="0">HDI<span class="tip-body"><span class="tr">Highest Density Interval: Bayesyen sonsal dağılımda gerçek değerin %95 olasılıkla bulunduğu en dar aralık.</span><span class="en">Highest Density Interval: Narrowest 95% Bayesian credible interval.</span></span></span>: [%27.48, %62.59] · Statüko %56.59</span><span class="en">95% HDI: [27.48%, 62.59%] · Status Quo 56.59%</span></div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label"><span class="tr">Koşulsuz F-35A (2027H2–2028)</span><span class="en">Unconditional F-35A (2027H2–2028)</span></div>
+        <div class="kpi-val" style="color:var(--teal);">%19.33</div>
+        <div class="kpi-sub"><span class="tr">%95 HDI: [%8.72, %29.14] · 4 kapı kesişimi</span><span class="en">95% HDI: [8.72%, 29.14%] · 4-gate intersection</span></div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label"><span class="tr">S-400 Çıkıp F-35 Alamama Riski</span><span class="en">Exit Without F-35 Risk</span></div>
+        <div class="kpi-val" style="color:var(--amber);">%24.08</div>
+        <div class="kpi-sub"><span class="tr">120. Kongre (<span class="term-tip" tabindex="0">SFRC<span class="tip-body"><span class="tr">Senate Foreign Relations Committee: ABD Senatosu Dış İlişkiler Komitesi.</span><span class="en">U.S. Senate Foreign Relations Committee.</span></span></span>/<span class="term-tip" tabindex="0">HFAC<span class="tip-body"><span class="tr">House Foreign Affairs Committee: ABD Temsilciler Meclisi Dışişleri Komitesi.</span><span class="en">U.S. House Foreign Affairs Committee.</span></span></span>) askısı olasılığı</span><span class="en">120th Congress hold / AECA 36(b) blockade gap</span></div>
+      </div>
+    </div>
+
+    <div class="tab-bar" id="navTabs">
+      <button class="btn active" data-tab="m1"><span class="tr">1. OSINT, Hukuk &amp; Piyasa</span><span class="en">1. OSINT, Law &amp; Markets</span></button>
+      <button class="btn" data-tab="m2"><span class="tr">2. Heuer Matrisi &amp; LAMBDA</span><span class="en">2. Heuer Matrix &amp; LAMBDA</span></button>
+      <button class="btn" data-tab="m3"><span class="tr">3. Bayesyen Simülasyon &amp; Adaylar</span><span class="en">3. Bayesian Sim &amp; Candidates</span></button>
+      <button class="btn" data-tab="m4"><span class="tr">4. 30 Gün İşaretçileri &amp; Kaynaklar</span><span class="en">4. 30d Signposts &amp; Sources</span></button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" style="padding-bottom:44px;">
+
+  <!-- MODULE 1: OSINT, STATUTES & MARKET MICROSTRUCTURE -->
+  <section class="panel active" id="tab-m1">
+    <div class="card">
+      <div class="row-between">
+        <div>
+          <span class="badge b-ver">🎬 TARİHSEL BELGESEL (1999–2028) · WHATSAPP UYUMLU</span>
+          <h2 style="margin:6px 0 4px;font-size:1.15rem;"><span class="tr">Tarihsel Süreç (1999–2024) + G20 Miami Raporu ve Bayesyen Analiz (2026–2028)</span><span class="en">Full Historical Arc (1999–2024) + G20 Miami Bayesian Report Documentary (TR Audio)</span></h2>
+        </div>
+        <span style="font-size:12px;color:var(--muted);">5.92 Dk (355s) · 9.56 MB · H.264/AAC 854×480</span>
+      </div>
+      <div style="margin-top:10px;border-radius:12px;overflow:hidden;background:#090E1A;border:1px solid #334155;">
+        <video id="s400DocVideo" controls preload="metadata" style="width:100%;max-height:460px;display:block;" src="/media/s400-f35/g20_miami_s400_f35_5dk_whatsapp.mp4"></video>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row-between">
+        <div>
+          <h2 style="margin:0;font-size:1.15rem;">
+            <span class="tr">Tarihsel Kronoloji (1999–2026): F-35'e Girişten İptale ve G20 Miami'ye</span>
+            <span class="en">Historical Timeline (1999–2026): From JSF Entry to Expulsion &amp; G20 Miami</span>
+          </h2>
+          <p style="margin:4px 0 0;font-size:13px;color:var(--muted);"><span class="tr">Dönem sekmelerine tıklayarak S-400 / F-35 düğümünün 27 yıllık tarihsel anatomisini inceleyin.</span><span class="en">Click any era below to inspect the 27-year historical anatomy of the S-400 &amp; F-35 dispute.</span></p>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;" id="eraButtons">
+        <button class="btn active era-btn" onclick="showEra('e1', this)">1999–2007 JSF</button>
+        <button class="btn era-btn" onclick="showEra('e2', this)">2009–2016 Patriot</button>
+        <button class="btn era-btn" onclick="showEra('e3', this)">2017–2019 S-400</button>
+        <button class="btn era-btn" onclick="showEra('e4', this)">2019–2020 İhraç &amp; CAATSA</button>
+        <button class="btn era-btn" onclick="showEra('e5', this)">2021–2024 F-16 &amp; 79 Kit İptali</button>
+        <button class="btn era-btn" onclick="showEra('e6', this)">14–15 Ara 2026 Miami</button>
+      </div>
+      <div id="eraDetailPanel" class="note-box">
+        <strong>1999–2007 · <span class="term-tip" tabindex="0">JSF<span class="tip-body"><span class="tr">Joint Strike Fighter: F-35 Müşterek Taarruz Uçağı ortak geliştirme programı.</span><span class="en">Joint Strike Fighter program.</span></span></span> Programına Katılım:</strong> Türkiye 1999'da konsept fazına girdi, 2002'de SDD aşamasında 3. Seviye kurucu ortak oldu ve 2007 üretim mutabakatıyla 100 F-35A hedefi koydu. TUSAŞ ve 10 Türk firması orta gövde dahil 900+ kritik parça üreterek programa ~$1,4 milyar katkı sağladı.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row-between">
+        <h2 style="margin:0;font-size:1.15rem;">
+          <span class="tr">Tıklanabilir &amp; Animasyonlu 4-Kapılı Kurumsal Akış Haritası</span>
+          <span class="en">Clickable &amp; Animated 4-Gate Institutional Flow Map</span>
+        </h2>
+        <span style="font-size:12px;color:var(--muted);">👆 <span class="tr">Detay görmek için kutulara tıklayın</span><span class="en">Click any node for statutory &amp; Bayesian details</span></span>
+      </div>
+      <div style="overflow-x:auto;background:#090E1A;border:1px solid #334155;border-radius:12px;padding:12px;margin-top:10px;">
+        <svg viewBox="0 0 980 230" style="width:100%;min-width:680px;height:auto;">
+          <g class="svg-gate" onclick="showGateDetail('g20')">
+            <rect x="15" y="25" width="165" height="68" rx="10" fill="#1E3A8A"/>
+            <text x="97" y="50" fill="#F8FAFC" font-size="11.5" font-weight="bold" text-anchor="middle">G20 Miami (14 Ara)</text>
+            <text x="97" y="69" fill="#BAE6FD" font-size="10" text-anchor="middle">Sözlü Beyan · Tıkla →</text>
+          </g>
+
+          <g class="svg-gate" onclick="showGateDetail('g1')">
+            <rect x="210" y="25" width="170" height="68" rx="10" fill="#9F1239"/>
+            <text x="295" y="50" fill="#F8FAFC" font-size="11.5" font-weight="bold" text-anchor="middle">Kapı 1: Rusya 114-FZ</text>
+            <text x="295" y="69" fill="#FECDD3" font-size="10" text-anchor="middle">EUC (%66.1) · Tıkla →</text>
+          </g>
+
+          <g class="svg-gate" onclick="showGateDetail('g2')">
+            <rect x="410" y="25" width="170" height="68" rx="10" fill="#B45309"/>
+            <text x="495" y="50" fill="#F8FAFC" font-size="11.5" font-weight="bold" text-anchor="middle">Kapı 2: 3. Ülke &amp; CAATSA</text>
+            <text x="495" y="69" fill="#FEF3C7" font-size="10" text-anchor="middle">Alıcı (%59.1) · Tıkla →</text>
+          </g>
+
+          <g class="svg-gate" onclick="showGateDetail('g3')">
+            <rect x="610" y="25" width="170" height="68" rx="10" fill="#0F766E"/>
+            <text x="695" y="50" fill="#F8FAFC" font-size="11.5" font-weight="bold" text-anchor="middle">Kapı 3: NDAA m.1245</text>
+            <text x="695" y="69" fill="#CCFBF1" font-size="10" text-anchor="middle">+90g Kilit (%81.8) · Tıkla →</text>
+          </g>
+
+          <g class="svg-gate" onclick="showGateDetail('g4')">
+            <rect x="810" y="25" width="155" height="68" rx="10" fill="#334155" stroke="#60A5FA" stroke-width="1.5"/>
+            <text x="887" y="50" fill="#F8FAFC" font-size="11.5" font-weight="bold" text-anchor="middle">Kapı 4: 120. Kongre</text>
+            <text x="887" y="69" fill="#93C5FD" font-size="10" text-anchor="middle">56-44 (%45.5) · Tıkla →</text>
+          </g>
+
+          <line x1="180" y1="59" x2="210" y2="59" stroke="#38BDF8" stroke-width="3" class="anim-flow"/>
+          <line x1="380" y1="59" x2="410" y2="59" stroke="#FB7185" stroke-width="3" class="anim-flow"/>
+          <line x1="580" y1="59" x2="610" y2="59" stroke="#FBBF24" stroke-width="3" class="anim-flow"/>
+          <line x1="780" y1="59" x2="810" y2="59" stroke="#34D399" stroke-width="3" class="anim-flow"/>
+
+          <g class="svg-gate" onclick="showGateDetail('exit')">
+            <rect x="130" y="135" width="330" height="64" rx="10" fill="#1E293B" stroke="#FBBF24" stroke-width="1.5"/>
+            <text x="295" y="160" fill="#F8FAFC" font-size="11.5" font-weight="bold" text-anchor="middle">Fiziki S-400 Çıkışı (G1 ∩ G2 = %43.41)</text>
+            <text x="295" y="179" fill="#FDE68A" font-size="10" text-anchor="middle">Endonezya 15 Ara Yalanladı · Tıkla →</text>
+          </g>
+
+          <g class="svg-gate" onclick="showGateDetail('f35')">
+            <rect x="520" y="135" width="350" height="64" rx="10" fill="#1E293B" stroke="#2DD4BF" stroke-width="1.5"/>
+            <text x="695" y="160" fill="#F8FAFC" font-size="11.5" font-weight="bold" text-anchor="middle">Koşulsuz F-35A (4 Kapı Kesişimi = %19.33)</text>
+            <text x="695" y="179" fill="#99F6E4" font-size="10" text-anchor="middle">&lt;90 Gün = %0,00 · Blokaj Makası %24.08 · Tıkla →</text>
+          </g>
+
+          <path d="M 495 93 L 495 114 L 295 114 L 295 135" fill="none" stroke="#FBBF24" stroke-width="2" class="anim-flow"/>
+          <path d="M 887 93 L 887 114 L 695 114 L 695 135" fill="none" stroke="#2DD4BF" stroke-width="2" class="anim-flow"/>
+        </svg>
+      </div>
+      <div id="gateDetailPanel" class="note-box">
+        <strong>G20 Miami (14 Aralık 2026):</strong> Yukarıdaki kutulardan herhangi birine tıklayarak ilgili kurumsal kilidin yasal dayanağını, tarihsel arka planını ve 40.000 çekimli Bayesyen sonucunu doğrudan açabilirsiniz.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0;font-size:1.15rem;"><span class="tr">Tablo 1: Aktörler Arası Beyan ve Resmiyet Karşılaştırma Matrisi (14–15 Aralık 2026)</span><span class="en">Table 1: Cross-Actor Official Readout &amp; Verification Matrix (Dec 14–15, 2026)</span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Aktör / Kurum</th><th>Doğrulanmış Beyan / Pozisyon</th><th>S-400 &amp; 3. Ülke Statüsü</th><th>Epistemik Etiket</th></tr></thead>
+          <tbody>
+            <tr><td><strong>ABD Başkanı Donald Trump</strong> (G20 Havuzu)</td><td><em>"Türkiye ile F-35 konusunda anlaştık diyebiliriz... S-400'lerin gittiği ülkeyi biliyorum ama söyleyemem."</em></td><td>Alıcı adı açıklanmadı; yazılı sözleşme veya <span class="term-tip" tabindex="0">DSCA<span class="tip-body"><span class="tr">Defense Security Cooperation Agency: ABD Savunma Güvenliği İşbirliği Ajansı; FMS silah satışlarını Kongre'ye bildirir.</span><span class="en">Defense Security Cooperation Agency: Publishes official FMS notifications to Congress.</span></span></span> <span class="term-tip" tabindex="0">FMS<span class="tip-body"><span class="tr">Foreign Military Sales: ABD'nin yabancı hükümetlere resmi savunma satış kanalı.</span><span class="en">Foreign Military Sales program.</span></span></span> bildirimi yok.</td><td><span class="badge b-warn">[DOĞRULANDI - SÖZLÜ]</span></td></tr>
+            <tr><td><strong>T.C. Cumhurbaşkanlığı İletişim Bşk. &amp; MSB</strong></td><td>F-35 diyaloğunun <em>"müspet zeminde ilerlemesi"</em> vurgulandı; MSB Güler 79 F-16 modernizasyon kitinin TUSAŞ kabiliyeti nedeniyle düşürülüp yalnızca 40 yeni F-16 Blok 70 ($1,4B) alındığını teyit etti.</td><td>S-400 devri, alıcı ülke veya imzalı mutabakat hiç zikredilmedi; Lockheed F-35 hattı yılda 156 uçakla sınırlı (274 kuyruk + Suudi 48 <span class="term-tip" tabindex="0">LOA<span class="tip-body"><span class="tr">Letter of Offer and Acceptance: ABD hükümetinin yabancı savunma satış teklif ve kabul mektubu.</span><span class="en">Letter of Offer and Acceptance.</span></span></span>).</td><td><span class="badge b-ver">[DOĞRULANDI / OSINT]</span></td></tr>
+            <tr><td><strong>Pentagon &amp; ABD Dışişleri</strong></td><td>Hegseth yasal <em>"validation"</em> (tasdik) vurgusu yaptı; Dışişleri yasaya tam uyum şartını yineledi.</td><td>6 adet Türk F-35A uçağı (AT-01..AT-06) 2019'dan beri Edwards/Luke AFB'de depoda (<span class="term-tip" tabindex="0">ODIN<span class="tip-body"><span class="tr">Operational Data Integrated Network: F-35 filosunun bulut tabanlı bakım ve lojistik veri ağı.</span><span class="en">Operational Data Integrated Network.</span></span></span> bağlantısız); NDAA m.1245 mektubu sunulmadı.</td><td><span class="badge b-risk">[TASDİK YOK]</span></td></tr>
+            <tr><td><strong>Endonezya MSB, Subianto &amp; Irak</strong></td><td>Erdoğan Miami'de ilk ikilisini Endonezya CB Subianto ile yaptı (SSB Görgün Cakarta teması / Bedir Paktı / ACJ340 izi); buna karşın Tuğg. Rico Ricardo Sirait (Reuters, 15 Ara): <em>"S-400 tedarikine yönelik karar veya planımız yok."</em> Irak da reddetti.</td><td>Arka kanal temaslarına rağmen birincil alıcı adayı açık kaynakta resmen yalanladı.</td><td><span class="badge b-ver">[RESMÎ YALANLAMA]</span></td></tr>
+            <tr><td><strong>Kremlin / Rosoboronexport (Tolchenov &amp; Lavrov)</strong></td><td>Rusya Cakarta Büyükelçisi Sergey Tolchenov ve Dışişleri Bakanı Sergey Lavrov EUC kısıtlarını hatırlattı; 15 Aralık itibarıyla üçüncü ülkeye satışa izin veren resmî <span class="term-tip" tabindex="0">FSMTC<span class="tip-body"><span class="tr">Federal Service for Military-Technical Cooperation: Rusya Federal Askerî-Teknik İşbirliği Servisi.</span><span class="en">Russia's Federal Service for Military-Technical Cooperation.</span></span></span> / Kremlin açıklaması yok.</td><td>114-FZ sayılı Yasa kapsamındaki EUC yeniden ihracat yasağı yürürlükte.</td><td><span class="badge b-risk">[DOĞRULANAMADI]</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0;font-size:1.15rem;"><span class="tr">Tablo 2: Bağlayıcı Yasal Kilitler ve Piyasa Zaman Damgası Ayrımı</span><span class="en">Table 2: Statutory Locks &amp; Market Timestamp Divergence</span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Mekanizma / Gösterge</th><th>Doğrulanmış İçerik / Veri</th><th>Kurumsal / Piyasa Etkisi</th></tr></thead>
+          <tbody>
+            <tr><td><strong>FY2020 NDAA m.1245 &amp; <span class="term-tip" tabindex="0">CAATSA<span class="tip-body"><span class="tr">Countering America's Adversaries Through Sanctions Act: Rusya savunma sektörüyle işlem yapanlara uygulanan ABD yaptırım yasası (Aralık 2020'de SSB'ye uygulandı).</span><span class="en">Countering America's Adversaries Through Sanctions Act.</span></span></span> m.231</strong></td><td>Türkiye sınırlarında S-400 oldukça F-35 fonu yasaktır; <span class="term-tip" tabindex="0">SSB<span class="tip-body"><span class="tr">T.C. Cumhurbaşkanlığı Savunma Sanayii Başkanlığı.</span><span class="en">Presidency of Defence Industries (Türkiye).</span></span></span> yaptırımları için DoD+Dışişleri tasdiki + <strong>90 gün</strong> zorunlu bekleme gerekir.</td><td>15 Mart 2027 öncesi F-35 teslimatı hukuken <strong>%0,00</strong>.</td></tr>
+            <tr><td><strong>120. ABD Kongresi &amp; <span class="term-tip" tabindex="0">AECA m.36(b)<span class="tip-body"><span class="tr">Arms Export Control Act Madde 36(b): >=25M$ NATO savunma satışlarında zorunlu Kongre bildirimi.</span><span class="en">Arms Export Control Act Sec. 36(b) congressional notification rule.</span></span></span> / <span class="term-tip" tabindex="0">QME<span class="tip-body"><span class="tr">Qualitative Military Edge: ABD yasalarına göre İsrail'in bölgesel niteliksel askerî üstünlüğünü koruma şartı.</span><span class="en">Israel Qualitative Military Edge statutory requirement.</span></span></span></strong></td><td>Kasım 2026 seçimleri sonucu <strong>3 Ocak 2027</strong>'de Senato <strong>56–44</strong>, Meclis <strong>260–175</strong> Demokrat çoğunlukla açılacak. 19 günde fiziki S-400 sökümü imkânsıza yakın.</td><td>SFRC/HFAC başkanlarının gayriresmî askı (hold) riski; Kapı-4 olasılığı %45.49.</td></tr>
+            <tr><td><strong><span class="term-tip" tabindex="0">BIST 100<span class="tip-body"><span class="tr">Borsa İstanbul Ana Hisse Endeksi (XU100).</span><span class="en">Borsa Istanbul 100 Benchmark Equity Index.</span></span></span> Zaman Ayrıştırması (14–15 Ara T+1)</strong></td><td>14 Aralık'ta görüşmeden <strong>~4 saat önce (TSİ 18:10)</strong> kapandı: Bloomberg HT <strong>10.899,21 (+%1,14)</strong>, AA/Foreks <strong>10.888,30 (+%1,04)</strong>. 15 Aralık T+1 seansında <span class="term-tip" tabindex="0">XBANK<span class="tip-body"><span class="tr">Borsa İstanbul Bankacılık Endeksi; yabancı kurumsal akımlara en duyarlı gösterge.</span><span class="en">Borsa Istanbul Banking Index, primary proxy for foreign institutional flows.</span></span></span> <strong>-%0,48</strong> ve <span class="term-tip" tabindex="0">XUTEK<span class="tip-body"><span class="tr">Borsa İstanbul Teknoloji ve Savunma Alt Endeksi (anonimleştirilmiş makro gösterge).</span><span class="en">Borsa Istanbul Technology & Defense sub-index.</span></span></span> <strong>-%0,83</strong> geri çekildi.</td><td>14 Aralık artışı zirve öncesi beklenti fiyatlamasıydı; T+1 seansı kâr realizasyonu gösterdi.</td></tr>
+            <tr><td><strong>Türkiye 5Y <span class="term-tip" tabindex="0">CDS<span class="tip-body"><span class="tr">Credit Default Swap: Ülke kredi riskini ve temerrüt primini ölçen baz puan (bp) göstergesi.</span><span class="en">5-Year Sovereign Credit Default Swap spread in basis points.</span></span></span> &amp; USD/TRY &amp; Tahvil</strong></td><td>5Y USD CDS yalnızca <strong>-3 bp</strong> gevşedi (kaynak serilere göre ~242–292 bp aralığında yapışkan); USD/TRY <strong>51,22–51,26</strong>; 2Y/10Y tahvil <strong>%39,43 / %36,41</strong>.</td><td>Yabancı kredi masaları sözlü beyanı değil Kongre tasdikini fiyatlıyor.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODULE 2: ACH MATRIX & LAMBDA -->
+  <section class="panel" id="tab-m2">
+    <div class="card">
+      <div class="row-between">
+        <div>
+          <h2 style="margin:0;font-size:1.15rem;"><span class="tr">Bölüm 2: Etkileşimli Heuer Rakip Hipotezler Matrisi (Yanlışlama Testi)</span><span class="en">Section 2: Interactive Heuer Analysis of Competing Hypotheses (Falsification Test)</span></h2>
+          <p style="margin:4px 0 0;font-size:13px;color:var(--muted);"><span class="tr">Kanıt kutucuklarını açıp kapatarak H1–H4 çürütme cezalarının nasıl değiştiğini canlı test edin (Düşük ceza = Kanıtlara en dirençli hipotez).</span><span class="en">Toggle evidence rows below to test falsification penalty sensitivity across H1–H4 (lower penalty = more resilient).</span></p>
+        </div>
+        <button class="btn" onclick="resetAch()">Sıfırla / Reset</button>
+      </div>
+      <div class="grid-2">
+        <div class="chart-wrap"><canvas id="heuerChart"></canvas></div>
+        <div id="achSummaryCards" style="display:flex;flex-direction:column;gap:8px;justify-content:center;"></div>
+      </div>
+      <div class="table-wrap" style="margin-top:14px;">
+        <table>
+          <thead><tr><th>Seç</th><th>Kod</th><th class="num">W·C</th><th>Doğrulanmış Kanıt (E01–E15)</th><th class="num">H1 (Tam)</th><th class="num">H2 (F-16 Ara)</th><th class="num">H3 (Kilit)</th><th class="num">H4 (Takas)</th></tr></thead>
+          <tbody id="achTbody"></tbody>
+        </table>
+      </div>
+      <div class="note-box" style="border-left-color:var(--teal);">
+        <strong><span class="tr">Ortaya Çıkan H5 Ara Koridoru — H5: Kademeli 6-Uçak Ara Koridoru (Edwards AFB AT-01..AT-06 + Arka Kanal Devri):</span><span class="en">Emerging H5 Track — H5: Gradual 6-Jet Corridor (Edwards AFB AT-01..AT-06 Reactivation + Back-Channel Divestment):</span></strong><br/>
+        <span class="tr">Lockheed Martin'in yilda 156 ucaklik uretim tavani, 274 ucaklik birikmis kuyruk ve Suudi Arabistan'in 48 ucaklik LOA talebi nedeniyle yeni uretim slotu kisa vadede kapali gorunmektedir. Buna karsilik 2019'dan beri ABD'de (Edwards/Luke AFB) muhafaza edilen 6 Turk F-35A'sinin (AT-01..AT-06) reaktivasyonu ile Erdogan-Subianto Miami ikili gorusmesi, SSB Bsk. Haluk Gorgun'un Cakarta temasi ve Bedir Pakti / ACJ340 offset izleri uzerinden arka kanal devir hatti ortaya cikan H5 ara yolunu olusturmaktadir.</span>
+        <span class="en">With Lockheed Martin capped at 156 jets/year against a 274-jet backlog and Saudi Arabia's 48-jet LOA movement, new production slots are severely constrained. Emerging track H5 pairs reactivating Türkiye's 6 stored F-35As (AT-01..AT-06 at Edwards/Luke AFB) with back-channel third-country divestment signals (Erdoğan–Subianto Miami bilateral, SSB Head Görgün's Jakarta talks, Bedir Pact / ACJ340 offsets).</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0;font-size:1.15rem;"><span class="tr">Bölüm 3: <span class="term-tip" tabindex="0">LAMBDA<span class="tip-body"><span class="tr">Likelihood-Adjusted Multi-Barrier Decision Architecture: Görünmeyen devlet/üçüncü ülke değişkenlerini ve aktör fayda ağırlıklarını modelleyen çok bariyerli karar mimarisi.</span><span class="en">Likelihood-Adjusted Multi-Barrier Decision Architecture modeling latent states and actor payoffs.</span></span></span> Gizli Durum Vektörü &amp; Aktör Fayda Matrisi</span><span class="en">Section 3: LAMBDA Latent State Vector &amp; 5-Actor Payoff Matrix</span></h2>
+      <p style="font-size:13px;color:var(--muted);">
+        <span class="tr">Gizli durum vektörü <code>Λt = (Üçüncü Ülke Hazırlığı, 120. Kongre Direnci, Kremlin Misilleme Eşiği, F-35 Hat Slotu)</code> beş stratejik aktörün fayda ağırlıklarıyla birlikte senaryolar arası dengeyi belirler:</span>
+        <span class="en">The latent state vector balances five strategic actors' payoffs across H1–H4:</span>
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Stratejik Aktör</th><th class="num">H1 (Tam)</th><th class="num">H2 (F-16 Ara)</th><th class="num">H3 (Kilit)</th><th class="num">H4 (Takas)</th><th>Yapısal Rasyonalite &amp; Eşik Tetikleyicisi</th></tr></thead>
+          <tbody><tr><td><strong>Beyaz Saray (Trump)</strong></td><td class='num'>+2.5</td><td class='num'>+1.5</td><td class='num'>+0.5</td><td class='num'>+2.8</td><td>Dis politika zaferi + milyarlarca dolarlik savunma ihracati</td></tr>
+<tr><td><strong>120. ABD Kongresi (SFRC/HFAC)</strong></td><td class='num'>-1.8</td><td class='num'>+0.8</td><td class='num'>+1.6</td><td class='num'>-0.5</td><td>NDAA m.1245 kirmizi cizgisi ve QME / Dogu Akdeniz hassasiyeti</td></tr>
+<tr><td><strong>Ankara (Yurutme & TSK)</strong></td><td class='num'>+2.7</td><td class='num'>+1.1</td><td class='num'>-0.8</td><td class='num'>+0.4</td><td>F-35/CAATSA cozumune karsilik S-400 yatirimi & EUC maliyeti</td></tr>
+<tr><td><strong>Moskova (Kremlin / Rosoboronexport)</strong></td><td class='num'>-1.2</td><td class='num'>-0.4</td><td class='num'>+2.0</td><td class='num'>-0.2</td><td>114-FZ EUC kontrolu, Akkuyu/BOTAS kaldiraci ve NATO catlagi</td></tr>
+<tr><td><strong>Potansiyel 3. Ulke (Alici)</strong></td><td class='num'>+0.9</td><td class='num'>+0.0</td><td class='num'>+0.2</td><td class='num'>+0.5</td><td>Ucuz S-400 tedarik firsatina karsilik ikincil CAATSA riski</td></tr>
+</tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODULE 3: ADAPTIVE METROPOLIS BAYESIAN SIMULATION, INTERACTIVE 4-GATE SIMULATOR & CANDIDATES -->
+  <section class="panel" id="tab-m3">
+    <div class="card">
+      <h2 style="margin-top:0;font-size:1.15rem;"><span class="tr">Bölüm 4A: Simpleks Uyarlanabilir Metropolis (AM) Sonsal Dağılımı &amp; Piyasa İyimserliği Makası</span><span class="en">Section 4A: Simplex Adaptive Metropolis Posteriors &amp; Market Divergence</span></h2>
+      <p style="font-size:13px;color:var(--muted);">
+        <span class="tr">Deterministik Haario (2001) Simpleks AM motoruyla (<code>seed=20261215</code>, 10.000 adım / 2.000 burn-in → <strong>N=8000 çekim</strong>, kabul oranı <strong>%28.51</strong>, <code>r(H3,H4) = -0.646</code>) hesaplanmıştır. <em>Şeffaflık Notu: Kod yürütmesi [VERIFIED], olabilirlik kalibrasyon katsayıları uzman atamasıdır [ASSUMED].</em></span>
+        <span class="en">Deterministic Haario (2001) Simplex AM simulation (seed=20261215, N=8000 post-burn-in draws, acceptance rate 28.51%, r(H3,H4)=-0.646). Code execution is [VERIFIED]; likelihood calibration weights are [ASSUMED].</span>
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Senaryo / Hipotez</th><th class="num">Önsel</th><th class="num">Saf Manşet Piyasa</th><th class="num">AM Sonsal Ort.</th><th class="num">SD</th><th class="num">Medyan</th><th class="num">%95 CI</th></tr></thead>
+          <tbody><tr><td><strong><span class='tr'>H1: Tam Çözüm ve F-35 Program Dönüşü</span><span class='en'>H1: Full Resolution & F-35 Return</span></strong></td><td class='num'>%10.00</td><td class='num'>%14.23</td><td class='num'><strong>%5.42</strong></td><td class='num'>%3.46</td><td class='num'>%4.85</td><td class='num'>[%0.72, %13.72]</td></tr>
+<tr><td><strong><span class='tr'>H2: Asimetrik Ara Formül (40 F-16 Odaklı)</span><span class='en'>H2: Asymmetric Interim (40 F-16 Focused)</span></strong></td><td class='num'>%25.00</td><td class='num'>%28.25</td><td class='num'><strong>%19.87</strong></td><td class='num'>%7.66</td><td class='num'>%18.96</td><td class='num'>[%7.25, %37.38]</td></tr>
+<tr><td><strong><span class='tr'>H3: Taktiksel Söylem ve Kurumsal Kilitlenme</span><span class='en'>H3: Tactical Rhetoric & Structural Deadlock</span></strong></td><td class='num'>%40.00</td><td class='num'>%29.60</td><td class='num'><strong>%47.46</strong></td><td class='num'>%9.95</td><td class='num'>%47.23</td><td class='num'>[%28.72, %67.41]</td></tr>
+<tr><td><strong><span class='tr'>H4: Çok Cepheli Jeopolitik Takas Paketi</span><span class='en'>H4: Broad Geopolitical Grand Bargain</span></strong></td><td class='num'>%25.00</td><td class='num'>%27.93</td><td class='num'><strong>%27.25</strong></td><td class='num'>%9.33</td><td class='num'>%26.88</td><td class='num'>[%11.34, %46.64]</td></tr>
+</tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0;font-size:1.15rem;"><span class="tr">Bölüm 4B: 4-Kapı Bağımlı Gaussian Copula Simülasyonu (N=40000 Çekim)</span><span class="en">Section 4B: Executed 4-Gate Dependent Gaussian Copula Simulation (N=40000)</span></h2>
+      <p style="font-size:13px;color:var(--muted);">
+        <span class="tr">4 zincirli Haario (2001) motoruyla (<code>seed=20261215</code>, 4 zincir × 12000 adım → <strong>N=40000 geçerli çekim</strong>, ortalama kabul oranı <strong>0.3256</strong>) hesaplanmıştır:</span>
+        <span class="en">Computed deterministically via 4-chain Adaptive Metropolis + 4D Copula (N=40000 valid draws, acceptance rate 0.3256):</span>
+      </p>
+      <div class="grid-2">
+        <div>
+          <h3 style="font-size:0.95rem;margin-top:0;"><span class="tr">Kurumsal Kapı Sonsal Dağılımları (R-hat &lt; 1,003)</span><span class="en">Institutional Gate Posteriors (R-hat &lt; 1.003)</span></h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Kurumsal Kapı</th><th class="num">Önsel</th><th class="num">Sonsal</th><th class="num">%95 HDI</th><th class="num">R-hat</th><th class="num">ESS</th></tr></thead>
+              <tbody><tr><td><span class='tr'><strong>Kapi 1: Rusya 114-FZ EUC Onayi</strong></span><span class='en'><strong>Gate 1: Russia 114-FZ EUC Consent</strong></span></td><td class='num'>%60.00</td><td class='num'><strong>%66.13</strong></td><td class='num'>[%44.57, %86.26]</td><td class='num'>1.0026</td><td class='num'>3147</td></tr>
+<tr><td><span class='tr'><strong>Kapi 2: 3. Ulke Sozlesme & CAATSA Muafiyeti</strong></span><span class='en'><strong>Gate 2: 3rd Country Execution & CAATSA Waiver</strong></span></td><td class='num'>%55.00</td><td class='num'><strong>%59.09</strong></td><td class='num'>[%37.43, %79.71]</td><td class='num'>1.0006</td><td class='num'>3070</td></tr>
+<tr><td><span class='tr'><strong>Kapi 3: DoD + Disisleri NDAA m.1245 Tasdiki</strong></span><span class='en'><strong>Gate 3: DoD + State NDAA Sec.1245 Certification</strong></span></td><td class='num'>%80.00</td><td class='num'><strong>%81.78</strong></td><td class='num'>[%65.43, %96.25]</td><td class='num'>1.0012</td><td class='num'>3052</td></tr>
+<tr><td><span class='tr'><strong>Kapi 4: 120. ABD Kongresi (AECA 36b) Onayi</strong></span><span class='en'><strong>Gate 4: 120th U.S. Congress (AECA 36b) Approval</strong></span></td><td class='num'>%45.00</td><td class='num'><strong>%45.49</strong></td><td class='num'>[%25.16, %66.58]</td><td class='num'>1.0007</td><td class='num'>3154</td></tr>
+</tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <h3 style="font-size:0.95rem;margin-top:0;"><span class="tr">Stratejik Sonuçlar &amp; Yasal Kilitler</span><span class="en">Strategic Outcomes &amp; Statutory Locks</span></h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Sonuç</th><th class="num">Sonsal Ort.</th><th class="num">%95 HDI</th><th>Mekanizma</th></tr></thead>
+              <tbody>
+      <tr><td><strong><span class="tr">&lt;90 Gün F-35 Teslimatı (15 Mart 2027 Öncesi)</span><span class="en">&lt;90 Days F-35 Delivery (Pre-Mar 15, 2027)</span></strong></td><td class="num">%0,00</td><td class="num">[%0,00, %0,00]</td><td><span class="badge b-risk">NDAA m.1245 Deterministik Kilit</span></td></tr>
+      <tr><td><strong><span class="tr">Fiziki S-400 Çıkışı (2027 Sonu, Kapı 1 ∩ Kapı 2)</span><span class="en">Physical S-400 Exit (By End-2027, Gate 1 ∩ Gate 2)</span></strong></td><td class="num"><strong>%43.41</strong></td><td class="num">[%27.48, %62.59]</td><td><span class="badge b-warn">4B Copula + EUC / 3. Ülke</span></td></tr>
+      <tr><td><strong><span class="tr">Koşulsuz F-35A Teslimatı (2027 H2 – 2028)</span><span class="en">Unconditional F-35A Delivery (H2 2027 – 2028)</span></strong></td><td class="num"><strong>%19.33</strong></td><td class="num">[%8.72, %29.14]</td><td><span class="badge b-ver">4 Kapının Ortak Kesişimi</span></td></tr>
+      <tr><td><strong><span class="tr">S-400 Çıkıp F-35 Alamama Riski (Kongre Blokajı)</span><span class="en">S-400 Exits Without F-35 (Congress Hold Risk)</span></strong></td><td class="num"><strong>%24.08</strong></td><td class="num">[%11.05, %38.39]</td><td><span class="badge b-risk">Asimetrik Stratejik Makas</span></td></tr>
+      <tr><td><strong><span class="tr">Statüko / S-400 Türkiye'de Kalır</span><span class="en">Status Quo / S-400 Remains in Türkiye</span></strong></td><td class="num"><strong>%56.59</strong></td><td class="num">[%37.41, %72.52]</td><td><span class="badge b-warn">Baz Kilitlenme (Toplam = %100)</span></td></tr>
+    </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:20px;">
+        <div>
+          <h3 style="font-size:0.95rem;margin-top:0;"><span class="tr">H1–H4 Senaryo Olasılıkları (Simpleks vs. Copula, Toplam = %100)</span><span class="en">H1–H4 Scenario Posterior Distribution (Simplex vs. Copula, Sum = 100%)</span></h3>
+          <div class="chart-wrap"><canvas id="scenChart"></canvas></div>
+        </div>
+        <div>
+          <h3 style="font-size:0.95rem;margin-top:0;"><span class="tr">Üçüncü Ülke Adayları Koşullu Payı (Toplam = %100,00)</span><span class="en">3rd-Country Buyer Conditional Shares (Sum = 100.00%)</span></h3>
+          <div class="chart-wrap"><canvas id="candChart"></canvas></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row-between">
+        <div>
+          <h2 style="margin:0;font-size:1.15rem;"><span class="tr">Canlı 4-Kapı Senaryo &amp; Stres Testi Simülatörü (Gaussian Copula Yaklaşımı)</span><span class="en">Live 4-Gate Stress-Test Simulator</span></h2>
+          <p style="margin:4px 0 0;font-size:13px;color:var(--muted);"><span class="tr">Dört kurumsal kapının olasılıklarını kaydırarak veya A/B/C stres senaryolarını seçerek ortak S-400 çıkış ve F-35A teslimat eğrisini test edin.</span><span class="en">Adjust the 4 institutional gates or click Scenarios A/B/C to test joint S-400 exit and F-35A delivery probabilities.</span></p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          <button class="btn active preset-btn" data-g="66,59,82,45">Baz (66/59/82/45)</button>
+          <button class="btn preset-btn" data-g="86,84,92,64">Senaryo A (Uzlaşı)</button>
+          <button class="btn preset-btn" data-g="78,75,86,16">Senaryo B (Kongre Blokajı)</button>
+          <button class="btn preset-btn" data-g="18,28,45,35">Senaryo C (114-FZ Vetosu)</button>
+        </div>
+      </div>
+      <div class="grid-4" style="margin-top:14px;">
+        <div class="kpi"><label style="font-size:12px;font-weight:700;">Kapı 1 (114-FZ EUC): <span id="v1">66</span>%</label><input type="range" id="s1" min="5" max="98" value="66" style="width:100%;" /></div>
+        <div class="kpi"><label style="font-size:12px;font-weight:700;">Kapı 2 (3. Ülke/CAATSA): <span id="v2">59</span>%</label><input type="range" id="s2" min="5" max="98" value="59" style="width:100%;" /></div>
+        <div class="kpi"><label style="font-size:12px;font-weight:700;">Kapı 3 (NDAA Tasdiki): <span id="v3">82</span>%</label><input type="range" id="s3" min="5" max="98" value="82" style="width:100%;" /></div>
+        <div class="kpi"><label style="font-size:12px;font-weight:700;">Kapı 4 (120. Kongre): <span id="v4">45</span>%</label><input type="range" id="s4" min="5" max="98" value="45" style="width:100%;" /></div>
+      </div>
+      <div class="grid-4" id="liveSimOuts"></div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0;font-size:1.15rem;"><span class="tr">Üçüncü Ülke Adayları Eleme Matrisi (%100,00 Tutarlılık Denetimli)</span><span class="en">3rd-Country Buyer Elimination Matrix (100.00% Verified Sums)</span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Aday Seçenek</th><th class="num">Koşullu Pay (G1∩G2)</th><th class="num">Koşulsuz Ağırlık</th><th>Teknik, Yasal ve OSINT Durumu</th></tr></thead>
+          <tbody><tr><td><strong><span class='tr'>Endonezya (Cakarta)</span><span class='en'>Indonesia (Jakarta)</span></strong></td><td class='num'>%38.00</td><td class='num'>%16.50</td><td>Bloomberg/MEE sizdirildi; 15 Ara Sirait resmen yalanladi</td></tr>
+<tr><td><strong><span class='tr'>Hindistan (Yeni Delhi)</span><span class='en'>India (New Delhi)</span></strong></td><td class='num'>%28.00</td><td class='num'>%12.15</td><td>Mevcut S-400 kullanicisi (en yuksek EUC uyumu); siyasi surtunme</td></tr>
+<tr><td><strong><span class='tr'>Rusya'ya Iade (Buyback)</span><span class='en'>Russia Buyback</span></strong></td><td class='num'>%11.00</td><td class='num'>%4.78</td><td>NDAA karsilar; 120. Kongre'de agir siyasi direnc</td></tr>
+<tr><td><strong><span class='tr'>Pakistan (Islamabad)</span><span class='en'>Pakistan (Islamabad)</span></strong></td><td class='num'>%10.00</td><td class='num'>%4.34</td><td>Yuksek ikincil CAATSA & IMF finansman riski</td></tr>
+<tr><td><strong><span class='tr'>Katar (Doha)</span><span class='en'>Qatar (Doha)</span></strong></td><td class='num'>%6.00</td><td class='num'>%2.60</td><td>Al Udeid CENTCOM yakinligi nedeniyle Pentagon/Kremlin engeli</td></tr>
+<tr><td><strong><span class='tr'>Azerbaycan (Baku)</span><span class='en'>Azerbaijan (Baku)</span></strong></td><td class='num'>%5.00</td><td class='num'>%2.17</td><td>TSK personeli entegrasyonu NDAA m.1245'i ihlal eder</td></tr>
+<tr><td><strong><span class='tr'>ABD Kontrolu / Incirlik</span><span class='en'>US Custody / Incirlik</span></strong></td><td class='num'>%2.00</td><td class='num'>%0.87</td><td>Hem NDAA cikis sartina hem 114-FZ'ye aykiri</td></tr>
+</tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODULE 4: 30-DAY SIGNPOSTS, SOURCES & INTELLIGENCE GAPS -->
+  <section class="panel" id="tab-m4">
+    <div class="card">
+      <h2 style="margin-top:0;font-size:1.15rem;"><span class="tr">Bölüm 5: Önümüzdeki 30 Gün İçin 5 Somut Erken Uyarı Göstergesi (15 Aralık 2026 – 14 Ocak 2027)</span><span class="en">Section 5: 5 Measurable Early Warning Signposts (Next 30 Days)</span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Kod</th><th>İzlenecek Ölçülebilir Gösterge</th><th>Doğrulanabilir Tetikleyici Kanıt</th><th>Sonsal Güncelleme Etkisi</th></tr></thead>
+          <tbody><tr><td><code>SP-01</code></td><td><strong>Federal Register & DSCA (dsca.mil) FMS Bildirimleri</strong></td><td>3 Oca 2027 oncesi/sonrasi Rubio-Hegseth ortak NDAA m.1245 tasdiki ve alici ulke CAATSA muafiyet ilani</td><td><span class='badge b-ver'>+24 puan F-35 sonsali</span></td></tr>
+<tr><td><code>SP-02</code></td><td><strong>Rusya 114-FZ EUC / Tolchenov-Lavrov-Rosoboronexport Hattı</strong></td><td>Ucuncu ulkeye yeniden ihracat EUC feragatinin veya resmi ihlal notasi / yedek parca kesinti uyarisinin gelmesi</td><td><span class='badge b-ver'>+15 / -35 puan Kapi-1</span></td></tr>
+<tr><td><code>SP-03</code></td><td><strong>120. ABD Kongresi Komite Takvimi (3 Oca 2027+ SFRC & HFAC Bsk. Gregory Meeks)</strong></td><td>Demokrat komite baskanlarinin resmi aski (hold) koymasi veya QME/Dogu Akdeniz ek tasarisi sunmasi</td><td><span class='badge b-ver'>-20 puan Kapi-4</span></td></tr>
+<tr><td><code>SP-04</code></td><td><strong>Murted IMINT Uydu, An-124 Lojistigi & Edwards AFB 6-Ucak (AT-01..AT-06) ODIN</strong></td><td>Murted'de batarya sokumu + Edwards AFB'de depolu 6 F-35A icin ODIN ve bakim ekibi gorevlendirmesi</td><td><span class='badge b-ver'>+30 puan Cikis / H5</span></td></tr>
+<tr><td><code>SP-05</code></td><td><strong>Turkiye 5Y USD CDS & Anonim BIST Bankacilik/Teknoloji (XBANK / XUTEK) Akimi</strong></td><td>5Y CDS'te 40+ bp kalici daralma, net yabanci girisi ve XBANK ile XUTEK'te es zamanli hacim anomalisi</td><td><span class='badge b-ver'>Piyasa-Kurum makasi kapanir</span></td></tr>
+</tbody>
+        </table>
+      </div>
+      <div class="note-box">
+        <strong><span class="tr">Açık İstihbarat Doğrulama Boşlukları [DOĞRULANAMADI]:</span><span class="en">Open Intelligence Verification Gaps [UNVERIFIED]:</span></strong>
+        <ul style="margin:6px 0 0 18px;padding:0;">
+          <li><strong>Boşluk #1:</strong> 14 Aralık 2026 G20 Miami görüşmesine ait imzalanmış ikili/üçlü S-400 devir sözleşmesi veya ortak yazılı mutabakat zaptı açık kaynakta yoktur.</li>
+          <li><strong>Boşluk #2:</strong> Kremlin, FSMTC veya Rosoboronexport tarafından 114-FZ kapsamında S-400 üçüncü ülke devrine yazılı EUC izni verildiğine dair resmi kayıt yayımlanmamıştır.</li>
+          <li><strong>Boşluk #3:</strong> Endonezya MSB (15 Ara) ve Irak (12 Ara) yalanlamalarının ardından halihazırda resmi kabine kararıyla doğrulanmış aktif bir alıcı devlet bulunmamaktadır.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0;font-size:1.15rem;"><span class="tr">Birincil Resmî, Hukuki ve Piyasa Kaynak Hiyerarşisi</span><span class="en">Primary Official, Statutory &amp; Market Source Hierarchy</span></h2>
+      <ul style="font-size:13px;line-height:1.75;padding-left:20px;">
+        <li><strong>T.C. Cumhurbaşkanlığı İletişim Başkanlığı / AA (14–15 Ara 2026):</strong> <a href="https://www.iletisim.gov.tr/turkce/haberler/detay/cumhurbaskani-erdoganin-abd-baskani-trump-ile-gorusmesine-iliskin-aciklama-15-12-26" target="_blank" rel="noopener">İletişim Başkanlığı Resmî Açıklaması</a> · <a href="https://aa.com.tr/tr/gundem/iletisim-baskanligi-cumhurbaskani-erdogan-ile-abd-baskani-trumpin-gorusmesine-iliskin-detaylari-acikladi/4159191" target="_blank" rel="noopener">AA Zirve Detayları</a></li>
+        <li><strong>F-16 Blok 70 &amp; Lockheed Üretim Kapasitesi:</strong> <a href="https://www.aa.com.tr/tr/politika/milli-savunma-bakani-guler-40-tane-f-16-blok-70-viper-ucagi-alacagiz/3405585" target="_blank" rel="noopener">MSB Yaşar Güler: 40 Yeni F-16 Blok 70 (79 Kit İptali)</a> · <a href="https://www.tradingview.com/news/tradingview:e8dd9de10d96a:0-lockheed-martin-lmt-unveils-10-year-f-35-framework-at-156-jets-year-pending-authority/" target="_blank" rel="noopener">Lockheed Martin 156 Uçak/Yıl Çerçevesi</a></li>
+        <li><strong>AP News / White House Pool &amp; Endonezya:</strong> <a href="https://apnews.com/article/trump-turkey-erdogan-f35-sale-russia-ef36745fe53498fc8074f89cb4e6bbb6" target="_blank" rel="noopener">Trump F-35 &amp; S-400 G20 Statements</a> · <a href="https://en.haberler.com/president-erdogan-s-first-contact-in-miami-is-with-2357456/" target="_blank" rel="noopener">Erdoğan–Subianto Miami İlk İkili Teması</a></li>
+        <li><strong>ABD Kongresi Mevzuatı &amp; 120. Kongre Seçimleri:</strong> FY2020 NDAA Section 1245 (P.L. 116-92) · CAATSA Section 231 (22 U.S.C. § 9525) · AECA Section 36(b) · <a href="https://ballotpedia.org/Election_results,_2026:_U.S._Congress" target="_blank" rel="noopener">Ballotpedia — 2026 U.S. Congress (56–44 / 260–175)</a></li>
+        <li><strong>Rusya Federasyonu 114-FZ &amp; EUC Uyarıları:</strong> <a href="https://jakartaglobe.id/news/russia-responds-to-reports-of-indonesia-buying-turkeys-s400s" target="_blank" rel="noopener">Büyükelçi Sergey Tolchenov Cakarta EUC Açıklaması</a> · <a href="https://mid.ru/en/foreign_policy/news/2150058/" target="_blank" rel="noopener">Rusya Dışişleri Bakanlığı (MID.ru)</a> · <a href="http://roe.ru/en/media/posts/kategoriya-1/rosoboronexport-delivers-the-first-batch-of-the-s-400-package-to-turkey-1/" target="_blank" rel="noopener">Rosoboronexport S-400 Kaydı</a></li>
+        <li><strong>Piyasa &amp; Makro Veriler (14–15 Ara 2026):</strong> <a href="http://www.borsaistanbul.com/en/index/xu100" target="_blank" rel="noopener">Borsa İstanbul XU100</a> · <a href="https://www.bloomberght.com/piyasa-ozeti-14-aralik-2026-borsa-doviz-altin-ve-kripto-piyasalarindaki-son-durum-pkh-3797643" target="_blank" rel="noopener">Bloomberg HT 14 Ara Piyasa Özeti</a> · <a href="https://arastirma.isyatirim.com.tr/wp-content/uploads/2026/12/bulten_2026-12-15_TR_070900.pdf" target="_blank" rel="noopener">İş Yatırım 15 Aralık Bülteni</a></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<script>
+const MODEL_DATA = {"ach": {"evidence": [{"code": "E01", "w": 0.95, "c": 2.5, "tr": "Trump G20 Miami sozlu anlasma beyani (alici ulke gizli, yazili metin yok)", "en": "Trump G20 Miami verbal deal claim (buyer unnamed, no signed text)", "scores": {"H1": 1, "H2": 1, "H3": 1, "H4": 2}}, {"code": "E02", "w": 0.95, "c": 2.5, "tr": "T.C. Iletisim Baskanligi ozetinin S-400 devrini hic zikretmemesi", "en": "Turkish Presidency readout omits S-400 transfer or signed deal", "scores": {"H1": -1, "H2": 1, "H3": 2, "H4": 1}}, {"code": "E03", "w": 0.95, "c": 3.0, "tr": "Endonezya MSB (Tugg. Sirait, 15 Ara): 'S-400 tedarik karari/plani yok'", "en": "Indonesian MoD (Brig. Gen. Sirait, Dec 15): 'No S-400 procurement plan'", "scores": {"H1": -2, "H2": 0, "H3": 2, "H4": 0}}, {"code": "E04", "w": 0.9, "c": 2.0, "tr": "Irak Hukumeti yalanlamasi (12 Ara) ve BAE taslaginin sizinti sonrasi dusmesi", "en": "Iraq gov denial (Dec 12) & collapse of leaked UAE draft option", "scores": {"H1": -1, "H2": 0, "H3": 2, "H4": 0}}, {"code": "E05", "w": 1.0, "c": 3.0, "tr": "FY2020 NDAA Madde 1245: Ortak tasdik + zorunlu 90 gun yasal kilit", "en": "FY2020 NDAA Sec. 1245: Joint certification + mandatory 90-day lock", "scores": {"H1": -2, "H2": 1, "H3": 2, "H4": -1}}, {"code": "E06", "w": 1.0, "c": 3.0, "tr": "120. ABD Kongresi (3 Oca 2027): Senato 56-44 / Meclis 260-175 Demokrat cogunlugu", "en": "120th U.S. Congress (Jan 3, 2027): Democratic 56-44 Senate & 260-175 House", "scores": {"H1": -2, "H2": 2, "H3": 2, "H4": -1}}, {"code": "E07", "w": 1.0, "c": 3.0, "tr": "Rusya 114-FZ EUC vetosu (Büyükelçi Sergey Tolchenov & Bakan Lavrov EUC uyarıları; yazılı Kremlin feragati yok)", "en": "Russia 114-FZ EUC veto (Ambassador Sergey Tolchenov & FM Lavrov EUC warnings; zero written Kremlin waiver)", "scores": {"H1": -2, "H2": 1, "H3": 2, "H4": 0}}, {"code": "E08", "w": 0.85, "c": 2.0, "tr": "Guler-Hegseth Pentagon gorusmesi (30 Kas-1 Ara): Hegseth 'validation' vurgusu", "en": "Guler-Hegseth Pentagon talks (Nov 30-Dec 1): Hegseth stresses validation", "scores": {"H1": 1, "H2": 2, "H3": 0, "H4": 1}}, {"code": "E09", "w": 0.9, "c": 2.0, "tr": "19 gunluk takvim sikismasi (15 Ara 2026 - 3 Oca 2027 arasi imkansiz lojistik)", "en": "19-day calendar compression before 119th Congress adjourns Jan 3, 2027", "scores": {"H1": -2, "H2": 1, "H3": 2, "H4": 0}}, {"code": "E10", "w": 0.9, "c": 2.5, "tr": "Piyasa zaman ayristirmasi: BIST 100 (+%1,04..%1,14) gorusmeden 4 saat once kapandi", "en": "Market timestamp gap: BIST 100 (+1.04%..+1.14%) closed 4h prior to talks", "scores": {"H1": 0, "H2": 1, "H3": 2, "H4": 0}}, {"code": "E11", "w": 0.9, "c": 2.5, "tr": "15 Ara T+1 sonumlenme: XBANK -%0,48, XUTEK -%0,83 ve yapiskan 5Y USD CDS (-3 bp; ~242-292 bp serileri)", "en": "Dec 15 T+1 market fade: XBANK -0.48%, XUTEK -0.83%, sticky 5Y USD CDS (-3 bps; ~242-292 bps series)", "scores": {"H1": -1, "H2": 1, "H3": 2, "H4": 0}}, {"code": "E12", "w": 0.85, "c": 2.0, "tr": "Suriye gecisi, Dogu Akdeniz/Yunanistan F-35 dengesi ve NATO/F-16 paketi", "en": "Syria transition, East Med/Greece F-35 balance & NATO/F-16 track", "scores": {"H1": 0, "H2": 2, "H3": 0, "H4": 2}}, {"code": "E13", "w": 0.95, "c": 2.5, "tr": "Bakan Yasar Guler'in TUSAS kabiliyeti nedeniyle 79 F-16 kitinden vazgecip yalnizca 40 yeni F-16 Blok 70 ($1,4B depozito) yoluna gecmesi", "en": "Minister Guler dropping 79 F-16 modernization kits in favor of 40 new F-16 Block 70s ($1.4B deposit) due to TAI capability", "scores": {"H1": 0, "H2": -1, "H3": 1, "H4": 1}}, {"code": "E14", "w": 0.95, "c": 2.5, "tr": "Lockheed Martin F-35 uretim tavaninin yilda 156 ucakla sinirli olmasi, 274 ucaklik birikmis kuyruk ve Suudi 48 ucaklik LOA hareketi", "en": "Lockheed Martin 156/yr F-35 output cap, 274-jet backlog & Saudi 48-jet LOA movement", "scores": {"H1": -2, "H2": 1, "H3": 1, "H4": 1}}, {"code": "E15", "w": 0.9, "c": 2.5, "tr": "Erdogan'in Miami ilk ikilisinin Endonezya CB Subianto ile olmasi, SSB Gorgun Cakarta temasi ve Bedir Pakti / ACJ340 arka kanal offset izleri", "en": "Erdogan-Subianto Miami first bilateral, SSB Gorgun Jakarta visit & Bedir Pact / ACJ340 back-channel offset traces", "scores": {"H1": -1, "H2": 0, "H3": 1, "H4": 2}}], "falsification_penalties": {"H1": 40.73, "H2": 2.38, "H3": 0.0, "H4": 6.0}, "net_consistency": {"H1": -36.65, "H2": 29.85, "H3": 54.02, "H4": 15.47}, "least_falsified_order": ["H3", "H2", "H4", "H1"]}, "outcomes": {"under_90d_f35": {"mean_pct": 0.0, "sd_pct": 0.0, "hdi95_pct": [0.0, 0.0], "note": "FY2020 NDAA m.1245(b) deterministik 90 gun yasal kilidi"}, "physical_s400_exit": {"mean_pct": 43.41, "sd_pct": 8.99, "hdi95_pct": [27.48, 62.59]}, "status_quo_s400_remains": {"mean_pct": 56.59, "sd_pct": 8.99, "hdi95_pct": [37.41, 72.52]}, "f35_delivery_2027_2028": {"mean_pct": 19.33, "sd_pct": 5.27, "hdi95_pct": [8.72, 29.14]}, "congress_blockade_gap": {"mean_pct": 24.08, "sd_pct": 7.22, "hdi95_pct": [11.05, 38.39]}}, "scenarios": {"H1": {"mean_pct": 11.98, "hdi95_pct": [5.41, 18.06]}, "H2": {"mean_pct": 25.43, "hdi95_pct": [19.03, 33.47]}, "H3": {"mean_pct": 55.24, "hdi95_pct": [43.86, 66.32]}, "H4": {"mean_pct": 7.35, "hdi95_pct": [3.32, 11.07]}}, "simplex": {"H1": {"prior_pct": 10.0, "naive_market_pct": 14.23, "mean_pct": 5.42, "sd_pct": 3.46, "median_pct": 4.85, "ci95_pct": [0.72, 13.72]}, "H2": {"prior_pct": 25.0, "naive_market_pct": 28.25, "mean_pct": 19.87, "sd_pct": 7.66, "median_pct": 18.96, "ci95_pct": [7.25, 37.38]}, "H3": {"prior_pct": 40.0, "naive_market_pct": 29.6, "mean_pct": 47.46, "sd_pct": 9.95, "median_pct": 47.23, "ci95_pct": [28.72, 67.41]}, "H4": {"prior_pct": 25.0, "naive_market_pct": 27.93, "mean_pct": 27.25, "sd_pct": 9.33, "median_pct": 26.88, "ci95_pct": [11.34, 46.64]}}, "simplexMeta": {"seed": 20261215, "accPct": 28.51, "corrH3H4": -0.646, "corrMatrix": [[1.0, -0.086, -0.056, -0.24], [-0.086, 1.0, -0.486, -0.271], [-0.056, -0.486, 1.0, -0.646], [-0.24, -0.271, -0.646, 1.0]]}, "candidates": [{"name_tr": "Endonezya (Cakarta)", "name_en": "Indonesia (Jakarta)", "cond_share_pct": 38.0, "uncond_pct": 16.5, "note": "Bloomberg/MEE sizdirildi; 15 Ara Sirait resmen yalanladi"}, {"name_tr": "Hindistan (Yeni Delhi)", "name_en": "India (New Delhi)", "cond_share_pct": 28.0, "uncond_pct": 12.15, "note": "Mevcut S-400 kullanicisi (en yuksek EUC uyumu); siyasi surtunme"}, {"name_tr": "Rusya'ya Iade (Buyback)", "name_en": "Russia Buyback", "cond_share_pct": 11.0, "uncond_pct": 4.78, "note": "NDAA karsilar; 120. Kongre'de agir siyasi direnc"}, {"name_tr": "Pakistan (Islamabad)", "name_en": "Pakistan (Islamabad)", "cond_share_pct": 10.0, "uncond_pct": 4.34, "note": "Yuksek ikincil CAATSA & IMF finansman riski"}, {"name_tr": "Katar (Doha)", "name_en": "Qatar (Doha)", "cond_share_pct": 6.0, "uncond_pct": 2.6, "note": "Al Udeid CENTCOM yakinligi nedeniyle Pentagon/Kremlin engeli"}, {"name_tr": "Azerbaycan (Baku)", "name_en": "Azerbaijan (Baku)", "cond_share_pct": 5.0, "uncond_pct": 2.17, "note": "TSK personeli entegrasyonu NDAA m.1245'i ihlal eder"}, {"name_tr": "ABD Kontrolu / Incirlik", "name_en": "US Custody / Incirlik", "cond_share_pct": 2.0, "uncond_pct": 0.87, "note": "Hem NDAA cikis sartina hem 114-FZ'ye aykiri"}], "stress": {"Senaryo_A_Uclu_Uzlasi": {"gates": [86.0, 84.0, 92.0, 64.0], "physical_exit_pct": 74.74, "f35_delivery_pct": 47.21}, "Senaryo_B_Kongre_Blokaji": {"gates": [78.0, 75.0, 86.0, 16.0], "physical_exit_pct": 62.48, "f35_delivery_pct": 10.62}, "Senaryo_C_Rusya_EUC_Vetosu": {"gates": [18.0, 28.000000000000004, 45.0, 35.0], "physical_exit_pct": 8.77, "f35_delivery_pct": 2.71}}, "corr": [[1.0, 0.38, 0.15, 0.1], [0.38, 1.0, 0.3, 0.15], [0.15, 0.3, 1.0, 0.22], [0.1, 0.15, 0.22, 1.0]]};
+let activeEv = new Set(MODEL_DATA.ach.evidence.map(e => e.code));
+let heuerChartObj = null, scenChartObj = null, candChartObj = null;
+
+function toggleTheme() {
+  const isDark = document.documentElement.classList.toggle('dark');
+  localStorage.setItem('t2_s400_dark', isDark ? '1' : '0');
+  document.getElementById('themeBtn').textContent = isDark ? '☀️ Aydınlık Mod' : '🌙 Karanlık Mod';
+}
+function toggleLang() {
+  const isEn = document.documentElement.classList.toggle('lang-en');
+  document.getElementById('langBtn').textContent = isEn ? '🌐 TR' : '🌐 EN-US';
+}
+
+document.querySelectorAll('#navTabs button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = btn.dataset.tab;
+    document.querySelectorAll('#navTabs button').forEach(b => b.classList.toggle('active', b === btn));
+    document.querySelectorAll('section.panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + target));
+    setTimeout(() => {
+      if (target === 'm2') renderAch();
+      if (target === 'm3') { renderModelCharts(); updateLiveSim(); }
+    }, 30);
+  });
+});
+
+function scoreTxt(v) {
+  if (v === 2) return '++';
+  if (v === 1) return '+';
+  if (v === 0) return '0';
+  if (v === -1) return '-';
+  return '--';
+}
+
+function renderAch() {
+  const hyps = ['H1', 'H2', 'H3', 'H4'];
+  const labels = { H1: 'H1: Tam Çözüm (F-35)', H2: 'H2: F-16 Ara Formül', H3: 'H3: Yapısal Kilit', H4: 'H4: Jeopolitik Takas' };
+  const pen = { H1: 0, H2: 0, H3: 0, H4: 0 };
+  const net = { H1: 0, H2: 0, H3: 0, H4: 0 };
+
+  document.getElementById('achTbody').innerHTML = MODEL_DATA.ach.evidence.map(ev => {
+    const on = activeEv.has(ev.code);
+    const wc = ev.w * ev.c;
+    if (on) {
+      hyps.forEach(h => {
+        const s = ev.scores[h];
+        net[h] += wc * s;
+        if (s < 0) pen[h] += wc * Math.abs(s);
+      });
+    }
+    return `<tr style="opacity:${on ? 1 : 0.45};">
+      <td><input type="checkbox" ${on ? 'checked' : ''} onchange="toggleEv('${ev.code}')" /></td>
+      <td><code>${ev.code}</code></td>
+      <td class="num">${wc.toFixed(2)}</td>
+      <td><span class="tr">${ev.tr}</span><span class="en">${ev.en}</span></td>
+      <td class="num">${scoreTxt(ev.scores.H1)}</td>
+      <td class="num">${scoreTxt(ev.scores.H2)}</td>
+      <td class="num">${scoreTxt(ev.scores.H3)}</td>
+      <td class="num">${scoreTxt(ev.scores.H4)}</td>
+    </tr>`;
+  }).join('');
+
+  document.getElementById('achSummaryCards').innerHTML = hyps.map(h => `
+    <div class="kpi" style="padding:10px 14px;">
+      <div class="row-between">
+        <strong>${labels[h]}</strong>
+        <span class="badge ${pen[h] === 0 ? 'b-ver' : (pen[h] < 10 ? 'b-warn' : 'b-risk')}">Ceza: ${pen[h].toFixed(2)} · Net: ${net[h] >= 0 ? '+' : ''}${net[h].toFixed(2)}</span>
+      </div>
+    </div>
+  `).join('');
+
+  if (heuerChartObj) heuerChartObj.destroy();
+  heuerChartObj = new Chart(document.getElementById('heuerChart'), {
+    type: 'bar',
+    data: {
+      labels: ['H1 (Tam F-35)', 'H2 (F-16 Ara)', 'H3 (Kilitlenme)', 'H4 (Geniş Takas)'],
+      datasets: [{ label: 'Yanlışlama Ceza Skoru (Düşük = Daha Dirençli)', data: hyps.map(h => +pen[h].toFixed(2)), backgroundColor: ['#9F1239', '#0F766E', '#1E3A8A', '#B45309'] }]
+    },
+    options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+  });
+}
+
+function toggleEv(code) {
+  if (activeEv.has(code)) activeEv.delete(code); else activeEv.add(code);
+  renderAch();
+}
+function resetAch() {
+  activeEv = new Set(MODEL_DATA.ach.evidence.map(e => e.code));
+  renderAch();
+}
+
+function renderModelCharts() {
+  if (scenChartObj) scenChartObj.destroy();
+  scenChartObj = new Chart(document.getElementById('scenChart'), {
+    type: 'bar',
+    data: {
+      labels: ['H1: Tam Çözüm', 'H2: F-16 Ara Formül', 'H3: Yapısal Kilit', 'H4: Jeopolitik Takas'],
+      datasets: [
+        {
+          label: 'Simpleks AM (%)',
+          data: [MODEL_DATA.simplex.H1.mean_pct, MODEL_DATA.simplex.H2.mean_pct, MODEL_DATA.simplex.H3.mean_pct, MODEL_DATA.simplex.H4.mean_pct],
+          backgroundColor: '#1E3A8A'
+        },
+        {
+          label: '4-Kapı Copula (%)',
+          data: [MODEL_DATA.scenarios.H1.mean_pct, MODEL_DATA.scenarios.H2.mean_pct, MODEL_DATA.scenarios.H3.mean_pct, MODEL_DATA.scenarios.H4.mean_pct],
+          backgroundColor: '#0F766E'
+        }
+      ]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'top' } }, scales: { y: { max: 70 } } }
+  });
+
+  if (candChartObj) candChartObj.destroy();
+  candChartObj = new Chart(document.getElementById('candChart'), {
+    type: 'doughnut',
+    data: {
+      labels: MODEL_DATA.candidates.map(c => c.name_tr + ' (%' + c.cond_share_pct + ')'),
+      datasets: [{
+        data: MODEL_DATA.candidates.map(c => c.cond_share_pct),
+        backgroundColor: ['#1E3A8A', '#0F766E', '#B45309', '#64748B', '#0284C7', '#7C3AED', '#9F1239']
+      }]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'right', labels: { boxWidth: 11, font: { size: 11 } } } } }
+  });
+}
+
+function updateLiveSim() {
+  const t1 = Number(document.getElementById('s1').value) / 100;
+  const t2 = Number(document.getElementById('s2').value) / 100;
+  const t3 = Number(document.getElementById('s3').value) / 100;
+  const t4 = Number(document.getElementById('s4').value) / 100;
+  document.getElementById('v1').textContent = Math.round(t1 * 100);
+  document.getElementById('v2').textContent = Math.round(t2 * 100);
+  document.getElementById('v3').textContent = Math.round(t3 * 100);
+  document.getElementById('v4').textContent = Math.round(t4 * 100);
+
+  // Positive Copula coupling approximation calibrated to exact 4D Copula baseline (kappa_exit ~ 1.11, kappa_f35 ~ 1.33)
+  const pExit = Math.min(99, t1 * t2 * 1.11 * 100);
+  const pF35 = Math.min(pExit, t1 * t2 * t3 * t4 * 1.33 * 100);
+  const pGap = Math.max(0, pExit - pF35);
+
+  document.getElementById('liveSimOuts').innerHTML = `
+    <div class="kpi"><div class="kpi-label">&lt;90 Gün F-35</div><div class="kpi-val" style="color:var(--rose);">%0,00</div><div class="kpi-sub">NDAA m.1245 Kilidi</div></div>
+    <div class="kpi"><div class="kpi-label">Fiziki S-400 Çıkışı</div><div class="kpi-val">%${pExit.toFixed(2)}</div><div class="kpi-sub">Statüko: %${(100 - pExit).toFixed(2)}</div></div>
+    <div class="kpi"><div class="kpi-label">F-35A Teslimatı (2027H2+)</div><div class="kpi-val" style="color:var(--teal);">%${pF35.toFixed(2)}</div><div class="kpi-sub">4 Kapı Ortak Kesişim</div></div>
+    <div class="kpi"><div class="kpi-label">Çıkış Olup F-35 Alamama</div><div class="kpi-val" style="color:var(--amber);">%${pGap.toFixed(2)}</div><div class="kpi-sub">120. Kongre Risk Makası</div></div>
+  `;
+}
+
+['s1', 's2', 's3', 's4'].forEach(id => document.getElementById(id).addEventListener('input', updateLiveSim));
+document.querySelectorAll('.preset-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.preset-btn').forEach(b => b.classList.toggle('active', b === btn));
+    const [a, b, c, d] = btn.dataset.g.split(',');
+    document.getElementById('s1').value = a;
+    document.getElementById('s2').value = b;
+    document.getElementById('s3').value = c;
+    document.getElementById('s4').value = d;
+    updateLiveSim();
+  });
+});
+
+const ERA_DETAILS = {
+  e1: "<strong>1999–2007 · JSF Programına Katılım:</strong> Türkiye 1999'da konsept fazına girdi, 2002'de SDD aşamasında 3. Seviye kurucu ortak oldu ve 2007 üretim mutabakatıyla 100 F-35A hedefi koydu. TUSAŞ ve 10 Türk firması orta gövde dahil 900+ kritik parça üreterek programa ~$1,4 milyar katkı sağladı.",
+  e2: "<strong>2009–2016 · T-LORAMIDS &amp; Patriot Çıkmazı:</strong> Uzun menzilli hava savunma ihalesinde ortak üretim ve teknoloji transferi şartı sağlanamadı; 2013'te öne çıkan Çin FD-2000 seçimi NATO uyumluluğu baskısıyla 2015'te iptal edildi. Patriot müzakereleri de fiyat ve teknoloji paylaşımında kilitlendi.",
+  e3: "<strong>2017–Temmuz 2019 · S-400 &amp; Mürted İnişi:</strong> 2017'de ~$2,5 milyarlık 4 bataryalı Rus S-400 Triumf sözleşmesi imzalandı (Rusya 114-FZ EUC kilidiyle). 12 Temmuz 2019'da ilk Rus nakliye uçakları Ankara Mürted Hava Meydanı'na indi.",
+  e4: "<strong>Temmuz 2019–Aralık 2020 · F-35 İhracı, NDAA 1245 &amp; CAATSA:</strong> 17 Temmuz 2019'da Türkiye programdan çıkarıldı, 6 Türk F-35A'sı (AT-01..AT-06) ABD üslerinde hangara alındı. Aralık 2019 FY2020 NDAA m.1245 fon yasağı ve 90 gün kilit getirdi; 14 Aralık 2020'de SSB'ye CAATSA m.231 yaptırımları uygulandı.",
+  e5: "<strong>2021–2024 · F-16 Rotası, 79 Kit İptali &amp; Üretim Tavanı:</strong> 40 yeni F-16 Blok 70 için $1,4B depozito ödendi; MSB Yaşar Güler TUSAŞ yerli kabiliyeti nedeniyle 79 modernizasyon kitinden vazgeçildiğini açıkladı. Bu arada Lockheed Martin F-35 hattı yılda 156 uçakla sınırlı (274 kuyruk + Suudi 48 LOA).",
+  e6: "<strong>14–15 Aralık 2026 · G20 Miami &amp; Cakarta Yalanlaması:</strong> Trump Doral'da F-35/S-400 sözlü anlaşmasından söz etti; Ankara yalnızca müspet diyalog açıkladı. Erdoğan–Subianto ikilisine ve Bedir Paktı / ACJ340 temaslarına rağmen Endonezya MSB Sözcüsü Tuğg. Sirait 15 Aralık'ta Reuters'a resmi yalanlama yayımladı."
+};
+function showEra(key, btn) {
+  document.querySelectorAll('.era-btn').forEach(b => b.classList.toggle('active', b === btn));
+  const box = document.getElementById('eraDetailPanel');
+  if (box && ERA_DETAILS[key]) box.innerHTML = ERA_DETAILS[key];
+}
+
+const GATE_DETAILS = {
+  g20: "<strong>G20 Miami Görüşmesi (14 Aralık 2026, Doral):</strong> Trump basın havuzuna F-35/S-400 konusunda anlaşıldığını söyledi ancak alıcı ülkeyi açıklamadı; T.C. İletişim Başkanlığı özeti S-400 devrinden hiç söz etmedi. İmzalı mutabakat veya DSCA bildirimi yok. Ayrıca BIST 100 görüşmeden ~4 saat önce (TSİ 18:10) kapanmıştı; T+1 (15 Ara) seansında XBANK -%0,48, XUTEK -%0,83 geriledi.",
+  g1: "<strong>Kapı 1 — Rusya 114-FZ EUC Vetosu (%66.13 | %95 HDI [%44.57, %86.26]):</strong> 19 Temmuz 1998 tarihli 114-FZ Federal Yasası uyarınca üçüncü ülkeye devir için Moskova/Rosoboronexport yazılı izni şarttır; Rusya Cakarta Büyükelçisi Sergey Tolchenov ve Bakan Lavrov EUC kısıtlarını açıkça hatırlatmıştır.",
+  g2: "<strong>Kapı 2 — 3. Ülke Sözleşmesi &amp; İkincil CAATSA (%59.09 | %95 HDI [%37.43, %79.71]):</strong> Erdoğan–Subianto Miami ikilisi ve Haluk Görgün Cakarta / Bedir Paktı / ACJ340 temaslarına karşın Endonezya MSB Sözcüsü Tuğg. Sirait 15 Aralık'ta Reuters'a resmi yalanlama yayımladı.",
+  g3: "<strong>Kapı 3 — DoD + Dışişleri NDAA m.1245 Tasdiki (%81.78 | %95 HDI [%65.43, %96.25]):</strong> FY2020 NDAA m.1245(b) gereği Türkiye'de S-400 sistemi, ekipmanı veya Rus personeli kalmadığına dair ortak yazılı tasdikten sonra <strong>zorunlu 90 takvim günü bekleme</strong> başlar (<15 Mart 2027 = %0,00).",
+  g4: "<strong>Kapı 4 — 120. ABD Kongresi AECA m.36(b) Denetimi (%45.49 | %95 HDI [%25.16, %66.58]):</strong> 3 Ocak 2027'de Senato 56–44, Temsilciler Meclisi 260–175 Demokrat çoğunlukla açılıyor. SFRC ve HFAC komite başkanlarının Doğu Akdeniz / İsrail QME gerekçesiyle gayriresmî askı (hold) koyma gücü en kritik darboğazdır.",
+  exit: "<strong>Fiziki S-400 Çıkışı (%43.41 vs. Statüko %56.59):</strong> Kapı 1 ve Kapı 2'nin 4B Copula kesişimidir. Koşullu çıkış dağılımında Endonezya %38, Hindistan %28, Rusya'ya iade %11 ağırlık taşıyor (Toplam = %100,00).",
+  f35: "<strong>Koşulsuz F-35A (%19.33) &amp; Blokaj Makası (%24.08):</strong> S-400 Türkiye'den çıksa bile 120. Kongre vetosuyla F-35 teslimatının F-16 Blok 70 ile sınırlı kalma makası %24,08 olarak hesaplandı."
+};
+function showGateDetail(key) {
+  const box = document.getElementById('gateDetailPanel');
+  if (box && GATE_DETAILS[key]) {
+    box.innerHTML = GATE_DETAILS[key];
+    box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+}
+
+document.querySelectorAll('.term-tip').forEach(el => {
+  el.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const wasOpen = el.classList.contains('open');
+    document.querySelectorAll('.term-tip.open').forEach(o => o.classList.remove('open'));
+    if (!wasOpen) el.classList.add('open');
+  });
+});
+document.addEventListener('click', () => {
+  document.querySelectorAll('.term-tip.open').forEach(o => o.classList.remove('open'));
+});
+
+(function init() {
+  if (localStorage.getItem('t2_s400_dark') === '1') {
+    document.documentElement.classList.add('dark');
+    document.getElementById('themeBtn').textContent = '☀️ Aydınlık Mod';
+  }
+  const u = encodeURIComponent(window.location.href);
+  const t = encodeURIComponent(document.title);
+  document.getElementById('sh-wa').href = 'https://wa.me/?text=' + t + '%20' + u;
+  document.getElementById('sh-li').href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + u;
+  document.getElementById('sh-x').href = 'https://twitter.com/intent/tweet?text=' + t + '&url=' + u;
+  document.getElementById('sh-fb').href = 'https://www.facebook.com/sharer/sharer.php?u=' + u;
+  renderAch();
+  renderModelCharts();
+  updateLiveSim();
+})();
+</script>
+</body>
+</html>

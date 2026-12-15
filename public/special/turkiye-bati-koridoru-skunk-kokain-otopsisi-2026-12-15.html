@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>11–14 Aralık 2026 Türkiye Hattı Operasyon Otopsisi: 4 Günde 1,03 Ton Skunk ve Batı Koridoru Kayması</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  :root {
+    --bg:#F8FAFC; --surface:#FFFFFF; --surface-alt:#F1F5F9; --text:#0F172A;
+    --muted:#475569; --border:#CBD5E1; --accent:#1E3A8A; --amber:#B45309; --rose:#9F1239; --teal:#0F766E;
+  }
+  html.dark {
+    --bg:#090E1A; --surface:#111827; --surface-alt:#1E293B; --text:#F1F5F9;
+    --muted:#94A3B8; --border:#334155; --accent:#60A5FA; --amber:#FBBF24; --rose:#FB7185; --teal:#2DD4BF;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:'Inter',system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.66; }
+  .top-ethic { background:#0F172A; color:#E2E8F0; font-size:12px; padding:10px 16px; border-bottom:1px solid #334155; }
+  .wrap { max-width:1180px; margin:0 auto; padding:0 16px; }
+  .row-between { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+  .pill { display:inline-flex; align-items:center; gap:5px; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:600; border:1px solid var(--border); background:var(--surface); color:var(--text); text-decoration:none; cursor:pointer; }
+  .hero { background:var(--surface); border-bottom:1px solid var(--border); padding:22px 0 18px; }
+  .badge { display:inline-block; padding:3px 9px; border-radius:999px; font-size:11px; font-weight:700; }
+  .b-ver { background:#DCFCE7; color:#166534; }
+  .b-warn { background:#FEF3C7; color:#92400E; }
+  .b-risk { background:#FFE4E6; color:#9F1239; }
+  html.dark .b-ver { background:#064E3B; color:#A7F3D0; }
+  html.dark .b-warn { background:#78350F; color:#FDE68A; }
+  html.dark .b-risk { background:#881337; color:#FECDD3; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:20px; margin-top:20px; box-shadow:0 2px 8px rgba(15,23,42,.04); }
+  .grid-4 { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-top:16px; }
+  .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(330px,1fr)); gap:18px; margin-top:16px; }
+  .kpi { background:var(--surface-alt); border:1px solid var(--border); border-radius:12px; padding:14px; }
+  .kpi-label { font-size:11px; font-weight:700; text-transform:uppercase; color:var(--muted); }
+  .kpi-val { font-size:24px; font-weight:800; margin:4px 0; color:var(--accent); font-variant-numeric:tabular-nums; }
+  .kpi-sub { font-size:12px; color:var(--muted); }
+  .chart-wrap { position:relative; height:290px; width:100%; }
+  .table-wrap { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { padding:9px 11px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top; }
+  th { background:var(--surface-alt); font-weight:700; }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .term-tip { border-bottom:1.5px dotted var(--accent); cursor:pointer; position:relative; font-weight:700; outline:none; }
+  .term-tip .tip-body { display:none; position:absolute; left:0; bottom:130%; width:275px; background:#0F172A; color:#F8FAFC; padding:9px 11px; border-radius:8px; font-size:11.5px; font-weight:400; line-height:1.45; z-index:50; border:1px solid #334155; box-shadow:0 10px 24px rgba(0,0,0,.45); }
+  .term-tip:hover .tip-body, .term-tip:focus .tip-body, .term-tip.open .tip-body { display:block; }
+  .svg-node { cursor:pointer; transition:filter .18s ease; }
+  .svg-node:hover { filter:brightness(1.22); }
+  .note-box { background:var(--surface-alt); border:1px solid var(--border); border-left:4px solid var(--accent); border-radius:10px; padding:13px; margin-top:14px; font-size:13px; }
+  @keyframes flowDash { to { stroke-dashoffset:-48; } }
+  .anim-flow { stroke-dasharray:8 6; animation:flowDash 1.4s linear infinite; }
+  .en { display:none; }
+  html.lang-en .tr { display:none; }
+  html.lang-en .en { display:inline; }
+</style>
+</head>
+<body>
+
+<div class="top-ethic">
+  <div class="wrap row-between">
+    <div>
+      <span class="tr">Bu sayfa bilimsel tarafsızlık ilkesiyle, İnsan Hakları Evrensel Beyannamesi'ni şiar edinmiş kâr amacı gütmeyen bağımsız açık kaynak araştırma sayfasıdır.</span>
+      <span class="en">Non-profit independent open-source strategic intelligence &amp; quantitative analysis page guided by scientific neutrality and the UDHR.</span>
+      <a href="/katki-ve-elestiri" style="color:#7DD3FC;margin-left:6px;font-weight:700;">
+        <span class="tr">Öneri ve hata bildirimi →</span>
+        <span class="en">Feedback &amp; corrections →</span>
+      </a>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+      <button class="pill" onclick="toggleLang()" id="langBtn">🌐 EN-US</button>
+      <button class="pill" onclick="toggleTheme()" id="themeBtn">🌙 Karanlık Mod</button>
+      <a id="sh-wa" target="_blank" rel="noopener" class="pill">WhatsApp</a>
+      <a id="sh-li" target="_blank" rel="noopener" class="pill">LinkedIn</a>
+      <a id="sh-x" target="_blank" rel="noopener" class="pill">X</a>
+      <a id="sh-fb" target="_blank" rel="noopener" class="pill">Facebook</a>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px;">
+      <span class="badge b-ver">[VERIFIED OSINT] · 11–14 ARALIK 2026</span>
+      <span class="badge b-warn">TÜRKİYE HATTI · 6 RESMİ OPERASYON ÇAPRAZ DOĞRULAMASI</span>
+      <span style="font-size:12px;color:var(--muted);">💡 <span class="tr">Altı çizili terimlerin üzerine gelerek veya dokunarak açıklamaları okuyun.</span><span class="en">Hover or tap underlined terms for definitions.</span></span>
+    </div>
+    <h1 style="margin:0 0 8px 0;font-size:clamp(1.35rem,2.6vw,2.05rem);line-height:1.25;">
+      <span class="tr">11–14 Aralık 2026 Türkiye Hattı Operasyon Otopsisi: 4 Günde 1,03 Ton Skunk ve Batı Koridoru Kayması</span>
+      <span class="en">Dec 11–14, 2026 Türkiye Corridor Seizure Autopsy: 1.03 Tons of Skunk in 4 Days &amp; Western Shift</span>
+    </h1>
+    <p style="margin:0;color:var(--muted);font-size:0.95rem;">
+      <span class="tr">T.C. İçişleri Bakanlığı, <span class="term-tip" tabindex="0">EGM<span class="tip-body"><span class="tr">Emniyet Genel Müdürlüğü Narkotik Suçlarla Mücadele Başkanlığı.</span><span class="en">Turkish National Police Narcotics Department.</span></span></span>, <span class="term-tip" tabindex="0">Gümrük Muhafaza<span class="tip-body"><span class="tr">T.C. Ticaret Bakanlığı Gümrükler Muhafaza Kaçakçılık ve İstihbarat birimleri.</span><span class="en">Turkish Ministry of Trade Customs Enforcement units.</span></span></span>, Çeşme Cumhuriyet Başsavcılığı ve Anadolu Ajansı kayıtlarının <span class="term-tip" tabindex="0">OSINT<span class="tip-body"><span class="tr">Open-Source Intelligence: Açık kaynaklı resmi duyuru, yargı ve ajans kayıtlarının çapraz doğrulanması.</span><span class="en">Open-Source Intelligence verification.</span></span></span> çapraz denetimi: İstanbul, Karaburun, Kapıkule ve Aydın'da 4 günde <strong>1.033,53 kg <span class="term-tip" tabindex="0">Skunk<span class="tip-body"><span class="tr">Yüksek THC oranına sahip genetiği/hibritliği artırılmış kenevir türü.</span><span class="en">High-potency hybrid cannabis variant.</span></span></span></strong>, <strong>333,95 kg kokain</strong> ve <strong>198.542 adet hap</strong> yakalandı.</span>
+      <span class="en">Cross-verified official OSINT audit across Interior Ministry, Customs Enforcement, Cesme Prosecutor, and Anadolu Agency bulletins: 1,033.53 kg of skunk, 333.95 kg of cocaine, and 198,542 pills seized in four days across Istanbul, Karaburun, Kapikule, Aydin, Ankara, and Diyarbakir.</span>
+    </p>
+
+    <div class="grid-4">
+      <div class="kpi">
+        <div class="kpi-label"><span class="tr">4 Günde Toplam Skunk</span><span class="en">4-Day Skunk Total</span></div>
+        <div class="kpi-val" style="color:var(--rose);">1.033,53 kg</div>
+        <div class="kpi-sub"><span class="tr">5 batı/kıyı operasyonunda 1 ton eşiği aşıldı</span><span class="en">Surpassed 1 metric ton across 5 western ops</span></div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label"><span class="tr">Toplam Kokain</span><span class="en">Total Cocaine</span></div>
+        <div class="kpi-val">333,95 kg</div>
+        <div class="kpi-sub"><span class="tr">İstanbul (324,65 kg) + Kapıkule (6,38 kg) + Ankara (2,92 kg)</span><span class="en">Istanbul (324.65 kg) + Kapikule (6.38 kg) + Ankara (2.92 kg)</span></div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label"><span class="tr">Toplam Uyuşturucu Hap</span><span class="en">Total Synthetic Pills</span></div>
+        <div class="kpi-val" style="color:var(--amber);">198.542</div>
+        <div class="kpi-sub"><span class="tr">Kapıkule TIR (190.000 · 85,63 kg) + Ankara + Diyarbakır</span><span class="en">Kapikule truck (190,000 · 85.63 kg) + Ankara + Diyarbakir</span></div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label"><span class="tr">Ege İkili Kümelenmesi</span><span class="en">Aegean 24h Cluster</span></div>
+        <div class="kpi-val" style="color:var(--teal);">579,26 kg</div>
+        <div class="kpi-sub"><span class="tr">Karaburun (429 kg) + 24 saat sonra Aydın (150,26 kg)</span><span class="en">Karaburun (429 kg) + Aydin (150.26 kg) within 24h</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" style="padding-bottom:44px;">
+
+  <div class="card">
+    <div class="row-between">
+      <h2 style="margin:0;font-size:1.15rem;"><span class="tr">Tıklanabilir &amp; Animasyonlu Batı/Ege Skunk ve Kokain Koridor Haritası</span><span class="en">Clickable &amp; Animated Western Corridor Seizure Map</span></h2>
+      <span style="font-size:12px;color:var(--muted);">👆 <span class="tr">Düğümlere tıklayarak doğrulanmış operasyonu açın</span><span class="en">Click any node for verified operation details</span></span>
+    </div>
+    <div style="overflow-x:auto;background:#090E1A;border:1px solid #334155;border-radius:12px;padding:12px;margin-top:10px;">
+      <svg viewBox="0 0 980 230" style="width:100%;min-width:680px;height:auto;">
+        <g class="svg-node" onclick="showNodeDetail('kapikule')">
+          <rect x="20" y="25" width="185" height="68" rx="10" fill="#B45309"/>
+          <text x="112" y="50" fill="#F8FAFC" font-size="11.5" font-weight="bold" text-anchor="middle">Kapıkule (13 Ara)</text>
+          <text x="112" y="69" fill="#FEF3C7" font-size="10" text-anchor="middle">169,47kg Skunk + 190k Hap →</text>
+        </g>
+        <g class="svg-node" onclick="showNodeDetail('istanbul')">
+          <rect x="245" y="25" width="215" height="68" rx="10" fill="#1E3A8A"/>
+          <text x="352" y="50" fill="#F8FAFC" font-size="11.5" font-weight="bold" text-anchor="middle">İstanbul (11 &amp; 13 Ara)</text>
+          <text x="352" y="69" fill="#BAE6FD" font-size="10" text-anchor="middle">324,65kg Kokain + 284,8kg Skunk →</text>
+        </g>
+        <g class="svg-node" onclick="showNodeDetail('karaburun')">
+          <rect x="20" y="135" width="225" height="68" rx="10" fill="#9F1239"/>
+          <text x="132" y="160" fill="#F8FAFC" font-size="11.5" font-weight="bold" text-anchor="middle">İzmir Karaburun (13 Ara)</text>
+          <text x="132" y="179" fill="#FECDD3" font-size="10" text-anchor="middle">429kg Skunk · Yunanistan Teknesi →</text>
+        </g>
+        <g class="svg-node" onclick="showNodeDetail('aydin')">
+          <rect x="285" y="135" width="190" height="68" rx="10" fill="#0F766E"/>
+          <text x="380" y="160" fill="#F8FAFC" font-size="11.5" font-weight="bold" text-anchor="middle">Aydın (14 Ara)</text>
+          <text x="380" y="179" fill="#CCFBF1" font-size="10" text-anchor="middle">150,26kg Skunk · 2 Tutuklama →</text>
+        </g>
+        <g class="svg-node" onclick="showNodeDetail('ankara_dyb')">
+          <rect x="520" y="78" width="220" height="72" rx="10" fill="#334155" stroke="#60A5FA" stroke-width="1.5"/>
+          <text x="630" y="105" fill="#F8FAFC" font-size="11.5" font-weight="bold" text-anchor="middle">Ankara &amp; Diyarbakır (14 Ara)</text>
+          <text x="630" y="124" fill="#CBD5E1" font-size="10" text-anchor="middle">34,1kg Esrar + Met + 8.542 Hap →</text>
+        </g>
+        <g class="svg-node" onclick="showNodeDetail('ports')">
+          <rect x="775" y="78" width="185" height="72" rx="10" fill="#1E293B" stroke="#FBBF24" stroke-width="1.5"/>
+          <text x="867" y="105" fill="#F8FAFC" font-size="11.5" font-weight="bold" text-anchor="middle">Ana Limanlar (11–14 Ara)</text>
+          <text x="867" y="124" fill="#FDE68A" font-size="10" text-anchor="middle">0 Yeni Bülten · X-Ray Kayması? →</text>
+        </g>
+        <line x1="205" y1="59" x2="245" y2="59" stroke="#FBBF24" stroke-width="3" class="anim-flow"/>
+        <line x1="245" y1="169" x2="285" y2="169" stroke="#FB7185" stroke-width="3" class="anim-flow"/>
+        <path d="M 460 59 L 490 59 L 490 114 L 520 114" fill="none" stroke="#38BDF8" stroke-width="2" class="anim-flow"/>
+        <path d="M 475 169 L 490 169 L 490 114 L 520 114" fill="none" stroke="#2DD4BF" stroke-width="2" class="anim-flow"/>
+        <line x1="740" y1="114" x2="775" y2="114" stroke="#94A3B8" stroke-width="2" stroke-dasharray="4 4"/>
+      </svg>
+    </div>
+    <div id="nodeDetailPanel" class="note-box">
+      <strong>Batı/Ege Kümelenmesi Özeti:</strong> 11–14 Aralık arasında büyük konteyner limanlarında (Mersin, Ambarlı, İskenderun, İzmir, Kocaeli) yeni yakalama bülteni yayımlanmazken, küçük tekne (Karaburun), kara TIR (Kapıkule) ve meşrubat kamyonu/depo (İstanbul) hattında toplam 1.033,53 kg skunk ele geçirilmiştir. Detay için düğümlere tıklayın.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0;font-size:1.15rem;"><span class="tr">Görsel Analiz: Madde Dağılımı &amp; Bölgesel Skunk Yoğunlaşması</span><span class="en">Visual Analytics: Substance Breakdown &amp; Regional Skunk Clustering</span></h2>
+    <div class="grid-2">
+      <div class="chart-wrap"><canvas id="substanceChart"></canvas></div>
+      <div class="chart-wrap"><canvas id="regionChart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0;font-size:1.15rem;"><span class="tr">Doğrulanmış 6 Operasyon Envanteri ve Birincil Referanslar (11–14 Aralık 2026)</span><span class="en">Verified 6-Operation Inventory &amp; Primary Sources (Dec 11–14, 2026)</span></h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Tarih</th><th>Konum &amp; Kurum</th><th class="num">Skunk</th><th class="num">Kokain</th><th class="num">Esrar/Met</th><th class="num">Hap</th><th><span class="term-tip" tabindex="0">Modüs Operandi<span class="tip-body"><span class="tr">Suç örgütünün sevkiyat, gizleme ve lojistik uygulama biçimi.</span><span class="en">Method of concealment and trafficking logistics.</span></span></span> &amp; Adli Durum</th><th>Kaynak</th></tr>
+        </thead>
+        <tbody><tr><td><span class='tr'>11 Ara 2026</span><span class='en'>Dec 11, 2026</span></td><td><strong>İstanbul (Küçükçekmece & Avcılar)</strong><br/><span style='font-size:11.5px;color:var(--muted);'>T.C. İçişleri Bakanlığı (EGM Narkotik & İstanbul Emniyet)</span></td><td class='num'>153.800 kg</td><td class='num'>324.650 kg</td><td class='num'>0.000 kg</td><td class='num'>0</td><td><span class='tr'>3 ikamet, 1 depo ve 1 araç içi stoklama; 2 şüpheli gözaltı</span><span class='en'>3 residences, 1 warehouse, 1 vehicle; 2 suspects detained</span></td><td><a href='https://www.icisleri.gov.tr/istanbulda-duzenlenen-uyusturucu-madde-ticareti-operasyonunda-478-kilo-450-gram-uyusturucu-madde-ele-gecirildi-2-supheli-yakalandi' target='_blank' rel='noopener'>T.C. İçişleri Bakanlığı ↗</a></td></tr>
+<tr><td><span class='tr'>12–13 Ara 2026</span><span class='en'>Dec 12–13, 2026</span></td><td><strong>İstanbul (Güngören)</strong><br/><span style='font-size:11.5px;color:var(--muted);'>İstanbul Emniyet Müd. (Narkotik & İstihbarat Şb.)</span></td><td class='num'>131.000 kg</td><td class='num'>0.000 kg</td><td class='num'>0.000 kg</td><td class='num'>0</td><td><span class='tr'>Meşrubat dağıtım kamyonu görünümüyle kapalı çanta sevkiyatı; 1 şüpheli</span><span class='en'>Beverage delivery truck camouflage with sealed bags; 1 suspect</span></td><td><a href='https://www.hurriyet.com.tr/gundem/dagitim-goruntusuyle-zehir-sevkiyati-mesrubat-kamyonundan-131-kilo-uyusturucu-cikti-sevkiyata-polis-baskini-43412937' target='_blank' rel='noopener'>Hürriyet / Emniyet Kaynakları ↗</a></td></tr>
+<tr><td><span class='tr'>13 Ara 2026 (01:30)</span><span class='en'>Dec 13, 2026 (01:30)</span></td><td><strong>İzmir Karaburun (Sarpıncık / Gönsüz Koyu)</strong><br/><span style='font-size:11.5px;color:var(--muted);'>Çeşme Cumhuriyet Başsavcılığı & İzmir İl Jandarma</span></td><td class='num'>429.000 kg</td><td class='num'>0.000 kg</td><td class='num'>0.000 kg</td><td class='num'>0</td><td><span class='tr'>Yunanistan'dan gelen Yunanistan bayraklı tekne (Rus kaptan) karaya oturdu, pikap kumda kaldı; 21 valiz (daralı), 10 gözaltı / 9 tutuklama</span><span class='en'>Greek-flagged boat from Greece (Russian captain) ran aground + pickup stuck in sand; 21 suitcases (gross wt), 9 arrested</span></td><td><a href='https://www.haberturk.com/' target='_blank' rel='noopener'>Çeşme CBS / Habertürk ↗</a></td></tr>
+<tr><td><span class='tr'>13 Ara 2026</span><span class='en'>Dec 13, 2026</span></td><td><strong>Edirne (Kapıkule Sınır Kapısı)</strong><br/><span style='font-size:11.5px;color:var(--muted);'>Kapıkule Gümrük Muhafaza KİM & Edirne Emniyet Müd.</span></td><td class='num'>169.470 kg</td><td class='num'>6.378 kg</td><td class='num'>0.000 kg</td><td class='num'>190,000</td><td><span class='tr'>Yurda giren 2 TIR (1. TIR 9 koli skunk; 2. TIR kokain + 85,632 kg ağırlığında 190.000 hap, ~150M TL); 2 şoför tutuklandı</span><span class='en'>2 inbound TIR trucks (Truck 1: 9 parcels skunk; Truck 2: cocaine + 190k pills / 85.632 kg); 2 drivers arrested</span></td><td><a href='https://yerel-haberler.haberturk.com/edirne-haberleri/edirnede-iki-tirda-175-kilo-848-gram-uyusturucu-ele-gecirildi-119550780' target='_blank' rel='noopener'>AA / Habertürk ↗</a></td></tr>
+<tr><td><span class='tr'>14 Ara 2026</span><span class='en'>Dec 14, 2026</span></td><td><strong>Aydın (Ege İç Hattı)</strong><br/><span style='font-size:11.5px;color:var(--muted);'>Aydın İl Emniyet Müd. (Narkotik Şb.)</span></td><td class='num'>150.260 kg</td><td class='num'>0.000 kg</td><td class='num'>0.000 kg</td><td class='num'>0</td><td><span class='tr'>2 şüphelinin üzeri ve adreslerinde arama; 2 şüpheli tutuklandı</span><span class='en'>Searches on 2 suspects and residences; 2 suspects arrested</span></td><td><a href='https://yerel-haberler.haberturk.com/aydin-haberleri/aydinda-150-kilo-uyusturucu-ele-gecirildi-119552038' target='_blank' rel='noopener'>İHA / Habertürk ↗</a></td></tr>
+<tr><td><span class='tr'>14 Ara 2026</span><span class='en'>Dec 14, 2026</span></td><td><strong>Ankara (1 Hafta) & Diyarbakır</strong><br/><span style='font-size:11.5px;color:var(--muted);'>Ankara İl Emniyet Müd. & Diyarbakır İl Jandarma</span></td><td class='num'>0.000 kg</td><td class='num'>2.921 kg</td><td class='num'>37.700 kg</td><td class='num'>8,542</td><td><span class='tr'>Ankara: 20,106 kg esrar + 3,569 kg met + 2,921 kg kokain + 6.867 hap + 27 peyote (38 tutuklama); Diyarbakır: 14,025 kg esrar + 1.675 hap (19 işlem)</span><span class='en'>Ankara 1-wk sweep (38 arrested): 20.1kg cannabis + 3.57kg meth + 2.92kg cocaine + 6,867 pills; Diyarbakir: 14.0kg cannabis + 1,675 pills</span></td><td><a href='https://www.aa.com.tr/tr/gundem/ankaradaki-uyusturucu-operasyonlarinda-38-supheli-tutuklandi/4157847' target='_blank' rel='noopener'>Anadolu Ajansı & İHA ↗</a></td></tr>
+<tr style='background:var(--surface-alt);font-weight:800;'><td colspan='2'><span class='tr'>DOĞRULANMIŞ 4-GÜN TOPLAMI (11–14 ARALIK 2026)</span><span class='en'>VERIFIED 4-DAY TOTAL (DEC 11–14, 2026)</span></td><td class='num'>1,033.530 kg</td><td class='num'>333.949 kg</td><td class='num'>37.700 kg</td><td class='num'>198,542</td><td colspan='2'><span class='badge b-ver'>[VERIFIED · %100 BATI/EGE AĞIRLIKLI]</span></td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0;font-size:1.15rem;"><span class="tr">Adli Çapraz Denetim Bulguları &amp; Epistemik Hijyen</span><span class="en">Forensic Cross-Audit Findings &amp; Epistemic Hygiene</span></h2>
+    <div class="grid-2">
+      <div class="note-box" style="margin-top:0;border-left-color:var(--teal);">
+        <strong>[VERIFIED] Ham Uyarıların Kaçırdığı Doğrulanmış Detaylar:</strong>
+        <ul style="margin:6px 0 0 18px;padding:0;">
+          <li><strong>Karaburun (429 kg <span class="term-tip" tabindex="0">Daralı Ağırlık<span class="tip-body"><span class="tr">Ambalaj/valiz dahil tartılan toplam ağırlık.</span><span class="en">Gross weight including suitcases/packaging.</span></span></span>):</strong> Sosyal medya bağlantısı elenip ajans/yargı kaynaklarıyla doğrulandı — 13 Aralık 01:30'da <em>Yunanistan'dan gelen Yunanistan bayraklı teknenin kaptanı Rus uyruklu</em> çıktı; fırtınada karaya oturan tekneden sonra 10 gözaltıdan <strong>9'u tutuklandı</strong>.</li>
+          <li><strong>Kapıkule (175,848 kg + 190.000 hap):</strong> Eksik madde kırılımı DHA/CNN Türk/Sözcü ile çözüldü: 1. TIR'da <strong>169,470 kg skunk</strong> (9 koli), 2. TIR'da <strong>6,378 kg kokain</strong> + 85,632 kg ağırlığında 190 bin hap (~150M TL); 2 şoför tutuklandı.</li>
+        </ul>
+      </div>
+      <div class="note-box" style="margin-top:0;border-left-color:var(--amber);">
+        <strong>[ASSUMED] Operasyonel Kayma Hipotezi &amp; [DOĞRULANAMADI] Sınırları:</strong>
+        <ul style="margin:6px 0 0 18px;padding:0;">
+          <li><strong>Liman <span class="term-tip" tabindex="0">X-Ray<span class="tip-body"><span class="tr">Gümrük kapılarında konteyner ve TIR'ların yoğunluk taraması yapan tarayıcı sistemleri.</span><span class="en">Customs container and truck X-ray inspection scanners.</span></span></span> Baskısından Kaçış Hipotezi [ASSUMED]:</strong> 11–14 Aralık'ta Mersin, Ambarlı, İskenderun, İzmir ve Kocaeli limanlarında yeni konteyner bülteni yayımlanmazken Ege küçük tekne + Batı kara TIR + şehir içi ticari araç kamuflajında 1,03 ton skunk yığılması, rotanın mikro-deniz ve kara parçalı sevkiyata kaydığına işaret eden güçlü bir izleme hipotezidir (kesin nedensellik için uzun dönem takip gerekir).</li>
+          <li><strong><span class="term-tip" tabindex="0">Öncül Kimyasal<span class="tip-body"><span class="tr">Sentetik uyuşturucu imalinde kullanılan kontrollü kimyasal hammaddeler.</span><span class="en">Controlled precursor chemicals used in drug manufacturing.</span></span></span> &amp; Yurtdışı Çıkış Rotası [DOĞRULANAMADI]:</strong> Bu 4 günlük pencerede kimyasal öncül yakalaması ile İstanbul/Aydın partilerinin kesin yurtdışı çıkış adresine dair resmi kayıt yoktur.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script>
+const NODE_DETAILS = {
+  kapikule: "<strong>Kapıkule Sınır Kapısı (13 Aralık 2026):</strong> Yurda giriş yapan 2 TIR'da dedektör köpek eşliğinde 1. TIR'da 169,470 kg skunk (9 koli), 2. TIR'da 6,378 kg kokain ve 85,632 kg ağırlığında 190.000 adet uyuşturucu hap (~150M TL) ele geçirildi. 2 şoför tutuklandı.",
+  istanbul: "<strong>İstanbul Çift Hattı (11 &amp; 13 Aralık 2026):</strong> 11 Aralık'ta Küçükçekmece ve Avcılar'da 3 ikamet, 1 depo ve 1 araçta 324,650 kg kokain + 153,800 kg skunk (2 gözaltı); 13 Aralık'ta Güngören'de meşrubat dağıtım kamyonunda 131,000 kg skunk yakalandı.",
+  karaburun: "<strong>İzmir Karaburun / Gönsüz Koyu (13 Aralık 2026, 01:30):</strong> Yunanistan'dan deniz yoluyla gelen Yunanistan bayraklı tekne (Rus uyruklu kaptan) fırtınada karaya oturdu, sahilde bekleyen pikap kumda kaldı. 21 valiz içinde 429 kg skunk (daralı) ele geçirildi; 9 şüpheli tutuklandı.",
+  aydin: "<strong>Aydın (14 Aralık 2026):</strong> Karaburun yakalamasından 24 saat sonra Ege iç hattında 2 şüphelinin üzeri ve adreslerinde 150,260 kg skunk yakalandı; 2 şüpheli tutuklandı.",
+  ankara_dyb: "<strong>Ankara &amp; Diyarbakır (14 Aralık 2026):</strong> Ankara 1 haftalık bilançoda 20,106 kg esrar, 3,569 kg metamfetamin, 2,921 kg kokain, 6.867 hap ve 27 kök peyote (38 tutuklama); Diyarbakır'da 14,025 kg esrar ve 1.675 hap (19 işlem) kayda geçti.",
+  ports: "<strong>Ana Limanlar &amp; Sınır Kapıları (11–14 Aralık):</strong> Mersin, Ambarlı, İskenderun, İzmir, Kocaeli limanları ile Habur, Gürbulak ve İpsala sınır kapılarında bu 4 günlük pencerede yayımlanmış yeni bir yakalama bülteni doğrulanmadı [VERİ YOK / DOĞRULANAMADI]."
+};
+function showNodeDetail(key) {
+  const box = document.getElementById('nodeDetailPanel');
+  if (box && NODE_DETAILS[key]) box.innerHTML = NODE_DETAILS[key];
+}
+
+function toggleTheme() {
+  const isDark = document.documentElement.classList.toggle('dark');
+  localStorage.setItem('t2_skunk_dark', isDark ? '1' : '0');
+  document.getElementById('themeBtn').textContent = isDark ? '☀️ Aydınlık Mod' : '🌙 Karanlık Mod';
+}
+function toggleLang() {
+  const isEn = document.documentElement.classList.toggle('lang-en');
+  document.getElementById('langBtn').textContent = isEn ? '🌐 TR' : '🌐 EN-US';
+}
+
+document.querySelectorAll('.term-tip').forEach(el => {
+  el.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const wasOpen = el.classList.contains('open');
+    document.querySelectorAll('.term-tip.open').forEach(o => o.classList.remove('open'));
+    if (!wasOpen) el.classList.add('open');
+  });
+});
+document.addEventListener('click', () => {
+  document.querySelectorAll('.term-tip.open').forEach(o => o.classList.remove('open'));
+});
+
+(function init() {
+  if (localStorage.getItem('t2_skunk_dark') === '1') {
+    document.documentElement.classList.add('dark');
+    document.getElementById('themeBtn').textContent = '☀️ Aydınlık Mod';
+  }
+  const u = encodeURIComponent(window.location.href);
+  const t = encodeURIComponent(document.title);
+  document.getElementById('sh-wa').href = 'https://wa.me/?text=' + t + '%20' + u;
+  document.getElementById('sh-li').href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + u;
+  document.getElementById('sh-x').href = 'https://twitter.com/intent/tweet?text=' + t + '&url=' + u;
+  document.getElementById('sh-fb').href = 'https://www.facebook.com/sharer/sharer.php?u=' + u;
+
+  new Chart(document.getElementById('substanceChart'), {
+    type: 'bar',
+    data: {
+      labels: ['Skunk (kg)', 'Kokain (kg)', 'Esrar & Met (kg)'],
+      datasets: [{ label: '4 Günde Yakalanan (kg)', data: [1033.53, 333.949, 37.7], backgroundColor: ['#9F1239', '#1E3A8A', '#B45309'] }]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { title: { display: true, text: 'Madde Bazlı 4-Günlük Dağılım (kg)' }, legend: { display: false } } }
+  });
+
+  new Chart(document.getElementById('regionChart'), {
+    type: 'doughnut',
+    data: {
+      labels: ['Ege (Karaburun + Aydın: 579,26 kg)', 'Marmara (İstanbul: 284,80 kg)', 'Trakya (Kapıkule: 169,47 kg)'],
+      datasets: [{ data: [579.26, 284.8, 169.47], backgroundColor: ['#0F766E', '#1E3A8A', '#B45309'] }]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { title: { display: true, text: '1.033,53 kg Skunk Bölgesel Payı (Toplam = %100)' }, legend: { position: 'bottom' } } }
+  });
+})();
+</script>
+</body>
+</html>
