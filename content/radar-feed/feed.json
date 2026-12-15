@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2026-12-14T18:00:02Z",
-  "updatedAtTsi": "14.12.2026 21:00 UTC+3",
+  "updatedAt": "2026-12-15T06:00:02Z",
+  "updatedAtTsi": "15.12.2026 09:00 UTC+3",
   "scheduleTsi": "Her gün 09:00 ve 21:00 TSİ (06:00 & 18:00 UTC)",
   "fusionMeta": {
-    "totalScanned": 85,
-    "uniqueSignals": 81,
+    "totalScanned": 84,
+    "uniqueSignals": 80,
     "publishedItems": 25,
-    "newSinceLastRun": 16,
+    "newSinceLastRun": 11,
     "activeSources": 15,
     "totalSources": 19,
-    "elapsedSec": 32.31,
+    "elapsedSec": 32.32,
     "openskyAircraft": null,
     "openskyDelta": null,
     "layerCounts": {
       "A": 50,
-      "B": 11,
+      "B": 10,
       "C": 11,
       "D": 7,
       "E": 2
@@ -22,39 +22,32 @@
     "corridorConvergence": [
       {
         "corridor": "ABD / OFAC & FinCEN",
-        "signalCount": 14,
-        "independentLayers": 3,
+        "signalCount": 16,
+        "independentLayers": 4,
         "layers": [
           "A",
+          "B",
           "C",
           "E"
         ]
       },
       {
-        "corridor": "Dijital Havala & Kripto Akışı",
-        "signalCount": 10,
-        "independentLayers": 2,
-        "layers": [
-          "A",
-          "B"
-        ]
-      },
-      {
-        "corridor": "Latin Amerika – Balkan Narkotrafik",
-        "signalCount": 8,
-        "independentLayers": 2,
-        "layers": [
-          "A",
-          "B"
-        ]
-      },
-      {
         "corridor": "AB / AMLA & Avrupa Limanları",
-        "signalCount": 7,
-        "independentLayers": 2,
+        "signalCount": 8,
+        "independentLayers": 3,
         "layers": [
+          "A",
           "B",
           "C"
+        ]
+      },
+      {
+        "corridor": "Dijital Havala & Kripto Akışı",
+        "signalCount": 13,
+        "independentLayers": 2,
+        "layers": [
+          "A",
+          "B"
         ]
       },
       {
@@ -67,8 +60,17 @@
         ]
       },
       {
+        "corridor": "Latin Amerika – Balkan Narkotrafik",
+        "signalCount": 4,
+        "independentLayers": 2,
+        "layers": [
+          "A",
+          "B"
+        ]
+      },
+      {
         "corridor": "Türkiye & Doğu Akdeniz",
-        "signalCount": 20,
+        "signalCount": 18,
         "independentLayers": 1,
         "layers": [
           "A"
@@ -78,24 +80,24 @@
   },
   "items": [
     {
-      "id": "2cd7375e7dbee6b7",
-      "publishedAt": "2026-12-14T18:00:02.805587+00:00",
-      "category": "Makro Kırılganlık · World Bank API",
-      "title": "World Bank WDI Resmi Makro Kesit (2026-11-11): 9 Ülke Reel GSYH Büyümesi",
-      "summary": "ALB (2025): 3.79%; BEL (2025): 0.98%; CAN (2025): 1.74%; GRC (2025): 2.07%; LUX (2025): 0.64%; LVA (2025): 2.14%; ROU (2025): 0.68%; TUR (2025): 3.6%; UKR (2025): 1.82%",
+      "id": "8002bb5b9e6e4ad0",
+      "publishedAt": "2026-12-15T06:00:02.736475+00:00",
+      "category": "Gümrük & El Koyma · US CBP",
+      "title": "Over 36 pounds of Methamphetamine intercepted by Indianapolis CBP",
+      "summary": "US CBP El Koyma: Over 36 pounds of Methamphetamine intercepted by Indianapolis CBP",
       "sources": [
-        "https://api.worldbank.org/v2/country/CAN;ALB;BEL;GRC;LVA;LUX;ROU;TUR;UKR/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=60&mrv=2"
+        "https://www.cbp.gov/newsroom/national-media-release/over-36-pounds-methamphetamine-intercepted-indianapolis-cbp"
       ],
       "corridors": [
-        "Makro Kırılganlık & Yaptırım Uyum"
+        "ABD / OFAC & FinCEN"
       ],
-      "isNew": false,
+      "isNew": true,
       "layerCount": 1,
       "sourceOrigin": "fusion"
     },
     {
       "id": "01feaacdbf7f1087",
-      "publishedAt": "2026-12-14T18:00:02.805587+00:00",
+      "publishedAt": "2026-12-15T06:00:02.736475+00:00",
       "category": "Gümrük & El Koyma · US CBP",
       "title": "Norfolk CBP officers seize over 300 pounds of marijuana in a shipping container destined to Europe",
       "summary": "US CBP El Koyma: Norfolk CBP officers seize over 300 pounds of marijuana in a shipping container destined to Europe",
@@ -110,56 +112,8 @@
       "sourceOrigin": "fusion"
     },
     {
-      "id": "b404c304ee32a4c5",
-      "publishedAt": "2026-12-14T18:00:02.805587+00:00",
-      "category": "Gümrük & El Koyma · US CBP",
-      "title": "CBP provides reminders for efficient holiday travel",
-      "summary": "US CBP El Koyma: CBP provides reminders for efficient holiday travel",
-      "sources": [
-        "https://www.cbp.gov/newsroom/local-media-release/cbp-provides-reminders-efficient-holiday-travel"
-      ],
-      "corridors": [
-        "ABD / OFAC & FinCEN"
-      ],
-      "isNew": false,
-      "layerCount": 1,
-      "sourceOrigin": "fusion"
-    },
-    {
-      "id": "d720554c858cbb11",
-      "publishedAt": "2026-12-14T18:00:02.805587+00:00",
-      "category": "Gümrük & El Koyma · US CBP",
-      "title": "Dulles CBP officers capture Salvadoran man fleeing Maryland felony child sexual abuse charges",
-      "summary": "US CBP El Koyma: Dulles CBP officers capture Salvadoran man fleeing Maryland felony child sexual abuse charges",
-      "sources": [
-        "https://www.cbp.gov/newsroom/local-media-release/dulles-cbp-officers-capture-salvadoran-man-fleeing-maryland-felony-0"
-      ],
-      "corridors": [
-        "ABD / OFAC & FinCEN"
-      ],
-      "isNew": false,
-      "layerCount": 1,
-      "sourceOrigin": "fusion"
-    },
-    {
-      "id": "00a4ec4df71ede34",
-      "publishedAt": "2026-12-14T18:00:02.805587+00:00",
-      "category": "Gümrük & El Koyma · US CBP",
-      "title": "Explore a Career as a CBP Officer in San Diego",
-      "summary": "US CBP El Koyma: Explore a Career as a CBP Officer in San Diego",
-      "sources": [
-        "https://www.cbp.gov/newsroom/local-media-release/explore-career-cbp-officer-san-diego"
-      ],
-      "corridors": [
-        "ABD / OFAC & FinCEN"
-      ],
-      "isNew": false,
-      "layerCount": 1,
-      "sourceOrigin": "fusion"
-    },
-    {
       "id": "f0c513423ecb8009",
-      "publishedAt": "2026-12-14T18:00:02.805587+00:00",
+      "publishedAt": "2026-12-15T06:00:02.736475+00:00",
       "category": "Gümrük & El Koyma · US CBP",
       "title": "Dangerous illegal crossing forces CBP rescue after smugglers abandon man in remote Arizona mountains",
       "summary": "US CBP El Koyma: Dangerous illegal crossing forces CBP rescue after smugglers abandon man in remote Arizona mountains",
@@ -174,8 +128,40 @@
       "sourceOrigin": "fusion"
     },
     {
+      "id": "00a4ec4df71ede34",
+      "publishedAt": "2026-12-15T06:00:02.736475+00:00",
+      "category": "Gümrük & El Koyma · US CBP",
+      "title": "Explore a Career as a CBP Officer in San Diego",
+      "summary": "US CBP El Koyma: Explore a Career as a CBP Officer in San Diego",
+      "sources": [
+        "https://www.cbp.gov/newsroom/local-media-release/explore-career-cbp-officer-san-diego"
+      ],
+      "corridors": [
+        "ABD / OFAC & FinCEN"
+      ],
+      "isNew": false,
+      "layerCount": 1,
+      "sourceOrigin": "fusion"
+    },
+    {
+      "id": "d720554c858cbb11",
+      "publishedAt": "2026-12-15T06:00:02.736475+00:00",
+      "category": "Gümrük & El Koyma · US CBP",
+      "title": "Dulles CBP officers capture Salvadoran man fleeing Maryland felony child sexual abuse charges",
+      "summary": "US CBP El Koyma: Dulles CBP officers capture Salvadoran man fleeing Maryland felony child sexual abuse charges",
+      "sources": [
+        "https://www.cbp.gov/newsroom/local-media-release/dulles-cbp-officers-capture-salvadoran-man-fleeing-maryland-felony-0"
+      ],
+      "corridors": [
+        "ABD / OFAC & FinCEN"
+      ],
+      "isNew": false,
+      "layerCount": 1,
+      "sourceOrigin": "fusion"
+    },
+    {
       "id": "7201467f339f083c",
-      "publishedAt": "2026-12-14T18:00:02.805587+00:00",
+      "publishedAt": "2026-12-15T06:00:02.736475+00:00",
       "category": "Avrupa Koridoru · Europol",
       "title": "Global efforts intensify: Project MEDUSA steps up action against drug-facilitated sexual abuse",
       "summary": "Investigators from 11 countries joined forces at Europol’s headquarters in The Hague for an operational week targeting drug-facilitated sexual abuse (DFSA). The action days triggered 24 potential new investigations.",
@@ -191,7 +177,7 @@
     },
     {
       "id": "349c1c0014d1fb5d",
-      "publishedAt": "2026-12-14T18:00:02.805587+00:00",
+      "publishedAt": "2026-12-15T06:00:02.736475+00:00",
       "category": "Avrupa Koridoru · Europol",
       "title": "English Channel migrant smugglers on shore – 12 arrests across France, Germany, Netherlands and the UK",
       "summary": "A joint investigation, led by the French National (Police aux Frontières OLTIM), and conducted under the framework of a Europol taskforce, resulted in a significant disruption of a migrant smuggling network active along the English Channel. The criminal network, which transports migrants by both boats and lorries, is also believed to have been involved in arms trafficking, money laundering, and attempted murder.",
@@ -208,7 +194,7 @@
     },
     {
       "id": "d207d822de32484a",
-      "publishedAt": "2026-12-14T18:00:02.805587+00:00",
+      "publishedAt": "2026-12-15T06:00:02.736475+00:00",
       "category": "Avrupa Koridoru · Europol",
       "title": "Fake carriers, real losses: organised crime exploits Europe's freight platforms",
       "summary": "In the first half of 2026, the Transported Asset Protection Association (TAPA EMEA) received reports of more than 9 000 cargo crime incidents across EU Member States, covering both theft and fraud, with losses exceeding several hundred million euros. Cargo fraud alone caused tens of millions in losses during this period. The impact extends beyond direct victims, disrupting supply chains,...",
@@ -223,8 +209,25 @@
       "sourceOrigin": "fusion"
     },
     {
+      "id": "24c8f6fb058e00ac",
+      "publishedAt": "2026-12-15T06:00:02.736475+00:00",
+      "category": "Avrupa Koridoru · Europol",
+      "title": "Bulgarian-led Europol taskforce leads to 136 arrests for migrant smuggling across the Eastern Balkans",
+      "summary": "The latest actions in the framework of a regional Europol taskforce took place on 24 November 2026, bringing the number of arrests made since its establishment to a total of 136. The taskforce, led by Bulgaria’s General Directorate for Combating Organised Crime, involves authorities from Greece, Romania, Moldova, and Serbia. Among the suspects arrested are 13 High Value Targets alleged to be involved in migrant smuggling activities across the region.",
+      "sources": [
+        "https://www.europol.europa.eu/media-press/newsroom/news/bulgarian-led-europol-taskforce-leads-to-136-arrests-for-migrant-smuggling-across-eastern-balkans"
+      ],
+      "corridors": [
+        "AB / AMLA & Avrupa Limanları",
+        "Latin Amerika – Balkan Narkotrafik"
+      ],
+      "isNew": false,
+      "layerCount": 1,
+      "sourceOrigin": "fusion"
+    },
+    {
       "id": "d1c85156f850c50b",
-      "publishedAt": "2026-12-14T18:00:02.805587+00:00",
+      "publishedAt": "2026-12-15T06:00:02.736475+00:00",
       "category": "Kurumsal OSINT · ICIJ",
       "title": "ICIJ OffshoreLeaks Açık Veri Seti Güncelleme Durumu (2022-05-23)",
       "summary": "ICIJ OffshoreLeaks küresel yaptırım ve siyasi nüfuz veri seti aktif erişilebilir durumda (tespit edilen sürüm tarihi: 2022-05-23).",
@@ -241,7 +244,7 @@
     },
     {
       "id": "151b5616d5ac4f54",
-      "publishedAt": "2026-12-14T18:00:02.805587+00:00",
+      "publishedAt": "2026-12-15T06:00:02.736475+00:00",
       "category": "Kurumsal OSINT · OpenSanctions",
       "title": "OpenSanctions PEP Açık Veri Seti Güncelleme Durumu (2021-09-01)",
       "summary": "OpenSanctions PEP küresel yaptırım ve siyasi nüfuz veri seti aktif erişilebilir durumda (tespit edilen sürüm tarihi: 2021-09-01).",
@@ -257,11 +260,107 @@
       "sourceOrigin": "fusion"
     },
     {
-      "id": "c8ef8214fad0c173",
+      "id": "2cd7375e7dbee6b7",
+      "publishedAt": "2026-12-15T06:00:02.736475+00:00",
+      "category": "Makro Kırılganlık · World Bank API",
+      "title": "World Bank WDI Resmi Makro Kesit (2026-11-11): 9 Ülke Reel GSYH Büyümesi",
+      "summary": "ALB (2025): 3.79%; BEL (2025): 0.98%; CAN (2025): 1.74%; GRC (2025): 2.07%; LUX (2025): 0.64%; LVA (2025): 2.14%; ROU (2025): 0.68%; TUR (2025): 3.6%; UKR (2025): 1.82%",
+      "sources": [
+        "https://api.worldbank.org/v2/country/CAN;ALB;BEL;GRC;LVA;LUX;ROU;TUR;UKR/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=60&mrv=2"
+      ],
+      "corridors": [
+        "Makro Kırılganlık & Yaptırım Uyum"
+      ],
+      "isNew": false,
+      "layerCount": 1,
+      "sourceOrigin": "fusion"
+    },
+    {
+      "id": "220ec436d392ffcf",
+      "publishedAt": "2026-12-15T05:51:46+00:00",
+      "category": "Türkiye Hattı · Gümrük & Narkotik",
+      "title": "Zehir tacirlerine geçit yok! Gümrük kapılarında 1 ton 915 kilogram uyuşturucu madde ele geçirildi - Sabah",
+      "summary": "Zehir tacirlerine geçit yok! Gümrük kapılarında 1 ton 915 kilogram uyuşturucu madde ele geçirildi Sabah",
+      "sources": [
+        "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOb2luTTlkbWRQeDU5OXdTQ244YUo1NDdiVU12Qk1fVHFNc3EwcXoyT3AwYzRpUXdWbUNfMkM4WlYwQlRMX0tsMk1fMHdkaUl5bzBzdFcwcll4MEQ3NE5TNTJDd09PZFJldEVIa3VRbHJnY282WkZQdTRMeEtYMndiWjc1SENIOHd3VkdSMUdvTEs5bG5RRW11UXd4SFEyUTI0MlBGTGRmN241cVRBRTBIdUtKTTEyeFE3cGNlUEtmMUlPMmxIUDNldlh1Qm8tVGdHU2tZ0gHWAUFVX3lxTE1wdVdjWXlNR2htM05EVEQ3V0M5WFF4eG5jTm1Rd3htaU1CSERVdGpLbUlXckF0d0xsMVlRalJjbnRYSGtkYW1zeVRiaE43THRObk9PXzQ2dWJWMDZzZnVoSFJvUXZCdHI4MUY3dVFZTmcwbWJWd3doRW9BcVRxMjVBaHY2Zkt1Z0xtcFlEMkp0bVBDWlNPUGFocW5icVg0bTFkUXdqNFFGWV80YWE2TS1QeHdYM1hqOUdGNS0yaDZlMHpnMjVaWXFadi1Ib2tSbGNScVNXX0E?oc=5"
+      ],
+      "corridors": [
+        "Küresel Genel"
+      ],
+      "isNew": true,
+      "layerCount": 1,
+      "sourceOrigin": "fusion"
+    },
+    {
+      "id": "7259eb5fe3866ed4",
+      "publishedAt": "2026-12-15T05:36:02+00:00",
+      "category": "Türkiye Hattı · Gümrük & Narkotik",
+      "title": "Gümrüklerde 6 operasyonda 1 ton 915 kilogram uyuşturucu ele geçirildi - hibya.com",
+      "summary": "Gümrüklerde 6 operasyonda 1 ton 915 kilogram uyuşturucu ele geçirildi hibya.com",
+      "sources": [
+        "https://news.google.com/rss/articles/CBMimwFBVV95cUxQaFR3Zml2eE45ZFBZMDFMOG5ILVg3cDY4MnI3RlFZTmo5Yl9WbC1LSmJ6RGsyOUM1aUlPdGxqV2djSnlOWWRuM1BralJrYVVkbnNwZXZDelp3c0tQVHJqWmxsbFhFZ21TNzllTjV6Y3pqbmhlcDlhWmQ2Y05abDA1c2pWNzUtbzR1Z1RjNTFSR0hFQVlvUnVIeDFrUQ?oc=5"
+      ],
+      "corridors": [
+        "Küresel Genel"
+      ],
+      "isNew": true,
+      "layerCount": 1,
+      "sourceOrigin": "fusion"
+    },
+    {
+      "id": "c5f58e27f099005a",
+      "publishedAt": "2026-12-15T04:54:27+00:00",
+      "category": "Latin Amerika · Rio Times",
+      "title": "Nigeria Ex-Oil Minister Reported Held in UK",
+      "summary": "A Nigerian newspaper says former oil minister Timipre Sylva was arrested in London on 12 December. No authority has confirmed it. The post Nigeria Ex-Oil Minister Reported Held in UK appeared first on The Rio Times .",
+      "sources": [
+        "https://www.riotimesonline.com/timipre-sylva-reported-held-uk/"
+      ],
+      "corridors": [
+        "Küresel Genel"
+      ],
+      "isNew": true,
+      "layerCount": 1,
+      "sourceOrigin": "fusion"
+    },
+    {
+      "id": "2a18507413b0b038",
+      "publishedAt": "2026-12-15T04:48:32+00:00",
+      "category": "Latin Amerika · Rio Times",
+      "title": "Hwange Coal Plant Repairs Reported to Start",
+      "summary": "Local press says repairs began at Hwange, Zimbabwe's largest power plant, starting with Unit 5. ZESA has not confirmed it, and deadlines keep moving. The post Hwange Coal Plant Repairs Reported to Start appeared first on The Rio Times .",
+      "sources": [
+        "https://www.riotimesonline.com/zimbabwe-hwange-power-plant-repairs-begin/"
+      ],
+      "corridors": [
+        "ABD / OFAC & FinCEN"
+      ],
+      "isNew": true,
+      "layerCount": 1,
+      "sourceOrigin": "fusion"
+    },
+    {
+      "id": "5db9a0840089a551",
+      "publishedAt": "2026-12-14T22:06:48+00:00",
+      "category": "ABD Kolluk & Yaptırım",
+      "title": "Former Commissioner Of Royal Bahamas Police Force Arrested In Connection With Investigation Into Large-Scale Drug Trafficking Through The Bahamas - Department o",
+      "summary": "Former Commissioner Of Royal Bahamas Police Force Arrested In Connection With Investigation Into Large-Scale Drug Trafficking Through The Bahamas Department of Justice (.gov)",
+      "sources": [
+        "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPU2xNWFE3M3M2Vnd4OW9KWUJXWHI5ZWFzcW1JcnZFX25abGVCNGdJUktyRGdvSlZoSUxvYVd6RjR0cEw3U21jYmg1NzRvSkdXWDdqajRVUUp0TmNlN3oydHhhRXlxTHR5X1FXMUp4WElGWi1La1JBQUppV0V0bkR2ajFmdEdKbVB0aXFac3FoVU9HMjgzRFBMNDNWYWVOMV93cXdIMnp5aVN4WTVlNmx5NXBNbHFMVzRYVjVGcVlmSTY?oc=5"
+      ],
+      "corridors": [
+        "Küresel Genel"
+      ],
+      "isNew": true,
+      "layerCount": 1,
+      "sourceOrigin": "fusion"
+    },
+    {
+      "id": "2688824ab84b0c60",
       "publishedAt": "2026-12-14T16:45:14+00:00",
       "category": "Mali Yaptırım · OFAC/EPPO/MASAK",
-      "title": "Issuance of Amended Russia-related General Licenses and Frequently Asked Questions; Publication of OFAC/OFSI Joint Blog Post | Office of Foreign Assets Control ",
-      "summary": "Issuance of Amended Russia-related General Licenses and Frequently Asked Questions; Publication of OFAC/OFSI Joint Blog Post | Office of Foreign Assets Control Office of Foreign Assets Control (.gov)",
+      "title": "Issuance of Amended Russia-related General Licenses and Frequently Asked Questions; Publication of OFAC/OFSI Joint Blog Post - Office of Foreign Assets Control ",
+      "summary": "Issuance of Amended Russia-related General Licenses and Frequently Asked Questions; Publication of OFAC/OFSI Joint Blog Post Office of Foreign Assets Control (.gov)",
       "sources": [
         "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBhb0dOLU1FLXpIYmZiMnZIMVl5dmxRYWVsNHU2MVJwc2FMR3NTMGNieEZRcG5VWF9td2hreDBHLTF4Z1J2YWpOdnZCRTNMbDRqU05kYjFlcXY1YnhfX3c?oc=5"
       ],
@@ -280,61 +379,14 @@
       "title": "OFFICE OF FOREIGN ASSETS CONTROL Russian Harmful Foreign Activities Sanctions Regulations 31 CFR part 587 GENERAL LICENSE NO. 55 - Office of Foreign Assets Cont",
       "summary": "OFFICE OF FOREIGN ASSETS CONTROL Russian Harmful Foreign Activities Sanctions Regulations 31 CFR part 587 GENERAL LICENSE NO. 55 Office of Foreign Assets Control (.gov)",
       "sources": [
-        "https://news.google.com/rss/articles/CBMiZEFVX3lxTFAtSWhHM3FnTVd3Zng4OWxWYlVjemk2SmtEWEhkSzBlSkVNejVXdnJUNWF1bTFYX0ZzZzZ4aUlET2NIRXdCVG5RcW1CRXhZN2ptaTZrWENIZDVRZ3F4cFEzQ0EyT00?oc=5"
+        "https://news.google.com/rss/articles/CBMiZEFVX3lxTFAtSWhHM3FnTVd3Zng4OWxWYlVjemk2SmtEWEhkSzBlSkVNejVXdnJUNWF1bTFYX0ZzZzZ4aUlET2NIRXdCVG5RcW1CRXhZN2ptaTZrWENIZDVRZ3F4cFEzQ0EyT00?oc=5",
+        "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBWZFVRX1JPRm42ejhIWjA2TmlpdWN6TjZaVU9RNHJQUXJPT1NfX04teWJuMWJBXzRQNC1jdGhnUHNhVDl0VjdaeERxNTV2NW9QQ09QZWduWFRVVk1xWnBrNVZUdGg?oc=5"
       ],
       "corridors": [
         "ABD / OFAC & FinCEN"
       ],
-      "isNew": true,
+      "isNew": false,
       "layerCount": 2,
-      "sourceOrigin": "fusion"
-    },
-    {
-      "id": "153607c410e7db27",
-      "publishedAt": "2026-12-14T14:54:35+00:00",
-      "category": "Latin Amerika · Rio Times",
-      "title": "Colombia Oil Pipelines Hit in Arauca Attacks",
-      "summary": "Cenit, the pipeline arm of Ecopetrol, activated its emergency plan after attacks on two Arauca pipelines; Cenit names no group and flows are unclear. The post Colombia Oil Pipelines Hit in Arauca Attacks appeared first on The Rio Times .",
-      "sources": [
-        "https://www.riotimesonline.com/colombia-oil-pipelines-attacked-arauca-cenit-emergency-plan/"
-      ],
-      "corridors": [
-        "Latin Amerika – Balkan Narkotrafik"
-      ],
-      "isNew": true,
-      "layerCount": 1,
-      "sourceOrigin": "fusion"
-    },
-    {
-      "id": "965567a0b855f62b",
-      "publishedAt": "2026-12-14T14:45:16+00:00",
-      "category": "Latin Amerika · Rio Times",
-      "title": "Iron Ore Slump Drags Brazil’s Vale Lower",
-      "summary": "Shares of Brazilian miner Vale fell about 2% on 14 December 2026 and steelmakers slipped too; Vale estimates 2027 iron ore output at 325 to 340 million tonnes. The post Iron Ore Slump Drags Brazil’s Vale Lower appeared first on The Rio Times .",
-      "sources": [
-        "https://www.riotimesonline.com/vale-shares-fall-iron-ore-steelmakers-slip/"
-      ],
-      "corridors": [
-        "Latin Amerika – Balkan Narkotrafik"
-      ],
-      "isNew": true,
-      "layerCount": 1,
-      "sourceOrigin": "fusion"
-    },
-    {
-      "id": "81adb8e5781ebc10",
-      "publishedAt": "2026-12-14T13:25:20+00:00",
-      "category": "Latin Amerika · Rio Times",
-      "title": "Gunmen Kill 13 at Gathering in Colombia",
-      "summary": "Gunmen attacked young people at a house in Padilla, northern Cauca, late on 13 December 2026. Thirteen died; officials have not confirmed who did it or why. The post Gunmen Kill 13 at Gathering in Colombia appeared first on The Rio Times .",
-      "sources": [
-        "https://www.riotimesonline.com/gunmen-kill-13-padilla-cauca-colombia-massacre/"
-      ],
-      "corridors": [
-        "Latin Amerika – Balkan Narkotrafik"
-      ],
-      "isNew": true,
-      "layerCount": 1,
       "sourceOrigin": "fusion"
     },
     {
@@ -349,55 +401,7 @@
       "corridors": [
         "Küresel Genel"
       ],
-      "isNew": true,
-      "layerCount": 1,
-      "sourceOrigin": "fusion"
-    },
-    {
-      "id": "ead5bc02c4ebc25c",
-      "publishedAt": "2026-12-14T09:56:16+00:00",
-      "category": "Türkiye Hattı · Gümrük & Narkotik",
-      "title": "Kapıkule'de 150 milyon liralık uyuşturucu ele geçirildi: İki şoför tutuklandı - Sözcü Gazetesi",
-      "summary": "Kapıkule'de 150 milyon liralık uyuşturucu ele geçirildi: İki şoför tutuklandı Sözcü Gazetesi",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMirAFBVV95cUxQcFdZMUluWmU0N2gtM3NXRWotSDJHZGZZMjRpVTVITkQzdjdSTnB5Vno1eUZKcVNjUDB4WDlKd0g4bElyWFptUHlieWNpRTl0TkFEMG9CX2N3akVFMjdfQ0NJWXl1eHVvcjZJeG5XM0JlTGZoazNwLVg4Vk0xTk5RYU9fU2lOSVJwbkwyanQzWm5MMktFVnpaRTQ0QnhSR3J2ZmdUN21EeE1iX21p?oc=5"
-      ],
-      "corridors": [
-        "Türkiye & Doğu Akdeniz"
-      ],
-      "isNew": true,
-      "layerCount": 1,
-      "sourceOrigin": "fusion"
-    },
-    {
-      "id": "cf556890beb6bb75",
-      "publishedAt": "2026-12-14T09:23:14+00:00",
-      "category": "Türkiye Hattı · Gümrük & Narkotik",
-      "title": "Kapıkule'de ele geçirilen 175 kilo uyuşturucu ile ilgili 2 şüpheli tutuklandı - Milliyet",
-      "summary": "Kapıkule'de ele geçirilen 175 kilo uyuşturucu ile ilgili 2 şüpheli tutuklandı Milliyet",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMipwFBVV95cUxQMXhmMXJ0aXNmQkdpN1o4ZTlPWmNIckxVck5nQUdJRUZ5aGNVcDBsdW8zYzVvV3ZuWjNZSm4tZkVJZTNHWkNVckF0cGdnLUM0ZllwZGVvcS1ZVU5JbmRuVUEyMmMxUjZObGNvVlBkb0tQS1hSUFVKSG9XTjhYQmZkTGluUkQ2ZjZmU1hfYUkyNEplX2RlazRzVlZZbVJTSWlFVlpDb1NGdw?oc=5"
-      ],
-      "corridors": [
-        "Türkiye & Doğu Akdeniz"
-      ],
-      "isNew": true,
-      "layerCount": 1,
-      "sourceOrigin": "fusion"
-    },
-    {
-      "id": "dee59b1fb0985099",
-      "publishedAt": "2026-12-14T07:40:55+00:00",
-      "category": "Türkiye Hattı · Gümrük & Narkotik",
-      "title": "Kapıkule’deki Uyuşturucu Operasyonunda 2 Tutuklama - Batı Ekspres",
-      "summary": "Kapıkule’deki Uyuşturucu Operasyonunda 2 Tutuklama Batı Ekspres",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMilwFBVV95cUxNNkI3eHVmY0RNZkxPdXpIeXM0V0tPdjcybFNjTFBJeUE1UGkwSVkwMzhqVXZXVUhEWnNyR0RvYTM2cEhsRDRwWVc2VTR5WUtLVXBCQ3REeEd4VTdHVWtZUXRxaHR2VmRyRWtqeXZGRzZOS2xiaGpkNklzRDRfeXRJYTRmdDR1el9xYnNIV0ZERFFRcmVEOE5Z?oc=5"
-      ],
-      "corridors": [
-        "Türkiye & Doğu Akdeniz"
-      ],
-      "isNew": true,
+      "isNew": false,
       "layerCount": 1,
       "sourceOrigin": "fusion"
     },
@@ -434,18 +438,18 @@
       "sourceOrigin": "fusion"
     },
     {
-      "id": "244972afa231ef74",
-      "publishedAt": "2026-12-10T08:00:00+00:00",
+      "id": "d4a09cc60ebb7b4c",
+      "publishedAt": "2026-12-10T23:53:47+00:00",
       "category": "Regülasyon · FATF & AMLA",
-      "title": "Connecting Data: Bringing Information Together to Combat Financial Crime - United Nations Office on Drugs and Crime",
-      "summary": "Connecting Data: Bringing Information Together to Combat Financial Crime United Nations Office on Drugs and Crime",
+      "title": "Press Briefing Transcript: Julie Kozack, Director, Communications Department, December 10, 2026 - International Monetary Fund | IMF",
+      "summary": "Press Briefing Transcript: Julie Kozack, Director, Communications Department, December 10, 2026 International Monetary Fund | IMF",
       "sources": [
-        "https://news.google.com/rss/articles/CBMivAFBVV95cUxPQVZQUUFicjJFbC13NGpSQ1N4SjNPaWlyMnptQ1FONDhabXBmd05Ta2dDel9VSVdNdllJQWVLZnBrdG1hUUhLZU1EbWU2UEpVNVRRUGRxNnA2N0RYRjJtUHBfVHRselJneG1ib3BpT19HQmtIZjFBUEluMHp4VE9YLXg4WVhGdXlUbXUzaXNkVVJxRENHbFVXU2d3aVRqTF85Z19uQWcwRVRIVjdsUDdlMFJuWmdMblBlQ05Dbg?oc=5"
+        "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPYWtaSWdfek5XZGNGNzdmemxMUUwyS19nWkJWMXlXUnY1SFBhS3ZaWFpFQ0xFc0tFS2pUNXc4Ry13TUZGd3ZlUDlndV9fRG5yWEMxaFliWmJIaXpmejZ4eTRmenRxSWJSN1Y5dlFUdm5Hd2VPaDlrMndVWXBqVW9aUDk1S3RQa3FKWWJhWVYwWGc5MnpmcXZVUHV0NmliWVFPQi1yQktVU0hDQQ?oc=5"
       ],
       "corridors": [
-        "Küresel Genel"
+        "Makro Kırılganlık & Yaptırım Uyum"
       ],
-      "isNew": true,
+      "isNew": false,
       "layerCount": 1,
       "sourceOrigin": "fusion"
     },
@@ -466,11 +470,11 @@
       "sourceOrigin": "fusion"
     },
     {
-      "id": "d4705c1940c970b2",
+      "id": "704f5b4b2abde8c4",
       "publishedAt": "2026-12-08T14:32:33+00:00",
       "category": "ABD Kolluk & Yaptırım",
-      "title": "Iran-related Designations; Counter Terrorism Designations and Designation Removal; Counter Narcotics and Russia-related Designations Removals | Office of Foreig",
-      "summary": "Iran-related Designations; Counter Terrorism Designations and Designation Removal; Counter Narcotics and Russia-related Designations Removals | Office of Foreign Assets Control Office of Foreign Assets Control (.gov)",
+      "title": "Iran-related Designations; Counter Terrorism Designations and Designation Removal; Counter Narcotics and Russia-related Designations Removals - Office of Foreig",
+      "summary": "Iran-related Designations; Counter Terrorism Designations and Designation Removal; Counter Narcotics and Russia-related Designations Removals Office of Foreign Assets Control (.gov)",
       "sources": [
         "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1TZTB3ZUVZTGR4dGt0aksxaHE2YVRWZnNwOW00cl9FaVFCMjRyeHhrSUJyYXBRTzNmN3NxMGVTTGRORjRJd3I3dFV6c1phYjd0MFdvMnFjSjhKZHFVT3c?oc=5"
       ],
