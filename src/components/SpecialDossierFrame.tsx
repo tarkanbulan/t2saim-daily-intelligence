@@ -21,9 +21,22 @@ export default function SpecialDossierFrame({
     try {
       const doc = iframe.contentDocument;
       if (!doc || !doc.body) return;
-      const bodyH = doc.body.scrollHeight || 0;
+      const winY = doc.defaultView?.scrollY || 0;
+      const bodyScroll = doc.body.scrollHeight || 0;
+      const bodyRect = Math.ceil(doc.body.getBoundingClientRect().height || 0);
+      let maxBottom = 0;
+      const children = doc.body.children;
+      for (let i = 0; i < children.length; i += 1) {
+        const rect = children[i].getBoundingClientRect();
+        const b = Math.ceil((rect?.bottom || 0) + winY);
+        if (b > maxBottom) maxBottom = b;
+      }
+      let baseH = Math.max(bodyScroll, bodyRect, maxBottom, 600);
       const docH = doc.documentElement?.scrollHeight || 0;
-      const next = Math.max(bodyH, docH, 600) + 24;
+      if (baseH <= 650 && docH > baseH) {
+        baseH = docH;
+      }
+      const next = baseH + 48;
       setFrameHeight((prev) => (Math.abs(prev - next) > 4 ? next : prev));
     } catch {
       // Cross-origin fallback: leave current height untouched
@@ -102,6 +115,10 @@ export default function SpecialDossierFrame({
         });
       };
 
+      const handleDocClick = () => {
+        window.setTimeout(measureAndSync, 90);
+      };
+
       const syncTheme = (isDark: boolean) => {
         try {
           doc.body.classList.toggle("dark-mode", isDark);
@@ -124,6 +141,7 @@ export default function SpecialDossierFrame({
       window.addEventListener("t2saim-theme-change", onThemeEvt);
 
       doc.addEventListener("click", handleAnchorClick);
+      doc.addEventListener("click", handleDocClick);
 
       const resizeObs =
         typeof ResizeObserver !== "undefined"
@@ -138,13 +156,23 @@ export default function SpecialDossierFrame({
       mutObs?.observe(doc.body, {
         childList: true,
         subtree: true,
-        attributes: false,
+        attributes: true,
+        attributeFilter: ["class", "style"],
       });
 
       const onWinResize = () => measureAndSync();
       window.addEventListener("resize", onWinResize);
 
-      const timers = [150, 500, 1200, 2500].map((ms) =>
+      const cw = iframe.contentWindow;
+      const onInnerLoadOrResize = () => measureAndSync();
+      try {
+        cw?.addEventListener("load", onInnerLoadOrResize);
+        cw?.addEventListener("resize", onInnerLoadOrResize);
+      } catch {
+        // ignore
+      }
+
+      const timers = [100, 350, 900, 1800, 3500].map((ms) =>
         window.setTimeout(measureAndSync, ms)
       );
 
@@ -153,9 +181,16 @@ export default function SpecialDossierFrame({
       cleanupRef.current = () => {
         window.removeEventListener("t2saim-theme-change", onThemeEvt);
         doc.removeEventListener("click", handleAnchorClick);
+        doc.removeEventListener("click", handleDocClick);
         resizeObs?.disconnect();
         mutObs?.disconnect();
         window.removeEventListener("resize", onWinResize);
+        try {
+          cw?.removeEventListener("load", onInnerLoadOrResize);
+          cw?.removeEventListener("resize", onInnerLoadOrResize);
+        } catch {
+          // ignore
+        }
         timers.forEach((t) => window.clearTimeout(t));
       };
     } catch {
@@ -164,13 +199,41 @@ export default function SpecialDossierFrame({
   }, [measureAndSync]);
 
   useEffect(() => {
+    const checkHydratedLoad = () => {
+      try {
+        const doc = iframeRef.current?.contentDocument;
+        if (
+          !cleanupRef.current &&
+          doc?.readyState === "complete" &&
+          doc.body &&
+          doc.body.childElementCount > 0
+        ) {
+          handleLoad();
+          return true;
+        }
+      } catch {
+        // ignore
+      }
+      return false;
+    };
+
+    checkHydratedLoad();
+    const fallbackTimers = [100, 350, 900, 2000, 4000].map((ms) =>
+      window.setTimeout(() => {
+        if (!checkHydratedLoad()) {
+          measureAndSync();
+        }
+      }, ms)
+    );
+
     return () => {
+      fallbackTimers.forEach((t) => window.clearTimeout(t));
       if (cleanupRef.current) {
         cleanupRef.current();
         cleanupRef.current = null;
       }
     };
-  }, []);
+  }, [src, handleLoad, measureAndSync]);
 
   return (
     <iframe
