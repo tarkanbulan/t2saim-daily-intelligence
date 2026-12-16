@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
-  "updatedAtUtc": "2026-12-15T05:00:27Z",
-  "updatedAtTsi": "15.12.2026 08:00 UTC+3",
+  "updatedAtUtc": "2026-12-16T05:00:25Z",
+  "updatedAtTsi": "16.12.2026 08:00 UTC+3",
   "generator": "gcp-free-tier-interdiction-radar",
   "scheduleTsi": "Her gün 08:00 TSİ (05:00 UTC)",
   "summary": {
@@ -9,7 +9,7 @@
     "vectorA": 51,
     "vectorB": 6,
     "vectorC": 3,
-    "countriesCovered": 16
+    "countriesCovered": 15
   },
   "feeds": [
     {
@@ -33,8 +33,8 @@
       "name": "BM Güvenlik Konseyi Yaptırım Akışı",
       "vector": "A",
       "url": "https://news.un.org/feed/subscribe/en/news/topic/peace-and-security/feed/rss.xml",
-      "status": "ok",
-      "itemsFetched": 4
+      "status": "err:ParseError",
+      "itemsFetched": 0
     },
     {
       "id": "icij-feed",
@@ -86,6 +86,130 @@
     }
   ],
   "alerts": [
+    {
+      "id": "tr-legal-tr-db7a28082c",
+      "date": "2026-12-15",
+      "vector": "A",
+      "vectorLabel": "Türkiye Hukuk, Tahkim & Soruşturma",
+      "severity": "high",
+      "agency": "Türkiye Hukuk & Soruşturma Radarı",
+      "title": "AİHM'den üç yeni karar daha: \"Türkiye toplam 46 kişinin haklarını ihlâl etti\" - Bianet",
+      "summary": "AİHM'den üç yeni karar daha: \"Türkiye toplam 46 kişinin haklarını ihlâl etti\" Bianet",
+      "country": "Türkiye",
+      "iso3": "TUR",
+      "lat": 39.9334,
+      "lon": 32.8597,
+      "entities": [
+        "Türkiye Hukuk & Soruşturma Radarı",
+        "Türkiye",
+        "Türkiye Hukuk & Tahkim"
+      ],
+      "sourceName": "Türkiye Mahkeme, Tahkim, MASAK & Soruşturma (TR)",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOLTc4Wjdqc3ptWFpJc0dDemxINXNqeU01MXYwOUthYThYVjFiY1FQYU5sSzRRb2ppUkEzU0tjdWp4eXc0RnZtc2NDb3RtNkZqRHdiU05iTng4SE9jRXc4TTBaS29DdmZ1ZmFodVIySFd0ZFhTTWVpN3VRWnN6cUJaT1BtLWtQZ3I0WFRDd1gwZ2R1RUJ3UEp0T2ZidXdHWl9GTzE2ZjlyZVYwdw?oc=5"
+    },
+    {
+      "id": "tr-legal-tr-919a5700a4",
+      "date": "2026-12-15",
+      "vector": "A",
+      "vectorLabel": "Türkiye Hukuk, Tahkim & Soruşturma",
+      "severity": "high",
+      "agency": "Türkiye Hukuk & Soruşturma Radarı",
+      "title": "Halkbank Kadınlar Türkiye Kupası 2026-2027 Dörtlü Finali Kocaeli’nde düzenlenecek - Fenerbahce.org",
+      "summary": "Halkbank Kadınlar Türkiye Kupası 2026-2027 Dörtlü Finali Kocaeli’nde düzenlenecek Fenerbahce.org",
+      "country": "Türkiye",
+      "iso3": "TUR",
+      "lat": 39.9334,
+      "lon": 32.8597,
+      "entities": [
+        "Türkiye Hukuk & Soruşturma Radarı",
+        "Türkiye",
+        "Türkiye Hukuk & Tahkim"
+      ],
+      "sourceName": "Türkiye Mahkeme, Tahkim, MASAK & Soruşturma (TR)",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOVV91X3dINkhjbDFfbVU4dUFDTk1FbXJTVTBsRXJQRk96VjAzd0RPX1g1aDFSWXRUU2E5X1Z6NDV0N3NHWTZrT1lUZ2pZUHpzY1F2cVNYNUlnZEVUVTNHdFdsdzhqWFJfVXJRODJpc1ZzUFQ1R0ZDWkpZS1pyNlhMd0wzMVdkRGxwSUJXNGI4U1ZBSGU5SzNxVXpXWS15M1dKSHBZVUZnWjlLVTIxQ2RMMzZKLWdXWWpWdGQwcDRtU1ZyYi1wR1R3VG9HMHAwRktoSWdqd2x1eE4?oc=5"
+    },
+    {
+      "id": "tr-legal-en-90aa34448c",
+      "date": "2026-12-15",
+      "vector": "A",
+      "vectorLabel": "Türkiye Hukuk, Tahkim & Soruşturma",
+      "severity": "high",
+      "agency": "Uluslararası Hukuk & Tahkim Radarı",
+      "title": "Turkey violated lawmaker’s right to serve out his term by stripping him of his seat, ECtHR rules - Stockholm Center for Freedom",
+      "summary": "Turkey violated lawmaker’s right to serve out his term by stripping him of his seat, ECtHR rules Stockholm Center for Freedom",
+      "country": "Türkiye",
+      "iso3": "TUR",
+      "lat": 39.9334,
+      "lon": 32.8597,
+      "entities": [
+        "Uluslararası Hukuk & Tahkim Radarı",
+        "Türkiye",
+        "Türkiye Hukuk & Tahkim"
+      ],
+      "sourceName": "Türkiye Uluslararası Mahkeme & Tahkim (Halkbank / ICSID / DOJ / ECHR)",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPRTVlWThMZEdIRzI5WUxaeDEzaWxBbklfRHQ3Y0tIWHQyUl9JTU1wSmhvMW41WnRqS2JFSkJiMkJMYVpaX09YcDJFbkJyUW0zajBwRGpMVzNZSF9CNk1VY3llN2t2TkJ1dVpnc2doMmtoajhRQi05MVVzc0JzLW84OHU2NjJvYTA2d2hiMTlhemRkMThjS2FWalJZb09WMVNvWVVhY2I0ODQzN0dhUGdQTWs5QTNyVzhPRWZz?oc=5"
+    },
+    {
+      "id": "tr-legal-en-1635ff0c6d",
+      "date": "2026-12-15",
+      "vector": "A",
+      "vectorLabel": "Türkiye Hukuk, Tahkim & Soruşturma",
+      "severity": "high",
+      "agency": "Uluslararası Hukuk & Tahkim Radarı",
+      "title": "Recent Commercial Arbitration Trends In Turkey - Legal 500",
+      "summary": "Recent Commercial Arbitration Trends In Turkey Legal 500",
+      "country": "Türkiye",
+      "iso3": "TUR",
+      "lat": 39.9334,
+      "lon": 32.8597,
+      "entities": [
+        "Uluslararası Hukuk & Tahkim Radarı",
+        "Türkiye",
+        "Türkiye Hukuk & Tahkim"
+      ],
+      "sourceName": "Türkiye Uluslararası Mahkeme & Tahkim (Halkbank / ICSID / DOJ / ECHR)",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPY2VaQUNWNFI2NC1Ddklyd3c4TTZoQTNsVzc1Vl9SMkdLdEZmUUF3ak5HUEtaNVhsWnRvaFp0QzlYbXlmemljODduTmhkZlVibzNJSk44ZWN6S3V1cXY1ejBfdVJmSEJqZktUU0tkMGJpNUwxbWNNVERVaDN5TmhtLTZQa09SZWE4ejZ3UUxEXzJseW5ISlhrZVZKWDBXWTBwYjB4U1h0eXZuRWM5YVRpNWE2UXVWVzA?oc=5"
+    },
+    {
+      "id": "ofac-2304f167cb",
+      "date": "2026-12-15",
+      "vector": "A",
+      "vectorLabel": "Resmi Yaptırım & Statü",
+      "severity": "critical",
+      "agency": "US OFAC",
+      "title": "Cyber-related Designations",
+      "summary": "US OFAC Resmi Güncelleme (2026-12-15): Cyber-related Designations",
+      "country": "Küresel / Çoklu Bölge",
+      "iso3": "USA",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "entities": [
+        "US OFAC",
+        "Küresel / Çoklu Bölge"
+      ],
+      "sourceName": "US OFAC Recent Actions",
+      "sourceUrl": "https://ofac.treasury.gov/recent-actions/20261215"
+    },
+    {
+      "id": "icij-feed-bedca9d431",
+      "date": "2026-12-15",
+      "vector": "B",
+      "vectorLabel": "Büyük Veri Sızıntısı & Araştırma",
+      "severity": "high",
+      "agency": "ICIJ",
+      "title": "EU states are shirking requirements to bolster access to beneficial ownership registries",
+      "summary": "The legal deadline for countries to give journalists and NGOs access to the data passed in July. Months later, most member states still haven’t complied.",
+      "country": "Küresel / Çoklu Bölge",
+      "iso3": "USA",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "entities": [
+        "ICIJ",
+        "Küresel / Çoklu Bölge"
+      ],
+      "sourceName": "ICIJ Investigative Feed",
+      "sourceUrl": "https://www.icij.org/news/2026/12/eu-states-are-shirking-requirements-to-bolster-access-to-beneficial-ownership-registries/"
+    },
     {
       "id": "unsc-sanctions-8f21469eee",
       "date": "2026-12-14",
@@ -188,6 +312,27 @@
       ],
       "sourceName": "Türkiye Mahkeme, Tahkim, MASAK & Soruşturma (TR)",
       "sourceUrl": "https://news.google.com/rss/articles/CBMid0FVX3lxTE44ZzdTYVhYMVZGZWFrVXllMzlwTjUxWF9fQ1JKWU1OaERVWG4wNWlTWVdDUVlMSmtOdEJaZmJlQTRVemprc09vd3daQzRBcGJJbEZNVGI4SUo5dDE3aS1vVElpZTc3RDNQZVB6OFlNeDJ4WU5fZXpJ?oc=5"
+    },
+    {
+      "id": "tr-legal-en-a8e1be13ba",
+      "date": "2026-12-12",
+      "vector": "A",
+      "vectorLabel": "Türkiye Hukuk, Tahkim & Soruşturma",
+      "severity": "high",
+      "agency": "Uluslararası Hukuk & Tahkim Radarı",
+      "title": "Missouri Department of Conservation approves 2027-2028 turkey and deer hunting dates - KOMU 8",
+      "summary": "Missouri Department of Conservation approves 2027-2028 turkey and deer hunting dates KOMU 8",
+      "country": "Türkiye",
+      "iso3": "TUR",
+      "lat": 39.9334,
+      "lon": 32.8597,
+      "entities": [
+        "Uluslararası Hukuk & Tahkim Radarı",
+        "Türkiye",
+        "Türkiye Hukuk & Tahkim"
+      ],
+      "sourceName": "Türkiye Uluslararası Mahkeme & Tahkim (Halkbank / ICSID / DOJ / ECHR)",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxPT0RacUc0OE45am95dG5fOWhEOVdob3A1eGtVUXVDQk9UWC1UaXVnU0NhTXRrcXl1S1lZNEFOdnlIejl2UHZ6LVQ5LWZDLTlBSHlWejRuS2xiUmZxQk41a2p1Qkw1MFVTdnR3V2FVSE1ZYjlYWVlrRm1reG9yV240ZHpBbWMxTmIycUh1WVhUbEZ1eDI1b0JFNWptVXA3Q20tZms5U2RfOG8xTzlRQjI5RG5ueFdNNkpyZzFEOHBZUk1ha3pEMDNBWnlXeWJNMzJvM3FWUkZSRmVVZVEtMHdzMVU1cm1MRGRIa0l0eTVyWHVDSU5YS1ZhZUZn0gH_AUFVX3lxTFBmWVgyLUsxaXNyTGtVMWpRYjFzbWlXVVFzdTdqcmxxclhiWWMyM0gtSXhvekg4elNsSmU3Vm5jaXRpM1dDeno5aWQzbUtLM3ZtR2FTdm1zWmMzd0R2OUFwdmNxYjMwUFFqNjNVY0RQQ2tzM3NDVzVXR0ZqalJ1WDBqcnhwQ3B0ZFBOZWtQTmhGeFdkU2hJVjhSdUdSNU9tMDFZYUVtQUlYTVAzc0Zlcnc4bjFOREQzVTM1M0M1eE5QMkZEMGRHUkttM0RHeUU2WjNSZ0x0YTdya1N6Z01oUU5NNS0yeUV6RVptY1huOXJQWVhBaWYtZ0djMnowUUI2QQ?oc=5"
     },
     {
       "id": "tr-legal-en-5f1dd63f41",
@@ -1181,150 +1326,6 @@
       ],
       "sourceName": "T.C. İçişleri Bakanlığı",
       "sourceUrl": "https://www.icisleri.gov.tr/mersinde-uluslararasi-uyusturucu-madde-ticaretine-yonelik-duzenlenen-ortak-operasyonda-136-kilogram-kokain-ele-gecirildi"
-    },
-    {
-      "id": "tr-legal-en-8a2a547d89",
-      "date": "2026-11-27",
-      "vector": "A",
-      "vectorLabel": "Türkiye Hukuk, Tahkim & Soruşturma",
-      "severity": "high",
-      "agency": "Uluslararası Hukuk & Tahkim Radarı",
-      "title": "Turkey's capital markets catch cold from funds crisis - Reuters",
-      "summary": "Turkey's capital markets catch cold from funds crisis Reuters",
-      "country": "Türkiye",
-      "iso3": "TUR",
-      "lat": 39.9334,
-      "lon": 32.8597,
-      "entities": [
-        "Uluslararası Hukuk & Tahkim Radarı",
-        "Türkiye",
-        "Türkiye Hukuk & Tahkim"
-      ],
-      "sourceName": "Türkiye Uluslararası Mahkeme & Tahkim (Halkbank / ICSID / DOJ / ECHR)",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNS3lROFVRYjM4YU8zM0VfZjVwMEVLZC1oNWtyUmRzZThnYkNwa28yZlNMRDhBaHAwMkdfQ0lObE1ZSjZEb1dMNzdORFdBSEI3aXZpRl9Rb2xOTEI2SklOellmVHVlVG1qT1BMM0JKdWhpX2NyRWowOVoxTnA4TnVOSDJuTURmd0xHR3VKakhHblU0M3NwVGpZQ0JZU0swbmZtcUxR?oc=5"
-    },
-    {
-      "id": "tr-icisleri-2026-11-27-73il-2761kg",
-      "date": "2026-11-27",
-      "vector": "A",
-      "vectorLabel": "Narkotrafik Yakalama & Rota",
-      "severity": "critical",
-      "agency": "T.C. İçişleri Bakanlığı (EGM Narkotik)",
-      "title": "Türkiye 73 İl Narkotik Operasyonu: 2 Ton 761 kg Uyuşturucu ve 1.918.300 Hap Ele Geçirildi",
-      "summary": "Son 2 haftada İstanbul, Mersin, Edirne, Ağrı, Hakkari, Hatay, İzmir ve Kocaeli dahil 73 ilde düzenlenen operasyonlarda 2 ton 761 kg 598 g uyuşturucu madde, 1.918.300 hap ele geçirildi; 1.870 şüpheliden 1.017 kişi tutuklandı.",
-      "country": "Türkiye",
-      "iso3": "TUR",
-      "lat": 39.9334,
-      "lon": 32.8597,
-      "entities": [
-        "EGM Narkotik",
-        "73 İl",
-        "2.761 kg Madde / 1,91M Hap"
-      ],
-      "sourceName": "T.C. İçişleri Bakanlığı",
-      "sourceUrl": "https://www.icisleri.gov.tr/73-ilde-son-2-haftada-duzenlenen-uyusturucu-operasyonlarinda-2-ton-761-kilogram-598-gram-uyusturucu-madde-ele-gecirildi"
-    },
-    {
-      "id": "es-guardiacivil-2026-11-27-cantabizk",
-      "date": "2026-11-27",
-      "vector": "A",
-      "vectorLabel": "Kara Para Aklama & Mal Varlığı Blokesi",
-      "severity": "critical",
-      "agency": "İspanya Guardia Civil",
-      "title": "İspanya Operación Cantabizk: 391.645 € Nakit, 200 Bin € Banka ve ~3,6 Milyon € Varlık Blokesi",
-      "summary": "Barselona–Cantabria–Bizkaia koridorunda çökertilen narkotik ve kara para aklama şebekesinde gizli bölmeli araçlar, lüks saatler, 391.645 EUR nakit ele geçirildi; 200.000 EUR banka hesabı ve ~3,6 milyon EUR taşınır varlık bloke edildi.",
-      "country": "İspanya",
-      "iso3": "ESP",
-      "lat": 43.263,
-      "lon": -2.935,
-      "entities": [
-        "Operación Cantabizk",
-        "3,6M EUR Bloke",
-        "Bizkaia / Barselona"
-      ],
-      "sourceName": "Guardia Civil",
-      "sourceUrl": "https://web.guardiacivil.es/es/destacados/noticias/Seis-detenidos-y-mas-de-medio-millon-de-euros-intervenidos-en-una-operacion-contra-el-trafico-de-drogas-en-Bizkaia-Cantabria-y-Barcelona/"
-    },
-    {
-      "id": "tr-legal-en-c0b083ee67",
-      "date": "2026-11-26",
-      "vector": "A",
-      "vectorLabel": "Türkiye Hukuk, Tahkim & Soruşturma",
-      "severity": "high",
-      "agency": "Uluslararası Hukuk & Tahkim Radarı",
-      "title": "European rights court faults Turkey for opening lawyer’s letter to jailed judge who heard controversial coup trial - Stockholm Center for Freedom",
-      "summary": "European rights court faults Turkey for opening lawyer’s letter to jailed judge who heard controversial coup trial Stockholm Center for Freedom",
-      "country": "Türkiye",
-      "iso3": "TUR",
-      "lat": 39.9334,
-      "lon": 32.8597,
-      "entities": [
-        "Uluslararası Hukuk & Tahkim Radarı",
-        "Türkiye",
-        "Türkiye Hukuk & Tahkim"
-      ],
-      "sourceName": "Türkiye Uluslararası Mahkeme & Tahkim (Halkbank / ICSID / DOJ / ECHR)",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPdFV6YzVXVmpwYUIta2RzRENwd1kycWt2cjdHeG1DcklZVW1DSF9HSmROWVpZd3dDaDAyTHJ0NDhZemVuSE5CdFZQM2twYXJvQm03RnFIcXE3RkJLRnFITEVpZW04aVJwVVd2UXNmNjc1N2NraXFrX055NXh6RVNod0owMXR5bURXaklMekFzaHdUYU10bF9wbno0eDRDVDdaWks1V1pTX0xXeVpGemNqRUU1M1dVRGpVVjBKOFRKMGhfbzRYUVlNYV9iNFI0dF9qU2VLRA?oc=5"
-    },
-    {
-      "id": "es-interior-2026-11-26-cadiz-1823kg",
-      "date": "2026-11-26",
-      "vector": "A",
-      "vectorLabel": "Narkotrafik Yakalama & Rota",
-      "severity": "critical",
-      "agency": "İspanya İçişleri Bakanlığı (Policía Nacional & Guardia Civil)",
-      "title": "Cádiz (Luna Llena-Manantia): Yeraltı Zulalarında 1.823 kg Kokain ve 171.300 € Nakit",
-      "summary": "Atlantik / Guadalquivir Nehri ağzından Cádiz ve Sevilla hattına uzanan koridorda yeraltı sığınaklarında (zulos subterráneos) 1.823 kg kokain, 35 kg+ esrar ve 171.300 EUR nakit ele geçirildi.",
-      "country": "İspanya",
-      "iso3": "ESP",
-      "lat": 36.5271,
-      "lon": -6.2886,
-      "entities": [
-        "Cádiz / Guadalquivir",
-        "1.823 kg Kokain",
-        "Luna Llena-Manantia"
-      ],
-      "sourceName": "İspanya İçişleri Bakanlığı",
-      "sourceUrl": "https://www.interior.gob.es/opencms/es/detalle/articulo/Desarticulada-una-red-de-narcotrafico-en-Cadiz-con-mas-de-1.800-kilos-de-cocaina-ocultos-en-zulos-subterraneos/"
-    },
-    {
-      "id": "unsc-2026-11-25-aegean",
-      "date": "2026-11-25",
-      "vector": "A",
-      "vectorLabel": "Resmi Yaptırım & Statü",
-      "severity": "high",
-      "agency": "BM Güvenlik Konseyi (UNSC)",
-      "title": "BM Güvenlik Konseyi, Yasa Dışı Libya Petrol İhracatı Nedeniyle 'Aegean' Tankerini Kara Listeye Aldı",
-      "summary": "BM Güvenlik Konseyi Libya Yaptırımlar Komitesi, yasa dışı ham petrol yükleme ve taşıma faaliyetleri gerekçesiyle 'Aegean' adlı tankeri uluslararası denizcilik yaptırım listesine ekledi.",
-      "country": "Libya",
-      "iso3": "LBY",
-      "lat": 32.8872,
-      "lon": 13.1913,
-      "entities": [
-        "Vessel Aegean"
-      ],
-      "sourceName": "UN Security Council",
-      "sourceUrl": "https://main.un.org/securitycouncil/en/sanctions/information"
-    },
-    {
-      "id": "icij-feed-5d0192b218",
-      "date": "2026-11-25",
-      "vector": "B",
-      "vectorLabel": "Büyük Veri Sızıntısı & Araştırma",
-      "severity": "high",
-      "agency": "ICIJ",
-      "title": "Statement: ICIJ battles to protect source behind Pornhub documents story",
-      "summary": "After Aylo, Pornhub's parent company, sought to restrain us from publishing a story based on court records, ICIJ prevailed. Now a federal judge has ordered us to explain why we shouldn't be forced to reveal our source.",
-      "country": "Küresel / Çoklu Bölge",
-      "iso3": "USA",
-      "lat": 38.9072,
-      "lon": -77.0369,
-      "entities": [
-        "ICIJ",
-        "Küresel / Çoklu Bölge"
-      ],
-      "sourceName": "ICIJ Investigative Feed",
-      "sourceUrl": "https://www.icij.org/inside-icij/2026/11/statement-icij-battles-to-protect-source-behind-pornhub-documents-story/"
     }
   ]
 }
