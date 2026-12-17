@@ -1,15 +1,15 @@
 {
   "schemaVersion": "1.0",
-  "updatedAtUtc": "2026-12-16T05:00:25Z",
-  "updatedAtTsi": "16.12.2026 08:00 UTC+3",
+  "updatedAtUtc": "2026-12-17T05:00:25Z",
+  "updatedAtTsi": "17.12.2026 08:00 UTC+3",
   "generator": "gcp-free-tier-interdiction-radar",
   "scheduleTsi": "Her gün 08:00 TSİ (05:00 UTC)",
   "summary": {
     "totalAlerts": 60,
-    "vectorA": 51,
-    "vectorB": 6,
+    "vectorA": 53,
+    "vectorB": 4,
     "vectorC": 3,
-    "countriesCovered": 15
+    "countriesCovered": 14
   },
   "feeds": [
     {
@@ -33,8 +33,8 @@
       "name": "BM Güvenlik Konseyi Yaptırım Akışı",
       "vector": "A",
       "url": "https://news.un.org/feed/subscribe/en/news/topic/peace-and-security/feed/rss.xml",
-      "status": "err:ParseError",
-      "itemsFetched": 0
+      "status": "ok",
+      "itemsFetched": 4
     },
     {
       "id": "icij-feed",
@@ -87,6 +87,148 @@
   ],
   "alerts": [
     {
+      "id": "tr-legal-tr-4b0c52504e",
+      "date": "2026-12-17",
+      "vector": "A",
+      "vectorLabel": "Türkiye Hukuk, Tahkim & Soruşturma",
+      "severity": "high",
+      "agency": "Türkiye Hukuk & Soruşturma Radarı",
+      "title": "İstanbul Tahkim Merkezi’nden TBB’ye ziyaret - Türkiye Barolar Birliği",
+      "summary": "İstanbul Tahkim Merkezi’nden TBB’ye ziyaret Türkiye Barolar Birliği",
+      "country": "Türkiye",
+      "iso3": "TUR",
+      "lat": 39.9334,
+      "lon": 32.8597,
+      "entities": [
+        "Türkiye Hukuk & Soruşturma Radarı",
+        "Türkiye",
+        "Türkiye Hukuk & Tahkim"
+      ],
+      "sourceName": "Türkiye Mahkeme, Tahkim, MASAK & Soruşturma (TR)",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNT09LVjlzdkgxZ3BmR3B1QUg1REc5dXk0cGJGRk4yUUhrdFJiY3AxZzVGNkJCOFlQZ0NHWmhEOFhxdEpfY0VDVVo1MU9UUnljTUFVV3Yzako1RGNGYk52UVpydWRkYTBDQmJ0MW9lMXQtcEMxMHk0YjdpdWFrblNyUXQ2MGM2bDdSRWxz?oc=5"
+    },
+    {
+      "id": "unsc-sanctions-b0bc938d9f",
+      "date": "2026-12-16",
+      "vector": "A",
+      "vectorLabel": "Resmi Yaptırım & Statü",
+      "severity": "high",
+      "agency": "BM Güvenlik Konseyi",
+      "title": "Security Council LIVE: How do we make peace last?",
+      "summary": "Wars appear to be escalating in every region of the world, affecting millions as efforts continue to establish lasting peace agreements. The UN Security Council under the gavel of Liberia – which knows all too well the horror of unchecked war – is holding an open debate Tuesday to discuss how best to make peace last.",
+      "country": "Küresel / Çoklu Bölge",
+      "iso3": "USA",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "entities": [
+        "BM Güvenlik Konseyi",
+        "Küresel / Çoklu Bölge"
+      ],
+      "sourceName": "BM Güvenlik Konseyi Yaptırım Akışı",
+      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169013"
+    },
+    {
+      "id": "tr-legal-en-2c1cd5ec9f",
+      "date": "2026-12-16",
+      "vector": "A",
+      "vectorLabel": "Türkiye Hukuk, Tahkim & Soruşturma",
+      "severity": "high",
+      "agency": "Uluslararası Hukuk & Tahkim Radarı",
+      "title": "Turkey violated lawmaker’s right to serve out his term by stripping him of his seat, ECtHR rules - Turkish Minute",
+      "summary": "Turkey violated lawmaker’s right to serve out his term by stripping him of his seat, ECtHR rules Turkish Minute",
+      "country": "Türkiye",
+      "iso3": "TUR",
+      "lat": 39.9334,
+      "lon": 32.8597,
+      "entities": [
+        "Uluslararası Hukuk & Tahkim Radarı",
+        "Türkiye",
+        "Türkiye Hukuk & Tahkim"
+      ],
+      "sourceName": "Türkiye Uluslararası Mahkeme & Tahkim (Halkbank / ICSID / DOJ / ECHR)",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQQmhMSVUzMUdlbXNvc21qeUxxemM2MUlFZWFiemY1V043czB4bDFMY1dmY0hhN0NrcGpSQnIxSE1zMTJsNzlfU0dFSmJYLTgyOUdyWlc3eDlxeEs2Z2RTX3BmMzExS01NMjF0dVRWTnR2NDVjTUxoQ044WmNiRjkxSmlKX2s0S29RWlIyU0ZwVjBhc0tranFWNzZneDAzWi1CVmNJR1RsWU5fZnNleGRLUFRiMXRSV2tLV191LWJTRmphajVONDNUVF95cUprLUZHMXfSAdcBQVVfeXFMTXIzanFmUkFhT1FCVEJPd1VIcnFENGpLdnl6NVVJWDZ5M1RUVDhUVVhoNDNKYUdXMVRXS25nMERtQ0I4S3VhR1RiY2duLWM4cXlVRS1YTVh1Vk5WN2kwM2hoY1h2MDZXMG9HbWpIV1FIUG5ZdldOUDdjRG1OTExRUEJDcDY2NndFQUhabkJaUjZGT2hVNkVocm14N1lkR1JZOVJMcFZzM3JfUDRzc3hiWVhrSFl4RFFVLVY2Z05JSHFZOVQ1aGh1RDJlcVVoWTJHX2xSNWZfTXc?oc=5"
+    },
+    {
+      "id": "ofac-1571a42a40",
+      "date": "2026-12-16",
+      "vector": "A",
+      "vectorLabel": "Resmi Yaptırım & Statü",
+      "severity": "critical",
+      "agency": "US OFAC",
+      "title": "Counter Narcotics Designations; Counter Narcotics and North Korea Designations Removals",
+      "summary": "US OFAC Resmi Güncelleme (2026-12-16): Counter Narcotics Designations; Counter Narcotics and North Korea Designations Removals",
+      "country": "Kuzey Kore",
+      "iso3": "PRK",
+      "lat": 39.0392,
+      "lon": 125.7625,
+      "entities": [
+        "US OFAC",
+        "Kuzey Kore"
+      ],
+      "sourceName": "US OFAC Recent Actions",
+      "sourceUrl": "https://ofac.treasury.gov/recent-actions/20261216"
+    },
+    {
+      "id": "icij-feed-c67c013213",
+      "date": "2026-12-16",
+      "vector": "B",
+      "vectorLabel": "Büyük Veri Sızıntısı & Araştırma",
+      "severity": "high",
+      "agency": "ICIJ",
+      "title": "Cuts hollowed out agencies fighting a record wave of scams, watchdog finds",
+      "summary": "The Government Accountability Office, Congress's nonpartisan watchdog, says agencies that fight fraud have lost staff and expertise as reported fraud losses passed $19 billion.",
+      "country": "Küresel / Çoklu Bölge",
+      "iso3": "USA",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "entities": [
+        "ICIJ",
+        "Küresel / Çoklu Bölge"
+      ],
+      "sourceName": "ICIJ Investigative Feed",
+      "sourceUrl": "https://www.icij.org/news/2026/12/cuts-hollowed-out-agencies-fighting-a-record-wave-of-scams-watchdog-finds/"
+    },
+    {
+      "id": "unsc-sanctions-ac61fc3b96",
+      "date": "2026-12-15",
+      "vector": "A",
+      "vectorLabel": "Resmi Yaptırım & Statü",
+      "severity": "high",
+      "agency": "BM Güvenlik Konseyi",
+      "title": "Security Council LIVE: Young peacebuilders need a seat at the table, funding and protection",
+      "summary": "Eleven years after the Security Council first recognised that young people have a vital part to play in building lasting peace, ambassadors are meeting in New York Tuesday to take stock. There has been real progress, but young peacebuilders still too often lack influence, funding and protection – and the space to speak out is shrinking.",
+      "country": "Küresel / Çoklu Bölge",
+      "iso3": "USA",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "entities": [
+        "BM Güvenlik Konseyi",
+        "Küresel / Çoklu Bölge"
+      ],
+      "sourceName": "BM Güvenlik Konseyi Yaptırım Akışı",
+      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169008"
+    },
+    {
+      "id": "unsc-sanctions-621b8cdb9a",
+      "date": "2026-12-15",
+      "vector": "A",
+      "vectorLabel": "Resmi Yaptırım & Statü",
+      "severity": "high",
+      "agency": "BM Güvenlik Konseyi",
+      "title": "Security Council LIVE: ‘Libya must not become an arena for external conflict’",
+      "summary": "Libya’s long-stalled path to elections opened up in August, when rival blocs signed a UN-brokered deal for presidential and parliamentary polls under a unified government within two years. The country’s de facto upper house of parliament – The High Council of State – initially rejected it, but ambassadors heard Tuesday in New York that more than half its members have now signed on. Meanwhile insecurity, smuggling and...",
+      "country": "Libya",
+      "iso3": "LBY",
+      "lat": 32.8872,
+      "lon": 13.1913,
+      "entities": [
+        "BM Güvenlik Konseyi",
+        "Libya"
+      ],
+      "sourceName": "BM Güvenlik Konseyi Yaptırım Akışı",
+      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169006"
+    },
+    {
       "id": "tr-legal-tr-db7a28082c",
       "date": "2026-12-15",
       "vector": "A",
@@ -127,6 +269,27 @@
       ],
       "sourceName": "Türkiye Mahkeme, Tahkim, MASAK & Soruşturma (TR)",
       "sourceUrl": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOVV91X3dINkhjbDFfbVU4dUFDTk1FbXJTVTBsRXJQRk96VjAzd0RPX1g1aDFSWXRUU2E5X1Z6NDV0N3NHWTZrT1lUZ2pZUHpzY1F2cVNYNUlnZEVUVTNHdFdsdzhqWFJfVXJRODJpc1ZzUFQ1R0ZDWkpZS1pyNlhMd0wzMVdkRGxwSUJXNGI4U1ZBSGU5SzNxVXpXWS15M1dKSHBZVUZnWjlLVTIxQ2RMMzZKLWdXWWpWdGQwcDRtU1ZyYi1wR1R3VG9HMHAwRktoSWdqd2x1eE4?oc=5"
+    },
+    {
+      "id": "tr-legal-tr-636fac9ca0",
+      "date": "2026-12-15",
+      "vector": "A",
+      "vectorLabel": "Türkiye Hukuk, Tahkim & Soruşturma",
+      "severity": "high",
+      "agency": "Türkiye Hukuk & Soruşturma Radarı",
+      "title": "AİHM'den Ahmet Yıldırım kararı: Türkiye mahkum oldu, tazminat ödenecek - Gazete Oksijen",
+      "summary": "AİHM'den Ahmet Yıldırım kararı: Türkiye mahkum oldu, tazminat ödenecek Gazete Oksijen",
+      "country": "Türkiye",
+      "iso3": "TUR",
+      "lat": 39.9334,
+      "lon": 32.8597,
+      "entities": [
+        "Türkiye Hukuk & Soruşturma Radarı",
+        "Türkiye",
+        "Türkiye Hukuk & Tahkim"
+      ],
+      "sourceName": "Türkiye Mahkeme, Tahkim, MASAK & Soruşturma (TR)",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQcWdidWNXWlFLSzN5cE9zQmVUQWN0bVB2c1owRUt2MTBzR1Y5NWtBN3NDT21jaHdYNVVPSGFiQVppdjg3N3NNLTQ3MXkzYUprWXhreEQ1bVBDZEZyczNUOTJyZ3ZjZzUtYUtQelhuYzJpcERfUHp1ZWpxUllvVUVRck8tbVd1SG9QQUUxLVM1dHBTRWZNamU4cDBDZ0xkQTJzYTcyLTlzeTlmREd0?oc=5"
     },
     {
       "id": "tr-legal-en-90aa34448c",
@@ -249,6 +412,27 @@
       ],
       "sourceName": "BM Güvenlik Konseyi Yaptırım Akışı",
       "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1168998"
+    },
+    {
+      "id": "tr-legal-en-91b6c40bed",
+      "date": "2026-12-14",
+      "vector": "A",
+      "vectorLabel": "Türkiye Hukuk, Tahkim & Soruşturma",
+      "severity": "high",
+      "agency": "Uluslararası Hukuk & Tahkim Radarı",
+      "title": "Turkey's Celebi takes India to arbitration under 1998 investment treaty - Decode Civils",
+      "summary": "Turkey's Celebi takes India to arbitration under 1998 investment treaty Decode Civils",
+      "country": "Türkiye",
+      "iso3": "TUR",
+      "lat": 39.9334,
+      "lon": 32.8597,
+      "entities": [
+        "Uluslararası Hukuk & Tahkim Radarı",
+        "Türkiye",
+        "Türkiye Hukuk & Tahkim"
+      ],
+      "sourceName": "Türkiye Uluslararası Mahkeme & Tahkim (Halkbank / ICSID / DOJ / ECHR)",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxQM2lhM2s1emtFcmNjb1FIS3l6cWNKSjItWFYwS281NzVSM21KMlNmTG5mQVJ6d0tjcU14cHAzVTFjRmlaMkxpcnFwaEtNRDdVOTEzck1EVmN0ZFlmWmU0N0dXdElkbE9NOU1xNTRmdHhnTWpwbFlLaU1JZEV5b3hibUZnSTVJSmhWVWtSdU5ka21RdG9MdXo0RWhkUlNWdFJHcVhrNUFtdUM3LVJhNHNvUlV2b1I5aEJSRlMyOUp3M3ZJM08yVE1sMzZIRlBkR0xsalBlUHhWOTNIT0piOVFzc0N2WjNvdkcwNkw0TFAtNTAtbExERkE?oc=5"
     },
     {
       "id": "ofac-db62b52018",
@@ -1139,193 +1323,6 @@
       ],
       "sourceName": "US OFAC Recent Actions",
       "sourceUrl": "https://ofac.treasury.gov/recent-actions"
-    },
-    {
-      "id": "ofac-0ead6dd609",
-      "date": "2026-12-02",
-      "vector": "A",
-      "vectorLabel": "Resmi Yaptırım & Statü",
-      "severity": "critical",
-      "agency": "US OFAC",
-      "title": "Iran-related Designation",
-      "summary": "US OFAC Resmi Güncelleme (2026-12-02): Iran-related Designation",
-      "country": "İran",
-      "iso3": "IRN",
-      "lat": 35.6892,
-      "lon": 51.389,
-      "entities": [
-        "US OFAC",
-        "İran"
-      ],
-      "sourceName": "US OFAC Recent Actions",
-      "sourceUrl": "https://ofac.treasury.gov/recent-actions/20261202"
-    },
-    {
-      "id": "icij-feed-d034542a29",
-      "date": "2026-12-02",
-      "vector": "B",
-      "vectorLabel": "Büyük Veri Sızıntısı & Araştırma",
-      "severity": "high",
-      "agency": "ICIJ",
-      "title": "Bahamas bank chair helped Kuwaiti official hide $31.5M in bribes, UK civil court finds",
-      "summary": "A previously unreported judgment includes a critical assessment of Deltec Bank Chair Jean Chalopin, a French entrepreneur who was called as a witness in the civil suit.",
-      "country": "Birleşik Krallık",
-      "iso3": "GBR",
-      "lat": 51.5074,
-      "lon": -0.1278,
-      "entities": [
-        "ICIJ",
-        "Birleşik Krallık"
-      ],
-      "sourceName": "ICIJ Investigative Feed",
-      "sourceUrl": "https://www.icij.org/news/2026/12/bahamas-bank-chair-helped-kuwaiti-official-hide-31-5m-in-bribes-uk-civil-court-finds/"
-    },
-    {
-      "id": "fincen-2026-12-02-ubl-uae",
-      "date": "2026-12-02",
-      "vector": "A",
-      "vectorLabel": "Resmi Yaptırım & Statü",
-      "severity": "critical",
-      "agency": "US FinCEN / US Treasury",
-      "title": "FinCEN, Pakistan Merkezli United Bank Limited'in BAE Şubelerine Section 311 Kesinti Kuralı Önerdi ($775M+ İran Gölge Bankacılığı)",
-      "summary": "FinCEN, USA PATRIOT Act Section 311 kapsamında United Bank Limited UAE (UBL Digital Bank) şubelerini birincil kara para aklama endişesi taşıyan yabancı finans kurumu ilan ederek ABD muhabir bankacılığından kesmeyi önerdi. Ocak 2024'ten bu yana 18 paravan şirket üzerinden 775 milyon doların üzerinde İran bağlantılı gölge bankacılık akışı tespit edildi; kural 30 günlük kamuoyu yorum sürecine açıldı.",
-      "country": "Birleşik Arap Emirlikleri",
-      "iso3": "ARE",
-      "lat": 25.2048,
-      "lon": 55.2708,
-      "entities": [
-        "United Bank Limited UAE",
-        "UBL Digital Bank",
-        "Omer Farooq Butt",
-        "Mohammad Hossein Shamkhani"
-      ],
-      "sourceName": "US Treasury / FinCEN",
-      "sourceUrl": "https://www.fincen.gov/news-room/news-releases"
-    },
-    {
-      "id": "tr-legal-en-9112c50b9a",
-      "date": "2026-12-01",
-      "vector": "A",
-      "vectorLabel": "Türkiye Hukuk, Tahkim & Soruşturma",
-      "severity": "high",
-      "agency": "Uluslararası Hukuk & Tahkim Radarı",
-      "title": "Halkbank raises $802M loan, signalling renewed access after US case - Dealroom",
-      "summary": "Halkbank raises $802M loan, signalling renewed access after US case Dealroom",
-      "country": "Türkiye",
-      "iso3": "TUR",
-      "lat": 39.9334,
-      "lon": 32.8597,
-      "entities": [
-        "Uluslararası Hukuk & Tahkim Radarı",
-        "Küresel / Çoklu Bölge",
-        "Türkiye Hukuk & Tahkim"
-      ],
-      "sourceName": "Türkiye Uluslararası Mahkeme & Tahkim (Halkbank / ICSID / DOJ / ECHR)",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNWWpOUTdpamRqU1pJakNPRHA0STFocHhZQ2x4aWVmUVI5bEVNU2toMG41MTF3eGNQXzVvV1l3Q0Zndk13c21BYjFfcXl6RXAtVE11QVdpWTZxT1hXOTAtTEN5THh1Rk1ObnhxWk9sdWhCbWFZbTdDYVdCT2lILXF4WkR3U0JnVldmT1pyN0hVekMzdk4teDk3LVhPX1ozQWRh?oc=5"
-    },
-    {
-      "id": "es-elpais-2026-12-01-barcelona-port",
-      "date": "2026-12-01",
-      "vector": "B",
-      "vectorLabel": "Liman Sızma Ağı (Bağımsız Basın)",
-      "severity": "high",
-      "agency": "El País (Mossos / Guardia Civil / Gümrük)",
-      "title": "Barselona Limanı Kokain Sızma Operasyonu: 39 Gözaltı (Panama Hattı, Bağlantılı 7 Ton)",
-      "summary": "Panama çıkışlı kokain sevkiyatlarına yönelik Barselona Limanı içi istifçi/liman sızma ağına karşı ~1.000 polisle düzenlenen operasyonda 39 şüpheli gözaltına alındı.",
-      "country": "İspanya",
-      "iso3": "ESP",
-      "lat": 41.3874,
-      "lon": 2.1686,
-      "entities": [
-        "Barselona Limanı",
-        "Panama → İspanya",
-        "39 Gözaltı"
-      ],
-      "sourceName": "El País",
-      "sourceUrl": "https://elpais.com/espana/catalunya/2026-12-01/un-millar-de-policias-actuan-en-operativo-contra-el-trafico-de-cocaina-con-epicentro-en-barcelona.html"
-    },
-    {
-      "id": "tr-legal-tr-e902a73a20",
-      "date": "2026-11-30",
-      "vector": "A",
-      "vectorLabel": "Türkiye Hukuk, Tahkim & Soruşturma",
-      "severity": "high",
-      "agency": "Türkiye Hukuk & Soruşturma Radarı",
-      "title": "Vanlı Kara Haydar dosyasında MASAK raporu ortaya çıktı - NTV Haber",
-      "summary": "Vanlı Kara Haydar dosyasında MASAK raporu ortaya çıktı NTV Haber",
-      "country": "Türkiye",
-      "iso3": "TUR",
-      "lat": 39.9334,
-      "lon": 32.8597,
-      "entities": [
-        "Türkiye Hukuk & Soruşturma Radarı",
-        "Küresel / Çoklu Bölge",
-        "Türkiye Hukuk & Tahkim"
-      ],
-      "sourceName": "Türkiye Mahkeme, Tahkim, MASAK & Soruşturma (TR)",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQQS1OaVVBeXRvUHFqMG5iU1BfNllwMF9GV0JXZG5kTkpzZkF2QjM1Y2JHZi1DWTgwVUpyT3AzMHNlcWhjemRzUnhYaERMazdGcVd5c1BFNzFuTjN1d3RCZk1QczZITUR5MncyM3NxWWt1bnFaUWRZWmJ3OGhzaFBEMExldU5nYTNwZnFyRGFyQ3U4TmdMQ3dHamhPZW1XMWRKVEHSAacBQVVfeXFMT2hZZ21NOGkxR0F6TWV6N1BFcm45YmlxVHh1eXJmTjJ6YmRPa0VfU0QzRk1kb1JUT1NYTEd0Y3hvLUJpQUcyRVRxaURFakFWRTJZempaM1hpUGdCeXNXdU1ZbEFvZGUzMWtCaUJ4Y3VrZDNWb0w4QkpZdHBIU3pQWkVuVEYzeXNZbXFJS2k1V1RVbV9tMVg3X0Fwa2pUU1F6aEVENjNZMjA?oc=5"
-    },
-    {
-      "id": "tr-legal-en-deedd2a483",
-      "date": "2026-11-30",
-      "vector": "A",
-      "vectorLabel": "Türkiye Hukuk, Tahkim & Soruşturma",
-      "severity": "critical",
-      "agency": "Uluslararası Hukuk & Tahkim Radarı",
-      "title": "OFAC Adds Lebanon Metals Entity to SDGT Sanctions - CASRAI",
-      "summary": "OFAC Adds Lebanon Metals Entity to SDGT Sanctions CASRAI",
-      "country": "Türkiye",
-      "iso3": "TUR",
-      "lat": 39.9334,
-      "lon": 32.8597,
-      "entities": [
-        "Uluslararası Hukuk & Tahkim Radarı",
-        "Lübnan",
-        "Türkiye Hukuk & Tahkim"
-      ],
-      "sourceName": "Türkiye Uluslararası Mahkeme & Tahkim (Halkbank / ICSID / DOJ / ECHR)",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNSTFzTGg1RnNZSEg4dmN3MjhiM0tMdlR0SlY3UFpubnFUMUNFNkw3cGRiZ1M3SzZZV3htZ3l1dFNtWFY1dWJpdk5VVEtCSkhTLW1GeFZ0RG5UWnVYSXNSdEt2NGM5N3lLUDdmelpkRGZxNEQ2ZFI2d2ItOVgteDQ1RUdObEs3UVJHbUlSMUtHcElHMlVmVjdWeFZxVy1tMzNxMW5UeWhFaVZPT0hi?oc=5"
-    },
-    {
-      "id": "icij-feed-a3c169f339",
-      "date": "2026-11-30",
-      "vector": "B",
-      "vectorLabel": "Büyük Veri Sızıntısı & Araştırma",
-      "severity": "high",
-      "agency": "ICIJ",
-      "title": "North Koreans infiltrated Canadian workforce in weapons financing scheme, CBC documentary finds",
-      "summary": "In a new investigative documentary, ICIJ media partner CBC News explores the long reach of a fraud plaguing employers throughout the world.",
-      "country": "Kuzey Kore",
-      "iso3": "PRK",
-      "lat": 39.0392,
-      "lon": 125.7625,
-      "entities": [
-        "ICIJ",
-        "Kuzey Kore"
-      ],
-      "sourceName": "ICIJ Investigative Feed",
-      "sourceUrl": "https://www.icij.org/news/2026/11/north-koreans-infiltrated-canadian-workforce-as-part-of-weapons-financing-scheme-cbc-documentary-finds/"
-    },
-    {
-      "id": "tr-icisleri-2026-11-29-mersin-136kg",
-      "date": "2026-11-29",
-      "vector": "A",
-      "vectorLabel": "Narkotrafik Yakalama & Rota",
-      "severity": "critical",
-      "agency": "T.C. İçişleri Bakanlığı (Jandarma / Sahil Güvenlik)",
-      "title": "Mersin Taşucu Limanı: Brezilya Çıkışlı Gemide 136 kg Kokain Yakalandı (~600 Milyon TL)",
-      "summary": "Brezilya çıkışlı Kamerun bayraklı geminin balast boşluğuna halatla bağlanmış halde yaklaşık 600 milyon TL piyasa değerinde 136 kg kokain ele geçirildi; 4 şüpheli yakalandı. Rota: Brezilya → Deniz yolu → Mersin/Taşucu.",
-      "country": "Türkiye",
-      "iso3": "TUR",
-      "lat": 36.3167,
-      "lon": 33.8833,
-      "entities": [
-        "Mersin / Taşucu",
-        "Brezilya → Türkiye Rotası",
-        "136 kg Kokain"
-      ],
-      "sourceName": "T.C. İçişleri Bakanlığı",
-      "sourceUrl": "https://www.icisleri.gov.tr/mersinde-uluslararasi-uyusturucu-madde-ticaretine-yonelik-duzenlenen-ortak-operasyonda-136-kilogram-kokain-ele-gecirildi"
     }
   ]
 }
