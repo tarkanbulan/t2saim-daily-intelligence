@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
-  "updatedAtUtc": "2026-12-17T05:00:25Z",
-  "updatedAtTsi": "17.12.2026 08:00 UTC+3",
+  "updatedAtUtc": "2026-12-18T05:00:26Z",
+  "updatedAtTsi": "18.12.2026 08:00 UTC+3",
   "generator": "gcp-free-tier-interdiction-radar",
   "scheduleTsi": "Her gün 08:00 TSİ (05:00 UTC)",
   "summary": {
@@ -9,7 +9,7 @@
     "vectorA": 53,
     "vectorB": 4,
     "vectorC": 3,
-    "countriesCovered": 14
+    "countriesCovered": 13
   },
   "feeds": [
     {
@@ -33,8 +33,8 @@
       "name": "BM Güvenlik Konseyi Yaptırım Akışı",
       "vector": "A",
       "url": "https://news.un.org/feed/subscribe/en/news/topic/peace-and-security/feed/rss.xml",
-      "status": "ok",
-      "itemsFetched": 4
+      "status": "err:ParseError",
+      "itemsFetched": 0
     },
     {
       "id": "icij-feed",
@@ -87,6 +87,27 @@
   ],
   "alerts": [
     {
+      "id": "tr-legal-tr-6d558e5c09",
+      "date": "2026-12-17",
+      "vector": "A",
+      "vectorLabel": "Türkiye Hukuk, Tahkim & Soruşturma",
+      "severity": "high",
+      "agency": "Türkiye Hukuk & Soruşturma Radarı",
+      "title": "Halkbank Kadınlar Türkiye Kupası 2026-2027 Dörtlü Final biletleri satışa çıktı - Fenerbahce.org",
+      "summary": "Halkbank Kadınlar Türkiye Kupası 2026-2027 Dörtlü Final biletleri satışa çıktı Fenerbahce.org",
+      "country": "Türkiye",
+      "iso3": "TUR",
+      "lat": 39.9334,
+      "lon": 32.8597,
+      "entities": [
+        "Türkiye Hukuk & Soruşturma Radarı",
+        "Türkiye",
+        "Türkiye Hukuk & Tahkim"
+      ],
+      "sourceName": "Türkiye Mahkeme, Tahkim, MASAK & Soruşturma (TR)",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQZkNtaUJsNFctRDRqNXFqZnVFT3ViY3VHOWpYdVlpbkh1d0EwUmdmUG1rVzFaWXBVejcwN3pwX09QZGZ3QlRYUmZDUXIzNjRtNTFqTGJ0ZmtDNG41VEk1V2k2U0JBMFRxaUVjSm9MdmxoN3pmdzZxU1VlbllGUlZkMHlWcWdILWNZOUlsck93U2xsTzdibmVFeUVLS1hJTlhyVkFXdjYyVW5PVUJJWlFEOWxqSzk2Q2hwNzZpazJiLWFhbUpKbzU2VEtQM0UwSmlDR2xvMA?oc=5"
+    },
+    {
       "id": "tr-legal-tr-4b0c52504e",
       "date": "2026-12-17",
       "vector": "A",
@@ -106,6 +127,26 @@
       ],
       "sourceName": "Türkiye Mahkeme, Tahkim, MASAK & Soruşturma (TR)",
       "sourceUrl": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNT09LVjlzdkgxZ3BmR3B1QUg1REc5dXk0cGJGRk4yUUhrdFJiY3AxZzVGNkJCOFlQZ0NHWmhEOFhxdEpfY0VDVVo1MU9UUnljTUFVV3Yzako1RGNGYk52UVpydWRkYTBDQmJ0MW9lMXQtcEMxMHk0YjdpdWFrblNyUXQ2MGM2bDdSRWxz?oc=5"
+    },
+    {
+      "id": "ofac-3fba4cdec0",
+      "date": "2026-12-17",
+      "vector": "A",
+      "vectorLabel": "Resmi Yaptırım & Statü",
+      "severity": "critical",
+      "agency": "US OFAC",
+      "title": "Venezuela-related Designation Removal",
+      "summary": "US OFAC Resmi Güncelleme (2026-12-17): Venezuela-related Designation Removal",
+      "country": "Venezuela",
+      "iso3": "VEN",
+      "lat": 10.4806,
+      "lon": -66.9036,
+      "entities": [
+        "US OFAC",
+        "Venezuela"
+      ],
+      "sourceName": "US OFAC Recent Actions",
+      "sourceUrl": "https://ofac.treasury.gov/recent-actions/20261217"
     },
     {
       "id": "unsc-sanctions-b0bc938d9f",
@@ -1282,47 +1323,6 @@
       ],
       "sourceName": "Türkiye Mahkeme, Tahkim, MASAK & Soruşturma (TR)",
       "sourceUrl": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1OY0VNQUtfLS1oS1h2TVJaTjVOWFZTR05PcDRXa3JOVERmTmJtd2VNOTlmY1d0Um4tWGZIc0Z6RFhzdGJoRXBENl9TbE9kY1hPRlplOHhpVDc0b2tYZFFIeXNTOVFYeDU4TTdzNzR5TFE2VTRmdWlfaA?oc=5"
-    },
-    {
-      "id": "tr-legal-en-f78c4a7c7d",
-      "date": "2026-12-02",
-      "vector": "A",
-      "vectorLabel": "Türkiye Hukuk, Tahkim & Soruşturma",
-      "severity": "critical",
-      "agency": "Uluslararası Hukuk & Tahkim Radarı",
-      "title": "ECtHR rules Turkey unlawfully jailed women’s rights activist on terrorism charges - Stockholm Center for Freedom",
-      "summary": "ECtHR rules Turkey unlawfully jailed women’s rights activist on terrorism charges Stockholm Center for Freedom",
-      "country": "Türkiye",
-      "iso3": "TUR",
-      "lat": 39.9334,
-      "lon": 32.8597,
-      "entities": [
-        "Uluslararası Hukuk & Tahkim Radarı",
-        "Türkiye",
-        "Türkiye Hukuk & Tahkim"
-      ],
-      "sourceName": "Türkiye Uluslararası Mahkeme & Tahkim (Halkbank / ICSID / DOJ / ECHR)",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQTk1wcEl3dUJHX08ybUNrcmpoUEh4YlJPdkVRQ3lTQlptdlNvMlVlOFNQX1Z4T2pKa1JMVXROZTJpMHNhR2o2WEFVTmlxSW1fci1LZlJ0c1htR2huYmVhRjBwTTdBNkJDSU40T1NzOGEzdi1ldlA3YTZPX3pldENmVFlXOVdrSF9XR3FGM3BOeTVqMC1QOXV4OUhTV1h6U01kdWxsMFJJQ0g?oc=5"
-    },
-    {
-      "id": "ofac-2026-12-02-dubai-iran",
-      "date": "2026-12-02",
-      "vector": "A",
-      "vectorLabel": "Resmi Yaptırım & Statü",
-      "severity": "high",
-      "agency": "US OFAC",
-      "title": "US OFAC, Dubai Merkezli İran Bağlantılı Finans Operatörünü SDN Listesine Aldı",
-      "summary": "OFAC, İran gölge bankacılığı ve yaptırım delme ağıyla bağlantılı Dubai merkezli ilişki yöneticisi ve paravan şirket kurulum mekanizmasını hedef alan SDN yaptırım güncellemesi yayımladı.",
-      "country": "Birleşik Arap Emirlikleri",
-      "iso3": "ARE",
-      "lat": 24.4539,
-      "lon": 54.3773,
-      "entities": [
-        "Omer Farooq Butt",
-        "Dubai Front Network"
-      ],
-      "sourceName": "US OFAC Recent Actions",
-      "sourceUrl": "https://ofac.treasury.gov/recent-actions"
     }
   ]
 }
