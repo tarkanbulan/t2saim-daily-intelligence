@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
-  "updatedAtUtc": "2026-12-18T05:00:26Z",
-  "updatedAtTsi": "18.12.2026 08:00 UTC+3",
+  "updatedAtUtc": "2026-12-19T05:00:25Z",
+  "updatedAtTsi": "19.12.2026 08:00 UTC+3",
   "generator": "gcp-free-tier-interdiction-radar",
   "scheduleTsi": "Her gün 08:00 TSİ (05:00 UTC)",
   "summary": {
@@ -9,7 +9,7 @@
     "vectorA": 53,
     "vectorB": 4,
     "vectorC": 3,
-    "countriesCovered": 13
+    "countriesCovered": 12
   },
   "feeds": [
     {
@@ -17,8 +17,8 @@
       "name": "US Treasury / OFAC Recent Actions",
       "vector": "A",
       "url": "https://ofac.treasury.gov/recent-actions",
-      "status": "ok",
-      "itemsFetched": 6
+      "status": "empty",
+      "itemsFetched": 0
     },
     {
       "id": "fincen-press",
@@ -33,8 +33,8 @@
       "name": "BM Güvenlik Konseyi Yaptırım Akışı",
       "vector": "A",
       "url": "https://news.un.org/feed/subscribe/en/news/topic/peace-and-security/feed/rss.xml",
-      "status": "err:ParseError",
-      "itemsFetched": 0
+      "status": "ok",
+      "itemsFetched": 3
     },
     {
       "id": "icij-feed",
@@ -86,6 +86,46 @@
     }
   ],
   "alerts": [
+    {
+      "id": "unsc-sanctions-d55e40db1f",
+      "date": "2026-12-17",
+      "vector": "A",
+      "vectorLabel": "Resmi Yaptırım & Statü",
+      "severity": "high",
+      "agency": "BM Güvenlik Konseyi",
+      "title": "Security Council LIVE: From Golan to Gaza, Middle East remains on edge",
+      "summary": "A day after an Israeli strike killed four UN peacekeepers and injured 11 others in the Golan, the Security Council met on Thursday to discuss the UN force that has watched over the Israel-Syria ceasefire since 1974, patrolling a designated buffer zone. Members will then turn to Israel’s occupation of Palestinian territory as families in Gaza shelter in flooded tents and settler violence continues in the West Bank.",
+      "country": "Suriye",
+      "iso3": "SYR",
+      "lat": 33.5138,
+      "lon": 36.2765,
+      "entities": [
+        "BM Güvenlik Konseyi",
+        "Suriye"
+      ],
+      "sourceName": "BM Güvenlik Konseyi Yaptırım Akışı",
+      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169019"
+    },
+    {
+      "id": "unsc-sanctions-06cf6a408a",
+      "date": "2026-12-17",
+      "vector": "A",
+      "vectorLabel": "Resmi Yaptırım & Statü",
+      "severity": "high",
+      "agency": "BM Güvenlik Konseyi",
+      "title": "Security Council LIVE: Bringing peacekeepers’ killers to justice",
+      "summary": "Nearly 4,500 UN peacekeepers have lost their lives in service since 1948 – four just on Wednesday due to Israeli fire in the Golan. But bringing those who deliberately target Blue Helmets to justice remains an uphill struggle. Six months after the Security Council unanimously called for stronger action, council members are meeting in New York to take stock of progress and the obstacles still in the way. Follow live m...",
+      "country": "Küresel / Çoklu Bölge",
+      "iso3": "USA",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "entities": [
+        "BM Güvenlik Konseyi",
+        "Küresel / Çoklu Bölge"
+      ],
+      "sourceName": "BM Güvenlik Konseyi Yaptırım Akışı",
+      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169024"
+    },
     {
       "id": "tr-legal-tr-6d558e5c09",
       "date": "2026-12-17",
@@ -1282,47 +1322,6 @@
       ],
       "sourceName": "Europol",
       "sourceUrl": "https://www.europol.europa.eu/media-press/newsroom/news/bulgarian-led-europol-taskforce-leads-to-136-arrests-for-migrant-smuggling-across-eastern-balkans"
-    },
-    {
-      "id": "unsc-sanctions-7713871f94",
-      "date": "2026-12-02",
-      "vector": "A",
-      "vectorLabel": "Resmi Yaptırım & Statü",
-      "severity": "high",
-      "agency": "BM Güvenlik Konseyi",
-      "title": "Security Council LIVE: Yemen’s renewed war drives record hunger and mass displacement",
-      "summary": "The relative calm that followed Yemen’s 2022 truce has collapsed. Renewed fighting, economic freefall and shrinking aid budgets are pushing needs ever higher. The Security Council is in session to discuss the faltering peace effort and a humanitarian crisis that aid agencies warn is getting worse by the week. Follow below for live coverage.",
-      "country": "Kızıldeniz / Yemen",
-      "iso3": "YEM",
-      "lat": 15.3694,
-      "lon": 44.191,
-      "entities": [
-        "BM Güvenlik Konseyi",
-        "Kızıldeniz / Yemen"
-      ],
-      "sourceName": "BM Güvenlik Konseyi Yaptırım Akışı",
-      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1168917"
-    },
-    {
-      "id": "tr-legal-tr-5d74267829",
-      "date": "2026-12-02",
-      "vector": "A",
-      "vectorLabel": "Türkiye Hukuk, Tahkim & Soruşturma",
-      "severity": "high",
-      "agency": "Türkiye Hukuk & Soruşturma Radarı",
-      "title": "Bosch ve Siemens’e Türkiye’de soruşturma açıldı - ShiftDelete.Net",
-      "summary": "Bosch ve Siemens’e Türkiye’de soruşturma açıldı ShiftDelete.Net",
-      "country": "Türkiye",
-      "iso3": "TUR",
-      "lat": 39.9334,
-      "lon": 32.8597,
-      "entities": [
-        "Türkiye Hukuk & Soruşturma Radarı",
-        "Türkiye",
-        "Türkiye Hukuk & Tahkim"
-      ],
-      "sourceName": "Türkiye Mahkeme, Tahkim, MASAK & Soruşturma (TR)",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1OY0VNQUtfLS1oS1h2TVJaTjVOWFZTR05PcDRXa3JOVERmTmJtd2VNOTlmY1d0Um4tWGZIc0Z6RFhzdGJoRXBENl9TbE9kY1hPRlplOHhpVDc0b2tYZFFIeXNTOVFYeDU4TTdzNzR5TFE2VTRmdWlfaA?oc=5"
     }
   ]
 }
