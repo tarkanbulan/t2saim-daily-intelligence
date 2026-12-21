@@ -1,15 +1,15 @@
 {
-  "updatedAt": "2026-12-20T18:00:03Z",
-  "updatedAtTsi": "20.12.2026 21:00 UTC+3",
+  "updatedAt": "2026-12-21T06:00:02Z",
+  "updatedAtTsi": "21.12.2026 09:00 UTC+3",
   "scheduleTsi": "Her gün 09:00 ve 21:00 TSİ (06:00 & 18:00 UTC)",
   "fusionMeta": {
     "totalScanned": 99,
     "uniqueSignals": 94,
     "publishedItems": 25,
-    "newSinceLastRun": 8,
+    "newSinceLastRun": 13,
     "activeSources": 16,
     "totalSources": 19,
-    "elapsedSec": 32.22,
+    "elapsedSec": 32.2,
     "openskyAircraft": null,
     "openskyDelta": null,
     "layerCounts": {
@@ -43,7 +43,7 @@
         ]
       },
       {
-        "corridor": "Latin Amerika – Balkan Narkotrafik",
+        "corridor": "AB / AMLA & Avrupa Limanları",
         "signalCount": 11,
         "independentLayers": 3,
         "layers": [
@@ -53,8 +53,8 @@
         ]
       },
       {
-        "corridor": "AB / AMLA & Avrupa Limanları",
-        "signalCount": 11,
+        "corridor": "Latin Amerika – Balkan Narkotrafik",
+        "signalCount": 10,
         "independentLayers": 3,
         "layers": [
           "A",
@@ -74,7 +74,7 @@
       },
       {
         "corridor": "Makro Kırılganlık & Yaptırım Uyum",
-        "signalCount": 6,
+        "signalCount": 7,
         "independentLayers": 2,
         "layers": [
           "D",
@@ -85,8 +85,24 @@
   },
   "items": [
     {
+      "id": "13e37a8b0a456b95",
+      "publishedAt": "2026-12-21T06:00:02.385710+00:00",
+      "category": "Makro Kırılganlık · World Bank API",
+      "title": "World Bank WDI Resmi Makro Kesit (2026-12-16): 9 Ülke Reel GSYH Büyümesi",
+      "summary": "ALB (2025): 3.66%; BEL (2025): 0.98%; CAN (2025): 1.85%; GRC (2025): 2.07%; LUX (2025): 0.64%; LVA (2025): 2.44%; ROU (2025): 0.76%; TUR (2025): 3.74%; UKR (2025): 1.82%",
+      "sources": [
+        "https://api.worldbank.org/v2/country/CAN;ALB;BEL;GRC;LVA;LUX;ROU;TUR;UKR/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=60&mrv=2"
+      ],
+      "corridors": [
+        "Makro Kırılganlık & Yaptırım Uyum"
+      ],
+      "isNew": false,
+      "layerCount": 1,
+      "sourceOrigin": "fusion"
+    },
+    {
       "id": "20d71985c52af509",
-      "publishedAt": "2026-12-20T18:00:03.994065+00:00",
+      "publishedAt": "2026-12-21T06:00:02.385710+00:00",
       "category": "Gümrük & El Koyma · US CBP",
       "title": "CBP officers at San Luis Port of Entry unwrap major drug seizures amid busy holiday season",
       "summary": "US CBP El Koyma: CBP officers at San Luis Port of Entry unwrap major drug seizures amid busy holiday season",
@@ -102,7 +118,7 @@
     },
     {
       "id": "58bef02ccd3fa695",
-      "publishedAt": "2026-12-20T18:00:03.994065+00:00",
+      "publishedAt": "2026-12-21T06:00:02.385710+00:00",
       "category": "Gümrük & El Koyma · US CBP",
       "title": "Philadelphia CBP officers intercept ecstasy and ketamine being smuggled to Florida",
       "summary": "US CBP El Koyma: Philadelphia CBP officers intercept ecstasy and ketamine being smuggled to Florida",
@@ -118,7 +134,7 @@
     },
     {
       "id": "6ec395f2ea824e1a",
-      "publishedAt": "2026-12-20T18:00:03.994065+00:00",
+      "publishedAt": "2026-12-21T06:00:02.385710+00:00",
       "category": "Gümrük & El Koyma · US CBP",
       "title": "CBP modifies Withhold Release Order on Giant Manufacturing Co. Ltd.",
       "summary": "US CBP El Koyma: CBP modifies Withhold Release Order on Giant Manufacturing Co. Ltd.",
@@ -134,7 +150,7 @@
     },
     {
       "id": "fa90a5e57beb3377",
-      "publishedAt": "2026-12-20T18:00:03.994065+00:00",
+      "publishedAt": "2026-12-21T06:00:02.385710+00:00",
       "category": "Gümrük & El Koyma · US CBP",
       "title": "CBP announces temporary holiday hours for outbound lanes at Colombia Solidarity Bridge",
       "summary": "US CBP El Koyma: CBP announces temporary holiday hours for outbound lanes at Colombia Solidarity Bridge",
@@ -150,16 +166,33 @@
       "sourceOrigin": "fusion"
     },
     {
-      "id": "13e37a8b0a456b95",
-      "publishedAt": "2026-12-20T18:00:03.994065+00:00",
-      "category": "Makro Kırılganlık · World Bank API",
-      "title": "World Bank WDI Resmi Makro Kesit (2026-12-16): 9 Ülke Reel GSYH Büyümesi",
-      "summary": "ALB (2025): 3.66%; BEL (2025): 0.98%; CAN (2025): 1.85%; GRC (2025): 2.07%; LUX (2025): 0.64%; LVA (2025): 2.44%; ROU (2025): 0.76%; TUR (2025): 3.74%; UKR (2025): 1.82%",
+      "id": "79af622f5e4acb22",
+      "publishedAt": "2026-12-21T06:00:02.385710+00:00",
+      "category": "Gümrük & El Koyma · US CBP",
+      "title": "CBP extends expanded hours for empty trailers at Colombia Solidarity Bridge through March 5, 2027",
+      "summary": "US CBP El Koyma: CBP extends expanded hours for empty trailers at Colombia Solidarity Bridge through March 5, 2027",
       "sources": [
-        "https://api.worldbank.org/v2/country/CAN;ALB;BEL;GRC;LVA;LUX;ROU;TUR;UKR/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=60&mrv=2"
+        "https://www.cbp.gov/newsroom/local-media-release/cbp-extends-expanded-hours-empty-trailers-colombia-solidarity-bridge"
       ],
       "corridors": [
-        "Makro Kırılganlık & Yaptırım Uyum"
+        "ABD / OFAC & FinCEN",
+        "Latin Amerika – Balkan Narkotrafik"
+      ],
+      "isNew": false,
+      "layerCount": 1,
+      "sourceOrigin": "fusion"
+    },
+    {
+      "id": "8002bb5b9e6e4ad0",
+      "publishedAt": "2026-12-21T06:00:02.385710+00:00",
+      "category": "Gümrük & El Koyma · US CBP",
+      "title": "Over 36 pounds of Methamphetamine intercepted by Indianapolis CBP",
+      "summary": "US CBP El Koyma: Over 36 pounds of Methamphetamine intercepted by Indianapolis CBP",
+      "sources": [
+        "https://www.cbp.gov/newsroom/national-media-release/over-36-pounds-methamphetamine-intercepted-indianapolis-cbp"
+      ],
+      "corridors": [
+        "ABD / OFAC & FinCEN"
       ],
       "isNew": false,
       "layerCount": 1,
@@ -167,7 +200,7 @@
     },
     {
       "id": "9146779edd1f5a71",
-      "publishedAt": "2026-12-20T18:00:03.994065+00:00",
+      "publishedAt": "2026-12-21T06:00:02.385710+00:00",
       "category": "Avrupa Koridoru · Europol",
       "title": "How Europe tracks down its wanted fugitives",
       "summary": "The European Network of Fugitive Active Search Teams (ENFAST), supported by Europol, has delivered further operational results in the search for fugitives wanted for serious crimes across Europe.Between September and November 2026, 30 fugitives were arrested as part of a Europol-led operational action that brought together in Spain specialised fugitive investigators from six European countries. Two further fugitives wanted internationally...",
@@ -183,7 +216,7 @@
     },
     {
       "id": "a2bca54e35c145ad",
-      "publishedAt": "2026-12-20T18:00:03.994065+00:00",
+      "publishedAt": "2026-12-21T06:00:02.385710+00:00",
       "category": "Avrupa Koridoru · Europol",
       "title": "Beyond money laundering: Europol exposes the financial architecture of organised crime",
       "summary": "Europol today released its European Financial and Economic Crime Threat Assessment 2026, revealing how criminal networks exploit an increasingly complex financial architecture to sustain and expand their operations across the EU.",
@@ -200,7 +233,7 @@
     },
     {
       "id": "3bc1e0132da98e7c",
-      "publishedAt": "2026-12-20T18:00:03.994065+00:00",
+      "publishedAt": "2026-12-21T06:00:02.385710+00:00",
       "category": "Avrupa Koridoru · Europol",
       "title": "One security in focus: Europol announces its 2026 photo competition winner",
       "summary": "Europol has announced the winner of Capture26, this year’s edition of its annual photo competition. Hundreds of submissions were received from across the EU and beyond, showcasing the excellent work of law enforcement officers, from daring rescue missions in the French Alps and intense, smoke-filled exercises in Finland to the dismantling of illegal mining sites in Brazil.Jesús Eduardo Sanz Rodriguez...",
@@ -216,25 +249,8 @@
       "sourceOrigin": "fusion"
     },
     {
-      "id": "d1c85156f850c50b",
-      "publishedAt": "2026-12-20T18:00:03.994065+00:00",
-      "category": "Kurumsal OSINT · ICIJ",
-      "title": "ICIJ OffshoreLeaks Açık Veri Seti Güncelleme Durumu (2022-05-23)",
-      "summary": "ICIJ OffshoreLeaks küresel yaptırım ve siyasi nüfuz veri seti aktif erişilebilir durumda (tespit edilen sürüm tarihi: 2022-05-23).",
-      "sources": [
-        "https://www.opensanctions.org/datasets/icij_offshoreleaks/"
-      ],
-      "corridors": [
-        "ABD / OFAC & FinCEN",
-        "Makro Kırılganlık & Yaptırım Uyum"
-      ],
-      "isNew": false,
-      "layerCount": 1,
-      "sourceOrigin": "fusion"
-    },
-    {
       "id": "151b5616d5ac4f54",
-      "publishedAt": "2026-12-20T18:00:03.994065+00:00",
+      "publishedAt": "2026-12-21T06:00:02.385710+00:00",
       "category": "Kurumsal OSINT · OpenSanctions",
       "title": "OpenSanctions PEP Açık Veri Seti Güncelleme Durumu (2021-09-01)",
       "summary": "OpenSanctions PEP küresel yaptırım ve siyasi nüfuz veri seti aktif erişilebilir durumda (tespit edilen sürüm tarihi: 2021-09-01).",
@@ -250,49 +266,65 @@
       "sourceOrigin": "fusion"
     },
     {
-      "id": "2c1177feee9fcb03",
-      "publishedAt": "2026-12-20T16:31:11+00:00",
-      "category": "Latin Amerika · Rio Times",
-      "title": "Nigeria Oil Sales Hit US$27.9B by September",
-      "summary": "Nigeria earned US$27.93 billion from crude oil exports in nine months of 2026, but the third-quarter current account surplus fell 44.57%. The post Nigeria Oil Sales Hit US$27.9B by September appeared first on The Rio Times .",
+      "id": "d1c85156f850c50b",
+      "publishedAt": "2026-12-21T06:00:02.385710+00:00",
+      "category": "Kurumsal OSINT · ICIJ",
+      "title": "ICIJ OffshoreLeaks Açık Veri Seti Güncelleme Durumu (2022-05-23)",
+      "summary": "ICIJ OffshoreLeaks küresel yaptırım ve siyasi nüfuz veri seti aktif erişilebilir durumda (tespit edilen sürüm tarihi: 2022-05-23).",
       "sources": [
-        "https://www.riotimesonline.com/nigeria-crude-oil-export-earnings-nine-months-2026/"
-      ],
-      "corridors": [
-        "Küresel Genel"
-      ],
-      "isNew": true,
-      "layerCount": 1,
-      "sourceOrigin": "fusion"
-    },
-    {
-      "id": "9e88b968ecc218a7",
-      "publishedAt": "2026-12-20T15:08:09+00:00",
-      "category": "Latin Amerika · Rio Times",
-      "title": "US Strike Kills 4 on Caribbean Drug Boat",
-      "summary": "US Southern Command says it killed four people on a Caribbean boat on 19 December 2026; three survivors of a Pacific strike were rescued by the Coast Guard. The post US Strike Kills 4 on Caribbean Drug Boat appeared first on The Rio Times .",
-      "sources": [
-        "https://www.riotimesonline.com/us-strike-kills-four-caribbean-drug-boat-december-2026/"
-      ],
-      "corridors": [
-        "Küresel Genel"
-      ],
-      "isNew": true,
-      "layerCount": 1,
-      "sourceOrigin": "fusion"
-    },
-    {
-      "id": "515472a3d0aa3bbc",
-      "publishedAt": "2026-12-20T15:07:56+00:00",
-      "category": "Latin Amerika · Rio Times",
-      "title": "Colombia Massacre Kills 8 in Coffee Region",
-      "summary": "Armed men shot dead eight people at a late-night gathering in Irra, Colombia, on 20 December 2026, Indepaz says. It is the year's 122nd massacre. The post Colombia Massacre Kills 8 in Coffee Region appeared first on The Rio Times .",
-      "sources": [
-        "https://www.riotimesonline.com/colombia-quinchia-massacre-kills-eight-december-2026/"
+        "https://www.opensanctions.org/datasets/icij_offshoreleaks/"
       ],
       "corridors": [
         "ABD / OFAC & FinCEN",
-        "Latin Amerika – Balkan Narkotrafik"
+        "Makro Kırılganlık & Yaptırım Uyum"
+      ],
+      "isNew": false,
+      "layerCount": 1,
+      "sourceOrigin": "fusion"
+    },
+    {
+      "id": "ab7d90f8c1d3f25f",
+      "publishedAt": "2026-12-21T04:59:15+00:00",
+      "category": "Latin Amerika · Rio Times",
+      "title": "Morocco Sees Reserves at US$53.5 Billion",
+      "summary": "Morocco’s central bank expects official reserves to reach about US$53.5 billion by 2028, equal to five months and 18 days of imports. The post Morocco Sees Reserves at US$53.5 Billion appeared first on The Rio Times .",
+      "sources": [
+        "https://www.riotimesonline.com/morocco-reserves-forecast-553-billion-dirhams-2028/"
+      ],
+      "corridors": [
+        "Küresel Genel"
+      ],
+      "isNew": true,
+      "layerCount": 1,
+      "sourceOrigin": "fusion"
+    },
+    {
+      "id": "592eb156833d8578",
+      "publishedAt": "2026-12-21T04:58:57+00:00",
+      "category": "Latin Amerika · Rio Times",
+      "title": "EU Blocks Morocco Copper and Aluminium Scrap",
+      "summary": "The European Commission approved Morocco for iron and steel scrap but refused copper and aluminium, with the EU waste export limit starting 21 May 2027. The post EU Blocks Morocco Copper and Aluminium Scrap appeared first on The Rio Times .",
+      "sources": [
+        "https://www.riotimesonline.com/eu-refuses-morocco-copper-aluminium-scrap-imports/"
+      ],
+      "corridors": [
+        "Küresel Genel"
+      ],
+      "isNew": true,
+      "layerCount": 1,
+      "sourceOrigin": "fusion"
+    },
+    {
+      "id": "99d1e0ce2a2e7951",
+      "publishedAt": "2026-12-21T04:56:35+00:00",
+      "category": "Latin Amerika · Rio Times",
+      "title": "Ivory Coast Truck Crash Leaves 14 Dead",
+      "summary": "Côte d’Ivoire’s transport ministry says 14 people died when a heavy truck overturned near Aboisso, and a state inquiry into the cause has begun. The post Ivory Coast Truck Crash Leaves 14 Dead appeared first on The Rio Times .",
+      "sources": [
+        "https://www.riotimesonline.com/ivory-coast-aboisso-road-crash-14-dead-inquiry/"
+      ],
+      "corridors": [
+        "ABD / OFAC & FinCEN"
       ],
       "isNew": true,
       "layerCount": 1,
@@ -366,39 +398,6 @@
       "sourceOrigin": "fusion"
     },
     {
-      "id": "f13d445eaea94bd0",
-      "publishedAt": "2026-12-18T22:34:49+00:00",
-      "category": "Regülasyon · FATF & AMLA",
-      "title": "IMF Executive Board Concludes 2026 Article IV Consultation and Completes Sixth Reviews Under the Extended Fund Facility and Extended Credit Facility Arrangement",
-      "summary": "IMF Executive Board Concludes 2026 Article IV Consultation and Completes Sixth Reviews Under the Extended Fund Facility and Extended Credit Facility Arrangements for Honduras International Monetary Fund | IMF",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQTE14cUpCd085cTRlX1JZVVFfbjlEa2lpMDlNRHpONnJNYWNUblRGdGJmeHNUQTNBTGthM0RvYUpVaHFXSUZKRUJHUHRuTVpsVHY2SDA3T1RhTWNqNGUtS0RIU1dOM2xQVUx6bVlOTjlkUnpuT1FZakh2N3Z4Z29nU1picXY0bTRwTG5hYkJuRHZRZS0ySFdEdUgxR1hMRDNhbGhDak5WV1hoLWxDY2s1ZHM5ekNqZGdmZHlHVVk2R3g2TUM4M2R0d3BJX1F5ZkFDN0g1anJobFYwZmc?oc=5"
-      ],
-      "corridors": [
-        "Makro Kırılganlık & Yaptırım Uyum"
-      ],
-      "isNew": false,
-      "layerCount": 1,
-      "sourceOrigin": "fusion"
-    },
-    {
-      "id": "7bf2dbaf24401f90",
-      "publishedAt": "2026-12-18T20:07:19+00:00",
-      "category": "Mali Yaptırım · OFAC/EPPO/MASAK",
-      "title": "OFFICE OF FOREIGN ASSETS CONTROL Executive Order 13846 of August 6, 2018 (“Reimposing Certain Sanctions with Respect to Iran G - Office of Foreign Assets Contro",
-      "summary": "OFFICE OF FOREIGN ASSETS CONTROL Executive Order 13846 of August 6, 2018 (“Reimposing Certain Sanctions with Respect to Iran G Office of Foreign Assets Control (.gov)",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMiaEFVX3lxTFB1THRZaUJ4dHVQQktBdGVHTEVfWHZDb09aTVdzQ3pMcUhmbzBfMi15WlJFVWh5NDlTeHhHNm55RHBHeXQ2ZnpLWk9aTHJiQWJlY0RHZWJkS2YzWmtjX3F2d3FTMTc4X3Fo?oc=5"
-      ],
-      "corridors": [
-        "Hürmüz & Körfez / İran",
-        "ABD / OFAC & FinCEN"
-      ],
-      "isNew": true,
-      "layerCount": 1,
-      "sourceOrigin": "fusion"
-    },
-    {
       "id": "1024fb7db40ac702",
       "publishedAt": "2026-12-18T20:07:18+00:00",
       "category": "ABD Kolluk & Yaptırım",
@@ -412,53 +411,21 @@
       "corridors": [
         "ABD / OFAC & FinCEN"
       ],
-      "isNew": true,
+      "isNew": false,
       "layerCount": 2,
       "sourceOrigin": "fusion"
     },
     {
-      "id": "20b964ae09f0c5fe",
-      "publishedAt": "2026-12-18T17:41:50+00:00",
-      "category": "ABD Kolluk & Yaptırım",
-      "title": "Western District of Missouri | Seven Indicted in Public Corruption and Multimillion-Dollar Fraud Scheme - Department of Justice (.gov)",
-      "summary": "Western District of Missouri | Seven Indicted in Public Corruption and Multimillion-Dollar Fraud Scheme Department of Justice (.gov)",
+      "id": "36a4d4442a99f0b0",
+      "publishedAt": "2026-12-18T10:56:18+00:00",
+      "category": "Türkiye Hattı · Gümrük & Narkotik",
+      "title": "Ünlülerin zayıflama uzmanı Özlem Posbaşoğlu'na operasyon! MASAK raporundaki para hareketleri ortaya çıktı: 4 şüpheli gözaltına alındı - gdh dijital",
+      "summary": "Ünlülerin zayıflama uzmanı Özlem Posbaşoğlu'na operasyon! MASAK raporundaki para hareketleri ortaya çıktı: 4 şüpheli gözaltına alındı gdh dijital",
       "sources": [
-        "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQdl9YM2YzZzhtaFJhMDVmZ0ZZUmttMzBUelQxSWpSR3F2NTdReVg2T0hoN2RGYlUyOWQ5RS1sOTQ1MGpsWTlaeGpDUTBvUG1EUTlBT1dtTFhHTllHWEJxTDhYczZSc2VpbThHMUtZdVZybWRMbktzQWYtbTBtYUF3WVhPeUpzZFBRM3J2Y3VvZS15N0VmendZRVJpTHFRcDlFQjdiV0RCYUlSUQ?oc=5"
+        "https://news.google.com/rss/articles/CBMiggJBVV95cUxOUzIzMTFsR1lfUDZhU1dtMThDNnRPRlFXRUp1Q3ZWZC1xb21KSG0zV1dXN1Q0MXVDQlY2YWtQQjJqMm5yaTRrVlNjSENZTENXbTNJNEhnT1BNcE1xdUJSX25SclF5YThTblhuaXBxSlFfUEU5VU9uUUlOZko0UDRMcEwxLXZrTUpHUEFEX01aMmdIQzByLVBQWlg1Sm9tT2hVODZFM2k4a3A2UlNsTkNYa3RCU3NxNjVncUJ5QV90Q3dycEpXOXdsWXRtMTJ0R1JzWTNRU1JYcTRqWEF1am1Xc01Ic01Jc1lEanZPcDRMS0pHTmNTMUVYQXZJYy02WE80d3c?oc=5"
       ],
       "corridors": [
-        "Küresel Genel"
-      ],
-      "isNew": false,
-      "layerCount": 1,
-      "sourceOrigin": "fusion"
-    },
-    {
-      "id": "36322d151083e502",
-      "publishedAt": "2026-12-18T13:46:04+00:00",
-      "category": "Mali Yaptırım · OFAC/EPPO/MASAK",
-      "title": "Spain: Ten detained in probe into criminal organisation linked to €21 million VAT fraud - European Public Prosecutor's Office",
-      "summary": "Spain: Ten detained in probe into criminal organisation linked to €21 million VAT fraud European Public Prosecutor's Office",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNeWo5WVgyS3paLURpUGpmX2swOTJrQ3VMYnRfd2ZkbFIzekdaMGo3aEdNSG5mTzlqOHVTLUVXbkdKeXZ6S2RNLWdSelhnQkwzUS1jalA4YUdYbWkyOF8wY184aDVBMTZ3ZGF5VjltSUkyM0NEUWZhZXdHZGNGVWZDblZEaUJtXzRoV3dWOVZoY0tBLXVoMzVsTDR3TExndEtGTkVJRFBlalNreGhZMV9mazd1N05OUlZNYkY1WVh6ZG1ONXhZbWFnWQ?oc=5"
-      ],
-      "corridors": [
-        "Küresel Genel"
-      ],
-      "isNew": true,
-      "layerCount": 1,
-      "sourceOrigin": "fusion"
-    },
-    {
-      "id": "e13327fd337eba89",
-      "publishedAt": "2026-12-17T18:55:43+00:00",
-      "category": "ABD Kolluk & Yaptırım",
-      "title": "District of Kansas | Canadian woman sentenced for cocaine trafficking - Department of Justice (.gov)",
-      "summary": "District of Kansas | Canadian woman sentenced for cocaine trafficking Department of Justice (.gov)",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMihgFBVV95cUxNbmxDckhJSnltajJwMmpQZ2k1dFVCaHN3Wk9zV1dpSTdYRXlWZlBEUkE1NXhuWmRtRzdvS1RYek5pN1VKMUZUZTNDRW1kY0tTTTVLaEdwSW1WVm9fTE1MUGZkMDJqSXlKdDk5YlZlTS15ZG1aN29aOHdmMEJLeHZuZUhVc2k5UQ?oc=5"
-      ],
-      "corridors": [
-        "Latin Amerika – Balkan Narkotrafik"
+        "Türkiye & Doğu Akdeniz"
       ],
       "isNew": true,
       "layerCount": 1,
@@ -481,13 +448,45 @@
       "sourceOrigin": "fusion"
     },
     {
-      "id": "9e582d8bcd7c34e4",
-      "publishedAt": "2026-12-14T07:12:34+00:00",
+      "id": "858d8819ac533c94",
+      "publishedAt": "2026-12-15T13:10:00+00:00",
       "category": "Türkiye Hattı · Gümrük & Narkotik",
-      "title": "Kapıkule’de Uyuşturucu Operasyonu: 2 Tır Sürücüsü Tutuklandı! - Edirne Ahval",
-      "summary": "Kapıkule’de Uyuşturucu Operasyonu: 2 Tır Sürücüsü Tutuklandı! Edirne Ahval",
+      "title": "Mersin ve Edirne’de 1 ton 915 kilo uyuşturucu ele geçirildi - Haberci TV",
+      "summary": "Mersin ve Edirne’de 1 ton 915 kilo uyuşturucu ele geçirildi Haberci TV",
       "sources": [
-        "https://news.google.com/rss/articles/CBMirgFBVV95cUxPYlducGZTdW43d0NaREIxWjZieTRsMHA4NXRLYzRvaXJOSmxFdDczcTFDWWFmQjF1ai10V1kxS3B2M2VsVzlwQldIUzBQOVFpUDdxOFIzbkRFcDJqc1dEY1NhRDdUNnFFSVczMUZQY2t2TmtSYldpaHJLakpWNVp5SFVxVkIwdU5TT1NBOExGOXlLMlh4LWxlLW1FbldCcGpZV2oxQnFXVWVFYnRpTUE?oc=5"
+        "https://news.google.com/rss/articles/CBMikAFBVV95cUxNUWJLbDdoeXBJNW9oalUwSi1acmJiMjcwOHpsX1NITTFsVURud1lEVGhZUzIyajlfZmlxYjdocTE0dUZETnEzZk56UFpNZ0pENTljLTNVYkJYQVpnNUx4U0EzYVhNVjNLNDNTZVhMM0VfTFF2akxUcGVBQmVDamdSR21CeXFHT3ZFS3RuX01PSDI?oc=5"
+      ],
+      "corridors": [
+        "Türkiye & Doğu Akdeniz"
+      ],
+      "isNew": true,
+      "layerCount": 1,
+      "sourceOrigin": "fusion"
+    },
+    {
+      "id": "d96aae425d77fa35",
+      "publishedAt": "2026-12-15T11:17:00+00:00",
+      "category": "Türkiye Hattı · Gümrük & Narkotik",
+      "title": "6 Operasyonda 1 Ton 915 Kilo Uyuşturucu Ele Geçirildi - Şanlıurfa Olay",
+      "summary": "6 Operasyonda 1 Ton 915 Kilo Uyuşturucu Ele Geçirildi Şanlıurfa Olay",
+      "sources": [
+        "https://news.google.com/rss/articles/CBMinwFBVV95cUxQeTN6X0F0R0pNRlNZeElhZG1tMURONFBQeGN4RmxfcTB4WHdyMlBtVDVlSGxYdWlyZlNPMzFoMXBhMGFXMXZuZjdKQ1BoR3ZwTXNNclpCYU5KdUJBZXE3dU5jQkFDUUhYYVdyd1RVZHpGVVpjX0RRVVFWdkVmQkFXNVVOYUJ6WmNtQVBfOGxhMm9MVkVDX1RQRzlSZVBNRHfSAaQBQVVfeXFMUE1hSlgyUDQybU54N0xvSG8wNVBYZWQxdVd5Vl9yQ1NoTm5maVZ1NUVFY2pIZ1NSQUZMcWppUjMzRVBlZDF1Umh0cjdUM2VObmNNLTJtdVNIeVh3QmVoUDFpUkRRMmtlNG04Z3dxNlFGZlNnWGtjeGNDNE10RlMwMFpqcFhCLUJUSW8zblVfbmR5SFFTaUdTcXl6UlZnSDNvclNsWm4?oc=5"
+      ],
+      "corridors": [
+        "Küresel Genel"
+      ],
+      "isNew": true,
+      "layerCount": 1,
+      "sourceOrigin": "fusion"
+    },
+    {
+      "id": "e9bc7046b4365824",
+      "publishedAt": "2026-12-15T07:17:00+00:00",
+      "category": "Türkiye Hattı · Gümrük & Narkotik",
+      "title": "Kapıkule ve Hamzabeyli sınır kapılarında operasyon - Marmara Haber",
+      "summary": "Kapıkule ve Hamzabeyli sınır kapılarında operasyon Marmara Haber",
+      "sources": [
+        "https://news.google.com/rss/articles/CBMihAFBVV95cUxQbUc0a0t2Qy13ckpkRGwxbmttWlRLVE5rVHRYVmkzNWs3VmtMMUFaZkxRZGdRODhPWlFrdEJOWkh5bWtuWGVCOThaRl9qc1NMRXhnaTU5X3hiTjlZT3J3b2d3b3FFZE9HeDZZZjJsbjh1bXcxUHNialVMY3hIemx0cHUxWFE?oc=5"
       ],
       "corridors": [
         "Türkiye & Doğu Akdeniz"
