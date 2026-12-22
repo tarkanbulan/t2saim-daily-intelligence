@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
-  "updatedAtUtc": "2026-12-21T05:00:26Z",
-  "updatedAtTsi": "21.12.2026 08:00 UTC+3",
+  "updatedAtUtc": "2026-12-22T05:00:26Z",
+  "updatedAtTsi": "22.12.2026 08:00 UTC+3",
   "generator": "gcp-free-tier-interdiction-radar",
   "scheduleTsi": "Her gün 08:00 TSİ (05:00 UTC)",
   "summary": {
@@ -9,7 +9,7 @@
     "vectorA": 53,
     "vectorB": 4,
     "vectorC": 3,
-    "countriesCovered": 12
+    "countriesCovered": 13
   },
   "feeds": [
     {
@@ -86,6 +86,26 @@
     }
   ],
   "alerts": [
+    {
+      "id": "unsc-sanctions-73906b938b",
+      "date": "2026-12-21",
+      "vector": "A",
+      "vectorLabel": "Resmi Yaptırım & Statü",
+      "severity": "high",
+      "agency": "BM Güvenlik Konseyi",
+      "title": "Security Council LIVE: Drones, displacement and a widening war in Sudan",
+      "summary": "Fighting in Sudan is spreading into Blue Nile State, drone strikes are killing civilians across the country and tensions with neighbouring Ethiopia are rising. The Security Council meets Monday as efforts to secure a ceasefire remain stalled and famine conditions persist in parts of the country. Follow our live meeting coverage.",
+      "country": "Kızıldeniz / Yemen",
+      "iso3": "YEM",
+      "lat": 15.3694,
+      "lon": 44.191,
+      "entities": [
+        "BM Güvenlik Konseyi",
+        "Kızıldeniz / Yemen"
+      ],
+      "sourceName": "BM Güvenlik Konseyi Yaptırım Akışı",
+      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169038"
+    },
     {
       "id": "unsc-sanctions-ac1441337f",
       "date": "2026-12-18",
@@ -1300,27 +1320,6 @@
       ],
       "sourceName": "Türkiye Uluslararası Mahkeme & Tahkim (Halkbank / ICSID / DOJ / ECHR)",
       "sourceUrl": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPbFFTUU9QcEhzaVJwQnRJQW1HYTdDZy1scXRZZnEzQ0RhVjdxNHpBUFd5UFExWk5QdGg4eVM0UW5yemxpT2d5YkFIY0tGSkRPVldjRmJ1QktUMUptVmxWdlI0dzdJdU82bDJ1REhUQWNvUlVsNUlZX3dRTFdTZHQxajZQSzdtTzc5bnJZ?oc=5"
-    },
-    {
-      "id": "tr-legal-en-3013b30067",
-      "date": "2026-12-03",
-      "vector": "A",
-      "vectorLabel": "Türkiye Hukuk, Tahkim & Soruşturma",
-      "severity": "critical",
-      "agency": "Uluslararası Hukuk & Tahkim Radarı",
-      "title": "Turkey’s Halkbank state lender obtains first foreign syndicated loan in 10 years after conclusion of Iran sanctions case - IntelliNews",
-      "summary": "Turkey’s Halkbank state lender obtains first foreign syndicated loan in 10 years after conclusion of Iran sanctions case IntelliNews",
-      "country": "Türkiye",
-      "iso3": "TUR",
-      "lat": 39.9334,
-      "lon": 32.8597,
-      "entities": [
-        "Uluslararası Hukuk & Tahkim Radarı",
-        "Türkiye",
-        "Türkiye Hukuk & Tahkim"
-      ],
-      "sourceName": "Türkiye Uluslararası Mahkeme & Tahkim (Halkbank / ICSID / DOJ / ECHR)",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQaTQzNkRPM3gtaWU0bm5CcTNNV0hRT29XRnhiekJ0Z3VVd1g2NUc0dEhEZ2o0X3lXcUFySXRYS2tCM0dKb0h3dVQ0OFNVUjgtRDdfeTBwanItYmlxR1hEV1FTVG1TYnZEb3k2YzNWQk0yTVBQRlh6bkotbWZCTUdmUVFyWDdDa0t0NkVPZG1xbnFBVV9rT01TSUppb0tMSUhqeGJRQ19PUy1ON0ZaWjRUdjh4U1ZqSTM5QjVUcTgwaEtJZTBDUzFVOUZwSGVaaWtvUDcxYXlNeWU5SnUtR3ZTcThFSVlzU2Z1UkFOVg?oc=5"
     }
   ]
 }
