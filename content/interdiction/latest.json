@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
-  "updatedAtUtc": "2026-12-25T05:00:25Z",
-  "updatedAtTsi": "25.12.2026 08:00 UTC+3",
+  "updatedAtUtc": "2026-12-26T05:00:25Z",
+  "updatedAtTsi": "26.12.2026 08:00 UTC+3",
   "generator": "gcp-free-tier-interdiction-radar",
   "scheduleTsi": "Her gün 08:00 TSİ (05:00 UTC)",
   "summary": {
@@ -33,8 +33,8 @@
       "name": "BM Güvenlik Konseyi Yaptırım Akışı",
       "vector": "A",
       "url": "https://news.un.org/feed/subscribe/en/news/topic/peace-and-security/feed/rss.xml",
-      "status": "ok",
-      "itemsFetched": 1
+      "status": "err:ParseError",
+      "itemsFetched": 0
     },
     {
       "id": "icij-feed",
@@ -86,6 +86,49 @@
     }
   ],
   "alerts": [
+    {
+      "id": "usdt-trc20-c4506beef4",
+      "date": "2026-12-26",
+      "vector": "C",
+      "vectorLabel": "Zincir İçi / TRC-20 Kara Liste",
+      "severity": "high",
+      "agency": "Tron / Tether Public Blacklist",
+      "title": "Kamusal TRC-20 USDT Kara Liste Güncellemesi (100 adres görüntülendi)",
+      "summary": "usdtbanlist.com kamusal akışında 100 Tron TRC-20 kara liste adresi tespit edildi. Örnek düğümler: THuhSNJ7tUwdDktrSj3edoKtJj5CWvJGMA, TFHeiam864NwxrCyuj18fSZrbtrXT5WKLv, TNbGjCX1m6iLQtyngArUoP8r8CUvhsAjc2, TXuc6H4NV7GypfZyKfeSurjf3Z5vgxkbX2.",
+      "country": "Küresel / Zincir İçi",
+      "iso3": "USA",
+      "lat": 22.3193,
+      "lon": 114.1694,
+      "entities": [
+        "THuhSNJ7tUwdDktrSj3edoKtJj5CWvJGMA",
+        "TFHeiam864NwxrCyuj18fSZrbtrXT5WKLv",
+        "TNbGjCX1m6iLQtyngArUoP8r8CUvhsAjc2",
+        "TXuc6H4NV7GypfZyKfeSurjf3Z5vgxkbX2"
+      ],
+      "sourceName": "usdtbanlist.com",
+      "sourceUrl": "https://usdtbanlist.com/latest-tron-blacklist-events"
+    },
+    {
+      "id": "tr-legal-tr-61e7ba9c4e",
+      "date": "2026-12-24",
+      "vector": "A",
+      "vectorLabel": "Türkiye Hukuk, Tahkim & Soruşturma",
+      "severity": "high",
+      "agency": "Türkiye Hukuk & Soruşturma Radarı",
+      "title": "Halkbank Kadınlar Türkiye Kupası'nda dörtlü final bugün başlayacak - Anadolu Ajansı",
+      "summary": "Halkbank Kadınlar Türkiye Kupası'nda dörtlü final bugün başlayacak Anadolu Ajansı",
+      "country": "Türkiye",
+      "iso3": "TUR",
+      "lat": 39.9334,
+      "lon": 32.8597,
+      "entities": [
+        "Türkiye Hukuk & Soruşturma Radarı",
+        "Türkiye",
+        "Türkiye Hukuk & Tahkim"
+      ],
+      "sourceName": "Türkiye Mahkeme, Tahkim, MASAK & Soruşturma (TR)",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNcktScFlpNnRUMUw4eGdMY1hhMWlrT2s5RFJxY28zRDBWUmx2bmlMRk1DNjNfV1dxSzN0VWwzNFEzOTMzelJxQVk1ZW4zQm5jWmlXTmRIZFNvNnhzb2tsd1BXQVZuei1ERDdmYXU4Rmlxcl9KZUw5UDdlTWZOeWtFZjRTTTBpNW15RjhYaGV4X29JeWFPemVnX0JJRFVNRTZZX0oxdEVn?oc=5"
+    },
     {
       "id": "tr-legal-tr-08efd013fd",
       "date": "2026-12-24",
@@ -210,6 +253,48 @@
       "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169034"
     },
     {
+      "id": "tr-legal-tr-4aa1802d76",
+      "date": "2026-12-18",
+      "vector": "A",
+      "vectorLabel": "Türkiye Hukuk, Tahkim & Soruşturma",
+      "severity": "high",
+      "agency": "Türkiye Hukuk & Soruşturma Radarı",
+      "title": "Amasya’da yaban domuzunun öldürülmesine ilişkin soruşturma engeline itiraz - Bianet",
+      "summary": "Amasya’da yaban domuzunun öldürülmesine ilişkin soruşturma engeline itiraz Bianet",
+      "country": "Türkiye",
+      "iso3": "TUR",
+      "lat": 39.9334,
+      "lon": 32.8597,
+      "entities": [
+        "Türkiye Hukuk & Soruşturma Radarı",
+        "Küresel / Çoklu Bölge",
+        "Türkiye Hukuk & Tahkim"
+      ],
+      "sourceName": "Türkiye Mahkeme, Tahkim, MASAK & Soruşturma (TR)",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQeWE3OG5rb2lsQTdOb19zTUt5STJUQXgwU01MbzljaWZYNHBIWTlodjdON2F5SjZDbVkyU1ZEVzA3blhxeDZmV3l3aHloeEdUb085ekI5akt0U2pKcU1tUm11X3hGSFduMlI3ZXNRU2xaRGhCOTVzZ05GbDNvSjJnSmUyR1g2TEM5aTZnczhsRzhIOW9GMFQ5dGNZM0lXcFJ0eGM1SlZzbXE?oc=5"
+    },
+    {
+      "id": "tr-legal-tr-31612302bf",
+      "date": "2026-12-18",
+      "vector": "A",
+      "vectorLabel": "Türkiye Hukuk, Tahkim & Soruşturma",
+      "severity": "high",
+      "agency": "Türkiye Hukuk & Soruşturma Radarı",
+      "title": "AYDIN BAROSU’NDA “TAHKİM VE TAHKİMDE TARAF VEKİLLİĞİ” EĞİTİMİ - Türkiye Barolar Birliği",
+      "summary": "AYDIN BAROSU’NDA “TAHKİM VE TAHKİMDE TARAF VEKİLLİĞİ” EĞİTİMİ Türkiye Barolar Birliği",
+      "country": "Türkiye",
+      "iso3": "TUR",
+      "lat": 39.9334,
+      "lon": 32.8597,
+      "entities": [
+        "Türkiye Hukuk & Soruşturma Radarı",
+        "Türkiye",
+        "Türkiye Hukuk & Tahkim"
+      ],
+      "sourceName": "Türkiye Mahkeme, Tahkim, MASAK & Soruşturma (TR)",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNQXB4amQtNjZoaE1oQjRKVHFGNjY5cTI3QWJ6MnE1UUFfeklGb3E1Y0t6aHdZdWVqaFZtQ2JzRTljcnUwODJXbzNDUWFBQXVGOWx2SlI5UjJpUXNadFhUSy1JUll1cXNNT3pOYWJFZFZ4VnpGRnFZRm56elV2VmpKdTJsOVVmNzZRdHEtclZzVlByeDZBbWpOOU9lWWNXLW8?oc=5"
+    },
+    {
       "id": "tr-legal-en-f5490cc669",
       "date": "2026-12-18",
       "vector": "A",
@@ -229,6 +314,27 @@
       ],
       "sourceName": "Türkiye Uluslararası Mahkeme & Tahkim (Halkbank / ICSID / DOJ / ECHR)",
       "sourceUrl": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNQmQzUC1FVnc3SlE5S3dnNmdNay1hNFR1ellRS0xjWDRoLUc2MW5PN0FyRmRnQnJBSl9hb1dmRHVhbWFETHl4YWxkaUpJcTh1cXVmMDlSQzhZTHJIbGpYTW9YU3VPZjdFQmlIQnBkckUyOEdqZEc4VW9CWXNqbVNyLXJ5bDJZU2NBMjAyMjFScWNCMngxdzdNM2NSeTZYSkFyajFta2praUw0QUpL?oc=5"
+    },
+    {
+      "id": "tr-legal-en-ea808597a7",
+      "date": "2026-12-18",
+      "vector": "A",
+      "vectorLabel": "Türkiye Hukuk, Tahkim & Soruşturma",
+      "severity": "high",
+      "agency": "Uluslararası Hukuk & Tahkim Radarı",
+      "title": "Turkey supplied 75 percent of Iran’s gold imports in war’s first 6 months: report - Turkish Minute",
+      "summary": "Turkey supplied 75 percent of Iran’s gold imports in war’s first 6 months: report Turkish Minute",
+      "country": "Türkiye",
+      "iso3": "TUR",
+      "lat": 39.9334,
+      "lon": 32.8597,
+      "entities": [
+        "Uluslararası Hukuk & Tahkim Radarı",
+        "Türkiye",
+        "Türkiye Hukuk & Tahkim"
+      ],
+      "sourceName": "Türkiye Uluslararası Mahkeme & Tahkim (Halkbank / ICSID / DOJ / ECHR)",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPSU9SMkRhaS0xRUZZZTJlZ1BmRHEtNzFMYUlFaGJFQVNTay15MjJvb3dTYTZJOFBfZDFOM2hWeHBLZmNfLXJLVkh2Z21FSThiNXBZekFtcGl2RWhzQjAwMkluTVZDaVBmdmNiallCV01CS1VUaWJZTF9uSjlfTV9yMUNqODVLQkRsQnFkZmpkQ0ZYNTdmZVptVW1McWJrQWRjRDAyazA2OUNPY1l1aTJYVHoxZGxETkUxb1hnUtIBwgFBVV95cUxNN0laNGQyM1ZlUWJlYjR0RldTVE5kOXZibk1XbDNwcTFvLVFwUndRNi1HenNtRjdLOWZMTHF5RndVUGlOTkhWNlJ5TUtXb0NVQUxockRlb25zQkZFd01wMVBWZzFlaHVBX1E0N1ZKT1hWRURLZnhXaGhhUFcxcU9LU3BhMkJoOVk1dmcwTzVGZFhSYTk5dGphbzZxN2JGSnFwNFJUdjRpTWZ2TWF0Zmp5bm9jaG9ObUpvZnVrUDZ4Mm92UQ?oc=5"
     },
     {
       "id": "tr-legal-en-2067fa1bd1",
@@ -1216,109 +1322,6 @@
       ],
       "sourceName": "BM Güvenlik Konseyi Yaptırım Akışı",
       "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1168947"
-    },
-    {
-      "id": "unsc-sanctions-38cd039e41",
-      "date": "2026-12-07",
-      "vector": "A",
-      "vectorLabel": "Resmi Yaptırım & Statü",
-      "severity": "high",
-      "agency": "BM Güvenlik Konseyi",
-      "title": "Security Council LIVE: Updates on Iran’s nuclear programme",
-      "summary": "The Security Council heard a briefing on Iran on Monday with the latest updates on monitoring and verifying Tehran’s nuclear programme.",
-      "country": "İran",
-      "iso3": "IRN",
-      "lat": 35.6892,
-      "lon": 51.389,
-      "entities": [
-        "BM Güvenlik Konseyi",
-        "İran"
-      ],
-      "sourceName": "BM Güvenlik Konseyi Yaptırım Akışı",
-      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1168949"
-    },
-    {
-      "id": "tr-legal-tr-b238e5dcdc",
-      "date": "2026-12-07",
-      "vector": "A",
-      "vectorLabel": "Türkiye Hukuk, Tahkim & Soruşturma",
-      "severity": "high",
-      "agency": "Türkiye Hukuk & Soruşturma Radarı",
-      "title": "Bakırhan: İç cephe ancak demokrasiyle ve eşit yurttaşlık hukukuyla tahkim edilir - DEM Parti",
-      "summary": "Bakırhan: İç cephe ancak demokrasiyle ve eşit yurttaşlık hukukuyla tahkim edilir DEM Parti",
-      "country": "Türkiye",
-      "iso3": "TUR",
-      "lat": 39.9334,
-      "lon": 32.8597,
-      "entities": [
-        "Türkiye Hukuk & Soruşturma Radarı",
-        "Küresel / Çoklu Bölge",
-        "Türkiye Hukuk & Tahkim"
-      ],
-      "sourceName": "Türkiye Mahkeme, Tahkim, MASAK & Soruşturma (TR)",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPWVdfUWkxdXNhMDdPUVZ6WHdnRHJpT21nRzZOWFhzb0xUTmk2eUIzUmRMOGVNSVh3ZFVtWEVsT3FTYUlLVnEtSktDWC10UmI3TldXaEF1NzNBYnM2VkQ0OG9TLUZ4aEREQzhRZm5wY25saTJFQW9SbTNsU3BZUnNJOWc4TmpkX2ZMY3M2cmIteXpVQlRWVHppTThvRzlYNXp3WWg3NExyYUFaZVZvM1c5YWJ3cTdubTQ?oc=5"
-    },
-    {
-      "id": "ofac-0f2d31d16f",
-      "date": "2026-12-07",
-      "vector": "A",
-      "vectorLabel": "Resmi Yaptırım & Statü",
-      "severity": "critical",
-      "agency": "US OFAC",
-      "title": "Designations Updates; Designations Removals",
-      "summary": "US OFAC Resmi Güncelleme (2026-12-07): Designations Updates; Designations Removals",
-      "country": "Küresel / Çoklu Bölge",
-      "iso3": "USA",
-      "lat": 38.9072,
-      "lon": -77.0369,
-      "entities": [
-        "US OFAC",
-        "Küresel / Çoklu Bölge"
-      ],
-      "sourceName": "US OFAC Recent Actions",
-      "sourceUrl": "https://ofac.treasury.gov/recent-actions/20261207"
-    },
-    {
-      "id": "usdt-trc20-89a547db70",
-      "date": "2026-12-06",
-      "vector": "C",
-      "vectorLabel": "Zincir İçi / TRC-20 Kara Liste",
-      "severity": "high",
-      "agency": "Tron / Tether Public Blacklist",
-      "title": "Kamusal TRC-20 USDT Kara Liste Güncellemesi (98 adres görüntülendi)",
-      "summary": "usdtbanlist.com kamusal akışında 98 Tron TRC-20 kara liste adresi tespit edildi. Örnek düğümler: TT41sYiQjiSrLJjnB7QqLArSBNRT5VQBe2, TBNs31NyxLNEjdCnUsJP3DLFngxKMk8EeA, TEYhM6CjyztcLbgvnMFJm8fY58vBfjGbQm, TQ4FQKSmtbLWWGj14c4bofSEBKT6JoGMnT.",
-      "country": "Küresel / Zincir İçi",
-      "iso3": "USA",
-      "lat": 22.3193,
-      "lon": 114.1694,
-      "entities": [
-        "TT41sYiQjiSrLJjnB7QqLArSBNRT5VQBe2",
-        "TBNs31NyxLNEjdCnUsJP3DLFngxKMk8EeA",
-        "TEYhM6CjyztcLbgvnMFJm8fY58vBfjGbQm",
-        "TQ4FQKSmtbLWWGj14c4bofSEBKT6JoGMnT"
-      ],
-      "sourceName": "usdtbanlist.com",
-      "sourceUrl": "https://usdtbanlist.com/latest-tron-blacklist-events"
-    },
-    {
-      "id": "unsc-sanctions-301789a827",
-      "date": "2026-12-05",
-      "vector": "A",
-      "vectorLabel": "Resmi Yaptırım & Statü",
-      "severity": "high",
-      "agency": "BM Güvenlik Konseyi",
-      "title": "‘Paralysed’ Security Council stalls UN chief selection",
-      "summary": "Deep divisions among the world’s powerful nations are the main reason behind the Security Council’s current failure to select a new Secretary-General, UN chief António Guterres said on Saturday in Qatar ahead of ending his term on 31 December.",
-      "country": "Küresel / Çoklu Bölge",
-      "iso3": "USA",
-      "lat": 38.9072,
-      "lon": -77.0369,
-      "entities": [
-        "BM Güvenlik Konseyi",
-        "Küresel / Çoklu Bölge"
-      ],
-      "sourceName": "BM Güvenlik Konseyi Yaptırım Akışı",
-      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1168937"
     }
   ]
 }
