@@ -1,24 +1,25 @@
 {
-  "generatedUtc": "2026-12-27T06:00:45.222751Z",
-  "generatedTsi": "27.12.2026 09:00 UTC+3",
+  "generatedUtc": "2026-12-27T18:00:45.919724Z",
+  "generatedTsi": "27.12.2026 21:00 UTC+3",
   "windowDays": 14,
-  "uniqueSignals": 323,
+  "uniqueSignals": 332,
   "lineTotals": {
-    "AIRCOP_HAVA": 102,
-    "CCP_DENIZ": 103,
-    "GOAML_FINANS": 118
+    "AIRCOP_HAVA": 114,
+    "GOAML_FINANS": 117,
+    "CCP_DENIZ": 101
   },
   "tripleIntersectionCountries": [
     "Türkiye",
     "Brezilya",
     "İspanya",
-    "ABD",
-    "Çin / Hong Kong",
     "Birleşik Krallık",
-    "Hollanda",
+    "ABD",
     "Rusya",
-    "Portekiz",
+    "Çin / Hong Kong",
+    "Hollanda",
     "Belçika",
+    "Kanada",
+    "Portekiz",
     "Almanya"
   ],
   "countryIntersectionMatrix": [
@@ -53,30 +54,40 @@
       "tripleIntersection": true
     },
     {
-      "iso3": "USA",
-      "country": "ABD",
-      "AIRCOP_HAVA": 9,
-      "CCP_DENIZ": 10,
+      "iso3": "GBR",
+      "country": "Birleşik Krallık",
+      "AIRCOP_HAVA": 10,
+      "CCP_DENIZ": 9,
       "GOAML_FINANS": 10,
       "totalSignals": 29,
+      "activeLines": 3,
+      "tripleIntersection": true
+    },
+    {
+      "iso3": "USA",
+      "country": "ABD",
+      "AIRCOP_HAVA": 10,
+      "CCP_DENIZ": 9,
+      "GOAML_FINANS": 10,
+      "totalSignals": 29,
+      "activeLines": 3,
+      "tripleIntersection": true
+    },
+    {
+      "iso3": "RUS",
+      "country": "Rusya",
+      "AIRCOP_HAVA": 8,
+      "CCP_DENIZ": 10,
+      "GOAML_FINANS": 10,
+      "totalSignals": 28,
       "activeLines": 3,
       "tripleIntersection": true
     },
     {
       "iso3": "CHN_HK",
       "country": "Çin / Hong Kong",
-      "AIRCOP_HAVA": 9,
+      "AIRCOP_HAVA": 8,
       "CCP_DENIZ": 10,
-      "GOAML_FINANS": 10,
-      "totalSignals": 29,
-      "activeLines": 3,
-      "tripleIntersection": true
-    },
-    {
-      "iso3": "GBR",
-      "country": "Birleşik Krallık",
-      "AIRCOP_HAVA": 10,
-      "CCP_DENIZ": 8,
       "GOAML_FINANS": 10,
       "totalSignals": 28,
       "activeLines": 3,
@@ -85,30 +96,10 @@
     {
       "iso3": "NLD",
       "country": "Hollanda",
-      "AIRCOP_HAVA": 7,
-      "CCP_DENIZ": 10,
-      "GOAML_FINANS": 10,
-      "totalSignals": 27,
-      "activeLines": 3,
-      "tripleIntersection": true
-    },
-    {
-      "iso3": "RUS",
-      "country": "Rusya",
-      "AIRCOP_HAVA": 7,
-      "CCP_DENIZ": 10,
-      "GOAML_FINANS": 10,
-      "totalSignals": 27,
-      "activeLines": 3,
-      "tripleIntersection": true
-    },
-    {
-      "iso3": "PRT",
-      "country": "Portekiz",
       "AIRCOP_HAVA": 10,
-      "CCP_DENIZ": 8,
-      "GOAML_FINANS": 8,
-      "totalSignals": 26,
+      "CCP_DENIZ": 7,
+      "GOAML_FINANS": 10,
+      "totalSignals": 27,
       "activeLines": 3,
       "tripleIntersection": true
     },
@@ -116,9 +107,29 @@
       "iso3": "BEL",
       "country": "Belçika",
       "AIRCOP_HAVA": 10,
-      "CCP_DENIZ": 6,
+      "CCP_DENIZ": 7,
       "GOAML_FINANS": 10,
-      "totalSignals": 26,
+      "totalSignals": 27,
+      "activeLines": 3,
+      "tripleIntersection": true
+    },
+    {
+      "iso3": "CAN",
+      "country": "Kanada",
+      "AIRCOP_HAVA": 10,
+      "CCP_DENIZ": 7,
+      "GOAML_FINANS": 10,
+      "totalSignals": 27,
+      "activeLines": 3,
+      "tripleIntersection": true
+    },
+    {
+      "iso3": "PRT",
+      "country": "Portekiz",
+      "AIRCOP_HAVA": 8,
+      "CCP_DENIZ": 10,
+      "GOAML_FINANS": 7,
+      "totalSignals": 25,
       "activeLines": 3,
       "tripleIntersection": true
     },
@@ -126,34 +137,101 @@
       "iso3": "DEU",
       "country": "Almanya",
       "AIRCOP_HAVA": 10,
-      "CCP_DENIZ": 1,
+      "CCP_DENIZ": 2,
       "GOAML_FINANS": 10,
-      "totalSignals": 21,
+      "totalSignals": 22,
       "activeLines": 3,
       "tripleIntersection": true
-    },
-    {
-      "iso3": "CAN",
-      "country": "Kanada",
-      "AIRCOP_HAVA": 0,
-      "CCP_DENIZ": 10,
-      "GOAML_FINANS": 10,
-      "totalSignals": 20,
-      "activeLines": 2,
-      "tripleIntersection": false
     }
   ],
   "items": [
     {
-      "id": "8dc1bd630c3e55",
-      "iso3": "PRT",
-      "country": "Portekiz",
+      "id": "f6572f036ef1ab",
+      "iso3": "TUR",
+      "country": "Türkiye",
       "line": "AIRCOP_HAVA",
       "lineLabel": "Hava / AIRCOP-PNR",
-      "publishedAt": "2026-12-27T03:00:06Z",
-      "title": "Voos suspensos no aeroporto de Beirute após bloqueio do Hezbollah - Correio da Manhã Canadá",
-      "sourceName": "Correio da Manhã Canadá",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPTjVnZFVRc25zVnQ0NDNENGRNazZHUDk5ZXBQWHI0LUM4RDh4c3AwVGdnNWNTaVJMck5fUDEtRXY0ZzJuNDUwcFJaTkdrTWYzZ3k3enItbmVKcVQ4ZVB2SlRwUmxGajFpU21fWllSZnc0c09WbVNCNTlSNEdSaF9faWFlRi1EOHJLVmNwZW9fc01keF9ySGRQcE55bVdrRWdGdDdVMXlB?oc=5"
+      "publishedAt": "2026-12-27T14:05:58Z",
+      "title": "Philadelphia Havalimanı’nda Duygusal Bagaj Teslimi - AirportHaber",
+      "sourceName": "AirportHaber",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOMG5vajBWYVB5LUJZNzc2R0pXd21ya2k2ak1tYm16TVlMZGZmQ3Z1ejIyc1BVY1Q2M1VaMVR4dGUxNnFxZTZockEzSkV1Q2NvSjllVGpHVG4wRWRFNUhBWTN6ZDRrX2hKeDB1QXdZeTBRSThkZTYyYTFCeHZDWUd5ck1uSDFleU1tMnFDUENXT2ZPU2xEb21TLUNteDFnd3h2V0JTQURSOA?oc=5"
+    },
+    {
+      "id": "64b14f26fd5368",
+      "iso3": "RUS",
+      "country": "Rusya",
+      "line": "AIRCOP_HAVA",
+      "lineLabel": "Hava / AIRCOP-PNR",
+      "publishedAt": "2026-12-27T11:50:00Z",
+      "title": "Курьер сорвал схему доставки наркотиков в посылках с посудой - NEWS.ru",
+      "sourceName": "NEWS.ru",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPd2UxdmFudWlaNENnTUdsVEljMUl1OFJNZno5d2NFSkJnc0xhU3VWMzFhYTR3eXRlY1N1VW9qNjVxOGI0NllNZnZDalllVnRqSnBOMm1oaUtLanFrRjNhZUl6NHUxVG1tZVdwTHJrQVVXa2o1Y3Y3Y3g1UWhxQXJUUFdlZHRfMGFuTGfSAY8BQVVfeXFMUEpBd3lvazQtVmhPZEdLZlppT090Z1JXYzFud2hLZUhYMmxmcGVELUI5aXk4TV9VbTMtSDlKQmxqMDVoOEdjcWJRR2tPVHAyajhfMTFrV1dPSkR0MEJjWmVSU0NzWGJEQVYzcnN5dWR4eDBDSlFSNVA3ajYwcGNGWlZUbGhkUGdhZGhHQ1dudVE?oc=5"
+    },
+    {
+      "id": "7957db276f5fa1",
+      "iso3": "RUS",
+      "country": "Rusya",
+      "line": "AIRCOP_HAVA",
+      "lineLabel": "Hava / AIRCOP-PNR",
+      "publishedAt": "2026-12-27T10:55:47Z",
+      "title": "Курьер сорвал схему доставки наркотиков в посылках с посудой - Общественная служба новостей",
+      "sourceName": "Общественная служба новостей",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPb2dCa1ctQWgzSXprX3ZaYVNMclljaEVQZXJLRVJERENkejFJT2NtUUVPQTBscE05V2VaeWotbjlsRGMteUFhRVdFNWJRWTR2WkFaN01ubXFTcGNVXzR2M3pPWWxHeWxtS24zLU9HQ2syelFTd3FwZ0V3OEVma19xSUNhNUhYaG1CcHNjVEI0SEg5cnpxUzF4R01qUQ?oc=5"
+    },
+    {
+      "id": "bf313041574c7b",
+      "iso3": "RUS",
+      "country": "Rusya",
+      "line": "AIRCOP_HAVA",
+      "lineLabel": "Hava / AIRCOP-PNR",
+      "publishedAt": "2026-12-27T10:20:52Z",
+      "title": "Бдительный курьер помог пресечь поставку 34 посылок с наркотиками в Москве - Газета Metro Москва",
+      "sourceName": "Газета Metro Москва",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQSjBNbGwwYmVIUVB1THJ3QTZLaUV0a0JaTWx4YVJjMXVjbE9MU3ZUUlQ5cFVhYkotbVpsSElNZVAyMTd6SlZSQUZBekY3LTVPTEVIY3ZlNDFOcFlpcHhNSnc4dmNKX3BIVld4LV9FMTBKUXFLSzZtSXJ4aWRnTFU5SVNfc2RPWm1JSWg4bEVzb0hqbG1LNHRiYWNka25DYktoOXFTYVBjRGdTaEJIQmJBWA?oc=5"
+    },
+    {
+      "id": "39fc0237ff1781",
+      "iso3": "TUR",
+      "country": "Türkiye",
+      "line": "AIRCOP_HAVA",
+      "lineLabel": "Hava / AIRCOP-PNR",
+      "publishedAt": "2026-12-27T07:49:16Z",
+      "title": "Düsseldorf Havalimanı’nda Bagaj Krizi: Arıza Giderildi, Valizler Yolculara Gönderiliyor - Turizm Günlüğü",
+      "sourceName": "Turizm Günlüğü",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPZDg2QjMzd2owdzlkcHpneHNlX25kaktneUMtWW1YMDJlck9fS2VySWc0MmlyZVlWQjltdHNWdlhNRlgxWUdpOFplZFlXSi1WQU9xam9xZFhHdDNPbTVwWVB0MUk5UEs4ZHlFV3A1UVI3XzUyQzcwU0I0X1hPakJxcTZkUUl6NjBsSE83c1MyeUk?oc=5"
+    },
+    {
+      "id": "3aa317398185a3",
+      "iso3": "CAN",
+      "country": "Kanada",
+      "line": "AIRCOP_HAVA",
+      "lineLabel": "Hava / AIRCOP-PNR",
+      "publishedAt": "2026-12-27T05:27:00Z",
+      "title": "Nigerian passenger held at Suvarnabhumi allegedly swallowed 90 cocaine packets - Nation Thailand",
+      "sourceName": "Nation Thailand",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5TM0Z1OXZkUlJ1WGFWM25UTUw0QzM0U04zSDM4T1I2MXoxa3BZSHd6UVdnY1pmQTdIYVFpUERGNzZ2WmtSRnpLeUtaWjgtSDkyQncwaGlJRGItYWE4QjZJN3NB?oc=5"
+    },
+    {
+      "id": "7bf3522a8c29df",
+      "iso3": "ESP",
+      "country": "İspanya",
+      "line": "GOAML_FINANS",
+      "lineLabel": "Finans / goAML-Egmont-FIU",
+      "publishedAt": "2026-12-27T05:00:00Z",
+      "title": "Félix Barrio, director del Incibe: “Las infraestructuras críticas están protegidas” - La Vanguardia",
+      "sourceName": "La Vanguardia",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMingFBVV95cUxOd1F2elJJeGdKMXhmMWhHU05JY3FNNV82OWZaNjA5SnhMRWtweDVUNDBPUkZDQ2FrdXhYSG5GRVdIbjlUN210U05BRlBCcjRsMWR6T0Y0b3VLajJySkUxSWZZeVVFWHIteGV1djZGOUFZM0tnUTRQM21YWjlBYmp4ckF6c2pITFgzekM5ajU5VC02UnVyQVFrcDhqaUZhd9IBowFBVV95cUxOYWdsZUZvbWp6S2V2MWJlQUdpRGFxaUZFQkZBVVR5YnZBYXFpMXVnd05mUDBmV3dZV1RSOE5GX1JoNFBRUTg4ZGdPSFc0OEtvMlA0TDlleExManlqZV9QU3lyTWZLQ2dSSHpQU0xuUUVqaEg5U2pxb1ZuU1NzdlhtcG5RLV9DNFVOTlJOUzFxRTlBSTVUS1JlWkxHemNrVjRFVDU0?oc=5"
+    },
+    {
+      "id": "af0b085922fd6b",
+      "iso3": "RUS",
+      "country": "Rusya",
+      "line": "CCP_DENIZ",
+      "lineLabel": "Deniz / CCP-Konteyner",
+      "publishedAt": "2026-12-27T04:21:09Z",
+      "title": "Доминикана изъяла более 265 000 л дизтоплива с судна, шедшего на Кубу - Ведомости",
+      "sourceName": "Ведомости",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPTXdMWjFpU2NsQjBHNXhyVjRzYjlTNEdySDQxbUc4Sm82b3J4TGJuZjg2UXhpbER3OUoyYlRhVXZKcEJaeGF4dkdHWjBQdXMyWEJfb2ZkTW13LWRjVWF2UGRUX3JxVkxXVkt5djctZ2hVZ2xzQjJIYVk2blFqWXBOUQ?oc=5"
     },
     {
       "id": "1f928bb3bef711",
@@ -233,17 +311,6 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOaUV2UWJvb0tfMWdpa0M3NEZxRjlHem4wSkU1RXZLWkNNOHZuQWplY0RIWFozZVZmdGQtaWRfb05PUWRsTlgtZ3c4LXJUUHM1endsTUlvd19CYXpIYWZoRHFxczJELXVwRFlnWjVmVlI0NElhejBYNl9OSmpoX0hTa09NWEl1cnFxMExnR3ZvRmxiVnFJZHZMTlE3RdIBlwFBVV95cUxOeTAweFZ2VmJKRFZOS1UwcUZlaTFlRzQ4a09fSzZGUWg0UTRTdVdlYzU1OTJiRkhoYjBpbllVZ1JoVFdFRUxkUXprdmxWZkRKejlrRzVLVnNvYkxWYmFLU2wyYndseHJBbEtwbmhaNkpOOG9Yemk5aUNnQ09zRENHVER4a0VsMVRBN0V1VnVveWZvdWI4TWpr?oc=5"
     },
     {
-      "id": "752ef4373cf6e2",
-      "iso3": "USA",
-      "country": "ABD",
-      "line": "AIRCOP_HAVA",
-      "lineLabel": "Hava / AIRCOP-PNR",
-      "publishedAt": "2026-12-26T14:55:02Z",
-      "title": "26 rare turtles, representing 10% of species’ population, seized at Dutch airport - Mongabay",
-      "sourceName": "Mongabay",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPaWVrQzNnYWZBYmJVczRObXdudTRRSF9XaTA5cFMzbnBqVFBrcFNNWnlBRVFMdVREa1NiaFpSMzFOdGlQaHJQbnkwLTduZUFkZlFQWVdtOXFiWjRUNDNtTHpmNmhBM0NXb0pTeEFSNXNZWjVIUjA5ZnUyYTk3WEc3MmZYLTZER0VJU1V4dnZVLWVLUzN0bmhERHdfVEwxWFVnN0YyYU16aGd3N1VjUkZWRld5QmM3NEJsVGc?oc=5"
-    },
-    {
       "id": "45420304f76957",
       "iso3": "CHN_HK",
       "country": "Çin / Hong Kong",
@@ -253,6 +320,28 @@
       "title": "26 rare turtles, representing 10% of species’ population, seized at Dutch airport - Mongabay",
       "sourceName": "Mongabay",
       "sourceUrl": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPaWVrQzNnYWZBYmJVczRObXdudTRRSF9XaTA5cFMzbnBqVFBrcFNNWnlBRVFMdVREa1NiaFpSMzFOdGlQaHJQbnkwLTduZUFkZlFQWVdtOXFiWjRUNDNtTHpmNmhBM0NXb0pTeEFSNXNZWjVIUjA5ZnUyYTk3WEc3MmZYLTZER0VJU1V4dnZVLWVLUzN0bmhERHdfVEwxWFVnN0YyYU16aGd3N1VjUkZWRld5QmM3NEJsVGc?oc=5"
+    },
+    {
+      "id": "752ef4373cf6e2",
+      "iso3": "USA",
+      "country": "ABD",
+      "line": "AIRCOP_HAVA",
+      "lineLabel": "Hava / AIRCOP-PNR",
+      "publishedAt": "2026-12-26T08:00:00Z",
+      "title": "26 rare turtles, representing 10% of species’ population, seized at Dutch airport - Mongabay",
+      "sourceName": "Mongabay",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPaWVrQzNnYWZBYmJVczRObXdudTRRSF9XaTA5cFMzbnBqVFBrcFNNWnlBRVFMdVREa1NiaFpSMzFOdGlQaHJQbnkwLTduZUFkZlFQWVdtOXFiWjRUNDNtTHpmNmhBM0NXb0pTeEFSNXNZWjVIUjA5ZnUyYTk3WEc3MmZYLTZER0VJU1V4dnZVLWVLUzN0bmhERHdfVEwxWFVnN0YyYU16aGd3N1VjUkZWRld5QmM3NEJsVGc?oc=5"
+    },
+    {
+      "id": "9dba9708de262c",
+      "iso3": "CHN_HK",
+      "country": "Çin / Hong Kong",
+      "line": "GOAML_FINANS",
+      "lineLabel": "Finans / goAML-Egmont-FIU",
+      "publishedAt": "2026-12-26T01:29:12Z",
+      "title": "Four Cities, One Countdown: Quantum Deadlines, Tokenised Deposits and AI Agents That Can Topple a Bank - FinanceX Magazine",
+      "sourceName": "FinanceX Magazine",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQZHdwVklpVmZPZnczanA1VEtzRlk5WHp2YVBtYUZ6dkE1T21fYTFzSGcwc3lxektrTkdxNkdzeTFUaUlLTUpjZkVtbi1qQzJWUU1mUURtLWYzVGFQTjlBZTZmRlNXdTRXSTMzOHhoQmdWMkY3ZmRQenZIZFlwRC00T0pNSm9WQjBOUE1xZkdwQWZtNHpFYUIyWmdn?oc=5"
     },
     {
       "id": "3288afedf2937d",
@@ -266,9 +355,31 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOTW1aNl9jdVduSG9NaWloS3lxdC1qRFFRd2JyMlVGdTlmVTIxcVpFZGc1Q0I3TzdKVWs0cld4QUd5c2VUWkxZTmR4X01BcDNiUEN6anIzZUNzTjZIZS1JR0t4c2swZGxyemV6MFVtaWpzWG11dWQ1RHhXNE5sQk45UC12cHZSUdIBlAFBVV95cUxORGZVN256YmRWa04zVmV3SzlRLVUwSDM4ZW15cVo4c2dkR0tVMk1kZzg5eWxRNGhLdFdzU01kbFdxRFNqT1djc0dCaDcwdWRPOTZyX0JJWTF1aUZoV1FsRm93SWZXdTU1Rm5fVmtpNFlUMmM5bVlhRTdCTkRWNG0zQk90UUVyYWlIRDBtRkJ6anQ0bXk0?oc=5"
     },
     {
+      "id": "58f9fad1876ed1",
+      "iso3": "RUS",
+      "country": "Rusya",
+      "line": "GOAML_FINANS",
+      "lineLabel": "Finans / goAML-Egmont-FIU",
+      "publishedAt": "2026-12-25T18:13:41Z",
+      "title": "undefined: Санкции и AML-метки: почему криптотранзакции стали проверять тщательнее - Движение.ру",
+      "sourceName": "Движение.ру",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNbFAzalY0QzEzN3BBNkwtZzBuYlUyYmRtSXpHT08wS2taYTNIUi1kSU1feWxIaFpHTUlqMXJhYkZ0bnc3NGdjUEhBMjA4ZUtyRk1TeE1pQW1PcmxZVkVwaE5fa1RQeVhDRElxTVRUS0NidlVfRkduSTNRWVFXa3FNeEhzWC05NWdEOEtJUEJfa3pQeUppb3dTYnhULWJlbFJXeHJMamJieDc0Yld3?oc=5"
+    },
+    {
       "id": "89706b69dcfd98",
       "iso3": "USA",
       "country": "ABD",
+      "line": "AIRCOP_HAVA",
+      "lineLabel": "Hava / AIRCOP-PNR",
+      "publishedAt": "2026-12-25T17:51:21Z",
+      "title": "Ancient Demon Head Worth Over $130K and Linked to The Exorcist Found in Passenger’s Suitcase at Airport - People.com",
+      "sourceName": "People.com",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNdTdqeXI0RjdQdG1TdEJ4bGpYbVpPeGRkTkdyVEtaNEI0MWhhc3lqYS1Kb0lQR1V1Z0VnalhsRnRIQm1kd0RzeW9FUmM2X2h5Wl9Sb1JxTFd4eUtweHlQSVI2WXNXSWRpSk14c1JLRFhlVm5PT0dBSm1OUVZQejB1dlFhYWIwQ1hkeGpEZUVpTHFJcVF4VUE?oc=5"
+    },
+    {
+      "id": "edcb16fdf6873c",
+      "iso3": "CAN",
+      "country": "Kanada",
       "line": "AIRCOP_HAVA",
       "lineLabel": "Hava / AIRCOP-PNR",
       "publishedAt": "2026-12-25T17:51:21Z",
@@ -343,6 +454,17 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOMUNBdEZCVExVTjRNMjRsOHpYajV4Z0REdkpabktaWlhXQ01FZmRTZmlWQ0dFMXpHQ2tMV2lGXzFqVV84NllVeFNjeVc4c0dKMXN2VnhqUXJlMnJEcnZuNjhJanFxMzRUd3k0aTlYb3NWNUVLRjVzd1A5eC1GMTVIRUliNmtUMWhJYTBzWGNMeTdILUZQclZYNThRc0NDYXo2dXJ0aFZyc3ZUX2c?oc=5"
     },
     {
+      "id": "3b68d35ad71fc8",
+      "iso3": "BEL",
+      "country": "Belçika",
+      "line": "CCP_DENIZ",
+      "lineLabel": "Deniz / CCP-Konteyner",
+      "publishedAt": "2026-12-25T11:41:02Z",
+      "title": "Oud-Oranjespeler Quincy Promes (34) hielp 1,3 ton cocaïne invoeren naar Antwerpen en is nu veroordeeld: “Ik heb al twee soldaten gestuurd” - HLN",
+      "sourceName": "HLN",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiggJBVV95cUxNNzd0a3l3UXpjSHFZM0ozM2RNNXk2d1BzU29CeG5WSVh0NlFZTE5ROHJHRTRXeEhXa1d3RkZEaHdXV0cyQnBWd3RUdlRFSHdrODlrTUtwazFEbXZydU9rSzZ3OFd5WWxTSmhBR1FmQzFrcUMwUkRsOS1zdzVIWW9wQldJa2hNNFp0N3V4SzFPX3h1dWFaV3piUFRXMWh4TkgtajZXMFdvR243WjNBYjc1OUQwVnYyNlBzU0pENWVRRXJWckRYZ0tZZDA0SjJyNDVTNU5vWVJEc3BIdWR0Zk93Q21ZQWo3MDZCNF9SeUdJWE9ZSWs5ZGxkSTExTkh5YXgwMGc?oc=5"
+    },
+    {
       "id": "fdea4737db7c51",
       "iso3": "NLD",
       "country": "Hollanda",
@@ -352,17 +474,6 @@
       "title": "Zeldzame papegaaien overleven smokkel Schiphol, meeste eieren uitgekomen - NOS",
       "sourceName": "NOS",
       "sourceUrl": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPN1dYVG1oeV8yTGdYemJpcnlvWU40NTFIVW5UcF9ucDg3ZkpsWWRudWFhM1c2dFhaRWlydTREQnpiYTFoQjE1OTR2QTk2c0J4NTl6YWFGVElRaWxEQ0pxdkFRX3dyaG9ySEJ4clVxSWQ3cjVzOXRfdFoyX1I0dDVFWU92WjY4ZFpuWDFfRlAyLVhEV2NsNjhlaXNpNnN1LUhNa3hLdw?oc=5"
-    },
-    {
-      "id": "a7f265b5bad07c",
-      "iso3": "RUS",
-      "country": "Rusya",
-      "line": "CCP_DENIZ",
-      "lineLabel": "Deniz / CCP-Konteyner",
-      "publishedAt": "2026-12-25T10:59:34Z",
-      "title": "Жительницу Кореновска приговорили к 8 годам колонии за наркотики - Утренний Юг",
-      "sourceName": "Утренний Юг",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPWFRpU1RNdmxSSHd0NlN2RWkzWE9BVWJDVFl2ampUeWNObk5SZVN0Tzd2ZDR0Q3VKWFpjaGNOaEsxOWZRd3F6Z1AtU1IxYXJ4a09DU2I1dVBHVDNYUFd0dTdmeENfTFdRd3l2TFhsWURra2dUYVplN0ZuUVZoSTNYc1lmRGQ0S0RaU1BGRFFEQU1SV21MOVU0QU5rcw?oc=5"
     },
     {
       "id": "89c267448296ac",
@@ -387,6 +498,17 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPY1dsd1k1aTYwZEJsNlZzaGUzQ2hwNE9JOFZFTnJaVU1XTkJkN0E0aktWVUhVNVd4QTV5dFRMZllsMGg2OEljaGcweGlfWnQ2UklkaDEtQXJneVVrYWNvTWdBV3ZoQ2MwQjZLOTM0c0VlNTR4cXdwbXZfWFZBUEFoR3dSSWhONnZCeXlEVk1XcUgzbnItX2tfa0xpNlByb09tZHpLU0taMmx0SnVFMHFOd3RxY2lqTjU1MmY3ZXZBb0xFc1BNcXFjSzVKWGFlVEFqSmFvMVl3bzdmb2c?oc=5"
     },
     {
+      "id": "f70b6ce04432df",
+      "iso3": "CAN",
+      "country": "Kanada",
+      "line": "AIRCOP_HAVA",
+      "lineLabel": "Hava / AIRCOP-PNR",
+      "publishedAt": "2026-12-25T10:00:00Z",
+      "title": "Regina airport first in Canada to offer this company’s service for travellers to retrieve items seized at security - CTV News",
+      "sourceName": "CTV News",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPSTFGVVJfYXlOcnpNQVFkQlhZVHpxTlA2UEEwaVAxQy15STVKYU5xaWVadklKUVFUelNZcFpXTV9ySGgxRFVwZ1NBU2lEWFNFamZCWEtWM1dIb3hJWFBNc1V0RzM3bTQ5ZmtRWXRzNTFzSmlGbmJQOFFSeWttOTc5NFBGLVdkeE0xTC0tdGNCYTBPME5pcjFwam43VDN0YWVFNXNITHhMdDlmT0R3ZE9nRlFaVVlEaGJUQnQ3UGFxWEU3SzQ2UXNySE9NRVdJYzBjTTczWXpfaFAxdU5ueXJlSUpwRm5PYnc?oc=5"
+    },
+    {
       "id": "3ba276d96a69ae",
       "iso3": "RUS",
       "country": "Rusya",
@@ -407,17 +529,6 @@
       "title": "Horecazaak aan Amerikalei in Antwerpen moet 2 maanden dicht: cocaïne en lachgas gevonden - VRT",
       "sourceName": "VRT",
       "sourceUrl": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOZzJYYnRNdTNNTnlEWkltS2JGRzdRTXp5dTNoRVY0aE1ObWlBTThTUEpvRG9vclExS1J4VlRjY3dQbEVGWGxJejEtaFJ0ZkNWVTVOenFqNUVycUFOSDllcXl1RlpiMVFJOXFCR3BSSDN2dktyelZIOGxSWTZneG13THlfUm1kYkxWdFFxMTZsMHhPWi1PX00zMDZBdFFSWkk?oc=5"
-    },
-    {
-      "id": "6dc70b402b48f8",
-      "iso3": "RUS",
-      "country": "Rusya",
-      "line": "CCP_DENIZ",
-      "lineLabel": "Deniz / CCP-Konteyner",
-      "publishedAt": "2026-12-25T08:18:00Z",
-      "title": "Плантацию конопли нашли в Ленобласти у подозреваемого в кражах из частных домов - 78.ru",
-      "sourceName": "78.ru",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQOWxSaXlxMHdCblFxTVk1UnA4TDE1bTBva1VKMnBPb21tWEZ6SW9ocnZmbVh3eGxlb3VXUzh3VGdzYXhMcXlKWUJ5aEVfMXJQdVR5TndoS3A3S3I0aWQ5bS00UC13b21oMkZPU0dxWGliLUx6MHhKU3o5M0xYZV9VbS1yVnFGVkJGYXJkSTk5UEIxdHUtclVhYjItamp4ZFJlTVZ0WTllX2hnQmFFNm5xTnp2QdIBuAFBVV95cUxPU3BGbWk4Mzh4TWNtaDhuWW84a2phV25RczlYNU8yNVdaMUZYaU5IV0h5dDNqMTd1dlNlLTI5QzlleDBmWmhkWXVwUWNvYUtmMnZZWlNGQXRGS3V4Si1KNDVTcGxTMEpFXzhVUE5lMmtrTWE1T1hRV1c5a3IyM201M3pObFpLclhTU3VVbm1wanNOeHAyY2Z3STB2bi1RYTJzSElLTVBXS3RzakFvX3dITzlNUFhnRzNv?oc=5"
     },
     {
       "id": "19b18397e513c4",
@@ -453,6 +564,17 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPQ0VzUTlBcjhJUXpQZTkzUm55U1AzMk5FMHYtNzFzdmVyREIyc19PYlR1Z2xxZ3BqZDZMc0swLVZmaFhLVU9oODdHZ216cEROQTV3V1cyQ2swWEhDSHJvcGNHNzJCeHFqRHhoZTZqV0FIM05LX0tyR3BzcFBOelFTLXI2ZHIzQWdMQmFaTUxHdHZuZFdHUmY1ZzhBako4eG9vanBnTkhLaWx5V1QyMWpXTVk0MEp3SG9JWjgtZ2NNM0p2a2FZVTJHUUN3aFFKZTVBTWY3OUln?oc=5"
     },
     {
+      "id": "166cde558efa62",
+      "iso3": "DEU",
+      "country": "Almanya",
+      "line": "GOAML_FINANS",
+      "lineLabel": "Finans / goAML-Egmont-FIU",
+      "publishedAt": "2026-12-24T23:00:00Z",
+      "title": "Europaweiter Schlag: Was die Ermittler in Baden-Württemberg bei der Kokain-Razzia fanden - SWR",
+      "sourceName": "SWR",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxObllQNVFRVW5TSUVXWjhFRlpoUEpFZUxJWWN5MDFxTmF3bVRmLXhKQ29sVm5RQlFmQ2F1MW0wc3dLRGU4Zi1GWEpuY3pkVTlkNjFoYy01bGxub1JPM1AtOWg3bEd5OW12ZHN1NGJ6V2ZmWUItd3M4eWhuYV9rdzFpMXh5eUFQMjRDeEd4dU1Sd2RvcjdKdXpwVTdxMHFjMjROaVRYRmNCWF9HSG5nenJqU2hZc21WcjVlVk5OM0NNN3lHRDFWV1FvLXRFbUZ1Nk5MVml5TmtjY29FaFNwS1pkSjN4SDhmbWtlMkQ4RE9zQ1JrempVUXpCWQ?oc=5"
+    },
+    {
       "id": "92901408ecdef1",
       "iso3": "CAN",
       "country": "Kanada",
@@ -462,17 +584,6 @@
       "title": "Meth headed towards Mission area seized by Kelowna RCMP - Indo-Canadian Voice",
       "sourceName": "Indo-Canadian Voice",
       "sourceUrl": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQcUNPSHFrUWJRUlNDUkpoYWc5R3hqalFQVmFqWFJoN3h0NExRcjZtMDZtX0ZFcWc4Ni02bFVOZUpMUUxxMnVvdHdMWjdabEJ3WFUydVJPMjh2S1dyaVpZR0ZHbUVPZkVxVzdUUjlYS0JuX2VQUXJILXFxSjVvTjQzLThpc012Rm8?oc=5"
-    },
-    {
-      "id": "82d76bb32d8fce",
-      "iso3": "GBR",
-      "country": "Birleşik Krallık",
-      "line": "GOAML_FINANS",
-      "lineLabel": "Finans / goAML-Egmont-FIU",
-      "publishedAt": "2026-12-24T21:11:53Z",
-      "title": "Five jailed over nearly half a tonne of cocaine in at-sea smuggling attempt - National Crime Agency",
-      "sourceName": "National Crime Agency",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNdUNDM0pFNnJYUTNNY0FEcEhlUmpTSVNZQTVZZkQ3REVUam9IWUpIcTZubHdIRWg0NlA1UjhKTXRRdjJRU3FBYnhwc2FwdE9jTFNwQzRUNzhVdjhmejZDZm9DaE93RjZnem8wcGE5dDdPa1UxLWpuejNTTmhKcTBsRmZDWF9JOW84MjExSzlBN1hXSmNndERydUZfVGtodWZ0SFhOOEE2YUZ3XzBJN21ESS1PQUNBZEtUYWxZ?oc=5"
     },
     {
       "id": "e7644a778679a9",
@@ -497,11 +608,11 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOcFpjeWNmVWQ3U28weEJWcDNzLTRFVzdua0JTRWVUdTMwWjdVMm13NGg1MGxKNmRUTDFaZEFJaC0wQWU4RW5OVWJJM29CdFIxUEtjTnEwVFBTSGEtQXFJWW9WS2p2OHlZWFYwZjRCSEp0UTJTNllQblRlNlpMYkZtZ0o5dnpFZ3BmY2IySk9ydURnaHJraHdpMDZMVmh4d3QxNWw5UnZ5eWRuaEgwdC0tcElRTUlqd09sUzJIakpyeENYRjFFdUE?oc=5"
     },
     {
-      "id": "e2643461701260",
+      "id": "b6c5cc1bec90d3",
       "iso3": "PRT",
       "country": "Portekiz",
-      "line": "CCP_DENIZ",
-      "lineLabel": "Deniz / CCP-Konteyner",
+      "line": "AIRCOP_HAVA",
+      "lineLabel": "Hava / AIRCOP-PNR",
       "publishedAt": "2026-12-24T16:38:38Z",
       "title": "A Polícia Judiciária deteve, no Algarve, dois cidadãos estrangeiros, membros de uma organização criminosa dedicada ao tráfico de droga e procurados pelas autoridades francesas. - F",
       "sourceName": "Facebook",
@@ -517,28 +628,6 @@
       "title": "Head of Demon That Possessed Girl in ‘The Exorcist’ Found at Airport - Newsweek",
       "sourceName": "Newsweek",
       "sourceUrl": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNWXdkeXJRcnVzRWJpWnZMSmRXRjVCOEtjX1YzTkJDcG4wVDRmWkJCOG9MNE1YcUJpcm5RZ1NqQ3FaTmM4YngtMHdMLWRwdmctbkxYaVNZVjlQUWxuREZDeFN2XzAwUld3N1dSeHVqbGpCQndWM3RkSW9GblZyMkF6M2V3eHEwRmxGVUJwSlA0TmdHZmZkVEhPWFVaRURVUXkwWnc?oc=5"
-    },
-    {
-      "id": "92dd17fc6d20da",
-      "iso3": "BRA",
-      "country": "Brezilya",
-      "line": "AIRCOP_HAVA",
-      "lineLabel": "Hava / AIRCOP-PNR",
-      "publishedAt": "2026-12-24T16:25:48Z",
-      "title": "Mulher é presa no Galeão com 75 cápsulas de cocaína no corpo ao tentar embarcar para Paris - G1",
-      "sourceName": "G1",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPX2pEWWF0eVowc2RfUVY3YVhhUm1GN2RmeXBHYlQ0WmFOT2FfRUpVUVNmb0tSQmtpeGQ3cVhwTjdXYUZTT2MtUDkyYXpOVS1GbjRoVjhWeW5KTUYzLS1CdlItSjlTaTVfazVuVzloWmNwWktNdmhVNk9YQ0JyTzZFWDh5WmJYX1lBXzRnWVFobGlPQdIBoAFBVV95cUxPNVFuOHBPSG8yaXJtaGJDbWlENVRqRWF0UFVFY3NHV1QxdVBuSFpLZzBROXdxMnFFc2pkNDV0bFlvMFR3anhWbUZCQWJ2RXN3blpTWW4xdEFSUUhrbnVxZndTeXpkNWJ5QVVGOEIyWUdwX2lkYldpMERfVTV6X09oY1RndXJacjY3Tk4tTDAyMUNrN1ZTdDNtZlJTa1BjdFhR?oc=5"
-    },
-    {
-      "id": "5401a1f0abc047",
-      "iso3": "GBR",
-      "country": "Birleşik Krallık",
-      "line": "AIRCOP_HAVA",
-      "lineLabel": "Hava / AIRCOP-PNR",
-      "publishedAt": "2026-12-24T16:19:50Z",
-      "title": "Ancient stone head of Pazuzu demon worth £100,000 seized at Heathrow Airport - London Evening Standard",
-      "sourceName": "London Evening Standard",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNRzVrdDF2NExMOWZva0d1VlBRcUEwQTZqajVrLWZjNk40bXpLLVZ2eVNEQWNaOTl4TzJVN0ozVkRWNHhvV1dmM0c1c2Flc0lYSko2aXI3M3NsT21YTFRXTFdxVXUzSmlCUDZNUDhQOHlRQl9uYTFGQlFxVHVsWFhFNzdBSzcyd1NOS3VVRUlld1RUbjhBc2lxSWJKZ3NNNjhKeldfclJlS0VndjJCRHNYdFhBanlhQQ?oc=5"
     },
     {
       "id": "f79622cd82a3b4",
@@ -574,15 +663,15 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOX1dvR1g4OGxmTm5ldGUyT1VNSFpSVlp2OUlfQ3dlUmlUX3BhN0J5LVZFbDNSWUlVRk1tc0YtWG1CQ3dxUW5mQVlwYTJ3MmlCNWZPQ0tTOGZ4REctcnNFLWZDUVFUc1VUYnpNNWdYRVZsRTFsclVUdzJJMEFPaG5keHAzU3ZRaGQtbUVkQVF3UUgzYVFVcHMtSDM1LVpCMENvLUozeDVqeGtVVWVSV1h3?oc=5"
     },
     {
-      "id": "faaa6ac1598e4d",
-      "iso3": "GBR",
-      "country": "Birleşik Krallık",
+      "id": "9ee1795974b6c1",
+      "iso3": "BRA",
+      "country": "Brezilya",
       "line": "AIRCOP_HAVA",
       "lineLabel": "Hava / AIRCOP-PNR",
-      "publishedAt": "2026-12-24T15:17:47Z",
-      "title": "Ancient demon head worth at least £100,000 seized by Border Force - Ely Standard",
-      "sourceName": "Ely Standard",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQaTczODlJYVF4RjRBVkloWFBGRlVrdzF1dWN4a1lwcm1nSGVHbnQ2U1VWdl9NQm1YbkRxX1dtb3NvLXdEVWRDckdmMkt1RjlrcUJMWThXVUZfS0daa3NOSWdkYWVic0NuOWdHUFJ1VndwdU9uWG5oQVdXcGc5cG1QQTN3U2xNaDY5T3VULTcyMnZaeE9vSVE?oc=5"
+      "publishedAt": "2026-12-24T15:29:02Z",
+      "title": "Delegado da Polícia Civil de MG é suspeito de tentar embarcar com cogumelos alucinógenos e ecstasy em aeroporto - G1",
+      "sourceName": "G1",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMigwJBVV95cUxNQXFNVEprcjRiSEwtdEtYZEdtcHF4a1BsOWljbENHM3F0ZEZGdEpFLWo4cHZiNEJnNXYtX0pQSGV2NlZjaXhrcGxTMTByT29TSDFCdF9jV2c3R3FSRWZFUFBKR2FmQ1duWGdMZ0Vka1BQZWk1WUd2cVZ5dHgyMDBpUUlDeTNUYXhNeHVsVmdDN0o1M202dzlwZFF4aVk0MXFpLXQzVkxxblNPR2xCSE9xVFczdnk1ZHYtWERsVGs0TzluU0hzYlFfS3JBdWcxNHg2OVBFMHF3REN0UlI2bV9ER0ZXU0p0bTFZY3NrdV9QYmhtM19qc0tNNG84WTZ0Z1AzLWtV0gGSAkFVX3lxTE9xTFJLbjRxTTJlcUJtM0trWFVhZWhXRVAwbmxzOWJ5eXMwMGl0dkZUVTZzNXBCcXZTXzdDV0hLZFU1XzRDTi1IX3FvUjgtMk1RTmhZTmpFSnp2aG1sa1Mxcm9jd2lXQ2pyNl9IdGdpYnpaRU8xeDRCMDk0a1IwVFI1aFRsOWI3ZTJDRXQ4UGR6UFV6amFkRjdhUUdTdDBiejl4NmRPbG1Hb18xMUFWUGpJMWRiOVdvUjZzN1JFa25ueDFHQUFwSWR0R1RVNGF1RnM5TVRaNG1xakZNZzFvZVFyeUJqc1duZ3NadlQyNUlKWGhaMWQ2TGQ0ZzU0ZzR1SWg5dXdBdWZUVHUyVF9DdzlQelE?oc=5"
     },
     {
       "id": "c0863699bc98b3",
@@ -618,17 +707,6 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOU052YnFPRjlxWEtVcFp5LU9IWVpYdW1QSTFwNGZ6bXVsNWJFeUNVdHAtNjJtRGNfRUU1eUtRaXdzdGxHX1BPRk9NSGRiSmRIblUwNGtKWmU2VHhwRDFGNWV1dDRRZmc4bVd1dzItWDE1YlZqaUgyTE51TTF1QkdkMldfRWI5ekZiby1n?oc=5"
     },
     {
-      "id": "64ba497c6addc5",
-      "iso3": "RUS",
-      "country": "Rusya",
-      "line": "GOAML_FINANS",
-      "lineLabel": "Finans / goAML-Egmont-FIU",
-      "publishedAt": "2026-12-24T14:36:00Z",
-      "title": "Криптовалюта в банковском приложении: что разрешено и какие ограничения действуют - ФедералПресс",
-      "sourceName": "ФедералПресс",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1EczB6Z0ljVk5ZcXczQmpBTjBOTnN6RXlqZEVFdFRINlEySG1Bbm1SXzZiblNRVGFPdktNRXlhS0ZrNlNVVmQ2cl9QcXljd2o2UWlKXzhR?oc=5"
-    },
-    {
       "id": "b730ccfd360e93",
       "iso3": "NLD",
       "country": "Hollanda",
@@ -660,28 +738,6 @@
       "title": "В Перми курьер пытался спрятать в лесу почти 100 кг химикатов для изготовления наркотиков - chitaitext",
       "sourceName": "chitaitext",
       "sourceUrl": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQUTBhV0cycFM3MUF0Nml2LTFMMmxrYVJEQ0h6VklaRmVTdmpHNHJSVUJKc3lkQVVHOFdwRWd4eFlWX3NjcnkyTngta3dwWXJyQTdoSzlpUTVHNkZlMm5ZTTl0TTdtakpnNk02R3RmcDRoM0NSWmxUOU9RWWFBUE83UEZIWDFmUnN5RXFaa2V1TlRISnJiaUlVNWdGeVQxbjdUVEFIS3c4RVFFNktZMHdBUUJuUkdRY0tSOGR1QUxLNEEtSExMazBv?oc=5"
-    },
-    {
-      "id": "c052e6f2be4aba",
-      "iso3": "BRA",
-      "country": "Brezilya",
-      "line": "CCP_DENIZ",
-      "lineLabel": "Deniz / CCP-Konteyner",
-      "publishedAt": "2026-12-24T12:26:00Z",
-      "title": "Polícia apreende mais de 60 kg de drogas em caminhão com carga de trigo em Petrolina - Folha PE",
-      "sourceName": "Folha PE",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMirgFBVV95cUxORXFjdXpCUzh4aUthWVZFLWFNQXJ3VmZJNFZsMUNDQVZWM0g1U25vaVBJZFBRMFU1djZ6OTdqQ09FV1FyYU5zdVFzc2duV1ZRemR3QnItUHlybElGNTdVenRPNVVZRTN1bTI2RF9RUzB0MzN0RFItQmU2X2taZGo0d0U5TzRFUkNrQnJtOEloZ244R2Z1R0IyTy01VzZUVUY5UlZJT0t4WGtoUGJZRlHSAbIBQVVfeXFMTmNpcjJQWnd4QnVrNkl5MzZDSGFseDdyUHhUYlNSTm13T09hb2hXNXEzWFByY0gxdFZ2a1ZuUUhucGxMLUxSaFhxNnZHcXBqazB5a2JkNkdJM3pZYnFOVTVaMVFTOU56Yl9MZWtqUFJacnZfQUNCVVd4UTRJbDVwQ0NGZTZLN1haVi1FUEVSVTVWTEtPZzZ2NmhLNG9XeFJzelp3NXlKU0c4b2h2VDEzNXAyUQ?oc=5"
-    },
-    {
-      "id": "667a6554d417ce",
-      "iso3": "RUS",
-      "country": "Rusya",
-      "line": "CCP_DENIZ",
-      "lineLabel": "Deniz / CCP-Konteyner",
-      "publishedAt": "2026-12-24T12:21:00Z",
-      "title": "Арсенал оружия и боеприпасов изъяли у петербуржца в Дедовичском округе : Псковская Лента Новостей / ПЛН - ПЛН",
-      "sourceName": "ПЛН",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBhQlBHZTJiSUdnWGNLWE9nREdWQ3kydFZvRVp2QVZJWU1tVE1HR2J2dzBRb2JOWWFmcy1kX1UwdmMxdDAwSGhuUDRBZXAtSHRGbEE?oc=5"
     },
     {
       "id": "8571e50ee9a29f",
@@ -717,6 +773,17 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNZ19yM3p6dW9acm5YakVjX1U0aXA5R2pScWd4cUs2RnAzalJxRk12NGJ4eFQ4b3FMVE13M2dvMS1mcWVSdU5lYWlXbkoyTWY4X3JyejZPcHBFekFQYU02SHQ3a04xSERXUlFZTDZkMDAzNE95V1VBRTh5NHExSWZnUVF0ejJjWnFPZ1FwRFltRlBRSklwb2JFdlJDUGVabkhUbWtURzBXM2xzT3FwT3N6TnMydUNhSS05WGFaUWlBdTNWSm9WeEwyLTJRaWZGZ3ZWcjMxTGhraG9ObXA2U2taS21n0gH8AUFVX3lxTE93aE8yOEtLSkwzUzhid1czZUU0REdyUkdEWGF2T3h5dnlqbVV5YjlQNnlEUGsyQjdLa2ZzQTNpblQ2dGNfUkI4NlNrVjgxdzlaU29XVU5zQUpfcERvbmtYUEpyZHllbU1jSE5XdU1aS3FsYU82ZHBMRlpNYXBPU25rU3hKQmh6YXFEM1Q5N3JpbmFGNDZqazJFRzNsdTJNUUw4dWNja29ZaUIxU0d4ekR0RUp3X1hvZlY2RHBqcDdnSzlLZFc5d2J1OE9HbjRFT0dHd0x1Y0h4OHA2aUpfUXBIQzFFWF9Ba2xMV2tsY2Rxd0lxNjQ5NGhvbzNkbw?oc=5"
     },
     {
+      "id": "1abca51858ec17",
+      "iso3": "ESP",
+      "country": "İspanya",
+      "line": "CCP_DENIZ",
+      "lineLabel": "Deniz / CCP-Konteyner",
+      "publishedAt": "2026-12-24T10:27:00Z",
+      "title": "La Guardia Civil interviene cocaína y hachís en Soutomaior - GaliciaPress",
+      "sourceName": "GaliciaPress",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPdmJDSFNRTzA5U3hoRjlTUUMxYmhycG1ZVTgxVGlraDMyOWNiOU8wSEV6ZHlTUHFaQ2FzbmxEZUp6Y0RocDlvbUZXRVYtTUJEUDdxU3ptWWEyRUtfV0tqcEQ0M3FCUlRoVXoybmhFVnJtLXJHTnRldnRwam1kcnhGQ0x0NHdPMklEeFNySjdQbG9GRGhIX3E3bUdJWGdHMnJFQmIyVjN4WXRiQjRnLUJuTzNhcS1GeWp6cGc?oc=5"
+    },
+    {
       "id": "d50239050405db",
       "iso3": "RUS",
       "country": "Rusya",
@@ -737,72 +804,6 @@
       "title": "Ancient demon head and bull shark jaw among ‘unusual’ items seized by Border Force - Civil Service World",
       "sourceName": "Civil Service World",
       "sourceUrl": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPcTUxR0tkX0lRZWNTUEd4QWJyTDREWE9CbVJ2MWFocXlnaFhWWHFOZmcySC00S2QzUWpsbmprckZhWXNaSXJoWHYzSUJfaDhBdlJZb2FpdDJYOWIwNVZoODNNR3FyNm1sMko5YlltZnhhTUlzLWhTX1d5Sjh6R3FmaXF5UjdIakVLNU90THZFNDh5V3FRWV8yZGRYQmZ4aEJyLVZBYTRRdGxZNUZmTzhPX2R6ZDczeE05WnB0S0FHXzFGV3A4WE5SS092QXNHQUU?oc=5"
-    },
-    {
-      "id": "8fb114e6c3ae13",
-      "iso3": "ESP",
-      "country": "İspanya",
-      "line": "CCP_DENIZ",
-      "lineLabel": "Deniz / CCP-Konteyner",
-      "publishedAt": "2026-12-24T08:25:11Z",
-      "title": "Cinco detenidos en un control de la Guardia Civil en Sevilla por transportar 1,2 toneladas de cocaína oculta entre paneles solares - Guardia Civil",
-      "sourceName": "Guardia Civil",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMijgJBVV95cUxNMk9RVk9mcHlrNGp4REcyQnpSdEVOMmJDRjlEODdpdHpaZDVDdE0tcTROS3VwR2JaNlBKT0RKYl96ZW5VdzVSb0E0REFMMWZqejZ2cDhzY19qa2lFb0VZeUxLNDBBcXI1cmNjX0hTMF9IRHZOaktTT3FadXVxT0Z0VnBhQk1OVkdIUHFKTzc3dXhOek1vSXV2a3YzSzJFV1N4OWtqY1k1LUpsbldXdVZyX2Z4TWlEdmlLdlZlRmFFYkJmYXFIOGRXbnJ0RnRFcXk5NFhsZzBzeVpYM2l1V3c0WnJVOUl3eDhvZWFDc093YW5hWEFhYjFYYWlHMVZHbmEzeVl5QThxUW8wRjBrS1E?oc=5"
-    },
-    {
-      "id": "94095878fb49eb",
-      "iso3": "TUR",
-      "country": "Türkiye",
-      "line": "AIRCOP_HAVA",
-      "lineLabel": "Hava / AIRCOP-PNR",
-      "publishedAt": "2026-12-24T08:00:00Z",
-      "title": "Mersin'deki uyuşturucu operasyonlarında 15 tutuklama - Saray Medya",
-      "sourceName": "Saray Medya",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNOGRJeEJVOXUwQk0xUlMtRHlYdVBDWTFsR2xUOG9ZWVkxdzlYNnJqRGJ6blVJc0xRYVZlLWZiNDNGR1dPeXp6cU5rYTlNUHlWdWNRNG1yMkthbUhnMmtyanZCQ0VCTjg3OE41TWhzMTA2R05TVVIxWWJqNUV4dkhxNnpTaGNfSXU1ZUhpMGJ0ZUZuTUk3amJzZg?oc=5"
-    },
-    {
-      "id": "ad2194b4085dc8",
-      "iso3": "TUR",
-      "country": "Türkiye",
-      "line": "CCP_DENIZ",
-      "lineLabel": "Deniz / CCP-Konteyner",
-      "publishedAt": "2026-12-24T07:46:24Z",
-      "title": "Motosiklet Koltuğunun Altına Gizlenmiş Uyuşturucu Ele Geçirildi - 8 Gün Haber",
-      "sourceName": "8 Gün Haber",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOOGZVMEVEWkhuMHRZdlRfSGRpVlpXZHR3QkNfTXpqVHBob2xwVzVrOGFGY0dtYVhKcXp0UFlpbmZXNC1KdlNXd3RjS0s0ZFljSUd6T19XeERJNVk2cktkeFIyZmt5NXRST1JxaHdYbHdpMVk0R1ZVVUdkWUI5SGc5SWdVdzQyWUNCRnUzMDB3Zw?oc=5"
-    },
-    {
-      "id": "2f4962c53c5a09",
-      "iso3": "CHN_HK",
-      "country": "Çin / Hong Kong",
-      "line": "CCP_DENIZ",
-      "lineLabel": "Deniz / CCP-Konteyner",
-      "publishedAt": "2026-12-24T07:42:42Z",
-      "title": "Hong Kong customs seizes HK$2.3 million of illegal weight-loss jabs, arrests 7 - South China Morning Post",
-      "sourceName": "South China Morning Post",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQN0pNa3I3Rk52NWRYSkVvXzhFOXEyWVpjUWxwR19FYzU1Y0ViTmo0c2hjTDJORVJ1WHpMWWg0VVdTXzNzMmE5bEo5Y0NDZnVRZEtBeEJEZ2NUMTZwSUlQYlF1WlhxTVdoci1URVlzZ19fSnJEOWV0VmhpRHhvN2VhWnNXeFdiaXBQUWFhXzYyYU40MS0xdE1mSGlqdzVKMmpwSlhEVEs3ckRmVDlfdmFfMWVyNllCT181aE92ZUNON1ZJYWdsM0FqQ1RsQ25JVEJWelNzb9IB1AFBVV95cUxOUDB3LVlZUWtSal9hSDdhb0VGSURqdTN0T19TN09XVml2M0Y1LWNTV3VyU0ZFSjB2ZEJkRVpJT1hUR1hXdk9mY3VGY1hCOFpwSE5McmtWWW5QTl83Wkd3N19HLWtZWlBoR3JvaFR1UWF4c1NvVXlsQ3N1bW1IY3BpS0psS3NGTVN6QVcwdlpVdXhmcmw4WHE0VE5ld3g5d25xUGllSjVxQzU2NmVkQUF2WXhVU2dNZXJBMzhLd2VaZHpaSzR3TFZIN2xVRGZyQ0ZaZmtXXw?oc=5"
-    },
-    {
-      "id": "9db243316b26b6",
-      "iso3": "NLD",
-      "country": "Hollanda",
-      "line": "CCP_DENIZ",
-      "lineLabel": "Deniz / CCP-Konteyner",
-      "publishedAt": "2026-12-24T07:37:21Z",
-      "title": "Mannen opgepakt terwijl ze container vol coke uitladen in loods Halsteren - Omroep Brabant",
-      "sourceName": "Omroep Brabant",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOUmotZ2xUOU8yZjZsTGc5bXBldERyYldZRjNqOERFVlZSV19nLUtrQkxROHFCT0hMcWlDTHZYcFpGZ1NLcVhUYWtpbWJrREg0Z0tyYnl1cEhMNmZIS3VjYnU1X2ZPRk41dFFlaDcxMEZMOVlwWjB3eDRLd0VJRV9VaDFlVXQ4bkYyeW5Fa0R4dTN2Zk15MnpIZWxIVmY4Z2dVY3BDWnVBSm5pbDFrd3poWE1McVdIRkw5?oc=5"
-    },
-    {
-      "id": "4c0611e3bd73ad",
-      "iso3": "USA",
-      "country": "ABD",
-      "line": "GOAML_FINANS",
-      "lineLabel": "Finans / goAML-Egmont-FIU",
-      "publishedAt": "2026-12-24T01:50:51Z",
-      "title": "New Mexico lawmakers demand DOJ probe of DEA fentanyl claims - KOB 4",
-      "sourceName": "KOB 4",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNdW5qY3VSWjdrLWN3cnZwZjR3Y0VtVHd4UUtRNFc0MVBORF84allzOHB0WlZUOGZfWUQ4MlQ5cTlYT1l1SENhNU1MTjhyQnNvSnlycXh2X2R4TFpPMnMteEdNcmdwN3M3eDQ2MndRWXBCVFliSHhETGVmQUVSMmJTSi0xUWdabDJOQmtnbTdvN3A5cmVEcWd4VmVPNWZ3XzJJeWhKWXNMNjVnUkRnWjVZ?oc=5"
     }
   ]
 }
