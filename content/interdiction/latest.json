@@ -1,15 +1,15 @@
 {
   "schemaVersion": "1.0",
-  "updatedAtUtc": "2026-12-26T05:00:25Z",
-  "updatedAtTsi": "26.12.2026 08:00 UTC+3",
+  "updatedAtUtc": "2026-12-27T05:00:26Z",
+  "updatedAtTsi": "27.12.2026 08:00 UTC+3",
   "generator": "gcp-free-tier-interdiction-radar",
   "scheduleTsi": "Her gün 08:00 TSİ (05:00 UTC)",
   "summary": {
     "totalAlerts": 60,
-    "vectorA": 53,
-    "vectorB": 5,
+    "vectorA": 54,
+    "vectorB": 4,
     "vectorC": 2,
-    "countriesCovered": 12
+    "countriesCovered": 10
   },
   "feeds": [
     {
@@ -33,7 +33,7 @@
       "name": "BM Güvenlik Konseyi Yaptırım Akışı",
       "vector": "A",
       "url": "https://news.un.org/feed/subscribe/en/news/topic/peace-and-security/feed/rss.xml",
-      "status": "err:ParseError",
+      "status": "empty",
       "itemsFetched": 0
     },
     {
@@ -107,6 +107,69 @@
       ],
       "sourceName": "usdtbanlist.com",
       "sourceUrl": "https://usdtbanlist.com/latest-tron-blacklist-events"
+    },
+    {
+      "id": "tr-legal-tr-ecc2805c9d",
+      "date": "2026-12-26",
+      "vector": "A",
+      "vectorLabel": "Türkiye Hukuk, Tahkim & Soruşturma",
+      "severity": "high",
+      "agency": "Türkiye Hukuk & Soruşturma Radarı",
+      "title": "Fenerbahçe Tarfin, Halkbank Kadınlar Türkiye Kupası finalinde parkeye çıkıyor - Fenerbahce.org",
+      "summary": "Fenerbahçe Tarfin, Halkbank Kadınlar Türkiye Kupası finalinde parkeye çıkıyor Fenerbahce.org",
+      "country": "Türkiye",
+      "iso3": "TUR",
+      "lat": 39.9334,
+      "lon": 32.8597,
+      "entities": [
+        "Türkiye Hukuk & Soruşturma Radarı",
+        "Türkiye",
+        "Türkiye Hukuk & Tahkim"
+      ],
+      "sourceName": "Türkiye Mahkeme, Tahkim, MASAK & Soruşturma (TR)",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNSHMyMnFnaVFFVngzWFJJMDdjdm9CR1g5RllkaGxPdXVnMGJEMUtPSGFaRVZROUdBdER3TnZSUzBEMWl2Q1Nnc3JMalQzREhCS3NmNEpaTEoxX1FaTWFOZjZ1anVqSjVQM1gxVmJSdnJDZ1lsdUJWc0VXYlFnMndBSXV1VlBZcGVWT2F2OUtkTDF4bndlYnpiUUJjbXdORUQzOVhtaDhwS0FjaFM4WjVsOGpnU0kxVkpBN2dtUE9FR294cHpLb3NjajN2akFfQ0tlcFE?oc=5"
+    },
+    {
+      "id": "tr-legal-tr-876354f181",
+      "date": "2026-12-26",
+      "vector": "A",
+      "vectorLabel": "Türkiye Hukuk, Tahkim & Soruşturma",
+      "severity": "high",
+      "agency": "Türkiye Hukuk & Soruşturma Radarı",
+      "title": "Halkbank Kadınlar Türkiye Kupası final maçı öncesi basın toplantısı yapıldı - GALATASARAY.ORG",
+      "summary": "Halkbank Kadınlar Türkiye Kupası final maçı öncesi basın toplantısı yapıldı GALATASARAY.ORG",
+      "country": "Türkiye",
+      "iso3": "TUR",
+      "lat": 39.9334,
+      "lon": 32.8597,
+      "entities": [
+        "Türkiye Hukuk & Soruşturma Radarı",
+        "Türkiye",
+        "Türkiye Hukuk & Tahkim"
+      ],
+      "sourceName": "Türkiye Mahkeme, Tahkim, MASAK & Soruşturma (TR)",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPUmJLNEFndFlaNnp0YmdJcURKeHpBMEd1Q2Y4MGVoTzlwRWpoNnhaZk9xOENCaUVFd1ZvLWNUN05WWVFvUW8yNFB4cFNBZ2tVVFpLaFJNeVNmRGF5V3dDWXd1bHYzcGJ5NjQ0V282X0pGcjlXcDF2aVFnYk95S05wM1hCRzdnRWNvSEpkSHhlRjI4SnBrRldsRk1aOU9CZkFDdWpabDJfcHRMTVQyZzNYN0p2SWltb2lCVHRFSXYwY3c5eVRpQkNIR2lKU1hOMmNKV2lDdnBnV0Q?oc=5"
+    },
+    {
+      "id": "tr-legal-en-609921aea0",
+      "date": "2026-12-25",
+      "vector": "A",
+      "vectorLabel": "Türkiye Hukuk, Tahkim & Soruşturma",
+      "severity": "high",
+      "agency": "Uluslararası Hukuk & Tahkim Radarı",
+      "title": "Democrats trade barbs with DOJ as Epstein files fight spills into Christmas Eve - News Channel 3-12",
+      "summary": "Democrats trade barbs with DOJ as Epstein files fight spills into Christmas Eve News Channel 3-12",
+      "country": "Türkiye",
+      "iso3": "TUR",
+      "lat": 39.9334,
+      "lon": 32.8597,
+      "entities": [
+        "Uluslararası Hukuk & Tahkim Radarı",
+        "Küresel / Çoklu Bölge",
+        "Türkiye Hukuk & Tahkim"
+      ],
+      "sourceName": "Türkiye Uluslararası Mahkeme & Tahkim (Halkbank / ICSID / DOJ / ECHR)",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOeS1NbTdZNXY1VFBMajFaaldkZ2tUSTd6SFdsVUJHS0diQ1FrS1RTYWFvazFPWE91RjFkNWZtcmlkVFBWYV81RFJUd1RoQ2xDTlRSeWg5SFJTY0dJMlpDLTdHZzJCaDNzVlRQLWRZQXNsUEdXYXhFMV9zZlBiSUZURW10Y19YcFJQSmJ5UTdySWY0YmwzNEVIbWhOaDdtWnJTSHlZNWN6dU5RLVRwbHA2MEszdWphemh3cUJBbmdaVmc0Q2JQWGptd2JpS19fZw?oc=5"
     },
     {
       "id": "tr-legal-tr-61e7ba9c4e",
@@ -210,6 +273,27 @@
       ],
       "sourceName": "BM Güvenlik Konseyi Yaptırım Akışı",
       "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169038"
+    },
+    {
+      "id": "tr-legal-en-e8d066e722",
+      "date": "2026-12-19",
+      "vector": "A",
+      "vectorLabel": "Türkiye Hukuk, Tahkim & Soruşturma",
+      "severity": "high",
+      "agency": "Uluslararası Hukuk & Tahkim Radarı",
+      "title": "House ethics panel refers Rep. Cory Mills to DOJ over $450,000 in cash - WZTV",
+      "summary": "House ethics panel refers Rep. Cory Mills to DOJ over $450,000 in cash WZTV",
+      "country": "Türkiye",
+      "iso3": "TUR",
+      "lat": 39.9334,
+      "lon": 32.8597,
+      "entities": [
+        "Uluslararası Hukuk & Tahkim Radarı",
+        "Küresel / Çoklu Bölge",
+        "Türkiye Hukuk & Tahkim"
+      ],
+      "sourceName": "Türkiye Uluslararası Mahkeme & Tahkim (Halkbank / ICSID / DOJ / ECHR)",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNenFSTDFJd2N5akhLSEhsV3Z1OWc1RU5XMlJhdWFsLWdIU3VIdVlMaVFwQ1BVSXd0bXk3aGc4U19JSTVjcHN1T3lKS0paYjE5a0hMUlFMOVFvaW9zZzFmN29sbFlRZzY2NEhaQ0ZyS2Q3RFpqQnRmOURweG4zZ2VWWk5KMlVyQWlsUkZtTVREUUMwZDVlUmFrcWZMbTFkbDZMSEdYaDR3?oc=5"
     },
     {
       "id": "tr-legal-en-8efd1e281f",
@@ -1241,87 +1325,6 @@
       ],
       "sourceName": "Türkiye Mahkeme, Tahkim, MASAK & Soruşturma (TR)",
       "sourceUrl": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE94SVZnLWR2LUhrN08xbnVBT1R4dGpSMUJZYjhDcVhGWlVJUHdCbk9INGtvZHAwZEI4eWtnMnR4U3dQMDh4U29IeF9rSmpCQ0dpLU5uYzZ1U2F0OGJDTkHSAWNBVV95cUxQbXdqYUhlNmhCMm9Ea3FMell0LTJMaWxrYkh2NlVqN2VRRXNSY2Jxakc4QnNTU0k2a2Y1MnlsQlZ1ejh4SkJJSnpXVjd3Yl9uY0drcDl6ZFh5NUtwU0ZVTjJhdjQ?oc=5"
-    },
-    {
-      "id": "tr-legal-en-6af4eab491",
-      "date": "2026-12-08",
-      "vector": "A",
-      "vectorLabel": "Türkiye Hukuk, Tahkim & Soruşturma",
-      "severity": "high",
-      "agency": "Uluslararası Hukuk & Tahkim Radarı",
-      "title": "Turkish airport services investor files treaty claim against India - Global Arbitration Review",
-      "summary": "Turkish airport services investor files treaty claim against India Global Arbitration Review",
-      "country": "Türkiye",
-      "iso3": "TUR",
-      "lat": 39.9334,
-      "lon": 32.8597,
-      "entities": [
-        "Uluslararası Hukuk & Tahkim Radarı",
-        "Türkiye",
-        "Türkiye Hukuk & Tahkim"
-      ],
-      "sourceName": "Türkiye Uluslararası Mahkeme & Tahkim (Halkbank / ICSID / DOJ / ECHR)",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPTlNMLWRxaUF3NE1fTGxoLVNONm5lMW8yNWNpTmtqVTZzSVVtS0pPZFEzbmdieHRraGdHdkpsRmZiTmVubGUzMWttdFF6SVpWWVc5ZEZtOEc4eTgxdHFweFVZbW9ZYmpLaW1OQi1JTExkYXlzUEEyNU53RVFtcnVJNlM0cm1BdzdlUnJ1X1RjSkhMQjA2R09ZUmN3OHJJRXNkazJsdTdBcDY2MngxZHk4?oc=5"
-    },
-    {
-      "id": "ofac-4225410569",
-      "date": "2026-12-08",
-      "vector": "A",
-      "vectorLabel": "Resmi Yaptırım & Statü",
-      "severity": "critical",
-      "agency": "US OFAC",
-      "title": "Iran-related Designations; Counter Terrorism Designations and Designation Removal; Counter Narcotics and Russia-related Designations Removals",
-      "summary": "US OFAC Resmi Güncelleme (2026-12-08): Iran-related Designations; Counter Terrorism Designations and Designation Removal; Counter Narcotics and Russia-related Designations Removals",
-      "country": "İran",
-      "iso3": "IRN",
-      "lat": 35.6892,
-      "lon": 51.389,
-      "entities": [
-        "US OFAC",
-        "İran"
-      ],
-      "sourceName": "US OFAC Recent Actions",
-      "sourceUrl": "https://ofac.treasury.gov/recent-actions/20261208"
-    },
-    {
-      "id": "icij-feed-ce986e2e9e",
-      "date": "2026-12-08",
-      "vector": "B",
-      "vectorLabel": "Büyük Veri Sızıntısı & Araştırma",
-      "severity": "high",
-      "agency": "ICIJ",
-      "title": "ICIJ successfully defends source confidentiality in court battle over investigation into Pornhub",
-      "summary": "Pornhub's parent company, Aylo, sought a court order that would have muzzled ICIJ's reporting and forced it to reveal the source of confidential records.",
-      "country": "Küresel / Çoklu Bölge",
-      "iso3": "USA",
-      "lat": 38.9072,
-      "lon": -77.0369,
-      "entities": [
-        "ICIJ",
-        "Küresel / Çoklu Bölge"
-      ],
-      "sourceName": "ICIJ Investigative Feed",
-      "sourceUrl": "https://www.icij.org/news/2026/12/icij-successfully-defends-source-confidentiality-in-court-battle-over-investigation-into-pornhub/"
-    },
-    {
-      "id": "unsc-sanctions-dfc041165a",
-      "date": "2026-12-07",
-      "vector": "A",
-      "vectorLabel": "Resmi Yaptırım & Statü",
-      "severity": "high",
-      "agency": "BM Güvenlik Konseyi",
-      "title": "Live: Myanmar crisis in the spotlight",
-      "summary": "The historic ruling by the International Court of Justice (ICJ) in the Rohingya genocide case is now a test of the Security Council’s ability to act collectively, the UN Special Envoy on Myanmar told members of the Security Council on Monday.",
-      "country": "Güneydoğu Asya",
-      "iso3": "KHM",
-      "lat": 11.5564,
-      "lon": 104.9282,
-      "entities": [
-        "BM Güvenlik Konseyi",
-        "Güneydoğu Asya"
-      ],
-      "sourceName": "BM Güvenlik Konseyi Yaptırım Akışı",
-      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1168947"
     }
   ]
 }
