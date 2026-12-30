@@ -1,48 +1,48 @@
 {
-  "updatedAt": "2026-12-30T06:00:02Z",
-  "updatedAtTsi": "30.12.2026 09:00 UTC+3",
+  "updatedAt": "2026-12-30T18:00:02Z",
+  "updatedAtTsi": "30.12.2026 21:00 UTC+3",
   "scheduleTsi": "Her gün 09:00 ve 21:00 TSİ (06:00 & 18:00 UTC)",
   "fusionMeta": {
     "totalScanned": 50,
     "uniqueSignals": 50,
     "publishedItems": 25,
-    "newSinceLastRun": 8,
-    "activeSources": 12,
+    "newSinceLastRun": 9,
+    "activeSources": 10,
     "totalSources": 19,
-    "elapsedSec": 31.95,
+    "elapsedSec": 32.47,
     "openskyAircraft": null,
     "openskyDelta": null,
     "layerCounts": {
-      "A": 28,
-      "B": 8,
-      "C": 10,
-      "D": 2,
+      "A": 29,
+      "B": 10,
+      "C": 8,
+      "D": 1,
       "E": 2
     },
     "corridorConvergence": [
       {
-        "corridor": "Dijital Havala & Kripto Akışı",
-        "signalCount": 11,
-        "independentLayers": 3,
+        "corridor": "ABD / OFAC & FinCEN",
+        "signalCount": 10,
+        "independentLayers": 4,
         "layers": [
           "A",
           "B",
-          "D"
-        ]
-      },
-      {
-        "corridor": "ABD / OFAC & FinCEN",
-        "signalCount": 10,
-        "independentLayers": 3,
-        "layers": [
           "C",
-          "D",
           "E"
         ]
       },
       {
         "corridor": "Latin Amerika – Balkan Narkotrafik",
-        "signalCount": 8,
+        "signalCount": 10,
+        "independentLayers": 2,
+        "layers": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "corridor": "Dijital Havala & Kripto Akışı",
+        "signalCount": 9,
         "independentLayers": 2,
         "layers": [
           "A",
@@ -51,7 +51,7 @@
       },
       {
         "corridor": "AB / AMLA & Avrupa Limanları",
-        "signalCount": 8,
+        "signalCount": 7,
         "independentLayers": 2,
         "layers": [
           "B",
@@ -69,7 +69,7 @@
       },
       {
         "corridor": "Türkiye & Doğu Akdeniz",
-        "signalCount": 5,
+        "signalCount": 6,
         "independentLayers": 1,
         "layers": [
           "A"
@@ -79,8 +79,24 @@
   },
   "items": [
     {
+      "id": "13e37a8b0a456b95",
+      "publishedAt": "2026-12-30T18:00:02.546489+00:00",
+      "category": "Makro Kırılganlık · World Bank API",
+      "title": "World Bank WDI Resmi Makro Kesit (2026-12-16): 9 Ülke Reel GSYH Büyümesi",
+      "summary": "ALB (2025): 3.66%; BEL (2025): 0.98%; CAN (2025): 1.85%; GRC (2025): 2.07%; LUX (2025): 0.64%; LVA (2025): 2.44%; ROU (2025): 0.76%; TUR (2025): 3.74%; UKR (2025): 1.82%",
+      "sources": [
+        "https://api.worldbank.org/v2/country/CAN;ALB;BEL;GRC;LVA;LUX;ROU;TUR;UKR/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=60&mrv=2"
+      ],
+      "corridors": [
+        "Makro Kırılganlık & Yaptırım Uyum"
+      ],
+      "isNew": false,
+      "layerCount": 1,
+      "sourceOrigin": "fusion"
+    },
+    {
       "id": "9792a655db73dc7b",
-      "publishedAt": "2026-12-30T06:00:02.975260+00:00",
+      "publishedAt": "2026-12-30T18:00:02.546489+00:00",
       "category": "Gümrük & El Koyma · US CBP",
       "title": "CBP to host January recruiting events",
       "summary": "US CBP El Koyma: CBP to host January recruiting events",
@@ -96,7 +112,7 @@
     },
     {
       "id": "23c1fe2f97dbf6df",
-      "publishedAt": "2026-12-30T06:00:02.975260+00:00",
+      "publishedAt": "2026-12-30T18:00:02.546489+00:00",
       "category": "Gümrük & El Koyma · US CBP",
       "title": "CBP, federal partners intercept boat off Southern California coast, apprehend 31",
       "summary": "US CBP El Koyma: CBP, federal partners intercept boat off Southern California coast, apprehend 31",
@@ -112,7 +128,7 @@
     },
     {
       "id": "ff9511f1a034d76d",
-      "publishedAt": "2026-12-30T06:00:02.975260+00:00",
+      "publishedAt": "2026-12-30T18:00:02.546489+00:00",
       "category": "Gümrük & El Koyma · US CBP",
       "title": "Customs and Border Protection officers seize nearly 37 pounds of methamphetamine at San Luis Port of Entry",
       "summary": "US CBP El Koyma: Customs and Border Protection officers seize nearly 37 pounds of methamphetamine at San Luis Port of Entry",
@@ -128,7 +144,7 @@
     },
     {
       "id": "19d5d984eb24d49a",
-      "publishedAt": "2026-12-30T06:00:02.975260+00:00",
+      "publishedAt": "2026-12-30T18:00:02.546489+00:00",
       "category": "Gümrük & El Koyma · US CBP",
       "title": "San Diego Sector Border Patrol agents seize over 23 pounds of heroin strapped to driver",
       "summary": "US CBP El Koyma: San Diego Sector Border Patrol agents seize over 23 pounds of heroin strapped to driver",
@@ -144,7 +160,7 @@
     },
     {
       "id": "0a7533d3053c3689",
-      "publishedAt": "2026-12-30T06:00:02.975260+00:00",
+      "publishedAt": "2026-12-30T18:00:02.546489+00:00",
       "category": "Gümrük & El Koyma · US CBP",
       "title": "Tucson Sector Border Patrol agents arrest smuggling suspect at Naco Port of Entry",
       "summary": "US CBP El Koyma: Tucson Sector Border Patrol agents arrest smuggling suspect at Naco Port of Entry",
@@ -160,7 +176,7 @@
     },
     {
       "id": "58bef02ccd3fa695",
-      "publishedAt": "2026-12-30T06:00:02.975260+00:00",
+      "publishedAt": "2026-12-30T18:00:02.546489+00:00",
       "category": "Gümrük & El Koyma · US CBP",
       "title": "Philadelphia CBP officers intercept ecstasy and ketamine being smuggled to Florida",
       "summary": "US CBP El Koyma: Philadelphia CBP officers intercept ecstasy and ketamine being smuggled to Florida",
@@ -175,24 +191,8 @@
       "sourceOrigin": "fusion"
     },
     {
-      "id": "13e37a8b0a456b95",
-      "publishedAt": "2026-12-30T06:00:02.975260+00:00",
-      "category": "Makro Kırılganlık · World Bank API",
-      "title": "World Bank WDI Resmi Makro Kesit (2026-12-16): 9 Ülke Reel GSYH Büyümesi",
-      "summary": "ALB (2025): 3.66%; BEL (2025): 0.98%; CAN (2025): 1.85%; GRC (2025): 2.07%; LUX (2025): 0.64%; LVA (2025): 2.44%; ROU (2025): 0.76%; TUR (2025): 3.74%; UKR (2025): 1.82%",
-      "sources": [
-        "https://api.worldbank.org/v2/country/CAN;ALB;BEL;GRC;LVA;LUX;ROU;TUR;UKR/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=60&mrv=2"
-      ],
-      "corridors": [
-        "Makro Kırılganlık & Yaptırım Uyum"
-      ],
-      "isNew": false,
-      "layerCount": 1,
-      "sourceOrigin": "fusion"
-    },
-    {
       "id": "9146779edd1f5a71",
-      "publishedAt": "2026-12-30T06:00:02.975260+00:00",
+      "publishedAt": "2026-12-30T18:00:02.546489+00:00",
       "category": "Avrupa Koridoru · Europol",
       "title": "How Europe tracks down its wanted fugitives",
       "summary": "The European Network of Fugitive Active Search Teams (ENFAST), supported by Europol, has delivered further operational results in the search for fugitives wanted for serious crimes across Europe.Between September and November 2026, 30 fugitives were arrested as part of a Europol-led operational action that brought together in Spain specialised fugitive investigators from six European countries. Two further fugitives wanted internationally...",
@@ -208,7 +208,7 @@
     },
     {
       "id": "a2bca54e35c145ad",
-      "publishedAt": "2026-12-30T06:00:02.975260+00:00",
+      "publishedAt": "2026-12-30T18:00:02.546489+00:00",
       "category": "Avrupa Koridoru · Europol",
       "title": "Beyond money laundering: Europol exposes the financial architecture of organised crime",
       "summary": "Europol today released its European Financial and Economic Crime Threat Assessment 2026, revealing how criminal networks exploit an increasingly complex financial architecture to sustain and expand their operations across the EU.",
@@ -225,7 +225,7 @@
     },
     {
       "id": "3bc1e0132da98e7c",
-      "publishedAt": "2026-12-30T06:00:02.975260+00:00",
+      "publishedAt": "2026-12-30T18:00:02.546489+00:00",
       "category": "Avrupa Koridoru · Europol",
       "title": "One security in focus: Europol announces its 2026 photo competition winner",
       "summary": "Europol has announced the winner of Capture26, this year’s edition of its annual photo competition. Hundreds of submissions were received from across the EU and beyond, showcasing the excellent work of law enforcement officers, from daring rescue missions in the French Alps and intense, smoke-filled exercises in Finland to the dismantling of illegal mining sites in Brazil.Jesús Eduardo Sanz Rodriguez...",
@@ -241,41 +241,8 @@
       "sourceOrigin": "fusion"
     },
     {
-      "id": "7201467f339f083c",
-      "publishedAt": "2026-12-30T06:00:02.975260+00:00",
-      "category": "Avrupa Koridoru · Europol",
-      "title": "Global efforts intensify: Project MEDUSA steps up action against drug-facilitated sexual abuse",
-      "summary": "Investigators from 11 countries joined forces at Europol’s headquarters in The Hague for an operational week targeting drug-facilitated sexual abuse (DFSA). The action days triggered 24 potential new investigations.",
-      "sources": [
-        "https://www.europol.europa.eu/media-press/newsroom/news/global-efforts-intensify-project-medusa-steps-action-against-drug-facilitated-sexual-abuse"
-      ],
-      "corridors": [
-        "AB / AMLA & Avrupa Limanları"
-      ],
-      "isNew": false,
-      "layerCount": 1,
-      "sourceOrigin": "fusion"
-    },
-    {
-      "id": "349c1c0014d1fb5d",
-      "publishedAt": "2026-12-30T06:00:02.975260+00:00",
-      "category": "Avrupa Koridoru · Europol",
-      "title": "English Channel migrant smugglers on shore – 12 arrests across France, Germany, Netherlands and the UK",
-      "summary": "A joint investigation, led by the French National (Police aux Frontières OLTIM), and conducted under the framework of a Europol taskforce, resulted in a significant disruption of a migrant smuggling network active along the English Channel. The criminal network, which transports migrants by both boats and lorries, is also believed to have been involved in arms trafficking, money laundering, and attempted murder.",
-      "sources": [
-        "https://www.europol.europa.eu/media-press/newsroom/news/english-channel-migrant-smugglers-on-shore-12-arrests-across-france-germany-netherlands-uk"
-      ],
-      "corridors": [
-        "AB / AMLA & Avrupa Limanları",
-        "Dijital Havala & Kripto Akışı"
-      ],
-      "isNew": false,
-      "layerCount": 1,
-      "sourceOrigin": "fusion"
-    },
-    {
       "id": "151b5616d5ac4f54",
-      "publishedAt": "2026-12-30T06:00:02.975260+00:00",
+      "publishedAt": "2026-12-30T18:00:02.546489+00:00",
       "category": "Kurumsal OSINT · OpenSanctions",
       "title": "OpenSanctions PEP Açık Veri Seti Güncelleme Durumu (2021-09-01)",
       "summary": "OpenSanctions PEP küresel yaptırım ve siyasi nüfuz veri seti aktif erişilebilir durumda (tespit edilen sürüm tarihi: 2021-09-01).",
@@ -292,7 +259,7 @@
     },
     {
       "id": "d1c85156f850c50b",
-      "publishedAt": "2026-12-30T06:00:02.975260+00:00",
+      "publishedAt": "2026-12-30T18:00:02.546489+00:00",
       "category": "Kurumsal OSINT · ICIJ",
       "title": "ICIJ OffshoreLeaks Açık Veri Seti Güncelleme Durumu (2022-05-23)",
       "summary": "ICIJ OffshoreLeaks küresel yaptırım ve siyasi nüfuz veri seti aktif erişilebilir durumda (tespit edilen sürüm tarihi: 2022-05-23).",
@@ -308,8 +275,41 @@
       "sourceOrigin": "fusion"
     },
     {
+      "id": "7201467f339f083c",
+      "publishedAt": "2026-12-30T18:00:02.546489+00:00",
+      "category": "Avrupa Koridoru · Europol",
+      "title": "Global efforts intensify: Project MEDUSA steps up action against drug-facilitated sexual abuse",
+      "summary": "Investigators from 11 countries joined forces at Europol’s headquarters in The Hague for an operational week targeting drug-facilitated sexual abuse (DFSA). The action days triggered 24 potential new investigations.",
+      "sources": [
+        "https://www.europol.europa.eu/media-press/newsroom/news/global-efforts-intensify-project-medusa-steps-action-against-drug-facilitated-sexual-abuse"
+      ],
+      "corridors": [
+        "AB / AMLA & Avrupa Limanları"
+      ],
+      "isNew": false,
+      "layerCount": 1,
+      "sourceOrigin": "fusion"
+    },
+    {
+      "id": "349c1c0014d1fb5d",
+      "publishedAt": "2026-12-30T18:00:02.546489+00:00",
+      "category": "Avrupa Koridoru · Europol",
+      "title": "English Channel migrant smugglers on shore – 12 arrests across France, Germany, Netherlands and the UK",
+      "summary": "A joint investigation, led by the French National (Police aux Frontières OLTIM), and conducted under the framework of a Europol taskforce, resulted in a significant disruption of a migrant smuggling network active along the English Channel. The criminal network, which transports migrants by both boats and lorries, is also believed to have been involved in arms trafficking, money laundering, and attempted murder.",
+      "sources": [
+        "https://www.europol.europa.eu/media-press/newsroom/news/english-channel-migrant-smugglers-on-shore-12-arrests-across-france-germany-netherlands-uk"
+      ],
+      "corridors": [
+        "AB / AMLA & Avrupa Limanları",
+        "Dijital Havala & Kripto Akışı"
+      ],
+      "isNew": false,
+      "layerCount": 1,
+      "sourceOrigin": "fusion"
+    },
+    {
       "id": "d207d822de32484a",
-      "publishedAt": "2026-12-30T06:00:02.975260+00:00",
+      "publishedAt": "2026-12-30T18:00:02.546489+00:00",
       "category": "Avrupa Koridoru · Europol",
       "title": "Fake carriers, real losses: organised crime exploits Europe's freight platforms",
       "summary": "In the first half of 2026, the Transported Asset Protection Association (TAPA EMEA) received reports of more than 9 000 cargo crime incidents across EU Member States, covering both theft and fraud, with losses exceeding several hundred million euros. Cargo fraud alone caused tens of millions in losses during this period. The impact extends beyond direct victims, disrupting supply chains,...",
@@ -324,13 +324,93 @@
       "sourceOrigin": "fusion"
     },
     {
-      "id": "e65f2574e70e743c",
-      "publishedAt": "2026-12-30T05:26:42+00:00",
+      "id": "27724f6ef6dc5b5f",
+      "publishedAt": "2026-12-30T17:09:24+00:00",
       "category": "Latin Amerika · Rio Times",
-      "title": "Ghana Police Arrest 3 Over Fake Task Force",
-      "summary": "Three men accused of posing as Ghana's anti-illegal-mining task force and extorting miners near Enchi are in custody, and police want victims to come forward. The post Ghana Police Arrest 3 Over Fake Task Force appeared first on The Rio Times .",
+      "title": "South Africa Pays 920,000 Fewer Child Grants",
+      "summary": "Treasury says South Africa pays nearly 920,000 fewer child support grants, as the grants agency tightens checks and the birth rate falls. The post South Africa Pays 920,000 Fewer Child Grants appeared first on The Rio Times .",
       "sources": [
-        "https://www.riotimesonline.com/ghana-police-arrest-three-fake-naimos-mining-task-force-men/"
+        "https://www.riotimesonline.com/south-africa-child-support-grants-fall-920000-2026/"
+      ],
+      "corridors": [
+        "ABD / OFAC & FinCEN"
+      ],
+      "isNew": true,
+      "layerCount": 1,
+      "sourceOrigin": "fusion"
+    },
+    {
+      "id": "4fb26bc80661070e",
+      "publishedAt": "2026-12-30T17:05:37+00:00",
+      "category": "ABD Kolluk & Yaptırım",
+      "title": "Homeland Security Task Force Investigation Leads to 8 Years in Prison For Member of Ulster County Drug Trafficking Organization - Department of Justice (.gov)",
+      "summary": "Homeland Security Task Force Investigation Leads to 8 Years in Prison For Member of Ulster County Drug Trafficking Organization Department of Justice (.gov)",
+      "sources": [
+        "https://news.google.com/rss/articles/CBMivgFBVV95cUxOU185aWQ4OXdVMXZPMHVzMHBTS1VFcS00bFgyY181ZHpqeW5LUHVWUmtLcHlzTDdLZUZuZ04zQWtBTWJnbEtNWFhGTW1seV9oYV9ieFFHMzhMdFl0VnRxbGs2VGZMdFl3ckF0QjlxVDhKMUE4d2NJZEk1aWJGeGd3c2pJVGtuVWRoejNWUVlieUJBUVhZZVBfajBxZWFMdUFudUhvUzJBTnlGR0N5ZkFqMFdrekd6ODFWX3dSZmRn?oc=5"
+      ],
+      "corridors": [
+        "Küresel Genel"
+      ],
+      "isNew": true,
+      "layerCount": 1,
+      "sourceOrigin": "fusion"
+    },
+    {
+      "id": "e4cf3c6a843c03a7",
+      "publishedAt": "2026-12-30T17:04:05+00:00",
+      "category": "Latin Amerika · Rio Times",
+      "title": "Colombia Says Idle Bank Deposits Stay Yours",
+      "summary": "Colombia's finance ministry says savers keep their rights to certificates of deposit left unclaimed for three years, which a new law moves to a court fund. The post Colombia Says Idle Bank Deposits Stay Yours appeared first on The Rio Times .",
+      "sources": [
+        "https://www.riotimesonline.com/colombia-unclaimed-cdt-deposits-court-fund-ownership-says-finance-ministry/"
+      ],
+      "corridors": [
+        "Latin Amerika – Balkan Narkotrafik"
+      ],
+      "isNew": true,
+      "layerCount": 1,
+      "sourceOrigin": "fusion"
+    },
+    {
+      "id": "6fffb08729448d92",
+      "publishedAt": "2026-12-30T15:43:57+00:00",
+      "category": "Latin Amerika · Rio Times",
+      "title": "Chile Tests Rail-Truck Link to Vaca Muerta",
+      "summary": "Chile’s state railway ran a 710-km rail-and-truck test linking Pacific ports to Argentina’s Vaca Muerta, the first in about 30 years. The post Chile Tests Rail-Truck Link to Vaca Muerta appeared first on The Rio Times .",
+      "sources": [
+        "https://www.riotimesonline.com/chile-rail-truck-pilot-vaca-muerta-710-km/"
+      ],
+      "corridors": [
+        "Küresel Genel"
+      ],
+      "isNew": true,
+      "layerCount": 1,
+      "sourceOrigin": "fusion"
+    },
+    {
+      "id": "4ebdac9d5681ab33",
+      "publishedAt": "2026-12-30T15:16:08+00:00",
+      "category": "Türkiye Hattı · Gümrük & Narkotik",
+      "title": "Uzman çavuşun aracından 2 kilo 300 gr kokain çıktı - Velev",
+      "summary": "Uzman çavuşun aracından 2 kilo 300 gr kokain çıktı Velev",
+      "sources": [
+        "https://news.google.com/rss/articles/CBMihAFBVV95cUxQX0l1eDh0ckZTdjlWQjh1cG9oOGdoSk1KMVZiYjE1eXJjTnlWNEJMWUxUTVNfNTh6SGthOEJPazlFYkdiX0t6LU54dEQxVTUtcVBWTGdhV1B0c1FJQ01OM3NSUERRb1pKemxIVHpSeTlYMnJmNmVMWTViS18tREFMeFRDYTQ?oc=5"
+      ],
+      "corridors": [
+        "Latin Amerika – Balkan Narkotrafik"
+      ],
+      "isNew": true,
+      "layerCount": 1,
+      "sourceOrigin": "fusion"
+    },
+    {
+      "id": "bc1194b0f5143350",
+      "publishedAt": "2026-12-30T09:00:00+00:00",
+      "category": "Narkotrafik · InSight Crime",
+      "title": "GameChangers 2026: Criminal Groups Stay a Step Ahead in Latin America’s Drone War",
+      "summary": "Organized crime groups are increasingly using First Person View (FPV) drones, which allow the operator to see live video from the drone’s perspective. And they are embracing fiber-optic technology to replace radio controls, as well as getting around the signal jammers used by governments to ground drones.",
+      "sources": [
+        "https://insightcrime.org/news/gamechangers-2026-criminal-groups-drone-war/"
       ],
       "corridors": [
         "Küresel Genel"
@@ -352,115 +432,18 @@
         "Dijital Havala & Kripto Akışı",
         "Latin Amerika – Balkan Narkotrafik"
       ],
-      "isNew": true,
-      "layerCount": 1,
-      "sourceOrigin": "fusion"
-    },
-    {
-      "id": "14d9dbecb48355cb",
-      "publishedAt": "2026-12-29T15:41:28+00:00",
-      "category": "ABD Kolluk & Yaptırım",
-      "title": "Venezuelan Businessman with Ties to Maduro Regime Arrested by Homeland Security Task Force on Money Laundering Charges Involving Venezuelan Food Contracts and O",
-      "summary": "Venezuelan Businessman with Ties to Maduro Regime Arrested by Homeland Security Task Force on Money Laundering Charges Involving Venezuelan Food Contracts and Oil Department of Justice (.gov)",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMitwFBVV95cUxORVNIWUF6OU1rbmx3Rm53OXFaWHlweUN4eEx5WkNzUklqV0ZLZFVmNFJ6Y3BkRFVoSmxfS0xHdmJmN0Z1eGttb3RYTnRQT0JTT0FZSUNWZWE4NDlXd3o5ejhUNXBZZVdZeXB4N0V6Z29zMHBQeGw0T3l0Sl9fVnZIeW95M2NxTFYxWGdIaUJpOFZnNFVmMEVDNDY4MDdPckQyS0tDRzNOcDZxbngwLXFQNm1SRjh0STg?oc=5"
-      ],
-      "corridors": [
-        "Dijital Havala & Kripto Akışı"
-      ],
-      "isNew": true,
-      "layerCount": 1,
-      "sourceOrigin": "fusion"
-    },
-    {
-      "id": "ec1f03c49ef777b8",
-      "publishedAt": "2026-12-29T14:00:00+00:00",
-      "category": "Narkotrafik · InSight Crime",
-      "title": "How Drones Changed Everything | The InSight Take",
-      "summary": "Organized crime groups in Colombia, Mexico, and Brazil are increasingly using drones for surveillance and drug trafficking, challenging governments and regional security.",
-      "sources": [
-        "https://insightcrime.org/news/insight-take-how-drones-changed-everything/"
-      ],
-      "corridors": [
-        "Latin Amerika – Balkan Narkotrafik"
-      ],
       "isNew": false,
       "layerCount": 1,
       "sourceOrigin": "fusion"
     },
     {
-      "id": "5f7874f2f19e60c6",
-      "publishedAt": "2026-12-29T10:53:35+00:00",
-      "category": "Mali Yaptırım · UK OFSI",
-      "title": "Guidance: Maritime Services Ban and Oil Price Cap: licences and reporting forms",
-      "summary": "Guidance, general licences and reporting forms relating to the Maritime Services Ban and Oil Price Cap Exception.",
-      "sources": [
-        "https://www.gov.uk/government/publications/russian-oil-services-ban"
-      ],
-      "corridors": [
-        "Küresel Genel"
-      ],
-      "isNew": false,
-      "layerCount": 1,
-      "sourceOrigin": "fusion"
-    },
-    {
-      "id": "d4ca333b79988a99",
-      "publishedAt": "2026-12-28T17:53:36+00:00",
+      "id": "5dcaf297d5dccd22",
+      "publishedAt": "2026-12-29T18:31:11+00:00",
       "category": "ABD Kolluk & Yaptırım",
-      "title": "Three Individuals Charged with Importation of Cocaine as Part of the Homeland Security Task Force (HSTF) - Department of Justice (.gov)",
-      "summary": "Three Individuals Charged with Importation of Cocaine as Part of the Homeland Security Task Force (HSTF) Department of Justice (.gov)",
+      "title": "Springfield, Massachusetts Man Sentenced to 60 Months in Prison for Drug Trafficking in South Burlington - Department of Justice (.gov)",
+      "summary": "Springfield, Massachusetts Man Sentenced to 60 Months in Prison for Drug Trafficking in South Burlington Department of Justice (.gov)",
       "sources": [
-        "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNMElWc1JwM3U3S1BId0U2aUJUdmJnNkdEMlg4TF9EdjYxMnRabDJqQWI1Y2ZNYzFYc3pVTFlmdHRPSVV5WDN5bFowNVRidTNwVk5BdUhRcExzMlpuNTZRTlRWeWJZQmEtWFg4cGJ5a0Y0OXFMTmhwVkc3YXRjU0l6UkRCeFAzcDFoN3Bvd0hHejZ4eW94a3lxUkZuT2xjZUs1Z1gyLXdqRjJ6T3hJQTJMRWVvZnVnQjlwSk93?oc=5"
-      ],
-      "corridors": [
-        "Latin Amerika – Balkan Narkotrafik"
-      ],
-      "isNew": true,
-      "layerCount": 1,
-      "sourceOrigin": "fusion"
-    },
-    {
-      "id": "bd1f613b41fedbb6",
-      "publishedAt": "2026-12-28T15:43:34+00:00",
-      "category": "ABD Kolluk & Yaptırım",
-      "title": "Alexandria Man Sentenced to Eight Years in Federal Prison for Cocaine Trafficking Conspiracy - Department of Justice (.gov)",
-      "summary": "Alexandria Man Sentenced to Eight Years in Federal Prison for Cocaine Trafficking Conspiracy Department of Justice (.gov)",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQbEwya2hjcERGcm9mc2duUlFKVV9LTE9YeExPUGViSEMxS1o1c3RyajExbWZZUWp6ZlZvR1ptSHJHZ1ZBVGZONGNfbE5kVmN4RF9pQlVKX1p3YzJvSjRhQTFXWWptblpRMmpwaE9TRHBEVXV6LWV5eGVhMzhSOEYyalM0LUk2Y3Fwa2VoSXZVZURMZVNhUi1KQTNIZ3ctMXppWjVSUmZ5YkdtVWttOXMxVWs4WVlTQ2hrM28w?oc=5"
-      ],
-      "corridors": [
-        "Latin Amerika – Balkan Narkotrafik"
-      ],
-      "isNew": true,
-      "layerCount": 1,
-      "sourceOrigin": "fusion"
-    },
-    {
-      "id": "355af3432b2fa0c3",
-      "publishedAt": "2026-12-23T22:40:35+00:00",
-      "category": "Gölge Filo & Dijital Havala",
-      "title": "Bitfinex moves 143.2 million USDT to Tether Treasury, Whale Alert reports - Crypto Briefing",
-      "summary": "Bitfinex moves 143.2 million USDT to Tether Treasury, Whale Alert reports Crypto Briefing",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMieEFVX3lxTE83NTR6cTFqcU1DVVlqb3BzZ3Jla1k0al91dURNLXE1WUFWZVlsaWRIMmk2NGMxTi1ySVBSZ3JTYVJWQ3pHR2l0aFF0aHh4dXU0ck8tUHB4c1ZtQmFvSWdXUnBDVjRrbnRsVGJjMVYzU3hjb2lrbnRNRQ?oc=5"
-      ],
-      "corridors": [
-        "ABD / OFAC & FinCEN",
-        "Dijital Havala & Kripto Akışı"
-      ],
-      "isNew": false,
-      "layerCount": 1,
-      "sourceOrigin": "fusion"
-    },
-    {
-      "id": "49e1183bb94d56d0",
-      "publishedAt": "2026-12-23T20:52:14+00:00",
-      "category": "ABD Kolluk & Yaptırım",
-      "title": "District of Connecticut | Hartford Men Charged with Trafficking Narcotics through the U.S. Mail from Puerto Rico - Department of Justice (.gov)",
-      "summary": "District of Connecticut | Hartford Men Charged with Trafficking Narcotics through the U.S. Mail from Puerto Rico Department of Justice (.gov)",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNWHB1ZTdTZjhxT2JmQXJ5TGJCYk9IcW5acGR3SFBXMVFRaXpGcFVWRzlQUXA2eDZsUG9adDRUcUM1dTZ3VFZtdHlnS0RZYXh0bFVKTVpNcmVuS2hfbTdtTWtXVE1kdmJqZVZXeGhkbDRONTFDVEJxcUJlWld5V2ZkUFo4RDlRV2FSbjRLQzdScHozYjhhSFpOOXRqaWRjcW1KdmxEWlB2SjY?oc=5"
+        "https://news.google.com/rss/articles/CBMitAFBVV95cUxPX0FrTWV1bjY1M3JFMkRfRS1ZUTdteUFzbmwzeTJQYzUtQjNMdDEwbXVRODFHS2lYNzhvTTBvZHpFUWZrUVFvQ0lPREl4a2FYYy1CYk0xa2JTUE1fYkxQSmcwRFlqNDZsT3VCTDJNNno3UUV2NUFMN25ZQWV2c1otVkR6eExJMGZTOVNFTDBnWkRReHVReEp5WlRwMHQ1dU1hOS02Ymx2Q3RCdERBUWNXMnBkZUE?oc=5"
       ],
       "corridors": [
         "Küresel Genel"
@@ -470,13 +453,29 @@
       "sourceOrigin": "fusion"
     },
     {
-      "id": "c76292ccd8655059",
-      "publishedAt": "2026-12-23T16:40:38+00:00",
+      "id": "548aeac98051853a",
+      "publishedAt": "2026-12-28T23:05:00+00:00",
       "category": "ABD Kolluk & Yaptırım",
-      "title": "Smyrna Man Sentenced to Nearly Six Years in Federal Prison for Cocaine Distribution and Illegal Firearms Possession - Department of Justice (.gov)",
-      "summary": "Smyrna Man Sentenced to Nearly Six Years in Federal Prison for Cocaine Distribution and Illegal Firearms Possession Department of Justice (.gov)",
+      "title": "Three Men Sentenced for Roles in Ohio Valley Fentanyl Operation - DEA (.gov)",
+      "summary": "Three Men Sentenced for Roles in Ohio Valley Fentanyl Operation DEA (.gov)",
       "sources": [
-        "https://news.google.com/rss/articles/CBMivAFBVV95cUxNc0MzdFlNa1FpcE5rU2R1TFZERnZaNkZmZTBwOGZtcHlORjRrQ2IwT29KYmFvQ3NUX1owTEpfZUhMci1JTGkxYlVYb0xLZGMzaURoNU9VNHdWYXJPaUZMd1dJVTZDSXdWXy1sQlhpYnlsbkUweURueGhlbG8zakpkekQ4QzZuclhVNzlDZGlPdUZfWnFLS1FGQ1pObkpPZzh2UVowc1FCcC15dTczODVFU3k2ckpwZk9KckhKcQ?oc=5"
+        "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPdzVMSGg4UnN6bzRpYjNtN0dGZkd3ZkJoMGpyMDVSYnp6UzVZdWtpYnk2YUR5Zk40MzdZZU1hWk9nZUloMkZwZXVGNmJ3YnNvdW5ITFBEQzJKVjM3XzNJTlRzYkJjVFlURFBFR3lKaFdWOEtzQ0swVjJjUmNKd3MxUlRWOGZjWm5HMDRsZEh4S1dSTTgtNkR2Q09kV3d5Tk1DVkNMbXRMOEpadw?oc=5"
+      ],
+      "corridors": [
+        "ABD / OFAC & FinCEN"
+      ],
+      "isNew": true,
+      "layerCount": 1,
+      "sourceOrigin": "fusion"
+    },
+    {
+      "id": "d38de54186043f8a",
+      "publishedAt": "2026-12-28T08:00:00+00:00",
+      "category": "ABD Kolluk & Yaptırım",
+      "title": "Disgraced Former Rocky Mount Cop Sentenced to Almost 4 Years in Federal Prison for Selling Cocaine - Department of Justice (.gov)",
+      "summary": "Disgraced Former Rocky Mount Cop Sentenced to Almost 4 Years in Federal Prison for Selling Cocaine Department of Justice (.gov)",
+      "sources": [
+        "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPOU01UkVoMHMxRlZMRDc1bS1jYVBKT3ZvMEI3UktCczN0UTg1V29UTmxKSDFrQlVrUWdTMGxYZFhiMGhGQnZoVzg0ZmIxNHJWTkg3RnY0djcxTTFXN0w2SEZkX19XX2ZfTVlLcjBBODliSW5feTR5NW0tUkF3LUw1S1VCMHh1eHpRY1B6TGxKR0h5VGhGYUk3NElOdHA4VkRsNzdhb3NrUWdnV0J4Rm4xZTRlZGNOVUhQ?oc=5"
       ],
       "corridors": [
         "Latin Amerika – Balkan Narkotrafik"
