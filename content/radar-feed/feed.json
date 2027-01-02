@@ -1,31 +1,32 @@
 {
-  "updatedAt": "2027-01-01T18:00:03Z",
-  "updatedAtTsi": "01.01.2027 21:00 UTC+3",
+  "updatedAt": "2027-01-02T06:00:02Z",
+  "updatedAtTsi": "02.01.2027 09:00 UTC+3",
   "scheduleTsi": "Her gün 09:00 ve 21:00 TSİ (06:00 & 18:00 UTC)",
   "fusionMeta": {
     "totalScanned": 68,
     "uniqueSignals": 67,
     "publishedItems": 25,
-    "newSinceLastRun": 11,
-    "activeSources": 13,
+    "newSinceLastRun": 6,
+    "activeSources": 14,
     "totalSources": 19,
-    "elapsedSec": 32.26,
+    "elapsedSec": 32.1,
     "openskyAircraft": null,
     "openskyDelta": null,
     "layerCounts": {
       "A": 36,
-      "B": 12,
-      "C": 14,
-      "D": 3,
+      "B": 10,
+      "C": 15,
+      "D": 4,
       "E": 2
     },
     "corridorConvergence": [
       {
         "corridor": "ABD / OFAC & FinCEN",
-        "signalCount": 11,
-        "independentLayers": 3,
+        "signalCount": 13,
+        "independentLayers": 4,
         "layers": [
           "A",
+          "B",
           "C",
           "E"
         ]
@@ -60,7 +61,7 @@
       },
       {
         "corridor": "Makro Kırılganlık & Yaptırım Uyum",
-        "signalCount": 3,
+        "signalCount": 4,
         "independentLayers": 2,
         "layers": [
           "D",
@@ -69,7 +70,7 @@
       },
       {
         "corridor": "Türkiye & Doğu Akdeniz",
-        "signalCount": 4,
+        "signalCount": 5,
         "independentLayers": 1,
         "layers": [
           "A"
@@ -79,24 +80,8 @@
   },
   "items": [
     {
-      "id": "13e37a8b0a456b95",
-      "publishedAt": "2027-01-01T18:00:03.973415+00:00",
-      "category": "Makro Kırılganlık · World Bank API",
-      "title": "World Bank WDI Resmi Makro Kesit (2026-12-16): 9 Ülke Reel GSYH Büyümesi",
-      "summary": "ALB (2025): 3.66%; BEL (2025): 0.98%; CAN (2025): 1.85%; GRC (2025): 2.07%; LUX (2025): 0.64%; LVA (2025): 2.44%; ROU (2025): 0.76%; TUR (2025): 3.74%; UKR (2025): 1.82%",
-      "sources": [
-        "https://api.worldbank.org/v2/country/CAN;ALB;BEL;GRC;LVA;LUX;ROU;TUR;UKR/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=60&mrv=2"
-      ],
-      "corridors": [
-        "Makro Kırılganlık & Yaptırım Uyum"
-      ],
-      "isNew": false,
-      "layerCount": 1,
-      "sourceOrigin": "fusion"
-    },
-    {
       "id": "0033ddd7328645a6",
-      "publishedAt": "2027-01-01T18:00:03.973415+00:00",
+      "publishedAt": "2027-01-02T06:00:02.338739+00:00",
       "category": "Gümrük & El Koyma · US CBP",
       "title": "CBP announces the launch of enhanced Global Entry processing at Washington Dulles International Airport",
       "summary": "US CBP El Koyma: CBP announces the launch of enhanced Global Entry processing at Washington Dulles International Airport",
@@ -112,7 +97,7 @@
     },
     {
       "id": "9792a655db73dc7b",
-      "publishedAt": "2027-01-01T18:00:03.973415+00:00",
+      "publishedAt": "2027-01-02T06:00:02.338739+00:00",
       "category": "Gümrük & El Koyma · US CBP",
       "title": "CBP to host January recruiting events",
       "summary": "US CBP El Koyma: CBP to host January recruiting events",
@@ -128,7 +113,7 @@
     },
     {
       "id": "ff9511f1a034d76d",
-      "publishedAt": "2027-01-01T18:00:03.973415+00:00",
+      "publishedAt": "2027-01-02T06:00:02.338739+00:00",
       "category": "Gümrük & El Koyma · US CBP",
       "title": "Customs and Border Protection officers seize nearly 37 pounds of methamphetamine at San Luis Port of Entry",
       "summary": "US CBP El Koyma: Customs and Border Protection officers seize nearly 37 pounds of methamphetamine at San Luis Port of Entry",
@@ -144,7 +129,7 @@
     },
     {
       "id": "23c1fe2f97dbf6df",
-      "publishedAt": "2027-01-01T18:00:03.973415+00:00",
+      "publishedAt": "2027-01-02T06:00:02.338739+00:00",
       "category": "Gümrük & El Koyma · US CBP",
       "title": "CBP, federal partners intercept boat off Southern California coast, apprehend 31",
       "summary": "US CBP El Koyma: CBP, federal partners intercept boat off Southern California coast, apprehend 31",
@@ -159,8 +144,24 @@
       "sourceOrigin": "fusion"
     },
     {
+      "id": "13e37a8b0a456b95",
+      "publishedAt": "2027-01-02T06:00:02.338739+00:00",
+      "category": "Makro Kırılganlık · World Bank API",
+      "title": "World Bank WDI Resmi Makro Kesit (2026-12-16): 9 Ülke Reel GSYH Büyümesi",
+      "summary": "ALB (2025): 3.66%; BEL (2025): 0.98%; CAN (2025): 1.85%; GRC (2025): 2.07%; LUX (2025): 0.64%; LVA (2025): 2.44%; ROU (2025): 0.76%; TUR (2025): 3.74%; UKR (2025): 1.82%",
+      "sources": [
+        "https://api.worldbank.org/v2/country/CAN;ALB;BEL;GRC;LVA;LUX;ROU;TUR;UKR/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=60&mrv=2"
+      ],
+      "corridors": [
+        "Makro Kırılganlık & Yaptırım Uyum"
+      ],
+      "isNew": false,
+      "layerCount": 1,
+      "sourceOrigin": "fusion"
+    },
+    {
       "id": "9146779edd1f5a71",
-      "publishedAt": "2027-01-01T18:00:03.973415+00:00",
+      "publishedAt": "2027-01-02T06:00:02.338739+00:00",
       "category": "Avrupa Koridoru · Europol",
       "title": "How Europe tracks down its wanted fugitives",
       "summary": "The European Network of Fugitive Active Search Teams (ENFAST), supported by Europol, has delivered further operational results in the search for fugitives wanted for serious crimes across Europe.Between September and November 2026, 30 fugitives were arrested as part of a Europol-led operational action that brought together in Spain specialised fugitive investigators from six European countries. Two further fugitives wanted internationally...",
@@ -175,17 +176,34 @@
       "sourceOrigin": "fusion"
     },
     {
-      "id": "151b5616d5ac4f54",
-      "publishedAt": "2027-01-01T18:00:03.973415+00:00",
-      "category": "Kurumsal OSINT · OpenSanctions",
-      "title": "OpenSanctions PEP Açık Veri Seti Güncelleme Durumu (2021-09-01)",
-      "summary": "OpenSanctions PEP küresel yaptırım ve siyasi nüfuz veri seti aktif erişilebilir durumda (tespit edilen sürüm tarihi: 2021-09-01).",
+      "id": "a2bca54e35c145ad",
+      "publishedAt": "2027-01-02T06:00:02.338739+00:00",
+      "category": "Avrupa Koridoru · Europol",
+      "title": "Beyond money laundering: Europol exposes the financial architecture of organised crime",
+      "summary": "Europol today released its European Financial and Economic Crime Threat Assessment 2026, revealing how criminal networks exploit an increasingly complex financial architecture to sustain and expand their operations across the EU.",
       "sources": [
-        "https://www.opensanctions.org/datasets/default/"
+        "https://www.europol.europa.eu/media-press/newsroom/news/beyond-money-laundering-europol-exposes-financial-architecture-of-organised-crime"
       ],
       "corridors": [
-        "ABD / OFAC & FinCEN",
-        "Makro Kırılganlık & Yaptırım Uyum"
+        "AB / AMLA & Avrupa Limanları",
+        "Dijital Havala & Kripto Akışı"
+      ],
+      "isNew": false,
+      "layerCount": 1,
+      "sourceOrigin": "fusion"
+    },
+    {
+      "id": "3bc1e0132da98e7c",
+      "publishedAt": "2027-01-02T06:00:02.338739+00:00",
+      "category": "Avrupa Koridoru · Europol",
+      "title": "One security in focus: Europol announces its 2026 photo competition winner",
+      "summary": "Europol has announced the winner of Capture26, this year’s edition of its annual photo competition. Hundreds of submissions were received from across the EU and beyond, showcasing the excellent work of law enforcement officers, from daring rescue missions in the French Alps and intense, smoke-filled exercises in Finland to the dismantling of illegal mining sites in Brazil.Jesús Eduardo Sanz Rodriguez...",
+      "sources": [
+        "https://www.europol.europa.eu/media-press/newsroom/news/one-security-in-focus-europol-announces-its-2026-photo-competition-winner"
+      ],
+      "corridors": [
+        "AB / AMLA & Avrupa Limanları",
+        "Latin Amerika – Balkan Narkotrafik"
       ],
       "isNew": false,
       "layerCount": 1,
@@ -193,7 +211,7 @@
     },
     {
       "id": "d1c85156f850c50b",
-      "publishedAt": "2027-01-01T18:00:03.973415+00:00",
+      "publishedAt": "2027-01-02T06:00:02.338739+00:00",
       "category": "Kurumsal OSINT · ICIJ",
       "title": "ICIJ OffshoreLeaks Açık Veri Seti Güncelleme Durumu (2022-05-23)",
       "summary": "ICIJ OffshoreLeaks küresel yaptırım ve siyasi nüfuz veri seti aktif erişilebilir durumda (tespit edilen sürüm tarihi: 2022-05-23).",
@@ -209,8 +227,25 @@
       "sourceOrigin": "fusion"
     },
     {
+      "id": "151b5616d5ac4f54",
+      "publishedAt": "2027-01-02T06:00:02.338739+00:00",
+      "category": "Kurumsal OSINT · OpenSanctions",
+      "title": "OpenSanctions PEP Açık Veri Seti Güncelleme Durumu (2021-09-01)",
+      "summary": "OpenSanctions PEP küresel yaptırım ve siyasi nüfuz veri seti aktif erişilebilir durumda (tespit edilen sürüm tarihi: 2021-09-01).",
+      "sources": [
+        "https://www.opensanctions.org/datasets/default/"
+      ],
+      "corridors": [
+        "ABD / OFAC & FinCEN",
+        "Makro Kırılganlık & Yaptırım Uyum"
+      ],
+      "isNew": false,
+      "layerCount": 1,
+      "sourceOrigin": "fusion"
+    },
+    {
       "id": "19d5d984eb24d49a",
-      "publishedAt": "2027-01-01T18:00:03.973415+00:00",
+      "publishedAt": "2027-01-02T06:00:02.338739+00:00",
       "category": "Gümrük & El Koyma · US CBP",
       "title": "San Diego Sector Border Patrol agents seize over 23 pounds of heroin strapped to driver",
       "summary": "US CBP El Koyma: San Diego Sector Border Patrol agents seize over 23 pounds of heroin strapped to driver",
@@ -225,29 +260,29 @@
       "sourceOrigin": "fusion"
     },
     {
-      "id": "0a7533d3053c3689",
-      "publishedAt": "2027-01-01T18:00:03.973415+00:00",
-      "category": "Gümrük & El Koyma · US CBP",
-      "title": "Tucson Sector Border Patrol agents arrest smuggling suspect at Naco Port of Entry",
-      "summary": "US CBP El Koyma: Tucson Sector Border Patrol agents arrest smuggling suspect at Naco Port of Entry",
+      "id": "b53295d088dbeed0",
+      "publishedAt": "2027-01-02T05:12:44+00:00",
+      "category": "Latin Amerika · Rio Times",
+      "title": "Panama Boat Sinks With 2 Dead, 1 Missing",
+      "summary": "A boat coming from Panama's Pearl Islands sank near Taboguilla on 1 January. Senan reports 36 survivors, two dead including a minor, and one missing. The post Panama Boat Sinks With 2 Dead, 1 Missing appeared first on The Rio Times .",
       "sources": [
-        "https://www.cbp.gov/newsroom/local-media-release/tucson-sector-border-patrol-agents-arrest-smuggling-suspect-naco-port"
+        "https://www.riotimesonline.com/panama-boat-sinks-taboguilla-2-dead-1-missing/"
       ],
       "corridors": [
         "ABD / OFAC & FinCEN"
       ],
-      "isNew": false,
+      "isNew": true,
       "layerCount": 1,
       "sourceOrigin": "fusion"
     },
     {
-      "id": "eb7cd7150e5d36bb",
-      "publishedAt": "2027-01-01T16:49:25+00:00",
+      "id": "9f2e3b819f66d27d",
+      "publishedAt": "2027-01-02T05:09:58+00:00",
       "category": "Latin Amerika · Rio Times",
-      "title": "Petrobras Cuts January Jet Fuel Price 20.9%",
-      "summary": "Brazil's state oil company cut the average jet fuel price to distributors by 20.9% from 1 January 2027, a drop of R$1.41 (US$0.25) per litre. The post Petrobras Cuts January Jet Fuel Price 20.9% appeared first on The Rio Times .",
+      "title": "Lula Backs Cuba After US Strike on Havana",
+      "summary": "Brazil’s President Lula phoned Cuba’s Díaz-Canel to express solidarity after the US strike on Havana and criticised UN Security Council inaction. The post Lula Backs Cuba After US Strike on Havana appeared first on The Rio Times .",
       "sources": [
-        "https://www.riotimesonline.com/petrobras-cuts-jet-fuel-price-january-2027/"
+        "https://www.riotimesonline.com/lula-calls-diaz-canel-after-us-strike-cuba/"
       ],
       "corridors": [
         "Latin Amerika – Balkan Narkotrafik"
@@ -257,64 +292,16 @@
       "sourceOrigin": "fusion"
     },
     {
-      "id": "81cd4ddf8f10bdd7",
-      "publishedAt": "2027-01-01T16:06:08+00:00",
+      "id": "00cb8be4266c6794",
+      "publishedAt": "2027-01-02T05:03:29+00:00",
       "category": "Latin Amerika · Rio Times",
-      "title": "Argentina Farmers See US$380M From Tax Cut",
-      "summary": "Argentina's farm lobby says export tax cuts from 1 January will add US$380 million to soy, corn and sunflower farmers' income in 2027. The post Argentina Farmers See US$380M From Tax Cut appeared first on The Rio Times .",
+      "title": "Brazil’s Senate Chief Faces a Harder Race",
+      "summary": "A court ruling that kept Jair Bolsonaro's sentence has given two challengers an argument against Senate President Davi Alcolumbre before the 1 February vote. The post Brazil’s Senate Chief Faces a Harder Race appeared first on The Rio Times .",
       "sources": [
-        "https://www.riotimesonline.com/argentina-farm-lobby-380-million-export-tax-cut-2027/"
-      ],
-      "corridors": [
-        "Küresel Genel"
-      ],
-      "isNew": true,
-      "layerCount": 1,
-      "sourceOrigin": "fusion"
-    },
-    {
-      "id": "b12e3d2290cb9607",
-      "publishedAt": "2027-01-01T15:55:49+00:00",
-      "category": "Latin Amerika · Rio Times",
-      "title": "Colombia Growth to Slow in 2027, Group Says",
-      "summary": "Colombian think tank Anif expects growth of 1.6% in 2027, rising unemployment and inflation still above the central bank target. The post Colombia Growth to Slow in 2027, Group Says appeared first on The Rio Times .",
-      "sources": [
-        "https://www.riotimesonline.com/colombia-growth-to-slow-in-2027-anif-forecast/"
+        "https://www.riotimesonline.com/brazil-senate-race-alcolumbre-marinho-tereza-cristina/"
       ],
       "corridors": [
         "Latin Amerika – Balkan Narkotrafik"
-      ],
-      "isNew": true,
-      "layerCount": 1,
-      "sourceOrigin": "fusion"
-    },
-    {
-      "id": "cf451f34a4d4c94f",
-      "publishedAt": "2027-01-01T15:07:20+00:00",
-      "category": "Latin Amerika · Rio Times",
-      "title": "Peru Declares Emergency Over El Niño Rains",
-      "summary": "Peru has declared a 60-day emergency in districts in 22 regions and the port province of Callao, warning of imminent heavy rain linked to El Niño. The post Peru Declares Emergency Over El Niño Rains appeared first on The Rio Times .",
-      "sources": [
-        "https://www.riotimesonline.com/peru-declares-emergency-over-el-nino-rains/"
-      ],
-      "corridors": [
-        "Küresel Genel"
-      ],
-      "isNew": true,
-      "layerCount": 1,
-      "sourceOrigin": "fusion"
-    },
-    {
-      "id": "90dbb547df30e631",
-      "publishedAt": "2027-01-01T13:19:07+00:00",
-      "category": "Latin Amerika · Rio Times",
-      "title": "Cairo Airport Passengers Rise Just 0.93%",
-      "summary": "Cairo airport handled 31.4 million passengers in 2026, up just 0.93%, while flights grew 2.56%, Egypt’s civil aviation ministry said. The post Cairo Airport Passengers Rise Just 0.93% appeared first on The Rio Times .",
-      "sources": [
-        "https://www.riotimesonline.com/cairo-airport-passengers-barely-rose-2026/"
-      ],
-      "corridors": [
-        "Küresel Genel"
       ],
       "isNew": true,
       "layerCount": 1,
@@ -332,7 +319,7 @@
       "corridors": [
         "Küresel Genel"
       ],
-      "isNew": true,
+      "isNew": false,
       "layerCount": 1,
       "sourceOrigin": "fusion"
     },
@@ -348,7 +335,7 @@
       "corridors": [
         "Küresel Genel"
       ],
-      "isNew": true,
+      "isNew": false,
       "layerCount": 1,
       "sourceOrigin": "fusion"
     },
@@ -364,18 +351,50 @@
       "corridors": [
         "Latin Amerika – Balkan Narkotrafik"
       ],
+      "isNew": false,
+      "layerCount": 1,
+      "sourceOrigin": "fusion"
+    },
+    {
+      "id": "900ad352e7786428",
+      "publishedAt": "2027-01-01T10:28:12+00:00",
+      "category": "Mali Yaptırım · OFAC/EPPO/MASAK",
+      "title": "Important Information for Securities and Futures - FinCEN (.gov)",
+      "summary": "Important Information for Securities and Futures FinCEN (.gov)",
+      "sources": [
+        "https://news.google.com/rss/articles/CBMiowFBVV95cUxPcVRpNlhBNGExMmtJVUwyS1RPLVVremI5Wm5zVEJYTDNLZTRQYlpxZk11cEZiZzVsdDRia1JKTTAwamhPc2dMVWFpOXpzR3l5YjlCWFM5am95T3VueUtoREdHQXNxUWk5UzlGeXZiWmZaNTVkMHhTeXIzY0FPZ25ibVBhSVNPYzVSRTBpTHRLUkRVeHA3RTkxWlpzU3RWa05QZ0Nv?oc=5"
+      ],
+      "corridors": [
+        "ABD / OFAC & FinCEN"
+      ],
       "isNew": true,
       "layerCount": 1,
       "sourceOrigin": "fusion"
     },
     {
-      "id": "a2f3862d43074611",
-      "publishedAt": "2027-01-01T09:33:03+00:00",
-      "category": "Mali Yaptırım · OFAC/EPPO/MASAK",
-      "title": "1626 - Office of Foreign Assets Control (.gov)",
-      "summary": "1626 Office of Foreign Assets Control (.gov)",
+      "id": "761136e3fd6cb95b",
+      "publishedAt": "2027-01-01T06:25:31+00:00",
+      "category": "Regülasyon · FATF & AMLA",
+      "title": "Data source - UNODC Data Portal",
+      "summary": "Data source UNODC Data Portal",
       "sources": [
-        "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5vb256cTB4NHRfb0dQa3BEMFJfOTZsZldlT3lVWDVTOTk1ZVhWT0tqQVRaMWtaWnFfNGo1NFJwMUo4Qmd5T19WTXJBSHhMQQ?oc=5"
+        "https://news.google.com/rss/articles/CBMikANBVV95cUxPYl9KZ29VT2xhNUR5aUxZbThRM2hVVGpPM2NXVGItdmdiZHlvSTR6Qk9hTXBEMVdJVXRsY2pHZk15c0J0QTZWbXROcHMyeTNwaG1rNWFiZXBsaFNsN21NQkx1WDJEWDIyVWFPYWx4dnNzUHpnX05oeFRhLXR3aXFhQUZCVW14QkJkb2I1dWlEa2tqNEk4dWxEa0dXWDlzeUU0VzRZRTZzdlQxYURGLUtvNnVTRFBMOEJ6R2pxd1JqYzNEbkpyX0NZV2VOZ09wOGxWcnNNNVhtWEF5WmJIdEc5QWQ5aE5NX2hjbmxya0doV0tIZWZFTmRSckNUZjhKc1VUT0tDNWQ1dHZTd0lfQUpzTU41MUNRZnZ6VzV1cWdwUThhZzBtR3RSWTlFQTZLQ2RnVzk1R0pCVk8yS09HZXF2dURKNHBNWnhPU2RrQ011VmZvb1p1UEVhV3FIOWNiYnpsNWl1aEJRTFpDajhQc0pnT2tMNGZDcFlWbXppN0lYQ1BiWU5EWHhFUGtnQnhaaHFO?oc=5"
+      ],
+      "corridors": [
+        "Makro Kırılganlık & Yaptırım Uyum"
+      ],
+      "isNew": true,
+      "layerCount": 1,
+      "sourceOrigin": "fusion"
+    },
+    {
+      "id": "6e8ba7d9aeae8ec4",
+      "publishedAt": "2027-01-01T05:35:11+00:00",
+      "category": "Mali Yaptırım · OFAC/EPPO/MASAK",
+      "title": "Recent Actions - Office of Foreign Assets Control (.gov)",
+      "summary": "Recent Actions Office of Foreign Assets Control (.gov)",
+      "sources": [
+        "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9MQWZab1owa1lIUTBXeGV5S0lud1doTUtVbDBRS2hya2d1ZjJPYmVOZ2t2Mm5YbUZHLWQzMjROSUM0R3p0cWI1bFlHaVNrSFNkdVh5U2puTHJOemY4UWJBLU1OMHN4QjA?oc=5"
       ],
       "corridors": [
         "Küresel Genel"
@@ -396,7 +415,7 @@
       "corridors": [
         "Türkiye & Doğu Akdeniz"
       ],
-      "isNew": true,
+      "isNew": false,
       "layerCount": 1,
       "sourceOrigin": "fusion"
     },
@@ -446,22 +465,6 @@
       ],
       "isNew": false,
       "layerCount": 2,
-      "sourceOrigin": "fusion"
-    },
-    {
-      "id": "35a30da3a195f879",
-      "publishedAt": "2026-12-30T00:00:00+00:00",
-      "category": "Mali Yaptırım · OFAC/EPPO/MASAK",
-      "title": "FinCEN Extends Effective Date of 9714 Order Prohibiting Certain Transmittals of Funds Involving MEXC Global - FinCEN (.gov)",
-      "summary": "FinCEN Extends Effective Date of 9714 Order Prohibiting Certain Transmittals of Funds Involving MEXC Global FinCEN (.gov)",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNeEp6Sy02b2k4czczUk5zb0gyaWlnSjczUFlVb2tMUjRQa2drYnFlS2N3YXdjazNUbVU5MzRIUWxWZ2tRVjFTd19fQ0dFYjV5VEFESDYzQTRHUWZuY2ZxTjRCSjFTcmplZm5aZlhwSVRSajYwNVdyei12NlVKaXo2YnpFTVBhRVVNYnhmSmI2YnAwUkpiTmcyMGp3a3hnQmJfMHpTbFdSS3d5X241Y2dGNnptNnRablU4elFUNFRCN01VMzRLcnhLZGJGTzR0NFVqb0ZGMG54Q0FfMkQ3?oc=5"
-      ],
-      "corridors": [
-        "ABD / OFAC & FinCEN"
-      ],
-      "isNew": true,
-      "layerCount": 1,
       "sourceOrigin": "fusion"
     },
     {
