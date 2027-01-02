@@ -1,0 +1,86 @@
+{
+  "protocol": "LM-BIGA v1.2 + LM-4 Birlesik Medya & Adli Dilbilim",
+  "date": "2027-01-01",
+  "generated_utc": "2027-01-01T04:01:38Z",
+  "gdelt_attention_lock": {
+    "count": 0,
+    "mean": 0.0,
+    "std": 0.0,
+    "latest": 0.0,
+    "z_score": 0.0,
+    "attention_lock": false
+  },
+  "gdelt_timeline_tail": [],
+  "d08_coordinated_clusters": [
+    {
+      "anchor_title": "İstanbul'da Gazze yürüyüşü nedeniyle bazı yollar trafiğe kapatılacak — İstanbul'da Galata Köprüsü'nde düzenlenecek Gazze yürüyüşü dolayısıyla bazı yollar trafiğe kapatılacak.",
+      "domain_count": 2,
+      "domains": [
+        "aa.com.tr",
+        "sabah.com.tr"
+      ],
+      "sample_urls": [
+        "https://www.aa.com.tr/tr/gundem/istanbulda-gazze-yuruyusu-nedeniyle-bazi-yollar-trafige-kapatilacak/4177623",
+        "https://www.sabah.com.tr/gundem/2026/12/31/istanbulda-gazze-yuruyusu-nedeniyle-bazi-yollar-trafige-kapatilacak"
+      ],
+      "timestamps": [
+        "Fri, 01 Jan 2027 06:03:56 +0300",
+        "Fri, 01 Jan 2027 06:22:31 +0300"
+      ]
+    },
+    {
+      "anchor_title": "Bakan Kacır, Togg'un 2026 üretim verilerini paylaştı — Sanayi ve Teknoloji Bakanı Mehmet Fatih Kacır, 2026'da 61 bin 222 Togg'un üretildiğini, yollara çıkan Togg sayısının 150 bin 52'ye ulaştığını bildirdi.",
+      "domain_count": 2,
+      "domains": [
+        "aa.com.tr",
+        "sabah.com.tr"
+      ],
+      "sample_urls": [
+        "https://www.aa.com.tr/tr/ekonomi/bakan-kacir-toggun-2026-uretim-verilerini-paylasti/4177481",
+        "https://www.sabah.com.tr/gundem/2026/12/31/bakan-kacir-toggun-2026-uretim-verilerini-paylasti"
+      ],
+      "timestamps": [
+        "Thu, 31 Dec 2026 23:25:32 +0300",
+        "Thu, 31 Dec 2026 23:37:38 +0300"
+      ]
+    }
+  ],
+  "lm4_lf_scan": {
+    "lexicons_loaded": [
+      "core_manipulation_v1.json",
+      "feto_jargon_lexicon.json",
+      "erdoganizm_akp_propaganda_lexicon.json"
+    ],
+    "pattern_count": 130,
+    "total_articles_scanned": 135,
+    "total_pattern_hits": 2,
+    "weighted_manipulation_score": 1.45,
+    "hits_by_category": {
+      "Devlet-Beka & Milli İrade Çerçevelemesi": 2
+    },
+    "samples": [
+      {
+        "pattern_id": "ER-03",
+        "term": "yerli ve milli",
+        "category": "Devlet-Beka & Milli İrade Çerçevelemesi",
+        "risk_weight": 0.7,
+        "domain": "sabah.com.tr",
+        "title": "SON DAKİKA I Gök Vatan'da milli gurur: KAAN ikinci uçuşunu tamamladı! — Son Dakika Haberleri... Türkiye'nin savunma sanayisinde çığır açan yerli ve milli 5. nesil savaş uçağı KAAN, Gök Vatan'da tarihi bir başarıya daha imza attı. Türk Havacılık ve Uzay Sanayii (TUSAŞ) tarafından... Devamı için tıklayınız",
+        "url": "https://www.sabah.com.tr/gundem/2026/12/31/son-dakika-i-gok-vatanda-milli-gurur-kaan-ikinci-ucusunu-tamamladi",
+        "seendate": "Thu, 31 Dec 2026 23:18:48 +0300"
+      },
+      {
+        "pattern_id": "ER-02",
+        "term": "terörsüz türkiye",
+        "category": "Devlet-Beka & Milli İrade Çerçevelemesi",
+        "risk_weight": 0.75,
+        "domain": "yenisafak.com",
+        "title": "Koruculara yeni görev — 'Terörsüz Türkiye' hedefiyle birlikte güvenlik korucularının görev alanları farklı ihtiyaçlara göre şekilleniyor. Terörle mücadelede yıllarca sahada görev yapan korucuların tecrübesinden afet ve arama kurtarma çalışmalarında da yararlanılıy",
+        "url": "https://www.yenisafak.com/gundem/koruculara-yeni-gorev-4887642",
+        "seendate": "Fri, 01 Jan 2027 04:00:00 +0300"
+      }
+    ]
+  },
+  "diplomatic_seismograph": [],
+  "boomerang_foreign_feed": []
+}
