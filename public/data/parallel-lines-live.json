@@ -1,41 +1,29 @@
 {
-  "generatedUtc": "2027-01-02T06:00:46.711472Z",
-  "generatedTsi": "02.01.2027 09:00 UTC+3",
+  "generatedUtc": "2027-01-02T18:00:48.391450Z",
+  "generatedTsi": "02.01.2027 21:00 UTC+3",
   "windowDays": 14,
-  "uniqueSignals": 323,
+  "uniqueSignals": 304,
   "lineTotals": {
-    "CCP_DENIZ": 110,
-    "AIRCOP_HAVA": 99,
-    "GOAML_FINANS": 114
+    "AIRCOP_HAVA": 112,
+    "GOAML_FINANS": 113,
+    "CCP_DENIZ": 79
   },
   "tripleIntersectionCountries": [
     "Türkiye",
-    "İspanya",
     "ABD",
     "Brezilya",
-    "Birleşik Krallık",
     "Rusya",
     "Çin / Hong Kong",
     "Belçika",
-    "Kanada",
     "Portekiz",
-    "Hollanda",
-    "Almanya"
+    "Kanada",
+    "Almanya",
+    "Hollanda"
   ],
   "countryIntersectionMatrix": [
     {
       "iso3": "TUR",
       "country": "Türkiye",
-      "AIRCOP_HAVA": 10,
-      "CCP_DENIZ": 10,
-      "GOAML_FINANS": 10,
-      "totalSignals": 30,
-      "activeLines": 3,
-      "tripleIntersection": true
-    },
-    {
-      "iso3": "ESP",
-      "country": "İspanya",
       "AIRCOP_HAVA": 10,
       "CCP_DENIZ": 10,
       "GOAML_FINANS": 10,
@@ -64,8 +52,8 @@
       "tripleIntersection": true
     },
     {
-      "iso3": "GBR",
-      "country": "Birleşik Krallık",
+      "iso3": "RUS",
+      "country": "Rusya",
       "AIRCOP_HAVA": 10,
       "CCP_DENIZ": 9,
       "GOAML_FINANS": 10,
@@ -74,22 +62,12 @@
       "tripleIntersection": true
     },
     {
-      "iso3": "RUS",
-      "country": "Rusya",
+      "iso3": "CHN_HK",
+      "country": "Çin / Hong Kong",
       "AIRCOP_HAVA": 9,
       "CCP_DENIZ": 10,
       "GOAML_FINANS": 10,
       "totalSignals": 29,
-      "activeLines": 3,
-      "tripleIntersection": true
-    },
-    {
-      "iso3": "CHN_HK",
-      "country": "Çin / Hong Kong",
-      "AIRCOP_HAVA": 8,
-      "CCP_DENIZ": 10,
-      "GOAML_FINANS": 10,
-      "totalSignals": 28,
       "activeLines": 3,
       "tripleIntersection": true
     },
@@ -104,22 +82,32 @@
       "tripleIntersection": true
     },
     {
-      "iso3": "CAN",
-      "country": "Kanada",
-      "AIRCOP_HAVA": 5,
-      "CCP_DENIZ": 10,
-      "GOAML_FINANS": 10,
-      "totalSignals": 25,
+      "iso3": "PRT",
+      "country": "Portekiz",
+      "AIRCOP_HAVA": 10,
+      "CCP_DENIZ": 6,
+      "GOAML_FINANS": 8,
+      "totalSignals": 24,
       "activeLines": 3,
       "tripleIntersection": true
     },
     {
-      "iso3": "PRT",
-      "country": "Portekiz",
-      "AIRCOP_HAVA": 6,
+      "iso3": "CAN",
+      "country": "Kanada",
+      "AIRCOP_HAVA": 4,
       "CCP_DENIZ": 10,
-      "GOAML_FINANS": 8,
+      "GOAML_FINANS": 10,
       "totalSignals": 24,
+      "activeLines": 3,
+      "tripleIntersection": true
+    },
+    {
+      "iso3": "DEU",
+      "country": "Almanya",
+      "AIRCOP_HAVA": 10,
+      "CCP_DENIZ": 3,
+      "GOAML_FINANS": 10,
+      "totalSignals": 23,
       "activeLines": 3,
       "tripleIntersection": true
     },
@@ -128,23 +116,66 @@
       "country": "Hollanda",
       "AIRCOP_HAVA": 10,
       "CCP_DENIZ": 5,
-      "GOAML_FINANS": 7,
-      "totalSignals": 22,
+      "GOAML_FINANS": 6,
+      "totalSignals": 21,
       "activeLines": 3,
       "tripleIntersection": true
     },
     {
-      "iso3": "DEU",
-      "country": "Almanya",
-      "AIRCOP_HAVA": 2,
-      "CCP_DENIZ": 10,
+      "iso3": "ESP",
+      "country": "İspanya",
+      "AIRCOP_HAVA": 10,
+      "CCP_DENIZ": 0,
       "GOAML_FINANS": 10,
-      "totalSignals": 22,
-      "activeLines": 3,
-      "tripleIntersection": true
+      "totalSignals": 20,
+      "activeLines": 2,
+      "tripleIntersection": false
+    },
+    {
+      "iso3": "GBR",
+      "country": "Birleşik Krallık",
+      "AIRCOP_HAVA": 10,
+      "CCP_DENIZ": 0,
+      "GOAML_FINANS": 10,
+      "totalSignals": 20,
+      "activeLines": 2,
+      "tripleIntersection": false
     }
   ],
   "items": [
+    {
+      "id": "5b872b79492e5e",
+      "iso3": "TUR",
+      "country": "Türkiye",
+      "line": "AIRCOP_HAVA",
+      "lineLabel": "Hava / AIRCOP-PNR",
+      "publishedAt": "2027-01-02T09:53:58Z",
+      "title": "İstanbul Havalimanı’nda korse yelekten 4 kilo uyuşturucu çıktı - Haber Aero",
+      "sourceName": "Haber Aero",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOMV9WWTFtb3JMenRIZEhXZnZVdUFsak9hZlhmbXhfaU1wYUZzQjJweTRITk80TUlQSHJleHoyV1lEejhqeGlwdTdDQ1NtY0pXd1drOFRRMjA2eVBmOEp1VktjVWNSNzY2R3c2ZU96NkxKazZmMXAzdFN6ZVRDUE9yNkdhNXlKRmR0alQzMFplbWZrVmt1TUNkNw?oc=5"
+    },
+    {
+      "id": "441348cced0df3",
+      "iso3": "GBR",
+      "country": "Birleşik Krallık",
+      "line": "AIRCOP_HAVA",
+      "lineLabel": "Hava / AIRCOP-PNR",
+      "publishedAt": "2027-01-02T09:25:28Z",
+      "title": "Hong Kong Customs detects drug trafficking case involving incoming passengers at airport (with photo) - www.info.gov.hk",
+      "sourceName": "www.info.gov.hk",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMickFVX3lxTE1uQ0tnLXNZWGdObzVEYWhjZl9qdUNsRVpKWl9DMHVGelJBdzV0aW1YaXVKelZmX00xTVpJdEktSkQxZVJncUhCWmNNWEVJUDBHWHZ6X1ZlLXFMZUk4TXBWcjV6LXJBUkRKQnhPSWJNcVlJZw?oc=5"
+    },
+    {
+      "id": "155491b255bd82",
+      "iso3": "BEL",
+      "country": "Belçika",
+      "line": "GOAML_FINANS",
+      "lineLabel": "Finans / goAML-Egmont-FIU",
+      "publishedAt": "2027-01-02T08:00:00Z",
+      "title": "Uitgezocht: dit moet je als cryptobelegger weten nu 2027 is begonnen - Crypto Insiders",
+      "sourceName": "Crypto Insiders",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQWlZ4SnI4UG9VbUtVbU1SZEp0eVpXeHNZTnVXMEZKUkF6NTI0LW9NSkRMRGNDdnlOMk8zU19nZk5ZU3hxREpQcktYYXlGTnUwMGdKYUE2bWFrME1WbnpFdTRQOEg2bzZiazk4RV9DYnNxVGV0RjV4S1BQbDJxWDkzT2pVaWFIWEhMa1lJcm1nNWtKSWpTTUpiUlFCMm45Z2M1eDJkX3M5Q3RmaDY2Y3NLS0F0VE1qVGdVRXc?oc=5"
+    },
     {
       "id": "ede1d569ed7d6a",
       "iso3": "CHN_HK",
@@ -190,17 +221,6 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPWC0zTFNxWmpDa2Zaamw0QU5xejhSTnpTU2taMFZONmVmSlhXbjAtdjRJWm1ac0RwQUYzN1VNMmJtVU04ZE1jQU5GMFE3TGJNSTRfUUZ0dF9kMUJxLVdwRDB2cDJHaXRmekE3dHRXR2NkY1RVWUxXTHI3d3JQaTRwMWpFcFNwOE1qT0JVZ09INWZxZHotR0FRVVI1T3R4ellDZUZBSlpoZw?oc=5"
     },
     {
-      "id": "3a8517f2ded690",
-      "iso3": "TUR",
-      "country": "Türkiye",
-      "line": "AIRCOP_HAVA",
-      "lineLabel": "Hava / AIRCOP-PNR",
-      "publishedAt": "2027-01-01T16:53:22Z",
-      "title": "İstanbul Havalimanı’nda korse yelekte 4 kilo uyuşturucu bulundu - Canlı Gaste",
-      "sourceName": "Canlı Gaste",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOOENzRHpjcks2WnRHYlE2NDNmQ3g3Nkl3WlBwMHp1R005Q0txU0VPVzlkWWVaelZpYV9HcW0wQkdfOXRaUC1kTXEweWFKc2wwSDNGd01nRHdzemZ2WTA5ZmpqTEE3WUw2MURSTE1fNmZiMjBZTzVSbEtnUzFsR0l0VjFqeXFSeWF4cHJMbmtPVERLZmhlWVBuY2RBTW9NRms?oc=5"
-    },
-    {
       "id": "472d517a2e4be4",
       "iso3": "ESP",
       "country": "İspanya",
@@ -243,6 +263,17 @@
       "title": "İstanbul Havalimanı’nda 4 kilo 112 gram uyuşturucu yakalandı - N Haber İzmir",
       "sourceName": "N Haber İzmir",
       "sourceUrl": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPd1lEVm5xdHFfNklDVWZVMFBQcGhWb0ZSU0JXRnRsZnVwODJfVzNqZlA5cTFRTkI5UmtCNHlqeW9QR1VSMmJ1Q3haOEJsRVB2eXhBbURRTjVzU3ZKSEtYSk16TVZ1RVFQOC00aWYtR0VDd2dsd2d1MTVWeTI0VjR6ZWtzMldUTlNmNmtqOEMyazE?oc=5"
+    },
+    {
+      "id": "58156ae8213591",
+      "iso3": "NLD",
+      "country": "Hollanda",
+      "line": "AIRCOP_HAVA",
+      "lineLabel": "Hava / AIRCOP-PNR",
+      "publishedAt": "2027-01-01T14:01:47Z",
+      "title": "17 kilo cocaïne in vliegtuig op Schiphol aangetroffen - Crimesite",
+      "sourceName": "Crimesite",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNU0doZ2tKYlFuam1LWGo2VlFGZFYwM2RJR0hzeDZTNk1aTi1LUVkzZ3Q0N0R3ek03T0ZaUmtHWGczUkdYUEdHNTdNUVhEWXppMG9xYTJnRFY3LUZUbzBsX2JLZm1qRjVNWW9FNjRuTEx1T256cmw2LTU3RVNtbWdSN05YcUk3UQ?oc=5"
     },
     {
       "id": "4d187c4a30fc0d",
@@ -300,48 +331,37 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQRllLMUhtbE1jWGtycENud0d3TVdiZGwxdXZxYzB4SjlOd3ZsR0x0Sk4zVE44clZKVnpJMk1jZkU1TGZtLVFNVnVMTTVLTkxRdjh0SVpHaWxwOENUQ3ZReGFsazVieUVxMnFpMUNndG5QUzRMSGVmT1hXZG56S0Z4S0hhZ0JkcEZDZUdCZXNyTjAyU19XZVZXSUo4VDBwTTZyNWluUEFrXzNSd9IBrwFBVV95cUxNZENickpGOHdOaE1VOEFZMDBPNjFuZUQ2WEt3S3ppOUFVMXd3UUh4YUhHTFhsYzlzLTRqY2MtRTNFaFVkWVoxcVFJRndjTXBEa0RrV2JDdXBrTW94SG1paFRfaGlJbHhvRVFZWWpRcEtQWmVCdHhyeFpRYThhbFlMTUJMaFVqelpBaUVIMUxxOXZTNEFjVnRoeV90RWtIM1g5SHRmOGgtc0dhVHBCaXh3?oc=5"
     },
     {
-      "id": "1ca9935e4e6b63",
-      "iso3": "USA",
-      "country": "ABD",
-      "line": "CCP_DENIZ",
-      "lineLabel": "Deniz / CCP-Konteyner",
-      "publishedAt": "2027-01-01T04:17:35Z",
-      "title": "Nearly 700K pounds of drugs seized by US Coast Guard since Trump started second term: DHS - KATV",
-      "sourceName": "KATV",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi7wJBVV95cUxNX0lOUUtiaHhPc3RYaU1OTmw0cDNYMVJFYlFiZzlQUEN1ZDNBX1E1STRhNFAwODVVZGhaM053Q0xPZXNwRUh3RnR6SmlEc0E4OG5YV0NwdmtqVDlIdF9ITXk4V3pJU2pySDVSUVpDUVU4aFcxTWs3cXlGcHhIc3h2UlByaTFyVmdyZEZDMmtBbTlFRm1naFhoMHVXYXlpdzVuWWo3RmprVmVNcDhqaDhDMWp3bjlZbTZQcXEyb1FJMHU0a3Q4bkg3d2hKNGs0dWxFdUdGX3Y1WV84OGoyS1hyUmp3LVlpZTIyWnN4bFZkZ0VwanluSkZ6RHZJZVdfOU8zbzJqTmNRVTFtZWJYdEVBSnJrS25IbjVYQjhxMFo0YW1RUXgyeVpJOEJRZnFsQXlSSWVkN0U4X1lULUFRamlMeWd3S1BvbW5ZWWpKN1ZENWJIQ3lOR2k0R1AyVm1pTENPVFNhaXJ2RkVNQnBaVGRv?oc=5"
-    },
-    {
-      "id": "a8e597aa7ea75b",
-      "iso3": "USA",
-      "country": "ABD",
-      "line": "CCP_DENIZ",
-      "lineLabel": "Deniz / CCP-Konteyner",
-      "publishedAt": "2026-12-31T22:19:26Z",
-      "title": "Nearly 700K pounds of drugs seized by US Coast Guard since Trump started second term: DHS - WGME",
-      "sourceName": "WGME",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi7wJBVV95cUxQdkoxcjJ6UlBMUk43ckFvek5yd0lGOVdFSnVTajVMLUdNbGpIZ20zVHRSbko0cnV0Nm50RzJkUG56d0pBV1pheFV2dFV6SGlWY3FKVnZmS0dZRXZnLVk3WGthbHlZeWp3Znl1VkZDZkl2SUk3RjF1UVBuVXBUWERLMGhETFNmWGhlaC11QXFaSDFZajhuTFFpQlVkYXBWOGZJWUZUSF9IVldUU0ZGUElSNGRpOVl3N01QQlR5OWVzZWk4Y3dyVlhrUXlWQnJ2NDQ5VU53cU5oek5LWlpITHB1c1F0VXhIa3JkSVV5UEtHR3J1ckczV1NoZGhvMnU3MXdCZ2FLQ0RGeGRQVFJLOXptd2MxUkg0SmtJQnVoVXFseDlZSzg5U1lTZ08xdW1QZVhaUlQtOTBSbGhjeEtDQ21sMkhBQmE0eGszSEk3eGJaVzMxQzRycG9VSzBSRmZZOGxrTlR4bW1oLUN6Y3VxX244?oc=5"
-    },
-    {
-      "id": "53e64af08dd49a",
-      "iso3": "USA",
-      "country": "ABD",
-      "line": "CCP_DENIZ",
-      "lineLabel": "Deniz / CCP-Konteyner",
-      "publishedAt": "2026-12-31T22:17:32Z",
-      "title": "Nearly 700K pounds of drugs seized by US Coast Guard since Trump started second term: DHS - KFDM",
-      "sourceName": "KFDM",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi7wJBVV95cUxQV3U3Z1hzMkpyd2FKekN5TFlUa1pqajhEczc3VDVvWXYtVXZmaTE1ZXpwWWdfNW45dmJ3dWl0TTBpWFU4NlItRjFrSVhjN2hnNTd6SzZfYjM0aGsxM0g3cG5Ibjg4X2tPY2x1SV94MW1hZFZKT09WOE9JcHZHR1hNMnpMejR4NGp4YzFHUTdlVkozSVgtYVdtcFozUjdpbWtFc3VfbFI5Wk94eHBUVUsxV3BmVGdieS1SaF9GRjNXdUZHaFNETDBVWUtGRXAwSG56bkp1NFY2ODZVY3FPanpJdFlkOWNCM2FXdGRWSmR1R1BtcVZ6TWN1Ri1SYXdjNWNXNV9hTlVEdEYxNzg4YkFGUnlNaHVxOWFrRzVPRU02bkE3U2llZHplU3dfSXNuMUxxZDFhNFJiWUx4dHVLVkE3ZVZvTEFmaFhYX3FBS3FyUUxPZmwyVzZkQTUwUVAycy1RWFdsUmZHT1BGQnR2bGNJ?oc=5"
-    },
-    {
-      "id": "e4937605a11a1b",
+      "id": "9fb80ef79de4af",
       "iso3": "BRA",
       "country": "Brezilya",
       "line": "CCP_DENIZ",
       "lineLabel": "Deniz / CCP-Konteyner",
-      "publishedAt": "2026-12-31T20:40:00Z",
-      "title": "Receita Federal apreende mais de 1 tonelada de cocaína em carga com destino à Alemanha - Bahia Notícias",
-      "sourceName": "Bahia Notícias",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOcl9CcTAzVGtEaUtpSGo5cThsQ1ByNjgtTzRORGpHXzR1SGVpUWxLRHlwQlJUMkRXVUlYeEIzVE9pdDM0RG5zUXVOLUpLQ2luclc5TVdrMUZyeXNRQkROZTJ5QTI3Q0VpLVplZHdUdE12bkQzXzNGb2dFWVFkWUs5bDBKeEdqdjdrcF9ua1R2U2FxbHRTY0U1QW85MlhfNWhtcDFaRkJNTjh6LXRCZDBQSmVneHQ1V05DM2ZIaFRoQ0VZRUVJMU85YlJlWmcydXc?oc=5"
+      "publishedAt": "2026-12-31T23:30:25Z",
+      "title": "Prensa hidráulica escondia mais de 1 tonelada de cocaína em porto de S... - Portal Tri Notícias",
+      "sourceName": "Portal Tri Notícias",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPT0VHVllFTlRKWHQ2S1hjaE85LTVadGpuM0U4aEZ3MTMwOWdsTzJwaHNIV0dBeDB1aXRzX2ptZ1dLQUgzRk0ya2JDYm9Yb1AtaDU5dnI2T2xvdWdCOTVvRGZ5di1FRGRQWnFhRk43czZlUk16XzJzVzVNYjAtTmFQT1pZQlBCaGk5aHJEaFhuWDRiYW5vYUNHLXJEVVJnemhyYmpkcTZId2FtMklSblM4a3AwOFpwVHdjSmcwNGdNNm1TRkN3MGdwcmRFb3RtUk13LWhjMzJzT3pNS3g2am44?oc=5"
+    },
+    {
+      "id": "cd540734c06fdd",
+      "iso3": "USA",
+      "country": "ABD",
+      "line": "CCP_DENIZ",
+      "lineLabel": "Deniz / CCP-Konteyner",
+      "publishedAt": "2026-12-31T22:17:35Z",
+      "title": "Nearly 700K pounds of drugs seized by US Coast Guard since Trump started second term: DHS - KGAN",
+      "sourceName": "KGAN",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi9AJBVV95cUxOR2kwaThaZzhxQXZNT1BWVWFjd2RLQjd3T3RxeVN2a083X3hUWGYzUmxyLWY2MWwzczhjMEo4VTZmb29scmxiZzRwTkVpZmdYVVd3bEU4OUFPNWJsUkY2Nl9faUM5LXVoSVpXSjFvYkcya0JLOVFRZEJkdUhZdlp2MENkY2g4MFRKWkdZaXlVa2RER0VmR3lyWDdPYXFtal9IMldYNWg4Y0V0NWFkQWZBMDdVcTRRWHIzM0t2V3M0MkhSbnhjNUxZNFdPX3JPYk42aWFRZjJHT2NDM0ctTXE3U1ZDelRHcXlaNDl3Qi1kQ2pOTEM5ZzQ1VGp3ZmxUSnFfaHozNzJSUTQ3bXN4Y1lwWndLMmF3TzRlVUVmRFNGd2ttS3FXYjhuX0FlMU1ralphbVR6OEtXb05FYTNrREpzd2pPeHFxTzFiV016blRSbllYYThmQ3M0TXM0QkRBUjFCR2diMWdTMDVpYWFLMVJNUThodzU?oc=5"
+    },
+    {
+      "id": "7a3180378d0d51",
+      "iso3": "USA",
+      "country": "ABD",
+      "line": "CCP_DENIZ",
+      "lineLabel": "Deniz / CCP-Konteyner",
+      "publishedAt": "2026-12-31T21:18:09Z",
+      "title": "Nearly 700K pounds of drugs seized by US Coast Guard since Trump started second term: DHS - WJAR",
+      "sourceName": "WJAR",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi9AJBVV95cUxOV3RCdEZ3RVNuZS1mTGQwbERHbGQ5ZFBtTE8zWjJmb3FiUm1HZTlYazd3LW51Tmp0VUg3VzFQLVp1emhzSTM4SmJyNTBHRFRGY0JlaF9VVnhjZENIaHJ6amd3SFNHR19wU3MzZmlKX1dCLXdUT3dyVjhuckRtc1JnSEJnc1dRRHRocVZ1VF9NcUZpZXQ4cU5QeU96RlhTUWZPb0ZNZ09WdlRKaXFycFpMQ1liWmFWVjZoaGowNmhFRGVuNktUMjNVLUdsdGdodzRwRS1yMF82QWxFSTR6OEh1aWh0TkItX2VBWVNSUl9CZUhxRXFYRlZsbDVsS1hQSHdJdnM0dlZpaVJsMktWRjVoR2g4ekdKV25KNTdZZWNodllLRUJ1bFBlczJLdE4tUjd0MTBoQ1FESy16QWtBNE4tcTVwTFQ0OW9vNXZnWWRELU10MVdtdXc4YUFYcHQzRHZNazMwb0NiOHVJeU9zZ3VaUGNuNnI?oc=5"
     },
     {
       "id": "f8f8cf94ef50ec",
@@ -421,17 +441,6 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOMGp1MHpjaExlYUI5ZU4wX3FKWTVSWGlEMHRDZkNIUkE5WlZxZkd6WHJsTUFvT1lpV19halJNdGVuZ2FFRzBTOXFybFdCeVBGcVRSalk5RW5yLUtia3p2Y3IxZF9IMktnMTJIUU1iTDlLUzVJWnFKT0Q1OEZ2Z0dadDA4a2pleTRCampHdDlNei1sLXN5aUltUWhXdXA3Y05RRWtDNjdoSWFzX18x?oc=5"
     },
     {
-      "id": "d72daeca49cd62",
-      "iso3": "DEU",
-      "country": "Almanya",
-      "line": "CCP_DENIZ",
-      "lineLabel": "Deniz / CCP-Konteyner",
-      "publishedAt": "2026-12-31T13:52:00Z",
-      "title": "Im Hafen von Gioia Tauro - Zoll beschlagnahmt Mengen illegaler Feuerwerkskörper und jagt sie gleich in die Luft - Yahoo Nachrichten",
-      "sourceName": "Yahoo Nachrichten",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQWXBwN2ZzZ0I0MWM0cVVlRU4tVnBNd0NZZmhGbU1nLW9aeVRrdmNyWDVMOGZyMEdwZm1raThRUTdjZVQxMGc2YnZFcHlHbHZKSk5rSUtQOGZpNW5IQ2hvVDk5bUVad3I5WHNRQk5wNFktMkd0WUJCWFJZSThoZXRMT0dOSjBla2Q1OVFWdA?oc=5"
-    },
-    {
       "id": "97fbaa9bd77450",
       "iso3": "BRA",
       "country": "Brezilya",
@@ -454,15 +463,15 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPWldfaHdHU29FMVROWHluX3JmNFhRVU16SFhUWWJuekJOaXFOb3kwT00zWmxocHBUZTYxWVBuT2ZKaklZUWd4WFZkaHhDcmFSajBxUUJReFpBSURoYmJTNzNGTUMzX3RkTFVYLUtOTTNSVVdLZ016THlsa2Jxc2ItdkZDd2Rnem9w?oc=5"
     },
     {
-      "id": "34b945dae0d141",
-      "iso3": "BRA",
-      "country": "Brezilya",
-      "line": "CCP_DENIZ",
-      "lineLabel": "Deniz / CCP-Konteyner",
-      "publishedAt": "2026-12-31T12:56:40Z",
-      "title": "Receita Federal apreende mais de 1,1 tonelada de cocaína escondida em prensa hidráulica em Itajaí e Navegantes - Testo Notícias",
-      "sourceName": "Testo Notícias",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNOVUyLWRueWVqT2k2QUptMlU3Y3M2QTVUeTBJT25lZlpOMllULW9DUDd2a1duSVZBV3pqVWZpN3RHNVFpQWl1ck11MC1tRGR5QTB0bEh1dUluaWZPYTVtNExRdWlaNWU5NWVJNW1rVlVfR0RBdVI2Tl9YNmYwUERFYnRtWlhCX0xqdGpDc3UzX2w4bVJXMmE4YTdRSUU?oc=5"
+      "id": "4938a7f804de59",
+      "iso3": "CAN",
+      "country": "Kanada",
+      "line": "GOAML_FINANS",
+      "lineLabel": "Finans / goAML-Egmont-FIU",
+      "publishedAt": "2026-12-31T13:33:57Z",
+      "title": "RCMP seize suspected meth, loaded gun in Bashaw - CentralAlbertaOnline.com",
+      "sourceName": "CentralAlbertaOnline.com",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNQVpKbDh2eUNzMlRNWlVPZWFDbXJEOVd4YklDZGo1dUZKV1J4eFdLTW5WZjQyQXo2OXVLblhKeW8wMm5OR1h5U2RNN1U2a292cUxPZlF2Y0ZBbzgxSU1OWXN2NG90NlNNeG13YWdJTDRHclhvN3dFX09yNTVPdjVmcGJSNHpzRGQyZGZFaVprWUNxdw?oc=5"
     },
     {
       "id": "f425c9eb863f0a",
@@ -520,15 +529,15 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOejZncnUzMDFjU0tudUVwaHp2LVU5LWVSSFl2RHZZdmdGOS00YzVGUkxkbExOdjdvVG9Hc3NrVlB2VExZbTJXYV80OEtMbWZMT1ZKLS1UdTJQbEF4MVZ2SzBMREpwY1k3ZEI4MnNXNDVSWW1XNllqZjZsTHZSZHBzeFdzSU4zU3pkaEs1UVRaZ2VmZ0dqRjMxTW9NOUJ6OGhwNE1WN01vMFkxQdIBsgFBVV95cUxQNUdid0o1R1VkV1A1V2dmV2VEN1hUYUhSZUNQNXNQVkVBV0d4V3RrVlE3NEhGVENFOU9oV3NLQ1hsTXNtRUhsdVpYZHA5Wl9JVDhvM3duYndKSFVUcGVkME1mQlR6WXAxN2wzRUJTR3hVQ3RyYnJkZU1JQjVreVJ4eWl3NGhiZ0d2RTNIQTAzcVFKa0VfMXRudUpobVpHTFZfTFp4SGszLU94d2VnNGVKY2JB?oc=5"
     },
     {
-      "id": "4f4244500cf120",
+      "id": "f5d7fe76d628b4",
       "iso3": "TUR",
       "country": "Türkiye",
       "line": "CCP_DENIZ",
       "lineLabel": "Deniz / CCP-Konteyner",
-      "publishedAt": "2026-12-31T11:58:26Z",
-      "title": "Ticaret Bakanlığından uyuşturucuya geçit yok: 3 ayrı operasyonda 235,7 kilogram uyuşturucu ele geçirildi - İhlas Haber Ajansı",
-      "sourceName": "İhlas Haber Ajansı",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPOUJIQWhhakJiay1hemdGVkI3VU5nMEVSaWV0VURBY2tVMVgxeVYxVk1MLXZ4eW5zZjdOa2J1MkMzZU1VNl9qRG5VZmxTaElMd0tHblJ6cFN3RzJYdGlkb3dTV2FmZUZuYWh4Y2xIanE3NlVZZ21tU0Z6OXJtMnVEcDdSRmYyUUdNM3l6cFpnNmxka0VvNkk4OVF2dXVLR3JZdWx5SnlBeFJaRlVpb09vNFpYbzdIaGtIaFJxWi1iS2E3SEt3YnlMOEh5VlM4SFNKWEN6T05MRnVHSmFKbW1nQ3hJUWNLYVFEYmc?oc=5"
+      "publishedAt": "2026-12-31T11:40:02Z",
+      "title": "Gümrük Muhafaza ekiplerinden üç ayrı uyuşturucu operasyonu - Afyon Star Haber",
+      "sourceName": "Afyon Star Haber",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMingFBVV95cUxQQ3NfeGM3Mi0wSWw5b25FRU5YajFpZUM4MGN2Z1NUX2gxRElvalFBOW5SMnJ4WUlyY09iaGx1ZjlVWjJLbzAwOUVGUnp0WHlBOEZ0UlhlNVRvS3o0cmcxbFhfUzVfUjc5cVNnQUlwTGJRR1ZXVjA0ZHotdFFUT2hTWkdUV1c0RnEtVVpPVHp3TXJNdkl3YjkteXJsaTBjQQ?oc=5"
     },
     {
       "id": "5ce1ca03d48445",
@@ -542,15 +551,15 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNNVYwZ3puLWpHSTAzaGptYWhtWGhublRSaEpCQnhUWEFhNG1pTXktRWJJTWlsTm1qOTRTRVNweHdKYzZmTVZOMHZHVTI3SW82QkNDODJjVVBFeXFDSGxBWEV6aXRYQXAwaGFuaWtJSGFZcmJPSFJlQTdZZmItYnBRSy1Nc0ZYaUlhbVROZnlKTTk1VDkyUm1lWHN1UUhRLXFuZHQ1N2JfdGo5UQ?oc=5"
     },
     {
-      "id": "cbc2e024c46205",
-      "iso3": "CHN_HK",
-      "country": "Çin / Hong Kong",
-      "line": "AIRCOP_HAVA",
-      "lineLabel": "Hava / AIRCOP-PNR",
-      "publishedAt": "2026-12-31T05:48:00Z",
-      "title": "Three passengers from Malaysia arrested in Hong Kong over cocaine seizures in December - The Vibes",
-      "sourceName": "The Vibes",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPNXpoc29aNzFGall0QjMyd0JqTzZLWjRfZUstMzJJM1A1YVFMckxqc1Y5SUVsR2VGVGhjaENpRkNMTWY1S3ZrRFE1QTFJTjZHSGtXTi1EZnZBY3V5T3h6Sm9rNkVHRG12dU5yU1FnYTY0VUp1Zk1acDhnVHBqRlM0NnZyOVJUS0FCdENhMnc2bk1LUlRRYVBmMTc0emFJaHpKQnR0OUItNEhwTzAySnM1LTFuSmV0aF8tR0M3bEQ4UEljY2dHNGhtMTFtQ2ptdEFRaEJLZ2Jn?oc=5"
+      "id": "bcaccf4fd31dac",
+      "iso3": "ESP",
+      "country": "İspanya",
+      "line": "GOAML_FINANS",
+      "lineLabel": "Finans / goAML-Egmont-FIU",
+      "publishedAt": "2026-12-31T08:04:11Z",
+      "title": "Rubí Blanc: “Es más difícil el fútbol que perseguir el narcotráfico” - Diario AS",
+      "sourceName": "Diario AS",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNN2JNUXRoSG9XVVlHalpYakc3dzdRRFNWajNVSERjQ1VocWVQUW1naTZNMnRGQkdxTDVrS1pVLVF0ajZDSEh1YXhDbWY1WjFwNUxGbXNwbG1yTWJuMzhPTlBDVkhRSmF2UTdKS19qLTBoNGkxRTc4RVUzVW9HUC1Vd1VsaWZMTHdoNnBBR3BXMmJ5VUdyOFlzVEh3UGV0Z0JSYnBUcTNzVHlXUdIBvgFBVV95cUxNdXB4MExqYlEtYV91NmlGd3lKOEhobEgxTDBsWUh2ZDdZWXVwNklSNUprbWJNU3ZLTlhFOFBsNXJqblpncHUzeG04MV9pYm5pMjhiTXh1emo4ajdwQ0lGdmEzTExOMWdEQ1R1djBjeTZZcDBpWFJ0eGdwT2JBRXBEYkdLdEJjc1AyMFJFb1dEUTVuRjhId2dhS0dEQkVHU0JCdkx6aVpHRHRvUmRYNGhDdkxCbGN2UHFkNHhCcXJn?oc=5"
     },
     {
       "id": "6be90c21d7c9ab",
@@ -586,6 +595,17 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxQYzFZa3BiN3NXTk5Ral8tbk9aYnlaQjZFaU1TWTkxOFNsaDk5TXZaQ2ZzNWJOZ2xMVER3emlhcXVwVmZUaktYTVFBYjRfbHJNMnZFbWhkSzJoWW5YUjk1Zi03Y2VlTGR0ekNhOUlKbjJaOEV3Sm1Hbzl5SFpVV0UwYlNtZ253V2cwcUFIQy10d2l4eGVPaGI0TGhpTDRlT1VwZWZ2STFCZmM0bFRha2R6WHpJaS1xa29uNFdwUDdhejhfRU92OTR2WXEzdWxKZUltdVlSamNSX2RoWC0yNjVkTU5OU0YzY09nVVdDOVJFVjF5MHZZ?oc=5"
     },
     {
+      "id": "49226a40a7dd90",
+      "iso3": "BRA",
+      "country": "Brezilya",
+      "line": "CCP_DENIZ",
+      "lineLabel": "Deniz / CCP-Konteyner",
+      "publishedAt": "2026-12-31T00:34:44Z",
+      "title": "Vídeo mostra prensa virada para tirar 1,1 tonelada de cocaína em Itajaí - CLICSC",
+      "sourceName": "CLICSC",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPNThaeVBmMFlLXy1IRHdldEpuWS14aGhwRUhRWk42Sk1Ua28yNGhMUFdQQ2FUU0ZUTXM0dWVYYzVxNjMtNG44aEhPaHIwbmFaWm9xUXFQbV9jazBscWlEMVcxTS1hc0VuZ01rbFFySXNSVUdiMjgweU9aNXBuTlhqTE85QmFpLV9xSlg2bDJMQ2lMUQ?oc=5"
+    },
+    {
       "id": "a709b57645d2d9",
       "iso3": "RUS",
       "country": "Rusya",
@@ -597,15 +617,26 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPMC1mdTJNeXBGVXQtaXFseE5GQ1d2SnVTdmNVdlVmMVZqYU9TVnVxUWFpdC02dlg3a05ZVVV6dC1HMFd6YjhBeHJiRkdvcjA2MUJJYS1SSzRmZEliN2ZENlVQaTRKRVA5aWJkaUM5U1JzaEl3Vy1yOGx1am50dnNTX3lXMmxwRWpqUWxEcWJaYWZUaXZNbWNUUXNrMG53WGNYSFNSUFJZTzB3QU5HRlIzeGZB?oc=5"
     },
     {
-      "id": "d27b70cb802258",
-      "iso3": "ESP",
-      "country": "İspanya",
-      "line": "CCP_DENIZ",
-      "lineLabel": "Deniz / CCP-Konteyner",
-      "publishedAt": "2026-12-30T21:00:00Z",
-      "title": "'The Boss': el capitán de la Guardia Civil detenido gracias a un policía encubierto y ahora procesado por narcotráfico - El Español",
-      "sourceName": "El Español",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQZXVaazl4S2Y3UExOOVpDeFBDenkwaHJ4WGFvVjNmMWpVeXFWajFvS1ZaUl9uNkRCb0poVHk4RHZtbndvUVdKak40R2JNb3ZPdzlEeUpKbEpCZjRtN2tDVHBwR2hZRUNKb0JDWE4tM1dOcC1qMnJIUmRjWU1vU3dsM0tfYXN2RkE0a1JORVp2YWFsQW1YYVdIYTZaaFdFQ3BuR3dkYWxUZ0FJdFFSbVdLUFVvamVGeXVnRHlZV1NnS1hOY2l2aGVRdk4xRTBhNUlEc1EtWlAtRno0ZE00VkZyTDhlWDYtcHhnbjVfdHNaRVlld9IB9wFBVV95cUxQTmtMUFRxd0ZRaVF5dHVCU0RXQnY5cWxuTWVaZXBOYVk5X1k1VHJmQWlVOVp1UEVtNTY1QzJJSTVicmVRYTlRQjBNMjdnN3hNbVJzOExkcVZJb1lwNzhJWlctdnRwbllqUDZwamZwNks5dmN1OThwQWY2VmgtdjgtOFNPVmJrTVowTU9WZm5KalE3SG5qNFo3TFQ4V3MxVFhsUW9lUjFKamVhMlN4eUFMZzhLbmlzbEx5RHMtckxXZjk1NF9oRm42VzdFZGgwREU4NFRtYXBwdmFxZlNNV2htZ0JBa3JrWEZPMnFQbjA2a1BiTXNsN0w4?oc=5"
+      "id": "166cde558efa62",
+      "iso3": "DEU",
+      "country": "Almanya",
+      "line": "GOAML_FINANS",
+      "lineLabel": "Finans / goAML-Egmont-FIU",
+      "publishedAt": "2026-12-30T23:00:00Z",
+      "title": "Europaweiter Schlag: Was die Ermittler in Baden-Württemberg bei der Kokain-Razzia fanden - SWR",
+      "sourceName": "SWR",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxObllQNVFRVW5TSUVXWjhFRlpoUEpFZUxJWWN5MDFxTmF3bVRmLXhKQ29sVm5RQlFmQ2F1MW0wc3dLRGU4Zi1GWEpuY3pkVTlkNjFoYy01bGxub1JPM1AtOWg3bEd5OW12ZHN1NGJ6V2ZmWUItd3M4eWhuYV9rdzFpMXh5eUFQMjRDeEd4dU1Sd2RvcjdKdXpwVTdxMHFjMjROaVRYRmNCWF9HSG5nenJqU2hZc21WcjVlVk5OM0NNN3lHRDFWV1FvLXRFbUZ1Nk5MVml5TmtjY29FaFNwS1pkSjN4SDhmbWtlMkQ4RE9zQ1JrempVUXpCWQ?oc=5"
+    },
+    {
+      "id": "ffec7c8136a487",
+      "iso3": "BRA",
+      "country": "Brezilya",
+      "line": "GOAML_FINANS",
+      "lineLabel": "Finans / goAML-Egmont-FIU",
+      "publishedAt": "2026-12-30T20:52:00Z",
+      "title": "PF prende quatro pessoas por suspeita de lavagem de dinheiro em Ananindeua/PA — Polícia Federal - Governo Federal",
+      "sourceName": "Governo Federal",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPbFRzaVRRT1lQbWFfeWVENUZyZXYxRFl5N3hYUUVUdF84Qm4zcnJvX2lhM0FGRExIaEtwMWM2WlE2ZVZhVFJXN1U0TzVZbFdRY1pyck93YmdPZ3NoWEdWRkZCaDN1dnpyTTdsaERDREo4Rkd4TEFjSkozYXhvSE1wQlBhN21PQ0R4czNkLWZGOWt5THlEc0dJanhYdHJpTlpQWURmd0g5eW9ZYlFuVTBBcDNrZWJab1BGVURBdTh5LXBfajVJ?oc=5"
     },
     {
       "id": "5d6703cc359961",
@@ -685,28 +716,6 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPZ1pLZGk4TlJMVFViXzNvZk9TejlTMEh3VnFDNUp5Z1JRb3JGNk1BU2VDbzlQaUJxODFjRUh5a1dodlBsWDcwWm1UVmNDbXBBWTNWbHZJWDJuUFdwcmM1c2VYLU03LXB1SlpVUUo0Q2R4YVB2WUhMVVZ3VkVBU0FDQzE2aHRicF8wTXp0VUF4QnhGdjZ3QWQ2NUkzTmVCQ2V6dUtGOXE5SDBBNFFlVjNjcWhnOGZ1cUdn?oc=5"
     },
     {
-      "id": "56fd7acec5cfd1",
-      "iso3": "PRT",
-      "country": "Portekiz",
-      "line": "AIRCOP_HAVA",
-      "lineLabel": "Hava / AIRCOP-PNR",
-      "publishedAt": "2026-12-30T17:22:32Z",
-      "title": "Polícia brasileira detém portuguesa com 4,5 quilos de cocaína em aeroporto - RTP",
-      "sourceName": "RTP",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNeHJ0ZVpLYUItaHg4VmliTUlYS0hOektjRVJJMWdab3RyUXpIYWZmVnJERTZiWjRlVGhUQThodU9iMkVBVDNHTHd0b3pZQl9EZFloLVZsdEpiUVhQYlBSYXZFbWpGWWRGZFQ5TmxNd2NadWdmZURVckVIMGNxcWcwSHFIdHVRNDNfUDEwby1aek5SV2Y2V1k5QUxtQ2hxUWV2ZDFwZGxPem5CZW5BS0RLcXphT1lwTTQ?oc=5"
-    },
-    {
-      "id": "2d98d0c4279d74",
-      "iso3": "CAN",
-      "country": "Kanada",
-      "line": "CCP_DENIZ",
-      "lineLabel": "Deniz / CCP-Konteyner",
-      "publishedAt": "2026-12-30T17:07:46Z",
-      "title": "California man charged after 82 kg of suspected cocaine found at Gordie Howe bridge - thinkpol.ca",
-      "sourceName": "thinkpol.ca",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQQTR0MXZQOHB0NVFfMWVqY3kycnVoUUNLN0NtMU1Bckw2OWJFNmFuajFhNm10WENONC1GM1paWWJsOVhDR3lKTzgzbXJHZUhBQkIxZHBHMnh1YUJKa1h4ejhhY1FJUXFrQVVPaUd5MlBBWVJUQWFjdGJUXzM0QlNzLWtuR3ZXaklrRUZLOXpHRl9yR09iV1VMN1hfLUZRRWNTWjZfTHIxeHplandhYW5nTEppVy12QQ?oc=5"
-    },
-    {
       "id": "b94c713d1960db",
       "iso3": "CAN",
       "country": "Kanada",
@@ -718,15 +727,15 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQc0o1TFBJakVza3F2MmNQU2p0ZktaQnVWYXdmTFJPSmNXMlNJbVQwOGI2d3l4Vy1oUFVWLVYtaVNiQ0F6UFRxWjBlNjk5djMydFFjaXVPTTg1Vi1WR3Q3VldZVEFZa2pVRGJyaUhveHhRaGYzTVVTbl96VTdDM3Y5NEFPaE1HUVdaYldyY3hlX0xwdw?oc=5"
     },
     {
-      "id": "b8380c54e9447e",
+      "id": "c4949ab9631b7b",
       "iso3": "CAN",
       "country": "Kanada",
-      "line": "AIRCOP_HAVA",
-      "lineLabel": "Hava / AIRCOP-PNR",
+      "line": "CCP_DENIZ",
+      "lineLabel": "Deniz / CCP-Konteyner",
       "publishedAt": "2026-12-30T16:46:46Z",
-      "title": "CBSA officers seize large quantity of cocaine at Gordie Howe Bridge - CTV News",
-      "sourceName": "CTV News",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQV3hXWHNwS1d6RmF3N0pQcmVVWF8xdUt4WnlndVVGU2JqQXB3SnFEdHRjeFZRcmloa2Q1R2p6MTVkb3ZWSm1malVXbjdJVjdBSGhJY3MtdkhBOFpWUWZsa2xzVC0tbS1pNU1USEFoeFNjSUNUWEVhMG5NYmVsRGlQNkRrNGM0NDUzeGcycUlOQW8wdTdERG5ldHVWMkJIcTR3V1ZYQzkyQTc1LXc?oc=5"
+      "title": "CBSA officers seize large quantity of cocaine at Gordie Howe Bridge - CP24",
+      "sourceName": "CP24",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQVFlpdHdwcTcyS0J3MmU3MmxNSVBtWHN2TmY3bko4MnZLM3FNYTdhRk5LTVZUVVptMzZFWWxydnFjeWRJc0xpYUEwS0xGLXZ1TFRPOXdpUmNoQ1VFRFV5WjZHb1lPTUk2SVpxaVdMQXhQLW5fSF9xNjdJN1VFU2dLdzZLYU93NEJLLXM4elhrUDh1dkQ5ZExiZnUybUxtX0cyNVpORHpMUmUwN2tuMTJpSnZB?oc=5"
     },
     {
       "id": "272920d542aa99",
@@ -773,33 +782,22 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOUVJaYUlFYV9fOVRSMjJZdXlDd0JXRVVodEc3ZFNPSldibTdTblBPcHhNdnVxcVc2UndwTTJrLXZjN1E2RnQ0bDUzNWVzZXBsUHhjOGQwYzNCYmM2ZVh1YmpVZ2tyNFdueTNCU1NOY3htOXRvNDM1YWF3U0ZPOEpHbHI4Y0UxMVRtM3fSAY8BQVVfeXFMTlVxNEZLdmhZYzVOT1dBcUR2WFpiSE5xUUE4Ty0wQWg2ZHg4SEZ2bXdiVGVrbmhPSThRS2NsRWhLckkyYVp4SThyd1hNS0lvX05kOUNvS2hnTVBTQ1ZxbU5Fd014dHJ2RHIyWEdVMVpRUnhHUzBqN0EzWldIOURjV2hfdkMtTXdITmlrWFYwNXM?oc=5"
     },
     {
-      "id": "7409d6fe2597b7",
-      "iso3": "ESP",
-      "country": "İspanya",
+      "id": "a82f0661d98264",
+      "iso3": "BRA",
+      "country": "Brezilya",
       "line": "CCP_DENIZ",
       "lineLabel": "Deniz / CCP-Konteyner",
-      "publishedAt": "2026-12-30T15:31:34Z",
-      "title": "Procesado un capitán de la Guardia Civil por 1.140 kg de cocaína - Estrella Digital",
-      "sourceName": "Estrella Digital",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPRDJNY0pRcmkyWkhtSkNzSGNlODZfWFVUMFJqTkJqckRDcXRyVFRsN1FUSkc0NkVaajVPc0VGVFVvYWNIWnRLWlp3UjVqX2dEVEtRRFZUUXhfVlBzQ1NvTmd0dDdob1RyYm1mWS11cTcwZ01wZGp5bFFnWlRQdW1VVHIyVnZ6YjZKZVFzTFhLU1VVVUNNR29WYWFWQjRRQWtkUkI0WGFzdlNMZTZCZnlQMFdVYVBNZVJmVHVWVEpFUHNvcFhGSFRMMzNwQXpkTUNaXzROMGM1Y0lFdUNtbEhOb3lpVWh2Z9IB6wFBVV95cUxNUU5NNGZ6UHg1VGs4eDdPWmxDQ3doTDA3MGRkLVFIODNLMWFmVzVUNEdUUHk1UlAwajNKczhrc0JHb0pXQXNWMWlTLWJUbVlYRjh3SHY4TUp5bEphTWFCTEZybjZMbkdoTzRkZ3RoU29PUUhGZkdzYVlzN01weGxzaHlsT1pydGtaQk1Fb05Oc0hrOXA0VExPQktHSG5mQ202OEtBTWxBOUNaR3N3YTRmU0ZsX0V3c3FBMFV0ZTZhdnRWcW9lV2RNNXZvTWZkRVIwalhMNFpybXNGZWJ6SUpyblFzREg5Z1VETDdj?oc=5"
+      "publishedAt": "2026-12-30T15:13:48Z",
+      "title": "Receita Federal e PF apreendem mais de 10 kg de cocaína no Aeroporto do Galeão - O São Gonçalo - O São Gonçalo",
+      "sourceName": "O São Gonçalo",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPazJHa3FPWmo5ektoM3o2bU01Wm41YkpmWVNkWXpwaGhyUEhiSkxqcmdXSE9YNlVpdmUtRExqUkhQdVJtZjBzcHdWZ1V2QkV0d0NJdWlwZmMtMTBxYmFxY3FIV0Z5R2NiVE1ORHRQUXBJSm9Yb1Yzdm5uS09wUTJKRjQ2U04ybkRISVViMG5yUHhWeGtoQ1NZYUxqUkViXzBIZXdaZ1NrMzdkOHQ5VmlnUFBrRWZxa1BpV0ZYLXJGNHNlZjYyNmZtdlJHOS1aam_SAdcBQVVfeXFMTnBkS0tiWTM3amdDVUFjQlJtOTMtYXVwdkhDaGlrLWRJTDU0MDE1a1NBdlc1VWI3Qk5aOVF5MXoxb3U3dUpRRHlLb0dCb3M0YWpRb0IxOXVVek4xY2pSWHlRRk5QM2E2VmVMM1p2Vm1kaU9KMk1HRGs4amN2VUhtMGRLOTJXTFF3TmtPU3dtMWdSYkUxdW9SV2Vnci1kelptUnFhUzMzenV3U2c1YjlFZmR2WE9UY3JsUHBYam5jTm9xOUtoSEFnNXRjMlJueV84MXFHZ05udDQ?oc=5"
     },
     {
-      "id": "0e323168000146",
+      "id": "a855c1516b7465",
       "iso3": "ESP",
       "country": "İspanya",
-      "line": "CCP_DENIZ",
-      "lineLabel": "Deniz / CCP-Konteyner",
-      "publishedAt": "2026-12-30T15:28:46Z",
-      "title": "Procesado un capitán de la Guardia Civil por la entrada de cocaína al Puerto de València - elDiario.es",
-      "sourceName": "elDiario.es",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNakdWZU9idDV1RGhNVVhBcW5XS3BRSlV0dEE0OHYzQnF0VzliUURBQlpEMVFPbUUyUldRMzI5YnJNdnVSNGpyeDJPR2NFcjFUWl9UVWpGUXgzNXBLZFFDZ3ROdTVpUVAtQVF5ZnJqTVR4N0Q4NkFURU5WRGRuc0JVVHVVWVZLRUlTSEVZcUFlQUxQMGM0aGE3eW9ydGo5TndJSkJPbzBoMVJVVUlLcXc3bUpVRHlUTVJVNlg3UU5feEx1QdIBxwFBVV95cUxNRnZKOG5sc2o2ZHNLdmd1Q3kwOWVXM3ZxUzRwbWh4UWJIdDhZYm9ETkdaUlV6U2VEOVEtRXJjV1BKV19nQ3I4ZDJIWEJfaVZReU5RSDFaZXhUXzU3WTVwOXlxbTgzMk8tejN0V0JSSF94bVZxNUItYXZNcjlVTFJRSUdCUEVnY0NrZEF2aGNWcUdhTnNEdUUteWZUM2Q4U1VpR0pkZHVMLUZjak84aHZia3J2QmFaX0tBcm9semxsNHZTYkV6X213?oc=5"
-    },
-    {
-      "id": "23dbef0f202e9b",
-      "iso3": "ESP",
-      "country": "İspanya",
-      "line": "CCP_DENIZ",
-      "lineLabel": "Deniz / CCP-Konteyner",
+      "line": "GOAML_FINANS",
+      "lineLabel": "Finans / goAML-Egmont-FIU",
       "publishedAt": "2026-12-30T15:08:44Z",
       "title": "Procesado el capitán de la Guardia Civil del Puerto de València por colaborar con la trama Spider para meter 1.140 kilos de cocaína - Levante-EMV",
       "sourceName": "Levante-EMV",
